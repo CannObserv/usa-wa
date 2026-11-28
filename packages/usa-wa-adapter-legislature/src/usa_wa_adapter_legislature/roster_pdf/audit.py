@@ -30,7 +30,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
 from usa_wa_adapter_legislature.roster_pdf.normalize import RosterRecord
-from usa_wa_common.names import fold_token, surname_match_set
+from usa_wa_common.names import fold_token, folded_tokens, surname_match_set
 
 #: A claim under audit: our own assertion, in the roster's own coordinates.
 Claim = tuple[str, int, str, int]
@@ -94,13 +94,42 @@ def audit_roster(*, records: Sequence[RosterRecord], claims: Iterable[Claim]) ->
                 f"{sorted(TERM_YEARS)}"
             )
         term = TERM_YEARS[chamber]
-        surname = _surname(name)
         candidates = [
             c for c in index.get((district, chamber), ()) if c.year <= year < c.year + term
         ]
-        hit = any(
-            surname and (surname in surname_match_set(c.name) or _surname(c.name) == surname)
-            for c in candidates
-        )
+        hit = any(_surnames_match(name, c.name) for c in candidates)
         (attested if hit else unattested).append(claim)
     return RosterAudit(attested=tuple(attested), unattested=tuple(unattested))
+
+
+def _surnames_match(claim_name: str, roster_name: str) -> bool:
+    """Whether the two names share a surname, tested both ways round (#589).
+
+    A particle surname spaced on one side and joined on the other (``J. Vander Stoep`` against
+    ``J. VanderStoep``) reduces to ``stoep`` on the spaced side, and only the spaced side's
+    joins build ``vanderstoep``. So the claim's surname is tested against the roster name's
+    :func:`surname_match_set`, as before, and the roster's surname against the claim's
+    :func:`_trailing_joins` alone: the full match set would also hold the claim's given names,
+    attesting ``Thomas James`` from a ``Bill Thomas`` row (CR 1). The two match sets are never
+    intersected: both hold bare initials, so an intersection would attest any two members who
+    share one.
+    """
+    claim_surname = _surname(claim_name)
+    roster_surname = _surname(roster_name)
+    if not claim_surname or not roster_surname:
+        return False
+    return (
+        claim_surname == roster_surname
+        or claim_surname in surname_match_set(roster_name)
+        or roster_surname in _trailing_joins(claim_name)
+    )
+
+
+def _trailing_joins(name: str) -> set[str]:
+    """The joins of a name's folded tokens that end at its last one.
+
+    ``J. Vander Stoep`` gives ``stoep``, ``vanderstoep`` and ``jvanderstoep``: every spelling
+    of the surname with its particles joined, and never a given name standing alone.
+    """
+    tokens = folded_tokens(name)
+    return {"".join(tokens[start:]) for start in range(len(tokens))}

@@ -14,7 +14,10 @@ into [`PIPELINE-CONFORMED-ENTITIES.md`](PIPELINE-CONFORMED-ENTITIES.md).
 
 `models/conformed/assignments.py` is a thin binder over
 `usa_wa_pipeline.conformed.spans` — merged tenure spans for all four kinds
-(`party`, `chamber-senate`, `committee`, `chamber-house`), joined to the person
+(`party`, `chamber-senate`, `committee`, `chamber-house`), plus the member-elects
+(`chamber-senate-elect` / `chamber-house-elect`, `conformed.elect`, #600: built from the
+inputs before the future-biennium guard, since the listing that names one is the next
+biennium's; `registry_coverage` reports their `member_elects` counts), joined to the person
 crosswalk. The span `source_id`'s parts become real columns
 (`span_kind` / `span_discriminator` / `span_start_biennium`), retiring the
 string-splitting workaround `docs/API.md` documents.
@@ -112,10 +115,16 @@ biennium after `spans.current_biennium()` (`without_future_bienniums`, logged
 and a run ending past the current biennium reads as closed: one early
 `sponsors:2027-28` wire would close every returning member at 2028-12-31 and
 publish newcomers' spans before they start. **Spans only:** the registrar
-(`load_sponsor_keys`), `persons`, `organizations` and `citations` (`newest_biennium`)
-still read every staged biennium, so a WSL lookahead must settle those first.
+(`load_sponsor_keys`), `persons`, `organizations` and `citations` still read every
+staged biennium. Since #599 the WSL harvest lands the next biennium nightly once WSL
+publishes it, and a write-free build measured all four as recording what WSL states:
+newcomers get a `persons` row with no assignment yet, committees read the next
+biennium as `last_biennium` (with `active` unchanged), and persons and committees
+cite the next biennium's wires. No assignment changes. The exclusion line is INFO.
 The rollover itself needs no switch:
-on Jan 1 the clock flips, every 2025-26 span closes at 2026-12-31 (the
+on the term flip (`current_biennium()` is the TERM clock, `legislative_calendar.term_biennium_on`,
+#597/#598: the second Monday in January, 2027-01-11, never the 12-07 filing window the harvests
+follow) the clock flips, every 2025-26 span closes at 2027-01-10, the term's last day (the
 `assignments_chamber_vacancy` warning), and the new roster reopens them.
 
 **A committee seat is a legislator's** (#469). `build_families` then drops a

@@ -2,6 +2,8 @@
 
 from datetime import date
 
+import pandas as pd
+
 from clearinghouse_domain_legislative.seat_clipping import CapacityPeriod
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
@@ -124,7 +126,8 @@ def test_a_period_starts_on_the_floor_of_the_earliest_start_not_of_its_key() -> 
         ],
         [],
     )
-    assert (row["valid_from"], row["valid_to"], row["max_holders"]) == (date(2013, 1, 1), None, 1)
+    # #598: the 2013-14 term starts on its second Monday in January, 2013-01-14.
+    assert (row["valid_from"], row["valid_to"], row["max_holders"]) == (date(2013, 1, 14), None, 1)
 
 
 def test_party_and_committee_roles_have_no_limit() -> None:
@@ -158,3 +161,48 @@ def test_a_nan_cell_is_no_annotation() -> None:
     an annotation it would erase the 1889 capacity, and the gate would error on 20 pairs."""
     rows = [{**r, "annotation": float("nan")} for r in LD19_1889]
     assert bare_multi_member_years(rows) == {19: {1889: 5}}
+
+
+def test_a_seat_elect_role_holds_one_from_its_first_election_day() -> None:
+    """#600 spec § 2.1: one member-elect per seat-elect role, by its own rule. The period
+    opens on the first election day it covers, not on the term that holds that day."""
+    rows = role_period_rows(
+        [
+            _assignment(
+                "seat-elect:house:ld-4:position-1",
+                "chamber-house-elect",
+                "ld-4-position-1",
+                date(2026, 11, 3),
+                date(2027, 1, 10),
+            )
+        ],
+        [],
+    )
+    assert rows == [
+        {
+            "role_key": "seat-elect:house:ld-4:position-1",
+            "valid_from": date(2026, 11, 3),
+            "valid_to": None,
+            "max_holders": 1,
+            "max_holders_basis": "kind",
+        }
+    ]
+
+
+def test_a_seat_elect_period_from_a_dbt_frame_is_a_date() -> None:
+    """The model reads assignments through a frame: ``valid_from`` is a pandas Timestamp,
+    and the declared column is DATE (``typed_relation`` refuses a conversion)."""
+    [row] = role_period_rows(
+        [
+            _assignment(
+                "seat-elect:senate:ld-26",
+                "chamber-senate-elect",
+                "26",
+                pd.Timestamp("2026-11-03"),
+                pd.Timestamp("2027-01-10"),
+            )
+        ],
+        [],
+    )
+    assert type(row["valid_from"]) is date
+    assert row["valid_from"] == date(2026, 11, 3)

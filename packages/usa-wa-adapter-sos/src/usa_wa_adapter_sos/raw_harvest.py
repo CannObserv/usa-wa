@@ -11,6 +11,10 @@ same resource ids the Postgres archive used (``sos-whofiled:<date>`` /
 ``usa_wa_sos_results``). Per-cohort and per-source failures are contained as
 ``err`` manifest entries; both stores close their run manifests regardless.
 
+**The election JSON (#600).** A year the results platform serves (2026+) also archives
+the platform's election JSON as ``sos-election:<date>`` beside its results: its
+``isOfficialResults`` flag dates certification. Evidence only, so it joins no counter.
+
 **Early capture (#135).** From the day after the NEXT biennium's seating
 general (``start + 1``), that year is fetched too: election-night returns, then
 the certified export (~early Dec), each land as a new sha256 of the same
@@ -22,7 +26,6 @@ biennium it seats, which has none until the rollover.
 from __future__ import annotations
 
 import argparse
-import os
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -31,8 +34,7 @@ from urllib.parse import urlencode
 
 from clearinghouse_core.job import JobContext, JobFailure, JobResult, run_job
 from clearinghouse_core.logging import get_logger
-from clearinghouse_core.rawstore import RawStore, get_raw_root, record_fetch
-from clearinghouse_domain_legislative.terms import biennium_for_date
+from clearinghouse_core.rawstore import RawRun, RawStore, get_raw_root, record_fetch
 from usa_wa_adapter_sos.coverage import SOS_FILINGS_SOURCE_SLUG, SOS_RESULTS_SOURCE_SLUG
 from usa_wa_adapter_sos.filings.resources import whofiled_resource_id
 from usa_wa_adapter_sos.filings.transport import (
@@ -41,7 +43,7 @@ from usa_wa_adapter_sos.filings.transport import (
 from usa_wa_adapter_sos.filings.transport import (
     general_election_date as filings_election_date,
 )
-from usa_wa_adapter_sos.results.resources import legresults_resource_id
+from usa_wa_adapter_sos.results.resources import election_resource_id, legresults_resource_id
 from usa_wa_adapter_sos.results.transport import (
     SOSResultsClient,
 )
@@ -49,6 +51,7 @@ from usa_wa_adapter_sos.results.transport import (
     general_election_date as results_election_date,
 )
 from usa_wa_common.elections import election_years_for_biennium, lookahead_election_year
+from usa_wa_common.legislative_calendar import harvest_biennium
 
 logger = get_logger(__name__)
 
@@ -126,9 +129,10 @@ async def harvest_raw(
 
     Plus the next biennium's seating year once that election is held (#135): ``today``
     decides both, and defaults to the UTC date."""
-    today = today or datetime.now(UTC).date()
     if biennium is None:
-        biennium = os.environ.get("USA_WA_BIENNIUM") or biennium_for_date(today)
+        # The filing biennium (#597): 2027-28 from 2026-12-07, Pacific.
+        biennium = harvest_biennium(today)
+    today = today or datetime.now(UTC).date()
     filings = filings_client or SOSFilingsClient()
     results = results_client or SOSResultsClient()
     lookahead = lookahead_election_year(biennium, today=today)
@@ -169,7 +173,7 @@ async def harvest_raw(
         results_run = results_store.open_run()
         try:
             for year in years:
-                await record_fetch(
+                outcome = await record_fetch(
                     results_run,
                     results_store,
                     legresults_resource_id(year),
@@ -181,6 +185,7 @@ async def harvest_raw(
                     ttl_days,
                     log_event="sos_raw_harvest_cohort_failed",
                 )
+                _record_election(results_run, year, outcome.payload)
         finally:
             results_run.close()
     except Exception as exc:
@@ -195,6 +200,18 @@ async def harvest_raw(
         extra={"biennium": biennium, "lookahead_year": lookahead, "summary": counters},
     )
     return counters
+
+
+def _record_election(run: RawRun, year: int, payload: Any) -> None:
+    """Archive the platform election JSON a results fetch read (#600): its
+    ``isOfficialResults`` flag dates certification. Evidence beside the results, so it
+    joins no counter: the results cohort's own fetch already says whether the year landed."""
+    election = getattr(payload, "election", None)
+    if election is None:
+        return
+    run.record(
+        election_resource_id(year), election, url=payload.url, content_type="application/json"
+    )
 
 
 def _summarize(filings: dict[str, int], results: dict[str, int]) -> dict[str, Any]:

@@ -6,6 +6,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
+from usa_wa_common.legislative_calendar import STATUTORY_TERM_FLOOR
+
 TEST_SQL = (
     Path(__file__).resolve().parents[1] / "dbt" / "tests" / "assignments_boundary_intervals.sql"
 )
@@ -15,7 +17,7 @@ COLUMNS = (
     "span_key varchar, role_key varchar, entity_id varchar, span_start_biennium varchar,"
     " span_end_biennium varchar, valid_from date, valid_to date, is_active boolean,"
     " start_basis varchar, end_basis varchar, valid_from_latest date, valid_to_earliest date,"
-    " membership_type varchar"
+    " membership_type varchar, span_kind varchar"
 )
 
 
@@ -55,6 +57,7 @@ def _row(**over) -> dict:
         "valid_from_latest": "1972-12-31",
         "valid_to_earliest": "1973-01-01",
         "membership_type": "principal",
+        "span_kind": "chamber-senate",
     }
     row.update(over)
     return row
@@ -141,6 +144,34 @@ def test_a_d6a_window_is_a_dated_edge(over: dict) -> None:
     assert _failures([_row(**over)]) == []
 
 
+#: Pham (#600): elected 2026-11-03, first listed 2026-11-25, seated 2027-01-11.
+ELECT = _row(
+    role_key="seat-elect:house:ld-4:position-1",
+    span_kind="chamber-house-elect",
+    span_start_biennium="2027-28",
+    span_end_biennium="2027-28",
+    valid_from="2026-11-03",
+    valid_to="2027-01-10",
+    start_basis="dated",
+    end_basis="dated",
+    valid_from_latest="2026-11-25",
+    valid_to_earliest="2027-01-10",
+)
+
+
+def test_a_member_elect_s_window_closes_on_its_first_evidence() -> None:
+    """#600: election day, dated, to the first evidence; no column carries that date."""
+    assert _failures([ELECT]) == []
+
+
+def test_a_member_elect_s_window_never_outlasts_it() -> None:
+    assert _failures([{**ELECT, "valid_from_latest": "2027-01-20"}])
+
+
+def test_only_a_member_elect_may_carry_an_evidence_window() -> None:
+    assert _failures([{**ELECT, "span_kind": "chamber-house"}])
+
+
 def test_a_derived_edge_is_never_posed_as_exact() -> None:
     """Invariant 6: an inference keeps its biennium's width unless rule 3 clamps it."""
     assert _failures([{**DERIVED, "valid_from_latest": "1971-08-09"}])
@@ -191,3 +222,47 @@ def test_a_substitute_outliving_its_principal_fails() -> None:
 
 def test_an_undated_substitute_fails() -> None:
     assert _failures([BENSON, {**WYSS, "start_basis": "observed"}], SUBSTITUTES_SQL)
+
+
+def _term_row(**over) -> dict:
+    """An observed 2021-24 tenure on statutory term edges (#598): the 2021-22 term opens
+    2021-01-11 and 2023-24's closes 2025-01-12, the day before 2025-26 opens."""
+    row = _row(
+        span_start_biennium="2021-22",
+        span_end_biennium="2023-24",
+        valid_from="2021-01-11",
+        valid_to="2025-01-12",
+        valid_from_latest="2023-01-08",  # 2021-22's last day
+        valid_to_earliest="2023-01-09",  # 2023-24's first day
+    )
+    row.update(over)
+    return row
+
+
+def test_a_statutory_observed_tenure_passes():
+    assert _failures([_term_row()]) == []
+
+
+def test_a_calendar_year_edge_after_1981_is_off_edge():
+    """#598: from 1981 an observed edge is the term's day, not Jan 1 / Dec 31."""
+    failures = _failures([_term_row(valid_from="2021-01-01", valid_from_latest="2023-01-08")])
+    assert ("k", "off_edge") in failures
+
+
+def test_the_1979_80_seam_ends_on_the_day_before_the_first_statutory_term():
+    """1979-80 is before the floor, but its successor's term began 1981-01-12."""
+    row = _row(
+        span_start_biennium="1979-80",
+        span_end_biennium="1979-80",
+        valid_from="1979-01-01",
+        valid_to="1981-01-11",
+        valid_from_latest="1981-01-11",
+        valid_to_earliest="1979-01-01",
+    )
+    assert _failures([row]) == []
+
+
+def test_the_gates_term_floor_is_the_calendars():
+    """The SQL restates the statute's floor; #604 lowering it must move both."""
+    floors = set(re.findall(r"< (\d{4}) then make_date", TEST_SQL.read_text()))
+    assert floors == {str(STATUTORY_TERM_FLOOR)}

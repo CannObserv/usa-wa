@@ -99,11 +99,13 @@ live, MODULES-LEGISLATURE.md § Vendored WSDLs):
 |---|---|---|
 | `stg_wsl_committees` | (biennium, committee_id) | newest `committees-roster:*` wire per biennium |
 | `stg_wsl_sponsors` | (biennium, member_id, agency) | a chamber move lists both agencies |
+| `stg_wsl_first_seen` | (biennium, member_id) | #600; the EARLIEST archived ok `sponsors:*` wire listing each member, across every run manifest (staging is otherwise newest-wire only): a member-elect's first evidence. When the archive first held it, not when WSL published it — evidence only for a biennium captured ahead of its term (2027-28 on, #599); before that it is the archive's start |
 | `stg_wsl_committee_members` | (biennium, committee_id, member_id, long_name) | chamber movers list twice; committee key rides the resource id (#82) |
 | `stg_wsl_meetings` | none (raw refs) | all agencies kept; Joint/`Other` filter is downstream policy |
 | `stg_roster_members` | (year, chamber, district, order, name) | order is seat-lineage order (#229): a successor inherits it |
 | `stg_pdc_winners` | (chamber, election_year, filer_id) | #307; `person_id` is the `wa_pdc` link value |
-| `stg_sos_results` | (election_date, race, candidate) | #307. **Provisional rows (#135):** the early capture stages the next biennium's seating election from the day after it is held, so from election night until SOS certifies (~30 days) that election's votes change nightly — each export replaces the last under the same `resource_id`. No column marks it yet |
+| `stg_sos_results` | (election_date, race, candidate) | #307. **Provisional rows (#135):** the early capture stages the next biennium's seating election from the day after it is held, so from election night until SOS certifies (~30 days) that election's votes change nightly — each export replaces the last under the same `resource_id`. No column here marks it: `stg_sos_election` (#600, 2026+) dates certification, the first wire whose `is_official_results` is true |
+| `stg_sos_election` | (election_date, sha256) | #600; every distinct platform election JSON (`sos-election:<date>`, 2026+) at its first fetch — the first with `is_official_results` true dates certification |
 | `stg_sos_filings` | — | #307; store empty until the raw harvest runs (no archived filings payloads existed to export) |
 | `stg_raw_fetches` | (source, resource_id) | #313; the attestation dimension — sources DISCOVERED from the raw root, never configured |
 
@@ -262,7 +264,7 @@ carries its reasoning.
 | Test | Replaces | Severity |
 |---|---|---|
 | `assignments_chamber_excess` | `succession-invariants` chamber count, high side | error: more than 49 / 98 open is a ghost-open predecessor |
-| `assignments_chamber_vacancy` | the same count, low side | **warn**: a vacancy is a real state (a death, the 2027-01-01 rollover), and an `error` would stop publishing until the seat filled. The rollover window is accepted (#452, RUNBOOK-ROLLOVER) |
+| `assignments_chamber_vacancy` | the same count, low side | **warn**: a vacancy is a real state (a death, the 2027-01-11 term flip), and an `error` would stop publishing until the seat filled. The rollover window is accepted (#452, RUNBOOK-ROLLOVER) |
 | `assignments_one_seat_per_member` | `succession-invariants` member duplicates | error, over **all history** and **across chambers** (the #145 mover), not only the open cohort of one chamber |
 | `assignments_start_in_key_biennium` | `succession-invariants` #272 misdating | error |
 | `assignments_odd_year_winners_seated` | `house-corroboration`, `senate-corroboration` | error, over **every archived odd year**, probed at December 31 of the election year |
@@ -281,7 +283,7 @@ INV1 rides on `organizations.active` (#428, `organizations` 1.1.0): a committee
 is active when the current biennium's roster wire attests it, a Joint/Other body
 when it met this biennium, a structural org by its declared `STRUCTURAL_ORGS`
 flag. `active` and the open spans both read `spans.current_biennium()`, so the
-2027-01-01 rollover retires the old committees and closes their spans in the
+term flip (2027-01-11, #598) retires the old committees and closes their spans in the
 same build. INV2 (a succeeded or merged predecessor is inactive; `split_from`
 exempt) is **derived** since #447: `org_lineage` publishes the attested links from
 `registry.committee_succession_events`, and `organizations` reads them, so Civic

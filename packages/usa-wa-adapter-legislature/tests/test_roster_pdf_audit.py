@@ -136,6 +136,46 @@ class TestTermCoverage:
         assert audit.unattested == (("Roger Bush", 2, "house", 2005),)
 
 
+class TestSpacedParticleSurnames:
+    """#589: a particle surname spaced on one side and joined on the other must match either
+    way round. Found in the #585 archive comparison: ``J. Vander Stoep`` read as unattested
+    against the roster's ``J. VanderStoep``."""
+
+    @pytest.mark.parametrize(
+        ("claim_name", "roster_name"),
+        [
+            ("J. Vander Stoep", "J. VanderStoep"),
+            ("J. VanderStoep", "J. Vander Stoep"),
+            ("Kevin Van De Wege", "Kevin VanDeWege"),
+            ("Kevin VanDeWege", "Kevin Van De Wege"),
+        ],
+    )
+    def test_either_spelling_attests_the_other(self, claim_name: str, roster_name: str) -> None:
+        audit = audit_roster(
+            records=[_record(district=20, chamber="house", year=1971, name=roster_name)],
+            claims=[(claim_name, 20, "house", 1971)],
+        )
+        assert audit.attested == ((claim_name, 20, "house", 1971),)
+
+    def test_a_shared_initial_alone_does_not_attest(self) -> None:
+        """Both match sets hold bare initials, so intersecting them would attest any pair of
+        members who share one. The fix must not."""
+        audit = audit_roster(
+            records=[_record(district=20, chamber="house", year=1971, name="J. Smith")],
+            claims=[("J. Jones", 20, "house", 1971)],
+        )
+        assert audit.attested == ()
+
+    def test_a_roster_surname_matching_the_claims_given_name_does_not_attest(self) -> None:
+        """The roster side's surname is tested only against joins ending at the claim's last
+        token (CR 1): ``Thomas James`` is not attested by a ``Bill Thomas`` row."""
+        audit = audit_roster(
+            records=[_record(district=20, chamber="house", year=1971, name="Bill Thomas")],
+            claims=[("Thomas James", 20, "house", 1971)],
+        )
+        assert audit.attested == ()
+
+
 class TestUnknownChamber:
     def test_an_unrecognised_chamber_raises(self) -> None:
         """The match rate gates #228, so a typo'd chamber must fail loudly rather than silently

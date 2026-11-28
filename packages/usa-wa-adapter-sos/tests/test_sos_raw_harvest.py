@@ -17,7 +17,7 @@ from usa_wa_adapter_sos.raw_harvest import (
     harvest_raw,
     job_outcome,
 )
-from usa_wa_adapter_sos.results.resources import legresults_resource_id
+from usa_wa_adapter_sos.results.resources import election_resource_id, legresults_resource_id
 from usa_wa_common.elections import election_years_for_biennium
 
 BIENNIUM = "2025-26"
@@ -231,6 +231,42 @@ async def test_a_platform_fetch_records_the_url_it_came_from(tmp_path) -> None:
     assert urls[legresults_resource_id(2024)].endswith("/export.html")
 
 
+async def test_a_platform_fetch_archives_its_election_json_beside_the_results(tmp_path) -> None:
+    """#600: the election JSON carries isOfficialResults, the certification evidence. It is
+    archived under its own id, from the platform URL; the results counters don't count it."""
+    platform = "https://results.votewa.gov/results/public/api/elections/washington/20251104"
+
+    @dataclass
+    class _PlatformWire(_Wire):
+        url: str | None = None
+        election: bytes | None = None
+
+    class PlatformForOneYear(FakeResultsClient):
+        async def fetch_legislative_results(self, election_year: int) -> _Wire:
+            wire = f"results-{election_year}".encode()
+            if election_year != 2025:
+                return _Wire(wire=wire)
+            return _PlatformWire(wire=wire, url=platform, election=b'{"isOfficialResults":true}')
+
+    summary = await harvest_raw(
+        tmp_path,
+        biennium=BIENNIUM,
+        today=TODAY,
+        filings_client=FakeFilingsClient(),
+        results_client=PlatformForOneYear(),
+    )
+    store = RawStore(tmp_path, "usa_wa_sos_results")
+    entries = {
+        e["resource_id"]: e for e in json.loads(store.manifest_paths()[0].read_text())["entries"]
+    }
+    election = entries[election_resource_id(2025)]
+    assert election["url"] == platform
+    assert election["content_type"] == "application/json"
+    assert store.object_path(election["sha256"]).read_bytes() == b'{"isOfficialResults":true}'
+    assert election_resource_id(2024) not in entries  # the CSV path has none
+    assert summary["results"]["fetched"] == 2
+
+
 HEALTHY = {"fetched": 2, "unchanged": 0, "skipped_fresh": 0, "errors": 0}
 DEAD = {"fetched": 0, "unchanged": 0, "skipped_fresh": 0, "errors": 2}
 
@@ -382,13 +418,15 @@ async def test_no_lookahead_on_election_day(tmp_path, monkeypatch) -> None:
     assert results == {legresults_resource_id(y) for y in election_years_for_biennium(BIENNIUM)}
 
 
-async def test_the_rollover_hands_2026_off_without_a_gap(tmp_path, monkeypatch) -> None:
-    """Dec 31 fetches 2026 as 2025-26's lookahead; Jan 1 fetches it as 2027-28's own."""
+async def test_the_filing_flip_hands_2026_off_without_a_gap(tmp_path, monkeypatch) -> None:
+    """#597: the harvest targets the filing biennium, which turns on the first Monday in
+    December. Dec 6 2026 fetches 2026 as 2025-26's lookahead; Dec 7 fetches it as 2027-28's
+    own."""
     monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
-    _f, december = await _harvest_on(tmp_path / "dec", date(2026, 12, 31))
-    _f, january = await _harvest_on(tmp_path / "jan", date(2027, 1, 1))
-    assert january == {legresults_resource_id(y) for y in election_years_for_biennium("2027-28")}
-    assert legresults_resource_id(2026) in december & january
+    _f, before = await _harvest_on(tmp_path / "before", date(2026, 12, 6))
+    _f, after = await _harvest_on(tmp_path / "after", date(2026, 12, 7))
+    assert after == {legresults_resource_id(y) for y in election_years_for_biennium("2027-28")}
+    assert legresults_resource_id(2026) in before & after
 
 
 async def test_a_pinned_biennium_looks_ahead_on_its_own_calendar(tmp_path, monkeypatch) -> None:
