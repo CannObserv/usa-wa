@@ -3,11 +3,12 @@
 Two gates run ruff, and they do not run the same one. The pre-commit hook
 (``.pre-commit-config.yaml``) installs ``ruff-pre-commit`` at its pinned ``rev``;
 ``scripts/pre-ship.sh`` runs ``uv run ruff``, the version in ``uv.lock``. The
-monthly Dependabot PR moves the lock only (``.github/dependabot.yml``: ``uv``,
-nothing else), so every ruff bump it lands opens a gap the hook never sees. In
-the gap the gates disagree: one formats what the other rejects, and a commit the
-hook passed fails pre-ship. #504's first monthly PR was exactly that, 0.15.14 in
-the hook and 0.17.0 in the lock, with 0.17 newly formatting Markdown.
+monthly Dependabot lock PR moves the lock only (``.github/dependabot.yml``'s
+``uv`` block; its ``github-actions`` one moves workflow pins), so every ruff
+bump it lands opens a gap the hook never sees. In the gap the gates disagree:
+one formats what the other rejects, and a commit the hook passed fails
+pre-ship. #504's first monthly PR was exactly that, 0.15.14 in the hook and
+0.17.0 in the lock, with 0.17 newly formatting Markdown.
 
 * **The hook's rev is the locked version.** So the month's PR goes red here
   until the hook is bumped beside it, by hand, in the same PR.
