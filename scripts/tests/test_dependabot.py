@@ -15,8 +15,8 @@ CannObserv/notifier's ``test_dependabot.py`` are the templates.
   from, and a block without a schedule is rejected silently (power-map's
   config). Every ``uses:`` is a SHA pin with its version in a comment, the form
   Dependabot moves and the installer keeps.
-* **Both monthly; the uv block is one group over everything**, so each month
-  brings one lock PR.
+* **``uv`` monthly, one group over everything**, so each month brings one lock
+  PR; **``github-actions`` weekly**, the cohort's interval (#593 CR 15).
 * **``increase-if-necessary``.** The members are packages with a build backend;
   ``auto`` resolves to ``widen`` for libraries, unsupported for uv
   (dependabot-core#15290, notifier#33).
@@ -80,9 +80,10 @@ def test_github_actions_scans_the_workflows_from_the_root():
     assert "directories" not in block
 
 
-def test_github_actions_runs_monthly():
-    """A block without a schedule is rejected silently."""
-    assert _block("github-actions")["schedule"]["interval"] == "monthly"
+def test_github_actions_runs_weekly():
+    """The cohort's interval (CR 15): a checkout fix arrives within a week. A
+    block without a schedule is rejected silently."""
+    assert _block("github-actions")["schedule"]["interval"] == "weekly"
 
 
 def _uses_lines() -> list[str]:

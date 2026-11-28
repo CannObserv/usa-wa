@@ -144,7 +144,7 @@ PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
 - **Bots propose too.** The skills refresh hook opens one PR from
   `skills/submodule-refresh`, with the repo `.env`'s `GH_TOKEN` (`.skills/doctor.sh`
   warns without one, #576); the cadence job one from `context/weekly-measurement`
-  (above); Dependabot a monthly lock PR and a monthly action-pin PR ([`DEPLOYMENT-HOST.md` § Dependency
+  (above); Dependabot a monthly lock PR and a weekly action-pin PR ([`DEPLOYMENT-HOST.md` § Dependency
   updates](DEPLOYMENT-HOST.md#dependency-updates-499)). Someone merges each. The
   ruleset targets `main` alone, so those branches stay pushable.
 
