@@ -166,6 +166,15 @@ class TestSpacedParticleSurnames:
         )
         assert audit.attested == ()
 
+    def test_a_roster_surname_matching_the_claims_given_name_does_not_attest(self) -> None:
+        """The roster side's surname is tested only against joins ending at the claim's last
+        token (CR 1): ``Thomas James`` is not attested by a ``Bill Thomas`` row."""
+        audit = audit_roster(
+            records=[_record(district=20, chamber="house", year=1971, name="Bill Thomas")],
+            claims=[("Thomas James", 20, "house", 1971)],
+        )
+        assert audit.attested == ()
+
 
 class TestUnknownChamber:
     def test_an_unrecognised_chamber_raises(self) -> None:
