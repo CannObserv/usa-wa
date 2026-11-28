@@ -205,7 +205,7 @@ primary checkout.
 
 ## Merge mode (#593)
 
-`.skills/merge_mode` holds **`pr`**: work reaches `main` by pull request, never a local merge and push. `shipping-work` opens the PR and stops (its post-merge pass moves the prod checkout once the owner has merged), `using-git-worktrees` skips its merge, the refresh hook proposes its bump as a PR, and the cadence workflow, rendered for `pr`, sends its row to a standing PR. Grammar: one word, blank lines and whole-line `#` comments ignored. Every reader resolves it from the **primary** checkout, so a branch's copy counts only once merged; present but unusable is exit 2, never `direct`.
+`.skills/merge_mode` holds **`pr`**: work reaches `main` by pull request, never a local merge and push. `shipping-work` opens the PR and stops (its post-merge pass moves the prod checkout once the owner has merged), `using-git-worktrees` skips its merge, the refresh hook proposes its bump as a PR, and the cadence workflow, rendered for `pr`, sends its row to a standing PR. Grammar: one word, blank lines and whole-line `#` comments ignored. Every local reader resolves it from the **primary** checkout, so a branch's copy counts only once merged (the cadence job reads the committed copy it checks out); present but unusable is exit 2, never `direct`.
 
 The refresh hook needs a token for `gh`: the repo `.env`'s `GH_TOKEN`, or gh's stored login. `bash .skills/doctor.sh` warns when neither is there (#576). Pinned by [`scripts/tests/test_merge_mode_knob.py`](../scripts/tests/test_merge_mode_knob.py). Merging and the ruleset: [`DEPLOYMENT.md` § Landing a change](DEPLOYMENT.md#landing-a-change-593).
 
