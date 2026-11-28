@@ -132,7 +132,10 @@ PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
 - **Linear history: rebase, never merge `main` in.** A branch behind `main` is
   rebased onto `origin/main` and gated again. How the owner merges, and who may
   push, is #593's decision: of GitHub's merge methods only a merge commit keeps
-  the branch's SHAs, and linear history refuses it.
+  the branch's SHAs, and linear history refuses it. A push of the head to `main`
+  comes from a bypass actor, whom the ruleset doesn't hold, so check first:
+  `git merge-base --is-ancestor origin/main <head>` exits 0, and
+  `git rev-list --merges origin/main..<head>` prints nothing.
 - **After the merge,** in `/home/exedev/usa-wa`: `git switch main && git pull
   --ff-only`, then [§ Deploy convention](#deploy-convention-units-never-sync-the-venv-issue-30)
   as the change needs. A refused fast-forward means local commits on `main`: stop.
