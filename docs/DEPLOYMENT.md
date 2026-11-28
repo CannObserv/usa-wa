@@ -125,7 +125,8 @@ and a push to `main` is a deploy no one reviewed. Agents push a branch and open 
 PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
 `git pull`, takes the owner's explicit OK.
 
-- **The ruleset on `main`** (owner, in the UI; checklist on #593): require a pull
+- **The ruleset on `main`** (the owner sets it in the UI, checklist on #593; until
+  then nothing enforces this): require a pull
   request with 0 approvals, block force pushes, restrict deletions, require linear
   history. No status check is required, since there is no PR CI: `scripts/pre-ship.sh`
   is the gate, so the PR head must be the tree it gated.
