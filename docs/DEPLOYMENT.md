@@ -45,7 +45,8 @@ Two consequences:
 - **Its row reaches `main` by pull request.** The job reads the committed
   `.skills/merge_mode` (`pr`, #593) and, as `github-actions[bot]`, pushes its row
   to `context/weekly-measurement` and opens or updates one standing PR. It needs
-  the repo's *Allow GitHub Actions to create and approve pull requests* setting.
+  the repo's *Allow GitHub Actions to create and approve pull requests* (on since
+  2026-11-28).
   To test it, dispatch *Run workflow* on `main`: *Re-run* replays the old run's
   commit and render, which pushed straight to `main` on address-validator#426.
 - **Red means the mechanism broke, never that the surface grew.** Budget and seam
