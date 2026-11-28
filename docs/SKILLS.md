@@ -26,7 +26,7 @@ Each vendored hook ships a `<hook>.install` manifest carrying a `--timeout`, and
 
 | Hook | Timeout | Why that budget |
 |---|---|---|
-| `skills-submodule-update.sh` | 120s | a `git submodule update --remote` per vendored repo, and since [gregoryfoster/skills#293](https://github.com/gregoryfoster/skills/issues/293) a `git push` sharing it. A kill between the commit and the push leaves `main` ahead of `origin/main` — an unpushed pointer bump is functionally untracked for every consumer but this machine. Under `pr` (#593) the push and `gh pr create` go to `skills/submodule-refresh` instead |
+| `skills-submodule-update.sh` | 120s | a `git submodule update --remote` per vendored repo, and since [gregoryfoster/skills#293](https://github.com/gregoryfoster/skills/issues/293) a `git push` sharing it. Under `direct`, a kill between the commit and the push leaves `main` ahead of `origin/main`. Under `pr` (#593) the bump is built off `main`, which never moves: a kill leaves at most a stale `skills/submodule-refresh` |
 | `socraticode-health.sh` | 120s | shells out to `mcp-driver.mjs`, which launches the server; it stamps its once-per-UTC-day lock *before* the work, so a kill consumes the day's attempt and reports nothing |
 | `socraticode-reminder.sh` | 5s | one `echo` — no network, no Docker, no submodule |
 
