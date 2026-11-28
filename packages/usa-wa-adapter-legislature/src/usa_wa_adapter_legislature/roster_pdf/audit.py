@@ -94,13 +94,29 @@ def audit_roster(*, records: Sequence[RosterRecord], claims: Iterable[Claim]) ->
                 f"{sorted(TERM_YEARS)}"
             )
         term = TERM_YEARS[chamber]
-        surname = _surname(name)
         candidates = [
             c for c in index.get((district, chamber), ()) if c.year <= year < c.year + term
         ]
-        hit = any(
-            surname and (surname in surname_match_set(c.name) or _surname(c.name) == surname)
-            for c in candidates
-        )
+        hit = any(_surnames_match(name, c.name) for c in candidates)
         (attested if hit else unattested).append(claim)
     return RosterAudit(attested=tuple(attested), unattested=tuple(unattested))
+
+
+def _surnames_match(claim_name: str, roster_name: str) -> bool:
+    """Whether either name's surname is one of the other's folded name keys.
+
+    Tested both ways round (#589): a particle surname spaced on one side and joined on the
+    other (``J. Vander Stoep`` against ``J. VanderStoep``) reduces to ``stoep`` on the spaced
+    side, and only the spaced side's :func:`surname_match_set` builds the joined ``vanderstoep``.
+    The two match sets are never intersected: both hold bare initials, so an intersection would
+    attest any two members who share one.
+    """
+    claim_surname = _surname(claim_name)
+    roster_surname = _surname(roster_name)
+    if not claim_surname or not roster_surname:
+        return False
+    return (
+        claim_surname == roster_surname
+        or claim_surname in surname_match_set(roster_name)
+        or roster_surname in surname_match_set(claim_name)
+    )
