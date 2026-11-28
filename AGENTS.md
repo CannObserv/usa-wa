@@ -73,7 +73,7 @@ Per-package module reference — what each file is for and why it exists:
 
 ## Infrastructure
 
-**Single-VM setup.** Code on `main` is the deployed code, and it lands only by pull request (`.skills/merge_mode` = `pr`, #593): never push `main`. The owner merges; then the prod checkout runs `git pull --ff-only` — [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#landing-a-change-593).
+**Single-VM setup.** Code on `main` is the deployed code, and it lands only by pull request (`.skills/merge_mode` = `pr`, #593): never push `main`. Merge commits, on the owner's OK; then the prod checkout runs `git pull --ff-only` — [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#landing-a-change-593).
 
 Dev server: port `8001` (load the env first; § Common Commands), at `https://usa-wa.exe.xyz:8001/` — the exe.dev proxy forwards 3000–9999.
 

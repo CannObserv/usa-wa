@@ -46,8 +46,8 @@ Two consequences:
   `.skills/merge_mode` (`pr`, #593) and, as `github-actions[bot]`, pushes its row
   to `context/weekly-measurement` and opens or updates one standing PR. It needs
   the repo's *Allow GitHub Actions to create and approve pull requests* setting.
-  To keep the next week's deltas honest, each run merges the open PR's rows in,
-  so that branch can carry merge commits: under linear history it lands by squash.
+  To test it, dispatch *Run workflow* on `main`: *Re-run* replays the old run's
+  commit and render, which pushed straight to `main` on address-validator#426.
 - **Red means the mechanism broke, never that the surface grew.** Budget and seam
   drift are reported as `::warning::` and never fail the job. A failing run means
   the measurement did not happen — most likely the `ANTHROPIC_API_KEY` org secret
@@ -125,18 +125,16 @@ and a push to `main` is a deploy no one reviewed. Agents push a branch and open 
 PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
 `git pull`, takes the owner's explicit OK.
 
-- **The ruleset on `main`** (the owner sets it in the UI, checklist on #593; until
-  then nothing enforces this): require a pull
-  request with 0 approvals, block force pushes, restrict deletions, require linear
-  history. No status check is required, since there is no PR CI: `scripts/pre-ship.sh`
-  is the gate, so the PR head must be the tree it gated.
-- **Linear history: rebase, never merge `main` in.** A branch behind `main` is
-  rebased onto `origin/main` and gated again. How the owner merges, and who may
-  push, is #593's decision: of GitHub's merge methods only a merge commit keeps
-  the branch's SHAs, and linear history refuses it. A push of the head to `main`
-  comes from a bypass actor, whom the ruleset doesn't hold, so check first:
-  `git merge-base --is-ancestor origin/main <head>` exits 0, and
-  `git rev-list --merges origin/main..<head>` prints nothing.
+- **The ruleset on `main`**, the cohort's (CannObserv/address-validator#426), set
+  by the owner (checklist on #593; until then nothing enforces this): target the
+  default branch; restrict deletions, block force pushes, require a pull request
+  with 0 approvals and the `merge` method alone; **no bypass actors**. Agents' `gh`
+  acts as the owner (the `.env` PAT), so an owner bypass would be theirs too.
+- **Merge commits, not fast-forwards.** No GitHub merge method keeps a PR's SHAs
+  but a merge commit, and a ruleset refuses a fast-forward push of a PR's head
+  (GH013, measured on address-validator#426). So `main` is not linear: the merge
+  commit's second parent is the head `scripts/pre-ship.sh` gated (there is no PR
+  CI). Merge pinned to that head: `gh pr merge <n> --merge --match-head-commit <sha>`.
 - **After the merge,** in `/home/exedev/usa-wa`: `git switch main && git pull
   --ff-only`, then [§ Deploy convention](#deploy-convention-units-never-sync-the-venv-issue-30)
   as the change needs. A refused fast-forward means local commits on `main`: stop.
@@ -144,8 +142,8 @@ PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
   `skills/submodule-refresh`, with the repo `.env`'s `GH_TOKEN` (`.skills/doctor.sh`
   warns without one, #576); the cadence job one from `context/weekly-measurement`
   (above); Dependabot its monthly one ([`DEPLOYMENT-HOST.md` § Dependency
-  updates](DEPLOYMENT-HOST.md#dependency-updates-499)). The ruleset targets `main`
-  alone, so those branches stay pushable.
+  updates](DEPLOYMENT-HOST.md#dependency-updates-499)). Someone merges each. The
+  ruleset targets `main` alone, so those branches stay pushable.
 
 ## Deploy convention: units never sync the venv (issue #30)
 

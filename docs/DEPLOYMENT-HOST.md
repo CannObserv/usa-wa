@@ -294,10 +294,9 @@ never the prod checkout (#87):
 
 ```bash
 git fetch origin && gh pr list --author app/dependabot   # its branch name
-# behind main (#504 was 71)? first: gh pr comment <n> --body '@dependabot rebase', wait
-#   for its push, fetch. Never merge main in: a linear main takes no merge commit (#593)
 bash .claude/skills/using-git-worktrees/scripts/worktree-create.sh <branch>
 # in the printed worktree:
+git merge origin/main         # if behind: gate the tree that lands (#504 was 71 behind)
 uv sync --locked && git submodule update --init --recursive
 #   red here = a member's pyproject.toml rewritten without a relock (dependabot-core#15786)
 git diff origin/main -- uv.lock | grep -E '^[ +-](name|version) = '   # every version that moved
@@ -312,9 +311,7 @@ bash scripts/pre-ship.sh      # the PR's only gate
 git push                      # the PR head must be the tree pre-ship gated
 ```
 
-Behind again after your own commits? `git rebase origin/main`, re-gate, `git push
---force-with-lease` (Dependabot stops rebasing a branch others pushed to). Then the
-owner merges it ([`DEPLOYMENT.md` § Landing a change](DEPLOYMENT.md#landing-a-change-593)),
+Then merge it on the owner's OK ([`DEPLOYMENT.md` § Landing a change](DEPLOYMENT.md#landing-a-change-593)),
 and deploy with the `git pull --ff-only` / `uv sync --locked` / restart block in
 [`DEPLOYMENT.md` § Deploy convention](DEPLOYMENT.md#deploy-convention-units-never-sync-the-venv-issue-30).
 
