@@ -40,13 +40,15 @@ needs judgement and stays agent-triggered, prompted by what the rows show.
 Installed and verified by the `curating-context` skill's `install-cadence.sh` —
 re-run that rather than hand-editing the workflow.
 
-Two consequences for anyone working on the VM:
+Two consequences:
 
-- **`main` has a second author.** The job pushes as `github-actions[bot]`, so the
-  prod checkout at `/home/exedev/usa-wa` falls behind `origin/main` roughly
-  weekly. Nothing auto-pulls, and `assert-main-checkout.sh` asserts the branch
-  *name*, not sync with origin — so nothing breaks, but **pull before you push**
-  or a commit made on the VM's `main` hits a non-fast-forward.
+- **Its row reaches `main` by pull request.** The job reads the committed
+  `.skills/merge_mode` (`pr`, #593) and, as `github-actions[bot]`, pushes its row
+  to `context/weekly-measurement` and opens or updates one standing PR. It needs
+  the repo's *Allow GitHub Actions to create and approve pull requests* (on since
+  2026-11-28).
+  To test it, dispatch *Run workflow* on `main`: *Re-run* replays the old run's
+  commit and render, which pushed straight to `main` on address-validator#426.
 - **Red means the mechanism broke, never that the surface grew.** Budget and seam
   drift are reported as `::warning::` and never fail the job. A failing run means
   the measurement did not happen — most likely the `ANTHROPIC_API_KEY` org secret
@@ -55,9 +57,10 @@ Two consequences for anyone working on the VM:
 
 `.gitattributes` carries `.skills/context-metrics.jsonl merge=union` for this
 job: the ledger is append-only, so a scheduled append racing a human commit lands
-on the same last line and cannot auto-merge. The two calibration files it also
-commits have no such driver — avoid landing a `curate context` commit inside the
-Wed 18:11 UTC window.
+on the same last line and cannot auto-merge. The two calibration files carry
+`merge=ours` and `merge=context-counts` (#593's re-render), whose drivers are per
+clone: `install-cadence.sh --check` prints the two `git config` lines to run in
+the main checkout.
 
 ## Failure alerting (#49)
 
@@ -116,6 +119,35 @@ DDL and DML rights are split across roles so a misconfigured DSN can't migrate/d
 - The **test DB** needs only its role + ownership — do **not** run `grants.sql` against it (its schemas don't exist until the suite creates them, so the schema-grant steps would error). Provision with: `psql -c "CREATE ROLE usa_wa_test_owner LOGIN PASSWORD '…'"` then `ALTER DATABASE usa_wa_test OWNER TO usa_wa_test_owner`.
 - The API lifespan logs a startup fingerprint (`current_user` + `current_database`) — role/DB confusion shows up in the first `journalctl` line.
 
+## Landing a change (#593)
+
+`.skills/merge_mode` holds `pr`, so every change reaches `main` by pull request,
+and a push to `main` is a deploy no one reviewed. Agents push a branch and open a
+PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
+`git pull`, takes the owner's explicit OK.
+
+- **The ruleset on `main`**, the cohort's (CannObserv/address-validator#426), set
+  by the owner (checklist on #593; until then nothing enforces this): target the
+  default branch; restrict deletions, block force pushes, require a pull request
+  with 0 approvals and the `merge` method alone; **no bypass actors**. Agents' `gh`
+  acts as the owner (the `.env` PAT), so an owner bypass would be theirs too.
+- **Merge commits, not fast-forwards.** No GitHub merge method keeps a PR's SHAs
+  but a merge commit, and a ruleset allowing only `merge` refuses a fast-forward push of a PR's head
+  (GH013, measured on address-validator#426). So `main` is not linear: the merge
+  commit's second parent is the head `scripts/pre-ship.sh` gated (there is no PR
+  CI). Merge pinned to that head: `gh pr merge <n> --merge --match-head-commit <sha>`.
+  If `main` moved since the gate, merge `origin/main` into the branch and gate
+  again first, so the tree that lands is a tree that was gated.
+- **After the merge,** in `/home/exedev/usa-wa`: `git switch main && git pull
+  --ff-only`, then [§ Deploy convention](#deploy-convention-units-never-sync-the-venv-issue-30)
+  as the change needs. A refused fast-forward means local commits on `main`: stop.
+- **Bots propose too.** The skills refresh hook opens one PR from
+  `skills/submodule-refresh`, with the repo `.env`'s `GH_TOKEN` (`.skills/doctor.sh`
+  warns without one, #576); the cadence job one from `context/weekly-measurement`
+  (above); Dependabot its monthly one ([`DEPLOYMENT-HOST.md` § Dependency
+  updates](DEPLOYMENT-HOST.md#dependency-updates-499)). Someone merges each. The
+  ruleset targets `main` alone, so those branches stay pushable.
+
 ## Deploy convention: units never sync the venv (issue #30)
 
 **Deploy convention: units never sync the venv (issue #30).** Every systemd
@@ -134,7 +166,7 @@ silently apply a dependency change a `git pull` landed in `uv.lock`. (Note:
 deliberate `uv sync --locked` after a pull that touches `uv.lock`:**
 
 ```bash
-git pull
+git pull --ff-only
 uv sync --locked                       # reconcile venv ⇄ uv.lock deliberately
 sudo systemctl restart usa-wa-migrate  # if DB models changed (restart, not start — see note)
 sudo systemctl restart usa-wa

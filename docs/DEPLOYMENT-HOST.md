@@ -311,7 +311,8 @@ bash scripts/pre-ship.sh      # the PR's only gate
 git push                      # the PR head must be the tree pre-ship gated
 ```
 
-Then merge, and deploy with the `git pull` / `uv sync --locked` / restart block in
+Then merge it on the owner's OK ([`DEPLOYMENT.md` § Landing a change](DEPLOYMENT.md#landing-a-change-593)),
+and deploy with the `git pull --ff-only` / `uv sync --locked` / restart block in
 [`DEPLOYMENT.md` § Deploy convention](DEPLOYMENT.md#deploy-convention-units-never-sync-the-venv-issue-30).
 
 ## Secrets on disk (#434)

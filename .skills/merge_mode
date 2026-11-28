@@ -1,0 +1,6 @@
+# Work lands on main through a pull request merged on GitHub with a merge
+# commit (#593): docs/DEPLOYMENT.md § Landing a change. Read from the primary
+# checkout by shipping-work, using-git-worktrees and the skills refresh hook,
+# and from its own checkout by context-cadence.yml (gregoryfoster/skills#342,
+# gregoryfoster/skills#560). One word: pr or direct. Absent: direct.
+pr
