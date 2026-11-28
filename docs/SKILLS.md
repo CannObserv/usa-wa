@@ -7,7 +7,7 @@ Skills are reusable agent instructions. `usa-wa` consumes two upstream catalogs 
 
 Vendoring a new skill is manual — the daily hook bumps the pointer but creates no symlink. [`scripts/tests/test_skill_inventory.py`](../scripts/tests/test_skill_inventory.py) (#422) fails until both links and its row below exist.
 
-The vendor → symlink → discovery layout means the project carries no skill source code of its own (except local overrides) and stays in sync with upstream via submodule updates. The `SessionStart` hook in [`.claude/settings.json`](../.claude/settings.json) runs the vendored [`skills-submodule-update.sh`](../.claude/hooks/skills-submodule-update.sh) to keep both vendors current — once per UTC day, on `main` only, auto-committing the pointer bump. It also (re)installs `.skills/doctor.sh` on **every** session, outside the daily lock. Three further `SessionStart` hooks are registered there: the SocratiCode prefetch reminder, the daily health check ([§ SocratiCode health](#socraticode-health)), and the daily context-manifest drift report (project-local, not vendored — see [`docs/SOCRATICODE.md` § Manifest coverage](SOCRATICODE.md#manifest-coverage--the-drift-that-grows-silently-300)).
+The vendor → symlink → discovery layout means the project carries no skill source code of its own (except local overrides) and stays in sync with upstream via submodule updates. The `SessionStart` hook in [`.claude/settings.json`](../.claude/settings.json) runs the vendored [`skills-submodule-update.sh`](../.claude/hooks/skills-submodule-update.sh) to keep both vendors current — once per UTC day, on `main` only. Under `.skills/merge_mode` `pr` it proposes the pointer bump as one PR from `skills/submodule-refresh` and never pushes `main` ([§ Merge mode](#merge-mode-593)). It also (re)installs `.skills/doctor.sh` on **every** session, outside the daily lock. Three further `SessionStart` hooks are registered there: the SocratiCode prefetch reminder, the daily health check ([§ SocratiCode health](#socraticode-health)), and the daily context-manifest drift report (project-local, not vendored — see [`docs/SOCRATICODE.md` § Manifest coverage](SOCRATICODE.md#manifest-coverage--the-drift-that-grows-silently-300)).
 
 ## `.skills/doctor.sh` — the preflight
 
@@ -26,7 +26,7 @@ Each vendored hook ships a `<hook>.install` manifest carrying a `--timeout`, and
 
 | Hook | Timeout | Why that budget |
 |---|---|---|
-| `skills-submodule-update.sh` | 120s | a `git submodule update --remote` per vendored repo, and since [gregoryfoster/skills#293](https://github.com/gregoryfoster/skills/issues/293) a `git push` sharing it. A kill between the commit and the push leaves `main` ahead of `origin/main` — an unpushed pointer bump is functionally untracked for every consumer but this machine |
+| `skills-submodule-update.sh` | 120s | a `git submodule update --remote` per vendored repo, and since [gregoryfoster/skills#293](https://github.com/gregoryfoster/skills/issues/293) a `git push` sharing it. A kill between the commit and the push leaves `main` ahead of `origin/main` — an unpushed pointer bump is functionally untracked for every consumer but this machine. Under `pr` (#593) the push and `gh pr create` go to `skills/submodule-refresh` instead |
 | `socraticode-health.sh` | 120s | shells out to `mcp-driver.mjs`, which launches the server; it stamps its once-per-UTC-day lock *before* the work, so a kill consumes the day's attempt and reports nothing |
 | `socraticode-reminder.sh` | 5s | one `echo` — no network, no Docker, no submodule |
 
@@ -202,6 +202,12 @@ the doctor. Same shape as #296, which `test_pre_ship_wrapper.py` already carries
 checkout [`AGENTS.md`](../AGENTS.md) § Server Lifecycle *mandates* for feature work is the one that
 arrives missing things, because every mechanism that would have supplied them is keyed to the
 primary checkout.
+
+## Merge mode (#593)
+
+`.skills/merge_mode` holds **`pr`**: work reaches `main` by pull request, never a local merge and push. `shipping-work` opens the PR and stops (its post-merge pass moves the prod checkout once the owner has merged), `using-git-worktrees` skips its merge, the refresh hook proposes its bump as a PR, and the cadence workflow, rendered for `pr`, sends its row to a standing PR. Grammar: one word, blank lines and whole-line `#` comments ignored. Every reader resolves it from the **primary** checkout, so a branch's copy counts only once merged; present but unusable is exit 2, never `direct`.
+
+The refresh hook needs a token for `gh`: the repo `.env`'s `GH_TOKEN`, or gh's stored login. `bash .skills/doctor.sh` warns when neither is there (#576). Pinned by [`scripts/tests/test_merge_mode_knob.py`](../scripts/tests/test_merge_mode_knob.py). Merging and the ruleset: [`DEPLOYMENT.md` § Landing a change](DEPLOYMENT.md#landing-a-change-593).
 
 ## Worktree venv isolation
 

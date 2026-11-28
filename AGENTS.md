@@ -73,9 +73,9 @@ Per-package module reference — what each file is for and why it exists:
 
 ## Infrastructure
 
-**Single-VM setup.** Code committed to main is the deployed code.
+**Single-VM setup.** Code on `main` is the deployed code, and it lands only by pull request (`.skills/merge_mode` = `pr`, #593): never push `main`. The owner merges; then the prod checkout runs `git pull --ff-only` — [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#landing-a-change-593).
 
-`8001` = `8000 + 1`. The exe.dev proxy transparently forwards ports 3000–9999; the dev server is reachable at `https://usa-wa.exe.xyz:8001/`.
+Dev server: port `8001` (load the env first; § Common Commands), at `https://usa-wa.exe.xyz:8001/` — the exe.dev proxy forwards 3000–9999.
 
 Service table, `OnFailure=` alerting chain (#49), owner/app/test DB role split (#22): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Two rules from there that bind on every task: migrations need the **owner** role (`DATABASE_URL_OWNER`) and everything else runs as the app role (`DATABASE_URL`); `USA_WA_ALERT_EMAIL` must be set or alerting fails closed.
 
@@ -101,9 +101,6 @@ sudo systemctl restart usa-wa
 ```
 
 Unit files are installed as root-owned **copies**, so `sudo cp deploy/<unit> /etc/systemd/system/` before `daemon-reload` — reload alone re-reads the stale copy and deploys nothing. Per-unit restart table, `uv sync --locked` rationale, `verify-units.sh` pre-commit gate (#51): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
-
-**Dev server workflow.** Run on port `8001` so the live service stays up, loading the env
-first — both commands are in § Common Commands below.
 
 **After finishing work.** Always restart the systemd service to pick up changes merged to main:
 `sudo systemctl restart usa-wa`.

@@ -42,11 +42,12 @@ re-run that rather than hand-editing the workflow.
 
 Two consequences for anyone working on the VM:
 
-- **`main` has a second author.** The job pushes as `github-actions[bot]`, so the
-  prod checkout at `/home/exedev/usa-wa` falls behind `origin/main` roughly
-  weekly. Nothing auto-pulls, and `assert-main-checkout.sh` asserts the branch
-  *name*, not sync with origin — so nothing breaks, but **pull before you push**
-  or a commit made on the VM's `main` hits a non-fast-forward.
+- **Its row reaches `main` by pull request.** The job reads the committed
+  `.skills/merge_mode` (`pr`, #593) and, as `github-actions[bot]`, pushes its row
+  to `context/weekly-measurement` and opens or updates one standing PR. It needs
+  the repo's *Allow GitHub Actions to create and approve pull requests* setting.
+  To keep the next week's deltas honest, each run merges the open PR's rows in,
+  so that branch carries merge commits: under linear history it lands by squash.
 - **Red means the mechanism broke, never that the surface grew.** Budget and seam
   drift are reported as `::warning::` and never fail the job. A failing run means
   the measurement did not happen — most likely the `ANTHROPIC_API_KEY` org secret
@@ -55,9 +56,10 @@ Two consequences for anyone working on the VM:
 
 `.gitattributes` carries `.skills/context-metrics.jsonl merge=union` for this
 job: the ledger is append-only, so a scheduled append racing a human commit lands
-on the same last line and cannot auto-merge. The two calibration files it also
-commits have no such driver — avoid landing a `curate context` commit inside the
-Wed 18:11 UTC window.
+on the same last line and cannot auto-merge. The two calibration files carry
+`merge=ours` and `merge=context-counts` (#593's re-render), whose drivers are per
+clone: `install-cadence.sh --check` prints the two `git config` lines to run in
+the main checkout.
 
 ## Failure alerting (#49)
 
@@ -115,6 +117,31 @@ DDL and DML rights are split across roles so a misconfigured DSN can't migrate/d
 - Provision prod once as superuser: `psql -d usa_wa -v reassign_from=usa_wa -f scripts/grants.sql` (then per-role `ALTER ROLE … PASSWORD` out-of-band; passwords are never committed).
 - The **test DB** needs only its role + ownership — do **not** run `grants.sql` against it (its schemas don't exist until the suite creates them, so the schema-grant steps would error). Provision with: `psql -c "CREATE ROLE usa_wa_test_owner LOGIN PASSWORD '…'"` then `ALTER DATABASE usa_wa_test OWNER TO usa_wa_test_owner`.
 - The API lifespan logs a startup fingerprint (`current_user` + `current_database`) — role/DB confusion shows up in the first `journalctl` line.
+
+## Landing a change (#593)
+
+`.skills/merge_mode` holds `pr`, so every change reaches `main` by pull request,
+and a push to `main` is a deploy no one reviewed. Agents push a branch and open a
+PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
+`git pull`, takes the owner's explicit OK.
+
+- **The ruleset on `main`** (owner, in the UI; checklist on #593): require a pull
+  request with 0 approvals, block force pushes, restrict deletions, require linear
+  history. No status check is required, since there is no PR CI: `scripts/pre-ship.sh`
+  is the gate, so the PR head must be the tree it gated.
+- **Linear history: rebase, never merge `main` in.** A branch behind `main` is
+  rebased onto `origin/main` and gated again. How the owner merges, and who may
+  push, is #593's decision; GitHub's own merge methods keep no SHA but a merge
+  commit's.
+- **After the merge,** in `/home/exedev/usa-wa`: `git switch main && git pull
+  --ff-only`, then [§ Deploy convention](#deploy-convention-units-never-sync-the-venv-issue-30)
+  as the change needs. A refused fast-forward means local commits on `main`: stop.
+- **Bots propose too.** The skills refresh hook opens one PR from
+  `skills/submodule-refresh`, with the repo `.env`'s `GH_TOKEN` (`.skills/doctor.sh`
+  warns without one, #576); the cadence job one from `context/weekly-measurement`
+  (above); Dependabot its monthly one ([`DEPLOYMENT-HOST.md` § Dependency
+  updates](DEPLOYMENT-HOST.md#dependency-updates-499)). The ruleset targets `main`
+  alone, so those branches stay pushable.
 
 ## Deploy convention: units never sync the venv (issue #30)
 
