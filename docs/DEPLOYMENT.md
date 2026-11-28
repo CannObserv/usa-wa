@@ -135,6 +135,8 @@ PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
   (GH013, measured on address-validator#426). So `main` is not linear: the merge
   commit's second parent is the head `scripts/pre-ship.sh` gated (there is no PR
   CI). Merge pinned to that head: `gh pr merge <n> --merge --match-head-commit <sha>`.
+  If `main` moved since the gate, merge `origin/main` into the branch and gate
+  again first, so the tree that lands is a tree that was gated.
 - **After the merge,** in `/home/exedev/usa-wa`: `git switch main && git pull
   --ff-only`, then [§ Deploy convention](#deploy-convention-units-never-sync-the-venv-issue-30)
   as the change needs. A refused fast-forward means local commits on `main`: stop.
