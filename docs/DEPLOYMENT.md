@@ -40,14 +40,14 @@ needs judgement and stays agent-triggered, prompted by what the rows show.
 Installed and verified by the `curating-context` skill's `install-cadence.sh` —
 re-run that rather than hand-editing the workflow.
 
-Two consequences for anyone working on the VM:
+Two consequences:
 
 - **Its row reaches `main` by pull request.** The job reads the committed
   `.skills/merge_mode` (`pr`, #593) and, as `github-actions[bot]`, pushes its row
   to `context/weekly-measurement` and opens or updates one standing PR. It needs
   the repo's *Allow GitHub Actions to create and approve pull requests* setting.
   To keep the next week's deltas honest, each run merges the open PR's rows in,
-  so that branch carries merge commits: under linear history it lands by squash.
+  so that branch can carry merge commits: under linear history it lands by squash.
 - **Red means the mechanism broke, never that the surface grew.** Budget and seam
   drift are reported as `::warning::` and never fail the job. A failing run means
   the measurement did not happen — most likely the `ANTHROPIC_API_KEY` org secret
