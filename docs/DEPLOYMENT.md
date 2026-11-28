@@ -131,7 +131,7 @@ PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
   with 0 approvals and the `merge` method alone; **no bypass actors**. Agents' `gh`
   acts as the owner (the `.env` PAT), so an owner bypass would be theirs too.
 - **Merge commits, not fast-forwards.** No GitHub merge method keeps a PR's SHAs
-  but a merge commit, and a ruleset refuses a fast-forward push of a PR's head
+  but a merge commit, and a ruleset allowing only `merge` refuses a fast-forward push of a PR's head
   (GH013, measured on address-validator#426). So `main` is not linear: the merge
   commit's second parent is the head `scripts/pre-ship.sh` gated (there is no PR
   CI). Merge pinned to that head: `gh pr merge <n> --merge --match-head-commit <sha>`.
