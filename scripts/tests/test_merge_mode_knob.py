@@ -4,8 +4,8 @@
 the skills refresh hook and ``install-cadence.sh`` that work lands on ``main``
 through a pull request merged on GitHub (gregoryfoster/skills#342, #560).
 **Absent reads as ``direct``**, which silently restores local merges into the
-main checkout (a deploy) and direct pushes to ``main``, both of which the
-ruleset on ``main`` refuses. **Present but unusable is exit 2**: no ship, no
+main checkout (a deploy) and direct pushes to ``main``, which the ruleset on
+``main`` refuses. **Present but unusable is exit 2**: no ship, no
 refresh. Neither shows as an error until a ship goes wrong, so this test is the
 notice.
 
