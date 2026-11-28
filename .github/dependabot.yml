@@ -13,12 +13,22 @@
 # no previous version and discards the whole group, green and silent
 # (dependabot-core#16431; #499's first run, on sqlalchemy[asyncio]).
 #
-# github-actions is out: the only workflow is context-cadence.yml, which
-# install-cadence.sh regenerates, reverting any bump made in it.
+# github-actions too (#593 CR 14), monthly like uv: it was out while a
+# re-render of context-cadence.yml wrote the template's checkout pin over the
+# installed one, and since #373 install-cadence.sh keeps an installed SHA pin
+# verbatim. Its PR moves a workflow only, so it lands as any PR does and needs
+# no deploy step.
 # Guarded by scripts/tests/test_dependabot.py: a mistyped config stops
 # producing PRs without erroring anywhere a person looks.
 version: 2
 updates:
+  - package-ecosystem: "github-actions"
+    directory: "/" # scans .github/workflows/; "/.github/workflows" opens nothing
+    schedule:
+      interval: "monthly" # a block without one is rejected silently
+    commit-message:
+      prefix: "chore"
+
   - package-ecosystem: "uv"
     directory: "/" # the workspace root: one uv.lock for every member
     schedule:

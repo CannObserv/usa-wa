@@ -315,6 +315,13 @@ Then merge it on the owner's OK ([`DEPLOYMENT.md` § Landing a change](DEPLOYMEN
 and deploy with the `git pull --ff-only` / `uv sync --locked` / restart block in
 [`DEPLOYMENT.md` § Deploy convention](DEPLOYMENT.md#deploy-convention-units-never-sync-the-venv-issue-30).
 
+**The month's `github-actions` PR (#593 CR 14)** moves a `uses:` SHA pin and its
+`# vX.Y.Z` comment in `.github/workflows/`. Gate it the same way, minus the lock
+steps (`scripts/tests/test_dependabot.py` holds every action to that pin form), and
+merge it the same way. The workflow runs on GitHub, so after the prod
+`git pull --ff-only` nothing restarts. A re-render of `context-cadence.yml` keeps the
+bumped pin (#373) rather than writing the template's back.
+
 ## Secrets on disk (#434)
 
 `/etc/usa-wa/.env` is `0640 root` and **is not backed up** — keep its copy in the password
