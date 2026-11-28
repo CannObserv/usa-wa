@@ -94,7 +94,7 @@ and five tests fail until it does — [`docs/SKILLS.md`](docs/SKILLS.md#worktree
 **Units never sync the venv (issue #30).** Every entrypoint runs `uv run --frozen --no-sync`, so unit start cannot apply a dependency change a `git pull` landed in `uv.lock`. Dependency changes land only via a deliberate sync:
 
 ```bash
-git pull
+git pull --ff-only
 uv sync --locked                       # reconcile venv ⇄ uv.lock deliberately
 sudo systemctl restart usa-wa-migrate  # if DB models changed (restart, not start — § Common Commands)
 sudo systemctl restart usa-wa

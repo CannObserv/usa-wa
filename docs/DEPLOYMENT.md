@@ -161,7 +161,7 @@ silently apply a dependency change a `git pull` landed in `uv.lock`. (Note:
 deliberate `uv sync --locked` after a pull that touches `uv.lock`:**
 
 ```bash
-git pull
+git pull --ff-only
 uv sync --locked                       # reconcile venv ⇄ uv.lock deliberately
 sudo systemctl restart usa-wa-migrate  # if DB models changed (restart, not start — see note)
 sudo systemctl restart usa-wa
