@@ -1469,3 +1469,127 @@ def test_a_never_seated_senators_term_is_four_years():
         owned_kinds={"chamber-senate", "party"},
     )
     assert [(s.kind, s.discriminator) for s in out] == [("party", "democratic")]
+
+
+# usa-wa#617 — an event takes effect from its date, not from the nightly after it is entered.
+# An ending's date is the last day served (``valid_to`` is inclusive), so it is due the day
+# after it; a seating's date is the first day served, so it is due on it. A pending event
+# applies nothing and reports nothing, so the span stays as the wire built it: open and active.
+
+AS_OF = date(2026, 11, 29)
+
+
+def _jacobsen():
+    return _span(
+        "31528", "chamber-house", "ld-25-position-2", start="2021-22", frm=date(2021, 1, 11)
+    )
+
+
+def _vacate_ld25(as_of):
+    vacate = SuccessionEvent(
+        "31528", "vacated", date(2027, 1, 10), "chamber-house", "ld-25-position-2"
+    )
+    return apply_operator_events(
+        [_jacobsen()],
+        [vacate],
+        current_biennium=CURRENT,
+        owned_kinds={"chamber-house"},
+        as_of=as_of,
+    )
+
+
+def test_a_future_vacated_leaves_the_seat_open_and_active():
+    """#617: Jacobsen lost the 2026 general; her seat ends 2027-01-10. Entered in
+    November, the vacate un-seated her from the next nightly (House 97/98)."""
+    assert _vacate_ld25(AS_OF) == [_jacobsen()]
+
+
+def test_an_ending_is_still_pending_on_its_own_date():
+    """Her last day is the 10th: she serves through it, and the 01-10 nightly must not
+    read her seat vacant. The wire closes a term the same way, on the next term's first day."""
+    assert _vacate_ld25(date(2027, 1, 10)) == [_jacobsen()]
+
+
+def test_a_vacated_closes_the_seat_once_its_date_has_passed():
+    [span] = _vacate_ld25(date(2027, 1, 11))
+    assert (span.valid_to, span.is_active, span.end_basis) == (date(2027, 1, 10), False, "dated")
+
+
+def test_a_future_departure_is_neither_applied_nor_a_miss(caplog):
+    """#617: a pending ``departed`` closes nothing, reaches no family tally, and logs no
+    miss: it is not an event that failed to find its span, only one whose day has not come."""
+    spans = [_span("29091", "chamber-senate", "5"), _span("29091", "party", "democratic")]
+    death = SuccessionEvent("29091", "departed", date(2026, 12, 5))
+    applied: set = set()
+    with caplog.at_level("DEBUG"):
+        alone = apply_operator_events(
+            spans,
+            [death],
+            current_biennium=CURRENT,
+            owned_kinds={"party", "chamber-senate"},
+            as_of=AS_OF,
+        )
+        in_family = apply_operator_events(
+            spans,
+            [death],
+            current_biennium=CURRENT,
+            owned_kinds={"party", "chamber-senate"},
+            applied_departures=applied,
+            as_of=AS_OF,
+        )
+        log_departure_misses([death], applied=applied, spans=in_family, as_of=AS_OF)
+    assert _by_key(alone) == _by_key(in_family) == _by_key(spans)
+    assert applied == set()
+    assert not [m for m in caplog.messages if m.startswith("operator_departed")]
+
+
+def test_a_departure_applies_the_day_after_its_date():
+    spans = [_span("29091", "chamber-senate", "5")]
+    death = SuccessionEvent("29091", "departed", date(2026, 12, 5))
+    [span] = apply_operator_events(
+        spans,
+        [death],
+        current_biennium=CURRENT,
+        owned_kinds={"chamber-senate"},
+        as_of=date(2026, 12, 6),
+    )
+    assert (span.valid_to, span.is_active) == (date(2026, 12, 5), False)
+
+
+def _seat_appointee(spans, as_of):
+    seating = SuccessionEvent("40000", "seated", date(2026, 12, 14), "chamber-senate", "5")
+    return apply_operator_events(
+        spans, [seating], current_biennium=CURRENT, owned_kinds={"chamber-senate"}, as_of=as_of
+    )
+
+
+def test_a_future_seating_mints_no_span_until_its_date():
+    """#617, the mirror case: an appointment announced ahead would otherwise publish an
+    open, active seat for someone not yet sworn in."""
+    assert _seat_appointee([], AS_OF) == []
+    [span] = _seat_appointee([], date(2026, 12, 14))
+    assert (span.valid_from, span.valid_to, span.is_active) == (date(2026, 12, 14), None, True)
+
+
+def test_a_future_seating_leaves_a_built_spans_start_alone():
+    """#617: re-dating an active span to a start after as-of would publish a member serving
+    before they began. The wire's start stands until the seating's day; then it is dated."""
+    built = _span("40000", "chamber-senate", "5")
+    assert _seat_appointee([built], AS_OF) == [built]
+    [span] = _seat_appointee([built], date(2026, 12, 14))
+    assert (span.valid_from, span.start_basis) == (date(2026, 12, 14), "dated")
+
+
+def test_a_never_seated_attestation_is_never_deferred():
+    """#617 leaves ``never_seated`` alone: it removes a listing the member never served,
+    dated at that term's first day, which a pinned or rehearsal build may reach early."""
+    listing = _span("9", "chamber-house", "ld-1-position-1")
+    never = SuccessionEvent("9", "never_seated", date(2025, 1, 1))
+    out = apply_operator_events(
+        [listing],
+        [never],
+        current_biennium=CURRENT,
+        owned_kinds={"chamber-house"},
+        as_of=date(2024, 12, 1),
+    )
+    assert out == []
