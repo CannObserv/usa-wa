@@ -42,6 +42,8 @@ REPO = Path(__file__).resolve().parents[2]
 CONFIG = REPO / ".github" / "dependabot.yml"
 AGENTS = REPO / "AGENTS.md"
 CADENCE = REPO / ".github" / "workflows" / "context-cadence.yml"
+PATCHING_KNOB = REPO / ".skills" / "patching-hosts"
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 EXTRAS = re.compile(r"^\s*[A-Za-z0-9][A-Za-z0-9._-]*\s*\[")
 
 
@@ -125,6 +127,23 @@ def test_it_reads_the_workspace_root_lock():
 def test_it_runs_weekly():
     """Weekly since 2026-11-29 (owner, #593), with the patching round."""
     assert _block("uv")["schedule"]["interval"] == "weekly"
+
+
+def _first_window_day() -> int:
+    """The earliest weekday among the patching knob's ``window <Day> ...`` lines."""
+    days = re.findall(r"^window ([A-Z][a-z]{2}) ", PATCHING_KNOB.read_text(), re.MULTILINE)
+    assert days, "the patching knob has no weekday window - the scan broke"
+    return min(WEEKDAYS.index(next(w for w in WEEKDAYS if w.startswith(d.lower()))) for d in days)
+
+
+@pytest.mark.parametrize("ecosystem", ECOSYSTEMS)
+def test_the_weeks_pr_opens_before_the_weeks_window(ecosystem: str):
+    """Each week's PR lands in that week's patching window (#593 CR 19), so its day is
+    declared, not left to Dependabot's Monday default, and falls before the knob's
+    first window day."""
+    day = _block(ecosystem)["schedule"].get("day")
+    assert day in WEEKDAYS, f"declare the {ecosystem} block's schedule day"
+    assert WEEKDAYS.index(day) < _first_window_day(), day
 
 
 def test_one_group_covers_every_dependency():
