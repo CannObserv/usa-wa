@@ -85,6 +85,12 @@ biennium's end (owner, #360: an election is an earliest start, never a seating).
 An event-dated edge wins; a contradiction is counted. An election after a
 departure in the same annotation is that departure's reason, not a start
 (`roster_pdf.succession.start_clause`, shared with the projector's keying).
+A start window holding days of two terms — "January 1983" opens in 1981-82's
+pre-term days (#598) — is matched against both, and exactly one span must answer
+(#607): two, a #517 split return holding the earlier term on the seat, is
+`ambiguous` and left alone. Each is counted `straddling` in `registry_coverage`'s
+`annotation_windows` and logged (`annotation_window_straddles_term_start`); none in
+the corpus when measured (2026-11-29).
 
 It runs in `assignment_rows`, over the **union** of both families — one seat's
 two holders routinely come from different families — and moves boundaries only:
@@ -95,7 +101,9 @@ succession. Principals only. The refusals, counted in `seat_overlaps_unclipped`:
 **neither dated**, **both dated** (the #358 shape), **merged return** (the
 successor nested in a predecessor row that is two tenures, #267; no live residue since
 #517, where a roster return opens its own span), **crosses a
-biennium** (the roster lists the successor before the predecessor's exit), and
+biennium** (the roster lists the successor before the predecessor's exit; the
+bound is the successor's term, from the earlier of its start and the span's own
+dated start, so a handoff in the pre-term January days clips, #608), and
 **multi-holder period**.
 
 **The member axis (#282)** runs first: a member's dated seating into a new seat
