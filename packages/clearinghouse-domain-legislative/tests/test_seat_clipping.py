@@ -952,3 +952,56 @@ def test_a_clip_inside_the_term_but_past_its_calendar_years_still_applies():
     )
     out = _by_member(clip_seat_counterparts([pred, succ]))
     assert out["succ"].valid_from == date(2027, 1, 5)
+
+
+class _Terms2027:
+    """2025-26 runs 2025-01-13 → 2027-01-10; 2027-28 opens 2027-01-11 (#598)."""
+
+    def start(self, label):
+        return {"2025-26": date(2025, 1, 13), "2027-28": date(2027, 1, 11)}[label]
+
+    def end(self, label):
+        return {"2025-26": date(2027, 1, 10), "2027-28": date(2029, 1, 7)}[label]
+
+    def biennium_on(self, day):
+        return "2025-26" if day < date(2027, 1, 11) else "2027-28"
+
+
+def test_a_pre_term_exit_clips_a_successor_dated_before_its_term():
+    """#608: "Appointed January 2027" dates the 2027-28 span from 2027-01-01, in the
+    January days before its term opens — the overlay's own reading (#282). The
+    predecessor's dated exit on 2027-01-05 lies in those days, inside the successor's
+    window, so the handoff is there. The bound is the earlier of the term's start and
+    the span's own: a start the window already dated before the term is no reason to
+    refuse a clip that only raises it, and the key stays 2027-28."""
+    terms = _Terms2027()
+    pred = replace(
+        _span(
+            "pred",
+            start="2025-26",
+            end="2025-26",
+            frm=date(2025, 1, 13),
+            to=date(2027, 1, 5),
+            start_basis="observed",
+            end_basis="dated",
+        ),
+        terms=terms,
+    )
+    succ = replace(
+        _span(
+            "succ",
+            start="2027-28",
+            end="2027-28",
+            frm=date(2027, 1, 1),
+            to=date(2029, 1, 7),
+            start_basis="dated",
+            end_basis="observed",
+        ),
+        terms=terms,
+        start_window_end=date(2027, 1, 31),
+    )
+    result = clip_seat_counterparts([pred, succ])
+    assert result.unclipped == ()
+    out = _by_member(result)
+    assert (out["succ"].start_biennium, out["succ"].valid_from) == ("2027-28", date(2027, 1, 5))
+    assert out["pred"].valid_to == date(2027, 1, 5)
