@@ -182,7 +182,7 @@ docs/SOCRATICODE.md :: The graph and background work (#299)
 # issue like every sibling there; the back-references name DEPLOYMENT.md § Deploy
 # convention, which stayed, and the provenance line follows the disk-GC one.
 docs/DEPLOYMENT-HOST.md :: Dependency updates (#499)
-docs/DEPLOYMENT-HOST.md :: The monthly Dependabot recipe came here from [`DEPLOYMENT.md`](DEPLOYMENT.md) (#526).
+docs/DEPLOYMENT-HOST.md :: The Dependabot recipe came here from [`DEPLOYMENT.md`](DEPLOYMENT.md) (#526).
 docs/DEPLOYMENT-HOST.md :: [`DEPLOYMENT.md` § Deploy convention](DEPLOYMENT.md#deploy-convention-units-never-sync-the-venv-issue-30)
 docs/MODULES-DEPLOYMENT.md :: .github/              — one GitHub Actions workflow, the weekly context cadence.
 # Source that names DEPLOYMENT.md: swept once #526 moved body lines out of it. Each

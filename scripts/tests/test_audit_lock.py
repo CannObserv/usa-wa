@@ -2,7 +2,7 @@
 
 ``scripts/audit-lock.sh`` runs ``uv audit --frozen`` against ``uv.lock``;
 ``scripts/pre-ship.sh`` runs it before handing off to the gate. The update
-mechanism itself is Dependabot, monthly and grouped (``.github/dependabot.yml``):
+mechanism itself is Dependabot, weekly and grouped (``.github/dependabot.yml``):
 this report is what shows a disclosure between its runs.
 
 **Report-only is the contract.** A gate that failed on a finding would block
@@ -100,7 +100,7 @@ def test_the_warning_names_the_remedy_that_moves_a_transitive_package(tmp_path):
     (starlette, urllib3, mako, virtualenv). It still moves transitive ones as a
     side effect (#526: 22 moved against 12 named), just never for an advisory,
     so the warning says "targets", not "moves" (#530). It names
-    ``uv lock --upgrade-package`` and never promises the monthly PR carries it."""
+    ``uv lock --upgrade-package`` and never promises the weekly PR carries it."""
     result, _ = _run(tmp_path, 1, "- PYSEC-2026-4175: urllib3\n")
     assert "uv lock --upgrade-package <name>" in result.stderr
     assert "targets direct dependencies only" in result.stderr
