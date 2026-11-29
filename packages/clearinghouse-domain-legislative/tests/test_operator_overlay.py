@@ -1673,8 +1673,8 @@ def test_a_future_seating_leaves_a_built_spans_start_alone():
 
 
 def test_a_never_seated_attestation_is_never_deferred():
-    """#617 leaves ``never_seated`` alone: it removes a listing the member never served,
-    dated at that term's first day, which a pinned or rehearsal build may reach early."""
+    """#617 leaves ``never_seated`` alone: it removes a listing the member never served
+    rather than moving a boundary, so it applies whatever day the build stands on."""
     listing = _span("9", "chamber-house", "ld-1-position-1")
     never = SuccessionEvent("9", "never_seated", date(2025, 1, 1))
     out = apply_operator_events(
