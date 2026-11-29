@@ -254,7 +254,8 @@ build, so the wire can never win back a corrected span.
 the later of today and a pin's term start). The date is inclusive: a `departed`/`vacated` date
 is the last day served, so it applies from the build after it; a `seated` date is the first, so
 from the build on it. Until then the event is pending: the span stays as the wire built it, so `is_active` keeps
-meaning *open*, never *closed with an end still ahead*.
+meaning *open*. A span with an end still ahead never reads active; the member-elect spans (#600)
+are the one closed-ahead shape, inactive throughout.
 
 ### `committee_succession_events` — link-shaped
 
