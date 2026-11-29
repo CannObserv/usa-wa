@@ -19,6 +19,17 @@ facts as precise sub-biennium boundaries the wire can't supply:
   mint a bogus current-biennium seat for a departed member (#119); the build covers every
   biennium, so their span is built and the event matches it instead).
 
+**An event takes effect from its date, not from the build after it is entered** (usa-wa#617).
+Each call passes ``as_of``, the day the build stands on, and an event not yet due
+(:func:`is_due`) is set aside whole: the span stays as the wire built it, open and active, and
+the event lands on the first build that reaches its day. An ending's date is the member's
+last day (``valid_to`` is inclusive), so ``departed``/``vacated`` fall due the day *after*
+it, as a term the wire closes does; a ``seated`` falls due *on* its date, whether it would
+re-date a built span or synthesize one. A pending event is no miss, no applied departure and
+no stale exemption. Closing early would break ``open ⇔ valid_to null ⇔ is_active``; applying
+a seating early would publish an active tenure that has not begun. ``never_seated`` is never
+deferred: it removes a listing, and its date is a term's first day.
+
 Each builder passes ``owned_kinds`` — the span ``kind``\\s it produces — so an event for a
 seat another builder owns is ignored here (a ``seated chamber-house`` event is the House
 builder's, not the sponsor builder's). ``departed`` only ever touches the spans in this
@@ -107,6 +118,26 @@ def from_rows(rows: Iterable[object]) -> list[SuccessionEvent]:
     ]
 
 
+def is_due(event: SuccessionEvent, as_of: date) -> bool:
+    """The event takes effect in a build standing on ``as_of`` (usa-wa#617).
+
+    ``departed``/``vacated`` date the member's last day, so they fall due the day after
+    it; ``seated`` dates the first day, so it falls due on it. ``never_seated`` is always
+    due: it removes a listing rather than moving a boundary."""
+    if event.kind in (KIND_DEPARTED, KIND_VACATED):
+        return event.effective_date < as_of
+    if event.kind == KIND_SEATED:
+        return event.effective_date <= as_of
+    return True
+
+
+def due_events(events: Iterable[SuccessionEvent], as_of: date) -> list[SuccessionEvent]:
+    """``events`` less those not yet due on ``as_of`` (:func:`is_due`, usa-wa#617). A
+    builder filters with this before ANY read of the events (the stale exemption, the chamber
+    moves), not only before the overlay, so a pending event moves nothing anywhere."""
+    return [e for e in events if is_due(e, as_of)]
+
+
 def latest_event_biennium_by_member(
     events: Iterable[SuccessionEvent], *, terms: TermCalendar = CALENDAR_YEAR
 ) -> dict[str, str]:
@@ -114,7 +145,11 @@ def latest_event_biennium_by_member(
     maximum ``effective_date``, #598). A member with events in two biennia resolves to the
     later one — the last boundary the operator asserts for them. Build this **once** per span
     rebuild; the map is biennium-invariant, so :func:`stale_exempt_members` takes it (not
-    ``events``) to avoid recomputing it per biennium."""
+    ``events``) to avoid recomputing it per biennium.
+
+    Pass the :func:`due_events` (usa-wa#617): the exemption exists so the overlay finds a
+    span to date, and a pending event dates nothing this build. Counted, a future event
+    would stretch a member's exemption to its biennium and keep a post-event ghost (#145)."""
     out: dict[str, str] = {}
     for e in events:
         # A ``never_seated`` counts too, deliberately (#598 § 1.5): its exemption keeps the
@@ -282,6 +317,7 @@ def apply_operator_events(
     events: Iterable[SuccessionEvent],
     *,
     current_biennium: str,
+    as_of: date,
     owned_kinds: Iterable[str],
     movers_by_biennium: dict[str, set[str]] | None = None,
     context_spans: Iterable[TenureSpan] = (),
@@ -327,13 +363,17 @@ def apply_operator_events(
     holds nothing for the member — the House one, for a senator — misses an event a sibling
     applied. Passed a set, the overlay adds each ``departed`` it acted on and logs its own miss
     at DEBUG; the caller reports the family's misses once with :func:`log_departure_misses`.
-    Omitted, the overlay is the whole family and reports its own misses."""
+    Omitted, the overlay is the whole family and reports its own misses.
+
+    ``as_of`` (usa-wa#617) is the day the build stands on: an event not yet due on it
+    (:func:`is_due`) is dropped before anything reads it, so it closes, opens, re-dates,
+    tallies and logs nothing."""
     owned = set(owned_kinds)
     movers = movers_by_biennium or {}
     context = list(context_spans)
     # Never-seated attestations apply FIRST (#598 spec § 1.5): a term the member never served
     # is not a return a later ``departed`` may split at, nor a tenure a seating may date.
-    events = list(events)  # read twice: the never-seated pass, then the rest
+    events = due_events(events, as_of)  # read twice: the never-seated pass, then the rest
     result = _remove_never_seated(list(spans), events, terms, applied_never_seated)
     events = [e for e in events if e.kind != KIND_NEVER_SEATED]
     # Seat-scoped events apply BEFORE person-scoped ones (usa-wa#267). ``departed`` splits a
@@ -534,6 +574,7 @@ def log_departure_misses(
     *,
     applied: set[SuccessionEvent],
     spans: Iterable[TenureSpan],
+    as_of: date,
 ) -> None:
     """Report each ``departed`` in ``events`` that no overlay of a family applied — once,
     classified against the family's ``spans`` (usa-wa#466).
@@ -542,9 +583,10 @@ def log_departure_misses(
     senator's departure is a miss in the House builder and a member with no committee seat at
     the date is one in the committee builder, which buried the family's real misses (191 lines
     for 110 departures, 88 of them structural). Other kinds are each one builder's, scoped by
-    ``owned_kinds``, so their reports stay with the overlay."""
+    ``owned_kinds``, so their reports stay with the overlay. A departure not yet due on
+    ``as_of`` is no miss (usa-wa#617): no overlay was meant to apply it."""
     family = list(spans)
-    for event in events:
+    for event in due_events(events, as_of):
         if event.kind == KIND_DEPARTED and event not in applied:
             _log_departure_miss(family, event)
 

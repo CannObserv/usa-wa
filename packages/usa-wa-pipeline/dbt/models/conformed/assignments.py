@@ -12,6 +12,7 @@ from usa_wa_pipeline.conformed.memberships import unmatched_memberships
 from usa_wa_pipeline.conformed.spans import (
     ASSIGNMENT_SCHEMA,
     SpanInputs,
+    as_of_date,
     assignment_rows,
     build_families,
     current_biennium,
@@ -41,6 +42,8 @@ def model(dbt, session):
         ),
         # USA_WA_BIENNIUM pins a scoped rebuild; shared with both probes
         current_biennium=current_biennium(),
+        # the day an operator event must reach to apply, from the same pin (#617)
+        as_of=as_of_date(),
         never_seated_stale=never_seated_stale,
     )
     # An inert substitute entry is a stale adjudication (#501 D5): its span

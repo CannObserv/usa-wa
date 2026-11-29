@@ -13,6 +13,8 @@ from clearinghouse_domain_legislative.operator_overlay import (
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 
 CURRENT = "2025-26"
+#: Every event due (usa-wa#617): the cases below are about what an event does, not when.
+ALL_DUE = date.max
 
 
 def _span(member, kind, disc, *, start="2025-26", frm=date(2025, 1, 1), to=None, active=True):
@@ -43,7 +45,11 @@ def test_departed_closes_all_member_open_spans():
 
     out = _by_key(
         apply_operator_events(
-            spans, events, current_biennium=CURRENT, owned_kinds={"party", "chamber-senate"}
+            spans,
+            events,
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            owned_kinds={"party", "chamber-senate"},
         )
     )
     assert out[("29091", "chamber-senate", "5")].valid_to == date(2025, 4, 19)
@@ -59,7 +65,11 @@ def test_seated_sets_start_on_existing_span():
         SuccessionEvent("35410", "seated", date(2025, 6, 3), "chamber-senate", "5"),
     ]
     out = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-senate", "party"}
+        spans,
+        events,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        owned_kinds={"chamber-senate", "party"},
     )
     assert out[0].valid_from == date(2025, 6, 3)
     assert out[0].is_active is True
@@ -74,7 +84,7 @@ def test_vacated_closes_named_seat_only():
         SuccessionEvent("35410", "vacated", date(2025, 6, 3), "chamber-house", "ld-5-position-1"),
     ]
     out = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-house"}
+        spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-house"}
     )
     assert out[0].valid_to == date(2025, 6, 3)
     assert out[0].is_active is False
@@ -84,7 +94,7 @@ def test_seated_synthesizes_when_no_wire_span():
     """An appointee the wire hasn't caught up on yet → the overlay mints their open seat span."""
     events = [SuccessionEvent("99999", "seated", date(2025, 6, 3), "chamber-senate", "5")]
     out = apply_operator_events(
-        [], events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate"}
     )
     assert len(out) == 1
     assert out[0].member_id == "99999"
@@ -102,7 +112,9 @@ def test_seated_out_of_current_biennium_does_not_synthesize():
     events = [
         SuccessionEvent("77777", "seated", date(2009, 11, 1), "chamber-house", "ld-16-position-2")
     ]
-    out = apply_operator_events([], events, current_biennium=CURRENT, owned_kinds={"chamber-house"})
+    out = apply_operator_events(
+        [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-house"}
+    )
     assert out == []
 
 
@@ -111,7 +123,7 @@ def test_seated_in_current_biennium_still_synthesizes():
     span still gets a synthesized open seat (the #107 live case, unchanged)."""
     events = [SuccessionEvent("99999", "seated", date(2026, 6, 3), "chamber-senate", "5")]
     out = apply_operator_events(
-        [], events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate"}
     )
     assert len(out) == 1 and out[0].valid_from == date(2026, 6, 3)
 
@@ -122,7 +134,7 @@ def test_foreign_seat_kind_ignored():
         SuccessionEvent("35410", "seated", date(2025, 6, 3), "chamber-house", "ld-5-position-1")
     ]
     out = apply_operator_events(
-        [], events, current_biennium=CURRENT, owned_kinds={"chamber-senate", "party"}
+        [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate", "party"}
     )
     assert out == []
 
@@ -143,7 +155,11 @@ def test_seated_targets_the_covering_tenure_not_a_later_one():
     events = [SuccessionEvent("35410", "seated", date(2019, 3, 1), "chamber-senate", "5")]
 
     out = apply_operator_events(
-        [early, late], events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        [early, late],
+        events,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        owned_kinds={"chamber-senate"},
     )
     got = {s.start_biennium: s for s in out}
     assert got["2019-20"].valid_from == date(2019, 3, 1)  # the covering tenure is dated
@@ -162,6 +178,7 @@ def test_vacated_synthesizes_closed_span_for_a_mover():
         [],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2013-14": {"13546"}},
     )
@@ -186,6 +203,7 @@ def test_vacated_no_synth_for_non_mover():
         [],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2013-14": {"13546"}},  # 99999 is not a mover
     )
@@ -198,7 +216,9 @@ def test_vacated_no_synth_without_movers_param():
     events = [
         SuccessionEvent("13546", "vacated", date(2014, 1, 22), "chamber-house", "ld-21-position-2")
     ]
-    out = apply_operator_events([], events, current_biennium=CURRENT, owned_kinds={"chamber-house"})
+    out = apply_operator_events(
+        [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-house"}
+    )
     assert out == []
 
 
@@ -212,6 +232,7 @@ def test_vacated_synth_gate_is_per_biennium():
         [],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2011-12": {"13546"}},  # mover in 2011-12, not 2013-14
     )
@@ -229,6 +250,7 @@ def test_vacated_closes_built_span_even_for_a_mover():
         spans,
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2025-26": {"13546"}},
     )
@@ -249,6 +271,7 @@ def test_a_movers_seating_dates_the_house_span_its_vacated_synthesizes(caplog):
             [],
             events,
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"chamber-house"},
             movers_by_biennium={"2011-12": {"15814"}},
         )
@@ -270,6 +293,7 @@ def test_a_movers_prior_biennium_seating_dates_the_synthesized_span():
         [],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2011-12": {"15814"}},
     )
@@ -290,6 +314,7 @@ def test_two_vacateds_in_one_biennium_mint_one_movers_span(caplog):
             [],
             events,
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"chamber-house"},
             movers_by_biennium={"2013-14": {"13546"}},
         )
@@ -312,6 +337,7 @@ def test_a_movers_vacated_never_mints_a_built_spans_key():
             )
         ],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2013-14": {"13546"}},
     )
@@ -396,6 +422,7 @@ def test_departed_does_not_truncate_a_span_the_member_re_enters():
             [party, senate],
             events,
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"party", "chamber-senate"},
         )
     )
@@ -437,6 +464,7 @@ def test_departed_still_closes_when_the_member_never_returns():
             [party, senate],
             events,
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"party", "chamber-senate"},
         )
     )
@@ -486,6 +514,7 @@ def test_a_re_entered_party_tenure_survives_the_gap_whole():
         [party, senate],
         [SuccessionEvent("huntley", "departed", date(1965, 3, 26))],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"party", "chamber-senate"},
     )
     parties = [s for s in out if s.kind == "party"]
@@ -524,6 +553,7 @@ def test_a_sitting_members_party_tenure_stays_open_across_the_move():
         [party, senate],
         [SuccessionEvent("26176", "departed", date(2024, 12, 5))],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"party", "chamber-senate"},
     )
     parties = [s for s in out if s.kind == "party"]
@@ -564,6 +594,7 @@ def test_departed_split_sees_a_return_another_builder_owns():
         [party],
         [SuccessionEvent("17158", "departed", date(2012, 12, 7))],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"party"},
         context_spans=[house],
     )
@@ -607,6 +638,7 @@ def test_a_seated_event_dates_the_seat_it_names():
         [party, senate],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"party", "chamber-senate"},
     )
     [seat] = [s for s in out if s.kind == "chamber-senate"]
@@ -641,6 +673,7 @@ def test_departed_does_not_split_within_one_biennium():
         [party, senate],
         [SuccessionEvent("x", "departed", date(2013, 3, 1))],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"party", "chamber-senate"},
     )
     parties = [s for s in out if s.kind == "party"]
@@ -679,6 +712,7 @@ def test_only_the_earliest_seating_dates_a_tenure():
             [span],
             events,
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"party", "chamber-senate"},
         )
         if s.kind == "chamber-senate"
@@ -716,7 +750,11 @@ def test_a_second_seating_still_dates_a_separate_tenure():
     ]
     out = sorted(
         apply_operator_events(
-            [first, second], events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+            [first, second],
+            events,
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            owned_kinds={"chamber-senate"},
         ),
         key=lambda s: s.valid_from,
     )
@@ -745,6 +783,7 @@ def test_a_seating_does_not_redate_a_tenure_it_did_not_start():
         [span],
         [SuccessionEvent("630", "seated", date(2016, 2, 29), "chamber-house", "ld-44-position-1")],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
     )
     kept = [s for s in out if s.start_biennium == "2003-04"]
@@ -773,6 +812,7 @@ def test_a_seating_one_biennium_early_still_dates_its_tenure():
         [span],
         [SuccessionEvent("hunt", "seated", date(2014, 1, 17), "chamber-house", "ld-2-position-1")],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
     )
     assert out[0].valid_from == date(2014, 1, 17)
@@ -803,6 +843,7 @@ def test_a_same_day_departure_does_not_close_the_seating_it_follows():
             spans,
             events,
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"chamber-senate", "chamber-house"},
         )
     )
@@ -823,7 +864,7 @@ def test_a_later_departure_still_closes_a_seated_span():
         SuccessionEvent("15809", "departed", date(2025, 8, 15)),
     ]
     (senate,) = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate"}
     )
     assert senate.valid_to == date(2025, 8, 15)
     assert senate.is_active is False
@@ -839,7 +880,7 @@ def test_a_same_day_departure_spares_a_synthesized_seating():
         SuccessionEvent("35410", "departed", date(2025, 6, 3)),
     ]
     (senate,) = apply_operator_events(
-        [], events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate"}
     )
     assert senate.valid_from == date(2025, 6, 3)
     assert senate.valid_to is None
@@ -856,6 +897,7 @@ def test_a_seating_in_the_prior_biennium_dates_the_span_that_opens_after_it():
         [span],
         [SuccessionEvent("27290", "seated", date(2016, 12, 12), "chamber-senate", "37")],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-senate"},
     )
     assert out.valid_from == date(2016, 12, 12)
@@ -879,6 +921,7 @@ def test_a_seating_early_in_the_prior_biennium_dates_the_following_span_too():
         [span],
         [SuccessionEvent("18517", "seated", date(2014, 1, 18), "chamber-house", "ld-2-position-1")],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
     )
     assert out.valid_from == date(2014, 1, 18)
@@ -893,6 +936,7 @@ def test_a_seating_two_bienniums_early_dates_nothing():
         [span],
         [SuccessionEvent("x", "seated", date(2014, 12, 12), "chamber-senate", "37")],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-senate"},
     )
     assert out.valid_from == date(2017, 1, 1)
@@ -907,6 +951,7 @@ def test_a_prior_biennium_seating_leaves_a_stated_start_alone():
         [span],
         [SuccessionEvent("x", "seated", date(2016, 12, 12), "chamber-senate", "37")],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-senate"},
     )
     assert out.valid_from == date(2017, 3, 1)
@@ -932,6 +977,7 @@ def test_a_covering_span_outranks_the_lookback():
             [first, second],
             [SuccessionEvent("x", "seated", date(2016, 3, 1), "chamber-senate", "37")],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"chamber-senate"},
         )
     }
@@ -950,6 +996,7 @@ def test_a_lookback_seating_counts_as_the_tenures_one_seating():
             SuccessionEvent("27290", "seated", date(2017, 1, 9), "chamber-senate", "37"),
         ],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-senate"},
     )
     assert out.valid_from == date(2016, 12, 12)
@@ -966,6 +1013,7 @@ def test_a_lookback_seating_is_not_reported_as_inverted(caplog):
             [span],
             [SuccessionEvent("27290", "seated", date(2016, 12, 12), "chamber-senate", "37")],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"chamber-senate"},
         )
     assert "operator_event_predates_span" not in caplog.messages
@@ -985,7 +1033,9 @@ def test_a_departure_dated_at_its_tenures_end_is_already_closed(caplog):
     spans = [_span("21520", "party", "democratic", start="2023-24", to=date(2024, 12, 31))]
     events = [SuccessionEvent("21520", "departed", date(2025, 1, 4))]
     with caplog.at_level("INFO"):
-        apply_operator_events(spans, events, current_biennium=CURRENT, owned_kinds={"party"})
+        apply_operator_events(
+            spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"party"}
+        )
     assert _departure_lines(caplog) == ["operator_departed_already_closed"]
 
 
@@ -995,7 +1045,9 @@ def test_a_departure_on_the_span_end_itself_is_already_closed(caplog):
     spans = [_span("12082", "party", "republican", start="2013-14", to=date(2014, 12, 31))]
     events = [SuccessionEvent("12082", "departed", date(2014, 12, 31))]
     with caplog.at_level("INFO"):
-        apply_operator_events(spans, events, current_biennium=CURRENT, owned_kinds={"party"})
+        apply_operator_events(
+            spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"party"}
+        )
     assert _departure_lines(caplog) == ["operator_departed_already_closed"]
 
 
@@ -1006,7 +1058,9 @@ def test_a_departure_long_after_the_last_span_end_is_still_a_miss(caplog):
     spans = [_span("656", "party", "democratic", start="1993-94", to=date(1994, 12, 31))]
     events = [SuccessionEvent("656", "departed", date(1996, 5, 13))]
     with caplog.at_level("INFO"):
-        apply_operator_events(spans, events, current_biennium=CURRENT, owned_kinds={"party"})
+        apply_operator_events(
+            spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"party"}
+        )
     assert _departure_lines(caplog) == ["operator_departed_no_open_span"]
 
 
@@ -1022,7 +1076,9 @@ def test_a_departure_before_a_later_tenure_is_still_a_miss(caplog):
     ]
     events = [SuccessionEvent("321", "departed", date(1997, 1, 15))]
     with caplog.at_level("INFO"):
-        apply_operator_events(spans, events, current_biennium=CURRENT, owned_kinds={"committee"})
+        apply_operator_events(
+            spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"committee"}
+        )
     assert _departure_lines(caplog) == ["operator_departed_no_open_span"]
 
 
@@ -1030,7 +1086,9 @@ def test_a_member_with_no_span_is_a_miss_not_already_closed(caplog):
     """A typo'd id holds nothing; there is no tenure for the event to have ended."""
     events = [SuccessionEvent("99999", "departed", date(2025, 1, 4))]
     with caplog.at_level("INFO"):
-        apply_operator_events([], events, current_biennium=CURRENT, owned_kinds={"party"})
+        apply_operator_events(
+            [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"party"}
+        )
     assert _departure_lines(caplog) == ["operator_departed_no_open_span"]
 
 
@@ -1047,6 +1105,7 @@ def test_a_caller_collecting_applied_departures_takes_over_the_miss(caplog):
             [],
             [departure],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"chamber-house"},
             applied_departures=applied,
         )
@@ -1055,6 +1114,7 @@ def test_a_caller_collecting_applied_departures_takes_over_the_miss(caplog):
             senate,
             [departure],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"chamber-senate"},
             applied_departures=applied,
         )
@@ -1076,6 +1136,7 @@ def test_a_spared_same_instant_seating_counts_as_applied():
         spans,
         events,
         current_biennium="2019-20",
+        as_of=ALL_DUE,
         owned_kinds={"chamber-senate"},
         applied_departures=applied,
     )
@@ -1092,7 +1153,10 @@ def test_log_departure_misses_reports_each_unapplied_departure_once(caplog):
     spans = [_span("2", "party", "democratic", start="2023-24", to=date(2024, 12, 31))]
     with caplog.at_level("INFO"):
         log_departure_misses(
-            [applied_event, term_end, missed, seated], applied={applied_event}, spans=spans
+            [applied_event, term_end, missed, seated],
+            applied={applied_event},
+            spans=spans,
+            as_of=ALL_DUE,
         )
     assert [(r.getMessage(), r.member_id) for r in caplog.records] == [
         ("operator_departed_already_closed", "2"),
@@ -1109,7 +1173,11 @@ def test_a_departure_dates_the_end_it_closes():
     spans = [_span("29091", "chamber-senate", "5"), _span("29091", "party", "democratic")]
     events = [SuccessionEvent("29091", "departed", date(2025, 4, 19))]
     out = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"party", "chamber-senate"}
+        spans,
+        events,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        owned_kinds={"party", "chamber-senate"},
     )
     assert {(s.kind, s.start_basis, s.end_basis) for s in out} == {
         ("chamber-senate", "observed", "dated"),
@@ -1121,7 +1189,7 @@ def test_a_vacate_dates_the_end_it_closes():
     spans = [_span("1", "chamber-senate", "5")]
     events = [SuccessionEvent("1", "vacated", date(2025, 6, 3), "chamber-senate", "5")]
     (span,) = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate"}
     )
     assert (span.end_basis, span.valid_to_earliest) == ("dated", date(2025, 6, 3))
 
@@ -1137,7 +1205,7 @@ def test_a_derived_event_closes_a_derived_end():
         )
     ]
     (span,) = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-house"}
+        spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-house"}
     )
     assert (span.valid_to, span.end_basis) == (date(2025, 6, 3), "derived")
 
@@ -1148,7 +1216,7 @@ def test_a_seating_on_the_biennium_floor_is_still_dated():
     spans = [_span("w", "chamber-senate", "15", start="1957-58", frm=date(1957, 1, 1))]
     events = [SuccessionEvent("w", "seated", date(1957, 1, 1), "chamber-senate", "15")]
     (span,) = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate"}
     )
     assert (span.valid_from, span.start_basis) == (date(1957, 1, 1), "dated")
 
@@ -1157,7 +1225,7 @@ def test_a_lookback_seating_dates_the_start():
     spans = [_span("h", "chamber-house", "ld-2-position-1", start="2015-16", frm=date(2015, 1, 1))]
     events = [SuccessionEvent("h", "seated", date(2014, 1, 17), "chamber-house", "ld-2-position-1")]
     (span,) = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-house"}
+        spans, events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-house"}
     )
     assert (span.valid_from, span.start_basis) == (date(2014, 1, 17), "dated")
 
@@ -1165,7 +1233,7 @@ def test_a_lookback_seating_dates_the_start():
 def test_a_synthesized_seating_is_dated_and_open():
     events = [SuccessionEvent("n", "seated", date(2025, 6, 3), "chamber-senate", "5")]
     (span,) = apply_operator_events(
-        [], events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}
+        [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-senate"}
     )
     assert (span.start_basis, span.end_basis) == ("dated", "open")
 
@@ -1178,6 +1246,7 @@ def test_a_movers_synthesized_tenure_opens_observed_and_closes_dated():
         [],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2013-14": {"13546"}},
     )
@@ -1196,6 +1265,7 @@ def test_a_split_tail_starts_derived():
         [committee],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"committee"},
         context_spans=[house],
     )
@@ -1240,6 +1310,7 @@ def test_a_same_seat_return_is_never_the_re_entry_of_its_own_head():
         [head, tail],
         [SuccessionEvent("m", "departed", date(1944, 2, 19))],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-senate"},
     )
     seats = sorted(out, key=lambda s: s.valid_from)
@@ -1301,7 +1372,12 @@ def test_a_pre_term_january_seating_dates_the_term_it_precedes():
         SuccessionEvent("48001", "seated", date(2025, 1, 7), "chamber-house", "ld-48-position-1")
     ]
     [out] = apply_operator_events(
-        spans, events, current_biennium=CURRENT, owned_kinds={"chamber-house"}, terms=TERMS
+        spans,
+        events,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        owned_kinds={"chamber-house"},
+        terms=TERMS,
     )
     assert out.valid_from == date(2025, 1, 7)
     assert out.start_basis == "dated"
@@ -1314,7 +1390,12 @@ def test_synthesis_and_split_keys_follow_the_term_calendar():
         SuccessionEvent("50001", "seated", date(2025, 2, 1), "chamber-senate", "9"),
     ]
     [minted] = apply_operator_events(
-        [], events, current_biennium=CURRENT, owned_kinds={"chamber-senate"}, terms=TERMS
+        [],
+        events,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        owned_kinds={"chamber-senate"},
+        terms=TERMS,
     )
     assert minted.terms is TERMS
     assert minted.valid_from_latest == date(2025, 2, 1)
@@ -1331,6 +1412,7 @@ def test_a_movers_synthesized_tenure_opens_on_its_terms_first_day():
         [],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         movers_by_biennium={"2025-26": {"60001"}},
         terms=TERMS,
@@ -1359,6 +1441,7 @@ def test_never_seated_removes_the_terms_listing_and_keeps_the_rest(caplog):
             [listed_only, merged, outgrown],
             events,
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"committee"},
             terms=TERMS,
         )
@@ -1382,6 +1465,7 @@ def test_a_departure_after_never_seated_finds_no_return():
         [merged, listed_only],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"committee"},
         terms=TERMS,
     )
@@ -1396,7 +1480,12 @@ def test_an_unapplied_never_seated_is_its_overlays_miss_or_its_callers(caplog):
     events = [SuccessionEvent("44009", "never_seated", date(2025, 1, 13))]
     with caplog.at_level("INFO"):
         apply_operator_events(
-            [], events, current_biennium=CURRENT, owned_kinds={"committee"}, terms=TERMS
+            [],
+            events,
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            owned_kinds={"committee"},
+            terms=TERMS,
         )
     assert "operator_never_seated_no_span" in [r.getMessage() for r in caplog.records]
     caplog.clear()
@@ -1408,6 +1497,7 @@ def test_an_unapplied_never_seated_is_its_overlays_miss_or_its_callers(caplog):
             [listed],
             [*events, hit],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             owned_kinds={"committee"},
             terms=TERMS,
             applied_never_seated=applied,
@@ -1432,6 +1522,7 @@ def test_events_may_arrive_as_a_generator():
         [listed_only, other],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"committee"},
         terms=TERMS,
     )
@@ -1466,6 +1557,131 @@ def test_a_never_seated_senators_term_is_four_years():
         [seat, party, later],
         events,
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         owned_kinds={"chamber-senate", "party"},
     )
     assert [(s.kind, s.discriminator) for s in out] == [("party", "democratic")]
+
+
+# usa-wa#617 — an event takes effect from its date, not from the nightly after it is entered.
+# An ending's date is the last day served (``valid_to`` is inclusive), so it is due the day
+# after it; a seating's date is the first day served, so it is due on it. A pending event
+# applies nothing and reports nothing, so the span stays as the wire built it: open and active.
+
+AS_OF = date(2026, 11, 29)
+
+
+def _jacobsen():
+    return _span(
+        "31528", "chamber-house", "ld-25-position-2", start="2021-22", frm=date(2021, 1, 11)
+    )
+
+
+def _vacate_ld25(as_of):
+    vacate = SuccessionEvent(
+        "31528", "vacated", date(2027, 1, 10), "chamber-house", "ld-25-position-2"
+    )
+    return apply_operator_events(
+        [_jacobsen()],
+        [vacate],
+        current_biennium=CURRENT,
+        owned_kinds={"chamber-house"},
+        as_of=as_of,
+    )
+
+
+def test_a_future_vacated_leaves_the_seat_open_and_active():
+    """#617: Jacobsen lost the 2026 general; her seat ends 2027-01-10. Entered in
+    November, the vacate un-seated her from the next nightly (House 97/98)."""
+    assert _vacate_ld25(AS_OF) == [_jacobsen()]
+
+
+def test_an_ending_is_still_pending_on_its_own_date():
+    """Her last day is the 10th: she serves through it, and the 01-10 nightly must not
+    read her seat vacant. The wire closes a term the same way, on the next term's first day."""
+    assert _vacate_ld25(date(2027, 1, 10)) == [_jacobsen()]
+
+
+def test_a_vacated_closes_the_seat_once_its_date_has_passed():
+    [span] = _vacate_ld25(date(2027, 1, 11))
+    assert (span.valid_to, span.is_active, span.end_basis) == (date(2027, 1, 10), False, "dated")
+
+
+def test_a_future_departure_is_neither_applied_nor_a_miss(caplog):
+    """#617: a pending ``departed`` closes nothing, reaches no family tally, and logs no
+    miss: it is not an event that failed to find its span, only one whose day has not come."""
+    spans = [_span("29091", "chamber-senate", "5"), _span("29091", "party", "democratic")]
+    death = SuccessionEvent("29091", "departed", date(2026, 12, 5))
+    applied: set = set()
+    with caplog.at_level("DEBUG"):
+        alone = apply_operator_events(
+            spans,
+            [death],
+            current_biennium=CURRENT,
+            owned_kinds={"party", "chamber-senate"},
+            as_of=AS_OF,
+        )
+        in_family = apply_operator_events(
+            spans,
+            [death],
+            current_biennium=CURRENT,
+            owned_kinds={"party", "chamber-senate"},
+            applied_departures=applied,
+            as_of=AS_OF,
+        )
+        log_departure_misses([death], applied=applied, spans=in_family, as_of=AS_OF)
+    assert _by_key(alone) == _by_key(in_family) == _by_key(spans)
+    assert applied == set()
+    assert not [m for m in caplog.messages if m.startswith("operator_departed")]
+
+
+def test_a_departure_applies_the_day_after_its_date():
+    spans = [_span("29091", "chamber-senate", "5")]
+    death = SuccessionEvent("29091", "departed", date(2026, 12, 5))
+    [span] = apply_operator_events(
+        spans,
+        [death],
+        current_biennium=CURRENT,
+        owned_kinds={"chamber-senate"},
+        as_of=date(2026, 12, 6),
+    )
+    assert (span.valid_to, span.is_active) == (date(2026, 12, 5), False)
+
+
+def _seat_appointee(spans, as_of):
+    seating = SuccessionEvent("40000", "seated", date(2026, 12, 14), "chamber-senate", "5")
+    return apply_operator_events(
+        spans, [seating], current_biennium=CURRENT, owned_kinds={"chamber-senate"}, as_of=as_of
+    )
+
+
+def test_a_future_seating_mints_no_span_until_its_date():
+    """#617, the mirror case: an appointment announced ahead would otherwise publish an
+    open, active seat for someone not yet sworn in."""
+    assert _seat_appointee([], AS_OF) == []
+    [span] = _seat_appointee([], date(2026, 12, 14))
+    assert (span.valid_from, span.valid_to, span.is_active) == (date(2026, 12, 14), None, True)
+
+
+def test_a_future_seating_leaves_a_built_spans_start_alone():
+    """#617: re-dating an active span to a start after as-of would publish a member serving
+    before they began. The wire's start stands until the seating's day; then it is dated."""
+    built = _span("40000", "chamber-senate", "5")
+    assert _seat_appointee([built], AS_OF) == [built]
+    [span] = _seat_appointee([built], date(2026, 12, 14))
+    assert (span.valid_from, span.start_basis) == (date(2026, 12, 14), "dated")
+
+
+def test_a_never_seated_attestation_is_never_deferred():
+    """#617 leaves ``never_seated`` alone: it removes a listing the member never served
+    rather than moving a boundary, so it applies whatever day the build stands on."""
+    listing = _span("9", "chamber-house", "ld-1-position-1")
+    never = SuccessionEvent("9", "never_seated", date(2025, 1, 1))
+    out = apply_operator_events(
+        [listing],
+        [never],
+        current_biennium=CURRENT,
+        owned_kinds={"chamber-house"},
+        as_of=date(2024, 12, 1),
+    )
+    assert out == []

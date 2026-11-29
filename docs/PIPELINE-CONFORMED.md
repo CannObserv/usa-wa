@@ -127,6 +127,13 @@ on the term flip (`current_biennium()` is the TERM clock, `legislative_calendar.
 follow) the clock flips, every 2025-26 span closes at 2027-01-10, the term's last day (the
 `assignments_chamber_vacancy` warning), and the new roster reopens them.
 
+**An operator event waits for its date** (#617). `build_families` takes `as_of`
+(`spans.as_of_date()`: today, or under a pin the later of today and that term's first day),
+and every builder drops an event not yet due before any read of the events: the stale
+exemption, the chamber moves, the overlays. An ending is due the day after its date, a
+seating on it, a `never_seated` always. A pending event is logged once,
+`operator_events_pending`, and moves nothing.
+
 **A committee seat is a legislator's** (#469). `build_families` then drops a
 committee-member row whose `(biennium, member_id)` no sponsor row carries
 (`without_non_legislator_committee_rows`, logged at INFO

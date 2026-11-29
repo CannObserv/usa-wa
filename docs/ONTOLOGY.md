@@ -250,6 +250,13 @@ Reasons are **evidence classification, not behaviour** — reasons within a kind
 The overlay (`operator_overlay.apply_operator_events`) is pure and re-applied on every nightly
 build, so the wire can never win back a corrected span.
 
+**An event applies from its date** (#617), against the build's `as_of` (`spans.as_of_date()`,
+the later of today and a pin's term start). The date is inclusive: a `departed`/`vacated` date
+is the last day served, so it applies from the build after it; a `seated` date is the first, so
+from the build on it. Until then the event is pending: the span stays as the wire built it, so `is_active` keeps
+meaning *open*. A span with an end still ahead never reads active; the member-elect spans (#600)
+are the one closed-ahead shape, inactive throughout.
+
 ### `committee_succession_events` — link-shaped
 
 WA re-keys standing committees across eras (a new WSL `Id` roughly each decade). The *objective*

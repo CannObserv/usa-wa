@@ -46,12 +46,14 @@ one — so the depth question cannot arise here at all.
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 from clearinghouse_core.logging import get_logger
 from clearinghouse_domain_legislative.operator_overlay import (
     SuccessionEvent,
     apply_operator_events,
+    due_events,
     from_rows,
     latest_event_biennium_by_member,
     stale_exempt_members,
@@ -138,6 +140,7 @@ def build_house_spans(
     sos_results: list[dict[str, Any]],
     events: list[Any],
     current_biennium: str,
+    as_of: date,
     stale_min_coverage: float = STALE_MIN_COVERAGE_DEFAULT,
     max_backchain_hops: int = MAX_BACKCHAIN_HOPS_DEFAULT,
     context_spans: list[TenureSpan] | None = None,
@@ -149,6 +152,9 @@ def build_house_spans(
     ``applied_departures`` is the family's tally (usa-wa#466), handed through to
     the overlay: a senator's departure closes nothing here, and only
     ``build_all_spans`` can tell whether a sibling overlay closed it.
+
+    ``as_of`` (usa-wa#617): an event not yet due on it is dropped before the stale
+    exemption, the chamber moves or the overlay read the events, so it moves nothing.
 
     Raises ``ValueError`` when a live sponsor corpus meets an **empty** ballot
     archive. That combination silently deletes the whole family, and nothing
@@ -178,7 +184,7 @@ def build_house_spans(
         committee_member_ids_by_biennium(committee_rosters(committee_members)),
         min_coverage=stale_min_coverage,
     )
-    overlay = from_rows(events)
+    overlay = due_events(from_rows(events), as_of)
     latest_event_biennium = latest_event_biennium_by_member(overlay, terms=WA_TERMS)
     movers_by_biennium = {
         biennium: house_mover_ids(rows) for biennium, rows in rows_by_biennium.items()
@@ -222,6 +228,7 @@ def build_house_spans(
         build_tenure_spans(observations, current_biennium=current_biennium, terms=WA_TERMS),
         [*overlay, *implied_vacates],
         current_biennium=current_biennium,
+        as_of=as_of,
         owned_kinds=set(HOUSE_KINDS),
         terms=WA_TERMS,
         movers_by_biennium=movers_by_biennium,
