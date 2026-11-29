@@ -85,12 +85,14 @@ biennium's end (owner, #360: an election is an earliest start, never a seating).
 An event-dated edge wins; a contradiction is counted. An election after a
 departure in the same annotation is that departure's reason, not a start
 (`roster_pdf.succession.start_clause`, shared with the projector's keying).
-A start window holding days of two terms — "January 1983" opens in 1981-82's
-pre-term days (#598) — is matched against both, and exactly one span must answer
-(#607): two, a #517 split return holding the earlier term on the seat, is
-`ambiguous` and left alone. Each is counted `straddling` in `registry_coverage`'s
-`annotation_windows` and logged (`annotation_window_straddles_term_start`); none in
-the corpus when measured (2026-11-29).
+A start window holding a pre-term day — "January 1983" opens in 1981-82's
+January days before 1983-84 starts (#598), a start the overlay files under 1983-84
+(#282) — is matched against both terms, and exactly one span must answer (#607):
+two, a #517 split return holding the earlier term on the seat, is `ambiguous` and
+left alone. Each whose seat holds a span is counted `straddling` in
+`registry_coverage`'s `annotation_windows` and logged
+(`annotation_window_straddles_term_start`); none in the corpus when measured
+(2026-11-29).
 
 It runs in `assignment_rows`, over the **union** of both families — one seat's
 two holders routinely come from different families — and moves boundaries only:

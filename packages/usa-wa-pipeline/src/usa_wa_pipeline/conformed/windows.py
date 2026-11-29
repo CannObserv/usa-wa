@@ -252,8 +252,9 @@ def _rules(window: EdgeWindow) -> tuple:
 def _count_straddling(
     families: dict[str, list[TenureSpan]], window: EdgeWindow, counts: Counter
 ) -> None:
-    """Count and log a start window holding days of two terms (#607), by its seat's own
-    calendar: none in the corpus when #607 measured it (2026-11-29)."""
+    """Count and log a start window holding a pre-term day (#607), read on the calendar of
+    the spans on its seat — a window carries none of its own, so one whose seat holds no
+    span is left to ``unmatched``. None in the corpus when #607 measured it (2026-11-29)."""
     if window.edge != EDGE_START or not any(
         _on_seat(span, window) and _straddles(span, window)
         for spans in families.values()
