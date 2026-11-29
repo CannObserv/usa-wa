@@ -33,10 +33,11 @@ unchanged either way, so no span re-keys here.
 **The pre-term January days (#607).** Under the statutory clock (#598) the days between
 Jan 1 of an odd year and its term's start belong to the outgoing term, while a start dated
 in them belongs to the term it precedes (#282, the overlay's ``_opens_after_seating``). A
-window holding days of both terms — "January 1983", "Appointed 1983" — is read in both:
-each rule keys on either term, and exactly one span must answer. Two (a #517 split return
-holding the previous term on the same seat) is ``ambiguous``, never a guess; every such
-window is counted as ``straddling`` and logged, so the first live one is seen.
+window holding such a day — "January 1983", "Appointed 1983", an election on 1983-01-05 —
+is read in both terms: each rule keys on either, and exactly one span must answer. Two (a
+#517 split return holding the previous term on the same seat) is ``ambiguous``, never a
+guess. Each such window whose seat holds a span is counted as ``straddling`` and logged,
+so the first live one is seen; one whose seat holds none is ``unmatched`` already.
 
 Seat spans only, Senate only: no House span starts before 2001, and party follows the
 seat's attestation rather than its dates. Pre-1991 rows only — the roster's later rows
@@ -56,7 +57,7 @@ from clearinghouse_domain_legislative.boundary_basis import (
 )
 from clearinghouse_domain_legislative.span_kinds import KIND_SENATE
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
-from clearinghouse_domain_legislative.terms import previous_biennium
+from clearinghouse_domain_legislative.terms import TermCalendar, next_biennium, previous_biennium
 from usa_wa_adapter_legislature.roster_pdf.normalize import RosterRecord
 from usa_wa_adapter_legislature.roster_pdf.succession import (
     END_VERBS,
@@ -133,11 +134,22 @@ def _on_seat(span: TenureSpan, window: EdgeWindow) -> bool:
     )
 
 
+def _start_day_terms(terms: TermCalendar, day: date) -> set[str]:
+    """The term holding ``day``, and the term it precedes when ``day`` is one of the January
+    days before that term opens (#282: a start dated there belongs to it). Those are the
+    days in the next term's first calendar year before its start; a calendar-year term
+    has none."""
+    held = terms.biennium_on(day)
+    following = next_biennium(held)
+    return {held, following} if terms.start(following).year == day.year else {held}
+
+
 def _window_terms(span: TenureSpan, window: EdgeWindow) -> set[str]:
-    """The terms (``span.terms``) holding the window's days: one, or two when it
-    straddles a term start (#607)."""
+    """The terms (``span.terms``) a start in the window could belong to: one, or two when
+    it holds a pre-term day (#607) — straddling a term start, or inside the days before it
+    (CR 1: a day-dated election on 1983-01-05)."""
     first, last = window.window
-    return {span.terms.biennium_on(first), span.terms.biennium_on(last)}
+    return _start_day_terms(span.terms, first) | _start_day_terms(span.terms, last)
 
 
 def _straddles(span: TenureSpan, window: EdgeWindow) -> bool:

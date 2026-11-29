@@ -290,3 +290,25 @@ def test_a_window_inside_one_term_is_not_straddling() -> None:
     (out,), counters = _apply([_wa(_span(start="1973-74", end="1973-74"))], windows)
     assert "straddling" not in counters
     assert (out.valid_from, out.start_basis) == (date(1973, 1, 1), "dated")
+
+
+def test_a_day_in_the_pre_term_days_never_dates_the_previous_terms_span() -> None:
+    """CR 1: a day-dated election inside the pre-term days — 1983-01-05, before 1983-84
+    opens on the 10th — holds no second term by its ends alone, yet a start dated there
+    belongs to the term it precedes (#282). Read in the outgoing term only, it raised a
+    split head's start to its last five days."""
+    windows = _windows("Elected January 5, 1983 to serve unexpired term", year=1983)
+    head = _wa(_span(start="1981-82", end="1981-82"))
+    tail = _wa(_span(start="1983-84", end="1983-84"))
+    (first, second), counters = _apply([head, tail], windows)
+    assert (first, second) == (head, tail)
+    assert counters["ambiguous"] == 1
+
+
+def test_a_day_in_the_pre_term_days_finds_the_term_it_precedes() -> None:
+    windows = _windows("Elected January 5, 1983 to serve unexpired term", year=1983)
+    span = _wa(_span(start="1983-84", end="1983-84"))
+    (out,), counters = _apply([span], windows)
+    assert "unmatched" not in counters
+    assert counters["election_not_later"] == 1
+    assert counters["straddling"] == 1
