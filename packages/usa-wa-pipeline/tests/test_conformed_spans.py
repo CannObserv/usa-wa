@@ -23,6 +23,7 @@ from clearinghouse_domain_legislative.span_kinds import (
 )
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_common.legislative_calendar import term_biennium_on
+from usa_wa_pipeline.conformed import spans as spans_module
 from usa_wa_pipeline.conformed.span_key import span_key
 from usa_wa_pipeline.conformed.spans import (
     ROSTER_SOURCE,
@@ -30,6 +31,7 @@ from usa_wa_pipeline.conformed.spans import (
     OracleViolation,
     RosterResolution,
     SpanInputs,
+    as_of_date,
     assignment_rows,
     build_all_spans,
     build_families,
@@ -43,6 +45,8 @@ from usa_wa_pipeline.conformed.wire import committee_rosters, sponsor_wire_rows
 
 BIENNIUM = "2023-24"
 CURRENT = "2025-26"
+#: Every operator event due (usa-wa#617); the #617 cases below pass their own day.
+ALL_DUE = date.max
 
 #: Every test below builds a corpus with no roster tier and no ballot
 #: archive, so each states both families explicitly (CR 57): an EMPTY input is
@@ -124,7 +128,11 @@ def test_name_blanked_stub_yields_no_observation() -> None:
     )
     assert (
         build_all_spans(
-            inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+            inputs,
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            extra_observations=NO_DEEPENING,
+            house_spans=NO_HOUSE,
         )
         == []
     )
@@ -137,7 +145,11 @@ def test_party_and_senate_spans_merge_contiguous_bienniums() -> None:
         events=[],
     )
     spans = build_all_spans(
-        inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+        inputs,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
     )
     by_kind = {s.kind: s for s in spans}
     assert set(by_kind) == {KIND_PARTY, KIND_SENATE}
@@ -158,7 +170,11 @@ def test_committee_spans_key_on_committee_id() -> None:
         events=[],
     )
     [span] = build_all_spans(
-        inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+        inputs,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
     )
     assert span.kind == KIND_COMMITTEE
     assert span.discriminator == "500"
@@ -177,7 +193,11 @@ def test_independent_party_emits_no_party_span() -> None:
     )
     assert (
         build_all_spans(
-            inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+            inputs,
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            extra_observations=NO_DEEPENING,
+            house_spans=NO_HOUSE,
         )
         == []
     )
@@ -194,7 +214,11 @@ def test_house_row_emits_no_senate_seat_span() -> None:
     kinds = {
         s.kind
         for s in build_all_spans(
-            inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+            inputs,
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            extra_observations=NO_DEEPENING,
+            house_spans=NO_HOUSE,
         )
     }
     assert kinds == {KIND_PARTY}
@@ -209,7 +233,11 @@ def test_assignment_rows_join_the_crosswalk_and_count_drops() -> None:
         events=[],
     )
     spans = build_all_spans(
-        inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+        inputs,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
     )
     rows, counters = assignment_rows({SOURCE: spans}, {f"{SOURCE}:100": "01ENTITY"})
     assert {r["member_id"] for r in rows} == {"100"}
@@ -250,7 +278,7 @@ def test_deepening_derived_from_an_empty_roster_is_refused() -> None:
         sponsors=[_sponsor("100", CURRENT)], committee_members=[], events=[], roster=[]
     )
     with pytest.raises(ValueError, match="roster"):
-        build_all_spans(inputs, current_biennium=CURRENT)
+        build_all_spans(inputs, current_biennium=CURRENT, as_of=ALL_DUE)
 
 
 def test_an_empty_roster_is_refused_at_the_resolve_the_models_call() -> None:
@@ -280,6 +308,7 @@ def test_the_models_call_shape_refuses_an_empty_roster() -> None:
         build_all_spans(
             SpanInputs(sponsors=sponsors, committee_members=[], roster=[], sos_results=[]),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             extra_observations=resolution.joined,
             house_spans=NO_HOUSE,
         )
@@ -296,7 +325,9 @@ def test_an_empty_corpus_needs_no_roster() -> None:
     """The refusal is about a roster that went missing under a live corpus, not
     about the hermetic build (empty raw root ⇒ no sponsors ⇒ nothing to deepen)."""
     assert (
-        build_all_spans(SpanInputs(sponsors=[], committee_members=[]), current_biennium=CURRENT)
+        build_all_spans(
+            SpanInputs(sponsors=[], committee_members=[]), current_biennium=CURRENT, as_of=ALL_DUE
+        )
         == []
     )
 
@@ -306,7 +337,11 @@ def test_explicit_extras_are_always_honored() -> None:
     states the deepening rather than deriving it."""
     inputs = SpanInputs(sponsors=[_sponsor("100", CURRENT)], committee_members=[], roster=[])
     spans = build_all_spans(
-        inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+        inputs,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
     )
     assert {s.kind for s in spans} == {KIND_PARTY, KIND_SENATE}
 
@@ -348,7 +383,7 @@ def test_a_roster_that_parses_to_nothing_is_refused(caplog) -> None:
     ]
     inputs = SpanInputs(sponsors=[_sponsor("100", CURRENT)], committee_members=[], roster=mangled)
     with pytest.raises(ValueError, match="parsed"):
-        build_all_spans(inputs, current_biennium=CURRENT)
+        build_all_spans(inputs, current_biennium=CURRENT, as_of=ALL_DUE)
 
 
 def test_a_roster_that_parses_is_not_refused() -> None:
@@ -363,7 +398,7 @@ def test_a_roster_that_parses_is_not_refused() -> None:
         "annotation": None,
     }
     inputs = SpanInputs(sponsors=[_sponsor("100", CURRENT)], committee_members=[], roster=[good])
-    spans = build_all_spans(inputs, current_biennium=CURRENT, house_spans=NO_HOUSE)
+    spans = build_all_spans(inputs, current_biennium=CURRENT, as_of=ALL_DUE, house_spans=NO_HOUSE)
     assert {s.kind for s in spans} == {
         KIND_PARTY,
         KIND_SENATE,
@@ -405,7 +440,7 @@ def test_roster_spans_key_on_the_minted_identity() -> None:
     resolution = roster_resolution(
         [_roster("Wilbur Cranston", 1925), _roster("Wilbur Cranston", 1927)], []
     )
-    spans = build_roster_spans(resolution, events=[], current_biennium=CURRENT)
+    spans = build_roster_spans(resolution, events=[], current_biennium=CURRENT, as_of=ALL_DUE)
     assert spans
     for span in spans:
         assert span.member_id == "wilburcranston:1925"
@@ -420,16 +455,21 @@ def test_build_families_runs_one_resolve_for_both_families() -> None:
     family and its minted half the roster family, keyed by source."""
     roster = [_roster("Wilbur Cranston", 1925), _roster("Wilbur Cranston", 1927)]
     families = build_families(
-        SpanInputs(sponsors=[], committee_members=[], roster=roster), current_biennium=CURRENT
+        SpanInputs(sponsors=[], committee_members=[], roster=roster),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     resolution = roster_resolution(roster, [])
     assert families == {
         SOURCE: build_all_spans(
             SpanInputs(sponsors=[], committee_members=[], roster=roster),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             extra_observations=resolution.joined,
         ),
-        ROSTER_SOURCE: build_roster_spans(resolution, events=[], current_biennium=CURRENT),
+        ROSTER_SOURCE: build_roster_spans(
+            resolution, events=[], current_biennium=CURRENT, as_of=ALL_DUE
+        ),
     }
     assert families[ROSTER_SOURCE], "the minted half must reach the roster family"
 
@@ -455,6 +495,7 @@ def test_a_roster_family_event_logs_nothing_from_the_wsl_family(caplog) -> None:
         families = build_families(
             SpanInputs(sponsors=[], committee_members=[], roster=roster, events=events),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
         )
     assert not _MISS_LINES & set(caplog.messages)
     seat = next(s for s in families[ROSTER_SOURCE] if s.kind == KIND_SENATE)
@@ -497,6 +538,7 @@ def test_a_resignation_no_longer_erases_the_members_return() -> None:
     families = build_families(
         SpanInputs(sponsors=[], committee_members=[], roster=roster, events=events),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     head, tail = _senate(families, "keironreardon:1943")
     assert (head.start_biennium, head.valid_to) == ("1943-44", date(1944, 2, 19))
@@ -553,6 +595,7 @@ def test_a_holder_who_never_sat_publishes_no_span() -> None:
             events=[MULLIGAN_NEVER_SEATED],
         ),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     assert not [s for s in families[ROSTER_SOURCE] if s.member_id == "williampmulligan:1943"]
 
@@ -570,6 +613,7 @@ def test_a_never_seated_row_still_splits_the_return() -> None:
             sponsors=[], committee_members=[], roster=_reardon_and_mulligan(), events=events
         ),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     head, tail = _senate(families, "keironwreardon:1943")
     assert (head.start_biennium, head.valid_to) == ("1943-44", date(1944, 2, 19))
@@ -594,6 +638,7 @@ def test_a_never_seated_attestation_matching_no_span_is_reported() -> None:
             events=[MULLIGAN_NEVER_SEATED, couplin],
         ),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         never_seated_stale=stale,
     )
     assert stale == [couplin]
@@ -630,6 +675,7 @@ def test_a_return_takes_its_own_election_window_and_clears_the_seat() -> None:
     families = build_families(
         SpanInputs(sponsors=[], committee_members=[], roster=roster, events=events),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     head, tail = _senate(families, "kathrynmalstrom:1933")
     assert (head.start_biennium, head.valid_to) == ("1933-34", date(1936, 12, 31))
@@ -656,6 +702,7 @@ def test_an_event_no_family_owns_still_logs_its_miss(caplog) -> None:
                 events=[SuccessionEvent("99999", "departed", date(2020, 6, 1))],
             ),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
         )
     assert "operator_departed_no_open_span" in caplog.messages
 
@@ -676,6 +723,7 @@ def test_the_house_overlay_receives_only_wsl_family_events(monkeypatch) -> None:
     build_all_spans(
         SpanInputs(sponsors=[], committee_members=[], events=[roster_event, wsl_event]),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         extra_observations=NO_DEEPENING,
         roster_members={"wilburcranston:1925"},
     )
@@ -703,6 +751,7 @@ def test_a_senators_departure_logs_no_miss_from_the_overlays_holding_nothing(cap
                 events=events,
             ),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             extra_observations=NO_DEEPENING,
             house_spans=NO_HOUSE,
         )
@@ -719,6 +768,7 @@ def test_a_term_end_departure_logs_already_closed_once(caplog) -> None:
         build_all_spans(
             SpanInputs(sponsors=[_sponsor("100", BIENNIUM)], committee_members=[], events=events),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             extra_observations=NO_DEEPENING,
             house_spans=NO_HOUSE,
         )
@@ -734,6 +784,7 @@ def test_a_departure_before_the_statutory_term_end_closes_the_tenure(caplog) -> 
         spans = build_all_spans(
             SpanInputs(sponsors=[_sponsor("100", BIENNIUM)], committee_members=[], events=events),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             extra_observations=NO_DEEPENING,
             house_spans=NO_HOUSE,
         )
@@ -756,6 +807,7 @@ def test_the_house_overlay_reports_its_departures_to_the_family(monkeypatch, cap
         build_all_spans(
             SpanInputs(sponsors=[], committee_members=[], events=[rep_event]),
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
             extra_observations=NO_DEEPENING,
         )
     assert _departure_lines(caplog) == []
@@ -765,7 +817,7 @@ def test_senate_roster_rows_emit_a_seat_span() -> None:
     resolution = roster_resolution(
         [_roster("Wilbur Cranston", 1925, district=30, chamber="senate")], []
     )
-    spans = build_roster_spans(resolution, events=[], current_biennium=CURRENT)
+    spans = build_roster_spans(resolution, events=[], current_biennium=CURRENT, as_of=ALL_DUE)
     by_kind = {s.kind: s for s in spans}
     assert set(by_kind) == {KIND_PARTY, KIND_SENATE}
     assert by_kind[KIND_SENATE].discriminator == "30"
@@ -786,11 +838,14 @@ def test_assignment_rows_tag_each_family_with_its_own_source() -> None:
     wsl = build_all_spans(
         SpanInputs(sponsors=[_sponsor("100", CURRENT)], committee_members=[]),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         extra_observations=NO_DEEPENING,
         house_spans=NO_HOUSE,
     )
     resolution = roster_resolution([_roster("Wilbur Cranston", 1925)], [])
-    roster_spans = build_roster_spans(resolution, events=[], current_biennium=CURRENT)
+    roster_spans = build_roster_spans(
+        resolution, events=[], current_biennium=CURRENT, as_of=ALL_DUE
+    )
     rows, counters = assignment_rows(
         {SOURCE: wsl, ROSTER_SOURCE: roster_spans},
         {
@@ -888,7 +943,11 @@ def test_every_assignment_row_carries_its_structural_key() -> None:
     """
     inputs = SpanInputs(sponsors=[_sponsor("100", CURRENT)], committee_members=[], events=[])
     spans = build_all_spans(
-        inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+        inputs,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
     )
     rows, _ = assignment_rows({SOURCE: spans}, {f"{SOURCE}:100": "01ENTITY"})
 
@@ -974,10 +1033,12 @@ def test_a_wire_from_after_the_current_biennium_changes_nothing(caplog) -> None:
     current biennium, which closes it — ``is_active=False``, ``valid_to`` 2028-12-31 — and
     published a newcomer's spans before they started. Until the rollover makes it current
     it is not an observation, so the build is the one it would be without it."""
-    before = build_families(_inputs(BIENNIUM, CURRENT), current_biennium=CURRENT)
+    before = build_families(_inputs(BIENNIUM, CURRENT), current_biennium=CURRENT, as_of=ALL_DUE)
     with caplog.at_level("INFO"):
         after = build_families(
-            _inputs(BIENNIUM, CURRENT, "2027-28", newcomer_in="2027-28"), current_biennium=CURRENT
+            _inputs(BIENNIUM, CURRENT, "2027-28", newcomer_in="2027-28"),
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
         )
     assert after == before
     assert any(s.is_active for s in before[SOURCE]), "the fixture must hold a live span"
@@ -1008,8 +1069,10 @@ def test_the_next_biennium_s_winner_is_a_member_elect_and_nothing_else_moves() -
         ],
     )
     counts: Counter = Counter()
-    before = build_families(plain, current_biennium=CURRENT)
-    after = build_families(elect_inputs, current_biennium=CURRENT, elect_counts=counts)
+    before = build_families(plain, current_biennium=CURRENT, as_of=ALL_DUE)
+    after = build_families(
+        elect_inputs, current_biennium=CURRENT, as_of=ALL_DUE, elect_counts=counts
+    )
     [elect] = [s for s in after[SOURCE] if s.kind == "chamber-senate-elect"]
     assert (elect.member_id, elect.discriminator, elect.start_biennium) == ("2", "15", "2027-28")
     assert (elect.valid_from, elect.valid_to) == (date(2026, 11, 3), date(2027, 1, 10))
@@ -1022,7 +1085,9 @@ def test_the_rollover_closes_every_span_until_the_new_roster_lands() -> None:
     """#135's Jan 1 prediction, pinned: 2027-28 current with no 2027-28 wire yet. Every
     member's spans close at the old biennium's last day and none stays active — the state
     `assignments_chamber_vacancy` warns on, not a mass deletion (the rows remain)."""
-    spans = build_families(_inputs(BIENNIUM, CURRENT), current_biennium="2027-28")[SOURCE]
+    spans = build_families(_inputs(BIENNIUM, CURRENT), current_biennium="2027-28", as_of=ALL_DUE)[
+        SOURCE
+    ]
     assert spans
     assert not any(s.is_active for s in spans)
     assert {s.valid_to for s in spans} == {date(2027, 1, 10)}  # 2025-26's last day (#598)
@@ -1067,8 +1132,8 @@ def test_a_committee_row_for_a_non_legislator_builds_no_span(caplog) -> None:
     rows = inputs.committee_members
     without = replace(inputs, committee_members=[r for r in rows if r["committee_id"] != "209"])
     with caplog.at_level("INFO"):
-        families = build_families(inputs, current_biennium=CURRENT)
-    assert families == build_families(without, current_biennium=CURRENT)
+        families = build_families(inputs, current_biennium=CURRENT, as_of=ALL_DUE)
+    assert families == build_families(without, current_biennium=CURRENT, as_of=ALL_DUE)
     assert not [s for s in families[SOURCE] if (s.kind, s.discriminator) == (KIND_COMMITTEE, "209")]
     [record] = [
         r
@@ -1092,11 +1157,11 @@ def test_a_departure_after_leaving_the_legislature_logs_already_closed(monkeypat
             "usa_wa_pipeline.conformed.spans.without_non_legislator_committee_rows",
             lambda i: i,
         )
-        build_families(inputs, current_biennium=CURRENT)
+        build_families(inputs, current_biennium=CURRENT, as_of=ALL_DUE)
     assert _departure_lines(caplog) == ["operator_departed_no_open_span"]
     caplog.clear()
     with caplog.at_level("INFO"):
-        build_families(inputs, current_biennium=CURRENT)
+        build_families(inputs, current_biennium=CURRENT, as_of=ALL_DUE)
     assert _departure_lines(caplog) == ["operator_departed_already_closed"]
 
 
@@ -1106,7 +1171,7 @@ def test_a_biennium_with_no_sponsor_roster_keeps_its_committee_rows() -> None:
     retracting every membership in it — the shrink gate's to catch, not this guard's."""
     inputs = _ex_officio_inputs()
     inputs = replace(inputs, sponsors=[r for r in inputs.sponsors if r["biennium"] != CURRENT])
-    spans = build_families(inputs, current_biennium=CURRENT)[SOURCE]
+    spans = build_families(inputs, current_biennium=CURRENT, as_of=ALL_DUE)[SOURCE]
     [rules] = [s for s in spans if s.kind == KIND_COMMITTEE and s.discriminator == "209"]
     assert rules.start_biennium == CURRENT
 
@@ -1128,7 +1193,11 @@ def test_a_chamber_movers_committees_follow_the_move() -> None:
         events=[SuccessionEvent("18265", "seated", date(2020, 5, 13), KIND_SENATE, "14")],
     )
     spans = build_all_spans(
-        inputs, current_biennium=CURRENT, extra_observations=NO_DEEPENING, house_spans=NO_HOUSE
+        inputs,
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
     )
     committees = {s.discriminator: s for s in spans if s.kind == KIND_COMMITTEE}
     assert committees["12167"].valid_to == date(2020, 5, 13)
@@ -1191,6 +1260,7 @@ def test_build_families_applies_the_curated_memberships() -> None:
             sos_results=[_ballot()],
         ),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     seat = next(s for s in families[SOURCE] if s.member_id == "232" and s.kind == KIND_SENATE)
     assert seat.membership_type == "substitute"
@@ -1210,7 +1280,9 @@ def test_build_families_reads_the_annotation_windows() -> None:
         _roster("Wilbur Cranston", 1927, district=30, chamber="senate"),
     ]
     families = build_families(
-        SpanInputs(sponsors=[], committee_members=[], roster=roster), current_biennium=CURRENT
+        SpanInputs(sponsors=[], committee_members=[], roster=roster),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     seat = next(s for s in families[ROSTER_SOURCE] if s.kind == KIND_SENATE)
     assert (seat.valid_from, seat.start_basis, seat.valid_from_latest) == (
@@ -1233,6 +1305,95 @@ def test_build_families_hands_the_window_counts_to_its_caller() -> None:
     build_families(
         SpanInputs(sponsors=[], committee_members=[], roster=roster),
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         window_counts=counts,
     )
     assert counts["start"] == 1
+
+
+# usa-wa#617 — the day the build stands on, and the events it sets aside as not yet due.
+
+
+def test_as_of_is_today_unpinned(monkeypatch) -> None:
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    assert as_of_date(today=date(2026, 11, 29)) == date(2026, 11, 29)
+    assert as_of_date(today=date(2027, 1, 10)) == date(2027, 1, 10)
+
+
+def test_as_of_follows_a_pin_to_the_next_term(monkeypatch) -> None:
+    """#599's flip build pins 2027-28 to predict the 01-11 nightly, so it stands on that
+    term's first day: an ending dated 2027-01-10 is due in it, as it is on 01-11 itself."""
+    monkeypatch.setenv("USA_WA_BIENNIUM", "2027-28")
+    assert as_of_date(today=date(2026, 11, 29)) == date(2027, 1, 11)
+    assert as_of_date(today=date(2027, 2, 1)) == date(2027, 2, 1)
+
+
+def test_as_of_never_runs_behind_today_under_a_pin(monkeypatch) -> None:
+    """A pin to a past biennium (a scoped rebuild) does not wind the events back."""
+    monkeypatch.setenv("USA_WA_BIENNIUM", "2019-20")
+    assert as_of_date(today=date(2026, 11, 29)) == date(2026, 11, 29)
+
+
+def _pending_departure_build(as_of: date) -> list[TenureSpan]:
+    return build_all_spans(
+        SpanInputs(
+            sponsors=[_sponsor("100", BIENNIUM), _sponsor("100", CURRENT)],
+            committee_members=[],
+            events=[SuccessionEvent("100", "departed", date(2026, 12, 5))],
+        ),
+        current_biennium=CURRENT,
+        as_of=as_of,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
+    )
+
+
+def test_a_pending_departure_moves_no_span_and_logs_no_miss(caplog) -> None:
+    with caplog.at_level("INFO"):
+        spans = _pending_departure_build(date(2026, 11, 29))
+    assert spans and all(s.is_active and s.valid_to is None for s in spans)
+    assert _departure_lines(caplog) == []
+    assert {s.valid_to for s in _pending_departure_build(date(2026, 12, 6))} == {date(2026, 12, 5)}
+
+
+def test_no_read_of_the_events_sees_a_pending_one(monkeypatch) -> None:
+    """The stale exemption and the chamber moves read the events before any overlay does:
+    a pending one must not stretch a member's exemption (#145) or date a move."""
+    seen: list = []
+    real = spans_module.latest_event_biennium_by_member
+
+    def _spy(events, **kwargs):
+        events = list(events)
+        seen.append(events)
+        return real(events, **kwargs)
+
+    monkeypatch.setattr(spans_module, "latest_event_biennium_by_member", _spy)
+    moves: list = []
+    real_moves = spans_module.chamber_moves
+    monkeypatch.setattr(
+        spans_module,
+        "chamber_moves",
+        lambda rows, events, **kw: moves.append(list(events)) or real_moves(rows, events, **kw),
+    )
+    _pending_departure_build(date(2026, 11, 29))
+    assert seen == [[]]
+    assert moves == [[]]
+
+
+def test_build_families_hands_as_of_to_both_families(monkeypatch) -> None:
+    handed: dict = {}
+
+    def _capture(name, real):
+        def _wrapped(*args, **kwargs):
+            handed[name] = kwargs["as_of"]
+            return real(*args, **kwargs)
+
+        return _wrapped
+
+    for name in ("build_all_spans", "build_roster_spans"):
+        monkeypatch.setattr(spans_module, name, _capture(name, getattr(spans_module, name)))
+    build_families(_inputs(BIENNIUM, CURRENT), current_biennium=CURRENT, as_of=date(2026, 11, 29))
+    assert handed == {
+        "build_all_spans": date(2026, 11, 29),
+        "build_roster_spans": date(2026, 11, 29),
+    }

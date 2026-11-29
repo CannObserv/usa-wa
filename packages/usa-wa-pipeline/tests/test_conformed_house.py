@@ -13,6 +13,7 @@ import pytest
 
 from clearinghouse_domain_legislative.operator_overlay import SuccessionEvent
 from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
+from usa_wa_pipeline.conformed import house as house_module
 from usa_wa_pipeline.conformed.house import (
     build_house_spans,
     house_positions_by_year,
@@ -20,6 +21,8 @@ from usa_wa_pipeline.conformed.house import (
 )
 
 CURRENT = "2025-26"
+#: Every operator event due (usa-wa#617); the #617 cases below pass their own day.
+ALL_DUE = date.max
 BIENNIUM = "2009-10"
 
 
@@ -92,6 +95,7 @@ def test_the_ballot_position_seats_a_house_member() -> None:
         sos_results=[_result("2008", 5, 1, "Pat Rivera")],
         events=[],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     [span] = spans
     assert span.kind == KIND_HOUSE
@@ -113,6 +117,7 @@ def test_a_departure_the_house_overlay_closes_reaches_the_family_tally() -> None
         sos_results=[_result("2008", 5, 1, "Pat Rivera")],
         events=[departure],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
         applied_departures=applied,
     )
     assert span.valid_to == date(2010, 6, 1)
@@ -128,6 +133,7 @@ def test_a_member_the_ballot_cannot_position_gets_no_seat() -> None:
         sos_results=[_result("2008", 9, 1, "Chris Vance")],
         events=[],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     assert spans == []
 
@@ -139,6 +145,7 @@ def test_a_senate_row_seats_nothing() -> None:
         sos_results=[_result("2008", 5, 1, "Pat Rivera")],
         events=[],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     assert spans == []
 
@@ -156,6 +163,7 @@ def test_a_missing_ballot_archive_is_refused() -> None:
             sos_results=[],
             events=[],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
         )
 
 
@@ -169,6 +177,7 @@ def test_an_empty_corpus_needs_no_ballot() -> None:
             sos_results=[],
             events=[],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
         )
         == []
     )
@@ -193,6 +202,7 @@ def test_the_next_seating_ballot_positions_nobody_before_the_rollover() -> None:
             sos_results=results,
             events=[],
             current_biennium=CURRENT,
+            as_of=ALL_DUE,
         )
 
     before = spans(seated_2024)
@@ -221,6 +231,7 @@ def _robinson_ld38(events: list[SuccessionEvent], *, current: str = CURRENT) -> 
         ],
         events=events,
         current_biennium=current,
+        as_of=ALL_DUE,
     )
 
 
@@ -279,6 +290,7 @@ def test_a_2003_04_mover_takes_the_seat_their_successor_was_appointed_to() -> No
             SuccessionEvent("9710", "seated", date(2004, 1, 20), KIND_HOUSE, "ld-5-position-1"),
         ],
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
     by_member = {s.member_id: s for s in spans}
     pflug = by_member["3479"]
@@ -286,3 +298,33 @@ def test_a_2003_04_mover_takes_the_seat_their_successor_was_appointed_to() -> No
     # #598: the 2003-04 term opened on its second Monday in January, 2003-01-13.
     assert (pflug.valid_from, pflug.valid_to) == (date(2003, 1, 13), date(2004, 1, 5))
     assert pflug.is_active is False
+
+
+def test_no_read_of_the_events_sees_a_pending_one(monkeypatch) -> None:
+    """usa-wa#617: the stale exemption and the chamber moves read the events before the
+    overlay does. A pending event must reach neither: it would stretch an exemption (#145)
+    or date a mover's House end ahead of the move."""
+    seen: dict[str, list] = {}
+
+    def _spy(name, real):
+        def _wrapped(*args, **kwargs):
+            events = list(args[1] if name == "chamber_moves" else args[0])
+            seen[name] = events
+            args = (args[0], events, *args[2:]) if name == "chamber_moves" else (events, *args[1:])
+            return real(*args, **kwargs)
+
+        return _wrapped
+
+    for name in ("latest_event_biennium_by_member", "chamber_moves"):
+        monkeypatch.setattr(house_module, name, _spy(name, getattr(house_module, name)))
+    pending = SuccessionEvent("100", "departed", date(2026, 12, 5))
+    [span] = build_house_spans(
+        sponsors=[_sponsor("100", CURRENT, "5", "Rivera")],
+        committee_members=[],
+        sos_results=[_result("2024", 5, 1, "Pat Rivera")],
+        events=[pending],
+        current_biennium=CURRENT,
+        as_of=date(2026, 11, 29),
+    )
+    assert seen == {"latest_event_biennium_by_member": [], "chamber_moves": []}
+    assert (span.valid_to, span.is_active) == (None, True)

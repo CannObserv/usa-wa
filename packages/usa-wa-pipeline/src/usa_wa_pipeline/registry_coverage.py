@@ -41,6 +41,7 @@ from __future__ import annotations
 import argparse
 import os
 from collections import Counter
+from datetime import date
 from typing import Any
 
 import duckdb
@@ -55,6 +56,7 @@ from usa_wa_pipeline.conformed.roles import SOURCE as ROLE_SOURCE
 from usa_wa_pipeline.conformed.roles import role_rows
 from usa_wa_pipeline.conformed.spans import (
     SpanInputs,
+    as_of_date,
     assignment_rows,
     build_families,
     current_biennium,
@@ -172,6 +174,7 @@ def run_coverage(
     orgs: dict[str, str],
     roles: dict[str, str],
     current_biennium: str,
+    as_of: date,
 ) -> JobResult:
     """Rebuild the families and gate the join. Pure: the job does the reads."""
     # Each guard names what is missing (CR 69's rule): the builders would either
@@ -192,6 +195,7 @@ def run_coverage(
     families = build_families(
         SpanInputs(**staging, events=events),
         current_biennium=current_biennium,
+        as_of=as_of,
         window_counts=window_counts,
         elect_counts=elect_counts,
     )
@@ -238,6 +242,7 @@ async def _coverage_job(ctx: JobContext) -> JobResult:
         orgs=entity_index(await crosswalk_rows(session, KIND_ORG)),
         roles=entity_index(await crosswalk_rows(session, KIND_ROLE)),
         current_biennium=current_biennium(),
+        as_of=as_of_date(),
     )
 
 

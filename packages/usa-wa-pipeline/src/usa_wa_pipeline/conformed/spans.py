@@ -50,7 +50,9 @@ from clearinghouse_domain_legislative.operator_events import KIND_NEVER_SEATED
 from clearinghouse_domain_legislative.operator_overlay import (
     SuccessionEvent,
     apply_operator_events,
+    due_events,
     from_rows,
+    is_due,
     latest_event_biennium_by_member,
     log_departure_misses,
     stale_exempt_members,
@@ -363,6 +365,7 @@ def build_roster_spans(
     *,
     events: list[Any],
     current_biennium: str,
+    as_of: date,
     context_spans: list[TenureSpan] | None = None,
     applied_never_seated: set[SuccessionEvent] | None = None,
 ) -> list[TenureSpan]:
@@ -398,12 +401,13 @@ def build_roster_spans(
     # Scoped to this family's members, mirroring the adapter: matching is by
     # member_id anyway, so an unscoped overlay reads thousands of WSL-era rows
     # to apply none of them.
-    scoped = [e for e in from_rows(events) if e.member_id in members]
+    scoped = [e for e in due_events(from_rows(events), as_of) if e.member_id in members]
     built = build_tenure_spans(resolution.minted, current_biennium=current_biennium, terms=WA_TERMS)
     spans = apply_operator_events(
         built,
         scoped,
         current_biennium=current_biennium,
+        as_of=as_of,
         owned_kinds=set(SPONSOR_KINDS),
         terms=WA_TERMS,
         context_spans=context_spans or [],
@@ -422,6 +426,7 @@ def build_all_spans(
     inputs: SpanInputs,
     *,
     current_biennium: str,
+    as_of: date,
     stale_min_coverage: float = STALE_MIN_COVERAGE_DEFAULT,
     extra_observations: list[Observation] | None = None,
     house_spans: list[TenureSpan] | None = None,
@@ -452,6 +457,11 @@ def build_all_spans(
     stated ``house_spans`` ran its overlay elsewhere, so its departures reach no
     tally; one it closed reads as ``already_closed`` against the family.
 
+    ``as_of`` (usa-wa#617) is the day the build stands on. An event not yet due on it is
+    dropped once, here, before ANY read: the overlays, the #145 stale exemption and the
+    #490 chamber moves all see the due events only, so a pending one moves nothing and
+    is no miss. ``build_house_spans`` drops it the same way from the raw events.
+
     Raises ``ValueError`` when the #228 deepening would be derived from an
     **empty** roster under a non-empty sponsor corpus (CR 57). That combination
     silently re-asserts shallow 1991-start spans (the #97 collapse shape), and
@@ -464,7 +474,7 @@ def build_all_spans(
         inputs = replace(
             inputs, events=[e for e in inputs.events if e.member_id not in roster_members]
         )
-    events = from_rows(inputs.events)
+    events = due_events(from_rows(inputs.events), as_of)
     rosters = committee_rosters(inputs.committee_members)
     roster_map = sponsor_wire_rows(inputs.sponsors)
     if extra_observations is None and inputs.sponsors and not inputs.roster:
@@ -489,6 +499,7 @@ def build_all_spans(
         ),
         events,
         current_biennium=current_biennium,
+        as_of=as_of,
         owned_kinds=set(COMMITTEE_KINDS),
         terms=WA_TERMS,
         applied_departures=applied_departures,
@@ -507,6 +518,7 @@ def build_all_spans(
             sos_results=inputs.sos_results,
             events=inputs.events,
             current_biennium=current_biennium,
+            as_of=as_of,
             stale_min_coverage=stale_min_coverage,
             context_spans=committee_spans,
             applied_departures=applied_departures,
@@ -543,6 +555,7 @@ def build_all_spans(
         build_tenure_spans(observations, current_biennium=current_biennium, terms=WA_TERMS),
         events,
         current_biennium=current_biennium,
+        as_of=as_of,
         owned_kinds=set(SPONSOR_KINDS),
         terms=WA_TERMS,
         context_spans=[*committee_spans, *house],
@@ -553,7 +566,7 @@ def build_all_spans(
         [*committee_spans, *house, *sponsor_spans],
         key=lambda s: (s.member_id, s.kind, s.discriminator, s.start_biennium),
     )
-    log_departure_misses(events, applied=applied_departures, spans=spans)
+    log_departure_misses(events, applied=applied_departures, spans=spans, as_of=as_of)
     return spans
 
 
@@ -569,6 +582,21 @@ def current_biennium(*, today: date | None = None) -> str:
     clock so INV1 cannot fire on a rollover.
     """
     return os.environ.get("USA_WA_BIENNIUM") or term_biennium_on(today or datetime.now(UTC).date())
+
+
+def as_of_date(*, today: date | None = None) -> date:
+    """The day the build stands on (usa-wa#617): an operator event not yet due on it
+    (``operator_overlay.is_due``) waits for the first build that reaches its date.
+
+    Read beside :func:`current_biennium` and from the same pin, so the model and both
+    probes agree on it as on the biennium (CR 1). Unpinned it is today. Pinned with
+    ``USA_WA_BIENNIUM`` it is the later of today and the pinned biennium's first term day:
+    a build pinned ahead (#599's flip build, ``scripts/rollover-rehearsal.sh``, #451)
+    predicts that term's first nightly, so the endings dated the day before it must be
+    due in it. A pin to a past biennium never winds the events back.
+    """
+    today = today or datetime.now(UTC).date()
+    return max(today, WA_TERMS.start(current_biennium(today=today)))
 
 
 def without_future_bienniums(inputs: SpanInputs, *, current_biennium: str) -> SpanInputs:
@@ -685,6 +713,7 @@ def build_families(
     inputs: SpanInputs,
     *,
     current_biennium: str,
+    as_of: date,
     window_counts: Counter | None = None,
     never_seated_stale: list[SuccessionEvent] | None = None,
     elect_counts: Counter | None = None,
@@ -715,7 +744,22 @@ def build_families(
     from the inputs BEFORE the future-biennium guard, because the listing that names a
     member-elect is the next biennium's; they are dated, so no window or membership moves
     them, and outside ``SINGLE_HOLDER_KINDS``, so the clip never reads one.
+
+    ``as_of`` (:func:`as_of_date`, usa-wa#617) reaches both families, each of which drops
+    the events not yet due on it; those are logged here, once. The member-elects read every
+    event, and a ``never_seated`` is never deferred.
     """
+    pending = [e for e in from_rows(inputs.events) if not is_due(e, as_of)]
+    if pending:
+        logger.info(
+            "operator_events_pending",
+            extra={
+                "as_of": as_of.isoformat(),
+                "events": sorted(
+                    f"{e.member_id} {e.kind} {e.effective_date.isoformat()}" for e in pending
+                ),
+            },
+        )
     elect = build_elect_spans(
         sponsors=inputs.sponsors,
         sos_results=inputs.sos_results,
@@ -731,6 +775,7 @@ def build_families(
     spans = build_all_spans(
         inputs,
         current_biennium=current_biennium,
+        as_of=as_of,
         extra_observations=resolution.joined,
         roster_members={o.member_id for o in resolution.minted},
         applied_never_seated=applied_never_seated,
@@ -739,6 +784,7 @@ def build_families(
         resolution,
         events=inputs.events,
         current_biennium=current_biennium,
+        as_of=as_of,
         context_spans=spans,
         applied_never_seated=applied_never_seated,
     )

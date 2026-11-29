@@ -35,6 +35,8 @@ from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
 from usa_wa_pipeline.staging.wsl import COMMITTEE_MEMBER_SCHEMA, FIRST_SEEN_SCHEMA, SPONSOR_SCHEMA
 
 CURRENT = "2025-26"
+#: Every operator event due (usa-wa#617); the #617 cases below pass their own day.
+ALL_DUE = date.max
 
 
 def _span(member_id: str, kind: str = KIND_PARTY, discriminator: str = "democratic") -> TenureSpan:
@@ -237,6 +239,7 @@ def _run(staging, *, persons=None, orgs=None, roles=None):
         orgs=orgs if orgs is not None else {},
         roles=roles if roles is not None else {},
         current_biennium=CURRENT,
+        as_of=ALL_DUE,
     )
 
 
