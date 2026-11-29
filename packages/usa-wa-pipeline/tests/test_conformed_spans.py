@@ -1397,3 +1397,22 @@ def test_build_families_hands_as_of_to_both_families(monkeypatch) -> None:
         "build_all_spans": date(2026, 11, 29),
         "build_roster_spans": date(2026, 11, 29),
     }
+
+
+def test_build_families_logs_the_pending_events_once(caplog) -> None:
+    """CR 1: a pending event is set aside, never silent — the one line an operator reads
+    (in `registry_coverage`'s journal) to see that an entered event is waiting."""
+    events = [
+        SuccessionEvent("1", "departed", date(2026, 12, 5)),
+        SuccessionEvent("1", "vacated", date(2025, 6, 1), "chamber-senate", "14"),
+    ]
+    with caplog.at_level("INFO"):
+        build_families(
+            replace(_inputs(BIENNIUM, CURRENT), events=events),
+            current_biennium=CURRENT,
+            as_of=date(2026, 11, 29),
+        )
+    [record] = [r for r in caplog.records if r.getMessage() == "operator_events_pending"]
+    assert record.levelname == "INFO"
+    assert record.as_of == "2026-11-29"
+    assert record.events == ["1 departed 2026-12-05"]
