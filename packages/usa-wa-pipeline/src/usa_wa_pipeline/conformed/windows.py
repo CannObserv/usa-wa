@@ -241,7 +241,8 @@ def _rules(window: EdgeWindow) -> tuple:
     The window's row decides, never the biennium alone: a return split from its head
     (#517) keys both on one seat, a biennium apart. A start before the row's term can
     only be the span keyed at that term (CR 12); any other start is the span keyed in
-    its own biennium, else — the #282 fallback — the one after it (CR 7)."""
+    a term the window holds (two, for a pre-term day: #607), else — the #282 fallback —
+    the one after it (CR 7)."""
     if window.edge != EDGE_START:
         return (_ends_with,)
     if window.before_term:
