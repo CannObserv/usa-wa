@@ -251,9 +251,9 @@ The overlay (`operator_overlay.apply_operator_events`) is pure and re-applied on
 build, so the wire can never win back a corrected span.
 
 **An event applies from its date** (#617), against the build's `as_of` (`spans.as_of_date()`,
-today or a pin's term start). The date is inclusive: a `departed`/`vacated` date is the last day
-served, so it applies from the build after it; a `seated` date is the first, so from the build on
-it. Until then the event is pending: the span stays as the wire built it, so `is_active` keeps
+the later of today and a pin's term start). The date is inclusive: a `departed`/`vacated` date
+is the last day served, so it applies from the build after it; a `seated` date is the first, so
+from the build on it. Until then the event is pending: the span stays as the wire built it, so `is_active` keeps
 meaning *open*, never *closed with an end still ahead*.
 
 ### `committee_succession_events` — link-shaped
