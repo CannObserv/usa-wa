@@ -5,11 +5,13 @@
 
 class production
 posture scheduled
-# The owner's round is monthly (the windows below); absent, the reader says weekly.
-cadence monthly
+# The owner's round is weekly since 2026-11-29 (#593; monthly from #497): one run
+# a week in either window below, beside the week's Dependabot lock PR. Declared,
+# though the reader's default is weekly too, so the decision is in the knob.
+cadence weekly
 
 # --- when -----------------------------------------------------------------
-# The owner's monthly window (2026-10-14): Tuesday or Wednesday, 09:00-16:30
+# The owner's window (2026-10-14), each week since 2026-11-29: Tuesday or Wednesday, 09:00-16:30
 # PDT / 08:00-15:30 PST, so nothing moves at a DST change. Every step's whole
 # span, the reboot included, must fit inside one and clear the quiet ranges
 # below, or apply.sh refuses it.

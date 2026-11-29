@@ -1,19 +1,19 @@
 # Moves uv.lock (#499). Nothing else did: #497's probe found 43 OSV advisories
-# in a lock no bot or gate touched. Owner's decision (2026-10-15): monthly, one
-# grouped PR, landed in the patching-hosts window (.skills/patching-hosts'
+# in a lock no bot or gate touched. Owner's decision (2026-10-15; weekly since
+# 2026-11-29): weekly, one grouped PR, landed in that week's patching-hosts window (.skills/patching-hosts'
 # `window` lines) beside the OS run; a merge deploys only via
 # `uv sync --locked` + `systemctl restart usa-wa` (AGENTS.md, Server Lifecycle).
 # Between runs, scripts/audit-lock.sh reports new advisories on every pre-ship.
 # It is also the only signal for transitive packages: the uv updater targets
 # direct dependencies only (dependabot-core#14073; 34 of #499's 43 advisories
-# were transitive), so each month's landing runs it on the PR's branch
+# were transitive), so each week's landing runs it on the PR's branch
 # (docs/DEPLOYMENT-HOST.md, Dependency updates). The relock is not confined to
 # the PR's table: #504 named 12 packages and moved 22, so review the lock diff.
 # No workspace dependency may declare extras: the updater gives `name[extra]`
 # no previous version and discards the whole group, green and silent
 # (dependabot-core#16431; #499's first run, on sqlalchemy[asyncio]).
 #
-# github-actions too (#593 CR 14), weekly like the cohort (CR 15): it was out
+# github-actions too (#593 CR 14), weekly like uv and the cohort (CR 15): it was out
 # while a re-render of context-cadence.yml wrote the template's checkout pin
 # over the installed one, and since #373 install-cadence.sh keeps an installed
 # SHA pin verbatim. Its PR moves a workflow only, so it lands as any PR does and
@@ -32,7 +32,7 @@ updates:
   - package-ecosystem: "uv"
     directory: "/" # the workspace root: one uv.lock for every member
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     # The members are packages with a build backend, so the default `auto`
     # resolves to `widen`, which uv does not support (dependabot-core#15290;
     # CannObserv/notifier#33). Under uv this one still raises the floor of every
@@ -43,7 +43,7 @@ updates:
     # `lockfile-only` would skip any bump past a `<N` cap without a word (#526).
     versioning-strategy: increase-if-necessary
     groups:
-      # One PR a month, reviewed and landed as one window step.
+      # One PR a week, reviewed and landed as one window step.
       all-dependencies:
         patterns:
           - "*"

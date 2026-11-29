@@ -7,7 +7,7 @@ shared venv (#279), memory exhaustion (#389), a full disk (#394), apt restarting
 mid-patch (#430) — and what guards each. Losing the host itself is
 [RECOVERY.md](RECOVERY.md)'s: the nightly backup to GCS, and the restore in [RECOVERY-RESTORE.md](RECOVERY-RESTORE.md) (#434).
 The disk-GC commands came here from [`COMMANDS.md`](COMMANDS.md).
-The monthly Dependabot recipe came here from [`DEPLOYMENT.md`](DEPLOYMENT.md) (#526).
+The Dependabot recipe came here from [`DEPLOYMENT.md`](DEPLOYMENT.md) (#526).
 
 ## Main-only checkout (issue #87)
 
@@ -232,8 +232,8 @@ sysctl vm.min_free_kbytes
 ## OS updates (#497)
 
 This image masks the apt timers, and `APT::Periodic::Enable` is `0`, so nothing patches the host
-unattended. Posture `scheduled`: a monthly, owner-approved run under the vendored
-`patching-hosts` skill (its `SKILL.md`, "The run"), in the knob's window. What only the
+unattended. Posture `scheduled`: a weekly (monthly until 2026-11-29), owner-approved run under
+the vendored `patching-hosts` skill (its `SKILL.md`, "The run"), in the knob's window. What only the
 owner knows — the window, quiet ranges, the backup standing in for a dump, the caller — is the knob
 [`.skills/patching-hosts`](../.skills/patching-hosts), pinned by
 `scripts/tests/test_patching_hosts_knob.py`: move a timer without its quiet range and the suite
@@ -267,8 +267,8 @@ is a finding: reopen provisioner#62 with the reading.
 ## Dependency updates (#499)
 
 **Where `uv.lock` changes come from (#499).** `.github/dependabot.yml` opens one
-grouped PR a month; the owner lands it in the patching-hosts window
-(`.skills/patching-hosts`) beside the OS run, then deploys it with the block in
+grouped PR a week (monthly until 2026-11-29); the owner lands it in that week's
+patching-hosts window (`.skills/patching-hosts`) beside the OS run, then deploys it with the block in
 [`DEPLOYMENT.md` § Deploy convention](DEPLOYMENT.md#deploy-convention-units-never-sync-the-venv-issue-30)
 (`git pull`, `uv sync --locked`, restart).
 That PR **targets direct dependencies only** (dependabot-core#14073), and 34 of
@@ -276,7 +276,7 @@ That PR **targets direct dependencies only** (dependabot-core#14073), and 34 of
 `scripts/audit-lock.sh` is the signal for those: it prints `uv audit --frozen`'s OSV
 findings at the top of every `pre-ship.sh`, report-only (exit 0 whatever it finds,
 so a disclosure elsewhere never blocks an unrelated ship), and each advised package
-it lists takes `uv lock --upgrade-package <name>` — on the month's PR, or
+it lists takes `uv lock --upgrade-package <name>` — on the week's PR, or
 out-of-cycle for an advisory that warrants it, with the same deploy.
 
 **Its table is not its diff.** #504's PR named 12 packages and moved 22 in `uv.lock`,
@@ -288,7 +288,7 @@ landing. Since #572 every specifier carries an upper bound
 `increase-if-necessary` must widen the cap to admit it, as #504 did with
 `pytest-cov<7` → `<8`.
 
-**Landing the month's PR.** No CI runs on it, and the uv updater has open bugs on
+**Landing the week's PR.** No CI runs on it, and the uv updater has open bugs on
 this layout (a virtual root over `packages/*`), so it is gated by hand, in a worktree —
 never the prod checkout (#87):
 

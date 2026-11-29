@@ -1,7 +1,7 @@
 """Tailscale's apt origin is followed, and scoped to what it was added for (#497).
 
 The patching-hosts knob says ``origin pkgs.tailscale.com follow``, so the
-monthly maintenance lane takes the site's upgrades. At apt's default priority,
+weekly maintenance lane takes the site's upgrades. At apt's default priority,
 500, the site ties Ubuntu's archive: a package it served under an Ubuntu name at
 a higher version would replace Ubuntu's (the skill's policy.md, "Two lanes";
 NodeSource replaced Ubuntu's ``nodejs`` that way on CannObserv/processor#344).
