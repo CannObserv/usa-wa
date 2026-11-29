@@ -18,7 +18,12 @@ them as `OperatorEvent`s, stored in `registry.operator_events`. The nightly pipe
 them as a curated input (`usa_wa_pipeline.operator_read`) and applies each as an authoritative
 **overlay** on every span family after `build_tenure_spans` (`conformed/spans.py`,
 `conformed/house.py`), so the overlay re-applies every build and the wire can never win back a
-corrected span (self-durable). A recorded event publishes after the next nightly. Provenance:
+corrected span (self-durable). A recorded event publishes after the next nightly **that has
+reached its date** (#617): `departed`/`vacated` date the member's last day, so they apply from
+the nightly after it; `seated` applies from the nightly on it. An event known ahead (a
+resignation effective later, a defeated incumbent's term end) is safe to enter early: until
+then the span stays open and active, and nothing logs a miss. A pinned build
+(`USA_WA_BIENNIUM`) stands on the later of today and its term's first day. Provenance:
 each write's attestation body lands in the raw store under the `usa_wa_operator` source, which
 the weekly integrity sweep covers — its only provenance since #412 PR F dropped the Postgres
 `FetchEvent`/`RawPayload` tables.

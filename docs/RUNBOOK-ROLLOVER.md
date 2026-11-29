@@ -84,6 +84,12 @@ the night is unaccepted:
   roster is short of 49 senators and 98 seated House Positions. As of 11-24 it was 44 and 74
   sponsors. House seats reopen only through the 2026 ballot (below). That email is real: it
   names the open seats.
+- **LD25 Position 2 (#599).** If WSL still lists Jacobsen (31528) for 2027-28, her
+  `vacated`/`defeated` dated 2027-01-10 is entered at the mid-December re-check, not in the
+  01-10 → 01-11 gap: since #617 an ending applies from the nightly *after* its date. She reads
+  active through the 01-10 nightly; the 01-11 nightly ends her seat at 01-10 and Strickling
+  (36572) holds it from 01-11. Without the event both hold it and `assignments_seat_occupancy`
+  (error) stops the 01-11 publish.
 - **If no email came,** check that the nightly ran (`GET /health/datasets`,
   `GET /api/v1/health/jobs`).
 
