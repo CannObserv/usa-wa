@@ -30,6 +30,14 @@ start dates the span keyed in its own biennium first. The window's row picks the
 because a return split from its head (#517) puts both keys on one seat. The key is
 unchanged either way, so no span re-keys here.
 
+**The pre-term January days (#607).** Under the statutory clock (#598) the days between
+Jan 1 of an odd year and its term's start belong to the outgoing term, while a start dated
+in them belongs to the term it precedes (#282, the overlay's ``_opens_after_seating``). A
+window holding days of both terms — "January 1983", "Appointed 1983" — is read in both:
+each rule keys on either term, and exactly one span must answer. Two (a #517 split return
+holding the previous term on the same seat) is ``ambiguous``, never a guess; every such
+window is counted as ``straddling`` and logged, so the first live one is seen.
+
 Seat spans only, Senate only: no House span starts before 2001, and party follows the
 seat's attestation rather than its dates. Pre-1991 rows only — the roster's later rows
 are join evidence, and that era's boundaries are operator events.
@@ -125,16 +133,29 @@ def _on_seat(span: TenureSpan, window: EdgeWindow) -> bool:
     )
 
 
+def _window_terms(span: TenureSpan, window: EdgeWindow) -> set[str]:
+    """The terms (``span.terms``) holding the window's days: one, or two when it
+    straddles a term start (#607)."""
+    first, last = window.window
+    return {span.terms.biennium_on(first), span.terms.biennium_on(last)}
+
+
+def _straddles(span: TenureSpan, window: EdgeWindow) -> bool:
+    """The window holds days of two terms: the pre-term January days and the term's own."""
+    return len(_window_terms(span, window)) > 1
+
+
 def _starts_with(span: TenureSpan, window: EdgeWindow) -> bool:
-    """The span whose start this window dates: keyed in the window's biennium."""
-    return span.start_biennium == span.terms.biennium_on(window.window[0])
+    """The span whose start this window dates: keyed in a term the window holds."""
+    return span.start_biennium in _window_terms(span, window)
 
 
 def _starts_after(span: TenureSpan, window: EdgeWindow) -> bool:
-    """An appointment only: the span keyed the biennium AFTER the window's
+    """An appointment only: the span keyed the biennium AFTER a term the window holds
     (``_opens_after_seating``)."""
-    biennium = span.terms.biennium_on(window.window[0])
-    return not window.election and previous_biennium(span.start_biennium) == biennium
+    return not window.election and previous_biennium(span.start_biennium) in _window_terms(
+        span, window
+    )
 
 
 def _ends_with(span: TenureSpan, window: EdgeWindow) -> bool:
@@ -216,6 +237,24 @@ def _rules(window: EdgeWindow) -> tuple:
     return (_starts_with, _starts_after)
 
 
+def _count_straddling(
+    families: dict[str, list[TenureSpan]], window: EdgeWindow, counts: Counter
+) -> None:
+    """Count and log a start window holding days of two terms (#607), by its seat's own
+    calendar: none in the corpus when #607 measured it (2026-11-29)."""
+    if window.edge != EDGE_START or not any(
+        _on_seat(span, window) and _straddles(span, window)
+        for spans in families.values()
+        for span in spans
+    ):
+        return
+    counts["straddling"] += 1
+    logger.info(
+        "annotation_window_straddles_term_start",
+        extra={"member_id": window.member_id, "edge": EDGE_START, "clause": window.clause},
+    )
+
+
 def apply_windows(
     families: dict[str, list[TenureSpan]], windows: list[EdgeWindow]
 ) -> tuple[dict[str, list[TenureSpan]], Counter]:
@@ -225,6 +264,7 @@ def apply_windows(
     counts: Counter = Counter()
     out = {source: list(spans) for source, spans in families.items()}
     for window in windows:
+        _count_straddling(out, window, counts)
         rules = _rules(window)
         hits: list[tuple[str, int]] = []
         for matches in rules:
