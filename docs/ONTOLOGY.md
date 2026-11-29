@@ -182,7 +182,11 @@ biennium)`. The resolution of the whole model is therefore **one biennium**:
 term opens on the second Monday in January and closes the day before the next one opens
 (RCW 44.04.021), so 2025-26 runs 2025-01-13 → 2027-01-10. Before the 1981 floor terms are
 calendar years (#604). Every dated event is bucketed into a biennium on the same calendar,
-so a seating dated before its term's start belongs to the term still running.
+so a seating dated before its term's start falls in the term still running. A tenure it
+**starts**, though, is the term it precedes (#282): one no running span holds dates the next
+term's span and keeps that term's key, so a start can precede its term's first day
+(`seat:senate:ld-48` 2025-26 opens 2025-01-07, before 2025-01-13). The roster's windows (#607)
+and the clip's bound (#608) read those pre-term January days the same way.
 
 Quantization is what **motivates operator events** (§3). A mid-biennium succession is invisible to
 every wire signal: a member who died in April stays named in the cumulative roster all biennium,

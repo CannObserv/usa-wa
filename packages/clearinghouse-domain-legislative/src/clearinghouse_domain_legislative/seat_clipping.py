@@ -221,8 +221,15 @@ def _tenure_order(span: TenureSpan) -> tuple[date, date]:
 
 def _in_start_term(day: date, span: TenureSpan) -> bool:
     """``day`` falls in the term of ``span``'s start biennium (#598: ``span.terms``) — the
-    bound a clipped ``valid_from`` must respect, since ``source_id`` is keyed on it."""
-    return span.terms.start(span.start_biennium) <= day <= span.terms.end(span.start_biennium)
+    bound a clipped ``valid_from`` must respect, since ``source_id`` is keyed on it.
+
+    The floor is the term's start, or the span's own when a source dated it earlier (#608):
+    a seating in the January days before a term opens belongs to that term (#282, the
+    overlay's rule), so a handoff in those days is clipped, not refused. Still keyed on
+    ``start_biennium``, so the key never moves. The clip only raises a start, so for its
+    caller the floor never refuses: ``start_leaves_biennium`` is the ceiling's alone."""
+    floor = min(span.terms.start(span.start_biennium), span.valid_from)
+    return floor <= day <= span.terms.end(span.start_biennium)
 
 
 def _multi_holder(capacity: Capacity, a: TenureSpan, b: TenureSpan) -> bool:

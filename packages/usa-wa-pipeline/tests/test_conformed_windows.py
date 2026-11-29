@@ -6,6 +6,7 @@ from datetime import date
 from clearinghouse_domain_legislative.span_kinds import KIND_PARTY, KIND_SENATE
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_adapter_legislature.roster_pdf.normalize import RosterRecord
+from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_pipeline.conformed.spans import ROSTER_SOURCE, SOURCE
 from usa_wa_pipeline.conformed.windows import EdgeWindow, apply_windows, edge_windows
 
@@ -220,3 +221,94 @@ def test_an_election_to_another_office_opens_nothing() -> None:
     assert [
         w.edge for w in _windows("Resigned; Elected to Congress, 7th District May 17, 1977")
     ] == []
+
+
+# --- the pre-term January days (#607): a window straddling a term start -----------------
+#
+# Under the statutory clock (#598) 1983-01-01..09 belong to 1981-82's term, while a start
+# dated in them belongs to 1983-84 (#282, the overlay's rule). A window holding days of
+# both terms is matched against both, and exactly one span must answer.
+
+
+def _wa(span: TenureSpan) -> TenureSpan:
+    """``span`` on WA's statutory term calendar, its observed edges on the terms' days."""
+    span = replace(span, terms=WA_TERMS)
+    frm = WA_TERMS.start(span.start_biennium) if span.start_basis == "observed" else span.valid_from
+    to = WA_TERMS.end(span.end_biennium) if span.end_basis == "observed" else span.valid_to
+    return replace(span, valid_from=frm, valid_to=to)
+
+
+def test_a_january_election_window_finds_the_term_it_precedes() -> None:
+    """ "Elected January 1983" opens 1983-01-01, in 1981-82's term. Read by its first day
+    alone it keys nothing (the one-biennium fallback is an appointment's), so it went
+    unmatched; matched against both terms, the 1983-84 span answers. An election before
+    the convening says nothing about the start, so the edge stays where the term put it."""
+    windows = _windows("Elected January 1983", year=1983)
+    span = _wa(_span(start="1983-84", end="1983-84"))
+    (out,), counters = _apply([span], windows)
+    assert "unmatched" not in counters
+    assert counters["election_not_later"] == 1
+    assert out == span
+
+
+def test_a_january_appointment_dates_the_term_it_precedes() -> None:
+    windows = _windows("Appointed January 1983", year=1983)
+    (out,), counters = _apply([_wa(_span(start="1983-84", end="1983-84"))], windows)
+    assert (out.start_biennium, out.valid_from, out.start_basis) == (
+        "1983-84",
+        date(1983, 1, 1),
+        "dated",
+    )
+    assert counters["start"] == 1
+
+
+def test_a_straddling_window_never_dates_the_previous_terms_span_on_the_seat() -> None:
+    """The #517 shape: a split return holds 1981-82 on the same seat. Read by its first
+    day, "Appointed January 1983" dated that head, collapsing a two-year tenure into its
+    last nine days. Two terms, two candidates: the window guesses neither, and says so."""
+    windows = _windows("Appointed January 1983", year=1983)
+    head = _wa(_span(start="1981-82", end="1981-82"))
+    tail = _wa(_span(start="1983-84", end="1983-84"))
+    (first, second), counters = _apply([head, tail], windows)
+    assert (first, second) == (head, tail)
+    assert counters["ambiguous"] == 1
+    assert counters["start"] == 0
+
+
+def test_a_straddling_window_is_counted() -> None:
+    """The counter that logs the first live case: every start window holding days of two
+    terms, matched or not (#607 (c))."""
+    windows = _windows("Appointed January 1983", year=1983) + _windows("Appointed Oct. 1971")
+    _spans, counters = _apply([_wa(_span(start="1983-84", end="1983-84"))], windows)
+    assert counters["straddling"] == 1
+
+
+def test_a_window_inside_one_term_is_not_straddling() -> None:
+    """Before the statute's 1981 floor the term IS the calendar biennium: a January window
+    holds one term's days, and nothing changes for the pre-1981 corpus."""
+    windows = _windows("Appointed January 1973", year=1973)
+    (out,), counters = _apply([_wa(_span(start="1973-74", end="1973-74"))], windows)
+    assert "straddling" not in counters
+    assert (out.valid_from, out.start_basis) == (date(1973, 1, 1), "dated")
+
+
+def test_a_day_in_the_pre_term_days_never_dates_the_previous_terms_span() -> None:
+    """CR 1: a day-dated election inside the pre-term days — 1983-01-05, before 1983-84
+    opens on the 10th — holds no second term by its ends alone, yet a start dated there
+    belongs to the term it precedes (#282). Read in the outgoing term only, it raised a
+    split head's start to its last five days."""
+    windows = _windows("Elected January 5, 1983 to serve unexpired term", year=1983)
+    head = _wa(_span(start="1981-82", end="1981-82"))
+    tail = _wa(_span(start="1983-84", end="1983-84"))
+    (first, second), counters = _apply([head, tail], windows)
+    assert (first, second) == (head, tail)
+    assert counters["ambiguous"] == 1
+
+
+def test_a_day_in_the_pre_term_days_finds_the_term_it_precedes() -> None:
+    windows = _windows("Elected January 5, 1983 to serve unexpired term", year=1983)
+    span = _wa(_span(start="1983-84", end="1983-84"))
+    (out,), counters = _apply([span], windows)
+    assert "unmatched" not in counters
+    assert counters["election_not_later"] == 1
+    assert counters["straddling"] == 1
