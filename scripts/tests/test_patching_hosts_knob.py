@@ -4,7 +4,7 @@
 this repo's owner knows: the window, the quiet ranges, the backup that stands in
 for a dump, who is told before a restart. **A malformed line makes the host
 report-only** until it is fixed, which reads as "nothing to do" at the next
-monthly run rather than as an error, so the skill's own reader runs here.
+weekly run rather than as an error, so the skill's own reader runs here.
 
 The reader ships in the submodule; an unpopulated one (a fresh worktree) skips
 that test. The rest are pure parses of the knob and ``deploy/``:
@@ -193,9 +193,11 @@ def test_the_pinned_canonical_gc_schedule_is_the_installed_one() -> None:
     assert _unit_setting(service, "TimeoutStartSec") == CANONICAL_GC_TIMEOUT
 
 
-def test_the_cadence_is_monthly() -> None:
-    """The owner's round is monthly (Tue/Wed windows, #497); absent, the reader says weekly."""
-    assert _read_knob()["cadence"]["value"] == "monthly"
+def test_the_cadence_is_weekly() -> None:
+    """The owner's round is weekly since 2026-11-29 (#593; monthly from #497): one run a week,
+    in its Tue or Wed window, beside the week's Dependabot lock PR. Declared, not left to the
+    reader's weekly default, so the decision is in the knob."""
+    assert _read_knob()["cadence"]["value"] == "weekly"
 
 
 def test_no_window_meets_a_quiet_range() -> None:

@@ -1,7 +1,7 @@
 """``.github/dependabot.yml`` is the update mechanism for ``uv.lock`` (#499).
 
-Owner's decision (2026-10-15): Dependabot monthly, one grouped PR, landed in the
-patching-hosts window (``.skills/patching-hosts``) next to the OS run; the
+Owner's decision (2026-10-15, weekly since 2026-11-29): Dependabot weekly, one
+grouped PR, landed in the patching-hosts window (``.skills/patching-hosts``) next to the OS run; the
 report-only ``scripts/audit-lock.sh`` shows a disclosure between runs. A
 mistyped Dependabot config stops producing PRs without erroring anywhere a
 person looks, so each property is pinned here. CannObserv/broker's and
@@ -15,8 +15,9 @@ CannObserv/notifier's ``test_dependabot.py`` are the templates.
   from, and a block without a schedule is rejected silently (power-map's
   config). Every ``uses:`` is a SHA pin with its version in a comment, the form
   Dependabot moves and the installer keeps.
-* **``uv`` monthly, one group over everything**, so each month brings one lock
-  PR; **``github-actions`` weekly**, the cohort's interval (#593 CR 15).
+* **Both weekly** (owner, 2026-11-29; #593 CR 15), the cohort's interval: the
+  ``uv`` block is one group over everything, so each week brings one lock PR,
+  landed in that week's patching window.
 * **``increase-if-necessary``.** The members are packages with a build backend;
   ``auto`` resolves to ``widen`` for libraries, unsupported for uv
   (dependabot-core#15290, notifier#33).
@@ -121,18 +122,19 @@ def test_it_reads_the_workspace_root_lock():
     assert (REPO / "uv.lock").is_file()
 
 
-def test_it_runs_monthly():
-    assert _block("uv")["schedule"]["interval"] == "monthly"
+def test_it_runs_weekly():
+    """Weekly since 2026-11-29 (owner, #593), with the patching round."""
+    assert _block("uv")["schedule"]["interval"] == "weekly"
 
 
 def test_one_group_covers_every_dependency():
-    """One PR a month, not one per package."""
+    """One PR a week, not one per package."""
     groups = _block("uv").get("groups") or {}
     assert len(groups) == 1, groups
     (group,) = groups.values()
     assert group.get("patterns") == ["*"], group
     assert not group.get("exclude-patterns"), group
-    assert "dependency-type" not in group, "a dependency-type would split the month's PR"
+    assert "dependency-type" not in group, "a dependency-type would split the week's PR"
 
 
 def test_strategy_is_not_the_unsupported_widen():
@@ -170,7 +172,7 @@ def test_no_workspace_dependency_declares_extras():
         if EXTRAS.match(r)
     ]
     assert not bad, (
-        "a dependency with extras makes Dependabot drop the whole monthly PR "
+        "a dependency with extras makes Dependabot drop the whole weekly PR "
         "(dependabot-core#16431); declare the extra's requirements directly:\n  " + "\n  ".join(bad)
     )
 
