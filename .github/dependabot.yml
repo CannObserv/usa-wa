@@ -26,6 +26,7 @@ updates:
     directory: "/" # scans .github/workflows/; "/.github/workflows" opens nothing
     schedule:
       interval: "weekly" # a block without one is rejected silently
+      day: "monday" # before the Tue/Wed window (#593 CR 19)
     commit-message:
       prefix: "chore"
 
@@ -33,6 +34,9 @@ updates:
     directory: "/" # the workspace root: one uv.lock for every member
     schedule:
       interval: "weekly"
+      # Declared, not Dependabot's default: the PR must open before the week's
+      # first patching window (.skills/patching-hosts, Tue), or it waits a week.
+      day: "monday"
     # The members are packages with a build backend, so the default `auto`
     # resolves to `widen`, which uv does not support (dependabot-core#15290;
     # CannObserv/notifier#33). Under uv this one still raises the floor of every
