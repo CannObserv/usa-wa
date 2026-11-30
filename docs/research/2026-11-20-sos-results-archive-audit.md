@@ -474,8 +474,9 @@ all four as real.
   it reads as 63 missing members. Filed as #588.
   - **2026-11-30: fixed by #588.** The parse now reads the `DISTRICT NO. N` banner per column
     and per row, and `stg_roster_members` has 60 districts with the same 8,589 rows. Re-run
-    against the fixed parse with **no** district mapping, the § 5 House 1910–1964 row is
-    unchanged (2,524 on the ballot, 27 near-misses, 4 not on the ballot). The 63 go to 0, and
+    against the fixed parse with **no** district mapping, § 5's House 1914–1964 row is
+    unchanged at 2,524 of 2,555 on the ballot, as are that era's 27 near-misses and 4 not on
+    the ballot (the scratch era table behind § 5). The 63 go to 0, and
     the one pre-1931 House miss that remains is the same 1916 member the mapped run already
     missed. One derived winner is gained (1920): the mapping merged LD54 and LD56 into LD55's
     races, and that skewed one pool. The mapping above also lacked 57 → 59, which cost
