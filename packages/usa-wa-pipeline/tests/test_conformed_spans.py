@@ -21,7 +21,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_PARTY,
     KIND_SENATE,
 )
-from clearinghouse_domain_legislative.tenure_spans import TenureSpan
+from clearinghouse_domain_legislative.tenure_spans import Observation, TenureSpan
 from usa_wa_common.legislative_calendar import term_biennium_on
 from usa_wa_pipeline.conformed import spans as spans_module
 from usa_wa_pipeline.conformed.span_key import span_key
@@ -1439,3 +1439,66 @@ def test_build_families_logs_the_pending_events_once(caplog) -> None:
     assert record.levelname == "INFO"
     assert record.as_of == "2026-11-29"
     assert record.events == ["1 departed 2026-12-05"]
+
+
+def _refusals(caplog) -> list[str]:
+    return [
+        r.reason for r in caplog.records if r.message == "operator_seated_no_span_out_of_biennium"
+    ]
+
+
+def _historical_seating(sponsors, committee_members, event, caplog, **kwargs) -> list[TenureSpan]:
+    with caplog.at_level("INFO"):
+        return build_all_spans(
+            SpanInputs(sponsors=sponsors, committee_members=committee_members, events=[event]),
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            house_spans=NO_HOUSE,
+            stale_min_coverage=0.5,
+            **{"extra_observations": NO_DEEPENING, **kwargs},
+        )
+
+
+def test_a_stale_ghosts_post_departure_senate_seating_attests_nothing(caplog) -> None:
+    """usa-wa#633 CR 2: senator 100 sat through 2019-20 and is still listed in 2021-22,
+    on no committee then or later (the #105 ghost). A seating mistyped into 2021-22 is the
+    member's latest event, so the #145 exemption keeps that stale row and builds a party
+    span across the term. That span existed only for the event under test, so it cannot
+    attest the seating: nothing mints."""
+    spans = _historical_seating(
+        [_sponsor("100", "2019-20"), _sponsor("100", "2021-22"), _sponsor("101", "2021-22")],
+        [_committee_member("100", "2019-20"), _committee_member("101", "2021-22")],
+        SuccessionEvent("100", "seated", date(2022, 3, 1), KIND_SENATE, "15"),
+        caplog,
+    )
+    assert [s.source_id for s in spans if s.kind == KIND_SENATE and s.discriminator == "15"] == []
+    assert _refusals(caplog) == ["unattested"]
+
+
+def test_a_committee_seating_is_not_attested_by_another_committees_span(caplog) -> None:
+    """usa-wa#633 CR 3: 100 sat on committee 500 in 2021-22, and a seating names committee
+    600 in that term. The minted row's citation is keyed on (100, 600, 2021-22), which no
+    roster lists, so the committee-500 span is no evidence: nothing mints."""
+    spans = _historical_seating(
+        [_sponsor("100", "2021-22"), _sponsor("100", CURRENT)],
+        [_committee_member("100", "2021-22"), _committee_member("100", CURRENT)],
+        SuccessionEvent("100", "seated", date(2022, 3, 1), KIND_COMMITTEE, "600"),
+        caplog,
+    )
+    assert {s.discriminator for s in spans if s.kind == KIND_COMMITTEE} == {"500"}
+    assert _refusals(caplog) == ["unattested"]
+
+
+def test_a_pre_wsl_senate_seating_is_attested_by_the_deepened_party_span(caplog) -> None:
+    """usa-wa#633 regression pin: no WSL listing exists before 1991-92, so a pre-1991
+    Senate seating the roster never positioned is attested only through the #228
+    roster-deepened party span. No stale set reaches that far back, so it still mints."""
+    spans = _historical_seating(
+        [_sponsor("100", CURRENT)],
+        [_committee_member("100", CURRENT)],
+        SuccessionEvent("100", "seated", date(1988, 3, 1), KIND_SENATE, "15"),
+        caplog,
+        extra_observations=[Observation("100", KIND_PARTY, "republican", "1987-88")],
+    )
+    assert "100:chamber-senate:15:1987-88" in {s.source_id for s in spans}
+    assert _refusals(caplog) == []

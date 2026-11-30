@@ -505,6 +505,9 @@ def build_all_spans(
         as_of=as_of,
         owned_kinds=set(COMMITTEE_KINDS),
         terms=WA_TERMS,
+        # usa-wa#633 CR 3: a minted committee row is cited by that committee's roster for
+        # the term, so only a span on that committee attests the seating.
+        attest_by_seat=True,
         applied_departures=applied_departures,
         applied_never_seated=applied_never_seated,
     )
@@ -541,7 +544,7 @@ def build_all_spans(
     # exemption, then the #144 artifact denylist as a hard union — the same
     # order as sponsors/build.py, where each step's rationale lived (git history
     # since #412 PR F).
-    exclusions = stale_exclusions_by_biennium(
+    stale = stale_exclusions_by_biennium(
         roster_map,
         committee_member_ids_by_biennium(rosters),
         min_coverage=stale_min_coverage,
@@ -549,7 +552,7 @@ def build_all_spans(
     latest_event_biennium = latest_event_biennium_by_member(events, terms=WA_TERMS)
     exclusions = {
         biennium: (ids - stale_exempt_members(latest_event_biennium, biennium))
-        for biennium, ids in exclusions.items()
+        for biennium, ids in stale.items()
     }
     exclusions = with_artifact_exclusions(exclusions)
 
@@ -562,6 +565,10 @@ def build_all_spans(
         owned_kinds=set(SPONSOR_KINDS),
         terms=WA_TERMS,
         context_spans=[*committee_spans, *house],
+        # usa-wa#633 CR 2: the exclusions before the #145 exemption. A seating the
+        # exemption is granted for would otherwise attest itself through the party span
+        # the exemption builds from the ghost row.
+        stale_by_biennium=stale,
         applied_departures=applied_departures,
         applied_never_seated=applied_never_seated,
     )

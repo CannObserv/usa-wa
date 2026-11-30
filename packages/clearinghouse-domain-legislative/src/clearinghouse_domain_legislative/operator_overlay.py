@@ -350,6 +350,8 @@ def _closed_seating_refusal(
     *,
     context: list[TenureSpan],
     attested_by_biennium: Mapping[str, AbstractSet[str]],
+    stale_by_biennium: Mapping[str, AbstractSet[str]],
+    attest_by_seat: bool,
 ) -> str | None:
     """Why a historical seating may not mint its closed tenure, or ``None`` if it may
     (usa-wa#586).
@@ -365,7 +367,16 @@ def _closed_seating_refusal(
       a span of theirs in ``spans`` or ``context`` overlaps it, of any kind, nor does
       ``attested_by_biennium`` list them in it. A mistyped date would otherwise mint a short
       phantom tenure that no source corroborates, and the row's citation, which rests on the
-      term's listing, would be empty. Checked last, so a refusal above keeps its reason."""
+      term's listing, would be empty. Checked last, so a refusal above keeps its reason.
+      Two narrowings (usa-wa#633):
+
+      - A member ``stale_by_biennium`` lists in the term is attested by nothing there (CR 2).
+        Their listing is a ghost row of a wire that names members after they leave, and a
+        span of theirs in the term, in ``spans`` or in ``context``, may exist only because
+        the caller's exemption kept that row for the event: the seating under test.
+      - Under ``attest_by_seat``, only a span on the seating's own seat attests it (CR 3).
+        A committee row's citation is keyed on that (member, committee, term) membership,
+        so another committee's span is no evidence for it."""
     biennium = terms.biennium_on(event.effective_date)
     ceiling = terms.end(biennium)
     if ceiling >= as_of:
@@ -382,11 +393,17 @@ def _closed_seating_refusal(
         )
         if overlaps or span.start_biennium == biennium:
             return "same_seat_span"
+    if event.member_id in stale_by_biennium.get(biennium, ()):
+        return "unattested"
     floor = terms.start(biennium)
     if event.member_id in attested_by_biennium.get(biennium, ()) or any(
         span.member_id == event.member_id
         and span.valid_from <= ceiling
         and (span.valid_to is None or floor <= span.valid_to)
+        and (
+            not attest_by_seat
+            or (span.kind, span.discriminator) == (event.seat_kind, event.seat_discriminator)
+        )
         for span in [*spans, *context]
     ):
         return None
@@ -407,6 +424,8 @@ def apply_operator_events(
     applied_never_seated: set[SuccessionEvent] | None = None,
     mint_closed_seatings: bool = True,
     attested_by_biennium: Mapping[str, AbstractSet[str]] | None = None,
+    stale_by_biennium: Mapping[str, AbstractSet[str]] | None = None,
+    attest_by_seat: bool = False,
 ) -> list[TenureSpan]:
     """Return ``spans`` with the operator events applied (``spans`` untouched).
 
@@ -456,10 +475,17 @@ def apply_operator_events(
     ``attested_by_biennium`` (usa-wa#628) maps a biennium to the member ids a source lists in
     it. A historical seating mints only where the member is attested in its term: by that
     listing, or by any span of theirs in ``spans`` or ``context_spans`` overlapping the term.
-    The House builder passes its sponsor roster less its #105 stale rows (a cumulative wire
-    lists members after they leave). It runs before the sponsor builder, so its context
-    holds the committee spans and not the party span, and a seated appointee on no
-    committee would otherwise be refused.
+    The House builder passes its sponsor roster, and the #105 stale rows in it reach
+    ``stale_by_biennium`` below (a cumulative wire lists members after they leave). It runs
+    before the sponsor builder, so its context holds the committee spans and not the party
+    span, and a seated appointee on no committee would otherwise be refused.
+
+    ``stale_by_biennium`` (usa-wa#633) maps a biennium to the member ids whose listing in it is
+    a stale row (#105), read before any exemption the caller grants for the events (#145). A
+    seating in such a term is attested by nothing: the exemption the event grants may have
+    built the very span that would vouch for it. ``attest_by_seat`` (usa-wa#633) narrows the
+    attesting spans to the seating's own seat, for a family whose citation is keyed on it
+    (the committee family).
 
     ``as_of`` (usa-wa#617) is the day the build stands on: an event not yet due on it
     (:func:`is_due`) is dropped before anything reads it, so it closes, opens, re-dates,
@@ -468,6 +494,7 @@ def apply_operator_events(
     movers = movers_by_biennium or {}
     context = list(context_spans)
     attested = attested_by_biennium or {}
+    stale = stale_by_biennium or {}
     # Never-seated attestations apply FIRST (#598 spec § 1.5): a term the member never served
     # is not a return a later ``departed`` may split at, nor a tenure a seating may date.
     events = due_events(events, as_of)  # read twice: the never-seated pass, then the rest
@@ -649,6 +676,8 @@ def apply_operator_events(
                         terms,
                         context=context,
                         attested_by_biennium=attested,
+                        stale_by_biennium=stale,
+                        attest_by_seat=attest_by_seat,
                     )
                     if mint_closed_seatings
                     else "minting_disabled"

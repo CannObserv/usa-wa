@@ -486,3 +486,39 @@ def test_a_stale_listing_does_not_attest_a_seating(caplog) -> None:
         r for r in caplog.records if r.getMessage() == "operator_seated_no_span_out_of_biennium"
     ]
     assert refusal.reason == "unattested"
+
+
+def test_a_stale_ghosts_own_house_span_does_not_attest_another_seat(caplog) -> None:
+    """usa-wa#633 CR 2, House side: 9951 sat in `ld-8-position-1` through 2001-02 and is
+    still listed in 2003-04, on no committee then or later (the #105 ghost). A seating
+    mistyped onto `position-2` in 2003-04 grants the #145 exemption, which keeps the stale
+    row and stretches the ghost's own `position-1` span across the term. CR 1 already
+    refused the listing as evidence. The span the exemption built is no evidence either."""
+    with caplog.at_level(logging.INFO):
+        spans = build_house_spans(
+            sponsors=[
+                _sponsor("9951", "2001-02", "8", "McGrath"),
+                _sponsor("9951", "2003-04", "8", "McGrath"),
+                _sponsor("100", "2001-02", "8", "Rivera"),
+                _sponsor("100", "2003-04", "8", "Rivera"),
+            ],
+            committee_members=[
+                {"biennium": "2001-02", "committee_id": "c1", "member_id": "9951"},
+                {"biennium": "2001-02", "committee_id": "c1", "member_id": "100"},
+                {"biennium": "2003-04", "committee_id": "c1", "member_id": "100"},
+            ],
+            sos_results=[
+                _result("2000", 8, 1, "Pat McGrath"),
+                _result("2000", 8, 2, "Pat Rivera"),
+                _result("2002", 8, 2, "Pat Rivera"),
+            ],
+            events=[_MCGRATH],
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            stale_min_coverage=0.5,
+        )
+    assert "9951:chamber-house:ld-8-position-2:2003-04" not in {s.source_id for s in spans}
+    [refusal] = [
+        r for r in caplog.records if r.getMessage() == "operator_seated_no_span_out_of_biennium"
+    ]
+    assert refusal.reason == "unattested"
