@@ -799,3 +799,57 @@ class TestDistrictIsAColumnBanner:
             (51, 1931, 1, "William F. McCracken"),
             (51, 1931, 2, "William Hayton"),
         ]
+
+
+class TestABannerOpensItsDistrictsOwnChamber:
+    """A district opened by a banner mid-page takes its chamber from its own block: a chamber
+    banner at or below its district banner, else this page's running head — never the previous
+    district's (CR 1). Reading one district per page reset the chamber at every district change,
+    so a missing one was reported; inheriting it would file the rows silently, the #233 class.
+    """
+
+    @staticmethod
+    def _page(page_number: int, head: list[str], *lines: list[Word]) -> PageWords:
+        words = [w for i, text in enumerate(head) for w in _place(55.8 + 13.8 * i, 72.0, text)]
+        for line in lines:
+            words.extend(line)
+        return PageWords(page_number=page_number, width=612.0, words=words)
+
+    def test_a_district_with_no_chamber_of_its_own_is_reported_not_inherited(self) -> None:
+        senate = self._page(
+            149,
+            ["District No. 49 Members of the Legislature", "Senate"],
+            _full_width_banner(97.5, 49),
+            _place(200.0, _LEFT, "1891 A. B. Carroll ........ R"),
+        )
+        shared = self._page(
+            151,
+            ["District Nos. 50 – 51 Members of the Legislature"],
+            _column_banner(266.7, 128.0, 50),
+            _place(369.6, _LEFT, "1901 James T. Johnson ........ D"),
+        )
+        report = parse_district_pages_reporting([senate, shared])
+        assert [(r.district, r.chamber, r.name) for r in report.records] == [
+            (49, "senate", "A. B. Carroll")
+        ]
+        assert report.unparsed == ("1901 James T. Johnson ........ D",)
+
+    def test_a_chamber_banner_above_the_district_banner_is_the_old_districts(self) -> None:
+        page = self._page(
+            151,
+            ["District Nos. 49 – 50 Members of the Legislature", "House of Representatives"],
+            _place(100.0, 150.0, "SENATE"),
+            _place(150.0, _LEFT, "1891 A. B. Carroll ........ R"),
+            _column_banner(266.7, 128.0, 50),
+            _place(369.6, _LEFT, "1901 James T. Johnson ........ D"),
+        )
+        carried = self._page(
+            150,
+            ["District No. 49 Members of the Legislature", "Senate"],
+            _full_width_banner(97.5, 49),
+        )
+        records = parse_district_pages_reporting([carried, page]).records
+        assert [(r.district, r.chamber, r.name) for r in records] == [
+            (49, "senate", "A. B. Carroll"),
+            (50, "house", "James T. Johnson"),
+        ]
