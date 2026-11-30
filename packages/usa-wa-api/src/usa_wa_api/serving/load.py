@@ -9,7 +9,8 @@ fields no longer match the table they load into.
 
 Three properties, each deliberate:
 
-- **The catalog is the index.** Version dirs are immutable and kept forever, so
+- **The catalog is the index.** Version dirs are immutable, and older ones are kept
+  (``publish``'s retention contract, #396), so
   the newest one on disk is not necessarily the published one; only the catalog
   says which is. Guessing would silently serve a superseded or half-written
   snapshot.
