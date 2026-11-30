@@ -227,3 +227,57 @@ def test_ballot_match_wins_over_a_conflicting_seed():
     assert proj.seeded_keys == []
     assert proj.summary["matched"] == 1
     assert proj.summary["seeded"] == 0
+
+
+def test_two_members_on_one_candidacy_are_both_refused(caplog):
+    """#590: two rostered members whose matches rest on the same ballot line cannot both hold
+    it, and the line cannot say which one does. Accepting both puts two members in one seat
+    for the whole biennium and the occupancy gate aborts the build, so neither is positioned:
+    the refusal is counted and logged, and the members stay unmatched."""
+    roster = build_house_roster(
+        [
+            _sponsor(100, 5, "Smith"),
+            _sponsor(101, 5, "Smith", first="Bo"),
+            _sponsor(102, 5, "Jones"),
+        ]
+    )
+    filings = _house_positions([_filing(5, 1, "Al Smith"), _filing(5, 2, "Ann Jones")])
+
+    proj = build_house_seat_observations(roster, filings, biennium=BIENNIUM)
+
+    assert proj.observations == [Observation("102", KIND_HOUSE, "ld-5-position-2", BIENNIUM)]
+    assert proj.matched_keys == [("102", BIENNIUM)]
+    assert proj.summary["refused"] == 2
+    assert proj.summary["matched"] == 1
+    assert proj.summary["missing_position"] == 2
+    assert "house_position_shared_candidacy" in caplog.text
+
+
+def test_two_members_on_one_position_by_two_candidacies_are_a_succession():
+    """#590: two members in one seat in one biennium is the ordinary succession shape, the
+    seating general's winner then the special's (Grant then Nealey, 2009-10 LD16). Distinct
+    ballot lines are distinct evidence, so neither is refused."""
+    roster = build_house_roster(
+        [
+            _sponsor(100, 16, "Walsh", party="Republican"),
+            _sponsor(101, 16, "Grant"),
+            _sponsor(102, 16, "Nealey", party="Republican"),
+        ]
+    )
+    filings = _house_positions(
+        [
+            _filing(16, 1, "Maureen Walsh", party="(Prefers Republican Party)"),
+            _filing(16, 2, "Bill Grant"),
+            _filing(16, 2, "Terry Nealey", party="(Prefers Republican Party)"),
+        ]
+    )
+
+    proj = build_house_seat_observations(roster, filings, biennium=BIENNIUM)
+
+    assert {o.member_id: o.discriminator for o in proj.observations} == {
+        "100": "ld-16-position-1",
+        "101": "ld-16-position-2",
+        "102": "ld-16-position-2",
+    }
+    assert proj.summary["refused"] == 0
+    assert proj.summary["matched"] == 3
