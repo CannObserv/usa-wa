@@ -22,8 +22,8 @@ packages/
                         Position 1/2), `roster.py` supplies the chamber-mover exclusion.
         projector.py  —   pure `build_house_seat_observations`: roster x ballot -> positioned
                           `chamber-house` Observations keyed `ld-{n}-position-{p}`. Two members
-                          matched through one ballot line are both refused (`refused`, #590). No resolvable
-                          position → nothing (`missing_position`: a post-1965 unknown is a data
+                          matched through one ballot line are both refused (`refused`, #590).
+                          No resolvable position → nothing (`missing_position`: a post-1965 unknown is a data
                           gap, not a position-less seat) — unless the #103 within-LD elimination
                           resolves it (2 sitting members, 1 ballot-claimed seat, 1 unmatched
                           member → the remaining position; tracked in `inferred_keys`) or a #118
