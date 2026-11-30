@@ -239,11 +239,19 @@ DISTINCT_INITIAL_VARIANTS: dict[frozenset[str], str] = {
 }
 
 
+#: Trailing tokens that name a generation, not a family (CR 1): 25 live names end
+#: in one, and reading it as the surname hides `Albert A. Kelly, Jr` from a keyed
+#: `Albert Kelly` while pairing any two unrelated juniors on ``jr``.
+_GENERATIONAL_SUFFIXES = frozenset({"jr", "sr", "ii", "iii", "iv"})
+
+
 def _first_and_surname(name: Any) -> tuple[str, str] | None:
-    """The first and last folded tokens of the cleaned name — the fold's own tokens."""
+    """The first folded token and the surname: the last one that is not a generation."""
     if not isinstance(name, str):
         return None
     tokens = folded_tokens(clean_name(name))
+    while len(tokens) > 2 and tokens[-1] in _GENERATIONAL_SUFFIXES:
+        tokens = tokens[:-1]
     return (tokens[0], tokens[-1]) if len(tokens) >= 2 else None
 
 
