@@ -114,7 +114,12 @@ def test_a_historical_seating_with_no_span_mints_its_closed_tenure(caplog):
     ]
     with caplog.at_level("INFO"):
         [out] = apply_operator_events(
-            [], events, current_biennium=CURRENT, as_of=ALL_DUE, owned_kinds={"chamber-house"}
+            [],
+            events,
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            owned_kinds={"chamber-house"},
+            attested_by_biennium={"2009-10": {"77777"}},
         )
     assert out.source_id == "77777:chamber-house:ld-16-position-2:2009-10"
     assert (out.valid_from, out.valid_to) == (date(2009, 11, 1), date(2010, 12, 31))
@@ -125,7 +130,21 @@ def test_a_historical_seating_with_no_span_mints_its_closed_tenure(caplog):
     assert "operator_seated_minted_closed_tenure" in caplog.messages
 
 
-def _seat_historical(spans, *, as_of=ALL_DUE, current=CURRENT, terms=None, extra=()):
+#: 9951 listed in the 2003-04 sponsor roster, as McGrath is (usa-wa#628): the historical cases
+#: below are attested unless they say otherwise, so each meets only the bound it is about.
+LISTED_2003_04 = {"2003-04": {"9951"}}
+
+
+def _seat_historical(
+    spans,
+    *,
+    as_of=ALL_DUE,
+    current=CURRENT,
+    terms=None,
+    extra=(),
+    attested=LISTED_2003_04,
+    context=(),
+):
     seating = SuccessionEvent(
         "9951", "seated", date(2004, 5, 18), "chamber-house", "ld-8-position-2"
     )
@@ -136,6 +155,8 @@ def _seat_historical(spans, *, as_of=ALL_DUE, current=CURRENT, terms=None, extra
         current_biennium=current,
         as_of=as_of,
         owned_kinds={"chamber-house"},
+        attested_by_biennium=attested,
+        context_spans=context,
         **kwargs,
     )
 
@@ -216,6 +237,56 @@ def test_a_caller_may_turn_the_historical_mint_off(caplog):
     assert _refusals(caplog) == ["minting_disabled"]
 
 
+def test_an_unattested_historical_seating_mints_nothing(caplog):
+    """usa-wa#628: a seating mints a tenure only in a term some source shows the member in. A
+    mistyped date would otherwise mint a short phantom tenure that nothing corroborates, and
+    the row would publish with no citation, which rests on that term's sponsor listing."""
+    with caplog.at_level("INFO"):
+        assert _seat_historical([], attested=None) == []
+    assert _refusals(caplog) == ["unattested"]
+    assert "operator_seated_minted_closed_tenure" not in caplog.messages
+
+
+def test_a_listing_in_another_term_does_not_attest_the_seating(caplog):
+    """The listing must be in the seating's own term: 2005-06 says nothing about 2004."""
+    with caplog.at_level("INFO"):
+        assert _seat_historical([], attested={"2005-06": {"9951"}, "2003-04": {"x"}}) == []
+    assert _refusals(caplog) == ["unattested"]
+
+
+def test_a_span_in_the_term_attests_the_seating():
+    """Any span of the member's that overlaps the term attests it, whether this builder owns
+    it (the sponsor builder's party span, for a Senate seating) or another one does (the
+    committee spans the House builder reads as context, McGrath's and Lawrence's 2003-04
+    rows). The seat bound already refused a span on the seating's own seat."""
+    party = _span(
+        "9951", "party", "democratic", start="2003-04", frm=date(2003, 1, 1), to=date(2003, 3, 1)
+    )
+    committee = replace(party, kind="committee", discriminator="c1")
+    for own, context in (([party], ()), ([], [committee])):
+        out = _seat_historical(own, attested=None, context=context)
+        assert [s.kind for s in out if s.kind == "chamber-house"] == ["chamber-house"]
+
+
+def test_a_span_outside_the_term_does_not_attest_the_seating(caplog):
+    """A span that ends before the term opens or starts after it closes is another term's."""
+    before = _span(
+        "9951", "party", "democratic", start="2001-02", frm=date(2001, 1, 1), to=date(2002, 12, 31)
+    )
+    after = _span("9951", "committee", "c1", start="2005-06", frm=date(2005, 1, 1))
+    with caplog.at_level("INFO"):
+        out = _seat_historical([before], attested=None, context=[after])
+    assert out == [before]
+    assert _refusals(caplog) == ["unattested"]
+
+
+def test_another_members_span_does_not_attest_the_seating(caplog):
+    other = _span("x", "party", "democratic", start="2003-04", frm=date(2003, 1, 1))
+    with caplog.at_level("INFO"):
+        assert _seat_historical([], attested=None, context=[other]) == []
+    assert _refusals(caplog) == ["unattested"]
+
+
 def test_a_seating_whose_term_has_not_ended_mints_nothing(caplog):
     """A build pinned to a past biennium (``USA_WA_BIENNIUM``) reads a seating in a later,
     still-running term as "out of biennium". A closed, inactive span for a tenure still
@@ -240,6 +311,7 @@ def test_a_historical_seatings_tenure_ends_at_its_terms_last_day():
         as_of=ALL_DUE,
         owned_kinds={"chamber-house"},
         terms=TERMS,
+        attested_by_biennium={"2023-24": {"9951"}},
     )
     assert span.terms is TERMS
     assert (span.start_biennium, span.valid_to) == ("2023-24", date(2025, 1, 12))
@@ -1073,32 +1145,31 @@ def test_a_seating_early_in_the_prior_biennium_dates_the_following_span_too():
     assert out.valid_from == date(2014, 1, 18)
 
 
-def test_a_seating_two_bienniums_early_leaves_the_later_span_alone():
+def test_a_seating_two_bienniums_early_leaves_the_later_span_alone(caplog):
     """One biennium is the whole reach. A seating four years before the span opens is not
     the appointment that started it — there is a biennium between them the member was not
-    listed in at all. The seating mints its own closed tenure in its own term instead
-    (usa-wa#586), which leaves the later span alone."""
+    listed in at all. Nor does it mint a closed tenure in its own term (usa-wa#586): nothing
+    shows the member in 2013-14, so that tenure would be the phantom a mistyped date makes
+    (usa-wa#628)."""
     span = _span("x", "chamber-senate", "37", start="2017-18", frm=date(2017, 1, 1))
-    by_term = {
-        s.start_biennium: s
-        for s in apply_operator_events(
+    with caplog.at_level("INFO"):
+        (out,) = apply_operator_events(
             [span],
             [SuccessionEvent("x", "seated", date(2014, 12, 12), "chamber-senate", "37")],
             current_biennium=CURRENT,
             as_of=ALL_DUE,
             owned_kinds={"chamber-senate"},
         )
-    }
-    out, minted = by_term["2017-18"], by_term["2013-14"]
     assert out.valid_from == date(2017, 1, 1)
-    assert (minted.start_biennium, minted.valid_to) == ("2013-14", date(2014, 12, 31))
+    assert _refusals(caplog) == ["unattested"]
 
 
 def test_a_prior_biennium_seating_leaves_a_stated_start_alone():
     """The lookback corrects a QUANTIZED start — a span opening on its biennium floor because
     the builder derived it there. A span whose start some source already dated begins when
     that source says; a seating months before it did not start it. That seating's own term
-    gets the closed tenure it starts (usa-wa#586)."""
+    gets the closed tenure it starts (usa-wa#586), where a source lists the member in it
+    (usa-wa#628)."""
     span = _span("x", "chamber-senate", "37", start="2017-18", frm=date(2017, 3, 1))
     by_term = {
         s.start_biennium: s
@@ -1108,6 +1179,7 @@ def test_a_prior_biennium_seating_leaves_a_stated_start_alone():
             current_biennium=CURRENT,
             as_of=ALL_DUE,
             owned_kinds={"chamber-senate"},
+            attested_by_biennium={"2015-16": {"x"}},
         )
     }
     out, minted = by_term["2017-18"], by_term["2015-16"]

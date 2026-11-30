@@ -420,3 +420,69 @@ def test_the_cohort_record_counts_the_refused_members(caplog) -> None:
         )
     [record] = [r for r in caplog.records if r.getMessage() == "conformed_house_cohort"]
     assert record.refused == 2
+
+
+#: McGrath's shape (usa-wa#586): a 2004 appointee the ballot never positioned.
+_MCGRATH = SuccessionEvent("9951", "seated", date(2004, 5, 18), KIND_HOUSE, "ld-8-position-2")
+
+
+def _mcgrath_spans(listed_in: str) -> list:
+    return build_house_spans(
+        sponsors=[_sponsor("9951", listed_in, "8", "McGrath")],
+        committee_members=[],
+        sos_results=[_result("2008", 9, 1, "Chris Vance")],
+        events=[_MCGRATH],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+
+
+def test_a_sponsor_listed_appointee_on_no_committee_mints_their_seating() -> None:
+    """usa-wa#628: the House builder's context is the committee spans only, so it cannot
+    see the member's party span. The term's sponsor listing attests the seating instead.
+    That listing is the evidence the minted row's citation (`sponsors:2003-04`) rests on."""
+    [span] = _mcgrath_spans("2003-04")
+    assert span.source_id == "9951:chamber-house:ld-8-position-2:2003-04"
+    # WA's 2003-04 term ran to 2005-01-09 (#598).
+    assert (span.valid_from, span.valid_to) == (date(2004, 5, 18), date(2005, 1, 9))
+
+
+def test_an_appointee_listed_in_no_term_of_the_seating_mints_nothing(caplog) -> None:
+    """A listing in another term attests nothing about this one: no row, and the logged
+    refusal says why."""
+    with caplog.at_level(logging.INFO):
+        assert _mcgrath_spans("2005-06") == []
+    [refusal] = [
+        r for r in caplog.records if r.getMessage() == "operator_seated_no_span_out_of_biennium"
+    ]
+    assert refusal.reason == "unattested"
+
+
+def test_a_stale_listing_does_not_attest_a_seating(caplog) -> None:
+    """usa-wa#628 CR 1: the WSL sponsor wire is cumulative, so a member who left in 2002
+    is still listed in 2003-04, on no committee then or later (the #105 ghost). That row
+    is no evidence they sat in 2003-04, so a seating mistyped into the term mints nothing.
+    The exclusion read is the one before the #145 exemption: the exemption is granted by
+    the event, which cannot be its own evidence."""
+    with caplog.at_level(logging.INFO):
+        spans = build_house_spans(
+            sponsors=[
+                _sponsor("9951", "2001-02", "8", "McGrath"),
+                _sponsor("9951", "2003-04", "8", "McGrath"),
+                _sponsor("100", "2003-04", "8", "Rivera"),
+            ],
+            committee_members=[
+                {"biennium": "2001-02", "committee_id": "c1", "member_id": "9951"},
+                {"biennium": "2003-04", "committee_id": "c1", "member_id": "100"},
+            ],
+            sos_results=[_result("2008", 9, 1, "Chris Vance")],
+            events=[_MCGRATH],
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            stale_min_coverage=0.5,
+        )
+    assert spans == []
+    [refusal] = [
+        r for r in caplog.records if r.getMessage() == "operator_seated_no_span_out_of_biennium"
+    ]
+    assert refusal.reason == "unattested"

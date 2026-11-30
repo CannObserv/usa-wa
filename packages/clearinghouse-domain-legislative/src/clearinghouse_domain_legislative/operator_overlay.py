@@ -18,8 +18,9 @@ facts as precise sub-biennium boundaries the wire can't supply:
   ``current_biennium`` never does, since that would mint a bogus current seat for a departed
   member (#119). The wire does not position every historical appointee, though, so such a
   seating gets a CLOSED span from its date to its term's last day (usa-wa#586), unless the
-  term has not ended on ``as_of`` or the member already holds a span on that seat in or
-  over the term; then it is a logged drop).
+  term has not ended on ``as_of``, the member already holds a span on that seat in or
+  over the term, or nothing shows the member in that term (usa-wa#628); then it is a
+  logged drop).
 
 **An event takes effect from its date, not from the build after it is entered** (usa-wa#617).
 Each call passes ``as_of``, the day the build stands on, and an event not yet due
@@ -47,7 +48,8 @@ post-event ghost whose span must not be extended (the #145 CR biennium-scoping f
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 
@@ -322,9 +324,8 @@ def _synthesize_closed_seating(event: SuccessionEvent, terms: TermCalendar) -> T
 
     The end is ``observed``: the seating's own term edge, a date no source states, so the
     certain interval is empty, and a later ``vacated`` or ``departed`` in the term still
-    dates it. Nothing here checks that the member is attested in that term (usa-wa#586,
-    Known limits). Callers check :func:`_closed_seating_refusal`
-    first."""
+    dates it. Callers check :func:`_closed_seating_refusal` first, and that is where the
+    member must be attested in the term (usa-wa#628): nothing here checks it."""
     biennium = terms.biennium_on(event.effective_date)
     return TenureSpan(
         member_id=event.member_id,
@@ -342,7 +343,13 @@ def _synthesize_closed_seating(event: SuccessionEvent, terms: TermCalendar) -> T
 
 
 def _closed_seating_refusal(
-    spans: list[TenureSpan], event: SuccessionEvent, as_of: date, terms: TermCalendar
+    spans: list[TenureSpan],
+    event: SuccessionEvent,
+    as_of: date,
+    terms: TermCalendar,
+    *,
+    context: list[TenureSpan],
+    attested_by_biennium: Mapping[str, AbstractSet[str]],
 ) -> str | None:
     """Why a historical seating may not mint its closed tenure, or ``None`` if it may
     (usa-wa#586).
@@ -353,7 +360,12 @@ def _closed_seating_refusal(
     - ``same_seat_span``: the member already holds a span on this seat that overlaps the
       tenure or is keyed in its biennium. An overlap puts a second span on one seat for one
       member (member 233, LD-22, seated 1991-04-18 inside his own 1985 → 1993 span). A shared
-      key collides on ``source_id`` (a span an earlier ``vacated`` closed before the date)."""
+      key collides on ``source_id`` (a span an earlier ``vacated`` closed before the date).
+    - ``unattested`` (usa-wa#628): nothing shows the member in the seating's term. Neither
+      a span of theirs in ``spans`` or ``context`` overlaps it, of any kind, nor does
+      ``attested_by_biennium`` list them in it. A mistyped date would otherwise mint a short
+      phantom tenure that no source corroborates, and the row's citation, which rests on the
+      term's listing, would be empty. Checked last, so a refusal above keeps its reason."""
     biennium = terms.biennium_on(event.effective_date)
     ceiling = terms.end(biennium)
     if ceiling >= as_of:
@@ -370,7 +382,15 @@ def _closed_seating_refusal(
         )
         if overlaps or span.start_biennium == biennium:
             return "same_seat_span"
-    return None
+    floor = terms.start(biennium)
+    if event.member_id in attested_by_biennium.get(biennium, ()) or any(
+        span.member_id == event.member_id
+        and span.valid_from <= ceiling
+        and (span.valid_to is None or floor <= span.valid_to)
+        for span in [*spans, *context]
+    ):
+        return None
+    return "unattested"
 
 
 def apply_operator_events(
@@ -386,6 +406,7 @@ def apply_operator_events(
     terms: TermCalendar = CALENDAR_YEAR,
     applied_never_seated: set[SuccessionEvent] | None = None,
     mint_closed_seatings: bool = True,
+    attested_by_biennium: Mapping[str, AbstractSet[str]] | None = None,
 ) -> list[TenureSpan]:
     """Return ``spans`` with the operator events applied (``spans`` untouched).
 
@@ -432,12 +453,21 @@ def apply_operator_events(
     every seat it holds passes ``False``, and the seating stays a logged drop. The roster
     family does: an event alone names no seat its edition can cite.
 
+    ``attested_by_biennium`` (usa-wa#628) maps a biennium to the member ids a source lists in
+    it. A historical seating mints only where the member is attested in its term: by that
+    listing, or by any span of theirs in ``spans`` or ``context_spans`` overlapping the term.
+    The House builder passes its sponsor roster less its #105 stale rows (a cumulative wire
+    lists members after they leave). It runs before the sponsor builder, so its context
+    holds the committee spans and not the party span, and a seated appointee on no
+    committee would otherwise be refused.
+
     ``as_of`` (usa-wa#617) is the day the build stands on: an event not yet due on it
     (:func:`is_due`) is dropped before anything reads it, so it closes, opens, re-dates,
     tallies and logs nothing."""
     owned = set(owned_kinds)
     movers = movers_by_biennium or {}
     context = list(context_spans)
+    attested = attested_by_biennium or {}
     # Never-seated attestations apply FIRST (#598 spec § 1.5): a term the member never served
     # is not a return a later ``departed`` may split at, nor a tenure a seating may date.
     events = due_events(events, as_of)  # read twice: the never-seated pass, then the rest
@@ -607,12 +637,19 @@ def apply_operator_events(
                 # for a long-departed member (#119). The wire does not position every
                 # historical appointee, though (usa-wa#586: McGrath and Lawrence, 2004, appear
                 # only as 2003-04 party and committee rows), so such a seating gets its CLOSED
-                # tenure, which can never be current. Two bounds refuse that mint, and the
+                # tenure, which can never be current. Three bounds refuse that mint, and the
                 # refusal is logged, never silent (:func:`_closed_seating_refusal`).
                 if _in_biennium(event.effective_date, current_biennium, terms):
                     minted = _synthesize(event, current_biennium, terms)
                 elif (
-                    refusal := _closed_seating_refusal(result, event, as_of, terms)
+                    refusal := _closed_seating_refusal(
+                        result,
+                        event,
+                        as_of,
+                        terms,
+                        context=context,
+                        attested_by_biennium=attested,
+                    )
                     if mint_closed_seatings
                     else "minting_disabled"
                 ) is not None:

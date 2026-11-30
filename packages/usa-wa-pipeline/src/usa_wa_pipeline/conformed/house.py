@@ -232,6 +232,16 @@ def build_house_spans(
         terms=WA_TERMS,
         movers_by_biennium=movers_by_biennium,
         context_spans=context_spans or [],
+        # usa-wa#628: this builder runs before the sponsor one, so its context holds no
+        # party span. The term's sponsor listing attests a historical seating instead, and
+        # it is the evidence the minted row's citation rests on. A #105 stale row is not:
+        # the wire is cumulative and lists members after they leave (CR 1). The exclusion
+        # is the one before the #145 exemption, which the event itself grants.
+        attested_by_biennium={
+            biennium: {str(row["Id"]) for row in rows if row.get("Id")}
+            - exclusions.get(biennium, set())
+            for biennium, rows in rows_by_biennium.items()
+        },
         applied_departures=applied_departures,
         applied_never_seated=applied_never_seated,
     )
