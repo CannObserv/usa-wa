@@ -7,6 +7,7 @@ pin the plumbing that feeds them from staging, and the guard that refuses to
 publish a family whose ballot input went missing.
 """
 
+import logging
 from datetime import date
 
 import pytest
@@ -399,3 +400,23 @@ def test_a_general_loser_who_wins_the_special_for_that_seat_keeps_it() -> None:
         "200": "ld-16-position-2",
         "300": "ld-16-position-2",
     }
+
+
+def test_the_cohort_record_counts_the_refused_members(caplog) -> None:
+    """usa-wa#590 CR 1: a refusal is counted where a reader can see it. Two members whose
+    matches rest on one ballot line are refused in the projector; the family's one record
+    carries the total, since the per-biennium summary reaches no output."""
+    with caplog.at_level(logging.INFO, logger=house_module.__name__):
+        build_house_spans(
+            sponsors=[
+                _sponsor("100", BIENNIUM, "5", "Smith"),
+                _sponsor("200", BIENNIUM, "5", "Smith", first_name="Bo"),
+            ],
+            committee_members=[],
+            sos_results=[_result("2008", 5, 1, "Al Smith")],
+            events=[],
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+        )
+    [record] = [r for r in caplog.records if r.getMessage() == "conformed_house_cohort"]
+    assert record.refused == 2
