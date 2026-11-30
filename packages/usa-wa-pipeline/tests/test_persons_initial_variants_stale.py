@@ -20,8 +20,7 @@ _DBT = Path(__file__).resolve().parents[1] / "dbt"
 TEST_SQL = _DBT / "tests" / "persons_initial_variants_stale.sql"
 MODEL_PY = _DBT / "models" / "conformed" / "person_initial_variant_stale_entries.py"
 _HERMETIC = re.compile(
-    r"\{%\s*if env_var\('USA_WA_PIPELINE_HERMETIC'.*?%\}(.*?)"
-    r"\{%\s*else\s*%\}(.*?)\{%\s*endif\s*%\}",
+    r"\{%\s*if env_var\('USA_WA_PIPELINE_HERMETIC'.*?%\}(.*?)\{%\s*endif\s*%\}",
     re.DOTALL,
 )
 
@@ -30,7 +29,7 @@ def _predicate(hermetic: bool) -> str:
     """The shipped SQL with its jinja resolved: config dropped, one hermetic branch kept."""
     sql = TEST_SQL.read_text()
     sql = re.sub(r"\{\{\s*config\(.*?\)\s*\}\}", "", sql)
-    sql = _HERMETIC.sub(lambda m: m.group(1) if hermetic else m.group(2), sql)
+    sql = _HERMETIC.sub(lambda m: m.group(1) if hermetic else "", sql)
     sql = re.sub(
         r"\{\{\s*ref\('person_initial_variant_stale_entries'\)\s*\}\}",
         "person_initial_variant_stale_entries",

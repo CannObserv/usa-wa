@@ -188,7 +188,13 @@ pairs, all distinct, signed off 2026-11-30 on per-pair tenure dossiers
 (usa-wa#383): no overlap in time, no shared seat. The narrowest is Bill Day, Jr.
 against his father, William S. Day, four years apart in different districts. A
 new pair is adjudicated like a collision: distinct goes in the table with its
-evidence, and one person goes through `adjudicate merge`.
+evidence, and one person goes through `adjudicate merge`. An entry no live pair
+answers any more (a key merged, moved or re-minted, or a name corrected) is listed
+by `person_initial_variant_stale_entries` and warned on by
+`tests/persons_initial_variants_stale.sql`, following the #360 stale-acceptance
+rule: the nightly goes red through `build_warnings` until the entry is removed,
+but publish still runs. It is not judged in the hermetic build, where every entry
+reads stale.
 
 ## Conformed: committee lineage (#447)
 

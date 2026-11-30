@@ -45,7 +45,8 @@ business, and two keyed ones are WSL-internal like the namesakes here. Its
 allowlist cannot be a fold, since every pair it reports has two, so
 :data:`DISTINCT_INITIAL_VARIANTS` is keyed by the pair of natural keys. Nineteen
 pairs on the live corpus, all adjudicated distinct on tenure-lineage dossiers
-and signed off by the owner 2026-11-30.
+and signed off by the owner 2026-11-30. An entry the rule stops pairing is stale
+(:func:`stale_initial_variant_entries`) and fails the nightly until removed.
 """
 
 from __future__ import annotations
@@ -277,10 +278,6 @@ def _live_keys(crosswalk: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]
     return keys
 
 
-def _is_adjudicated(keyed: list[str], roster: list[str]) -> bool:
-    return any(frozenset({a, b}) in DISTINCT_INITIAL_VARIANTS for a in keyed for b in roster)
-
-
 class _Side(NamedTuple):
     """One person, classified once: everything a pair test reads about it."""
 
@@ -313,14 +310,14 @@ def _classify(
     return parts[1], side
 
 
-def initial_variant_rows(
+def _candidate_pairs(
     persons: list[dict[str, Any]], crosswalk: list[dict[str, Any]]
-) -> list[dict[str, Any]]:
-    """Every un-adjudicated initial-variant pair across the roster/keyed namespaces.
+) -> list[tuple[str, _Side, _Side]]:
+    """Every pair the #383 rule finds, adjudicated or not: ``(surname, keyed, roster)``.
 
-    A pair: one roster-only entity and one WSL/PDC-keyed one, the same surname,
-    first given names equal or one an initial of the other, and different folds
-    (a shared fold is :func:`collision_rows`' finding).
+    One roster-only entity and one WSL/PDC-keyed one, the same surname, first given
+    names equal or one an initial of the other, and different folds (a shared fold
+    is :func:`collision_rows`' finding).
     """
     keys = _live_keys(crosswalk)
     keyed: dict[str, list[_Side]] = defaultdict(list)
@@ -330,13 +327,64 @@ def initial_variant_rows(
         if classified is not None:
             surname, side = classified
             (roster if side.roster_only else keyed)[surname].append(side)
-    rows = (
-        _pair_row(surname, a, b)
+    return [
+        (surname, a, b)
         for surname, sides in keyed.items()
         for a in sides
         for b in roster.get(surname, [])
-    )
-    return sorted((row for row in rows if row is not None), key=_work_order)
+        if _given_compatible(a.first, b.first) and a.fold != b.fold
+    ]
+
+
+def _entries_naming(keyed: _Side, roster: _Side) -> set[frozenset[str]]:
+    """The table entries this pair answers: any key of one side with any of the other."""
+    pairs = {frozenset({a, b}) for a in keyed.keys for b in roster.keys}
+    return pairs & DISTINCT_INITIAL_VARIANTS.keys()
+
+
+def initial_variant_rows(
+    persons: list[dict[str, Any]], crosswalk: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Every un-adjudicated initial-variant pair across the roster/keyed namespaces."""
+    rows = [
+        _pair_row(surname, keyed, roster)
+        for surname, keyed, roster in _candidate_pairs(persons, crosswalk)
+        if not _entries_naming(keyed, roster)
+    ]
+    return sorted(rows, key=_work_order)
+
+
+#: CR 6: one row per :data:`DISTINCT_INITIAL_VARIANTS` entry no live pair answers.
+STALE_ENTRY_SCHEMA = {
+    "keyed_key": "VARCHAR",
+    "roster_key": "VARCHAR",
+    "evidence": "VARCHAR",
+}
+STALE_ENTRY_COLUMNS = list(STALE_ENTRY_SCHEMA)
+
+
+def stale_initial_variant_entries(
+    persons: list[dict[str, Any]], crosswalk: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Every table entry the rule no longer pairs, so it excuses nothing.
+
+    An entry goes stale when either key stops being live on a live entity (a later
+    ``adjudicate merge`` or ``move``, a roster key re-minted), or when the two
+    entities stop meeting the rule (a corrected name). Kept, it would silently
+    excuse a pair no one re-checked if the keys ever came back, the same rot the
+    #360 accepted-overlap list guards against.
+    """
+    answered: set[frozenset[str]] = set()
+    for _, keyed, roster in _candidate_pairs(persons, crosswalk):
+        answered |= _entries_naming(keyed, roster)
+    rows = []
+    for entry, evidence in DISTINCT_INITIAL_VARIANTS.items():
+        if entry in answered:
+            continue
+        roster_key = next(k for k in entry if k.startswith(f"{ROSTER_SOURCE_SLUG}:"))
+        (keyed_key,) = entry - {roster_key}
+        rows.append({"keyed_key": keyed_key, "roster_key": roster_key, "evidence": evidence})
+    return sorted(rows, key=lambda r: (r["keyed_key"], r["roster_key"]))
 
 
 def _work_order(row: dict[str, Any]) -> tuple[str, ...]:
@@ -349,12 +397,8 @@ def _work_order(row: dict[str, Any]) -> tuple[str, ...]:
     )
 
 
-def _pair_row(surname: str, keyed: _Side, roster: _Side) -> dict[str, Any] | None:
-    """The work-order row for one keyed × roster-only candidate, or ``None``."""
-    if not _given_compatible(keyed.first, roster.first) or keyed.fold == roster.fold:
-        return None
-    if _is_adjudicated(keyed.keys, roster.keys):
-        return None
+def _pair_row(surname: str, keyed: _Side, roster: _Side) -> dict[str, Any]:
+    """The work-order row for one keyed × roster-only pair."""
     return {
         "surname": surname,
         "keyed_entity_id": keyed.person["entity_id"],
