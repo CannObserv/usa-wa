@@ -22,7 +22,7 @@ an unrecognised token is reported, never dropped.
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
 #: Party tokens the source uses, longest-first so ``Silver Rep.`` wins over a bare ``S``.
@@ -94,8 +94,29 @@ def _has_undeclared_party_tail(body: str) -> bool:
 #: line, so it is the row's first token rather than a separate block.
 _LEADING_YEAR = re.compile(r"^(?P<year>1[89]\d{2}|20\d{2})\s+(?P<rest>.*)$")
 
-#: ``DISTRICT NO. 12`` (banner) or ``District No. 12`` (running header).
-_DISTRICT = re.compile(r"DISTRICT NO\.\s*(\d+)", re.IGNORECASE)
+#: ``DISTRICT NO. 12`` (banner), ``District No. 12`` or ``District Nos. 50 – 51`` (running
+#: head) anywhere on the page: whether the page is inside the *by district* section at all.
+#: The plural matters once district is read per banner (#588): a shared page continuing a
+#: district with no banner of its own still belongs to the section.
+_DISTRICT = re.compile(r"DISTRICT NOS?\.\s*(\d+)", re.IGNORECASE)
+
+#: A district banner's **shape**: ``DISTRICT NO. N`` as the whole of its text (#588). Tested
+#: against one column's share of a physical line first, then the whole line, because the
+#: source sets banners two ways (measured, 2025-06-05 edition):
+#:
+#: * **full-width** — centred across the midline, one per district's opening page (pp. 20-150):
+#:   ``DISTRICT`` falls left of the midline and ``NO. N`` right of it, so neither column's
+#:   share matches alone. A y-divider for both columns, like the chamber banner (#233).
+#: * **column-local** — wholly inside one column, on the pages that print several pre-1933
+#:   districts (pp. 151-154 hold 50-60). It governs only its own column, from its line down.
+#:
+#: Reading one district per page instead filed every row on a shared page under the first
+#: banner in reading order: 53 districts where the PDF prints 60.
+_DISTRICT_BANNER = re.compile(r"^\s*DISTRICT NO\.\s*(\d+)\s*$", re.IGNORECASE)
+
+#: The running head's singular form, ``District No. 12``. A shared page's head is a range
+#: (``District Nos. 50 – 51``), which names no one district and so is not matched.
+_HEAD_DISTRICT = re.compile(r"\bDistrict No\.\s*(\d+)", re.IGNORECASE)
 
 
 def _row_awaiting_leader(buffer: str) -> bool:
@@ -325,36 +346,47 @@ def parse_district_pages_reporting(pages: Sequence[PageWords]) -> ParseReport:
     """:func:`parse_district_pages` plus the unparsed-row tally."""
     records: list[RosterRecord] = []
     unparsed: list[str] = []
+    # The district the reading order is in at the foot of the last page's right column.
     district: int | None = None
     chamber: str | None = None
-    # Year/order state per chamber block of the CURRENT district (#252). A single scalar pair
+    # Year/order state per (district, chamber) block (#252, #588). A single scalar pair
     # threads the wrong block's state across a column boundary: on a page whose Senate block
     # spills into the right column's top while the House block opens at the left column's
     # bottom, the left column exits carrying House state, and the right column's first
     # (year-less) Senate row would inherit it -- C. W. Beck's 1974 appointment emitted as an
-    # 1899 senator. Keying the state by chamber lets each block resume its own sequence
-    # wherever it is interrupted, and a chamber first seen in a district starts at the floor.
-    state: dict[str, tuple[int | None, int]] = {}
+    # 1899 senator. Keying the state by block lets each resume its own sequence wherever it is
+    # interrupted, and a block first seen starts at the floor. The district is in the key
+    # because a shared page interleaves districts the same way (#588).
+    state: dict[tuple[int, str], tuple[int | None, int]] = {}
 
     for page in pages:
         lines = _lines(page.words)
         page_text = " ".join(_text(line) for _, line in lines)
-        found = _DISTRICT.search(page_text)
-        if found is None:
+        if _DISTRICT.search(page_text) is None:
             # Outside the *by district* section (front matter, officers, maps, the name index).
             # Reset rather than carrying the last district forward -- the section is bounded by
             # its own banners and running heads, never by a hard-coded page range: the districts
             # run 1-60 historically, so any fixed window silently truncates the tail.
             district = chamber = None
             continue
-        if int(found.group(1)) != district:
-            district = int(found.group(1))
-            chamber = None
-            state = {}
 
         header_band = page.height * _HEADER_FRACTION
         footer_band = page.height * _FOOTER_FRACTION
+        mid = page.width / 2
         head = " ".join(_text(line) for top, line in lines if top < header_band)
+        banners = _district_banners(lines, header_band, mid)
+        # A row above every banner in its column continues the district the page opens in:
+        # the running head's, when it names one, else the one carried from the previous page.
+        head_district = _HEAD_DISTRICT.search(head)
+        entry = int(head_district.group(1)) if head_district else district
+        if entry != district:
+            chamber = None
+        district_at = (
+            _district_at(banners, 0, entry),
+            _district_at(banners, 1, _right_column_entry(banners, entry)),
+        )
+        district = district_at[1](float("inf"))[0]
+
         page_chamber = None
         if re.search(r"House of Representatives", head, re.IGNORECASE):
             page_chamber = "house"
@@ -372,8 +404,7 @@ def parse_district_pages_reporting(pages: Sequence[PageWords]) -> ParseReport:
         if chamber is None and not dividers:
             continue
 
-        mid = page.width / 2
-        for lo, hi in ((0.0, mid), (mid, float("inf"))):
+        for index, (lo, hi) in enumerate(((0.0, mid), (mid, float("inf")))):
             column = [
                 (top, [w for w in line if lo <= w.x0 < hi])
                 for top, line in lines
@@ -383,11 +414,12 @@ def parse_district_pages_reporting(pages: Sequence[PageWords]) -> ParseReport:
             # Year state threads through columns and pages: the right column continues the left
             # column's year sequence, and a year group can span a page break. Resetting per
             # column strands those rows with no year (Jesse Wineberry, LD43). The state dict is
-            # mutated in place, per chamber (#252).
+            # mutated in place, per (district, chamber) block (#252, #588).
             _parse_column(
                 column,
-                district,
+                district_at[index],
                 chamber,
+                page_chamber,
                 page.page_number,
                 unparsed,
                 state,
@@ -400,20 +432,25 @@ def parse_district_pages_reporting(pages: Sequence[PageWords]) -> ParseReport:
 
 def _parse_column(
     column: list[tuple[float, list[Word]]],
-    district: int,
+    district_at: Callable[[float], tuple[int | None, float | None]],
     chamber: str | None,
+    page_chamber: str | None,
     page_number: int,
     unparsed: list[str],
-    state: dict[str, tuple[int | None, int]],
+    state: dict[tuple[int, str], tuple[int | None, int]],
     out: list[RosterRecord],
     dividers: list[tuple[float, str]],
 ) -> None:
     """Parse one column top-to-bottom, joining wrapped annotations before classifying rows.
 
-    ``state`` carries each chamber block's ``(year, order)`` and is mutated in place: crossing
-    a divider saves the departing block's state and resumes the entered block's, so a block
-    interrupted by a column or page boundary continues its own sequence (#252) rather than
-    inheriting the neighbouring block's.
+    ``state`` carries each ``(district, chamber)`` block's ``(year, order)`` and is mutated in
+    place: crossing a chamber divider or a district banner saves the departing block's state and
+    resumes the entered block's, so a block interrupted by a column or page boundary continues
+    its own sequence (#252) rather than inheriting the neighbouring block's (#588).
+
+    ``chamber`` is the chamber the page opens in (carried across pages); ``page_chamber`` is
+    this page's running head's alone. A district a banner opens on this page takes only the
+    latter, or a chamber banner at or below its own (CR 1).
 
     Three line shapes occur, and only the first is a record on its own:
 
@@ -428,13 +465,24 @@ def _parse_column(
     # None until a buffer opens. 0.0 would silently mean "top of page", which resolves to the
     # first divider — a plausible-looking answer to a question that was never asked.
     buffer_top: float | None = None
+    row_district = district_at(float("-inf"))[0]
     row_chamber = chamber
-    current_year, order = state.get(row_chamber, (None, 0)) if row_chamber else (None, 0)
+    current_year, order = _resume(state, row_district, row_chamber)
 
     def chamber_at(top: float) -> str | None:
-        """The chamber whose banner most recently precedes ``top``; the page's otherwise."""
-        applicable = [name for divider_top, name in dividers if divider_top <= top]
-        return applicable[-1] if applicable else chamber
+        """The chamber whose banner most recently precedes ``top``; the page's otherwise.
+
+        Under a district banner on this page, only chamber banners at or below it count, and
+        the fallback is this page's head: the district above it, and the chamber carried from
+        the previous page, are another district's (CR 1). Inheriting them filed a district
+        with no chamber of its own silently; with neither, its rows are reported.
+        """
+        _, opened = district_at(top)
+        floor = float("-inf") if opened is None else opened
+        applicable = [name for divider_top, name in dividers if floor <= divider_top <= top]
+        if applicable:
+            return applicable[-1]
+        return chamber if opened is None else page_chamber
 
     for line_top, line in column:
         text = _text(line)
@@ -449,17 +497,19 @@ def _parse_column(
         if not buffer:
             buffer_top = line_top
         buffer = f"{buffer} {text}".strip() if buffer else text
-        at = chamber_at(buffer_top) if buffer_top is not None else row_chamber
-        if at is not None and at != row_chamber:
-            # Crossing the divider enters the other chamber's block: save the departing
-            # block's year state and resume the entered block's own (#252). A chamber first
-            # seen in this district starts at the floor, which is the old reset behaviour;
-            # a block re-entered across a column or page boundary continues its sequence
-            # instead of stealing the neighbouring block's.
-            if row_chamber is not None:
-                state[row_chamber] = (current_year, order)
-            row_chamber = at
-            current_year, order = state.get(at, (None, 0))
+        at = (
+            (district_at(buffer_top)[0], chamber_at(buffer_top)) if buffer_top is not None else None
+        )
+        if at is not None and at != (row_district, row_chamber):
+            # Crossing a divider or a banner enters another block: save the departing block's
+            # year state and resume the entered block's own (#252, #588). A block first seen
+            # starts at the floor, which is the old reset behaviour; a block re-entered across
+            # a column or page boundary continues its sequence instead of stealing the
+            # neighbouring block's. A block with no chamber is entered too, so its rows are
+            # reported rather than filed under the block above (CR 1).
+            _suspend(state, row_district, row_chamber, current_year, order)
+            row_district, row_chamber = at
+            current_year, order = _resume(state, row_district, row_chamber)
         # The party token at the right margin terminates a row -- check it BEFORE the paren
         # balance. The source contains unclosed parentheses (e.g. LD25 2021 Chris Gildon,
         # "...to serve unexpired term" with no closing paren); balancing alone would swallow the
@@ -518,7 +568,7 @@ def _parse_column(
             buffer = ""
             continue
 
-        if row_chamber is None:
+        if row_chamber is None or row_district is None:
             # Discard BEFORE incrementing: ``order`` is the seat-lineage signal #229 infers
             # Positions from, so a consumed-but-unused slot shifts every later row in the group.
             unparsed.append(buffer)
@@ -527,7 +577,7 @@ def _parse_column(
         order += 1
         out.append(
             RosterRecord(
-                district=district,
+                district=row_district,
                 chamber=row_chamber,
                 year=current_year,
                 order=order,
@@ -541,8 +591,91 @@ def _parse_column(
 
     if buffer:
         unparsed.append(buffer)
-    if row_chamber is not None:
-        state[row_chamber] = (current_year, order)
+    _suspend(state, row_district, row_chamber, current_year, order)
+
+
+def _resume(
+    state: dict[tuple[int, str], tuple[int | None, int]],
+    district: int | None,
+    chamber: str | None,
+) -> tuple[int | None, int]:
+    """The ``(year, order)`` a block left off at; the floor for a block not yet seen."""
+    if district is None or chamber is None:
+        return None, 0
+    return state.get((district, chamber), (None, 0))
+
+
+def _suspend(
+    state: dict[tuple[int, str], tuple[int | None, int]],
+    district: int | None,
+    chamber: str | None,
+    year: int | None,
+    order: int,
+) -> None:
+    """Record where a block left off, so the next column or page resumes it (#252)."""
+    if district is not None and chamber is not None:
+        state[(district, chamber)] = (year, order)
+
+
+@dataclass(frozen=True)
+class _Banner:
+    """One ``DISTRICT NO. N`` banner: where it sits and which columns it governs (#588)."""
+
+    top: float
+    district: int
+    columns: frozenset[int]
+
+
+def _district_banners(
+    lines: list[tuple[float, list[Word]]], header_band: float, mid: float
+) -> list[_Banner]:
+    """Every district banner below the running header, top to bottom (see ``_DISTRICT_BANNER``).
+
+    A column's share of the line is tested first, so a column-local banner sharing its line
+    with the other column's text (PDF p.153: LD54's banner beside LD55's ``1891-1901 No
+    district``) still reads; only when neither share is a banner is the whole line tested,
+    which is how a centred banner straddling the midline is found.
+    """
+    banners: list[_Banner] = []
+    for top, line in lines:
+        if top < header_band:
+            continue
+        halves = ([w for w in line if w.x0 < mid], [w for w in line if w.x0 >= mid])
+        local = [
+            _Banner(top, int(match.group(1)), frozenset({index}))
+            for index, half in enumerate(halves)
+            if half and (match := _DISTRICT_BANNER.match(_text(half)))
+        ]
+        if local:
+            banners.extend(local)
+        elif match := _DISTRICT_BANNER.match(_text(line)):
+            banners.append(_Banner(top, int(match.group(1)), frozenset({0, 1})))
+    return banners
+
+
+def _district_at(
+    banners: Sequence[_Banner], column: int, entry: int | None
+) -> Callable[[float], tuple[int | None, float | None]]:
+    """The district of a row at ``top`` in ``column`` and where its banner sits: the most
+    recent banner governing that column at or above it, else ``(entry, None)`` -- the district
+    the column opens in, with no banner on this page."""
+    governing = [banner for banner in banners if column in banner.columns]
+
+    def at(top: float) -> tuple[int | None, float | None]:
+        applicable = [banner for banner in governing if banner.top <= top]
+        return (applicable[-1].district, applicable[-1].top) if applicable else (entry, None)
+
+    return at
+
+
+def _right_column_entry(banners: Sequence[_Banner], entry: int | None) -> int | None:
+    """The district the right column opens in: the reading order arrives from the foot of the
+    left column, so a column-local banner there carries over. A full-width banner does not --
+    it is a divider for the right column too, so rows above it keep the page's entry."""
+    left = [banner for banner in banners if 0 in banner.columns]
+    if left and left[-1].columns == frozenset({0}):
+        return left[-1].district
+    return entry
 
 
 def _with_annotation(record: RosterRecord, extra: str) -> RosterRecord:
