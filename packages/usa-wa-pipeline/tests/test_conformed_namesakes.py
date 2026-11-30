@@ -382,3 +382,26 @@ def test_two_unrelated_juniors_are_not_a_pair() -> None:
         [_wsl("W", "9101"), _roster("R", "absmithjr:1911")],
     )
     assert rows == []
+
+
+def test_each_side_s_keys_are_sorted_whatever_the_crosswalk_order() -> None:
+    """CR 2: dbt hands the crosswalk over in no promised order; the work order must not care."""
+    persons = [_person("W", "Adam Smith"), _person("R", "A. B. Smith", "roster")]
+    keys = [_wsl("W", "402"), _key("W", "wa_legislature_member_id:402"), _roster("R", "x:1915")]
+    forward = initial_variant_rows(persons, keys)
+    backward = initial_variant_rows(persons, list(reversed(keys)))
+    assert forward == backward
+    assert forward[0]["keyed_keys"] == "usa_wa_legislature:402 wa_legislature_member_id:402"
+
+
+def test_pairs_with_the_same_names_sort_by_entity_id() -> None:
+    """CR 2: two pairs printing identical names still come out in one order."""
+    persons = [
+        _person("W", "John Smith"),
+        _person("R2", "J. B. Smith", "roster"),
+        _person("R1", "J. B. Smith", "roster"),
+    ]
+    keys = [_wsl("W", "1"), _roster("R2", "jbsmith:1911"), _roster("R1", "jbsmith:1893")]
+    forward = initial_variant_rows(persons, keys)
+    assert [r["roster_entity_id"] for r in forward] == ["R1", "R2"]
+    assert initial_variant_rows(list(reversed(persons)), keys) == forward
