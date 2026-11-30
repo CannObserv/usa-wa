@@ -27,15 +27,16 @@ packages/usa-wa-pipeline/
 **Run artifacts are bounded already, so nothing prunes them (#396).** All are
 git-ignored under `data/`. `scripts/pipeline-nightly.sh` writes the first three
 and `usa-wa-wsl-availability-probe` writes the fourth; tests write theirs to
-`tmp_path`. Losing any of them breaks nothing that the next
-run does not rebuild.
+`tmp_path`. Losing any of the first three breaks nothing: the next run
+rebuilds it.
 
 - `pipeline.duckdb` (18 M) is rebuilt by every `dbt build`.
 - `target/` (4 M) is overwritten each run and bounded by the model count.
 - `dbt-logs/` is rotated by dbt itself (`RotatingFileHandler`: `dbt.log` and 5
   backups of 10 MiB each), so it never passes about 60 M.
 - `research/wsl-availability.jsonl`, the #135 probe's log, stops growing at the
-  probe's `--until` (2027-02-28).
+  probe's `--until` (2027-02-28). It is the exception: nothing rebuilds it, so
+  losing it loses the measurements, though no pipeline input.
 
 Layer rules are the spec's: staging never joins across sources and never sees a ULID;
 matching proposes and never writes identity; conformed is a stateless join against the
