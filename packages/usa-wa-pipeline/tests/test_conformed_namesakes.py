@@ -364,3 +364,21 @@ def test_an_entity_with_no_live_key_is_never_paired() -> None:
         [_wsl("W", "9006"), _key("R", f"{ROSTER_SOURCE_SLUG}:ahanderson:1890", merged_into="W")],
     )
     assert rows == []
+
+
+def test_a_generational_suffix_is_not_the_surname() -> None:
+    """CR 1: `Albert A. Kelly, Jr` is a Kelly; reading `jr` as his surname hides the pair."""
+    rows = initial_variant_rows(
+        [_person("W", "Albert Kelly"), _person("R", "Albert A. Kelly, Jr", "roster")],
+        [_wsl("W", "9100"), _roster("R", "albertakellyjr:1951")],
+    )
+    assert [r["surname"] for r in rows] == ["kelly"]
+
+
+def test_two_unrelated_juniors_are_not_a_pair() -> None:
+    """CR 1: a shared `Jr` is not a shared surname."""
+    rows = initial_variant_rows(
+        [_person("W", "Arthur Jones, Jr"), _person("R", "A. B. Smith, Jr.", "roster")],
+        [_wsl("W", "9101"), _roster("R", "absmithjr:1911")],
+    )
+    assert rows == []
