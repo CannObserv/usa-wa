@@ -144,11 +144,14 @@ def _seat_historical(
     extra=(),
     attested=LISTED_2003_04,
     context=(),
+    stale=None,
 ):
     seating = SuccessionEvent(
         "9951", "seated", date(2004, 5, 18), "chamber-house", "ld-8-position-2"
     )
     kwargs = {"terms": terms} if terms is not None else {}
+    if stale is not None:
+        kwargs["stale_by_biennium"] = stale
     return apply_operator_events(
         spans,
         [seating, *extra],
@@ -278,6 +281,66 @@ def test_a_span_outside_the_term_does_not_attest_the_seating(caplog):
         out = _seat_historical([before], attested=None, context=[after])
     assert out == [before]
     assert _refusals(caplog) == ["unattested"]
+
+
+def test_a_stale_member_is_attested_by_nothing_in_that_term(caplog):
+    """usa-wa#633 CR 2: a member the caller lists as stale in the term (#105, still named
+    after leaving) has spans there only because the #145 exemption kept them, and the
+    seating under test is what grants that exemption. Neither those spans nor the listing
+    is evidence of the seating, in this builder's spans or in another's context."""
+    party = _span(
+        "9951", "party", "democratic", start="2001-02", frm=date(2001, 1, 1), to=date(2004, 12, 31)
+    )
+    committee = replace(party, kind="committee", discriminator="c1")
+    stale = {"2003-04": {"9951"}}
+    for own, context in (([party], ()), ([], [committee])):
+        caplog.clear()
+        with caplog.at_level("INFO"):
+            out = _seat_historical(own, context=context, stale=stale)
+        assert [s for s in out if s.kind == "chamber-house"] == []
+        assert _refusals(caplog) == ["unattested"]
+
+
+def test_a_member_stale_in_another_term_is_still_attested():
+    """The stale set is per term: a ghost row in 2005-06 says nothing about 2003-04."""
+    out = _seat_historical([], stale={"2005-06": {"9951"}, "2003-04": {"x"}})
+    assert [s.kind for s in out] == ["chamber-house"]
+
+
+def _seat_committee(spans, caplog, **kwargs):
+    seating = SuccessionEvent("9951", "seated", date(2004, 5, 18), "committee", "c2")
+    with caplog.at_level("INFO"):
+        return apply_operator_events(
+            spans,
+            [seating],
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            owned_kinds={"committee"},
+            **kwargs,
+        )
+
+
+def test_a_committee_seating_is_not_attested_by_another_committee(caplog):
+    """usa-wa#633 CR 3: the minted committee row's citation is keyed on that
+    (member, committee, biennium) membership, so a span on a different committee in the
+    term is no evidence for it. The row would publish uncited, and `parity_citations`
+    runs after publish."""
+    other = _span(
+        "9951", "committee", "c1", start="2003-04", frm=date(2003, 1, 13), to=date(2005, 1, 9)
+    )
+    assert _seat_committee([other], caplog, attest_by_seat=True) == [other]
+    assert _refusals(caplog) == ["unattested"]
+
+
+def test_a_committee_seating_is_attested_by_its_own_committee_in_the_term(caplog):
+    """The member's earlier tenure on the same committee reaches into the term and ends
+    before the seating, so it neither overlaps the new tenure nor shares its key, and it is
+    the membership the citation rests on: a return in the same term mints."""
+    earlier = _span(
+        "9951", "committee", "c2", start="2001-02", frm=date(2001, 1, 8), to=date(2003, 6, 1)
+    )
+    out = _seat_committee([earlier], caplog, attest_by_seat=True)
+    assert [s.source_id for s in out] == [earlier.source_id, "9951:committee:c2:2003-04"]
 
 
 def test_another_members_span_does_not_attest_the_seating(caplog):
