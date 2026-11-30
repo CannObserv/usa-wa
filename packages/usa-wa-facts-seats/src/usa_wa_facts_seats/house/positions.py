@@ -34,8 +34,8 @@ def merge_positions(
     seat its candidate holds. The odd side has been filtered since #123 (hazard b), and #590
     filters the even side for the same reason: a party's losing candidate is the natural
     appointee when the LD's *other* seat opens, and their losing row would resolve them to the
-    winner's Position. The comment it replaces said the #103 elimination needed the losers.
-    It never did: pass 3 reasons over the resolved members' qualifiers, not candidacies.
+    winner's Position. The #103 elimination never read the losers: pass 3 reasons over the
+    resolved members' qualifiers, not over candidacies.
 
     A loser later seated in the seat they lost (Nealey, 2009-10 LD16) is positioned by the
     special they won; an appointee who never won is left to the elimination, a back-chain seed
