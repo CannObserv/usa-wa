@@ -22,9 +22,11 @@ from usa_wa_pipeline.conformed.namesakes import (
     DISTINCT_INITIAL_VARIANTS,
     DISTINCT_NAMESAKES,
     INITIAL_VARIANT_COLUMNS,
+    STALE_ENTRY_COLUMNS,
     allowed_folds,
     collision_rows,
     initial_variant_rows,
+    stale_initial_variant_entries,
 )
 
 
@@ -405,3 +407,47 @@ def test_pairs_with_the_same_names_sort_by_entity_id() -> None:
     forward = initial_variant_rows(persons, keys)
     assert [r["roster_entity_id"] for r in forward] == ["R1", "R2"]
     assert initial_variant_rows(list(reversed(persons)), keys) == forward
+
+
+# --- CR 6: an entry whose pair stops being live is stale ---------------------
+
+_ADAM = ("usa_wa_legislature:402", f"{ROSTER_SOURCE_SLUG}:aasmith:1915")
+
+
+def _adam_smith_pair(roster_merged: bool = False, roster_name: str = "A. A. Smith") -> tuple:
+    persons = [_person("W", "Adam Smith"), _person("R", roster_name, "roster")]
+    crosswalk = [
+        _key("W", _ADAM[0]),
+        _key("R", _ADAM[1], merged_into="W" if roster_merged else None),
+    ]
+    return persons, crosswalk
+
+
+def test_a_live_adjudicated_pair_is_not_stale() -> None:
+    persons, crosswalk = _adam_smith_pair()
+    stale = stale_initial_variant_entries(persons, crosswalk)
+    assert (_ADAM[0], _ADAM[1]) not in {(r["keyed_key"], r["roster_key"]) for r in stale}
+
+
+def test_an_entry_whose_roster_side_was_merged_is_stale() -> None:
+    """A later `adjudicate merge` tombstones the key: the entry now names nobody."""
+    persons, crosswalk = _adam_smith_pair(roster_merged=True)
+    stale = stale_initial_variant_entries(persons, crosswalk)
+    assert (_ADAM[0], _ADAM[1]) in {(r["keyed_key"], r["roster_key"]) for r in stale}
+
+
+def test_an_entry_the_rule_no_longer_pairs_is_stale() -> None:
+    """A corrected name can take a pair out of the rule; the entry then excuses nothing."""
+    persons, crosswalk = _adam_smith_pair(roster_name="B. A. Smith")
+    stale = stale_initial_variant_entries(persons, crosswalk)
+    assert (_ADAM[0], _ADAM[1]) in {(r["keyed_key"], r["roster_key"]) for r in stale}
+
+
+def test_on_an_empty_corpus_every_entry_is_stale_sorted_with_its_evidence() -> None:
+    """Why the dbt test is not judged in the hermetic build: all 19 would read stale."""
+    stale = stale_initial_variant_entries([], [])
+    assert len(stale) == len(DISTINCT_INITIAL_VARIANTS)
+    assert list(stale[0]) == STALE_ENTRY_COLUMNS
+    assert stale == sorted(stale, key=lambda r: (r["keyed_key"], r["roster_key"]))
+    assert all(r["roster_key"].startswith(f"{ROSTER_SOURCE_SLUG}:") for r in stale)
+    assert all(len(r["evidence"].split()) >= 5 for r in stale)
