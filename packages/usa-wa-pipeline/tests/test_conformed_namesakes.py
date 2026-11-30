@@ -451,3 +451,11 @@ def test_on_an_empty_corpus_every_entry_is_stale_sorted_with_its_evidence() -> N
     assert stale == sorted(stale, key=lambda r: (r["keyed_key"], r["roster_key"]))
     assert all(r["roster_key"].startswith(f"{ROSTER_SOURCE_SLUG}:") for r in stale)
     assert all(len(r["evidence"].split()) >= 5 for r in stale)
+
+
+def test_a_crosswalk_row_missing_merged_into_fails_loudly() -> None:
+    """CR 8: a missing tombstone column must not read as a live key."""
+    row = _wsl("W", "9006")
+    del row["merged_into"]
+    with pytest.raises(KeyError):
+        initial_variant_rows([_person("W", "Ann Anderson")], [row])
