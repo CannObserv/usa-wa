@@ -385,7 +385,7 @@ def parse_district_pages_reporting(pages: Sequence[PageWords]) -> ParseReport:
             _district_at(banners, 0, entry),
             _district_at(banners, 1, _right_column_entry(banners, entry)),
         )
-        district = district_at[1](float("inf"))
+        district = district_at[1](float("inf"))[0]
 
         page_chamber = None
         if re.search(r"House of Representatives", head, re.IGNORECASE):
@@ -419,6 +419,7 @@ def parse_district_pages_reporting(pages: Sequence[PageWords]) -> ParseReport:
                 column,
                 district_at[index],
                 chamber,
+                page_chamber,
                 page.page_number,
                 unparsed,
                 state,
@@ -431,8 +432,9 @@ def parse_district_pages_reporting(pages: Sequence[PageWords]) -> ParseReport:
 
 def _parse_column(
     column: list[tuple[float, list[Word]]],
-    district_at: Callable[[float], int | None],
+    district_at: Callable[[float], tuple[int | None, float | None]],
     chamber: str | None,
+    page_chamber: str | None,
     page_number: int,
     unparsed: list[str],
     state: dict[tuple[int, str], tuple[int | None, int]],
@@ -445,6 +447,10 @@ def _parse_column(
     place: crossing a chamber divider or a district banner saves the departing block's state and
     resumes the entered block's, so a block interrupted by a column or page boundary continues
     its own sequence (#252) rather than inheriting the neighbouring block's (#588).
+
+    ``chamber`` is the chamber the page opens in (carried across pages); ``page_chamber`` is
+    this page's running head's alone. A district a banner opens on this page takes only the
+    latter, or a chamber banner at or below its own (CR 1).
 
     Three line shapes occur, and only the first is a record on its own:
 
@@ -459,14 +465,24 @@ def _parse_column(
     # None until a buffer opens. 0.0 would silently mean "top of page", which resolves to the
     # first divider — a plausible-looking answer to a question that was never asked.
     buffer_top: float | None = None
-    row_district = district_at(float("-inf"))
+    row_district = district_at(float("-inf"))[0]
     row_chamber = chamber
     current_year, order = _resume(state, row_district, row_chamber)
 
     def chamber_at(top: float) -> str | None:
-        """The chamber whose banner most recently precedes ``top``; the page's otherwise."""
-        applicable = [name for divider_top, name in dividers if divider_top <= top]
-        return applicable[-1] if applicable else chamber
+        """The chamber whose banner most recently precedes ``top``; the page's otherwise.
+
+        Under a district banner on this page, only chamber banners at or below it count, and
+        the fallback is this page's head: the district above it, and the chamber carried from
+        the previous page, are another district's (CR 1). Inheriting them filed a district
+        with no chamber of its own silently; with neither, its rows are reported.
+        """
+        _, opened = district_at(top)
+        floor = float("-inf") if opened is None else opened
+        applicable = [name for divider_top, name in dividers if floor <= divider_top <= top]
+        if applicable:
+            return applicable[-1]
+        return chamber if opened is None else page_chamber
 
     for line_top, line in column:
         text = _text(line)
@@ -481,13 +497,16 @@ def _parse_column(
         if not buffer:
             buffer_top = line_top
         buffer = f"{buffer} {text}".strip() if buffer else text
-        at = (district_at(buffer_top), chamber_at(buffer_top)) if buffer_top is not None else None
-        if at is not None and at[1] is not None and at != (row_district, row_chamber):
+        at = (
+            (district_at(buffer_top)[0], chamber_at(buffer_top)) if buffer_top is not None else None
+        )
+        if at is not None and at != (row_district, row_chamber):
             # Crossing a divider or a banner enters another block: save the departing block's
             # year state and resume the entered block's own (#252, #588). A block first seen
             # starts at the floor, which is the old reset behaviour; a block re-entered across
             # a column or page boundary continues its sequence instead of stealing the
-            # neighbouring block's.
+            # neighbouring block's. A block with no chamber is entered too, so its rows are
+            # reported rather than filed under the block above (CR 1).
             _suspend(state, row_district, row_chamber, current_year, order)
             row_district, row_chamber = at
             current_year, order = _resume(state, row_district, row_chamber)
@@ -636,14 +655,15 @@ def _district_banners(
 
 def _district_at(
     banners: Sequence[_Banner], column: int, entry: int | None
-) -> Callable[[float], int | None]:
-    """The district of a row at ``top`` in ``column``: the most recent banner governing that
-    column at or above it, else ``entry`` -- the district the column opens in."""
-    governing = [(banner.top, banner.district) for banner in banners if column in banner.columns]
+) -> Callable[[float], tuple[int | None, float | None]]:
+    """The district of a row at ``top`` in ``column`` and where its banner sits: the most
+    recent banner governing that column at or above it, else ``(entry, None)`` -- the district
+    the column opens in, with no banner on this page."""
+    governing = [banner for banner in banners if column in banner.columns]
 
-    def at(top: float) -> int | None:
-        applicable = [district for banner_top, district in governing if banner_top <= top]
-        return applicable[-1] if applicable else entry
+    def at(top: float) -> tuple[int | None, float | None]:
+        applicable = [banner for banner in governing if banner.top <= top]
+        return (applicable[-1].district, applicable[-1].top) if applicable else (entry, None)
 
     return at
 
