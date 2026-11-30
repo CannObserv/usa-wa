@@ -147,6 +147,30 @@ uv run pytest -m integration
 `db` is applied automatically to anything resolving `test_engine`/`db_session`, by hand
 where a test opens its own engine (root `conftest*.py`).
 
+**VCR cassettes: the retention policy (#396).** There are 10 files (780 K) under
+`packages/usa-wa-adapter-{legislature,pdc,sos}/tests/cassettes/`, replayed with
+`record_mode='none'`. They are git-tracked, so every recording stays in `.git`
+for good, whatever the working tree holds.
+
+- **What earns a cassette:** one upstream operation that an adapter's
+  *transport* calls, with one operation per file. Parser and builder edge cases
+  use small fixtures under `tests/fixtures/` or inline wires.
+- **Replace, never append:** delete the file and record it again. A cassette is
+  one recording, not a log. Recipes: `PDC_RECORD=1` / `SOS_RECORD=1` (each
+  package's `conftest.py`) and the legislature README's one-shot script.
+- **When:** when the upstream changes shape. For WSL, also its #24 cadence:
+  whenever `CommitteeService` is touched, plus each new biennium.
+- **Ceiling: 256 K per file.** The largest is 206 K
+  (`campaign_finance_summary_house_2024.yaml`). A recording over the ceiling
+  narrows its request (a SoQL `$limit`, one committee) or becomes a trimmed
+  fixture. History is the real cost, and the ceiling bounds it.
+- **If an old one is gone:** only tests fail, and production never reads
+  cassettes. The tests that fail are the one that replays it and, for WSL, two
+  more that read the stored envelopes: `test_parsing.py` (the offline parse
+  seam) and `test_transport_wsdl.py` (each recorded `?wsdl` against the vendored
+  copy). A re-recorded WSL cassette therefore follows MODULES-LEGISLATURE.md
+  § Vendored WSDLs.
+
 ## Database migrations
 
 Migrations require the **owner role** (DDL rights) — the DML-only `usa_wa_app`

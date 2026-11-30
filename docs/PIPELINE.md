@@ -24,6 +24,20 @@ packages/usa-wa-pipeline/
                            gate's accepted pairs and predicate (#360)
 ```
 
+**Run artifacts are bounded already, so nothing prunes them (#396).** All are
+git-ignored under `data/`. `scripts/pipeline-nightly.sh` writes the first three
+and `usa-wa-wsl-availability-probe` writes the fourth; tests write theirs to
+`tmp_path`. Losing any of the first three breaks nothing: the next run
+rebuilds it.
+
+- `pipeline.duckdb` (18 M) is rebuilt by every `dbt build`.
+- `target/` (4 M) is overwritten each run and bounded by the model count.
+- `dbt-logs/` is rotated by dbt itself (`RotatingFileHandler`: `dbt.log` and 5
+  backups of 10 MiB each), so it never passes about 60 M.
+- `research/wsl-availability.jsonl`, the #135 probe's log, stops growing at the
+  probe's `--until` (2027-02-28). It is the exception: nothing rebuilds it, so
+  losing it loses the measurements, though no pipeline input.
+
 Layer rules are the spec's: staging never joins across sources and never sees a ULID;
 matching proposes and never writes identity; conformed is a stateless join against the
 registry crosswalk. `usa_wa_pipeline` sits directly above `usa_wa_facts_seats` in the
@@ -83,8 +97,19 @@ raw/<source-slug>/
   the sha256 they are stored under (the name is the baseline) — rolling
   `--byte-budget` with a cursor at `<root>/.raw_integrity_state.json`, exit 1 on any
   mismatch/missing object. Weekly via `usa-wa-integrity-sweep` (#412).
-- Retention: the tracked sources are archival (#54) — nothing deletes; manifests are
-  small and kept indefinitely.
+- **Retention (#396): nothing here is ever deleted, neither objects nor manifests.**
+  The sources are archival (#54).
+  - **Objects:** `raw_integrity` re-hashes them against their names, the #54
+    provenance chain rests on them, and re-harvesting cannot reproduce them.
+  - **Manifests (5% of the bytes):** three readers walk all of them, not only
+    the newest. `first_fetches` dates `stg_wsl_first_seen` (#600), so pruning
+    one changes published rows. `rebuild_latest` rebuilds `latest.json` from
+    them in the #434 restore, so pruning one loses resources. `verify_store`
+    reaches objects only through them.
+
+  Trigger, not mechanism: if `raw/` passes **2 G** (81 M on 2026-11-30), open
+  an issue on whether archival storage belongs on the 25 G root volume. Off-box
+  copy already exists: the bucket's `raw/` mirror ([RECOVERY.md](RECOVERY.md)).
 
 ## Staging: legislature (#306)
 
@@ -114,8 +139,10 @@ appended to every builder's column list, so the chain
 `entity → staging row → resource → sha256` closes without a lookup nobody
 maintains. The digest, fetch time and URL are NOT duplicated onto those rows —
 they live once per resource in `stg_raw_fetches`, which reads `latest.json` for
-the digest and the run manifest it names for the URL and byte count. A pruned
-manifest costs a row its colour, never the row itself.
+the digest and the run manifest it names for the URL and byte count. Here, a
+missing manifest costs a row its colour, never the row itself. Other readers
+of the manifests are less forgiving, which is why none is pruned (§ The raw
+tier).
 
 Composite keys + coverage floors (sponsors 1991-92, roster 1889) live as
 singular tests under `dbt/tests/` — vacuous on an empty store, so the hermetic

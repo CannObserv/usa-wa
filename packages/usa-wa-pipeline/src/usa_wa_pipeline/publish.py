@@ -39,11 +39,23 @@ Materializes each published dataset as an immutable versioned directory —
   ``generated_at`` is the version's mint time and does not move on a quiet day.
 - Versions are timestamps plus a collision token
   (``v20260903T120000Z-a1b2c3``); the catalog lists only the latest.
-  Retention/pruning is deliberately absent: these are archival products at
-  ~10^4 rows — sound only because skip-if-unchanged hashes a DETERMINISTIC
-  export (``order by all``), so a quiet day mints nothing. The shrink gate
-  depends on it too (#472): its baseline is read from these dirs, so pruning
-  below :data:`SHRINK_WINDOW` versions would silently shorten its window.
+- **Retention** (#396): nothing prunes today; every version dir is kept. What
+  makes pruning tractable is that ``catalog.json`` publishes only
+  ``latest_version``: no other version is addressable by promise, and no
+  ``derived_from`` edge names one. Skip-if-unchanged hashes a DETERMINISTIC
+  export (``order by all``), so a quiet dataset mints nothing on a quiet day.
+  Not every dataset is quiet, though: ``stg_raw_fetches`` is the ledger of the
+  daily fetches, so it mints daily by construction. Any future pruner is
+  therefore bound by one uniform rule, keyed on no dataset name. It keeps the
+  latest version; the newest :data:`SHRINK_WINDOW` (the floor: the #472
+  baseline is read from these dirs, and because the override replay reads
+  further back, a prune that would move :func:`_shrink_baseline` is refused);
+  every version that was latest within the backup's ``db/`` lifecycle (90
+  days today; the restore's crosswalk check reads a non-latest version); and each
+  calendar month's first version. It lives here and runs in this step, after
+  the catalog flip: it is a second writer of this tree under #357. The
+  trigger for building one (``data/datasets/`` > 1 G, or the #394 headroom
+  alert) and the full contract: ``docs/PIPELINE-PUBLICATION.md`` § Retention.
 """
 
 from __future__ import annotations

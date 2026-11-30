@@ -61,6 +61,53 @@ the day the `pm_*` columns went.
 That removal took the old catalog-wide `SCHEMA_VERSION` to **2.0.0** — and
 produced the defect #385 filed. See § Schema versions are per-dataset below.
 
+## Retention (#396)
+
+**Today nothing prunes.** Every version directory ever minted stays on disk and
+keeps answering at `/datasets/<name>/<version>/…`. What follows is the contract a
+future pruner must honour. It is written now so that "keep everything" reads as
+a decision rather than an oversight.
+
+**Only `latest_version` is promised.** `catalog.json` names one version per
+dataset. No `derived_from` edge names a version: lineage is model names, and on
+2026-11-30 none of the 272 `datapackage.json` files on the host named a version
+other than its own. power-map's puller builds every URL from the catalog's
+`latest_version` and prunes its own copies. A version URL held from an earlier
+catalog is not part of the contract.
+
+**Why skip-if-unchanged is not enough.** It stops a *quiet* dataset from minting,
+but not every dataset is quiet. `stg_raw_fetches` is the ledger of the daily
+fetches, so it mints every day by construction (106 versions by 2026-11-30). The
+answer is one uniform rule with no per-dataset exemption, for the same reason a
+parser never keys on an exact upstream string: an exemption by name does not
+survive a rename.
+
+**The rule.** A pruner may remove a version only if it is none of the following:
+
+| Kept | Why: what breaks without it |
+|---|---|
+| The catalog's `latest_version` | The published contract: `/datasets/*`, the serving load, power-map |
+| The newest `SHRINK_WINDOW` (7) versions, **the floor** | The #472 shrink gate reads its baseline from these directories, and pruning below the window silently shortens it. It also covers a subscriber that read the catalog just before a publish flipped it. The floor alone is not exact, though: `_shrink_baseline` replays the override history further back than the window, so **a prune that would change any dataset's baseline is refused** (compute it before and after). In a simulation, keeping only the floor moved the baseline after a `--max-shrink` in about 4% of histories, and loosened it by up to `max_shrink` |
+| Every version that was the latest at any moment within the bucket's `db/` lifecycle (90 days today) | `backup.restore` checks a restored registry against the newest crosswalk version at or before the dump, not the latest. The window follows the lifecycle rule ([RECOVERY.md](RECOVERY.md)), not this number: if that rule changes, this window changes with it. Without it the check silently weakens |
+| Each calendar month's first version | The archival sample: history stays readable at monthly grain |
+
+A dataset that has been delisted (`pm_anchors`, #314) is frozen: it mints
+nothing, so it never grows, and the pruner leaves its tree alone.
+
+**A pruner is a second writer of this tree (#357).** It writes no bytes, but the
+publisher's own decisions read the tree it would change: the shrink history,
+skip-if-unchanged against the latest version, and a stray sweep that assumes
+"the nightly oneshot is the only publisher". So the pruner lives in `publish.py`
+and runs in the publish step after the catalog flip, never as its own unit. It
+removes a version by renaming it to `.tmp-*` and then deleting it, so the existing
+sweep finishes a crashed prune and no reader ever sees a half-removed version.
+
+**Trigger, not mechanism.** Open a pruner issue when `data/datasets/` passes
+**1 G** (195 M on 2026-11-30, growing about 2 M/day, so roughly a year out), or
+when the #394 headroom sensor alerts and this tree is among the causes. The sensor
+alerts at 85% of `/` used, about 3.75 G free of 25 G (`alert_at_percent` in
+`/etc/cannobserv/disk-gc/disk-gc.conf`). Nothing watches the 1 G figure.
+
 ## Schema versions are per-dataset (#385)
 
 Each entry in `publish.PUBLISHED_DATASETS` carries its own version history — a
