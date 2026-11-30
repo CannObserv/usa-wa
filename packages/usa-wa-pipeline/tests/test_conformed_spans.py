@@ -502,6 +502,29 @@ def test_a_roster_family_event_logs_nothing_from_the_wsl_family(caplog) -> None:
     assert (seat.valid_from, seat.valid_to) == (date(1925, 3, 2), date(1928, 6, 1))
 
 
+def test_a_roster_seating_on_an_unlisted_seat_stays_a_logged_drop(caplog) -> None:
+    """usa-wa#586 mints a closed tenure for a historical seating the WSL wire never
+    positioned. The roster family must not: its edition lists every seat it holds, so a
+    minted one would cite an edition that never named the member there, and the
+    unattested-span check would abort the build. The seating stays the logged drop it was."""
+    roster = [
+        _roster("Wilbur Cranston", 1925, district=30, chamber="senate"),
+        _roster("Wilbur Cranston", 1927, district=30, chamber="senate"),
+    ]
+    events = [
+        SuccessionEvent("wilburcranston:1925", "seated", date(1926, 3, 2), KIND_SENATE, "31"),
+    ]
+    with caplog.at_level("INFO"):
+        families = build_families(
+            SpanInputs(sponsors=[], committee_members=[], roster=roster, events=events),
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+        )
+    assert {s.discriminator for s in families[ROSTER_SOURCE] if s.kind == KIND_SENATE} == {"30"}
+    [drop] = [r for r in caplog.records if r.message == "operator_seated_no_span_out_of_biennium"]
+    assert drop.reason == "minting_disabled"
+
+
 def _senate(families, member: str) -> list[TenureSpan]:
     return sorted(
         (s for s in families[ROSTER_SOURCE] if s.member_id == member and s.kind == KIND_SENATE),
