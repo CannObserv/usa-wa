@@ -32,8 +32,8 @@ run does not rebuild.
 
 - `pipeline.duckdb` (18 M) is rebuilt by every `dbt build`.
 - `target/` (4 M) is overwritten each run and bounded by the model count.
-- `dbt-logs/` is rotated by dbt itself (`RotatingFileHandler`, 10 MiB × `dbt.log`
-  + 5 backups), so it never passes about 60 M.
+- `dbt-logs/` is rotated by dbt itself (`RotatingFileHandler`: `dbt.log` and 5
+  backups of 10 MiB each), so it never passes about 60 M.
 - `research/wsl-availability.jsonl`, the #135 probe's log, stops growing at the
   probe's `--until` (2027-02-28).
 
