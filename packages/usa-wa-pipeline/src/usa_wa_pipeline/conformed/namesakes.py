@@ -51,7 +51,7 @@ and signed off by the owner 2026-11-30.
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Any
+from typing import Any, NamedTuple
 
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
@@ -281,30 +281,62 @@ def _is_adjudicated(keyed: list[str], roster: list[str]) -> bool:
     return any(frozenset({a, b}) in DISTINCT_INITIAL_VARIANTS for a in keyed for b in roster)
 
 
+class _Side(NamedTuple):
+    """One person, classified once: everything a pair test reads about it."""
+
+    first: str
+    fold: str
+    roster_only: bool
+    keys: list[str]
+    person: dict[str, Any]
+
+
+def _classify(
+    person: dict[str, Any], keys: dict[str, list[dict[str, Any]]]
+) -> tuple[str, _Side] | None:
+    """``(surname, side)`` for a person that can be half of a pair, else ``None``.
+
+    No name, a one-token name, or no live key (so no namespace) rules a person out.
+    An entity is roster-only when every live key it has is a roster key.
+    """
+    parts = _first_and_surname(person["name_full"])
+    own = keys.get(person["entity_id"], [])
+    if parts is None or not own:
+        return None
+    side = _Side(
+        first=parts[0],
+        fold=identity_fold(person["name_full"]),
+        roster_only=all(k["key_namespace"] == ROSTER_SOURCE_SLUG for k in own),
+        keys=sorted(k["natural_key"] for k in own),
+        person=person,
+    )
+    return parts[1], side
+
+
 def initial_variant_rows(
     persons: list[dict[str, Any]], crosswalk: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
     """Every un-adjudicated initial-variant pair across the roster/keyed namespaces.
 
-    A pair: one roster-only entity and one WSL/PDC-keyed one, the same last folded
-    token, first given names equal or one an initial of the other, and different
-    folds (a shared fold is :func:`collision_rows`' finding). An entity is roster-only
-    when every live key it has is a roster key.
+    A pair: one roster-only entity and one WSL/PDC-keyed one, the same surname,
+    first given names equal or one an initial of the other, and different folds
+    (a shared fold is :func:`collision_rows`' finding).
     """
     keys = _live_keys(crosswalk)
-    by_surname: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+    keyed: dict[str, list[_Side]] = defaultdict(list)
+    roster: dict[str, list[_Side]] = defaultdict(list)
     for person in persons:
-        parts = _first_and_surname(person["name_full"])
-        if parts is not None:
-            by_surname[parts[1]].append((parts[0], person))
-    rows = []
-    for surname, members in by_surname.items():
-        for first_a, a in members:
-            for first_b, b in members:
-                row = _pair_row(surname, (first_a, a), (first_b, b), keys)
-                if row is not None:
-                    rows.append(row)
-    return sorted(rows, key=_work_order)
+        classified = _classify(person, keys)
+        if classified is not None:
+            surname, side = classified
+            (roster if side.roster_only else keyed)[surname].append(side)
+    rows = (
+        _pair_row(surname, a, b)
+        for surname, sides in keyed.items()
+        for a in sides
+        for b in roster.get(surname, [])
+    )
+    return sorted((row for row in rows if row is not None), key=_work_order)
 
 
 def _work_order(row: dict[str, Any]) -> tuple[str, ...]:
@@ -317,36 +349,18 @@ def _work_order(row: dict[str, Any]) -> tuple[str, ...]:
     )
 
 
-def _pair_row(
-    surname: str,
-    keyed: tuple[str, dict[str, Any]],
-    roster: tuple[str, dict[str, Any]],
-    keys: dict[str, list[dict[str, Any]]],
-) -> dict[str, Any] | None:
-    """The work-order row for one ordered (keyed, roster-only) candidate, or ``None``."""
-    (keyed_first, keyed_person), (roster_first, roster_person) = keyed, roster
-    keyed_keys = keys.get(keyed_person["entity_id"], [])
-    roster_keys = keys.get(roster_person["entity_id"], [])
-    if not keyed_keys or not roster_keys:
+def _pair_row(surname: str, keyed: _Side, roster: _Side) -> dict[str, Any] | None:
+    """The work-order row for one keyed × roster-only candidate, or ``None``."""
+    if not _given_compatible(keyed.first, roster.first) or keyed.fold == roster.fold:
         return None
-    if not all(k["key_namespace"] == ROSTER_SOURCE_SLUG for k in roster_keys):
-        return None
-    if all(k["key_namespace"] == ROSTER_SOURCE_SLUG for k in keyed_keys):
-        return None
-    if not _given_compatible(keyed_first, roster_first):
-        return None
-    if identity_fold(keyed_person["name_full"]) == identity_fold(roster_person["name_full"]):
-        return None
-    keyed_names = sorted(k["natural_key"] for k in keyed_keys)
-    roster_names = sorted(k["natural_key"] for k in roster_keys)
-    if _is_adjudicated(keyed_names, roster_names):
+    if _is_adjudicated(keyed.keys, roster.keys):
         return None
     return {
         "surname": surname,
-        "keyed_entity_id": keyed_person["entity_id"],
-        "keyed_name_full": keyed_person["name_full"],
-        "keyed_keys": " ".join(keyed_names),
-        "roster_entity_id": roster_person["entity_id"],
-        "roster_name_full": roster_person["name_full"],
-        "roster_keys": " ".join(roster_names),
+        "keyed_entity_id": keyed.person["entity_id"],
+        "keyed_name_full": keyed.person["name_full"],
+        "keyed_keys": " ".join(keyed.keys),
+        "roster_entity_id": roster.person["entity_id"],
+        "roster_name_full": roster.person["name_full"],
+        "roster_keys": " ".join(roster.keys),
     }
