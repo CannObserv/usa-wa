@@ -635,7 +635,7 @@ def apply_operator_events(
                             "member_id": event.member_id,
                             "seat": event.seat_discriminator,
                             "effective_date": event.effective_date.isoformat(),
-                            "valid_to": minted.valid_to.isoformat() if minted.valid_to else "",
+                            "valid_to": str(minted.valid_to),
                         },
                     )
                 result.append(minted)
