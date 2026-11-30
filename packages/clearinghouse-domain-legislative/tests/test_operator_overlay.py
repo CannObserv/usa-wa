@@ -1073,7 +1073,7 @@ def test_a_seating_early_in_the_prior_biennium_dates_the_following_span_too():
     assert out.valid_from == date(2014, 1, 18)
 
 
-def test_a_seating_two_bienniums_early_dates_nothing():
+def test_a_seating_two_bienniums_early_leaves_the_later_span_alone():
     """One biennium is the whole reach. A seating four years before the span opens is not
     the appointment that started it — there is a biennium between them the member was not
     listed in at all. The seating mints its own closed tenure in its own term instead
