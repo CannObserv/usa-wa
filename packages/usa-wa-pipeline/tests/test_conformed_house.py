@@ -7,6 +7,7 @@ pin the plumbing that feeds them from staging, and the guard that refuses to
 publish a family whose ballot input went missing.
 """
 
+import logging
 from datetime import date
 
 import pytest
@@ -16,7 +17,7 @@ from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
 from usa_wa_pipeline.conformed import house as house_module
 from usa_wa_pipeline.conformed.house import (
     build_house_spans,
-    house_positions_by_year,
+    house_winners_by_year,
     sos_result_wires,
 )
 
@@ -75,15 +76,23 @@ def test_a_result_row_with_no_parseable_year_is_skipped() -> None:
     assert sos_result_wires([_result("", 1, 1, "Pat Rivera", election_date="")]) == {}
 
 
-def test_house_positions_split_seating_from_special_winners() -> None:
-    """The even November seats the chamber (full candidacy set — the #103
-    elimination needs the losers); the odd November's specials contribute
-    WINNERS only, so a losing special candidacy cannot false-match (#123)."""
-    positions, winners = house_positions_by_year(
-        sos_result_wires([_result("2008", 5, 1, "Pat Rivera"), _result("2009", 5, 2, "Sam Cole")])
+def test_only_winners_reach_the_map_in_either_november() -> None:
+    """#123 filtered the odd specials to their winners (hazard b); #590 does the same for
+    the even seating general. A losing candidacy is no evidence of any seat."""
+    winners = house_winners_by_year(
+        sos_result_wires(
+            [
+                _result("2008", 5, 1, "Pat Rivera"),
+                _result("2008", 5, 1, "Lee Baker", votes="20000"),
+                _result("2009", 5, 2, "Sam Cole"),
+                _result("2009", 5, 2, "Kim Doe", votes="20000"),
+            ]
+        )
     )
-    assert 5 in positions[2008]
-    assert 5 in winners[2009]
+    [seating] = winners[2008][5]
+    [special] = winners[2009][5]
+    assert "rivera" in seating.name_keys
+    assert "cole" in special.name_keys
 
 
 def test_the_ballot_position_seats_a_house_member() -> None:
@@ -328,3 +337,86 @@ def test_no_read_of_the_events_sees_a_pending_one(monkeypatch) -> None:
     )
     assert seen == {"latest_event_biennium_by_member": [], "chamber_moves": []}
     assert (span.valid_to, span.is_active) == (None, True)
+
+
+#: The SOS spelling of a Republican candidacy's party (usa-wa#590 cases).
+_GOP = "(Prefers Republican Party)"
+
+
+def _seats(spans: list) -> dict[str, str]:
+    return {span.member_id: span.discriminator for span in spans}
+
+
+def test_a_general_loser_seated_in_the_other_seat_takes_neither_position() -> None:
+    """usa-wa#590, the Thomas shape (1993-94 LD31, #585): a party's losing candidate for
+    Position 1 is appointed to the LD's Position 2 mid-biennium. The losing candidacy is
+    no evidence of the seat they hold. Read as evidence, it puts them in the winner's seat,
+    and the occupancy gate then aborts the build. Three rostered members is the #103
+    elimination's declined case, so the honest result is no seat, not a guessed one."""
+    spans = build_house_spans(
+        sponsors=[
+            _sponsor("100", BIENNIUM, "31", "Hart"),
+            _sponsor("200", BIENNIUM, "31", "Vance", party="R"),
+            _sponsor("300", BIENNIUM, "31", "Thomas", party="R"),
+        ],
+        committee_members=[],
+        sos_results=[
+            _result("2008", 31, 1, "Pat Hart"),
+            _result("2008", 31, 1, "Les Thomas", party=_GOP, votes="20000"),
+            _result("2008", 31, 2, "Chris Vance", party=_GOP),
+        ],
+        events=[],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    assert _seats(spans) == {"100": "ld-31-position-1", "200": "ld-31-position-2"}
+
+
+def test_a_general_loser_who_wins_the_special_for_that_seat_keeps_it() -> None:
+    """usa-wa#590, the Nealey shape (2009-10 LD16): he lost Position 2 to Grant, Grant
+    died, and Nealey won the 2009 special for the same seat. The special's winner row
+    positions him; the 2008 losing row is not needed, so dropping losers leaves him
+    seated beside his predecessor."""
+    spans = build_house_spans(
+        sponsors=[
+            _sponsor("100", BIENNIUM, "16", "Walsh", party="R"),
+            _sponsor("200", BIENNIUM, "16", "Grant"),
+            _sponsor("300", BIENNIUM, "16", "Nealey", party="R"),
+        ],
+        committee_members=[],
+        sos_results=[
+            _result("2008", 16, 1, "Maureen Walsh", party=_GOP),
+            _result("2008", 16, 2, "Bill Grant"),
+            _result("2008", 16, 2, "Terry Nealey", party=_GOP, votes="20000"),
+            _result("2009", 16, 2, "Terry Nealey", party=_GOP),
+            _result("2009", 16, 2, "Pat Cole", votes="20000"),
+        ],
+        events=[],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    assert _seats(spans) == {
+        "100": "ld-16-position-1",
+        "200": "ld-16-position-2",
+        "300": "ld-16-position-2",
+    }
+
+
+def test_the_cohort_record_counts_the_refused_members(caplog) -> None:
+    """usa-wa#590 CR 1: a refusal is counted where a reader can see it. Two members whose
+    matches rest on one ballot line are refused in the projector; the family's one record
+    carries the total, since the per-biennium summary reaches no output."""
+    with caplog.at_level(logging.INFO, logger=house_module.__name__):
+        build_house_spans(
+            sponsors=[
+                _sponsor("100", BIENNIUM, "5", "Smith"),
+                _sponsor("200", BIENNIUM, "5", "Smith", first_name="Bo"),
+            ],
+            committee_members=[],
+            sos_results=[_result("2008", 5, 1, "Al Smith")],
+            events=[],
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+        )
+    [record] = [r for r in caplog.records if r.getMessage() == "conformed_house_cohort"]
+    assert record.refused == 2

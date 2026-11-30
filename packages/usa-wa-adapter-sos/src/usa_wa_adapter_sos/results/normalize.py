@@ -142,12 +142,11 @@ def build_senate_winners(rows: list[dict[str, Any]]) -> dict[int, SenateWinner]:
 
 def build_house_winners(rows: list[dict[str, Any]]) -> dict[int, list[HousePosition]]:
     """Group a legislative-results cohort's **House** rows by LD → the winning candidacy **per
-    (LD, position) race** (#123 hazard b — the odd-year merge filter).
+    (LD, position) race**: the House position map's only input (#123 hazard b for the odd
+    specials, #590 for the even seating general — a losing candidacy is no evidence of a seat, and
+    a general loser appointed to the LD's other seat resolved to the one they lost).
 
-    The House position map (:func:`build_house_positions`) carries every candidacy including
-    losers, which the even seating cohort tolerates (the #103 within-LD elimination depends on the
-    full set). Merging a raw *odd-year* cohort would double that false-match surface, so the odd
-    side is reduced to the **winner** of each seat first: the top-``Votes`` non-write-in candidacy
+    Each seat is reduced to its **winner**: the top-``Votes`` non-write-in candidacy
     per ``(LD, qualifier)`` race, by the same never-guess rule as :func:`build_senate_winners`
     (:func:`_top_vote_winner` — a tie or an untrustworthy count omits that seat; a sole candidacy
     is kept). ``WRITE-IN`` rows, Senate / other offices, and unparseable rows are skipped."""
@@ -184,7 +183,10 @@ def build_house_positions(rows: list[dict[str, Any]]) -> dict[int, list[HousePos
 
     A row participates when its ``Race`` is a State Representative contest (any audited variant)
     with a parseable LD + trailing position + a non-blank ballot name; ``WRITE-IN`` rows, Senate /
-    other offices, and unparseable rows are skipped."""
+    other offices, and unparseable rows are skipped.
+
+    Every candidacy, losers included, so the House position map no longer reads it (#590:
+    :func:`build_house_winners` does); kept as the parser's own view of a cohort."""
     by_ld: dict[int, list[HousePosition]] = {}
     for row in rows:
         candidate = (row.get("Candidate") or "").strip()

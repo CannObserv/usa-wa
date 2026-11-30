@@ -1,4 +1,4 @@
-"""A biennium's House position map: even seating candidacies plus odd-special winners.
+"""A biennium's House position map: even seating winners plus odd-special winners.
 
 Pure. Read by the #302 pipeline's conformed House model. It left
 ``usa_wa_facts_seats.house.build``, the Postgres write path deleted in #412 PR F, so the
@@ -24,20 +24,27 @@ def biennium_election_years(biennium: str) -> tuple[int, int]:
 
 
 def merge_positions(
-    biennium: str,
-    positions: dict[int, HousePositionsByLd],
-    house_winners: dict[int, HousePositionsByLd],
+    biennium: str, house_winners: dict[int, HousePositionsByLd]
 ) -> HousePositionsByLd:
-    """The biennium's House position map = even seating candidacies ∪ odd-special **winners**
-    (#123 §1). ``position_for`` is name-keyed, so appended entries only *add* resolution power —
-    nothing existing is retracted. The even seating cohort keeps its full candidacy set (the #103
-    elimination depends on the losers); only the odd side is winner-filtered (hazard b — a losing
-    special candidacy must not false-match a member). An absent/empty odd cohort (no special that
-    biennium, or the odd November not yet held) leaves the even map unchanged — backward
-    compatible with the pre-#123 single-year lookup."""
+    """The biennium's House position map: the even seating November's **winners** plus the
+    odd November's special **winners** (#123 §1; winners on both sides since #590).
+
+    ``house_winners`` is ``{election_year: map}``, each map the top-vote candidacy of every
+    ``(LD, Position)`` race (``build_house_winners``). A losing candidacy is no evidence of the
+    seat its candidate holds. The odd side has been filtered since #123 (hazard b), and #590
+    filters the even side for the same reason: a party's losing candidate is the natural
+    appointee when the LD's *other* seat opens, and their losing row would resolve them to the
+    winner's Position. The #103 elimination never read the losers: pass 3 reasons over the
+    resolved members' qualifiers, not over candidacies.
+
+    A loser later seated in the seat they lost (Nealey, 2009-10 LD16) is positioned by the
+    special they won; an appointee who never won is left to the elimination, a back-chain seed
+    or an operator event. An absent odd cohort (no special, or the odd November not yet held)
+    leaves the seating winners alone. The lists are copied: every biennium's map is built from
+    one ``{year: map}``, so an append must not reach another biennium."""
     even_year, odd_year = biennium_election_years(biennium)
     merged: HousePositionsByLd = {
-        ld: list(entries) for ld, entries in positions.get(even_year, {}).items()
+        ld: list(entries) for ld, entries in house_winners.get(even_year, {}).items()
     }
     for ld, entries in house_winners.get(odd_year, {}).items():
         merged.setdefault(ld, []).extend(entries)

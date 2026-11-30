@@ -223,8 +223,8 @@ Traced end to end, through the results source:
    `(source, resource_id)`. Staging holds no policy.
 3. **Conformed.** `assignments` runs `conformed.spans.build_families`, whose House family is
    `conformed.house.build_house_spans`. WSL owns *who sits* (`stg_wsl_sponsors`: LD + party), SOS
-   owns *which position*: `results.normalize.build_house_positions` / `build_house_winners` read
-   the ballot, `usa_wa_facts_seats.house.positions.merge_positions` applies the #123 map,
+   owns *which position*: `results.normalize.build_house_winners` reads the ballot's winners,
+   `usa_wa_facts_seats.house.positions.merge_positions` applies the #123 map (winners only, #590),
    `facts_seats.house.roster` the #105 mover exclusion, `facts_seats.house.backchain` the #118
    carry-back and #103 elimination, `conformed.movers` the excluded mover's own tenure into the
    biennium they switch chambers in (#490), and the domain's `operator_overlay` + `build_tenure_spans`

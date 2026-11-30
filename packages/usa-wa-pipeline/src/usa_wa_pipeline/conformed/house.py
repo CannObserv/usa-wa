@@ -13,10 +13,10 @@ carries a decided question:
 - ``build_house_roster`` / ``house_mover_ids`` — the #105 (a) mover exclusion, a
   House row whose stable ``Id`` also appears in a named Senate row of the same
   wire;
-- ``merge_positions`` — the #123 §1 map: the even November's full candidacy set
-  (the #103 elimination depends on the losers) ∪ the odd November's special
-  **winners** only (hazard b — a losing special candidacy must never
-  false-match);
+- ``merge_positions`` — the #123 §1 map: the even November's seating **winners**
+  ∪ the odd November's special **winners**. A losing candidacy never joins it:
+  the odd side since #123 (hazard b), the even side since #590, where a general
+  loser appointed to the LD's other seat resolved to the seat they lost;
 - ``backchain_house_observations`` — the #118 carry-back of a ballot-anchored
   Position through continuous same-LD tenure, with the #103 within-LD
   elimination it cascades into;
@@ -65,7 +65,8 @@ from usa_wa_adapter_legislature.sponsors.roster_hygiene import (
     committee_member_ids_by_biennium,
     stale_exclusions_by_biennium,
 )
-from usa_wa_adapter_sos.results.normalize import build_house_positions, build_house_winners
+from usa_wa_adapter_sos.results.normalize import build_house_winners
+from usa_wa_common.ballot import HousePositionsByLd
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_facts_seats.house.backchain import (
     MAX_BACKCHAIN_HOPS_DEFAULT,
@@ -118,19 +119,14 @@ def result_wire_row(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def house_positions_by_year(
+def house_winners_by_year(
     wires: dict[int, list[dict[str, Any]]],
-) -> tuple[dict[int, Any], dict[int, Any]]:
-    """``(positions, winners)`` per election year — the two halves #123 merges.
-
-    ``positions`` keeps every candidacy (the #103 within-LD elimination reasons
-    over the losers); ``winners`` is the top-vote non-write-in per race, the
-    only form in which an odd-year special may join the map.
+) -> dict[int, HousePositionsByLd]:
+    """The House winners per election year: the top-vote non-write-in candidacy of
+    each ``(LD, Position)`` race, the only form in which a ballot joins the map
+    (#123 for the odd specials, #590 for the even seating general).
     """
-    return (
-        {year: build_house_positions(rows) for year, rows in wires.items()},
-        {year: build_house_winners(rows) for year, rows in wires.items()},
-    )
+    return {year: build_house_winners(rows) for year, rows in wires.items()}
 
 
 def build_house_spans(
@@ -173,7 +169,7 @@ def build_house_spans(
             "nothing downstream would catch it."
         )
     rows_by_biennium = sponsor_wire_rows(sponsors)
-    positions, winners = house_positions_by_year(sos_result_wires(sos_results))
+    winners = house_winners_by_year(sos_result_wires(sos_results))
 
     # The #105 hygiene, in the Postgres tier's own order: stale exclusion, then
     # the #145 biennium-scoped operator exemption MINUS this biennium's movers
@@ -199,7 +195,7 @@ def build_house_spans(
         for biennium, rows in rows_by_biennium.items()
     }
     positions_by_biennium = {
-        biennium: merge_positions(biennium, positions, winners) for biennium in rows_by_biennium
+        biennium: merge_positions(biennium, winners) for biennium in rows_by_biennium
     }
 
     backchain = backchain_house_observations(
@@ -222,6 +218,9 @@ def build_house_spans(
             "observations": len(backchain.observations),
             "inferred": len(backchain.inferred_keys),
             "backchained": len(backchain.backchain_keys),
+            # usa-wa#590: members refused for sharing one ballot line, the only total
+            # of the per-biennium summary any output carries
+            "refused": sum(s["refused"] for s in backchain.coverage.values()),
         },
     )
     spans = apply_operator_events(

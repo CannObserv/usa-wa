@@ -55,6 +55,29 @@ class SenateWinner:
 HousePositionsByLd = dict[int, list[HousePosition]]
 
 
+def matching_candidacies(
+    positions_by_ld: dict[int, list[HousePosition]],
+    ld: int,
+    folded_last: str,
+    party_slug: str | None,
+) -> frozenset[HousePosition]:
+    """The candidacies a WSL member's :func:`position_for` resolution rests on (#590).
+
+    Candidacies whose ballot-name fold set contains the member's surname are considered; if they
+    agree on one position, all of them are returned; a surname shared across positions is broken
+    by party, and only the party's candidacies are returned. Zero-or-ambiguous → empty (never
+    guessed). Naming the lines, not just the seat, lets a caller tell two members on one ballot
+    line (ambiguous) from two members in one seat by two lines (a succession)."""
+    hits = [p for p in positions_by_ld.get(ld, []) if folded_last in p.name_keys]
+    if len({p.qualifier for p in hits}) == 1:
+        return frozenset(hits)
+    if party_slug is not None:
+        by_party = [p for p in hits if p.party_slug == party_slug]
+        if len({p.qualifier for p in by_party}) == 1:
+            return frozenset(by_party)
+    return frozenset()
+
+
 def position_for(
     positions_by_ld: dict[int, list[HousePosition]],
     ld: int,
@@ -62,15 +85,7 @@ def position_for(
     party_slug: str | None,
 ) -> str | None:
     """The ballot ``Position`` qualifier for a WSL member (clean ``folded_last`` + party) in an
-    LD, per that election's SOS positions. Candidacies whose ballot-name fold set contains the
-    member's surname are considered; if they agree on one position, return it; a surname shared
-    across positions is broken by party. Zero-or-ambiguous → ``None`` (never guessed)."""
-    hits = [p for p in positions_by_ld.get(ld, []) if folded_last in p.name_keys]
-    positions = {p.qualifier for p in hits}
-    if len(positions) == 1:
-        return next(iter(positions))
-    if len(positions) > 1 and party_slug is not None:
-        by_party = {p.qualifier for p in hits if p.party_slug == party_slug}
-        if len(by_party) == 1:
-            return next(iter(by_party))
-    return None
+    LD, per that election's SOS positions: the one position of :func:`matching_candidacies`.
+    Zero-or-ambiguous → ``None`` (never guessed)."""
+    candidacies = matching_candidacies(positions_by_ld, ld, folded_last, party_slug)
+    return next(iter(candidacies)).qualifier if candidacies else None

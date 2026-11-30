@@ -21,14 +21,16 @@ packages/
                         (sponsor roster: LD + party), SOS owns *which position* (ballot
                         Position 1/2), `roster.py` supplies the chamber-mover exclusion.
         projector.py  —   pure `build_house_seat_observations`: roster x ballot -> positioned
-                          `chamber-house` Observations keyed `ld-{n}-position-{p}`. No resolvable
-                          position → nothing (`missing_position`: a post-1965 unknown is a data
+                          `chamber-house` Observations keyed `ld-{n}-position-{p}`. Two members
+                          matched through one ballot line are both refused (`refused`, #590).
+                          No resolvable position → nothing (`missing_position`: a post-1965 unknown is a data
                           gap, not a position-less seat) — unless the #103 within-LD elimination
                           resolves it (2 sitting members, 1 ballot-claimed seat, 1 unmatched
                           member → the remaining position; tracked in `inferred_keys`) or a #118
                           back-chain seed does (`seeded_keys`; ballot always wins over a seed)
         positions.py  —   pure `merge_positions` (#123): a biennium's position map, the even
-                          seating cohort's full candidacy set ∪ the odd special's winners only
+                          seating general's winners ∪ the odd special's winners (losers never:
+                          #590 — a loser appointed to the other seat resolved to the one lost)
         backchain.py  —   pure `backchain_house_observations` (#118): carries a ballot-class
                           member's Position back one biennium at a time through continuous
                           same-LD tenure, reaching 2003-04→2007-08 below the SOS floor; breaks
