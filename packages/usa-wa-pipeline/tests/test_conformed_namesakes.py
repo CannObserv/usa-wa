@@ -15,12 +15,18 @@ from __future__ import annotations
 
 import pytest
 
+from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.identity import split_folds
 from usa_wa_pipeline.conformed.namesakes import (
     COLLISION_COLUMNS,
+    DISTINCT_INITIAL_VARIANTS,
     DISTINCT_NAMESAKES,
+    INITIAL_VARIANT_COLUMNS,
+    STALE_ENTRY_COLUMNS,
     allowed_folds,
     collision_rows,
+    initial_variant_rows,
+    stale_initial_variant_entries,
 )
 
 
@@ -169,3 +175,287 @@ def test_a_row_missing_a_required_key_is_a_loud_failure(missing: str) -> None:
     del row[missing]
     with pytest.raises(KeyError):
         collision_rows([row])
+
+
+# --- #383: the initial-variant probe — the pairs the fold cannot see ---------
+
+
+def _key(entity_id: str, natural_key: str, merged_into: str | None = None) -> dict:
+    return {
+        "entity_id": entity_id,
+        "natural_key": natural_key,
+        "key_namespace": natural_key.split(":", 1)[0],
+        "merged_into": merged_into,
+    }
+
+
+def _roster(entity_id: str, key: str) -> dict:
+    return _key(entity_id, f"{ROSTER_SOURCE_SLUG}:{key}")
+
+
+def _wsl(entity_id: str, member_id: str) -> dict:
+    return _key(entity_id, f"usa_wa_legislature:{member_id}")
+
+
+def test_a_middle_initial_variant_across_namespaces_is_reported() -> None:
+    """The blind spot `test_a_middle_initial_splits_the_fold` documents, now caught.
+
+    `Stanley Johnson` (WSL) against a roster-only `Stanley C. Johnson`: two folds,
+    so the collision gate never groups them; this probe pairs them on surname plus
+    a compatible first given name.
+    """
+    rows = initial_variant_rows(
+        [_person("W", "Stanley Johnson"), _person("R", "Stanley C. Johnson", "roster")],
+        [_wsl("W", "9001"), _roster("R", "stanleycjohnson:1977")],
+    )
+    assert len(rows) == 1
+    row = rows[0]
+    assert (row["keyed_entity_id"], row["roster_entity_id"]) == ("W", "R")
+    assert row["surname"] == "johnson"
+    assert row["roster_keys"] == f"{ROSTER_SOURCE_SLUG}:stanleycjohnson:1977"
+    assert row["keyed_keys"] == "usa_wa_legislature:9001"
+    assert list(row) == INITIAL_VARIANT_COLUMNS
+
+
+@pytest.mark.parametrize(
+    ("keyed", "roster"),
+    [("Ann Anderson", "A. H. Anderson"), ("A. Anderson", "Ann H. Anderson")],
+)
+def test_a_first_initial_matches_either_way_round(keyed: str, roster: str) -> None:
+    rows = initial_variant_rows(
+        [_person("W", keyed), _person("R", roster, "roster")],
+        [_wsl("W", "6"), _roster("R", "x:1891")],
+    )
+    assert len(rows) == 1
+
+
+def test_an_incompatible_first_given_name_is_not_a_pair() -> None:
+    rows = initial_variant_rows(
+        [_person("W", "Ann Anderson"), _person("R", "Bob Anderson", "roster")],
+        [_wsl("W", "6"), _roster("R", "bobanderson:1891")],
+    )
+    assert rows == []
+
+
+def test_a_shared_fold_is_the_collision_gate_s_not_this_one() -> None:
+    """Same fold is `collision_rows`' finding; reporting it twice splits one decision."""
+    rows = initial_variant_rows(
+        [_person("W", "Patty Murray"), _person("R", "Patty Murray", "roster")],
+        [_wsl("W", "1"), _roster("R", "pattymurray:1989")],
+    )
+    assert rows == []
+
+
+def test_two_roster_only_entities_are_not_a_pair() -> None:
+    """Both pre-floor, minted by one resolver: `N. B.` / `N. P. Atkinson` are its business,
+    and the 42-group trade in the module docstring is why the probe stays cross-namespace."""
+    rows = initial_variant_rows(
+        [_person("A", "N. B. Atkinson", "roster"), _person("B", "N. Atkinson", "roster")],
+        [_roster("A", "nbatkinson:1889"), _roster("B", "natkinson:1895")],
+    )
+    assert rows == []
+
+
+def test_two_keyed_entities_are_not_a_pair() -> None:
+    rows = initial_variant_rows(
+        [_person("A", "Brian Sullivan"), _person("B", "Brian J. Sullivan")],
+        [_wsl("A", "2132"), _wsl("B", "7240")],
+    )
+    assert rows == []
+
+
+def test_a_roster_key_on_a_keyed_entity_does_not_make_it_roster_only() -> None:
+    """`Adam Smith` carries WSL 402 AND `adamsmith:1991`: keyed, not roster-only."""
+    rows = initial_variant_rows(
+        [_person("W", "Adam Smith"), _person("R", "A. B. Smith", "roster")],
+        [_wsl("W", "402"), _roster("W", "adamsmith:1991"), _roster("R", "absmith:1915")],
+    )
+    assert len(rows) == 1
+    assert rows[0]["keyed_keys"] == (f"usa_wa_legislature:402 {ROSTER_SOURCE_SLUG}:adamsmith:1991")
+
+
+def test_a_merged_key_does_not_count_toward_its_entity() -> None:
+    """A tombstoned key re-points; it says nothing about the live entity's namespaces."""
+    rows = initial_variant_rows(
+        [_person("W", "Ann Anderson"), _person("R", "A. H. Anderson", "roster")],
+        [
+            _wsl("W", "9006"),
+            _roster("R", "ahanderson:1890"),
+            _key("R", "usa_wa_legislature:77", merged_into="W"),
+        ],
+    )
+    assert len(rows) == 1
+
+
+def test_an_unnamed_or_one_token_entity_is_never_paired() -> None:
+    rows = initial_variant_rows(
+        [_person("W", None), _person("V", "Anderson"), _person("R", "A. Anderson", "roster")],
+        [_wsl("W", "1"), _wsl("V", "2"), _roster("R", "aanderson:1891")],
+    )
+    assert rows == []
+
+
+def test_an_adjudicated_pair_is_not_reported() -> None:
+    """Any key of one side with any key of the other names the entry."""
+    keyed_key, roster_key = "usa_wa_legislature:402", f"{ROSTER_SOURCE_SLUG}:aasmith:1915"
+    assert frozenset({keyed_key, roster_key}) in DISTINCT_INITIAL_VARIANTS
+    rows = initial_variant_rows(
+        [_person("W", "Adam Smith"), _person("R", "A. A. Smith", "roster")],
+        [
+            _key("W", keyed_key),
+            _key("W", "wa_legislature_member_id:402"),
+            _key("R", roster_key),
+        ],
+    )
+    assert rows == []
+
+
+def test_rows_sort_into_the_pairs_a_reviewer_reads() -> None:
+    rows = initial_variant_rows(
+        [
+            _person("W2", "John Smith"),
+            _person("W1", "Ann Anderson"),
+            _person("R2", "John B. Smith", "roster"),
+            _person("R1", "A. W. Anderson", "roster"),
+        ],
+        [_wsl("W2", "8"), _wsl("W1", "9"), _roster("R2", "jbs:1893"), _roster("R1", "awa:1907")],
+    )
+    assert [(r["keyed_entity_id"], r["roster_entity_id"]) for r in rows] == [
+        ("W1", "R1"),
+        ("W2", "R2"),
+    ]
+
+
+def test_the_owner_adjudicated_nineteen() -> None:
+    """#383 phase 1, signed off 2026-11-30: 19 pairs, all distinct, none merged."""
+    assert len(DISTINCT_INITIAL_VARIANTS) == 19
+
+
+def test_every_initial_variant_entry_is_one_roster_key_and_one_keyed_key() -> None:
+    """The pair's two halves: a roster-only namesake against a WSL/PDC-keyed person.
+
+    A typo here would not fail the probe, it would silently allowlist nothing and
+    leave the real pair red, or worse match a pair no one adjudicated.
+    """
+    for pair in DISTINCT_INITIAL_VARIANTS:
+        assert len(pair) == 2, pair
+        roster = [k for k in pair if k.startswith(f"{ROSTER_SOURCE_SLUG}:")]
+        keyed = [k for k in pair if not k.startswith(f"{ROSTER_SOURCE_SLUG}:")]
+        assert len(roster) == 1 and len(keyed) == 1, pair
+        assert keyed[0].startswith(("usa_wa_legislature:", "wa_pdc:")), pair
+
+
+def test_every_initial_variant_entry_carries_its_evidence() -> None:
+    """Same contract as `DISTINCT_NAMESAKES`: an unexplained entry is an amnesty."""
+    for pair, why in DISTINCT_INITIAL_VARIANTS.items():
+        assert len(why.split()) >= 5, f"{sorted(pair)}: {why!r} does not state evidence"
+
+
+@pytest.mark.parametrize("missing", ["name_full", "entity_id"])
+def test_a_person_missing_a_required_key_fails_the_probe_loudly(missing: str) -> None:
+    row = _person("A", "Ann Anderson")
+    del row[missing]
+    with pytest.raises(KeyError):
+        initial_variant_rows([row], [_wsl("A", "6")])
+
+
+def test_an_entity_with_no_live_key_is_never_paired() -> None:
+    """No key, no namespace: neither roster-only nor keyed, so never half of a pair."""
+    rows = initial_variant_rows(
+        [_person("W", "Ann Anderson"), _person("R", "A. H. Anderson", "roster")],
+        [_wsl("W", "9006"), _key("R", f"{ROSTER_SOURCE_SLUG}:ahanderson:1890", merged_into="W")],
+    )
+    assert rows == []
+
+
+def test_a_generational_suffix_is_not_the_surname() -> None:
+    """CR 1: `Albert A. Kelly, Jr` is a Kelly; reading `jr` as his surname hides the pair."""
+    rows = initial_variant_rows(
+        [_person("W", "Albert Kelly"), _person("R", "Albert A. Kelly, Jr", "roster")],
+        [_wsl("W", "9100"), _roster("R", "albertakellyjr:1951")],
+    )
+    assert [r["surname"] for r in rows] == ["kelly"]
+
+
+def test_two_unrelated_juniors_are_not_a_pair() -> None:
+    """CR 1: a shared `Jr` is not a shared surname."""
+    rows = initial_variant_rows(
+        [_person("W", "Arthur Jones, Jr"), _person("R", "A. B. Smith, Jr.", "roster")],
+        [_wsl("W", "9101"), _roster("R", "absmithjr:1911")],
+    )
+    assert rows == []
+
+
+def test_each_side_s_keys_are_sorted_whatever_the_crosswalk_order() -> None:
+    """CR 2: dbt hands the crosswalk over in no promised order; the work order must not care."""
+    persons = [_person("W", "Adam Smith"), _person("R", "A. B. Smith", "roster")]
+    keys = [_wsl("W", "402"), _key("W", "wa_legislature_member_id:402"), _roster("R", "x:1915")]
+    forward = initial_variant_rows(persons, keys)
+    backward = initial_variant_rows(persons, list(reversed(keys)))
+    assert forward == backward
+    assert forward[0]["keyed_keys"] == "usa_wa_legislature:402 wa_legislature_member_id:402"
+
+
+def test_pairs_with_the_same_names_sort_by_entity_id() -> None:
+    """CR 2: two pairs printing identical names still come out in one order."""
+    persons = [
+        _person("W", "John Smith"),
+        _person("R2", "J. B. Smith", "roster"),
+        _person("R1", "J. B. Smith", "roster"),
+    ]
+    keys = [_wsl("W", "1"), _roster("R2", "jbsmith:1911"), _roster("R1", "jbsmith:1893")]
+    forward = initial_variant_rows(persons, keys)
+    assert [r["roster_entity_id"] for r in forward] == ["R1", "R2"]
+    assert initial_variant_rows(list(reversed(persons)), keys) == forward
+
+
+# --- CR 6: an entry whose pair stops being live is stale ---------------------
+
+_ADAM = ("usa_wa_legislature:402", f"{ROSTER_SOURCE_SLUG}:aasmith:1915")
+
+
+def _adam_smith_pair(roster_merged: bool = False, roster_name: str = "A. A. Smith") -> tuple:
+    persons = [_person("W", "Adam Smith"), _person("R", roster_name, "roster")]
+    crosswalk = [
+        _key("W", _ADAM[0]),
+        _key("R", _ADAM[1], merged_into="W" if roster_merged else None),
+    ]
+    return persons, crosswalk
+
+
+def test_a_live_adjudicated_pair_is_not_stale() -> None:
+    persons, crosswalk = _adam_smith_pair()
+    stale = stale_initial_variant_entries(persons, crosswalk)
+    assert (_ADAM[0], _ADAM[1]) not in {(r["keyed_key"], r["roster_key"]) for r in stale}
+
+
+def test_an_entry_whose_roster_side_was_merged_is_stale() -> None:
+    """A later `adjudicate merge` tombstones the key: the entry now names nobody."""
+    persons, crosswalk = _adam_smith_pair(roster_merged=True)
+    stale = stale_initial_variant_entries(persons, crosswalk)
+    assert (_ADAM[0], _ADAM[1]) in {(r["keyed_key"], r["roster_key"]) for r in stale}
+
+
+def test_an_entry_the_rule_no_longer_pairs_is_stale() -> None:
+    """A corrected name can take a pair out of the rule; the entry then excuses nothing."""
+    persons, crosswalk = _adam_smith_pair(roster_name="B. A. Smith")
+    stale = stale_initial_variant_entries(persons, crosswalk)
+    assert (_ADAM[0], _ADAM[1]) in {(r["keyed_key"], r["roster_key"]) for r in stale}
+
+
+def test_on_an_empty_corpus_every_entry_is_stale_sorted_with_its_evidence() -> None:
+    """Why the dbt test is not judged in the hermetic build: all 19 would read stale."""
+    stale = stale_initial_variant_entries([], [])
+    assert len(stale) == len(DISTINCT_INITIAL_VARIANTS)
+    assert list(stale[0]) == STALE_ENTRY_COLUMNS
+    assert stale == sorted(stale, key=lambda r: (r["keyed_key"], r["roster_key"]))
+    assert all(r["roster_key"].startswith(f"{ROSTER_SOURCE_SLUG}:") for r in stale)
+    assert all(len(r["evidence"].split()) >= 5 for r in stale)
+
+
+def test_a_crosswalk_row_missing_merged_into_fails_loudly() -> None:
+    """CR 8: a missing tombstone column must not read as a live key."""
+    row = _wsl("W", "9006")
+    del row["merged_into"]
+    with pytest.raises(KeyError):
+        initial_variant_rows([_person("W", "Ann Anderson")], [row])

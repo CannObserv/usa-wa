@@ -42,5 +42,7 @@
 -- `Mike Kreidler` against the roster's `Myron "Mike" Kreidler`. The loosening
 -- that recovers the initials cases collides 42 groups over the live corpus. The
 -- trade and its measurement are in `conformed/namesakes.py`.
+-- The blind spot has its own gate since #383:
+-- `persons_initial_variants_adjudicated.sql`.
 select name_fold, entity_id, name_full, name_source
 from {{ ref('person_name_collisions') }}

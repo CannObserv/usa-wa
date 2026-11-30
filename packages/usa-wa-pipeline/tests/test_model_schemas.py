@@ -16,7 +16,11 @@ from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA
 from usa_wa_pipeline.conformed.entities import ORG_SCHEMA, PERSON_SCHEMA
 from usa_wa_pipeline.conformed.lineage import CYCLE_SCHEMA, LINEAGE_SCHEMA
-from usa_wa_pipeline.conformed.namesakes import COLLISION_SCHEMA
+from usa_wa_pipeline.conformed.namesakes import (
+    COLLISION_SCHEMA,
+    INITIAL_VARIANT_SCHEMA,
+    STALE_ENTRY_SCHEMA,
+)
 from usa_wa_pipeline.conformed.roles import ROLE_SCHEMA
 from usa_wa_pipeline.conformed.spans import ASSIGNMENT_SCHEMA
 from usa_wa_pipeline.conformed.winners import SEAT_WINNER_SCHEMA
@@ -54,6 +58,8 @@ MODEL_SCHEMAS = {
     "org_lineage": LINEAGE_SCHEMA,
     "org_lineage_cycles": CYCLE_SCHEMA,
     "person_crosswalk": CROSSWALK_SCHEMA,
+    "person_initial_variant_stale_entries": STALE_ENTRY_SCHEMA,
+    "person_initial_variants": INITIAL_VARIANT_SCHEMA,
     "person_name_collisions": COLLISION_SCHEMA,
     "persons": PERSON_SCHEMA,
     "roles": ROLE_SCHEMA,
