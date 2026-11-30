@@ -35,6 +35,17 @@ second file. What is left is :data:`DISTINCT_NAMESAKES`, whose entries carry
 their evidence because allowlisting a fold tells the build to stop looking at it
 forever, and an unexplained entry is indistinguishable from a duplicate someone
 waved through.
+
+**The blind spot, probed separately (#383).** :func:`initial_variant_rows` pairs
+what the fold cannot group: a roster-only entity against a WSL/PDC-keyed one,
+same surname, first given name equal or an initial of the other, folds
+different. Cross-namespace only, which is what keeps it clear of the 42-group
+trade above: two roster-only entities are one resolver's mint and its splits'
+business, and two keyed ones are WSL-internal like the namesakes here. Its
+allowlist cannot be a fold, since every pair it reports has two, so
+:data:`DISTINCT_INITIAL_VARIANTS` is keyed by the pair of natural keys. Nineteen
+pairs on the live corpus, all adjudicated distinct on tenure-lineage dossiers
+and signed off by the owner 2026-11-30.
 """
 
 from __future__ import annotations
@@ -42,7 +53,14 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-from usa_wa_adapter_legislature.roster_pdf.identity import identity_fold, split_folds
+from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
+from usa_wa_adapter_legislature.roster_pdf.identity import (
+    clean_name,
+    identity_fold,
+    split_folds,
+)
+from usa_wa_common.names import folded_tokens
 
 #: The work order's shape: the grouping key first, then the row it names, so the
 #: table sorts into the pairs a reviewer adjudicates.
@@ -116,3 +134,201 @@ def collision_rows(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if len(rows) > 1 and fold not in allowed
         for row in rows
     ]
+
+
+#: The #383 work order: one row per pair, the keyed (WSL/PDC) side then the
+#: roster-only side, every live key of each so the adjudicator can pick the pair.
+INITIAL_VARIANT_SCHEMA = {
+    "surname": "VARCHAR",
+    "keyed_entity_id": "VARCHAR",
+    "keyed_name_full": "VARCHAR",
+    "keyed_keys": "VARCHAR",
+    "roster_entity_id": "VARCHAR",
+    "roster_name_full": "VARCHAR",
+    "roster_keys": "VARCHAR",
+}
+INITIAL_VARIANT_COLUMNS = list(INITIAL_VARIANT_SCHEMA)
+
+
+def _pair(member_id: int, roster: str) -> frozenset[str]:
+    """One table key: a WSL member id and a roster ``<fold>:<year>``, as natural keys."""
+    return frozenset({f"{WSL_SOURCE_SLUG}:{member_id}", f"{ROSTER_SOURCE_SLUG}:{roster}"})
+
+
+#: Initial-variant pairs adjudicated as two people (#383), keyed by one natural key
+#: of each side. Dossiers, with every source row, on usa-wa#383 (comment
+#: 7289945980); owner sign-off 2026-11-30. Evidence: the WSL seat spans and the
+#: members PDF (``legroster:2025-06-05``) rows. None overlaps in time or shares a
+#: seat; the gap is the years between the namesake's last service and the
+#: keyed side's first. PDF years are biennium starts.
+DISTINCT_INITIAL_VARIANTS: dict[frozenset[str], str] = {
+    _pair(402, "aasmith:1915"): (
+        "Adam Smith Senate LD33 1991-96 (resigned, to Congress) vs A. A. Smith "
+        "Senate LD24 1915-18; 72 years apart"
+    ),
+    _pair(6, "ahanderson:1891"): (
+        "Ann Anderson Senate LD42 1987-98 vs A. H. Anderson House LD29 1891-92; 94 years apart"
+    ),
+    _pair(6, "awanderson:1907"): (
+        "Ann Anderson Senate LD42 1987-98 vs A. W. Anderson Senate LD2 1907-14; 72 years apart"
+    ),
+    # WSL publishes `C Louise Miller`; the PDF prints `Louise Miller`. The C is an
+    # unused first initial, which is all these three pairs matched on.
+    _pair(285, "ccmiller:1949"): (
+        "Louise Miller House LD45 1983-94 vs C. C. Miller House LD16 1949-50; 32 years apart"
+    ),
+    _pair(285, "clydeamiller:1911"): (
+        "Louise Miller House LD45 1983-94 vs Clyde A. Miller House LD4 1911-12; 70 years apart"
+    ),
+    _pair(285, "clydejmiller:1949"): (
+        "Louise Miller House LD45 1983-94 vs Clyde J. Miller House LD18 1949-58, "
+        "deceased Oct. 3, 1958"
+    ),
+    _pair(13199, "cdking:1903"): (
+        "Curtis King Senate LD14 2007- vs C. D. King House LD28 1903-04; 102 years apart"
+    ),
+    _pair(2147, "dfanderson:1893"): (
+        "Dave Anderson House LD10 1997-2000 vs D. F. Anderson House LD6 1893-94; 102 years apart"
+    ),
+    _pair(3972, "dhcox:1909"): (
+        "Don Cox House LD9 1999-2006, 2009-10 vs D. H. Cox Senate LD12 1909-12, 1917-24; "
+        "74 years apart"
+    ),
+    # The PDF prints `Jeanine H. Long`: the SAME middle initial as J. H. Long. A
+    # shared initial is not identity; ninety years is.
+    _pair(647, "jhlong:1889"): (
+        "Jeanine H. Long House LD44 1983-94, Senate LD44 1995-2002 vs J. H. Long "
+        "Senate LD14/15 1889-92; 90 years apart"
+    ),
+    _pair(3470, "jmedwards:1897"): (
+        "Jeanne Edwards House LD1 1999-2004 vs J. M. Edwards House LD24 1897-98; 100 years apart"
+    ),
+    _pair(31537, "jivanwilson:1933"): (
+        "Jeff Wilson Senate LD19 2021- vs J. Ivan Wilson House LD18 1933 Ex. S. "
+        "(appointed); 87 years apart"
+    ),
+    _pair(17613, "johnjamessmith:1899"): (
+        "John S. Smith Senate LD7 2013 (appointed) vs Dr. John James Smith House LD38 1899, "
+        "Senate LD24/30 1900-06; middle names differ, 106 years apart"
+    ),
+    _pair(17613, "johnbsmith:1893"): (
+        "John S. Smith Senate LD7 2013 (appointed) vs John B. Smith House LD17 1893-98; "
+        "114 years apart"
+    ),
+    _pair(226, "jjking:1907"): (
+        "Joseph E. King House LD49 1981-92 (Speaker) vs J. J. King House LD56 1907-08; "
+        "middle initials differ, 72 years apart"
+    ),
+    _pair(245, "jeleonard:1909"): (
+        "June Leonard House LD11 1985-94 vs J. E. Leonard House LD27 1909-12, "
+        "Senate LD20 1913-16; 68 years apart"
+    ),
+    _pair(286, "mbmitchell:1929"): (
+        "Maryann Mitchell House LD30 1991-2002 vs M. B. Mitchell House LD42 1929-32; 58 years apart"
+    ),
+    _pair(1594, "stsmith:1903"): (
+        "Scott Smith House LD2 1995-98 vs S. T. Smith Senate LD39 1903-10; 84 years apart"
+    ),
+    # The one pair from neighbouring eras. WSL 103 is Bill Day, Jr.
+    # (`JOIN_ADJUDICATIONS["billdayjr"]`), printed `Bill Day, Jr`; his father
+    # left the Senate four years before he entered the House, in another district.
+    _pair(103, "williamsday:1959"): (
+        "Bill Day, Jr House LD3 1985-92 vs his father William S. Day House LD4 1959-68 "
+        "(Speaker), Senate LD4 1969-80; disjoint, different district"
+    ),
+}
+
+
+def _first_and_surname(name: Any) -> tuple[str, str] | None:
+    """The first and last folded tokens of the cleaned name — the fold's own tokens."""
+    if not isinstance(name, str):
+        return None
+    tokens = folded_tokens(clean_name(name))
+    return (tokens[0], tokens[-1]) if len(tokens) >= 2 else None
+
+
+def _given_compatible(first: str, other: str) -> bool:
+    """Equal, or one is a bare initial of the other — #383's measured rule.
+
+    Deliberately not :func:`usa_wa_common.names.split_by_given_name`: that tiers a
+    row against competing candidates for a join, where a whole-token match beats an
+    initial. This asks of one pair whether it *could* be one person, which is the
+    looser question a review queue wants.
+    """
+    if first == other:
+        return True
+    shorter, longer = sorted((first, other), key=len)
+    return len(shorter) == 1 and longer.startswith(shorter)
+
+
+def _live_keys(crosswalk: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    keys: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in crosswalk:
+        if row.get("merged_into") is None:
+            keys[row["entity_id"]].append(row)
+    return keys
+
+
+def _is_adjudicated(keyed: list[str], roster: list[str]) -> bool:
+    return any(frozenset({a, b}) in DISTINCT_INITIAL_VARIANTS for a in keyed for b in roster)
+
+
+def initial_variant_rows(
+    persons: list[dict[str, Any]], crosswalk: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Every un-adjudicated initial-variant pair across the roster/keyed namespaces.
+
+    A pair: one roster-only entity and one WSL/PDC-keyed one, the same last folded
+    token, first given names equal or one an initial of the other, and different
+    folds (a shared fold is :func:`collision_rows`' finding). An entity is roster-only
+    when every live key it has is a roster key.
+    """
+    keys = _live_keys(crosswalk)
+    by_surname: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+    for person in persons:
+        parts = _first_and_surname(person["name_full"])
+        if parts is not None:
+            by_surname[parts[1]].append((parts[0], person))
+    rows = []
+    for surname, members in by_surname.items():
+        for first_a, a in members:
+            for first_b, b in members:
+                row = _pair_row(surname, (first_a, a), (first_b, b), keys)
+                if row is not None:
+                    rows.append(row)
+    return sorted(rows, key=lambda r: (r["keyed_name_full"], r["roster_name_full"]))
+
+
+def _pair_row(
+    surname: str,
+    keyed: tuple[str, dict[str, Any]],
+    roster: tuple[str, dict[str, Any]],
+    keys: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any] | None:
+    """The work-order row for one ordered (keyed, roster-only) candidate, or ``None``."""
+    (keyed_first, keyed_person), (roster_first, roster_person) = keyed, roster
+    keyed_keys = keys.get(keyed_person["entity_id"], [])
+    roster_keys = keys.get(roster_person["entity_id"], [])
+    if not keyed_keys or not roster_keys:
+        return None
+    if not all(k["key_namespace"] == ROSTER_SOURCE_SLUG for k in roster_keys):
+        return None
+    if all(k["key_namespace"] == ROSTER_SOURCE_SLUG for k in keyed_keys):
+        return None
+    if not _given_compatible(keyed_first, roster_first):
+        return None
+    if identity_fold(keyed_person["name_full"]) == identity_fold(roster_person["name_full"]):
+        return None
+    keyed_names = [k["natural_key"] for k in keyed_keys]
+    roster_names = [k["natural_key"] for k in roster_keys]
+    if _is_adjudicated(keyed_names, roster_names):
+        return None
+    return {
+        "surname": surname,
+        "keyed_entity_id": keyed_person["entity_id"],
+        "keyed_name_full": keyed_person["name_full"],
+        "keyed_keys": " ".join(keyed_names),
+        "roster_entity_id": roster_person["entity_id"],
+        "roster_name_full": roster_person["name_full"],
+        "roster_keys": " ".join(roster_names),
+    }

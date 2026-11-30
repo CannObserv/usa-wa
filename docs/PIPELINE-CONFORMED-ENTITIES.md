@@ -174,6 +174,22 @@ This does not fix the cause: the namespaces still mint independently, so an
 18th duplicate can still be *minted*. The gate catches it at build time, and an
 adjudicated merge resolves it.
 
+**The middle-initial blind spot gets its own gate** (#383).
+`models/conformed/person_initial_variants.py` pairs what the fold cannot group: a
+roster-only entity against a WSL/PDC-keyed one, same surname, first given name
+equal or an initial of the other, folds different.
+`tests/persons_initial_variants_adjudicated.sql` gates it at zero. It stays
+**cross-namespace** to avoid the 42-group trade above: two roster-only entities
+are one resolver's mint, and two keyed ones are WSL-internal. Its allowlist,
+`namesakes.DISTINCT_INITIAL_VARIANTS`, is keyed by the **pair of natural keys**,
+not a fold. Every pair it reports has two folds, so a fold entry could name only
+one side and would wave through a future true twin of that name. It holds 19
+pairs, all distinct, signed off 2026-11-30 on per-pair tenure dossiers
+(usa-wa#383): no overlap in time, no shared seat. The narrowest is Bill Day, Jr.
+against his father, William S. Day, four years apart in different districts. A
+new pair is adjudicated like a collision: distinct goes in the table with its
+evidence, and one person goes through `adjudicate merge`.
+
 ## Conformed: committee lineage (#447)
 
 `org_lineage` publishes the operator-attested committee succession links — 162

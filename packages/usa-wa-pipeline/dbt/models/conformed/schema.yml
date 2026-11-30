@@ -43,6 +43,13 @@ models:
         data_tests: [not_null]
       - name: entity_id
         data_tests: [not_null]
+  - name: person_initial_variants
+    description: "Roster-only × WSL/PDC-keyed live entity pairs on one surname with a compatible first given name and different identity_folds, minus the pair-keyed DISTINCT_INITIAL_VARIANTS — the collision gate's middle-initial blind spot (#383). Empty on a clean build, the hand-review work order otherwise. Not published; tests/persons_initial_variants_adjudicated.sql gates it at zero."
+    columns:
+      - name: keyed_entity_id
+        data_tests: [not_null]
+      - name: roster_entity_id
+        data_tests: [not_null]
   - name: organizations
     description: "One row per LIVE org entity; newest-biennium committee attributes. `active` (#428) = attested in the current biennium: the roster wire for a committee, a meeting window for a Joint/Other body, the declared vocabulary flag for a chamber, the legislature or a party — and false for a succeeded or merged predecessor in org_lineage (INV2, #447; tests/organizations_succeeded_are_inactive.sql)."
     columns:
