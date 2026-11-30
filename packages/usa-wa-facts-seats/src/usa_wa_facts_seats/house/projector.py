@@ -32,11 +32,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from clearinghouse_core.logging import get_logger
 from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
 from clearinghouse_domain_legislative.tenure_spans import Observation
-from usa_wa_common.ballot import HousePosition, position_for
+from usa_wa_common.ballot import HousePosition, matching_candidacies
 from usa_wa_common.seats import house_span_discriminator
 from usa_wa_facts_seats.house.roster import HouseRosterEntry
+
+logger = get_logger(__name__)
 
 #: The two WA House seats per LD — the closed world the elimination inference (#103) rests on.
 _HOUSE_QUALIFIERS = frozenset({"Position 1", "Position 2"})
@@ -90,20 +93,25 @@ def build_house_seat_observations(
     inferred_keys: list[tuple[str, str]] = []
     matched_keys: list[tuple[str, str]] = []
     seeded_keys: list[tuple[str, str]] = []
-    matched = seeded = inferred = missing_position = members = 0
+    matched = seeded = inferred = missing_position = members = refused = 0
     for ld, entries in house_roster.items():
-        resolved: list[tuple[HouseRosterEntry, str]] = []
-        unmatched: list[HouseRosterEntry] = []
-        # Pass 1 — ballot matches (the strongest evidence, always wins).
-        for entry in entries:
-            members += 1
-            qualifier = position_for(sos_positions, ld, entry.folded_last, entry.party_slug)
-            if qualifier is None:
-                unmatched.append(entry)
-            else:
-                resolved.append((entry, qualifier))
-                matched_keys.append((entry.member_id, biennium))
-                matched += 1
+        members += len(entries)
+        # Pass 1 — ballot matches (the strongest evidence, always wins), less the members
+        # who share a ballot line (#590).
+        resolved, unmatched, shared = _ballot_matches(sos_positions, ld, entries)
+        if shared:
+            refused += len(shared)
+            logger.warning(
+                "house_position_shared_candidacy",
+                extra={
+                    "biennium": biennium,
+                    "ld": ld,
+                    "member_ids": sorted(entry.member_id for entry in shared),
+                },
+            )
+        for entry, _ in resolved:
+            matched_keys.append((entry.member_id, biennium))
+            matched += 1
         # Pass 2 — apply back-chain seeds (#118) to still-unmatched members in this LD, unless
         # the seeded qualifier is already ballot-claimed here.
         ld_seeds = seed_positions.get(ld, {})
@@ -146,5 +154,45 @@ def build_house_seat_observations(
             "seeded": seeded,
             "inferred": inferred,
             "missing_position": missing_position,
+            "refused": refused,
         },
     )
+
+
+def _ballot_matches(
+    sos_positions: dict[int, list[HousePosition]], ld: int, entries: list[HouseRosterEntry]
+) -> tuple[list[tuple[HouseRosterEntry, str]], list[HouseRosterEntry], list[HouseRosterEntry]]:
+    """Pass 1 for one LD: ``(resolved, unmatched, shared)``.
+
+    A member resolves to the Position of the candidacies their match rests on
+    (:func:`matching_candidacies`). Two members whose candidacies overlap are matched
+    through one ballot line, which cannot say which of them it names (#590): both are
+    refused, returned in ``shared`` and also in ``unmatched``, so a back-chain seed or the
+    elimination may still seat them on other evidence. Two members in one Position by
+    *distinct* lines are a succession (the seating winner, then the special's) and both
+    resolve."""
+    lines = {
+        entry.member_id: matching_candidacies(
+            sos_positions, ld, entry.folded_last, entry.party_slug
+        )
+        for entry in entries
+    }
+    shared = [
+        entry
+        for entry in entries
+        if any(
+            lines[entry.member_id] & lines[other.member_id]
+            for other in entries
+            if other.member_id != entry.member_id
+        )
+    ]
+    shared_ids = {entry.member_id for entry in shared}
+    resolved: list[tuple[HouseRosterEntry, str]] = []
+    unmatched: list[HouseRosterEntry] = []
+    for entry in entries:
+        candidacies = lines[entry.member_id]
+        if not candidacies or entry.member_id in shared_ids:
+            unmatched.append(entry)
+        else:
+            resolved.append((entry, next(iter(candidacies)).qualifier))
+    return resolved, unmatched, shared
