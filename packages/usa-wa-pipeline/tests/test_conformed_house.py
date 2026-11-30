@@ -328,3 +328,66 @@ def test_no_read_of_the_events_sees_a_pending_one(monkeypatch) -> None:
     )
     assert seen == {"latest_event_biennium_by_member": [], "chamber_moves": []}
     assert (span.valid_to, span.is_active) == (None, True)
+
+
+#: The SOS spelling of a Republican candidacy's party (usa-wa#590 cases).
+_GOP = "(Prefers Republican Party)"
+
+
+def _seats(spans: list) -> dict[str, str]:
+    return {span.member_id: span.discriminator for span in spans}
+
+
+def test_a_general_loser_seated_in_the_other_seat_takes_neither_position() -> None:
+    """usa-wa#590, the Thomas shape (1993-94 LD31, #585): a party's losing candidate for
+    Position 1 is appointed to the LD's Position 2 mid-biennium. The losing candidacy is
+    no evidence of the seat they hold. Read as evidence, it puts them in the winner's seat,
+    and the occupancy gate then aborts the build. Three rostered members is the #103
+    elimination's declined case, so the honest result is no seat, not a guessed one."""
+    spans = build_house_spans(
+        sponsors=[
+            _sponsor("100", BIENNIUM, "31", "Hart"),
+            _sponsor("200", BIENNIUM, "31", "Vance", party="R"),
+            _sponsor("300", BIENNIUM, "31", "Thomas", party="R"),
+        ],
+        committee_members=[],
+        sos_results=[
+            _result("2008", 31, 1, "Pat Hart"),
+            _result("2008", 31, 1, "Les Thomas", party=_GOP, votes="20000"),
+            _result("2008", 31, 2, "Chris Vance", party=_GOP),
+        ],
+        events=[],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    assert _seats(spans) == {"100": "ld-31-position-1", "200": "ld-31-position-2"}
+
+
+def test_a_general_loser_who_wins_the_special_for_that_seat_keeps_it() -> None:
+    """usa-wa#590, the Nealey shape (2009-10 LD16): he lost Position 2 to Grant, Grant
+    died, and Nealey won the 2009 special for the same seat. The special's winner row
+    positions him; the 2008 losing row is not needed, so dropping losers leaves him
+    seated beside his predecessor."""
+    spans = build_house_spans(
+        sponsors=[
+            _sponsor("100", BIENNIUM, "16", "Walsh", party="R"),
+            _sponsor("200", BIENNIUM, "16", "Grant"),
+            _sponsor("300", BIENNIUM, "16", "Nealey", party="R"),
+        ],
+        committee_members=[],
+        sos_results=[
+            _result("2008", 16, 1, "Maureen Walsh", party=_GOP),
+            _result("2008", 16, 2, "Bill Grant"),
+            _result("2008", 16, 2, "Terry Nealey", party=_GOP, votes="20000"),
+            _result("2009", 16, 2, "Terry Nealey", party=_GOP),
+            _result("2009", 16, 2, "Pat Cole", votes="20000"),
+        ],
+        events=[],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    assert _seats(spans) == {
+        "100": "ld-16-position-1",
+        "200": "ld-16-position-2",
+        "300": "ld-16-position-2",
+    }
