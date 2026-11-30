@@ -371,9 +371,9 @@ def _closed_seating_refusal(
       Two narrowings (usa-wa#633):
 
       - A member ``stale_by_biennium`` lists in the term is attested by nothing there (CR 2).
-        Their listing is a ghost row of a wire that names members after they leave, and any
-        span of theirs in the term was built only because the caller's exemption kept that
-        row for the event, which is the seating under test. In either builder's spans.
+        Their listing is a ghost row of a wire that names members after they leave, and a
+        span of theirs in the term, in ``spans`` or in ``context``, may exist only because
+        the caller's exemption kept that row for the event: the seating under test.
       - Under ``attest_by_seat``, only a span on the seating's own seat attests it (CR 3).
         A committee row's citation is keyed on that (member, committee, term) membership,
         so another committee's span is no evidence for it."""
