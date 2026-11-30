@@ -50,8 +50,8 @@ Materializes each published dataset as an immutable versioned directory —
   latest version; the newest :data:`SHRINK_WINDOW` (the floor: the #472
   baseline is read from these dirs, and because the override replay reads
   further back, a prune that would move :func:`_shrink_baseline` is refused);
-  every version that was latest within the backup's 90-day ``db/`` lifecycle
-  (the restore's crosswalk check reads a non-latest version); and each
+  every version that was latest within the backup's ``db/`` lifecycle (90
+  days today; the restore's crosswalk check reads a non-latest version); and each
   calendar month's first version. It lives here and runs in this step, after
   the catalog flip: it is a second writer of this tree under #357. The
   trigger for building one (``data/datasets/`` > 1 G, or the #394 headroom

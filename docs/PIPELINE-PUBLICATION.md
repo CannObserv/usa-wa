@@ -88,7 +88,7 @@ survive a rename.
 |---|---|
 | The catalog's `latest_version` | The published contract: `/datasets/*`, the serving load, power-map |
 | The newest `SHRINK_WINDOW` (7) versions, **the floor** | The #472 shrink gate reads its baseline from these directories, and pruning below the window silently shortens it. It also covers a subscriber that read the catalog just before a publish flipped it. The floor alone is not exact, though: `_shrink_baseline` replays the override history further back than the window, so **a prune that would change any dataset's baseline is refused** (compute it before and after). In a simulation, keeping only the floor moved the baseline after a `--max-shrink` in about 4% of histories, and loosened it by up to `max_shrink` |
-| Every version that was the latest at any moment in the last 90 days | `backup.restore` checks a restored registry against the newest crosswalk version at or before the dump, not the latest. `db/` dumps live 90 days ([RECOVERY.md](RECOVERY.md)), so without this the check silently weakens |
+| Every version that was the latest at any moment within the bucket's `db/` lifecycle (90 days today) | `backup.restore` checks a restored registry against the newest crosswalk version at or before the dump, not the latest. The window follows the lifecycle rule ([RECOVERY.md](RECOVERY.md)), not this number: if that rule changes, this window changes with it. Without it the check silently weakens |
 | Each calendar month's first version | The archival sample: history stays readable at monthly grain |
 
 A dataset that has been delisted (`pm_anchors`, #314) is frozen: it mints
