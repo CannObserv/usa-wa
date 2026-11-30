@@ -456,8 +456,9 @@ def apply_operator_events(
     ``attested_by_biennium`` (usa-wa#628) maps a biennium to the member ids a source lists in
     it. A historical seating mints only where the member is attested in its term: by that
     listing, or by any span of theirs in ``spans`` or ``context_spans`` overlapping the term.
-    The House builder passes its sponsor roster. It runs before the sponsor builder, so its
-    context holds the committee spans and not the party span, and a seated appointee on no
+    The House builder passes its sponsor roster less its #105 stale rows (a cumulative wire
+    lists members after they leave). It runs before the sponsor builder, so its context
+    holds the committee spans and not the party span, and a seated appointee on no
     committee would otherwise be refused.
 
     ``as_of`` (usa-wa#617) is the day the build stands on: an event not yet due on it
