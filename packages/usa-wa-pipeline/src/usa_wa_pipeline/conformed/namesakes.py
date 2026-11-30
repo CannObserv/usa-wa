@@ -273,7 +273,7 @@ def _given_compatible(first: str, other: str) -> bool:
 def _live_keys(crosswalk: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     keys: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in crosswalk:
-        if row.get("merged_into") is None:
+        if row["merged_into"] is None:
             keys[row["entity_id"]].append(row)
     return keys
 
