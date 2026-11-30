@@ -220,7 +220,7 @@ def build_house_spans(
             "backchained": len(backchain.backchain_keys),
             # usa-wa#590: members refused for sharing one ballot line, the only total
             # of the per-biennium summary any output carries
-            "refused": sum(s.get("refused", 0) for s in backchain.coverage.values()),
+            "refused": sum(s["refused"] for s in backchain.coverage.values()),
         },
     )
     spans = apply_operator_events(
