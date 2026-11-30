@@ -494,6 +494,7 @@ def apply_operator_events(
     movers = movers_by_biennium or {}
     context = list(context_spans)
     attested = attested_by_biennium or {}
+    stale = stale_by_biennium or {}
     # Never-seated attestations apply FIRST (#598 spec § 1.5): a term the member never served
     # is not a return a later ``departed`` may split at, nor a tenure a seating may date.
     events = due_events(events, as_of)  # read twice: the never-seated pass, then the rest
@@ -675,7 +676,7 @@ def apply_operator_events(
                         terms,
                         context=context,
                         attested_by_biennium=attested,
-                        stale_by_biennium=stale_by_biennium or {},
+                        stale_by_biennium=stale,
                         attest_by_seat=attest_by_seat,
                     )
                     if mint_closed_seatings
