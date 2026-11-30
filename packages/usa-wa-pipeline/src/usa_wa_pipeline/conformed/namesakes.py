@@ -304,7 +304,17 @@ def initial_variant_rows(
                 row = _pair_row(surname, (first_a, a), (first_b, b), keys)
                 if row is not None:
                     rows.append(row)
-    return sorted(rows, key=lambda r: (r["keyed_name_full"], r["roster_name_full"]))
+    return sorted(rows, key=_work_order)
+
+
+def _work_order(row: dict[str, Any]) -> tuple[str, ...]:
+    """Names first, for the reader; entity ids last, so equal names still sort one way."""
+    return (
+        row["keyed_name_full"],
+        row["roster_name_full"],
+        row["keyed_entity_id"],
+        row["roster_entity_id"],
+    )
 
 
 def _pair_row(
@@ -327,8 +337,8 @@ def _pair_row(
         return None
     if identity_fold(keyed_person["name_full"]) == identity_fold(roster_person["name_full"]):
         return None
-    keyed_names = [k["natural_key"] for k in keyed_keys]
-    roster_names = [k["natural_key"] for k in roster_keys]
+    keyed_names = sorted(k["natural_key"] for k in keyed_keys)
+    roster_names = sorted(k["natural_key"] for k in roster_keys)
     if _is_adjudicated(keyed_names, roster_names):
         return None
     return {
