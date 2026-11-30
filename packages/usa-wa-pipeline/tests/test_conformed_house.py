@@ -16,7 +16,7 @@ from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
 from usa_wa_pipeline.conformed import house as house_module
 from usa_wa_pipeline.conformed.house import (
     build_house_spans,
-    house_positions_by_year,
+    house_winners_by_year,
     sos_result_wires,
 )
 
@@ -75,15 +75,23 @@ def test_a_result_row_with_no_parseable_year_is_skipped() -> None:
     assert sos_result_wires([_result("", 1, 1, "Pat Rivera", election_date="")]) == {}
 
 
-def test_house_positions_split_seating_from_special_winners() -> None:
-    """The even November seats the chamber (full candidacy set — the #103
-    elimination needs the losers); the odd November's specials contribute
-    WINNERS only, so a losing special candidacy cannot false-match (#123)."""
-    positions, winners = house_positions_by_year(
-        sos_result_wires([_result("2008", 5, 1, "Pat Rivera"), _result("2009", 5, 2, "Sam Cole")])
+def test_only_winners_reach_the_map_in_either_november() -> None:
+    """#123 filtered the odd specials to their winners (hazard b); #590 does the same for
+    the even seating general. A losing candidacy is no evidence of any seat."""
+    winners = house_winners_by_year(
+        sos_result_wires(
+            [
+                _result("2008", 5, 1, "Pat Rivera"),
+                _result("2008", 5, 1, "Lee Baker", votes="20000"),
+                _result("2009", 5, 2, "Sam Cole"),
+                _result("2009", 5, 2, "Kim Doe", votes="20000"),
+            ]
+        )
     )
-    assert 5 in positions[2008]
-    assert 5 in winners[2009]
+    [seating] = winners[2008][5]
+    [special] = winners[2009][5]
+    assert "rivera" in seating.name_keys
+    assert "cole" in special.name_keys
 
 
 def test_the_ballot_position_seats_a_house_member() -> None:
