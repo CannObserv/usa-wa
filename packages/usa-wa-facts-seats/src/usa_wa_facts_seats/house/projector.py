@@ -26,6 +26,12 @@ A ``seed_positions`` entry (#118, from :mod:`.backchain`) likewise seats an othe
 member rostered in that LD — a Position back-chained from a later biennium's ballot anchor — and
 feeds the elimination like a ballot-claimed seat. Seeded seats join ``inferred_keys`` (roster-
 cited) and are also tracked in ``seeded_keys`` for the back-chain's carry-back bookkeeping.
+
+Two rostered members whose matches rest on one ballot line are both **refused** (#590, counted
+``refused`` and logged ``house_position_shared_candidacy``): the line cannot say which of them it
+names, and accepting both seats two members in one Position for the whole biennium. Two members
+in one Position by *distinct* lines stay: that is a succession, the seating general's winner
+then the special's (six LD-bienniums live, 2009-10 → 2025-26).
 """
 
 from __future__ import annotations
@@ -72,8 +78,9 @@ def build_house_seat_observations(
     :class:`Observation`s for ``biennium``.
 
     For each rostered member, look up the ballot Position for their ``(LD, folded surname,
-    party)`` in the SOS positions (:func:`position_for` — zero/ambiguous → ``None``, never
-    guessed). A resolved position yields one observation keyed on the House span discriminator
+    party)`` in the SOS positions (:func:`matching_candidacies` — zero/ambiguous → no match, never
+    guessed; two members on one candidacy → both refused, #590). A resolved position yields one
+    observation keyed on the House span discriminator
     (``ld-{n}-position-{p}``, identical to the retired PDC-built key so the migration is a
     re-point, #101). An LD left with exactly one unmatched member takes the remaining position
     by elimination (#103) when the roster has exactly 2 sitting members and exactly one seat is
