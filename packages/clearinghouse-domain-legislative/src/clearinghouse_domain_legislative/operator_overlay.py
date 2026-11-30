@@ -320,9 +320,10 @@ def _synthesize_closed_seating(event: SuccessionEvent, terms: TermCalendar) -> T
     the ``source_id`` is stable. This mirrors :func:`_synthesize_closed`: that one knows the
     end and floors the start, and this one knows the start and ceilings the end.
 
-    The end is ``observed``, the edge of the term the member's last attestation falls in, not
-    a date any source states. So the certain interval is empty, and a later ``vacated`` or
-    ``departed`` in the term still dates it. Callers check :func:`_closed_seating_refusal`
+    The end is ``observed``: the seating's own term edge, a date no source states, so the
+    certain interval is empty, and a later ``vacated`` or ``departed`` in the term still
+    dates it. Nothing here checks that the member is attested in that term (usa-wa#586,
+    Known limits). Callers check :func:`_closed_seating_refusal`
     first."""
     biennium = terms.biennium_on(event.effective_date)
     return TenureSpan(
