@@ -579,3 +579,223 @@ def test_fragment_before_a_yearless_row_does_not_prefix_its_name() -> None:
         (1891, 2, "O. E. Young"),
     ]
     assert report.unparsed == ()
+
+
+# --- District is a banner per column, per row (#588) -------------------------------------------
+#
+# Geometry mirrors the 2025-06-05 edition, measured: US Letter (612pt, midline 306), a left
+# column whose year gutter starts at x=81 and a right column at x=342. A full-width banner is
+# centred across the midline (``DISTRICT`` at x≈262, ``NO. N`` right of 306) on pp. 20-150; the
+# pre-1933 shared pages 151-154 set ``DISTRICT NO. N`` inside one column (x≈128 or x≈389).
+
+_LEFT, _RIGHT = 81.0, 342.0
+
+
+def _place(top: float, x0: float, text: str) -> list[Word]:
+    """One physical line of hand-placed tokens, 6pt apart, starting at ``x0``."""
+    return [
+        Word(text=token, x0=x0 + 6.0 * i, x1=x0 + 6.0 * i + 5.0, top=top)
+        for i, token in enumerate(text.split())
+    ]
+
+
+def _column_banner(top: float, x0: float, district: int) -> list[Word]:
+    """A column-local banner: the whole of its column's text on that line (pp. 151-154)."""
+    return [
+        Word(text="DISTRICT", x0=x0, x1=x0 + 68.0, top=top),
+        Word(text="NO.", x0=x0 + 71.0, x1=x0 + 96.0, top=top),
+        Word(text=str(district), x0=x0 + 99.0, x1=x0 + 113.0, top=top),
+    ]
+
+
+def _full_width_banner(top: float, district: int) -> list[Word]:
+    """A centred banner straddling the midline, as on every district's opening page."""
+    return [
+        Word(text="DISTRICT", x0=262.0, x1=300.0, top=top),
+        Word(text="NO.", x0=310.0, x1=325.0, top=top),
+        Word(text=str(district), x0=328.0, x1=340.0, top=top),
+    ]
+
+
+def _house_page(page_number: int, head: str, *lines: list[Word]) -> PageWords:
+    """A House page: running head ``head`` plus the given lines, all below the header band."""
+    words = [*_place(55.8, 72.0, head), *_place(69.6, 72.0, "House of Representatives")]
+    for line in lines:
+        words.extend(line)
+    return PageWords(page_number=page_number, width=612.0, words=words)
+
+
+def _seats(report) -> list[tuple[int, int, int, str]]:
+    return [(r.district, r.year, r.order, r.name) for r in report.records]
+
+
+class TestDistrictIsAColumnBanner:
+    """Shared pages print several districts, each under its own column-local banner (#588).
+
+    Reading one district per page filed LD50's House under LD51 (and 52 under 53, 54/56 under
+    55, 57/58/60 under 59): 99 of the 203 pre-1933 House rows filed under 51/53/55/59 belonged
+    to a neighbour, and the parse read 53 distinct districts where the PDF prints 60.
+    """
+
+    def test_each_column_takes_its_own_banner(self) -> None:
+        """PDF p.151's shape: LD51's banner opens the right column high on the page, LD50's
+        opens the left column lower down. Neither column belongs to the other's banner."""
+        page = _house_page(
+            151,
+            "District Nos. 50 – 51 Members of the Legislature",
+            _column_banner(94.0, 389.0, 51),
+            _place(191.6, _RIGHT, "1901 A. L. Andrews ........ R"),
+            _column_banner(266.7, 128.0, 50),
+            _place(369.6, _LEFT, "1901 James T. Johnson ........ R"),
+            _place(380.0, _RIGHT, "1903 N. J. Moldstad ........ R"),
+            _place(392.6, _LEFT, "1903 K. P. Frostad ........ R"),
+        )
+        report = parse_district_pages_reporting([page])
+        assert sorted(_seats(report)) == [
+            (50, 1901, 1, "James T. Johnson"),
+            (50, 1903, 1, "K. P. Frostad"),
+            (51, 1901, 1, "A. L. Andrews"),
+            (51, 1903, 1, "N. J. Moldstad"),
+        ]
+        assert report.unparsed == ()
+
+    def test_a_mid_column_banner_splits_its_column(self) -> None:
+        """PDF p.153's right column: LD55's rows, then LD56's banner mid-column, then LD56's.
+        Rows below the banner change district; rows above it keep theirs."""
+        page = _house_page(
+            153,
+            "District Nos. 54 – 56 Members of the Legislature",
+            _column_banner(117.2, 389.0, 55),
+            _place(206.3, _RIGHT, "1903 James T. Johnson ........ R"),
+            _place(217.8, _RIGHT, "1905 J. L. Harper ........ R"),
+            _column_banner(431.3, 389.0, 56),
+            _place(514.4, _RIGHT, "1903 M. E. Field ........ R"),
+            _place(526.0, _RIGHT, "1905 Charles Johnson ........ R"),
+        )
+        assert _seats(parse_district_pages_reporting([page])) == [
+            (55, 1903, 1, "James T. Johnson"),
+            (55, 1905, 1, "J. L. Harper"),
+            (56, 1903, 1, "M. E. Field"),
+            (56, 1905, 1, "Charles Johnson"),
+        ]
+
+    def test_a_banner_sharing_a_line_with_the_other_columns_text_still_reads(self) -> None:
+        """PDF p.153 y≈195: LD54's banner shares its physical line with LD55's era note, so the
+        flattened line reads ``DISTRICT NO. 54 1891-1901 No district``. Split by column, the
+        banner stands alone and the note stays LD55's furniture."""
+        page = _house_page(
+            153,
+            "District Nos. 54 – 56 Members of the Legislature",
+            _column_banner(117.2, 389.0, 55),
+            [*_column_banner(194.8, 128.0, 54), *_place(194.8, _RIGHT, "1891-1901 No district")],
+            _place(206.3, _RIGHT, "1903 James T. Johnson ........ R"),
+            _place(284.5, _LEFT, "1903 Charles I. Roth ........ R"),
+        )
+        report = parse_district_pages_reporting([page])
+        assert sorted(_seats(report)) == [
+            (54, 1903, 1, "Charles I. Roth"),
+            (55, 1903, 1, "James T. Johnson"),
+        ]
+        assert report.unparsed == ()
+
+    def test_order_counts_within_the_real_district(self) -> None:
+        """``order`` is 1-based within ``(district, chamber, year)``: two districts' rows in one
+        year each start at 1. The fold put LD50's 1909 member and LD51's first 1909 member both
+        at ``ord=1`` of 'LD51' — 58 duplicate keys in the 2025 edition."""
+        page = _house_page(
+            151,
+            "District Nos. 50 – 51 Members of the Legislature",
+            _column_banner(94.0, 389.0, 51),
+            _place(306.6, _RIGHT, "1909 Frank Bradsberry ........ R"),
+            _place(318.1, 379.8, "John O. Rudene ........ R"),
+            _place(329.6, 379.8, "Nels Anderson ........ R"),
+            _column_banner(266.7, 128.0, 50),
+            _place(415.6, _LEFT, "1909 George W. Morse ........ R"),
+        )
+        assert sorted(_seats(parse_district_pages_reporting([page]))) == [
+            (50, 1909, 1, "George W. Morse"),
+            (51, 1909, 1, "Frank Bradsberry"),
+            (51, 1909, 2, "John O. Rudene"),
+            (51, 1909, 3, "Nels Anderson"),
+        ]
+
+    def test_a_full_width_banner_governs_both_columns(self) -> None:
+        """The usual shape (pp. 20-150): one centred banner straddling the midline. It is a
+        y-divider for both columns, as #233's chamber banner is."""
+        page = _house_page(
+            20,
+            "District No. 7 Members of the Legislature",
+            _full_width_banner(97.5, 7),
+            _place(277.7, _LEFT, "1889 H. E. Houghton ........ R"),
+            _place(277.7, _RIGHT, "1957 Wilbur G. Hallauer ........ D"),
+        )
+        assert sorted(_seats(parse_district_pages_reporting([page]))) == [
+            (7, 1889, 1, "H. E. Houghton"),
+            (7, 1957, 1, "Wilbur G. Hallauer"),
+        ]
+
+    def test_the_right_column_continues_the_left_columns_district(self) -> None:
+        """A column with no banner of its own continues the district the reading order left
+        it in: the right column's top carries on the left column's last banner."""
+        page = _house_page(
+            151,
+            "District Nos. 50 – 51 Members of the Legislature",
+            _column_banner(266.7, 128.0, 50),
+            _place(369.6, _LEFT, "1901 James T. Johnson ........ R"),
+            _place(120.0, _RIGHT, "1931 Albert Hoffman ........ R"),
+            _column_banner(400.0, 389.0, 51),
+            _place(420.0, _RIGHT, "1901 A. L. Andrews ........ R"),
+        )
+        assert _seats(parse_district_pages_reporting([page])) == [
+            (50, 1901, 1, "James T. Johnson"),
+            (50, 1931, 1, "Albert Hoffman"),
+            (51, 1901, 1, "A. L. Andrews"),
+        ]
+
+    def test_rows_above_a_full_width_banner_keep_the_previous_district(self) -> None:
+        """A centred banner is a divider across the page: rows above it — in either column —
+        still belong to the district carried in from the previous page."""
+        first = _house_page(
+            30,
+            "District No. 8 Members of the Legislature",
+            _full_width_banner(97.5, 8),
+            _place(200.0, _LEFT, "1889 A. B. Carroll ........ R"),
+        )
+        second = _house_page(
+            31,
+            "District Nos. 8 – 9 Members of the Legislature",
+            _place(120.0, _LEFT, "1891 C. D. Ellis ........ R"),
+            _place(120.0, _RIGHT, "1893 E. F. Grant ........ R"),
+            _full_width_banner(400.0, 9),
+            _place(500.0, _LEFT, "1889 G. H. Irving ........ R"),
+            _place(500.0, _RIGHT, "1891 J. K. Lamb ........ R"),
+        )
+        assert sorted(_seats(parse_district_pages_reporting([first, second]))) == [
+            (8, 1889, 1, "A. B. Carroll"),
+            (8, 1891, 1, "C. D. Ellis"),
+            (8, 1893, 1, "E. F. Grant"),
+            (9, 1889, 1, "G. H. Irving"),
+            (9, 1891, 1, "J. K. Lamb"),
+        ]
+
+    def test_a_district_is_never_resumed_from_a_folded_neighbour(self) -> None:
+        """Year state is per district: LD51 continuing onto the next page resumes LD51's own
+        year, not LD50's — a year-less successor row there joins LD51's 1931 group."""
+        first = _house_page(
+            151,
+            "District Nos. 50 – 51 Members of the Legislature",
+            _column_banner(94.0, 389.0, 51),
+            _place(686.0, _RIGHT, "1931 William F. McCracken ........ R"),
+            _column_banner(266.7, 128.0, 50),
+            _place(542.0, _LEFT, "1925 Albert Hoffman ........ R"),
+        )
+        second = _house_page(
+            152,
+            "District Nos. 50 – 51 Members of the Legislature",
+            _place(120.0, 379.8, "William Hayton ........ R"),
+        )
+        assert sorted(_seats(parse_district_pages_reporting([first, second]))) == [
+            (50, 1925, 1, "Albert Hoffman"),
+            (51, 1931, 1, "William F. McCracken"),
+            (51, 1931, 2, "William Hayton"),
+        ]
