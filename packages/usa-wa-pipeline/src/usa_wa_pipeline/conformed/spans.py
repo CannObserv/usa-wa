@@ -412,6 +412,9 @@ def build_roster_spans(
         terms=WA_TERMS,
         context_spans=context_spans or [],
         applied_never_seated=applied_never_seated,
+        # #586: a seating the edition never listed stays a logged drop here. Minted, it
+        # would trip the unattested-span check below and abort the build.
+        mint_closed_seatings=False,
     )
     if unattested := unattested_spans(spans, built):
         raise OracleViolation(
