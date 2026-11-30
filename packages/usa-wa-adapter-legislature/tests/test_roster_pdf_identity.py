@@ -503,10 +503,10 @@ def test_adjudicated_near_duplicate_folds_stay_distinct() -> None:
     here rather than left to prose alone — adding an alias for either must fail this test and
     send the author to the evidence in `IDENTITY_ALIASES`'s note.
 
-    `nels`/`nils anderson` share LD51 House and one Norwegian name, but sit 14 years apart with
-    a single listing each, a party flip, and unrelated seat lineage in a Norwegian-settled
-    district. `n. b.`/`n. p. atkinson` differ in chamber, district, party, era and middle
-    initial.
+    `nels`/`nils anderson` share one Norwegian name, but sit 14 years apart with a single
+    listing each, a party flip, and different seats: Nels in LD51 (Skagit), Nils in LD50
+    (Island) — one district only in the pre-#588 parse, which folded LD50 into LD51.
+    `n. b.`/`n. p. atkinson` differ in chamber, district, party, era and middle initial.
     """
     for fold in ("nelsanderson", "nilsanderson", "nbatkinson", "npatkinson"):
         assert fold not in IDENTITY_ALIASES, f"{fold} was adjudicated as its own person"

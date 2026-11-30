@@ -472,6 +472,14 @@ all four as real.
   where the PDF and this archive have 59 or 60. It affects House rows before 1933 only. This
   audit mapped the archive onto the folded numbering so the comparison stayed fair; unmapped,
   it reads as 63 missing members. Filed as #588.
+  - **2026-11-30: fixed by #588.** The parse now reads the `DISTRICT NO. N` banner per column
+    and per row, and `stg_roster_members` has 60 districts with the same 8,589 rows. Re-run
+    against the fixed parse with **no** district mapping, the § 5 House 1910–1964 row is
+    unchanged (2,524 on the ballot, 27 near-misses, 4 not on the ballot). The 63 go to 0, and
+    the one pre-1931 House miss that remains is the same 1916 member the mapped run already
+    missed. One derived winner is gained (1920): the mapping merged LD54 and LD56 into LD55's
+    races, and that skewed one pool. The mapping above also lacked 57 → 59, which cost
+    nothing: LD57's two rows (1907, 1909) predate the file's first general.
 - **1965-66 was an at-large House** (§ 2).
 - **#144's Wynne conflation has an upstream twin.** SOS's own 1990 rows put his House race
   under the Senate office.
@@ -581,7 +589,8 @@ and what they lack today is a published span (#586).
 Roster → winners, per general. *Districts* is roster districts that have rows in the file, over
 roster districts with a term-opening row; a district the file has and the roster lacks is not
 counted. *Missing* is term-openers not found, for any reason. House districts before 1932 are in
-the roster parse's folded numbering (53 districts). House "winner" before 1966 is the pool test
+the roster parse's folded numbering (53 districts). Since #588 (2026-11-30) the parse has 59
+House districts in each general of 1912–1930, and 1920's House *Winner* is 92 (§ Side findings). House "winner" before 1966 is the pool test
 of § 2: the seated members matched in a pool are that pool's top vote-getters. It depends on the
 name key and moves by up to four a year under another.
 
