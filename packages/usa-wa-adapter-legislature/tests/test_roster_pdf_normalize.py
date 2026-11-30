@@ -780,7 +780,11 @@ class TestDistrictIsAColumnBanner:
 
     def test_a_district_is_never_resumed_from_a_folded_neighbour(self) -> None:
         """Year state is per district: LD51 continuing onto the next page resumes LD51's own
-        year, not LD50's — a year-less successor row there joins LD51's 1931 group."""
+        year, not LD50's — a year-less successor row there joins LD51's 1931 group.
+
+        The second page has no banner and only a range head (``District Nos. 50 – 51``), so this
+        also pins the section test's plural form: matching ``District No.`` alone drops the page
+        as outside the *by district* section, and the row with it."""
         first = _house_page(
             151,
             "District Nos. 50 – 51 Members of the Legislature",
