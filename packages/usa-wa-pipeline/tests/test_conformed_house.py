@@ -456,3 +456,33 @@ def test_an_appointee_listed_in_no_term_of_the_seating_mints_nothing(caplog) -> 
         r for r in caplog.records if r.getMessage() == "operator_seated_no_span_out_of_biennium"
     ]
     assert refusal.reason == "unattested"
+
+
+def test_a_stale_listing_does_not_attest_a_seating(caplog) -> None:
+    """usa-wa#628 CR 1: the WSL sponsor wire is cumulative, so a member who left in 2002
+    is still listed in 2003-04, on no committee then or later (the #105 ghost). That row
+    is no evidence they sat in 2003-04, so a seating mistyped into the term mints nothing.
+    The exclusion read is the one before the #145 exemption: the exemption is granted by
+    the event, which cannot be its own evidence."""
+    with caplog.at_level(logging.INFO):
+        spans = build_house_spans(
+            sponsors=[
+                _sponsor("9951", "2001-02", "8", "McGrath"),
+                _sponsor("9951", "2003-04", "8", "McGrath"),
+                _sponsor("100", "2003-04", "8", "Rivera"),
+            ],
+            committee_members=[
+                {"biennium": "2001-02", "committee_id": "c1", "member_id": "9951"},
+                {"biennium": "2003-04", "committee_id": "c1", "member_id": "100"},
+            ],
+            sos_results=[_result("2008", 9, 1, "Chris Vance")],
+            events=[_MCGRATH],
+            current_biennium=CURRENT,
+            as_of=ALL_DUE,
+            stale_min_coverage=0.5,
+        )
+    assert spans == []
+    [refusal] = [
+        r for r in caplog.records if r.getMessage() == "operator_seated_no_span_out_of_biennium"
+    ]
+    assert refusal.reason == "unattested"
