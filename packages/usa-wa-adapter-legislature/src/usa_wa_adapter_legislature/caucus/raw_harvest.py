@@ -420,7 +420,6 @@ async def harvest_caucus_raw(
     cycle: CaptureCycle = CURRENT_CYCLE,
     today: date | None = None,
     dry_run: bool = False,
-    client: CaucusClient | None = None,
 ) -> CaucusHarvestSummary:
     """Archive every new revision of each caucus's proposal for ``cycle``. Idempotent."""
     root = Path(root)
@@ -435,7 +434,7 @@ async def harvest_caucus_raw(
             extra={"biennium": cycle.biennium, "day_one": cycle.day_one.isoformat()},
         )
         return summary
-    async with client or CaucusClient() as session:
+    async with CaucusClient() as session:
         for caucus in caucuses:
             await _harvest_one(root, caucus, cycle, today, session, summary)
     logger.info(
