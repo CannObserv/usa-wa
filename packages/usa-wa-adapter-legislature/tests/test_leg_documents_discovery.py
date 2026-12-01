@@ -13,6 +13,7 @@ from usa_wa_adapter_legislature.leg_documents.discovery import (
     day_one_journals,
     directory_documents,
     directory_shaped,
+    journal_stem_year,
     journal_year_pages,
     stated_feed,
 )
@@ -142,6 +143,13 @@ class TestJournals:
     def test_a_year_page_without_day_one_yet_is_empty_not_unreadable(self) -> None:
         """2027's page can exist before its first journal is posted."""
         assert day_one_journals(_year_page(), "https://leg.wa.gov/x/2027/", 2027) == []
+
+
+@pytest.mark.parametrize(
+    ("stem", "yy"), [("sj_25_001", 25), ("hj_27_001", 27), ("sj_25_002", None), ("x", None)]
+)
+def test_journal_stem_year(stem: str, yy: int | None) -> None:
+    assert journal_stem_year(stem) == yy
 
 
 class TestStatedUrls:

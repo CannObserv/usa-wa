@@ -355,6 +355,35 @@ class TestOperatorConditions:
         assert summary.degraded
 
 
+class TestVanishedIsScopedToTheYearsAsked:
+    """CR 2: a by-hand run for a year with no day one isn't the 2025 journals vanishing."""
+
+    @respx.mock
+    async def test_a_year_without_day_one_is_pending_not_vanished(self, tmp_path) -> None:
+        _site()
+        await harvest_leg_documents_raw(tmp_path, today=TODAY)
+        summary = await harvest_leg_documents_raw(
+            tmp_path, feeds=(JOURNAL,), journal_years=[2024], today=TODAY
+        )
+        assert summary.feeds["journal"]["vanished"] is False
+        assert not summary.degraded
+        assert summary.feeds["journal"]["pending"] == [
+            "2024:house-daily-journals",
+            "2024:senate-daily-journals",
+        ]
+
+    @respx.mock
+    async def test_the_years_asked_still_vanish(self, tmp_path) -> None:
+        _site()
+        await harvest_leg_documents_raw(tmp_path, today=TODAY)
+        respx.reset()
+        _site(house=(), senate=())
+        summary = await harvest_leg_documents_raw(
+            tmp_path, feeds=(JOURNAL,), journal_years=[2025], today=TODAY
+        )
+        assert summary.feeds["journal"]["vanished"] is True
+
+
 class TestDryRun:
     @respx.mock
     async def test_fetches_and_writes_nothing(self, tmp_path) -> None:

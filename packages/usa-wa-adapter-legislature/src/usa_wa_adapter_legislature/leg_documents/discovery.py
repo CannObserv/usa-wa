@@ -133,6 +133,12 @@ def _day_one_year(url: str) -> int | None:
     return int(match["yy"])
 
 
+def journal_stem_year(stem: str) -> int | None:
+    """The two-digit year of a day-one journal's stem (``sj_25_001`` → ``25``), else ``None``."""
+    match = _JOURNAL_FILE.match(f"{stem}.pdf")
+    return int(match["yy"]) if match and int(match["day"]) == 1 else None
+
+
 def directory_documents(html: str, base_url: str) -> list[Document]:
     """Every directory edition the page links, once each, in page order."""
     found: dict[str, Document] = {}

@@ -73,6 +73,7 @@ from usa_wa_adapter_legislature.leg_documents.coverage import (
 from usa_wa_adapter_legislature.leg_documents.discovery import (
     day_one_journals,
     directory_documents,
+    journal_stem_year,
     journal_year_pages,
     stated_feed,
 )
@@ -126,8 +127,8 @@ class _Known:
     urls: set[str] = field(default_factory=set)
     #: stem → sha256 → resource id.
     by_stem: dict[str, dict[str, str]] = field(default_factory=dict)
-    #: How many held resources discovery (not a stated URL) found: the "vanished" baseline.
-    indexed: int = 0
+    #: The stems discovery (not a stated URL) found before: the "vanished" baseline.
+    indexed: set[str] = field(default_factory=set)
 
     @classmethod
     def load(cls, store: RawStore, feed: Feed) -> _Known:
@@ -138,10 +139,8 @@ class _Known:
                 if entry["status"] != "ok" or not rid.startswith(feed.resource_prefix):
                     continue
                 stem = parse_resource_id(rid).stem
-                if entry.get("route") == ROUTE_INDEX and entry["sha256"] not in known.by_stem.get(
-                    stem, {}
-                ):
-                    known.indexed += 1
+                if entry.get("route") == ROUTE_INDEX:
+                    known.indexed.add(stem)
                 known.add(stem, entry["sha256"], rid, entry["url"], entry.get("href"))
         return known
 
@@ -187,6 +186,15 @@ def _outcome(known: _Known) -> dict:
         "vanished": False,
         "pending": [],
     }
+
+
+def _expected(feed: Feed, indexed: set[str], years: Sequence[int]) -> bool:
+    """Whether discovery found, before, something this run asked for again (CR 2): any held
+    edition for the directories, a held day one of a requested year for the journals."""
+    if feed.code == DIRECTORY.code:
+        return bool(indexed)
+    wanted = {year % 100 for year in years}
+    return any(journal_stem_year(stem) in wanted for stem in indexed)
 
 
 def _note_unreadable(outcome: dict, feed: Feed, reason: str) -> None:
@@ -252,7 +260,7 @@ async def _harvest_feed(
         # this feed's stated URLs must still run.
         _note_unreadable(outcome, feed, f"{type(exc).__name__}: {exc}")
     else:
-        if not candidates and known.indexed:
+        if not candidates and _expected(feed, known.indexed, years):
             outcome["vanished"] = True
             logger.warning("leg_documents_vanished", extra={"feed": feed.code, "held": known.held})
     outcome["discovered"] = len(candidates)
