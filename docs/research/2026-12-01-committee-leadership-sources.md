@@ -114,8 +114,13 @@ billNumber)` returns `CommitteeAction` → `CommitteeRecommendations` → `Signa
                       31535 Dozier  Assistant Ranking Member, Capital
 ```
 
-- **The floor is 2003-04** [measured]. 1991-92, 1997-98, 1999-00 and 2001-02 return empty
-  actions, including for bills `GetDoPassByCommittee` lists as do-pass in 1999-00 and 2001-02.
+- **The floor is 2003-04** [measured, sampled]. Before it, the sample is four bienniums and
+  six bills, every one with empty actions:
+  - 1991-92 and 1997-98: HB 1001 and SB 5001 only, which may simply have had no action;
+  - 1999-00 and 2001-02: one House Judiciary bill each (HB 1046, HB 1305), which
+    `GetDoPassByCommittee` lists as do-pass.
+
+  A build confirms the floor over a whole biennium before it claims it.
   Titled signatures appear for both chambers from 2003-04 (the House) and 2005-06 (the
   Senate). The two 2003-04 Senate reports sampled carry only two `Member` signers each, which
   is partial or genuine [unverified].
