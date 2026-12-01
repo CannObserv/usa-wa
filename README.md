@@ -98,7 +98,7 @@ environment) are indexed under **Detail Docs** in [`AGENTS.md`](AGENTS.md).
 ## Deploy
 
 The systemd units live under [`deploy/`](deploy/) — the live API, a migrate
-oneshot, and six timer-driven oneshots. (The PM sync sidecar and its three weekly
+oneshot, and seven timer-driven oneshots. (The PM sync sidecar and its three weekly
 committee reconcilers were four more until usa-wa#314 retired the PM sync stack, and
 the Postgres canonical tier's refreshes and invariant gates nine more until #412.)
 
@@ -167,6 +167,10 @@ sudo systemctl enable --now usa-wa-integrity-sweep.timer                    # we
 
 # Edition re-check (monthly) — dry-run fetch; exit 4 = new roster edition → operator email
 sudo systemctl enable --now usa-wa-roster-pdf-recheck.timer                 # monthly 1st 09:00 UTC (#237)
+
+# Directories + day-one journals (monthly) — archives each new edition or issue; exit 4 =
+# a feed unreadable or vanished
+sudo systemctl enable --now usa-wa-leg-documents-recheck.timer              # monthly 2nd 09:00 UTC (#648)
 
 sudo systemctl list-timers 'usa-wa-*'                                       # verify next-elapse
 ```

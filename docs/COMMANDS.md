@@ -9,6 +9,7 @@ Grouped references split out so each stays loadable on its own:
 - [COMMANDS-BACKFILL.md](COMMANDS-BACKFILL.md) — the write-free discovery probes
 - [COMMANDS-ROSTER.md](COMMANDS-ROSTER.md) — the roster PDF: raw harvest + monthly edition re-check (#421/#237)
 - [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.md) — the caucus Committee-on-Committees proposals: capture, daily re-check to day one, operator-supplied files (#647)
+- [COMMANDS-LEG-DOCUMENTS.md](COMMANDS-LEG-DOCUMENTS.md) — the telephone directories and day-one journals: capture, monthly re-check, earlier issues by URL (#648)
 - [DEPLOYMENT-HOST.md](DEPLOYMENT-HOST.md) § Host maintenance — the canonical disk GC (#394, #508); plain bash, not job-harness CLIs
 
 ## Command index
@@ -65,6 +66,14 @@ Full options, exit codes and the runbook: [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.m
 | Command | Purpose |
 |---|---|
 | `python -m usa_wa_adapter_legislature.caucus.raw_harvest` | Archive each caucus's 2027-28 Committee-on-Committees proposal, and every revision, into `raw/usa_wa_caucus_*` (#647, Phase A); writes only on a new digest; exit 4 = a caucus unreadable or vanished, or the cycle closed. Run bare daily by `usa-wa-caucus-coc-recheck.timer` through day one; `--from-file` archives an operator-supplied file |
+
+### Directories and day-one journals
+
+Full options, exit codes and the runbook: [COMMANDS-LEG-DOCUMENTS.md](COMMANDS-LEG-DOCUMENTS.md).
+
+| Command | Purpose |
+|---|---|
+| `python -m usa_wa_adapter_legislature.leg_documents.raw_harvest` | Archive every telephone-directory edition (1929–2025-26) and day-one journal issue (2025 on) into `raw/usa_wa_legislature_{directory,journal}` (#648, Phase A); GETs only hrefs not yet recorded, writes only new bytes; exit 4 = a feed unreadable or vanished. Run bare monthly by `usa-wa-leg-documents-recheck.timer`; `--url` fetches an earlier issue the index dropped |
 
 ### Succession and committee lineage
 

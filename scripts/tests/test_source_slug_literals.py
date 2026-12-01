@@ -16,7 +16,8 @@ it: :data:`usa_wa_adapter_legislature.coverage.WSL_SOURCE_SLUG` and its roster-P
 namespace, ``wa_pdc``, is the same bug class under a different spelling — the left-hand key
 of the PDC↔WSL rule and the namespace two conformed builders filter on — so it is held to the
 same rule: :data:`usa_wa_adapter_pdc.coverage.PDC_KEY_NAMESPACE`. The four caucus sources
-(#647) are declared together in :mod:`usa_wa_adapter_legislature.caucus.coverage`.
+(#647) are declared together in :mod:`usa_wa_adapter_legislature.caucus.coverage`, and the
+directory and journal sources (#648) in :mod:`usa_wa_adapter_legislature.leg_documents.coverage`.
 
 This guard keeps it that way: a quoted slug literal anywhere in tracked package source is a
 failure unless it sits at one of the :data:`ALLOWED` sites below, each of which says why it
@@ -42,6 +43,10 @@ from usa_wa_adapter_legislature.caucus.coverage import (
     SRC_SOURCE_SLUG,
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+from usa_wa_adapter_legislature.leg_documents.coverage import (
+    DIRECTORY_SOURCE_SLUG,
+    JOURNAL_SOURCE_SLUG,
+)
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
 from usa_wa_adapter_pdc.coverage import PDC_KEY_NAMESPACE, PDC_SOURCE_SLUG
 from usa_wa_adapter_sos.coverage import SOS_FILINGS_SOURCE_SLUG, SOS_RESULTS_SOURCE_SLUG
@@ -52,7 +57,7 @@ REPO = Path(__file__).parent.parent.parent  # scripts/tests/ → repo
 #: Docstring mentions (````usa_wa_legislature````, ````raw/usa_wa_legislature/````) are prose
 #: and do not match — which is why a leading ``/`` is not accepted.
 SLUG_LITERAL = re.compile(
-    r"""["'](usa_wa_legislature(?:_roster)?|usa_wa_pdc|usa_wa_sos(?:_results)?|wa_pdc"""
+    r"""["'](usa_wa_legislature(?:_roster|_directory|_journal)?|usa_wa_pdc|usa_wa_sos(?:_results)?|wa_pdc"""
     r"""|usa_wa_caucus_(?:sdc|src|hdc|hrc))(?=["':/])"""
 )
 
@@ -74,6 +79,9 @@ ALLOWED: dict[str, Counter[str]] = {
     "packages/usa-wa-adapter-legislature/src/usa_wa_adapter_legislature/caucus/coverage.py": (
         Counter({SDC_SOURCE_SLUG: 1, SRC_SOURCE_SLUG: 1, HDC_SOURCE_SLUG: 1, HRC_SOURCE_SLUG: 1})
     ),
+    # The directory and journal sources (#648), declared together in one coverage module.
+    "packages/usa-wa-adapter-legislature/src/usa_wa_adapter_legislature/"
+    "leg_documents/coverage.py": (Counter({DIRECTORY_SOURCE_SLUG: 1, JOURNAL_SOURCE_SLUG: 1})),
     "packages/usa-wa-adapter-pdc/src/usa_wa_adapter_pdc/coverage.py": Counter(
         {PDC_SOURCE_SLUG: 1, PDC_KEY_NAMESPACE: 1}
     ),
@@ -128,6 +136,8 @@ def test_the_pattern_matches_every_copy_shape():
         'key["key_namespace"] == "wa_pdc"',
         'RawStore(root, "usa_wa_caucus_hdc")',
         "'usa_wa_caucus_src:' || resource_id",
+        'RawStore(root, "usa_wa_legislature_directory")',
+        "'usa_wa_legislature_journal:' || resource_id",
     ]
     assert [SLUG_LITERAL.findall(shape) for shape in shapes] == [
         ["usa_wa_legislature"],
@@ -144,6 +154,8 @@ def test_the_pattern_matches_every_copy_shape():
         ["wa_pdc"],
         ["usa_wa_caucus_hdc"],
         ["usa_wa_caucus_src"],
+        ["usa_wa_legislature_directory"],
+        ["usa_wa_legislature_journal"],
     ]
     assert SLUG_LITERAL.findall("the ``usa_wa_legislature`` source") == []
     # A different identifier that merely contains a slug is not a copy of it.
