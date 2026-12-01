@@ -38,6 +38,14 @@ logger = get_logger(__name__)
 RAW_ROOT_ENV = "USA_WA_RAW_ROOT"
 _DEFAULT_ROOT = "raw"
 
+#: Manifest-entry key saying how the bytes reached the store (#647). Absent on the entries
+#: every harvest before #647 wrote, which were all fetched by our own client.
+PROVENANCE_KEY = "provenance"
+
+#: The bytes were handed over by an operator, not fetched by any client of ours: the entry's
+#: ``url`` is where the operator *says* they came from, which nothing here verified.
+PROVENANCE_OPERATOR_SUPPLIED = "operator-supplied"
+
 
 def get_raw_root() -> Path:
     """The raw store root: ``USA_WA_RAW_ROOT``, defaulting to ``raw/`` under the cwd."""
@@ -292,6 +300,57 @@ class RawRun:
         tmp.replace(path)
         self.store._update_latest(self._entries, self.run_id)
         return path
+
+
+def ingest_operator_file(
+    store: RawStore,
+    resource_id: str,
+    path: Path | str,
+    *,
+    stated_url: str,
+    content_type: str | None = None,
+    expected_sha256: str | None = None,
+    extra: dict | None = None,
+) -> RawFetch:
+    """Archive a file an operator supplied as ``resource_id``, in a one-entry run (#647).
+
+    The path for a document whose publisher refuses automated clients (a 403, a JavaScript
+    challenge) and which we will not fetch by impersonating a browser: a person downloads it
+    and hands it over. It lands exactly as a fetch would — the bytes under their sha256 first,
+    then a manifest that becomes visible on close — so ``latest.json``, staging and the
+    integrity sweep cannot tell the routes apart except by the entry's
+    :data:`PROVENANCE_KEY`, which is always :data:`PROVENANCE_OPERATOR_SUPPLIED` here
+    (``extra`` cannot relabel it).
+
+    ``stated_url`` is recorded as the entry's ``url``: where the operator says the bytes came
+    from, not where they were read. The local path is never recorded — it is the operator's
+    machine, and manifests publish through ``stg_raw_fetches``. ``expected_sha256``, when the
+    file came with a digest, is checked before anything is written.
+
+    Raises ``ValueError``, writing nothing, on an empty file, a stated URL that is not an
+    ``http(s)`` address, or a digest mismatch. The caller owns the resource id: an adapter
+    computes the one its own fetch would have used.
+    """
+    if not stated_url.strip().lower().startswith(("http://", "https://")):
+        raise ValueError(f"stated_url must be an http(s) address, got {stated_url!r}")
+    body = Path(path).read_bytes()
+    if not body:
+        raise ValueError(f"{resource_id}: the operator-supplied file is empty")
+    actual = hashlib.sha256(body).hexdigest()
+    if expected_sha256 is not None and expected_sha256.strip().lower() != actual:
+        raise ValueError(
+            f"{resource_id}: the file's sha256 is {actual}, not the stated {expected_sha256}"
+        )
+    run = store.open_run()
+    fetch = run.record(
+        resource_id,
+        body,
+        url=stated_url.strip(),
+        content_type=content_type,
+        extra={**(extra or {}), PROVENANCE_KEY: PROVENANCE_OPERATOR_SUPPLIED},
+    )
+    run.close()
+    return fetch
 
 
 async def record_fetch(
