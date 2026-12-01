@@ -54,9 +54,10 @@ audit did not check.
     (`Wilson, C.`, `Hunt, V`, `Olsen (Olaf)`).
   - Measured joins: 2025 House Journal 284/286, 2025 Senate Journal 139/141, 1963 Senate
     directory 299/299. Every miss has a named cause, and no row was fuzzy-matched.
-- **The role shape is the owner's call.** The recommendation is officer *roles* on the
-  committee org, not a membership attribute, because the title changes mid-term on one
-  membership (§ Recommendation).
+- **The role shape: the owner chose A + C (2026-12-01).** Committee officers become *roles* on
+  the committee org, not a membership attribute, because the title changes mid-term on one
+  membership. Those roles get a proposed (`-elect`) stage from the caucus documents
+  (§ Recommendation).
 
 ## Sources at a glance
 
@@ -247,9 +248,11 @@ are kept only if the owner wants the proposed stage.
 - **The join:** about 99.7% of name rows structurally, with the 0.29% refused and named
   (above). Every refusal is a row someone resolves, never a guess.
 
-**The role shape, the owner's contract call.** Three options:
+**The role shape: the owner's decision, 2026-12-01: "go with A + C".** Officer roles on the
+committee org (A), with a proposed stage from the caucus documents (C). B is declined. The three
+options as they were put:
 
-- **A. Officer roles on the committee org (recommended).**
+- **A. Officer roles on the committee org (recommended; chosen).**
   - What: new `role_type`s `committee_chair`, `committee_vice_chair`,
     `committee_ranking_member`, `committee_assistant_ranking_member`, keyed structurally
     (`committee-chair-role:<committee id>`), with the source's qualifier (`Operating`, `K-12`) in
@@ -259,11 +262,11 @@ are kept only if the owner wants the proposed stage.
     life ("a value that varies over time on one key is not a column"). The 2025 Senate
     vice-chair split is one example.
   - Cost: a `roles.role_type` `accepted_values` change, so a minor contract bump.
-- **B. A `title` attribute on the `committee_member` assignment.**
+- **B. A `title` attribute on the `committee_member` assignment (declined).**
   - Why it's simpler: no new roles.
   - Why it's worse: a mid-session change would have to split the membership span, which
     misstates tenure, and the multi-vice-chair committees need a list-valued attribute.
-- **C. A or B, plus a proposed stage.**
+- **C. A or B, plus a proposed stage (chosen, with A).**
   - What: `committee_chair_elect`-style roles from the caucus documents, following #600's
     `state_senator_elect`.
   - Against it, for v1: the proposals are revised before adoption (2025), two of the four caucus
@@ -271,8 +274,36 @@ are kept only if the owner wants the proposed stage.
     survive. If the owner wants it, start with the Senate Democrats (2015 on, on-site), and
     expect the other three to be IA-only or missing.
 
-Whichever shape the owner picks, a later issue builds it. Its Phase A archives each source into
-`raw/` like the roster PDF (#219), and these cassettes stay as the audit's evidence.
+**What A + C asks of the build.** These are the audit's constraints for the issue that builds
+it, not a design:
+
+- **The proposed stage ends at adoption, whatever happens to it.** A proposed role closes on
+  day one of the session, when the Senate's vote or the House announcement attests the adopted
+  role. That's #600's shape, where `state_senator_elect` precedes the seat. A proposal that
+  isn't adopted closes the same way. Its absence from the adopted list is the evidence, so no
+  "rejected" outcome is invented.
+- **There are several proposals per cycle.** SDC issued two for 2023 (2022-11-30, 2022-12-01)
+  and two for 2025 (2024-11-20, then the 2025-01-08 "January changes"). Each is a dated
+  revision in `raw/`, and the latest before day one stands for the stage. Never merge them.
+- **Coverage is mostly forward capture.** Past proposals survive for only 2–7 bienniums per
+  caucus (the table above). The stage pays off from 2027-28 on, if each caucus document is
+  archived when it is published. SDC's 2027 proposal is live today.
+- **Two caucus sites refuse automated clients.**
+  - SRC answers with a Cloudflare challenge; HRC answers 403.
+  - Their documents come through the Internet Archive or as an operator-supplied file with
+    its digest, the #219 raw-store pattern. Never by impersonating a browser to get past the
+    block.
+  - The House Democrats publish per-member press releases after 2021, not a roster, so their
+    proposed stage is a set of releases to enumerate. One release names one chair.
+- **Not every slot names a member.** Blank minority slots (`_______, Ranking`) create no role.
+  `Lt. Governor | Chair` on Senate Rules goes to the President of the Senate (#644), never to
+  a senator.
+- **Name joins use the member-elect list.** Proposals precede the session, so a proposed role
+  joins against the `-elect` members (#600's 2027-28 `sponsors` wire) as well as the returning
+  ones, with the same refusal rule.
+
+A later issue builds it. Its Phase A archives each source into `raw/` like the roster PDF
+(#219), and these cassettes stay as the audit's evidence.
 
 ## Evidence
 
