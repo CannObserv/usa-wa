@@ -106,8 +106,9 @@ class Sites:
         return httpx.Response(200, text=self.feed_pages[page - 1])
 
     def _cdx(self, request: httpx.Request) -> httpx.Response:
-        host = request.url.params["url"].split("/", 1)[0]
-        rows = self.cdx[host]
+        prefix = request.url.params["url"]
+        host = prefix.split("/", 1)[0]
+        rows = [r for r in self.cdx[host] if r[1].split("://", 1)[1].startswith(prefix)]
         return httpx.Response(200, json=[CDX_HEADER, *rows] if rows else [])
 
     def _document(self, request: httpx.Request) -> httpx.Response:
@@ -370,6 +371,32 @@ class TestInternetArchive:
 
         days = {parse_coc_resource_id(rid).seen_on for rid in _store(tmp_path, SRC).latest()}
         assert days == {date(2026, 12, 12), date(2027, 1, 6)}
+
+    async def test_one_query_per_upload_month(self, tmp_path, sites) -> None:
+        """The host-wide uploads prefix outran the Archive's 60 s gateway on HRC three times
+        running on the first prod run (2026-12-01); one month's folder answered in 10–50 s.
+        So the listing is asked one upload month of the cycle at a time."""
+        await _harvest(tmp_path, caucuses=(HRC,))
+
+        asked = [call.request.url.params["url"] for call in sites.cdx_route.calls]
+        assert asked == [
+            f"{HRC.host}/wp-content/uploads/2026/11/",
+            f"{HRC.host}/wp-content/uploads/2026/12/",
+            f"{HRC.host}/wp-content/uploads/2027/01/",
+        ]
+
+    async def test_captures_from_every_month_are_found(self, tmp_path, sites) -> None:
+        january = SRC_DOC.replace("2026/12", "2027/01")
+        sites.cdx[SRC.host] = [
+            self._capture("20261212000000", "AAAA"),
+            self._capture("20270106000000", "BBBB", january),
+        ]
+        sites.documents[f"https://web.archive.org/web/20261212000000id_/{SRC_DOC}"] = NOVEMBER
+        sites.documents[f"https://web.archive.org/web/20270106000000id_/{january}"] = JANUARY
+
+        summary = await _harvest(tmp_path, caucuses=(SRC,), today=date(2027, 1, 7))
+
+        assert summary.caucuses["src"]["new_revisions"] == 2
 
     async def test_nothing_in_the_archive_yet_is_waiting(self, tmp_path, sites) -> None:
         summary = await _harvest(tmp_path, caucuses=(SRC, HRC))

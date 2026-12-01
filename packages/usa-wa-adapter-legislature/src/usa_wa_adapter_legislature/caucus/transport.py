@@ -50,8 +50,9 @@ DEFAULT_CAUCUS_MIN_REQUEST_INTERVAL = 1.5
 
 CAUCUS_MIN_INTERVAL_ENV = "USA_WA_CAUCUS_MIN_REQUEST_INTERVAL"
 
-#: Per-request httpx timeout (each connect and each read). A CDX prefix query took 30 s live.
-DEFAULT_TIMEOUT = 120.0
+#: Per-request httpx timeout (each connect and each read). A month's CDX query took up to
+#: 51 s live, and the Archive's gateway answers 504 at 60 s, so waiting longer buys nothing.
+DEFAULT_TIMEOUT = 75.0
 
 #: Waits before the second and third attempts of a transiently failed GET.
 DEFAULT_BACKOFF: tuple[float, ...] = (30.0, 90.0)

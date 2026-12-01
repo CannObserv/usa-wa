@@ -31,6 +31,7 @@ from usa_wa_adapter_legislature.caucus import raw_harvest as harvest_module
 from usa_wa_adapter_legislature.caucus import transport as transport_module
 from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES
 from usa_wa_adapter_legislature.caucus.raw_harvest import CaucusHarvestSummary
+from usa_wa_adapter_legislature.caucus.resources import CURRENT_CYCLE
 
 SERVICE = DEPLOY / "usa-wa-caucus-coc-recheck.service"
 TIMER = DEPLOY / "usa-wa-caucus-coc-recheck.timer"
@@ -113,10 +114,11 @@ def test_the_timer_is_daily_and_catches_up_after_downtime() -> None:
 
 
 def test_the_timeout_outlasts_the_archives_worst_case() -> None:
-    """CR 9: a run makes two Archive queries (SRC, HRC). If every attempt of both times out
-    and every backoff is waited, the run must still end inside ``TimeoutStartSec``, with a
-    third of it left for everything else."""
+    """CR 9: each Archive caucus (SRC, HRC) makes one CDX query per upload month of the
+    cycle. If every attempt of each times out and every backoff is waited, the run must
+    still end inside ``TimeoutStartSec``, with a fifth of it left for everything else."""
+    queries = 2 * len(CURRENT_CYCLE.months())
     attempts = len(transport_module.DEFAULT_BACKOFF) + 1
     per_get = attempts * transport_module.DEFAULT_TIMEOUT + sum(transport_module.DEFAULT_BACKOFF)
     timeout = parse_seconds(unit_value(SERVICE, "Service", "TimeoutStartSec"))
-    assert 2 * per_get <= timeout * 2 / 3
+    assert queries * per_get <= timeout * 4 / 5
