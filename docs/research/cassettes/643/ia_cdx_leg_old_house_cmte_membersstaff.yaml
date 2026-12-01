@@ -1,0 +1,860 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,length&collapse=urlkey&url=leg.wa.gov/House/Committees/APP/&matchType=prefix&limit=500
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","length"],
+
+        ["20050116045700","http://www1.leg.wa.gov:80/House/Committees/APP/","200","4343"],
+
+        ["20080706011231","http://www1.leg.wa.gov/house/Committees/APP%20","200","2507"],
+
+        ["20221108232248","https://leg.wa.gov/House/Committees/APP%E2%80%A2","404","645"],
+
+        ["20060925152843","http://www1.leg.wa.gov/House/Committees/APP/2001budget.htm","200","4097"],
+
+        ["20060916060744","http://www1.leg.wa.gov:80/House/Committees/APP/2002budget.htm","200","4077"],
+
+        ["20060919085522","http://www1.leg.wa.gov:80/House/Committees/APP/2003budget.htm","200","4686"],
+
+        ["20060917193050","http://www1.leg.wa.gov:80/House/Committees/APP/2004budget.htm","200","4420"],
+
+        ["20050413203431","http://www1.leg.wa.gov:80/House/Committees/APP/2005budget","200","4457"],
+
+        ["20050415230614","http://www1.leg.wa.gov:80/house/committees/app/2005budget.htm","200","4476"],
+
+        ["20060307174601","http://www1.leg.wa.gov:80/House/Committees/APP/2006budget.htm","200","3797"],
+
+        ["20070222201025","http://www.leg.wa.gov:80/House/Committees/APP/2007budget.htm","200","2368"],
+
+        ["20150122070559","http://leg.wa.gov/House/Committees/APP/_vti_bin/spsdisco.aspx","200","1248"],
+
+        ["20051117170137","http://www1.leg.wa.gov:80/House/Committees/APP/Agendas.htm","200","3870"],
+
+        ["20051117163452","http://www1.leg.wa.gov:80/House/Committees/APP/Archive.htm","200","4640"],
+
+        ["20140816044701","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/H-2246.6.pdf","200","278765"],
+
+        ["20140816043737","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/HL_3-27.pdf","200","44551"],
+
+        ["20140816034145","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/HL_4-25.pdf","200","82190"],
+
+        ["20140816040045","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/June_HL.pdf","200","108889"],
+
+        ["20140816045949","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/june_rs.pdf","200","590152"],
+
+        ["20140816050214","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/PSHB1315.pdf","200","412318"],
+
+        ["20140816032536","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/RS_4-25.pdf","200","350175"],
+
+        ["20140816041646","http://www.leg.wa.gov/House/Committees/APP/Documents/2001/RS_4-27.pdf","200","325784"],
+
+        ["20140816124208","http://www.leg.wa.gov/House/Committees/APP/Documents/2002/HL3-14.pdf","200","28943"],
+
+        ["20140816131615","http://www.leg.wa.gov/House/Committees/APP/Documents/2002/HL3-7.pdf","200","34262"],
+
+        ["20140816131523","http://www.leg.wa.gov/House/Committees/APP/Documents/2002/PSHB2460.pdf","200","656535"],
+
+        ["20140816121056","http://www.leg.wa.gov/House/Committees/APP/Documents/2002/RS3-13.pdf","200","340219"],
+
+        ["20140816114717","http://www.leg.wa.gov/House/Committees/APP/Documents/2002/RS3-14.pdf","200","336341"],
+
+        ["20140816115151","http://www.leg.wa.gov/House/Committees/APP/Documents/2002/RS3-7.pdf","200","426803"],
+
+        ["20140816153630","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0218rs.pdf","200","230447"],
+
+        ["20140816160201","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0218smry.pdf","200","11628"],
+
+        ["20140816172712","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0219rs.pdf","200","213313"],
+
+        ["20140816160610","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0318rs.pdf","200","126098"],
+
+        ["20140816154001","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0318smry.pdf","200","12428"],
+
+        ["20140816160319","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0416hl.pdf","200","77407"],
+
+        ["20140816164103","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0416rs.pdf","200","553334"],
+
+        ["20140816162412","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0417rs.pdf","200","550705"],
+
+        ["20140816164949","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0604HL.pdf","200","71387"],
+
+        ["20140816162346","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/0604rs.pdf","200","667301"],
+
+        ["20140816162300","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/2003-36.pdf","200","6851"],
+
+        ["20140816153458","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/APHChanges.pdf","200","3953"],
+
+        ["20161221203236","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/CostRpt2.pdf","301","517"],
+
+        ["20140929234424","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/CostRpt2Supp.pdf","200","527323"],
+
+        ["20140930000117","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/CostRpt3.pdf","200","611218"],
+
+        ["20140816172401","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/H-1744.3.pdf","200","521839"],
+
+        ["20140816161300","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/h-2882.3.pdf","200","577508"],
+
+        ["20140816161847","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/h-2882.4.pdf","200","572437"],
+
+        ["20140929231321","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/Inventory.pdf","200","112419"],
+
+        ["20170201215924","http://leg.wa.gov/House/Committees/APP/Documents/2003/lewin.pdf","200","62825"],
+
+        ["20140816153725","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/RS0426.pdf","200","567102"],
+
+        ["20140816154832","http://www.leg.wa.gov/House/Committees/APP/Documents/2003/S-2471.4.pdf","200","530627"],
+
+        ["20140816011911","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0223bill.pdf","200","658569"],
+
+        ["20140816014618","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0223LEAP.pdf","200","10311"],
+
+        ["20140816012952","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0223RS.pdf","200","275500"],
+
+        ["20140816021300","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0223smry.pdf","200","214899"],
+
+        ["20140816004411","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0224RS.pdf","200","277672"],
+
+        ["20140816024804","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0225RS.pdf","200","278588"],
+
+        ["20140816015542","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0310RS.pdf","200","329823"],
+
+        ["20140816004959","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/0310sum.pdf","200","103934"],
+
+        ["20140930015001","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/Fircrest.pdf","200","22345006"],
+
+        ["20140930000537","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/frances.pdf","200","33331727"],
+
+        ["20170131221406","http://leg.wa.gov/House/Committees/APP/Documents/2004/I884_HouseSummary.pdf","200","33238"],
+
+        ["20170131163951","http://leg.wa.gov/House/Committees/APP/Documents/2004/IntroSum.pdf","200","353742"],
+
+        ["20170131221437","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/4_13_I.pdf","200","74925"],
+
+        ["20170209210240","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/4_13_II.pdf","200","140686"],
+
+        ["20170217042930","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/4_13_III.pdf","200","2778019"],
+
+        ["20170210112534","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/4_13Title.pdf","200","34069"],
+
+        ["20170210192222","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/AllanOdden.pdf","200","45823"],
+
+        ["20170202163606","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/BilingualEducation.pdf","200","58990"],
+
+        ["20170220170841","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/Compensation.pdf","200","238279"],
+
+        ["20170220192443","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/EducationReform.pdf","200","123218"],
+
+        ["20140929211135","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/FinalReport.pdf","200","3434329"],
+
+        ["20170211053044","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/HouseK12Finance.pdf","200","4946"],
+
+        ["20170210192232","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/JacobAdams.pdf","200","12583"],
+
+        ["20170209210255","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/JHansen.pdf","200","218457"],
+
+        ["20170211044952","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/jlarc1999study.pdf","200","57804"],
+
+        ["20170201105340","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/MayAgenda.pdf","200","8840"],
+
+        ["20170211055637","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/SpecialEducation.pdf","200","90522"],
+
+        ["20170217034115","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/Summary.pdf","200","69677"],
+
+        ["20170220185327","http://leg.wa.gov/House/Committees/APP/Documents/2004/K12Finance/transportation.pdf","200","63990"],
+
+        ["20140930014949","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/Lakeland.pdf","200","2725257"],
+
+        ["20140816010005","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/outlooksuppfinalvm1.pps","200","75026"],
+
+        ["20140930015102","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/rainier.pdf","200","33907941"],
+
+        ["20140930015207","http://www.leg.wa.gov/House/Committees/APP/Documents/2004/Yakima.pdf","200","2288447"],
+
+        ["20140816084033","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0323bill.pdf","200","404046"],
+
+        ["20140816085550","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0323summary.pdf","200","224950"],
+
+        ["20140816075037","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0406Analysis.pdf","200","253444"],
+
+        ["20140816074130","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0406bill.pdf","200","668580"],
+
+        ["20140816085750","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0406highlights.pdf","200","326994"],
+
+        ["20140816074409","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0406recsum.pdf","200","870166"],
+
+        ["20140816080144","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0423recsum.pdf","200","1484042"],
+
+        ["20140816092226","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0423summary.pdf","200","34619"],
+
+        ["20140816082130","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/0424suppdetail.pdf","200","119939"],
+
+        ["20140816082712","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/BudgetOutlookGraph2005-07.pdf","200","70468"],
+
+        ["20140816083538","http://www.leg.wa.gov/House/Committees/APP/Documents/2005/BudgetOutlookGraph2005-07.pps","200","54413"],
+
+        ["20170201222851","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb01_Graham.pdf","200","2563729"],
+
+        ["20170217034124","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_HE.pdf","200","30276"],
+
+        ["20170210112540","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab2.pdf","200","7611"],
+
+        ["20170210205655","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab3_1.pdf","200","5037"],
+
+        ["20170201222917","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab3_2.pdf","200","85003"],
+
+        ["20170201222944","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_1.pdf","200","5116"],
+
+        ["20170217221237","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_2.pdf","200","11063"],
+
+        ["20170210205710","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_3.pdf","200","8500"],
+
+        ["20170220175330","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_4_1.pdf","200","5922"],
+
+        ["20170211033054","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_4_2.pdf","200","4966"],
+
+        ["20170211033108","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_5_1.pdf","200","4762"],
+
+        ["20170202070521","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_5_2.pdf","200","5284"],
+
+        ["20170220175347","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Feb17_Tab4_5_3.pdf","200","42597"],
+
+        ["20170203113205","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/efss_Jan18.pdf","200","136099"],
+
+        ["20170211033113","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Jan21_Bergeson.pdf","200","471639"],
+
+        ["20170210192301","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Jan21_Salvi.pdf","200","174181"],
+
+        ["20170220170851","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Jan21_Sheeran.pdf","200","332283"],
+
+        ["20170210221306","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Jan21_Wallace.pdf","200","83829"],
+
+        ["20170220170856","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/efss_Jan25_mertens.pdf","200","882837"],
+
+        ["20170211055651","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_Jan25_Westergaard.pdf","200","582857"],
+
+        ["20170201222955","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/efss_jan25_wilson.pdf","200","923640"],
+
+        ["20170217221308","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/EFSS_MembersStaff.pdf","200","113290"],
+
+        ["20170217034157","http://leg.wa.gov/House/Committees/APP/Documents/2005/EFSS/efss_overview.pdf","200","902659"],
+
+        ["20170206224846","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP02-21_2552PSHB.pdf","200","45277"],
+
+        ["20170203113226","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP02-21_Detail.pdf","200","719801"],
+
+        ["20170216185556","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP02-21_H-5297.3.pdf","200","909940"],
+
+        ["20170210073635","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP02-21_Highlights.pdf","200","387288"],
+
+        ["20170203113252","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP02-22_Detail.pdf","200","654863"],
+
+        ["20170131221528","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP02-22_H-5297.5.pdf","200","849375"],
+
+        ["20170216174815","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP02-24_detail.pdf","200","655232"],
+
+        ["20170203113416","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP03-07_Detail.pdf","200","828222"],
+
+        ["20170217043016","http://leg.wa.gov/House/Committees/APP/Documents/2006/app03-07_H-5535%202.pdf","200","1086381"],
+
+        ["20170206222021","http://leg.wa.gov/House/Committees/APP/Documents/2006/APP03-07_summary.pdf","200","243383"],
+
+        ["20140929235749","http://www.leg.wa.gov/House/Committees/APP/Documents/2006/APP_BriefingBook2006.pdf","200","710758"],
+
+        ["20170131213539","http://leg.wa.gov/House/Committees/APP/Documents/2007/APP_I-960Summary.pdf","200","26492"],
+
+        ["20140929235941","http://www.leg.wa.gov/House/Committees/APP/Documents/2007/APP_Outlook.pdf","200","159791"],
+
+        ["20140929231523","http://www.leg.wa.gov/House/Committees/APP/Documents/2008/3381%20PSHB%20H-6025%202.pdf","200","53582"],
+
+        ["20170211080615","http://leg.wa.gov/House/Committees/APP/Documents/2008/3381%20Summary%20Table-Fraser.pdf","200","6159"],
+
+        ["20140930015058","http://www.leg.wa.gov/House/Committees/APP/Documents/2008/3381.HBA%2008.pdf","200","48037"],
+
+        ["20140929215715","http://www.leg.wa.gov/House/Committees/APP/Documents/2009/ITWG_FinalRpt7-10-09.pdf","200","3413666"],
+
+        ["20170216185607","http://leg.wa.gov/House/Committees/APP/Documents/2009/WAYS_BriefingBook.pdf","200","3697600"],
+
+        ["20170212103000","http://leg.wa.gov/House/Committees/APP/Documents/2011/Background%20and%20Summary%20-%20Hunter%20School%20Levy%20Proposal.pdf","200","219806"],
+
+        ["20170216135713","http://leg.wa.gov/House/Committees/APP/Documents/2011/H-3045.2.pdf","200","87056"],
+
+        ["20170131221559","http://leg.wa.gov/House/Committees/APP/Documents/2011/WAYS_BriefingBook.pdf","200","3395189"],
+
+        ["20170211053051","http://leg.wa.gov/House/Committees/APP/Documents/2013/2034%20HBA%20APP%2013%20E1.pdf","200","104538"],
+
+        ["20170131020342","http://leg.wa.gov/House/Committees/APP/Documents/2013/2034-PS.pdf","200","470537"],
+
+        ["20130920150120","http://www.leg.wa.gov/House/Committees/APP/Documents/2013/OperatingBudgetBriefingBook2013.pdf","200","2664453"],
+
+        ["20140829013932","http://www.leg.wa.gov/House/Committees/APP/Documents/2014/OperatingBudgetBriefingBook2014.pdf","200","2562789"],
+
+        ["20201125031804","http://leg.wa.gov/House/Committees/APP/documents/2015/1314P2SHB-H-2786.1.pdf","301","483"],
+
+        ["20150405160512","http://leg.wa.gov:80/House/Committees/APP/Documents/2015/OperatingBudgetBriefingBook2015.pdf","200","2939764"],
+
+        ["20170203074716","http://leg.wa.gov/House/Committees/APP/Documents/2015/proposal.pdf","200","120887"],
+
+        ["20140929220627","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/1997/Ratio1997.pdf","404","787"],
+
+        ["20140929215951","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/1998/Ratio1998.pdf","404","782"],
+
+        ["20130722200354","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2000/Ratio2000.pdf","404","612"],
+
+        ["20130722200403","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2005/Ratio2005.pdf","404","613"],
+
+        ["20130722200623","http://www.leg.wa.gov/House/Committees/APP/Documents/FINANCE/2008/Ratio2008.pdf","404","616"],
+
+        ["20140929220701","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/benton.pdf","404","785"],
+
+        ["20140929213916","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/chart10.pdf","404","784"],
+
+        ["20130722200515","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/chart5.pdf","404","612"],
+
+        ["20140930014942","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/chart6.pdf","404","783"],
+
+        ["20140929224334","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/chart8.pdf","404","785"],
+
+        ["20140929215813","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/clallam.pdf","404","783"],
+
+        ["20140929224512","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/columbia.pdf","404","784"],
+
+        ["20140929221919","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/douglas.pdf","404","783"],
+
+        ["20140929223447","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/franklin.pdf","404","789"],
+
+        ["20140929214503","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/graysharbor.pdf","404","786"],
+
+        ["20140929223459","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/island.pdf","404","786"],
+
+        ["20140929221656","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/jefferson.pdf","404","785"],
+
+        ["20140929223504","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/lewis.pdf","404","785"],
+
+        ["20140929222437","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/mason.pdf","404","785"],
+
+        ["20140929230059","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/pacific.pdf","404","788"],
+
+        ["20140929225937","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/pendOreille.pdf","404","790"],
+
+        ["20140929213840","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/pierce.pdf","404","786"],
+
+        ["20130722200340","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/Ratio2009.pdf","404","613"],
+
+        ["20140929215314","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/skagit.pdf","404","786"],
+
+        ["20140929224843","http://www.leg.wa.gov/House/Committees/APP/Documents/Finance/2009/snohomish.pdf","404","786"],
+
+        ["20201016161906","http://leg.wa.gov/House/Committees/APP/Documents/OperatingBudgetBriefingBook2020.pdf","200","2024517"],
+
+        ["20051117164347","http://www1.leg.wa.gov:80/House/Committees/APP/efss.htm","200","3397"],
+
+        ["20060925154159","http://www1.leg.wa.gov/House/Committees/APP/efssmembers.htm","200","4151"],
+
+        ["20050503182533","http://www1.leg.wa.gov:80/House/Committees/APP/EFSSReports.htm","200","4782"],
+
+        ["20060926171634","http://www1.leg.wa.gov:80/House/Committees/APP/gendas.htm","200","2317"],
+
+        ["20261012164748","http://www1.leg.wa.gov/House/Committees/app/House","302","633"],
+
+        ["20060905225609","http://www1.leg.wa.gov:80/House/Committees/APP/k-12financewg.htm","200","4966"],
+
+        ["20060929034946","http://www1.leg.wa.gov/House/Committees/APP/k12financereports.htm","200","4675"],
+
+        ["20050303054458","http://www1.leg.wa.gov:80/House/Committees/APP/Members.htm","200","3913"],
+
+        ["20210226022853","http://www.leg.wa.gov/House/Committees/APP/members.htm,","301","364"],
+
+        ["20210309163153","http://www.leg.wa.gov/House/Committees/APP/members.htm?)","301","365"],
+
+        ["20220304082206","http://leg.wa.gov/House/Committees/APP/Pages/","301","722"],
+
+        ["20130329011148","http://www.leg.wa.gov/House/Committees/APP/Pages/2001Budget.aspx","200","7089"],
+
+        ["20130329033749","http://www.leg.wa.gov/House/Committees/APP/Pages/2002Budget.aspx","200","6988"],
+
+        ["20130329041819","http://www.leg.wa.gov/House/Committees/APP/Pages/2003Budget.aspx","200","7500"],
+
+        ["20130329002804","http://www.leg.wa.gov/House/Committees/APP/Pages/2004Budget.aspx","200","7073"],
+
+        ["20130329023554","http://www.leg.wa.gov/House/Committees/APP/Pages/2005Budget.aspx","200","7389"],
+
+        ["20140930000352","http://www.leg.wa.gov/House/Committees/APP/Pages/2006Budget.aspx","200","7020"],
+
+        ["20250314232520","https://www.leg.wa.gov/house/committees/app/Pages/_content/PublicWebsite.Shared.Components/images/logo.svg","404","748"],
+
+        ["20250314232520","https://www.leg.wa.gov/house/committees/app/Pages/_content/PublicWebsite.Shared.Components/js/navigation.js","404","748"],
+
+        ["20250404011833","https://www.leg.wa.gov/house/committees/app/Pages/_content/PublicWebsite.Shared.Components/js/navigation.js?v=04032025","404","758"],
+
+        ["20250314232520","https://www.leg.wa.gov/house/committees/app/Pages/_content/PublicWebsite.Shared.Components/styles/pw-global.css","404","752"],
+
+        ["20250404011834","https://www.leg.wa.gov/house/committees/app/Pages/_content/PublicWebsite.Shared.Components/styles/pw-global.css?v=04032025","404","761"],
+
+        ["20240628011756","https://leg.wa.gov/House/Committees/APP/Pages/_layouts/15","301","681"],
+
+        ["20160503075050","http://leg.wa.gov/House/Committees/APP/Pages/_layouts/15/images/siteicon.png","200","2877"],
+
+        ["20130116071131","http://www.leg.wa.gov/house/committees/APP/Pages/Agendas.aspx","200","7136"],
+
+        ["20141125122154","http://www.leg.wa.gov/house/committees/app/Pages/Agendas.aspx?aid=18254","200","9156"],
+
+        ["20130121023249","http://www.leg.wa.gov/house/committees/app/Pages/Agendas.aspx?aid=18265","200","8998"],
+
+        ["20140620195544","http://www.leg.wa.gov/house/committees/app/Pages/Agendas.aspx?aid=18707","200","8370"],
+
+        ["20140823145934","http://www.leg.wa.gov/house/committees/app/Pages/Agendas.aspx?aid=19427","200","8053"],
+
+        ["20140214172201","http://www.leg.wa.gov/house/committees/app/Pages/Agendas.aspx?aid=19912","200","10075"],
+
+        ["20160513041856","http://www.leg.wa.gov/house/committees/app/Pages/Agendas.aspx?aid=20342","301","522"],
+
+        ["20130222051943","http://www.leg.wa.gov:80/House/Committees/APP/Pages/ArchivedReports.aspx","200","8491"],
+
+        ["20130722200534","http://www.leg.wa.gov/House/Committees/APP/Pages/ArchivedReports.aspx?url=http%3A%2F%2Fwww.leg.wa.gov%2FHouse%2FCommittees%2FAPP%2FPages%2FArchivedReports.aspx&type=replay&date=20130410064027","200","8213"],
+
+        ["20160503075055","http://leg.wa.gov/House/Committees/APP/Pages/callout.js","404","1009"],
+
+        ["20160503075057","http://leg.wa.gov/House/Committees/APP/Pages/clienttemplates.js","404","1019"],
+
+        ["20160503075043","http://leg.wa.gov/House/Committees/APP/Pages/core.js","404","1006"],
+
+        ["20250314232520","https://www.leg.wa.gov/house/committees/app/Pages/custom.css","404","712"],
+
+        ["20250404011834","https://www.leg.wa.gov/house/committees/app/Pages/custom.css?v=04032025","404","726"],
+
+        ["20130116081847","http://www.leg.wa.gov/house/committees/APP/Pages/default.aspx","200","7683"],
+
+        ["20220120110646","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0","404","949"],
+
+        ["20240228083932","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360","301","422"],
+
+        ["20220120140551","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360%E2%80%90786%E2%80%907204%C2%A0","404","996"],
+
+        ["20240227013307","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360%E2%80%90786%E2%80%907204%C2%A0%C2%A0","404","997"],
+
+        ["20240302233100","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360%E2%80%90786%E2%80%907204%C2%A0%C2%A0House","301","525"],
+
+        ["20240227033400","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360%E2%80%90786%E2%80%907204%C2%A0%C2%A0House%C2%A0Transportation%C2%A0Committee%C2%A0","404","1022"],
+
+        ["20250218204254","https://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360%E2%80%90786%E2%80%907204%C2%A0%C2%A0House%C2%A0Transportation%C2%A0Committee%C2%A0http://leg.wa.gov/House/Committees/TR/Pages/default.aspx","404","836"],
+
+        ["20240215024425","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360%E2%80%90786%E2%80%907204%C2%A0House%C2%A0Transportation%C2%A0Committee%C2%A0","404","1019"],
+
+        ["20250220031311","https://leg.wa.gov/House/Committees/APP/Pages/default.aspx%C2%A0360%E2%80%90786%E2%80%907204%C2%A0House%C2%A0Transportation%C2%A0Committee%C2%A0http://leg.wa.gov/House/Committees/TR/Pages/default.aspx","404","833"],
+
+        ["20230407030857","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx360-786-7204House","301","410"],
+
+        ["20210401164351","https://leg.wa.gov/House/Committees/APP/Pages/default.aspx?eventID=2021041020","200","15263"],
+
+        ["20220205091220","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx?eventID=2022021021","301","495"],
+
+        ["20240224010812","http://leg.wa.gov/House/Committees/APP/Pages/default.aspx?utm_source=InvestigateWest+Story+Alerts+and+Updates&utm_campaign=ee27c1d8c3-Sidebar_201502&utm_medium=email&utm_term=0_d705faa21a-ee27c1d8c3-29201677","301","921"],
+
+        ["20160503075058","http://leg.wa.gov/House/Committees/APP/Pages/dragdrop.js","404","1011"],
+
+        ["20190918094312","http://leg.wa.gov/House/Committees/APP/Pages/EFSS.aspx","200","14766"],
+
+        ["20160503075053","http://leg.wa.gov/House/Committees/APP/Pages/followingcommon.js","404","1020"],
+
+        ["20160503075046","http://leg.wa.gov/House/Committees/APP/Pages/initstrings.js","404","1015"],
+
+        ["20140929205649","http://www.leg.wa.gov/House/Committees/APP/Pages/K12Finance.aspx","200","7494"],
+
+        ["20130222051948","http://www.leg.wa.gov:80/House/Committees/APP/Pages/MembersStaff.aspx","200","9527"],
+
+        ["20240914073513","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspx?eType=EmailBlastContent&eId=a825dedf-f38c-441a-85d6-4e6358f43b58","200","14315"],
+
+        ["20230602005806","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspx?eType=EmailBlastContent&eId=ee2e86fe-1487-47ea-b652-9ec3e18c81ec","200","14088"],
+
+        ["20220125160232","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspx?fbclid=IwAR1I58Hdznq8VRheeFnB7439z_lE4vHmyzchudiraliDMwzA5ZdmX1kB9L0","200","13090"],
+
+        ["20260425025324","http://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspx?fbclid=IwAR3ynpUxeqrAOoRFnI90OU4erfuLia28Cz2gkfqCiwHkAWGpA5azTpX6","302","470"],
+
+        ["20191207072359","http://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspx?fbclid=IwAR3ynpUxeqrAOoRFnI90OU4erfuLia28Cz2gkfqCiwHkAWGpA5azTpX6BRM","200","15072"],
+
+        ["20250418024332","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspx%5Cn","404","423"],
+
+        ["20240727174334","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources","301","343"],
+
+        ["20240727123032","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)","404","911"],
+
+        ["20240727071753","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20","301","462"],
+
+        ["20240727071013","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20","301","461"],
+
+        ["20240727205907","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding","404","1155"],
+
+        ["20240727113641","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20","301","624"],
+
+        ["20240727120622","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and","404","1375"],
+
+        ["20240727100932","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20","301","769"],
+
+        ["20240729082520","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered","200","4482"],
+
+        ["20240727122031","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20","301","916"],
+
+        ["20240727111153","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of","200","4632"],
+
+        ["20240727110208","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20","301","1045"],
+
+        ["20240727091100","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.","200","4657"],
+
+        ["20240727081650","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20","301","1102"],
+
+        ["20240727080308","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20","301","1103"],
+
+        ["20240728185237","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather","200","4787"],
+
+        ["20240727093416","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20","301","1258"],
+
+        ["20240727101326","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax","200","4934"],
+
+        ["20240727073755","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20","301","1409"],
+
+        ["20240727160237","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.","200","4941"],
+
+        ["20240727064300","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20","301","1421"],
+
+        ["20240727160135","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20","301","1405"],
+
+        ["20240727110808","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget","200","5065"],
+
+        ["20240727081019","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20","301","1546"],
+
+        ["20240729082417","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater","200","5198"],
+
+        ["20240727084529","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20","301","1670"],
+
+        ["20240727103444","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.","200","5285"],
+
+        ["20240727065148","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20","301","1761"],
+
+        ["20240728063509","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20","301","1764"],
+
+        ["20240727234701","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20It%20is%20also%20important%20to%20remember%20that%20the%20next%20Economic%20Forecast%20for%20the%20state%20is%20due%20out%20March%2020,%20so%20we%20will%20%20not%20likely%20hear","200","5404"],
+
+        ["20240727091052","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20It%20is%20also%20important%20to%20remember%20that%20the%20next%20Economic%20Forecast%20for%20the%20state%20is%20due%20out%20March%2020,%20so%20we%20will%20%20not%20likely%20hear%20","301","1880"],
+
+        ["20240727194826","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20It%20is%20also%20important%20to%20remember%20that%20the%20next%20Economic%20Forecast%20for%20the%20state%20is%20due%20out%20March%2020,%20so%20we%20will%20%20not%20likely%20hear%20anything%20about%20budgets%20before%20then.%20%20This%20year%20the%20Senate%20traditionally%20takes%20the%20lead%20in%20making%20their%20budget%20public%20first.%20%20We%20will","200","5513"],
+
+        ["20240727192206","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20It%20is%20also%20important%20to%20remember%20that%20the%20next%20Economic%20Forecast%20for%20the%20state%20is%20due%20out%20March%2020,%20so%20we%20will%20%20not%20likely%20hear%20anything%20about%20budgets%20before%20then.%20%20This%20year%20the%20Senate%20traditionally%20takes%20the%20lead%20in%20making%20their%20budget%20public%20first.%20%20We%20will%20","301","2001"],
+
+        ["20240727172826","https://leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20It%20is%20also%20important%20to%20remember%20that%20the%20next%20Economic%20Forecast%20for%20the%20state%20is%20due%20out%20March%2020,%20so%20we%20will%20%20not%20likely%20hear%20anything%20about%20budgets%20before%20then.%20%20This%20year%20the%20Senate%20traditionally%20takes%20the%20lead%20in%20making%20their%20budget%20public%20first.%20%20We%20will%20keep%20you%20posted.","200","5542"],
+
+        ["20240727125437","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20It%20is%20also%20important%20to%20remember%20that%20the%20next%20Economic%20Forecast%20for%20the%20state%20is%20due%20out%20March%2020,%20so%20we%20will%20%20not%20likely%20hear%20anything%20about%20budgets%20before%20then.%20%20This%20year%20the%20Senate%20traditionally%20takes%20the%20lead%20in%20making%20their%20budget%20public%20first.%20%20We%20will%20keep%20you%20posted.%20","301","2026"],
+
+        ["20240727112154","http://www.leg.wa.gov/House/Committees/APP/Pages/MembersStaff.aspxresources%20(cell%20phone/computer)%20on%20your%20own%20time%20early%20this%20coming%20week.)%20%20SHB%201692%20was%20passed%20out%20of%20committee%20and%20is%20now%20in%20Appropriations.%20%20The%20Washington%20ACTE%20is%20in%20support%20of%20this%20bill%20and%20the%20funding%20it%20will%20bring%20to%20schools.%20%20BUT,%20this%20week%20many%20people%20have%20been%20down%20here%20with%20the%20Washington%20ACTE%20Legislative%20CTE%20Showcase%20and%20working%20the%20hill%20sharing%20our%20concern%20that%20section%207(2)(d)%20in%20SHB%201692%20will%20limit%20the%20ability%20for%20students%20to%20access%20CTE%20programs%20offered%20both%20at%20the%20local%20high%20schools%20and%20skills%20centers.%20%20It%20is%20important%20to%20understand%20that%20the%20SBE%E2%80%99s%20graduation%20proposal%20is%20the%20only%20part%20of%20this%20section%20that%20we%20do%20not%20want%20to%20happen.%20%20Finally,%20the%20Washington%20State%20Supreme%20Court%20ruled%20Initiative%201053%E2%80%94the%20two%E2%80%90thirds%20majority%20vote%20initiative%E2%80%94unconstitutional.%20%20Rather%20than%20a%20simple%20majority,%20Tim%20Eyman%E2%80%99s%20I%E2%80%901053%20requires%20a%20supermajority%20two%E2%80%90thirds%20vote%20from%20legislators%20to%20raise%20revenues%20or%20clo%20se%20tax%20loopholes.%20%20Under%20the%20McCleary%20ruling%20in%20early%202012,%20the%20state%20must%20provide%20a%20significant%20down%20payment%20in%20addition%20to%20meeting%20the%20budget%20shortfall%20for%20this%20biennium%20to%20fulfill%20its%20duty%20in%20amply%20funding%20public%20education.%20%20The%20I%E2%80%901053%20ruling%20will%20provide%20the%20legislature%20a%20greater%20ability%20to%20meet%20its%20financial%20obligation%20to%20McCleary,%20so%20all%20students%20in%20Washington%20State%20have%20an%20opportunity%20to%20succeed.%20%20It%20is%20also%20important%20to%20remember%20that%20the%20next%20Economic%20Forecast%20for%20the%20state%20is%20due%20out%20March%2020,%20so%20we%20will%20%20not%20likely%20hear%20anything%20about%20budgets%20before%20then.%20%20This%20year%20the%20Senate%20traditionally%20takes%20the%20lead%20in%20making%20their%20budget%20public%20first.%20%20We%20will%20keep%20you%20posted.%20%20","301","2027"],
+
+        ["20160503075047","http://leg.wa.gov/House/Committees/APP/Pages/mQuery.js","404","1008"],
+
+        ["20250314232520","https://www.leg.wa.gov/house/committees/app/Pages/PublicWebsite.Host.styles.css","404","732"],
+
+        ["20250404011834","https://www.leg.wa.gov/house/committees/app/Pages/PublicWebsite.Host.styles.css?v=04032025","404","734"],
+
+        ["20160503075100","http://leg.wa.gov/House/Committees/APP/Pages/quicklaunch.js","404","1015"],
+
+        ["20140929225847","http://www.leg.wa.gov/House/Committees/APP/Pages/Ratio2002.aspx","200","7411"],
+
+        ["20140929225702","http://www.leg.wa.gov/House/Committees/APP/Pages/Ratio2004.aspx","200","7367"],
+
+        ["20130722200357","http://www.leg.wa.gov/House/Committees/APP/Pages/Ratio2005.aspx","200","6994"],
+
+        ["20140929221652","http://www.leg.wa.gov/House/Committees/APP/Pages/Ratio2006.aspx","200","7357"],
+
+        ["20130722200618","http://www.leg.wa.gov/House/Committees/APP/Pages/Ratio2008.aspx","200","7011"],
+
+        ["20130222051953","http://www.leg.wa.gov:80/House/Committees/APP/Pages/Ratio2009.aspx","200","7167"],
+
+        ["20130221025944","http://www.leg.wa.gov:80/House/Committees/APP/Pages/Reports.aspx","200","7037"],
+
+        ["20201207165446","https://leg.wa.gov/House/Committees/APP/Pages/require.js","404","1050"],
+
+        ["20201207165449","https://leg.wa.gov/House/Committees/APP/Pages/sharedhovercard.js","404","1053"],
+
+        ["20201207165448","https://leg.wa.gov/House/Committees/APP/Pages/sharedhovercard.strings.js","404","1064"],
+
+        ["20160503075059","http://leg.wa.gov/House/Committees/APP/Pages/sharing.js","404","1010"],
+
+        ["20160503075045","http://leg.wa.gov/House/Committees/APP/Pages/SP.Core.js","404","1010"],
+
+        ["20160503075044","http://leg.wa.gov/House/Committees/APP/Pages/sp.init.js","404","1013"],
+
+        ["20160503075049","http://leg.wa.gov/House/Committees/APP/Pages/sp.js","404","1011"],
+
+        ["20160503075050","http://leg.wa.gov/House/Committees/APP/Pages/sp.ribbon.js","404","1017"],
+
+        ["20160503075044","http://leg.wa.gov/House/Committees/APP/Pages/sp.runtime.js","404","1014"],
+
+        ["20160503075055","http://leg.wa.gov/House/Committees/APP/Pages/sp.ui.dialog.js","404","1013"],
+
+        ["20160503075052","http://leg.wa.gov/House/Committees/APP/Pages/sp.ui.mysitecommon.js","404","1020"],
+
+        ["20160503075047","http://leg.wa.gov/House/Committees/APP/Pages/strings.js","404","1006"],
+
+        ["20160503075053","http://leg.wa.gov/House/Committees/APP/Pages/suitelinks.js","404","1018"],
+
+        ["20150402054139","http://leg.wa.gov:80/House/Committees/APP/Pages/u002f_layoutsu002f15u002fScriptResx.ashx?culture=enu00252Dusu0026name=ProfileBrowserScriptResu0026rev=J5HzNnBu00252FO1Idu00252FGI18rpRcwu00253Du00253D","200","10681"],
+
+        ["20150308114315","http://leg.wa.gov:80/House/Committees/APP/Pages/u002f_layoutsu002f15u002fScriptResx.ashx?culture=enu00252Dusu0026name=SPu00252EResu0026rev=yNku00252FhRzgBn40LJVPu00252BqfgdQu00253Du00253D","200","10678"],
+
+        ["20130225042654","http://www.leg.wa.gov:80/house/committees/app/Pages/u002fAgendas.aspx","404","601"],
+
+        ["20130807064642","http://www.leg.wa.gov:80/house/committees/app/Pages/u002fdefault.aspx","404","601"],
+
+        ["20160215094407","http://leg.wa.gov:80/House/Committees/APP/Pages/u002fHouseu002fCommitteesu002fAPPu002fPagesu002fArchivedReports.aspx","404","664"],
+
+        ["20150225175054","http://leg.wa.gov:80/House/Committees/APP/Pages/u002fHouseu002fCommitteesu002fAPPu002fPagesu002fdefault.aspx","404","658"],
+
+        ["20151027065223","http://leg.wa.gov:80/House/Committees/APP/Pages/u002fHouseu002fCommitteesu002fAPPu002fPagesu002fMembersStaff.aspx","404","660"],
+
+        ["20180409150808","http://leg.wa.gov:80/House/Committees/APP/Pages/u002fHouseu002fCommitteesu002fAPPu002fPagesu002fReports.aspx","404","654"],
+
+        ["20150119210756","http://leg.wa.gov:80/House/Committees/APP/Pages/u002fScriptResx.ashx?culture=en","200","10393"],
+
+        ["20130116071139","http://www.leg.wa.gov/house/committees/APP/PublishingImages/banner.jpg","200","21904"],
+
+        ["20051025115049","http://www1.leg.wa.gov:80/House/Committees/APP/reports.htm","200","3348"],
+
+        ["20051025105107","http://www1.leg.wa.gov:80/House/Committees/APP/staff.htm","200","3695"],
+
+        ["20070113030756","http://www1.leg.wa.gov:80/House/Committees/APPE","200","4867"],
+
+        ["20080116105020","http://www.leg.wa.gov:80/house/committees/appe/agendas/","200","6179"],
+
+        ["20070205191244","http://www1.leg.wa.gov:80/House/Committees/APPE/Agendas.htm","200","4206"],
+
+        ["20090511024334","http://www1.leg.wa.gov/House/Committees/APPE/archivedreports.htm","200","5011"],
+
+        ["20070205191254","http://www1.leg.wa.gov:80/House/Committees/APPE/Members.htm","200","3833"],
+
+        ["20090510020217","http://www1.leg.wa.gov/house/committees/appe/membersandstaff","200","2479"],
+
+        ["20090510020142","http://www1.leg.wa.gov/House/Committees/APPE/MembersStaff.htm","200","5181"],
+
+        ["20250314232516","https://www.leg.wa.gov/house/committees/appe/Pages/_content/PublicWebsite.Shared.Components/images/logo.svg","404","746"],
+
+        ["20250314232516","https://www.leg.wa.gov/house/committees/appe/Pages/_content/PublicWebsite.Shared.Components/js/navigation.js","404","747"],
+
+        ["20250404011818","https://www.leg.wa.gov/house/committees/appe/Pages/_content/PublicWebsite.Shared.Components/js/navigation.js?v=04032025","404","758"],
+
+        ["20250314232517","https://www.leg.wa.gov/house/committees/appe/Pages/_content/PublicWebsite.Shared.Components/styles/pw-global.css","404","751"],
+
+        ["20250404011819","https://www.leg.wa.gov/house/committees/appe/Pages/_content/PublicWebsite.Shared.Components/styles/pw-global.css?v=04032025","404","759"],
+
+        ["20090926100758","http://www.leg.wa.gov/house/committees/APPE/Pages/Agendas.aspx","200","6799"],
+
+        ["20231225033904","https://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=15193","301","356"],
+
+        ["20091204043629","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=15197","200","8332"],
+
+        ["20100114010635","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=15291","200","8233"],
+
+        ["20100121015359","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=15366","200","8194"],
+
+        ["20100218003334","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=15710","200","7920"],
+
+        ["20100224222201","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=15816","200","7944"],
+
+        ["20160513051014","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=18191","301","523"],
+
+        ["20140621060411","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=18796","200","9641"],
+
+        ["20140214162724","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=19909","200","8565"],
+
+        ["20160513053746","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=20296","301","524"],
+
+        ["20260422231139","http://www.leg.wa.gov/house/committees/appe/Pages/Agendas.aspx?aid=20343","302","417"],
+
+        ["20090927043833","http://www.leg.wa.gov/House/Committees/APPE/Pages/ArchivedReports.aspx","200","6760"],
+
+        ["20250314232516","https://www.leg.wa.gov/house/committees/appe/Pages/custom.css","404","712"],
+
+        ["20250404011818","https://www.leg.wa.gov/house/committees/appe/Pages/custom.css?v=04032025","404","723"],
+
+        ["20090924051527","http://www1.leg.wa.gov/house/committees/appe/Pages/default.aspx","302","537"],
+
+        ["20091005105557","http://www.leg.wa.gov/house/committees/APPE/Pages/default.aspxhttp://www.leg.wa.gov/House/Committees/APPE/","400","442"],
+
+        ["20090927043725","http://www.leg.wa.gov/house/committees/appe/Pages/google-analytics.com/ga.js","404","779"],
+
+        ["20090930023004","http://www.leg.wa.gov/house/committees/appe/Pages/membersandstaff","404","773"],
+
+        ["20090927043715","http://www.leg.wa.gov/House/Committees/APPE/Pages/MembersStaff.aspx","200","8127"],
+
+        ["20250314232517","https://www.leg.wa.gov/house/committees/appe/Pages/PublicWebsite.Host.styles.css","404","728"],
+
+        ["20250404011818","https://www.leg.wa.gov/house/committees/appe/Pages/PublicWebsite.Host.styles.css?v=04032025","404","740"],
+
+        ["20090927043804","http://www.leg.wa.gov/House/Committees/APPE/Pages/Reports.aspx","200","6859"],
+
+        ["20090927043847","http://www.leg.wa.gov/house/committees/appe/PublishingImages/banner.jpg","200","24032"],
+
+        ["20070205191305","http://www1.leg.wa.gov:80/House/Committees/APPE/Reports.htm","200","4013"],
+
+        ["20070205185758","http://www1.leg.wa.gov:80/House/Committees/APPE/staff.htm","200","4603"],
+
+        ["20070112173306","http://www1.leg.wa.gov:80/House/Committees/APPG","200","4942"],
+
+        ["20080116105025","http://www.leg.wa.gov:80/house/committees/appg/agendas/","200","6684"],
+
+        ["20070207025011","http://www1.leg.wa.gov:80/House/Committees/APPG/Agendas.htm","200","4482"],
+
+        ["20090406200700","http://www1.leg.wa.gov:80/House/Committees/APPG/ArchivedReports.htm","200","4746"],
+
+        ["20070207025021","http://www1.leg.wa.gov:80/House/Committees/APPG/Members.htm","200","3826"],
+
+        ["20090406200705","http://www1.leg.wa.gov:80/House/Committees/APPG/MembersStaff.htm","200","5129"],
+
+        ["20260604092809","https://leg.wa.gov/House/Committees/APPG/Pages","200","6613"],
+
+        ["20090926101930","http://www.leg.wa.gov/house/committees/APPG/Pages/Agendas.aspx","200","6814"],
+
+        ["20091126042848","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=15191","200","8539"],
+
+        ["20091204211136","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=15199","200","7932"],
+
+        ["20100114011657","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=15292","200","8635"],
+
+        ["20100218003532","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=15709","200","7860"],
+
+        ["20100224221439","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=15815","200","7938"],
+
+        ["20250829204927","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=15821","302","414"],
+
+        ["20160513051304","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=18190","301","521"],
+
+        ["20130131071518","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=18277","200","8602"],
+
+        ["20140214162553","http://www.leg.wa.gov/house/committees/appg/Pages/Agendas.aspx?aid=19910","200","8496"],
+
+        ["20090927044050","http://www.leg.wa.gov/House/Committees/APPG/Pages/ArchivedReports.aspx","200","6925"],
+
+        ["20090924051707","http://www1.leg.wa.gov/house/committees/appg/Pages/default.aspx","302","537"],
+
+        ["20090927044109","http://www.leg.wa.gov/house/committees/appg/Pages/google-analytics.com/ga.js","404","781"],
+
+        ["20090927044100","http://www.leg.wa.gov/House/Committees/APPG/Pages/MembersStaff.aspx","200","8331"],
+
+        ["20090927044032","http://www.leg.wa.gov/House/Committees/APPG/Pages/Reports.aspx","200","6737"],
+
+        ["20110318122901","http://www.leg.wa.gov:80/house/committees/APPG/Pages/u002fdefault.aspx","404","599"],
+
+        ["20110318141937","http://www.leg.wa.gov:80/House/Committees/APPG/Pages/u002fMembersStaff.aspx","404","606"],
+
+        ["20090927044126","http://www.leg.wa.gov/house/committees/appg/PublishingImages/banner.jpg","200","26256"],
+
+        ["20070207025032","http://www1.leg.wa.gov:80/House/Committees/APPG/Reports.htm","200","4734"],
+
+        ["20070207022840","http://www1.leg.wa.gov:80/House/Committees/APPG/staff.htm","200","4668"],
+
+        ["20080710133847","http://www1.leg.wa.gov:80/House/Committees/APPH","200","4899"],
+
+        ["20090218140145","http://leg.wa.gov:80/house/committees/apph/agendas/","200","6139"],
+
+        ["20090204094131","http://leg.wa.gov:80/House/Committees/APPH/Agendas.htm","200","4890"],
+
+        ["20090204094134","http://leg.wa.gov:80/House/Committees/APPH/ArchivedReports.htm","200","4737"],
+
+        ["20090204094151","http://leg.wa.gov:80/House/Committees/APPH/MembersStaff.htm","200","5103"],
+
+        ["20090926101830","http://www.leg.wa.gov/house/committees/APPH/Pages/Agendas.aspx","200","6960"],
+
+        ["20231224011122","https://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=15124","301","362"],
+
+        ["20091112011234","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=15187","200","8902"],
+
+        ["20091204045441","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=15196","200","8478"],
+
+        ["20100114011926","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=15290","200","8469"],
+
+        ["20100224224244","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=15817","200","8005"],
+
+        ["20250830114447","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=15823","302","421"],
+
+        ["20160513050948","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=18193","301","519"],
+
+        ["20130131071559","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=18276","200","8318"],
+
+        ["20140214174712","http://www.leg.wa.gov/house/committees/apph/Pages/Agendas.aspx?aid=19908","200","7620"],
+
+        ["20090927053956","http://www.leg.wa.gov/House/Committees/APPH/Pages/ArchivedReports.aspx","200","6995"],
+
+        ["20090924054231","http://www1.leg.wa.gov/house/committees/apph/Pages/default.aspx","302","539"],
+
+        ["20090927054036","http://www.leg.wa.gov/house/committees/apph/Pages/google-analytics.com/ga.js","404","777"],
+
+        ["20090927054007","http://www.leg.wa.gov/House/Committees/APPH/Pages/MembersStaff.aspx","200","8448"],
+
+        ["20090927053950","http://www.leg.wa.gov/House/Committees/APPH/Pages/Reports.aspx","200","6807"],
+
+        ["20100416092535","http://www.leg.wa.gov:80/House/Committees/APPH/Pages/u002fdefault.aspx","404","601"],
+
+        ["20121231213112","http://www.leg.wa.gov:80/House/Committees/APPH/Pages/u002fMembersStaff.aspx","404","604"],
+
+        ["20121231213437","http://www.leg.wa.gov:80/House/Committees/APPH/Pages/u002fReports.aspx","404","602"],
+
+        ["20090927054025","http://www.leg.wa.gov/house/committees/apph/PublishingImages/banner.jpg","200","27725"],
+
+        ["20090204094157","http://leg.wa.gov:80/House/Committees/APPH/Reports.htm","200","4655"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '86599'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:00:27 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.066135, exclusion.robots.policy;dur=0.056770, esindex;dur=0.007264
+      - TR;dur=0,Tw;dur=4762,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app207-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '19722'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,88 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,mimetype&collapse=urlkey&url=housedemocrats.wa.gov/wp-content/uploads/&matchType=prefix&filter=mimetype:application/pdf&limit=5000
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","mimetype"],
+
+        ["20170130231230","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/03/2011_BudgetBrief_HealthCare.pdf","200","application/pdf"],
+
+        ["20170130231255","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/03/2011_BudgetBrief_K12Education.pdf","200","application/pdf"],
+
+        ["20170130231335","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/04/2011-13-HouseOpBudgetProposal.pdf","200","application/pdf"],
+
+        ["20161229112631","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/04/2011-13_NTIB.pdf","200","application/pdf"],
+
+        ["20170130231238","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/04/2011_BudgetRollout_OnePager.pdf","200","application/pdf"],
+
+        ["20231226172546","https://www.housedemocrats.wa.gov/wp-content/uploads/2011/04/HB2053feedetail.pdf","200","application/pdf"],
+
+        ["20170130231125","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/04/HB2053projectsummary.pdf","200","application/pdf"],
+
+        ["20161227133952","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/05/USGS-coaltarsealantfactsheet-feb-2011.pdf","200","application/pdf"],
+
+        ["20170130231150","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/05/WSDOT_Coal_tar_letter.pdf","200","application/pdf"],
+
+        ["20161227133926","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/06/ProbstConstituent-Resources.pdf","200","application/pdf"],
+
+        ["20170130231100","http://www.housedemocrats.wa.gov/wp-content/uploads/2011/09/BudgetBrief.pdf","200","application/pdf"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '1528'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:08:53 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.149617, exclusion.robots.policy;dur=0.135317, esindex;dur=0.009194
+      - TR;dur=0,Tw;dur=3863,Tc;dur=0
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app235-dc6
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '30015'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

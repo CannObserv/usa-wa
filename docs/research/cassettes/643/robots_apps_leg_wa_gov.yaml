@@ -1,0 +1,42 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - apps.leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://apps.leg.wa.gov/robots.txt
+  response:
+    body:
+      string: "\uFEFFUser-agent: *\r\nDisallow: /"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '29'
+      content-type:
+      - text/plain
+      date:
+      - Tue, 01 Dec 2026 00:54:15 GMT
+      etag:
+      - '"7ccda9bd215cdd1:0:dtagent10349261020121938r6rm"'
+      last-modified:
+      - Wed, 14 Oct 2026 21:19:46 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="e8dfa432a2c837e644c8967a967b76ce", dtSInfo;desc="0", dtRpid;desc="-381823250"
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

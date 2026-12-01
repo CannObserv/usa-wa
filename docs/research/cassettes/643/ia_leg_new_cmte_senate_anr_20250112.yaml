@@ -1,0 +1,667 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/web/20250112221045id_/https://leg.wa.gov/about-the-legislature/committees/senate/anr/
+  response:
+    body:
+      string: "<!DOCTYPE html>\r\n<html lang=\"en\"><head><script type=\"text/javascript\"
+        src=\"/ruxitagentjs_ICA7NVfqrux_10303241106123517.js\" data-dtconfig=\"rid=RID_308268030|rpid=448328724|domain=wa.gov|reportUrl=/rb_bf18608ouf|app=c476aa9fa5be6117|cuc=34ku8urp|mel=100000|featureHash=ICA7NVfqrux|dpvc=1|lastModification=1732120378816|srsr=10000|tp=500,50,0|rdnt=1|uxrgce=1|agentUri=/ruxitagentjs_ICA7NVfqrux_10303241106123517.js\"></script><script
+        async src=\"https://www.googletagmanager.com/gtag/js?id=G-VSVGTQ2WB2\"></script>\r\n
+        \       <script>\r\n            window.dataLayer = window.dataLayer || [];\r\n
+        \       function gtag() { dataLayer.push(arguments); }\r\n        gtag('js',
+        new Date());\r\n\r\n        gtag('config', 'G-VSVGTQ2WB2');\r\n        </script><script
+        async src=\"https://siteimproveanalytics.com/js/siteanalyze_7013.js\"></script><meta
+        charset=\"utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width,
+        initial-scale=1.0\">\r\n    <base href=\"/\">\r\n    <link rel=\"stylesheet\"
+        href=\"/lib/font-awesome/css/all.min.css\">\r\n    <link rel=\"preconnect\"
+        href=\"https://fonts.googleapis.com\">\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\"
+        crossorigin>\r\n    <link href=\"https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap\"
+        rel=\"stylesheet\">\r\n    <link rel=\"stylesheet\" href=\"custom.css\">\r\n
+        \   <link href=\"PublicWebsite.Host.styles.css\" rel=\"stylesheet\">\r\n    <script
+        src=\"/lib/bootstrap/bootstrap.min.js\"></script>\r\n    <script src=\"/site.min.js\"></script>\r\n\r\n
+        \   <script src=\"https://www.google.com/recaptcha/enterprise.js\"></script>\r\n
+        \   \r\n    <title>Senate Agriculture &amp; Natural Resources Committee</title></head>\r\n\r\n<body><div
+        id=\"mainlayoutContainer\">\r\n\r\n    <div class=\"visually-hidden\"><a href=\"#content\">Skip
+        to main content</a></div>\r\n    <div role=\"banner\" class=\"site-notification-container
+        yellow\"><div class=\"site-notification\"><p>We want to hear from you: Let
+        us know what you think of our new website. <a rel=\"noopener\" href=\"https://survey.alchemer.com/s3/8103008/New-Legislature-Website-Feedback-Survey\"
+        target=\"_blank\">Share your feedback</a> and help us keep improving.&nbsp;</p></div></div>\r\n
+        \   <div class=\"block-green-dark-gradient\"><header><div id=\"menu-open\"><button
+        onclick=\"Navigation.openMenu();\"><i class=\"fa-solid fa-bars\"></i> <span>Menu</span></button></div>\r\n
+        \       <div class=\"row g-0\"><div class=\"col-4\"><a href=\"/\"><img src=\"/images/logo.svg\"
+        class=\"page-logo\" alt=\"Washington State Legislature Home\" id=\"logo\"></a></div>\r\n
+        \           <div class=\"col-8\"><div id=\"siteSearch\" class=\"float-end\"><div
+        class=\"input-group\"><label class=\"visually-hidden\" for=\"headerSearchTerm\">Website
+        Search Term</label>\r\n                        <input type=\"text\" id=\"headerSearchTerm\"
+        class=\"input-text search-term\" placeholder=\"&#xF002;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\">\r\n
+        \                       <button onclick=\"Search.searchHeader();\">Search
+        <i class=\"fa-solid fa-arrow-right\"></i></button></div></div>\r\n                <div
+        id=\"googleOptions\" class=\"float-end\"><div id=\"googleTranslate\"></div></div></div></div></header></div>\r\n\r\n<script
+        type=\"text/javascript\" src=\"//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit\"></script>\r\n
+        \   <div class=\"block-dark-green\"><nav><div id=\"menu-close\"><div>\r\n
+        \               Menu\r\n            </div>\r\n            <div><button onclick=\"Navigation.closeMenu();\"><i
+        class=\"fa-solid fa-xmark\"></i>\r\n                    <span>Menu</span></button></div></div>\r\n\r\n
+        \       <div id=\"menu-tools\"><div id=\"nav-google-container\"></div>\r\n
+        \           <div id=\"site-search\"><div class=\"input-group\"><label for=\"nav-searchterm\">Website
+        Search Term</label>\r\n                    <input type=\"text\" id=\"nav-searchterm\"
+        placeholder=\"&#xF002;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\">\r\n                    <button
+        onclick=\"Navigation.transferToSearchApp()\">Search <i class=\"fa-solid fa-arrow-right\"></i></button></div></div></div>\r\n\r\n
+        \       <ul class=\"level1\"><li><span class=\"desktop-link \"><a href=\"/bills-meetings-and-session/\"
+        class=\"dropdown-item\">Bills, meetings, and session</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Bills, meetings, and session&#x27; sub-menu\"
+        aria-controls=\"level1-menu-0\" id=\"level1-button-0\"><i class=\"fa-solid
+        fa-chevron-down\"></i></button></span>\r\n                            <span
+        class=\"mobile-link\"><a href=\"/bills-meetings-and-session/\">Bills, meetings,
+        and session</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or close &#x27;Bills,
+        meetings, and session&#x27; sub-menu\" aria-expanded=\"false\" aria-controls=\"level1-menu-0\"
+        id=\"level1-button-0\"><i class=\"fa-solid fa-chevron-down\"></i></button></span><ul
+        class=\"level2  \" id=\"level1-menu-0\" role=\"region\" aria-labelledby=\"level1-button-0\"><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/bills-meetings-and-session/bills/\"
+        target=\"_self\">Bills</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Bills&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-0\" id=\"level2-button-0\"><i class=\"fa-solid
+        fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-0\"
+        role=\"region\" aria-labelledby=\"level2-button-0\"><li><a href=\"/bills-meetings-and-session/bills/how-to-track-a-bill/\"
+        target=\"_self\" class=\"dropdown-item\">How to track a bill</a></li><li><a
+        href=\"/bills-meetings-and-session/bills/how-to-comment-on-a-bill/\" target=\"_self\"
+        class=\"dropdown-item\">How to comment on a bill</a></li><li><a href=\"/bills-meetings-and-session/bills/help-with-bills/\"
+        target=\"_self\" class=\"dropdown-item\">Help with bills</a></li><li><a href=\"/bills-meetings-and-session/bills/data-and-statistics/\"
+        target=\"_self\" class=\"dropdown-item\">Data and statistics</a></li><li><a
+        href=\"https://app.leg.wa.gov/billinfo/prefiled.aspx?year=2025\" target=\"_self\"
+        class=\"dropdown-item\">Prefiled bills for 2025</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"https://app.leg.wa.gov/committeeschedules/\"
+        target=\"_self\">Meeting schedules</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/bills-meetings-and-session/session/\"
+        target=\"_self\">Session</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Session&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-1\" id=\"level2-button-1\"><i class=\"fa-solid
+        fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-1\"
+        role=\"region\" aria-labelledby=\"level2-button-1\"><li><a href=\"/bills-meetings-and-session/session/how-to-testify-at-a-committee-meeting/\"
+        target=\"_self\" class=\"dropdown-item\">How to testify at a committee meeting</a></li><li><a
+        href=\"/bills-meetings-and-session/session/session-documents/\" target=\"_self\"
+        class=\"dropdown-item\">Session documents</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"https://app.leg.wa.gov/billinfo/initiatives.aspx\"
+        target=\"_self\">Initiatives and referenda</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li></ul></li><li><span class=\"desktop-link
+        \"><a href=\"/state-laws-and-rules/\" class=\"dropdown-item\">State laws and
+        rules</a>\r\n                                <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-expanded=\"false\" aria-label=\"Open or close &#x27;State laws and rules&#x27;
+        sub-menu\" aria-controls=\"level1-menu-1\" id=\"level1-button-1\"><i class=\"fa-solid
+        fa-chevron-down\"></i></button></span>\r\n                            <span
+        class=\"mobile-link\"><a href=\"/state-laws-and-rules/\">State laws and rules</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;State laws and rules&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-1\" id=\"level1-button-1\"><i class=\"fa-solid
+        fa-chevron-down\"></i></button></span><ul class=\"level2  \" id=\"level1-menu-1\"
+        role=\"region\" aria-labelledby=\"level1-button-1\"><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/state-laws-and-rules/washington-state-constitution/\"
+        target=\"_self\">Washington State Constitution</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/state-laws-and-rules/state-laws-rcw/\"
+        target=\"_self\">State laws (RCW)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State laws (RCW)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-2\" id=\"level2-button-2\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-2\"
+        role=\"region\" aria-labelledby=\"level2-button-2\"><li><a href=\"/state-laws-and-rules/state-laws-rcw/session-laws/\"
+        target=\"_self\" class=\"dropdown-item\">Session laws</a></li><li><a href=\"/state-laws-and-rules/state-laws-rcw/past-versions-of-state-laws/\"
+        target=\"_self\" class=\"dropdown-item\">Past versions of state laws</a></li><li><a
+        href=\"/state-laws-and-rules/state-laws-rcw/help-with-state-laws/\" target=\"_self\"
+        class=\"dropdown-item\">Help with state laws</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/state-laws-and-rules/state-rules-wac/\"
+        target=\"_self\">State rules (WAC)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State rules (WAC)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-3\" id=\"level2-button-3\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-3\"
+        role=\"region\" aria-labelledby=\"level2-button-3\"><li><a href=\"/state-laws-and-rules/state-rules-wac/past-versions-of-state-rules/\"
+        target=\"_self\" class=\"dropdown-item\">Past versions of state rules</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/state-laws-and-rules/washington-state-register/\"
+        target=\"_self\">Washington State Register</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Washington State Register&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-4\" id=\"level2-button-4\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-4\"
+        role=\"region\" aria-labelledby=\"level2-button-4\"><li><a href=\"/state-laws-and-rules/washington-state-register/rule-making-help/\"
+        target=\"_self\" class=\"dropdown-item\">Rule-making help</a></li><li><a href=\"/state-laws-and-rules/washington-state-register/rule-making-activity/\"
+        target=\"_self\" class=\"dropdown-item\">Rule-making activity</a></li></ul></div></div></li></ul></li><li><span
+        class=\"desktop-link \"><a href=\"/learn-and-participate/\" class=\"dropdown-item\">Learn
+        and participate</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\" aria-label=\"Open
+        or close &#x27;Learn and participate&#x27; sub-menu\" aria-controls=\"level1-menu-2\"
+        id=\"level1-button-2\"><i class=\"fa-solid fa-chevron-down\"></i></button></span>\r\n
+        \                           <span class=\"mobile-link\"><a href=\"/learn-and-participate/\">Learn
+        and participate</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or close &#x27;Learn
+        and participate&#x27; sub-menu\" aria-expanded=\"false\" aria-controls=\"level1-menu-2\"
+        id=\"level1-button-2\"><i class=\"fa-solid fa-chevron-down\"></i></button></span><ul
+        class=\"level2  \" id=\"level1-menu-2\" role=\"region\" aria-labelledby=\"level1-button-2\"><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/learn-and-participate/civic-education-programs/\"
+        target=\"_self\">Civic education programs</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Civic education programs&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-5\" id=\"level2-button-5\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-5\"
+        role=\"region\" aria-labelledby=\"level2-button-5\"><li><a href=\"/learn-and-participate/civic-education-programs/page-program/\"
+        target=\"_self\" class=\"dropdown-item\">Page Program</a></li><li><a href=\"/learn-and-participate/civic-education-programs/internship-program/\"
+        target=\"_self\" class=\"dropdown-item\">Internship Program</a></li><li><a
+        href=\"/learn-and-participate/civic-education-programs/legislative-scholar-program/\"
+        target=\"_self\" class=\"dropdown-item\">Legislative Scholar Program</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/learn-and-participate/how-a-bill-becomes-a-law/\"
+        target=\"_self\">How a bill becomes a law</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/learn-and-participate/how-to-participate-in-the-lawmaking-process/\"
+        target=\"_self\">How to participate in the lawmaking process</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/learn-and-participate/educational-resources/\"
+        target=\"_self\">Educational resources</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Educational resources&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-6\" id=\"level2-button-6\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-6\"
+        role=\"region\" aria-labelledby=\"level2-button-6\"><li><a href=\"/learn-and-participate/educational-resources/classroom-and-learning-materials/\"
+        target=\"_self\" class=\"dropdown-item\">Classroom and learning materials</a></li><li></li><li><a
+        href=\"/learn-and-participate/educational-resources/legislative-documents-in-alphabetical-order/\"
+        target=\"_self\" class=\"dropdown-item\">Legislative documents in alphabetical
+        order</a></li><li><a href=\"/learn-and-participate/educational-resources/pension-education/\"
+        target=\"_self\" class=\"dropdown-item\">Pension education</a></li><li><a
+        href=\"/learn-and-participate/educational-resources/state-symbols/\" target=\"_self\"
+        class=\"dropdown-item\">State symbols</a></li><li><a href=\"/learn-and-participate/educational-resources/civics-organizations/\"
+        target=\"_self\" class=\"dropdown-item\">Civics organizations</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"https://fiscal.wa.gov/\"
+        target=\"_blank\">State budgets (fiscal.wa.gov)</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li></ul></li><li><span class=\"desktop-link
+        \"><a href=\"/legislators/\" class=\"dropdown-item\">Legislators</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Legislators&#x27; sub-menu\" aria-controls=\"level1-menu-3\"
+        id=\"level1-button-3\"><i class=\"fa-solid fa-chevron-down\"></i></button></span>\r\n
+        \                           <span class=\"mobile-link\"><a href=\"/legislators/\">Legislators</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;Legislators&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-3\" id=\"level1-button-3\"><i class=\"fa-solid
+        fa-chevron-down\"></i></button></span><ul class=\"level2  \" id=\"level1-menu-3\"
+        role=\"region\" aria-labelledby=\"level1-button-3\"><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"https://app.leg.wa.gov/districtfinder\"
+        target=\"_self\">District Finder</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/legislators/legislator-directories/\"
+        target=\"_self\">Legislator directories</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/legislators/how-to-send-a-message-to-a-legislator/\"
+        target=\"_self\">How to send a message to a legislator</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/legislators/house-and-senate-class-photos/\"
+        target=\"_self\">House and Senate class photos</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House and Senate class photos&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-7\" id=\"level2-button-7\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-7\"
+        role=\"region\" aria-labelledby=\"level2-button-7\"><li><a href=\"/legislators/house-and-senate-class-photos/house-class-photos/\"
+        target=\"_self\" class=\"dropdown-item\">House Class Photos</a></li><li><a
+        href=\"/legislators/house-and-senate-class-photos/senate-class-photos/\" target=\"_self\"
+        class=\"dropdown-item\">Senate Class Photos</a></li></ul></div></div></li></ul></li><li><span
+        class=\"desktop-link active\"><a href=\"/about-the-legislature/\" class=\"dropdown-item\">About
+        the Legislature</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\" aria-label=\"Open
+        or close &#x27;About the Legislature&#x27; sub-menu\" aria-controls=\"level1-menu-4\"
+        id=\"level1-button-4\"><i class=\"fa-solid fa-chevron-down\"></i></button></span>\r\n
+        \                           <span class=\"mobile-link\"><a href=\"/about-the-legislature/\">About
+        the Legislature</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or close &#x27;About
+        the Legislature&#x27; sub-menu\" aria-expanded=\"false\" aria-controls=\"level1-menu-4\"
+        id=\"level1-button-4\"><i class=\"fa-solid fa-chevron-down\"></i></button></span><ul
+        class=\"level2  active\" id=\"level1-menu-4\" role=\"region\" aria-labelledby=\"level1-button-4\"><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/about-the-legislature/house-of-representatives/\"
+        target=\"_self\">House of Representatives</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House of Representatives&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-8\" id=\"level2-button-8\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-8\"
+        role=\"region\" aria-labelledby=\"level2-button-8\"><li><a href=\"/about-the-legislature/house-of-representatives/house-administration/\"
+        target=\"_self\" class=\"dropdown-item\">House Administration</a></li><li><a
+        href=\"/about-the-legislature/house-of-representatives/office-of-program-research/\"
+        target=\"_self\" class=\"dropdown-item\">Office of Program Research</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/about-the-legislature/senate/\"
+        target=\"_self\">Senate</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Senate&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-9\" id=\"level2-button-9\"><i class=\"fa-solid
+        fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-9\"
+        role=\"region\" aria-labelledby=\"level2-button-9\"><li><a href=\"/about-the-legislature/senate/senate-committee-services/\"
+        target=\"_self\" class=\"dropdown-item\">Senate Committee Services</a></li><li><a
+        href=\"/about-the-legislature/senate/schedules/\" target=\"_self\" class=\"dropdown-item\">Schedules</a></li><li><a
+        href=\"/about-the-legislature/senate/leadership/\" target=\"_self\" class=\"dropdown-item\">Leadership</a></li><li><a
+        href=\"/about-the-legislature/senate/administration/\" target=\"_self\" class=\"dropdown-item\">Administration</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/about-the-legislature/committees/\"
+        target=\"_self\">Committees</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/about-the-legislature/legislative-information-center/\"
+        target=\"_self\">Legislative Information Center</a></span></div>\r\n                                                        <div
+        class=\"right-menu\"></div></div></li><li class=\"level2-item\"><div><div
+        class=\"left-menu\"><span><a href=\"/about-the-legislature/legislative-agencies/\"
+        target=\"_self\">Legislative agencies</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative agencies&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-10\" id=\"level2-button-10\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-10\"
+        role=\"region\" aria-labelledby=\"level2-button-10\"><li><a href=\"/about-the-legislature/legislative-agencies/jlarc/\"
+        target=\"_self\" class=\"dropdown-item\">Joint Legislative Audit and Review
+        Committee (JLARC)</a></li><li><a href=\"/about-the-legislature/legislative-agencies/jtc/\"
+        target=\"_self\" class=\"dropdown-item\">Joint Transportation Committee (JTC)</a></li><li><a
+        href=\"/about-the-legislature/legislative-agencies/leb/\" target=\"_self\"
+        class=\"dropdown-item\">Legislative Ethics Board (LEB)</a></li><li><a href=\"/about-the-legislature/legislative-agencies/leap/\"
+        target=\"_self\" class=\"dropdown-item\">Legislative Evaluation and Accountability
+        Program (LEAP) Committee</a></li><li><a href=\"/about-the-legislature/legislative-agencies/leg-tech/\"
+        target=\"_self\" class=\"dropdown-item\">Legislative Service Center (LEG-TECH)</a></li><li><a
+        href=\"https://lss.leg.wa.gov/\" target=\"_blank\" class=\"dropdown-item\">Legislative
+        Support Services (LSS)</a></li><li><a href=\"/about-the-legislature/legislative-agencies/cro/\"
+        target=\"_self\" class=\"dropdown-item\">Office of the Code Reviser (CRO)</a></li><li><a
+        href=\"/about-the-legislature/legislative-agencies/osllr/\" target=\"_self\"
+        class=\"dropdown-item\">Office of State Legislative Labor Relations (OSLLR)</a></li><li><a
+        href=\"/about-the-legislature/legislative-agencies/osa/\" target=\"_self\"
+        class=\"dropdown-item\">Office of the State Actuary (OSA)</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/about-the-legislature/legislative-procedures/\"
+        target=\"_self\">Legislative procedures</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative procedures&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-11\" id=\"level2-button-11\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-11\"
+        role=\"region\" aria-labelledby=\"level2-button-11\"><li><a href=\"/about-the-legislature/legislative-procedures/house-rules/\"
+        target=\"_self\" class=\"dropdown-item\">House rules</a></li><li><a href=\"/about-the-legislature/legislative-procedures/senate-rules/\"
+        target=\"_self\" class=\"dropdown-item\">Senate rules</a></li><li><a href=\"/about-the-legislature/legislative-procedures/joint-rules/\"
+        target=\"_self\" class=\"dropdown-item\">Joint rules</a></li><li><a href=\"/about-the-legislature/legislative-procedures/reeds-rules/\"
+        target=\"_self\" class=\"dropdown-item\">Reed&#x27;s Rules</a></li><li><a
+        href=\"/about-the-legislature/legislative-procedures/senate-emergency-rules/\"
+        target=\"_self\" class=\"dropdown-item\">Senate emergency rules</a></li><li><a
+        href=\"/about-the-legislature/senate/administration/senate-committee-room-rules/\"
+        target=\"_self\" class=\"dropdown-item\">Senate committee room rules</a></li><li><a
+        href=\"/about-the-legislature/legislative-procedures/code-revisers-office-procedures/\"
+        target=\"_self\" class=\"dropdown-item\">Code Reviser&#x27;s Office Procedures</a></li><li><a
+        href=\"/about-the-legislature/legislative-procedures/ethics-board-rules/\"
+        target=\"_self\" class=\"dropdown-item\">Ethics Board rules</a></li><li><a
+        href=\"/state-laws-and-rules/washington-state-constitution/\" target=\"_self\"
+        class=\"dropdown-item\">Washington State Constitution</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/about-the-legislature/ethics/\"
+        target=\"_self\">Ethics</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Ethics&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-12\" id=\"level2-button-12\"><i class=\"fa-solid
+        fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-12\"
+        role=\"region\" aria-labelledby=\"level2-button-12\"><li><a href=\"/about-the-legislature/ethics/ethics-advisory-opinions/\"
+        target=\"_self\" class=\"dropdown-item\">Ethics advisory opinions</a></li><li><a
+        href=\"/about-the-legislature/ethics/ethics-complaint-opinions/\" target=\"_self\"
+        class=\"dropdown-item\">Ethics complaint opinions</a></li><li><a href=\"/about-the-legislature/ethics/ethics-alerts/\"
+        target=\"_self\" class=\"dropdown-item\">Ethics alerts</a></li><li><a href=\"/about-the-legislature/ethics/ethics-reports/\"
+        target=\"_self\" class=\"dropdown-item\">Ethics reports</a></li><li><a href=\"https://na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhDBxzMxm9qEzn8gS4ZvtX5ndW2xR0OmlGlKuIpLSJqHtsZIL4IEUmhDnWTVk-tKJpo*\"
+        target=\"_blank\" class=\"dropdown-item\">Ethics complaint form</a></li></ul></div></div></li><li
+        class=\"level2-item\"><div><div class=\"left-menu\"><span><a href=\"/about-the-legislature/history-of-the-legislature/\"
+        target=\"_self\">History of the Legislature</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;History of the Legislature&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-13\" id=\"level2-button-13\"><i
+        class=\"fa-solid fa-chevron-right\"></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\"><ul class=\"level3\" style=\"\" id=\"level2-menu-13\"
+        role=\"region\" aria-labelledby=\"level2-button-13\"><li><a href=\"/about-the-legislature/history-of-the-legislature/enabling-act/\"
+        target=\"_self\" class=\"dropdown-item\">Enabling Act</a></li><li><a href=\"/about-the-legislature/history-of-the-legislature/territorial-history/\"
+        target=\"_self\" class=\"dropdown-item\">Territorial history</a></li><li><a
+        href=\"/about-the-legislature/history-of-the-legislature/senate-presidents/\"
+        target=\"_self\" class=\"dropdown-item\">Senate Presidents</a></li><li><a
+        href=\"/about-the-legislature/history-of-the-legislature/preserving-capitol-furniture/\"
+        target=\"_self\" class=\"dropdown-item\">Preserving Capitol furniture</a></li></ul></div></div></li></ul></li></ul>\r\n
+        \       <div id=\"submenu-container\"></div></nav></div>\r\n    <div class=\"row
+        g-0\"><main id=\"content\" class=\"col\"><div class=\"template-committee\"><div
+        class=\"content-background committee-background\"><div class=\"content-container\"><div
+        class=\"block block-banner\"><div class=\"content-background\"><div class=\"content-container\"><div
+        class=\"block block-breadcrumb\"><div class=\"block-container-inner\"><div
+        class=\"single-column\"><a class=\"link link-links\" href=\"/\">Home</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><a class=\"link link-links\" href=\"/\">Home</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><a class=\"link link-links\" href=\"/about-the-legislature/\">About
+        the Legislature</a>\r\n    <span>&nbsp;/&nbsp;</span><a class=\"link link-links\"
+        href=\"/about-the-legislature/committees/\">Committees</a>\r\n    <span>&nbsp;/&nbsp;</span><span>Senate
+        Agriculture &amp; Natural Resources Committee</span></div></div></div></div></div>\r\n
+        \                   <div class=\"block-container-inner\"><div class=\"temp-banner\"><div
+        class=\"temp-banner-inner\"><p>The Senate committee names and structure for
+        2025 are not official until adopted by the Senate.</p></div></div><div class=\"title-summary\"><h1>Senate
+        Agriculture &amp; Natural Resources Committee</h1>\r\n                            <p>Committees
+        hold public hearings on bills, vote in executive sessions, and study issues
+        in work sessions. Learn about the Senate Agriculture & Natural Resources Committee
+        (ANR) and its membership, meetings, and how to participate.</p></div></div></div></div></div><div
+        class=\"content-background anchor-bar-background\"><div class=\"content-container\"><div
+        id=\"anchorMenuBar\"><ul id=\"anchorList\"></ul></div></div></div><div class=\"content-background\"><div
+        class=\"content-container\"><anchorbaritem title=\"About\"></anchorbaritem>\r\n
+        \               <div class=\"about block-columns-with-contact-info\"><div
+        class=\"left-column\"><p>The Senate Agriculture &amp; Natural Resources Committee
+        considers issues relating to:</p>\n<ul>\n<li>Agricultural land and products</li>\n<li>Regulation
+        of water and water rights</li>\n<li>Fish and wildlife</li>\n<li>Mining</li>\n<li>Forest
+        practices and forest fire protection</li>\n<li>Management of certain state-owned
+        lands including forest, farm, and aquatic lands</li>\n</ul>\r\n                        <div
+        class=\"summary-info\"><div class=\"content-background\"><div class=\"content-container\"><div
+        class=\"info-box\"><i class=\"fa-solid fa-circle-info\"></i>\r\n            <div><div><span>Chamber</span></div>\r\n
+        \               <div><span>Senate</span></div></div></div></div></div>\r\n
+        \                           <div class=\"content-background\"><div class=\"content-container\"><div
+        class=\"info-box\"><i class=\"fa-solid fa-circle-info\"></i>\r\n            <div><div><span>Committee
+        status</span></div>\r\n                <div><span>Standing</span></div></div></div></div></div></div><div
+        class=\"disclaimer\"><div class=\"fa-solid fa-circle-info\"></div>\r\n                                <div>&#x200B;(Please
+        note: This general description is intended to be a general guideline only
+        and should not be considered the definitive listing of issues considered by
+        this committee. Bill referrals are ultimately at the discretion of the Floor
+        Leader.)</div></div></div><div class=\"right-column\"><div class=\"content-background
+        block-block-white\"><div class=\"content-container\"><div class=\"block block-contact-information\"><div
+        class=\"block-container-inner\"><div class=\"single-column contact-information\"><div
+        class=\"contact-info-section-header\"><h3>Contact</h3></div><div class=\"contact-info-content\"><div
+        class=\"contact-info-data-container\"><div class=\"contact-info-heading-no-url\"><h3>Senate
+        Committee Services (SCS)</h3></div><div class=\"contact-info-phone\"><h4>PHONE</h4><p
+        class=\"phone-input\"><a href=\"tel:360-786-7400\" arial-label=\"Call 360-786-7400\">360-786-7400</a></p><p
+        class=\"phone-legislative-hotline-number\">\r\n                                                        Legislative
+        hotline operators:\r\n                                                        <a
+        href=\"tel:1-800-562-6000\" arial-label=\"Call 1-800-562-6000\">1-800-562-6000</a></p></div><div
+        class=\"contact-info-mailing-address\"><h4>MAILING ADDRESS</h4>\r\n                                                    <div
+        class=\"mailing-address\"><p>P.O. Box 40466</p><p>Olympia, WA 98504-0466</p></div></div></div></div></div></div></div></div></div></div></div></div></div><div
+        class=\"content-background block-gray-gradient\"><div class=\"content-container\"><anchorbaritem
+        title=\"Calendar\"></anchorbaritem>\r\n                    <div class=\"committee-meetings\"><h2
+        anchor=\"true\">Upcoming committee activity</h2>\r\n                        <p
+        class=\"committee-events-summary\">\r\n                            See current
+        and upcoming debates, votes, and activities in\r\n                            Senate
+        Agriculture &amp; Natural Resources Committee.</p>\r\n\r\n                        <div
+        class=\"committee-meetings-calendar\"><div class=\"meetings-table\"><h4>Tomorrow,
+        January 13, 2025</h4><table class=\"meetings-table-standard-layout\"><thead><tr><th
+        scope=\"col\">Time</th>\r\n                            <th scope=\"col\">Chamber</th>\r\n
+        \                           <th scope=\"col\">Committee</th>\r\n                            <th
+        scope=\"col\">Location</th>\r\n                            <th scope=\"col\">Agenda</th>\r\n
+        \                           <th scope=\"col\">View docs</th>\r\n                            <th
+        scope=\"col\">View video</th></tr></thead>\r\n                    <caption>Upcoming
+        committee meetings for Tomorrow, January 13, 2025</caption>\r\n                    <tbody><tr><td>2:00
+        PM</td>\r\n                                <td>Senate</td>\r\n                                <td>Agriculture
+        &amp; Natural Resources</td>\r\n                                <td>SHR 1
+        and Virtual</td>\r\n                                <td><a href=\"https://app.leg.wa.gov/committeeschedules/Home/Agenda/32394\"
+        aria-label=\"Agenda for Agriculture &amp; Natural Resources at 2:00 PM\">\r\n
+        \                                           Agenda\r\n                                        </a></td>\r\n
+        \                               <td><a href=\"https://app.leg.wa.gov/committeeschedules/Home/Documents/32394\"
+        aria-label=\"Documents for Agriculture &amp; Natural Resources at 2:00 PM\">\r\n
+        \                                           View docs\r\n                                        </a></td>\r\n
+        \                               <td><a href=\"https://tvw.org/watch/?eventID=2025011155\"
+        aria-label=\"Video for Agriculture &amp; Natural Resources at 2:00 PM\">\r\n
+        \                                           View video\r\n                                        </a></td></tr></tbody></table><table
+        class=\"meetings-table-mobile-layout\"><thead></thead>\r\n                    <caption>Upcoming
+        committee meetings for Tomorrow, January 13, 2025</caption>\r\n                    <tbody><tr><td><p><strong>Time:
+        </strong>2:00 PM</p><p><strong>Chamber: </strong>Senate</p><p><strong>Committee:
+        </strong>Agriculture &amp; Natural Resources</p><p><strong>Location: </strong>SHR
+        1 and Virtual</p><p><strong>Agenda: </strong>\r\n                                            <a
+        href=\"https://app.leg.wa.gov/committeeschedules/Home/Agenda/32394\" aria-label=\"Agenda
+        for Agriculture &amp; Natural Resources at 2:00 PM\">\r\n                                                Agenda\r\n
+        \                                           </a></p><p><strong>View docs:
+        </strong>\r\n                                            <a href=\"https://app.leg.wa.gov/committeeschedules/Home/Documents/32394\"
+        aria-label=\"Documents for Agriculture &amp; Natural Resources at 2:00 PM\">\r\n
+        \                                               View docs\r\n                                            </a></p><p><strong>View
+        video: </strong>\r\n                                            <a href=\"https://tvw.org/watch/?eventID=2025011155\"
+        aria-label=\"Video for Agriculture &amp; Natural Resources at 2:00 PM\">\r\n
+        \                                               View video\r\n                                            </a></p></td></tr></tbody></table><h4>Thursday,
+        January 16, 2025</h4><table class=\"meetings-table-standard-layout\"><thead><tr><th
+        scope=\"col\">Time</th>\r\n                            <th scope=\"col\">Chamber</th>\r\n
+        \                           <th scope=\"col\">Committee</th>\r\n                            <th
+        scope=\"col\">Location</th>\r\n                            <th scope=\"col\">Agenda</th>\r\n
+        \                           <th scope=\"col\">View docs</th>\r\n                            <th
+        scope=\"col\">View video</th></tr></thead>\r\n                    <caption>Upcoming
+        committee meetings for Thursday, January 16, 2025</caption>\r\n                    <tbody><tr><td>1:30
+        PM</td>\r\n                                <td>Senate</td>\r\n                                <td>Agriculture
+        &amp; Natural Resources</td>\r\n                                <td>SHR 1
+        and Virtual</td>\r\n                                <td><a href=\"https://app.leg.wa.gov/committeeschedules/Home/Agenda/32407\"
+        aria-label=\"Agenda for Agriculture &amp; Natural Resources at 1:30 PM\">\r\n
+        \                                           Agenda\r\n                                        </a></td>\r\n
+        \                               <td><a href=\"https://app.leg.wa.gov/committeeschedules/Home/Documents/32407\"
+        aria-label=\"Documents for Agriculture &amp; Natural Resources at 1:30 PM\">\r\n
+        \                                           View docs\r\n                                        </a></td>\r\n
+        \                               <td><a href=\"https://tvw.org/watch/?eventID=2025011157\"
+        aria-label=\"Video for Agriculture &amp; Natural Resources at 1:30 PM\">\r\n
+        \                                           View video\r\n                                        </a></td></tr></tbody></table><table
+        class=\"meetings-table-mobile-layout\"><thead></thead>\r\n                    <caption>Upcoming
+        committee meetings for Thursday, January 16, 2025</caption>\r\n                    <tbody><tr><td><p><strong>Time:
+        </strong>1:30 PM</p><p><strong>Chamber: </strong>Senate</p><p><strong>Committee:
+        </strong>Agriculture &amp; Natural Resources</p><p><strong>Location: </strong>SHR
+        1 and Virtual</p><p><strong>Agenda: </strong>\r\n                                            <a
+        href=\"https://app.leg.wa.gov/committeeschedules/Home/Agenda/32407\" aria-label=\"Agenda
+        for Agriculture &amp; Natural Resources at 1:30 PM\">\r\n                                                Agenda\r\n
+        \                                           </a></p><p><strong>View docs:
+        </strong>\r\n                                            <a href=\"https://app.leg.wa.gov/committeeschedules/Home/Documents/32407\"
+        aria-label=\"Documents for Agriculture &amp; Natural Resources at 1:30 PM\">\r\n
+        \                                               View docs\r\n                                            </a></p><p><strong>View
+        video: </strong>\r\n                                            <a href=\"https://tvw.org/watch/?eventID=2025011157\"
+        aria-label=\"Video for Agriculture &amp; Natural Resources at 1:30 PM\">\r\n
+        \                                               View video\r\n                                            </a></p></td></tr></tbody></table></div><div
+        class=\"row\"><div class=\"col-12 col-lg-5 col-xl-5 \"><div class=\"see-all-meetings-btn\"><a
+        href=\"https://app.leg.wa.gov/committeeschedules#//28239/01-12-2025/12-31-2025/Schedule///Bill/\"
+        class=\"btn btn-outline\" target=\"_self\">Go to full committee calendar <i
+        class='fa-solid fa-calendar-days'></i></a></div></div></div></div></div></div></div><anchorbaritem
+        title=\"Updates\"></anchorbaritem>\r\n            <div class=\"content-background
+        block-dark-green navigation-card-background\"><div class=\"content-container\"><div
+        class=\"block\"><div class=\"block-container-inner\"><div class=\"single-column\"><h2>Committee
+        updates</h2><div><ul class=\"card-list-2\"><li><a href=\"https://app.leg.wa.gov/committeeschedules/#/Senate/28239/\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">Committee
+        agendas and meeting materials</span><div class=\"summary\"><p>Search for current
+        and past committee meetings and agendas. View documents and videos from current
+        and past committee meetings.</p></div></div></div></a></li><li><a href=\"https://public.govdelivery.com/accounts/WALEG/subscriber/new\"
+        class=\"nav-card\" target=\"_blank\"><div><div class=\"nav-card-text\"><span
+        class=\"title\">Subscribe to the committee schedule email list<i class=\"fa-solid
+        fa-arrow-up-right-from-square\"></i></span><div class=\"summary\"><p>Sign
+        up for updates to committees, schedules, and other information or to access
+        your subscriber preferences.</p></div></div></div></a></li></ul></div></div></div></div></div></div><anchorbaritem
+        title=\"Get Involved\"></anchorbaritem><div class=\"block-transparent content-background\"><div
+        class=\"content-container\"><div class=\"block block-cta block-cta-withsecondarylinks\"><div
+        class=\"block-container-inner\"><div class=\"full-width\"><h2>Get involved</h2>\r\n
+        \                   <p>Committee meetings are open to the public. Find out
+        how to participate in this important step of the lawmaking process.</p></div></div></div></div></div><div
+        class=\"content-background block-green navigation-card-background\"><div class=\"content-container\"><div
+        class=\"block\"><div class=\"block-container-inner\"><div class=\"single-column\"><h2>Committee
+        resources</h2><div><ul class=\"card-list-2\"><li><a href=\"/media/xkihhdwq/awnp-staff-issue-areas.pdf\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">ANR
+        staff issue areas<i class=\"file-type fa-solid fa-solid fa-file-pdf\"></i></span><div
+        class=\"summary\"><p>Contact information for ANR staff organized by issue
+        area.</p></div><span class=\"summary\">\r\n                                File
+        size: 247 KB</span></div></div></a></li><li><a href=\"/media/a0dbopqw/scs-summary-of-legislation-2024.pdf\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">SCS
+        summary of legislation 2024<i class=\"file-type fa-solid fa-solid fa-file-pdf\"></i></span><div
+        class=\"summary\"><p>Summaries of bills that passed during the 2024 legislative
+        session.</p></div><span class=\"summary\">\r\n                                File
+        size: 1 MB</span></div></div></a></li><li><a href=\"/media/3wgpdvea/scs-interim-plans-2024.pdf\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">SCS
+        interim plans 2024<i class=\"file-type fa-solid fa-solid fa-file-pdf\"></i></span><div
+        class=\"summary\"><p>Summaries of bills that passed during the 2024 legislative
+        session.</p></div><span class=\"summary\">\r\n                                File
+        size: 2 MB</span></div></div></a></li><li><a href=\"/about-the-legislature/senate/senate-committee-services/archived-summaries/\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">Archived
+        summaries</span><div class=\"summary\"><p>View archived Senate Committee Services
+        (SCS) summaries of legislation and interim plans.</p></div></div></div></a></li></ul></div></div></div></div></div></div><anchorbaritem
+        title=\"Related Committees\"></anchorbaritem>\r\n            <div class=\"content-background
+        block-dark-green\"><div class=\"content-container\"><div class=\"block block-related-links\"><div
+        class=\"block-container-inner\"><div><h2>Related committees</h2></div>\r\n
+        \                   <div class=\"related-link-items row\"><div class=\"related-link-item
+        col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/house-of-representatives/agnr/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>House Agriculture
+        &amp; Natural Resources Committee</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/house-of-representatives/envi/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>House Environment
+        &amp; Energy Committee</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/joint/wsdd/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Joint Legislative
+        Committee on Water Supply During Drought</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/joint/wrm/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Joint Legislative
+        Task Force on Water Resource Mitigation</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/joint/wstf/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Joint Legislative
+        Task Force on Water Supply</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div></div></div></div></div></div><anchorbaritem
+        title=\"Related Links\"></anchorbaritem>\r\n        <div class=\"content-background
+        block-gray-gradient\"><div class=\"content-container\"><div class=\"block
+        block-related-links\"><div class=\"block-container-inner\"><div><h2>Related
+        links</h2></div>\r\n                    <div class=\"related-link-items row\"><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/senate/senate-committee-services/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Senate Committee
+        Services</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"https://app.leg.wa.gov/reportstothelegislature/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Search for reports
+        to the Legislature</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div></div></div></div></div></div><div
+        class=\"content-background session-status-background\"><div class=\"content-container\"><div
+        class=\"block block-session-status block-dark-green rounded-4\"><div class=\"block-container-inner\"><div
+        class=\"left-column col-12 col-md-6\"><div class=\"day\">The Legislature will
+        convene for the 2025 regular session on January 13, 2025</div><div class=\"days-left
+        h4\">The next regular session convenes in 1 day(s)</div></div><div class=\"right-column
+        col-12 col-md-6\"><a href=\"/bills-meetings-and-session/session/\" class=\"btn
+        btn-outline\" target=\"_self\">Important legislative session dates <i class='fa-solid
+        fa-calendar-days'></i></a></div></div></div></div></div></div>\r\n            <div
+        id=\"blazor-error-ui\" class=\"d-none\">\r\n                An unhandled error
+        has occurred.\r\n                <a href class=\"reload\">Reload</a>\r\n                <a
+        class=\"dismiss\">\U0001F5D9</a></div></main></div>\r\n    <div class=\"block-dark-green\"><footer><div
+        class=\"main-footer row g-0\"><div class=\"left-column col-12 col-lg-6\"><h2
+        class=\"text-warning\">Legislative questions or comments</h2>\r\n                <p>\r\n
+        \                   Call the Legislative Hotline<br>\r\n                    <a
+        href=\"tel:18005626000\" class=\"text-lg\">1-800-562-6000</a><br>\r\n                    <span
+        class=\"text-sm\">TTY for deaf/hard of hearing: <a href=\"tel:18008336388\">1-800-833-6388</a></span></p>\r\n
+        \               <p><a href=\"/help\">Learn more about the Legislative Hotline</a></p></div>\r\n
+        \           <div class=\"right-column col-12 col-lg-6\"><div class=\"row\"><div
+        class=\"first-links-column col-12 col-lg-6\"><ul><li><a class=\"footer-link\"
+        href=\"/studies-audits-and-reports/\" aria-label=\"Studies, audits, and reports\">Studies,
+        audits, and reports</a><ul><li class=\"footer-sublink-item\"><a class=\"link\"
+        href=\"/studies-audits-and-reports/performance-audits/\" aria-label=\"Performance
+        audits\">Performance audits</a></li><li class=\"footer-sublink-item\"><a class=\"link\"
+        href=\"/studies-audits-and-reports/actuarial-reporting/\" aria-label=\"Actuarial
+        reporting\">Actuarial reporting</a></li><li class=\"footer-sublink-item\"><a
+        class=\"link\" href=\"/studies-audits-and-reports/transportation-studies-and-reports/\"
+        aria-label=\"Transportation studies and reports\">Transportation studies and
+        reports</a></li><li class=\"footer-sublink-item\"><a class=\"link\" href=\"https://app.leg.wa.gov/reportstothelegislature\"
+        aria-label=\"Reports from outside organizations\">Reports from outside organizations</a></li><li
+        class=\"footer-sublink-item\"><a class=\"link\" href=\"/studies-audits-and-reports/investigation-reports/\"
+        aria-label=\"Investigation reports\">Investigation reports</a></li></ul></li></ul></div>\r\n
+        \                   <div class=\"second-links-column col-12 col-lg-6\"><ul><li><a
+        class=\"footer-link\" href=\"/accessibility/\" aria-label=\"Accessibility\">Accessibility</a></li><li><a
+        class=\"footer-link\" href=\"/jobs/\" aria-label=\"Jobs\">Jobs</a></li><li><a
+        class=\"footer-link\" href=\"/public-records-requests/\" aria-label=\"Public
+        records requests\">Public records requests</a></li><li><a class=\"footer-link\"
+        href=\"/help/\" aria-label=\"Site help\">Site help</a></li><li><a class=\"footer-link\"
+        href=\"/help/contact-us/\" aria-label=\"Contact us\">Contact us</a></li><li><a
+        class=\"footer-link\" href=\"https://public.govdelivery.com/accounts/WALEG/subscriber/new\"
+        aria-label=\"Email updates (GovDelivery)\">Email updates (GovDelivery)</a></li></ul></div></div></div></div></footer></div>\r\n\r\n<div
+        class=\"block-light-green\"><footer><div class=\"bottom-strip row g-0\"><div
+        class=\"left-column col-12 col-lg-6\"><ul><li><a href=\"/\"><img src=\"/images/logo.svg\"
+        alt=\"Washington State Legistlature logo of a ring surrounding the capital
+        building dome and oculus\"></a></li>\r\n                    <li><a href=\"/disclaimer/\">Disclaimer</a></li>\r\n
+        \                   <li><a href=\"/privacy-notice/\">Privacy Notice</a></li></ul></div>\r\n
+        \           <div class=\"right-column col-12 col-lg-6\"><p>&#xA9; Copyright
+        2025. All Rights Reserved.</p></div></div></footer></div>\r\n    </div>\r\n
+        \       </body></html>"
+    headers:
+      cache-control:
+      - max-age=1800
+      - private
+      connection:
+      - keep-alive
+      content-length:
+      - '51506'
+      content-security-policy:
+      - 'default-src ''self'' ''unsafe-eval'' ''unsafe-inline'' data: blob: archive.org
+        web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org
+        analytics.archive.org pragma.archivelab.org wwwb-events.archive.org'
+      content-type:
+      - text/html; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 01:19:02 GMT
+      link:
+      - <https://leg.wa.gov/about-the-legislature/committees/senate/anr/>; rel="original",
+        <https://web.archive.org/web/timemap/link/https://leg.wa.gov/about-the-legislature/committees/senate/anr/>;
+        rel="timemap"; type="application/link-format", <https://web.archive.org/web/https://leg.wa.gov/about-the-legislature/committees/senate/anr/>;
+        rel="timegate"
+      memento-datetime:
+      - Sun, 12 Jan 2025 22:10:45 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - captures_list;dur=0.579545, exclusion.robots;dur=0.062766, exclusion.robots.policy;dur=0.051150,
+        esindex;dur=0.008433, cdx.remote;dur=6.708373, LoadShardBlock;dur=153.267122,
+        PetaboxLoader3.datanode;dur=154.353116, load_resource;dur=630.697755, PetaboxLoader3.resolve;dur=565.064758
+      - TR;dur=0,Tw;dur=0,Tc;dur=0
+      - MISS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app54-dc6
+      x-archive-orig-blazor-enhanced-nav:
+      - allow
+      x-archive-orig-cache-control:
+      - no-cache, no-store
+      x-archive-orig-content-length:
+      - '51506'
+      x-archive-orig-date:
+      - Sun, 12 Jan 2025 22:10:44 GMT
+      x-archive-orig-pragma:
+      - no-cache
+      x-archive-orig-server:
+      - Microsoft-IIS/10.0
+      x-archive-orig-server-timing:
+      - dtSInfo;desc="0", dtRpid;desc="448328724"
+      x-archive-orig-strict-transport-security:
+      - max-age=2592000
+      x-archive-orig-x-frame-options:
+      - SAMEORIGIN
+      x-archive-orig-x-oneagent-js-injection:
+      - 'true'
+      x-archive-orig-x-powered-by:
+      - ASP.NET
+      x-archive-orig-x-ruxit-js-agent:
+      - 'true'
+      x-archive-src:
+      - CC-MAIN-2025-05-1736703361969.6-0009/CC-MAIN-20250112194358-20250112224358-00189.warc.gz
+      x-as:
+      - '16509'
+      x-location:
+      - All
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - MISS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '817'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

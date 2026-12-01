@@ -1,0 +1,44 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - housedemocrats.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://housedemocrats.wa.gov/?p=13756
+  response:
+    body:
+      string: ''
+    headers:
+      cache-control:
+      - max-age=3600
+      connection:
+      - keep-alive
+      content-length:
+      - '0'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 01 Dec 2026 01:11:33 GMT
+      expires:
+      - Tue, 01 Dec 2026 02:11:33 GMT
+      location:
+      - https://housedemocrats.wa.gov/blog/2014/12/10/house-committees-chairs-finalized/
+      server:
+      - nginx
+      vary:
+      - Accept-Encoding,Cookie
+      x-redirect-by:
+      - WordPress
+    status:
+      code: 301
+      message: Moved Permanently
+version: 1

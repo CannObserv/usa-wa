@@ -1,0 +1,111 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - src.wastateleg.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://src.wastateleg.org/?p=20118
+  response:
+    body:
+      string: '<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta
+        http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible"
+        content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport"
+        content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy"
+        content="default-src &#39;none&#39;; script-src &#39;nonce-ELkpWOCYXNYlDlgDXMpSzd&#39;
+        &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;;
+        style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com;
+        connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39;
+        https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com
+        blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe
+        UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe
+        UI Emoji","Segoe UI Symbol","Noto Color Emoji"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem
+        auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta
+        http-equiv="refresh" content="360"></head><body><div class="main-wrapper"
+        role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable
+        JavaScript and cookies to continue</span></div></noscript></div></div><script
+        nonce="ELkpWOCYXNYlDlgDXMpSzd">(function(){window._cf_chl_opt = {cFPWv: ''g'',cH:
+        ''ng0wp.BoJ0JxtcBrrIliVZBAOfj3W8ruEaMwcP3ahfc-1796087141-1.2.1.1-YUWCDQb2RVbPu76HMHfFKtvXlf1vWnNbpvD6cfpCPx3Aax8LoMaiteWHMqFnfW_Q'',cITimeS:
+        ''1796087141'',cN: ''ELkpWOCYXNYlDlgDXMpSzd'',cRay: ''a62e2f58ef64ff38'',cTplC:0,cTplO:0,cTplV:5,cType:
+        ''managed'',cUPMDTk:"/?p=20118\u0026__cf_chl_tk=414U_rhAqMoQ0bd0c87n9z2d30X3en7VO110wBM2aJs-1796087141-1.0.1.1-m3laIMsfzPK_fn64YBZaci7.uS5tF7AieaueJvODvQk",cvId:
+        ''3'',cZone: ''src.wastateleg.org'',fa:"/?p=20118\u0026__cf_chl_f_tk=414U_rhAqMoQ0bd0c87n9z2d30X3en7VO110wBM2aJs-1796087141-1.0.1.1-m3laIMsfzPK_fn64YBZaci7.uS5tF7AieaueJvODvQk",md:
+        ''O3sIp9mpWNQnCB3_c1hI._FCatdSEurhZ_ZqgxjpR1E-1796087141-1.2.1.1-Yp5B_3RyYs6gKLfLz_Y.NemO4YDmCvO7.4ggQoRf9r9g76qhkdh2zmCauW.rnxCq.RcKScZSTJcfDInZaGsnRHW.6fww3KGA4Smec_ofOu7NbofQ0tdM18hjuR7Bq_bgIZZsKWx7.A7MnI0LkqmXZ3AgQLqqvagSciuc7h3cM0mooK0GaoiWVuROg1RC3KgzOIGYbfDmTw484yE5wnuWgHMhtsFGdu5Dyt4e5LJc9bA181imORDJDdMXSAiY3v.NUTqwroCIUUVUEoPwL58WOc34G7qKm9XA0PRj8Pg_ASY7cRfJYZD5aUCkSxZdawvbD9uodyFmYeTj5NlT7wI2G22GuKePtJv54UueHy_YF2ZUyJgy7cF1gbqIkbehaP_RPgcB48PCrA.vI2rt9vo3AlVMRL521hYmfDPDm1hAg2ei1nZ2GW3WffNDQJh0z0OTE.ggeEknELhZ_5QrHl_hqjiEpHKHSWeVq1FxVrYbFLH._H9HY1cEqyafcAnshQMAQoxSgY0oVHp2sl7UUNohyA8qwYsra1q2CRhtAAEvbKno8WiENaZrXrrtNhlcYYyi75XKjlQO6lw9JgyeUtRq2dcNnaX4B_khb75azY6oBrQGkG.jQNCIHjrb7QPsEAXhbgM3PBz6duHu0yml7v7nba1w4B7O9Z.aC16P_ygQIbx98qKpojZ2WQsfocTB_1sd3aE8e9Qjs7FgxDnG1tyLaS8kpI.0.iDV0_RMO3iKNJYLMqbliQYmZeFfrA.Sw2yA9mOMnyxNreLS.ufOGHTWmtzkFQVOzUCI5KLuqIhF1PcsT4MLWfYeaFKs6Cx1qrpR4xpnspyA5e7pV4y_GUCJfpBLlKmesD3Ks6RFj9Z8r3LwTL4reKNLrMD64E5UfxxA9oFbTZ9b3Kz9VA0xdUAUE_3jNpiu7SfprLWi7YcO1bskFZm3qxw56GQQRvAn4J1IruFwFWi8SJRfaEulUAP2bRbCB74kP7AOJZblTV6H.AH9ROKhH6XgCRTvlekouiv1NWDQdCcmaM6KWWqN.O4kYBheCxjK81_7vA7sc4_xsDMcdVGZa0lTMDNX67Y08DlEwIQK9TBRaXGVvENydlK4KirCWOzRFPjliTt4OpsYYysbL2GPFXvPcmd48ywpA03Mg2VaRHr9JEqUhiaDEh33ZjWRxMav.MSpkNN4ZyhkCXc'',mdrd:
+        ''3pCD1skcGRP795iuuageS5Op6_ebi4LSTDVbVg5vws4-1796087141-1.2.1.1-KhViWgG6JN3Zrce6T3xPfL8N.V5ObIipT3Ev0OGkDwMy4sj_MYxvWO_vGE_NRLmRC.0qlJvZ.tsfhZV3dZGkNYv1RO8y1LHzaBU6Ui5cLZ7WSxo3urIY9X9g37SVceKhS.QGK3a9REw4wRMeK0x.YRRJTch32VP5X.Pkx3NqnJsRfFF_bug706xXpBxJggULisWJwKEx9fP5RoFRzEy5lp0gYqu7NbZpULqdK5XDX_IyAQK3JMCvqeF01Zdlr31iIkCFKCMQG5KQzN9ecppWHokNw8TFuhi_XNsqnJj2LtCJvSOR3IMMLA9I2Ul4jk7UEJHYeabgnPX3BMEVojNc4g'',};var
+        a = document.createElement(''script'');a.nonce = ''ELkpWOCYXNYlDlgDXMpSzd'';a.src
+        = ''/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a62e2f58ef64ff38'';window._cf_chl_opt.cOgUHash
+        = location.hash === '''' && location.href.indexOf(''#'') !== -1 ? ''#'' :
+        location.hash;window._cf_chl_opt.cOgUQuery = location.search === '''' && location.href.slice(0,
+        location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf(''?'')
+        !== -1 ? ''?'' : location.search;if (window.history && window.history.replaceState)
+        {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null,
+        null,"/?p=20118\u0026__cf_chl_rt_tk=414U_rhAqMoQ0bd0c87n9z2d30X3en7VO110wBM2aJs-1796087141-1.0.1.1-m3laIMsfzPK_fn64YBZaci7.uS5tF7AieaueJvODvQk"+
+        window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null,
+        null, ogU);}}document.getElementsByTagName(''head'')[0].appendChild(a);}());</script></body></html>'
+    headers:
+      accept-ch:
+      - Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile,
+        Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List,
+        Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile,
+        UA-Model, UA-Platform-Version, UA-Platform, UA
+      alt-svc:
+      - h3=":443"; ma=86400
+      cf-mitigated:
+      - challenge
+      cf-ray:
+      - a62e2f58ef64ff38-SEA
+      connection:
+      - close
+      content-length:
+      - '5629'
+      content-security-policy:
+      - 'default-src ''none''; script-src ''nonce-ELkpWOCYXNYlDlgDXMpSzd'' ''unsafe-eval''
+        https://challenges.cloudflare.com; script-src-attr ''none''; style-src ''unsafe-inline'';
+        img-src ''self'' https://challenges.cloudflare.com; connect-src ''self'' https://challenges.cloudflare.com;
+        frame-src ''self'' https://challenges.cloudflare.com blob:; child-src ''self''
+        https://challenges.cloudflare.com blob:; worker-src blob:; form-action http:
+        https:; base-uri ''self'''
+      content-type:
+      - text/html; charset=UTF-8
+      critical-ch:
+      - Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile,
+        Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List,
+        Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile,
+        UA-Model, UA-Platform-Version, UA-Platform, UA
+      cross-origin-embedder-policy:
+      - require-corp
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      date:
+      - Tue, 01 Dec 2026 01:05:41 GMT
+      origin-agent-cluster:
+      - ?1
+      permissions-policy:
+      - accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*
+      referrer-policy:
+      - same-origin
+      server:
+      - cloudflare
+      server-timing:
+      - chlray;desc="a62e2f58ef64ff38"
+      transfer-encoding:
+      - chunked
+      vary:
+      - accept-encoding
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 403
+      message: Forbidden
+version: 1

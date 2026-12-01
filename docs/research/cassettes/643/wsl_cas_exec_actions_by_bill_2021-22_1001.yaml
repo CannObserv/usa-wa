@@ -1,0 +1,97 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeExecutiveActionsByBill
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2021-22</biennium><billNumber>1001</billNumber></GetCommitteeExecutiveActionsByBill></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '319'
+      content-type:
+      - text/xml; charset=utf-8
+      host:
+      - wslwebservices.leg.wa.gov
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill"'
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeExecutiveActionsByBillResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeExecutiveActionsByBillResult><CommitteeAction><AgendaId>28485</AgendaId><HearingDate>2021-02-04T15:30:00</HearingDate><LegislationInfo><Biennium>2021-22</Biennium><BillId>HB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><DisplayNumber>1001</DisplayNumber></LegislationInfo><Committee><Id>31634</Id><Name>Appropriations</Name><LongName>House
+        Appropriations</LongName><Agency>House</Agency><Acronym>APP</Acronym><Phone
+        /></Committee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Representatives Ormsby, Chair; Bergquist, Vice Chair; Gregerson, Vice Chair;
+        Macri, Vice Chair; Stokesbary, Ranking Minority Member; Chambers, Assistant
+        Ranking Minority Member; Corry, Assistant Ranking Minority Member; MacEwen,
+        Assistant Ranking Minority Member; Boehnke, Caldier, Chandler, Chopp, Cody,
+        Dolan, Dye, Fitzgibbon, Frame, Hansen, Harris, Hoff, Jacobsen, Johnson, J.,
+        Lekanoff, Pollet, Rude, Ryu, Schmick, Senn, Springer, Steele, Stonier, Sullivan,
+        and Tharinger.</MembersSigned><Signatures><Signature><MemberId>9207</MemberId><Name>Ormsby</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>17227</MemberId><Name>Bergquist</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>18264</MemberId><Name>Gregerson</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>26178</MemberId><Name>Macri</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>20756</MemberId><Name>Stokesbary</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>29100</MemberId><Name>Chambers</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>29097</MemberId><Name>Corry</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>17221</MemberId><Name>MacEwen</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>29094</MemberId><Name>Boehnke</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>20760</MemberId><Name>Caldier</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3469</MemberId><Name>Chandler</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1659</MemberId><Name>Chopp</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1543</MemberId><Name>Cody</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>26174</MemberId><Name>Dolan</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>21490</MemberId><Name>Dye</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>13198</MemberId><Name>Fitzgibbon</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>23902</MemberId><Name>Frame</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>16499</MemberId><Name>Hansen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>15813</MemberId><Name>Harris</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>29099</MemberId><Name>Hoff</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>31528</MemberId><Name>Jacobsen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>30221</MemberId><Name>Johnson,
+        J.</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>29106</MemberId><Name>Lekanoff</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>16596</MemberId><Name>Pollet</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>20837</MemberId><Name>Rude</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>15736</MemberId><Name>Ryu</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>13209</MemberId><Name>Schmick</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>18057</MemberId><Name>Senn</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>10039</MemberId><Name>Springer</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>10546</MemberId><Name>Steele</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>17279</MemberId><Name>Stonier</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1218</MemberId><Name>Sullivan</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>15816</MemberId><Name>Tharinger</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction><CommitteeAction><AgendaId>28697</AgendaId><HearingDate>2021-03-04T08:30:00</HearingDate><LegislationInfo><Biennium>2021-22</Biennium><BillId>HB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><DisplayNumber>1001</DisplayNumber></LegislationInfo><Committee><Id>17548</Id><Name>Law
+        &amp; Justice</Name><LongName>Senate Law &amp; Justice</LongName><Agency>Senate</Agency><Acronym>LAW</Acronym><Phone
+        /></Committee><ReferredToCommittee><Id>456</Id><Name>Ways &amp; Means</Name><LongName>Senate
+        Ways &amp; Means</LongName><Agency>Senate</Agency><Acronym>WM</Acronym><Phone
+        /></ReferredToCommittee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Pedersen, Chair; Dhingra, Vice Chair; Padden, Ranking Member;
+        McCune, Assistant Ranking Member; Darneille, Holy, Kuderer, and Salomon.</MembersSigned><Signatures><Signature><MemberId>12002</MemberId><Name>Pedersen</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>28022</MemberId><Name>Dhingra</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>322</MemberId><Name>Padden</Name><Position>Ranking
+        Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>2584</MemberId><Name>McCune</Name><Position>Assistant
+        Ranking Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>5156</MemberId><Name>Darneille</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>17223</MemberId><Name>Holy</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>21520</MemberId><Name>Kuderer</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>29089</MemberId><Name>Salomon</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction><CommitteeAction><AgendaId>28893</AgendaId><HearingDate>2021-03-22T16:00:00</HearingDate><LegislationInfo><Biennium>2021-22</Biennium><BillId>HB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><DisplayNumber>1001</DisplayNumber></LegislationInfo><Committee><Id>456</Id><Name>Ways
+        &amp; Means</Name><LongName>Senate Ways &amp; Means</LongName><Agency>Senate</Agency><Acronym>WM</Acronym><Phone
+        /></Committee><ReferredToCommittee><Id>209</Id><Name>Rules</Name><LongName>Senate
+        Rules</LongName><Agency>Senate</Agency><Acronym>RULE</Acronym><Phone /></ReferredToCommittee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Rolfes, Chair; Robinson, Vice Chair, Operating &amp; Revenue;
+        Frockt, Vice Chair, Capital; Wilson, L., Ranking Member; Brown, Assistant
+        Ranking Member, Operating; Honeyford, Assistant Ranking Member, Capital; Schoesler,
+        Assistant Ranking Member, Capital; Braun, Darneille, Dhingra, Gildon, Hasegawa,
+        Hunt, Keiser, Liias, Mullet, Muzzall, Pedersen, Van De Wege, Warnick, and
+        Wellman.</MembersSigned><Signatures><Signature><MemberId>11998</MemberId><Name>Rolfes</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>18265</MemberId><Name>Robinson</Name><Position>Vice
+        Chair, Operating &amp; Revenue</Position><PositionSort>1470</PositionSort></Signature><Signature><MemberId>15821</MemberId><Name>Frockt</Name><Position>Vice
+        Chair, Capital</Position><PositionSort>1469</PositionSort></Signature><Signature><MemberId>20758</MemberId><Name>Wilson,
+        L.</Name><Position>Ranking Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>17759</MemberId><Name>Brown</Name><Position>Assistant
+        Ranking Member, Operating</Position><PositionSort>480</PositionSort></Signature><Signature><MemberId>1577</MemberId><Name>Honeyford</Name><Position>Assistant
+        Ranking Member, Capital</Position><PositionSort>470</PositionSort></Signature><Signature><MemberId>652</MemberId><Name>Schoesler</Name><Position>Assistant
+        Ranking Member, Capital</Position><PositionSort>470</PositionSort></Signature><Signature><MemberId>17289</MemberId><Name>Braun</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>5156</MemberId><Name>Darneille</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>28022</MemberId><Name>Dhingra</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>29101</MemberId><Name>Gildon</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>10030</MemberId><Name>Hasegawa</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>5155</MemberId><Name>Hunt</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1950</MemberId><Name>Keiser</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>13546</MemberId><Name>Liias</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>17226</MemberId><Name>Mullet</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>29908</MemberId><Name>Muzzall</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12002</MemberId><Name>Pedersen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12003</MemberId><Name>Van
+        De Wege</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12084</MemberId><Name>Warnick</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>27211</MemberId><Name>Wellman</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction></GetCommitteeExecutiveActionsByBillResult></GetCommitteeExecutiveActionsByBillResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '12948'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:55:28 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="6d6236292a8e14627452ed095fe4386f", dtSInfo;desc="0", dtRpid;desc="2110965863"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,53 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeExecutiveActionsByBill
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2003-04</biennium><billNumber>5001</billNumber></GetCommitteeExecutiveActionsByBill></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '319'
+      content-type:
+      - text/xml; charset=utf-8
+      host:
+      - wslwebservices.leg.wa.gov
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill"'
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeExecutiveActionsByBillResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeExecutiveActionsByBillResult><CommitteeAction><AgendaId>3613</AgendaId><HearingDate>2003-01-23T08:00:00</HearingDate><LegislationInfo><Biennium>2003-04</Biennium><BillId>SB
+        5001</BillId><BillNumber>5001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>true</Active><DisplayNumber>5001</DisplayNumber></LegislationInfo><Committee><Id>3518</Id><Name>Judiciary</Name><LongName>Senate
+        Judiciary</LongName><Agency>Senate</Agency><Acronym>JUD</Acronym><Phone /></Committee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Hargrove and Thibaudeau.</MembersSigned><Signatures><Signature><MemberId>171</MemberId><Name>Hargrove</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>659</MemberId><Name>Thibaudeau</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction></GetCommitteeExecutiveActionsByBillResult></GetCommitteeExecutiveActionsByBillResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '1733'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:55:21 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="f27e64352d8f76c9bcd43ce36b63bdd7", dtSInfo;desc="0", dtRpid;desc="1331041591"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

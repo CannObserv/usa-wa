@@ -1,0 +1,550 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,mimetype&collapse=urlkey&url=src.wastateleg.org/wp-content/uploads/&matchType=prefix&filter=mimetype:application/pdf&limit=5000
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","mimetype"],
+
+        ["20161215054040","http://src.wastateleg.org/wp-content/uploads/2016/02/160222-from-the-front-lines-at-the-Department-of-Corrections.pdf","200","application/pdf"],
+
+        ["20161215054028","http://src.wastateleg.org/wp-content/uploads/2016/02/160301-One-page-summary-testimony-reveals-flaws-in-governors-DOC-report.pdf","200","application/pdf"],
+
+        ["20161215054004","http://src.wastateleg.org/wp-content/uploads/2016/02/DOC-Governors-Report-Errors-and-Omissions.pdf","200","application/pdf"],
+
+        ["20161215053911","http://src.wastateleg.org/wp-content/uploads/2016/02/DOC-Overview-Early-Release-Debacle.pdf","200","application/pdf"],
+
+        ["20161215053918","http://src.wastateleg.org/wp-content/uploads/2016/02/DOC-Responsibility-of-Warner-and-Executive-Branch.pdf","200","application/pdf"],
+
+        ["20161215053925","http://src.wastateleg.org/wp-content/uploads/2016/02/DOC-Warners-Misplaced-Priority-STRONG-R.pdf","200","application/pdf"],
+
+        ["20161215053936","http://src.wastateleg.org/wp-content/uploads/2016/02/DOC-Warners-Troubled-Contractor-Assessments-dot-com.pdf","200","application/pdf"],
+
+        ["20161215054618","http://src.wastateleg.org/wp-content/uploads/2016/05/160222-FixDOC-program-DOC-employee-comments.pdf","200","application/pdf"],
+
+        ["20161215054110","http://src.wastateleg.org/wp-content/uploads/2016/05/160524-Majority-Report-FINAL-approved.pdf","200","application/pdf"],
+
+        ["20161215054552","http://src.wastateleg.org/wp-content/uploads/2016/05/160524-Senate-Report-One-Pager-002.pdf","200","application/pdf"],
+
+        ["20161215054614","http://src.wastateleg.org/wp-content/uploads/2016/05/160525-FAQ-about-the-Senate-DOC-investigation.pdf","200","application/pdf"],
+
+        ["20161215054607","http://src.wastateleg.org/wp-content/uploads/2016/05/160525-Key-Takeaways-from-Senate-DOC-investigation.pdf","200","application/pdf"],
+
+        ["20161215054539","http://src.wastateleg.org/wp-content/uploads/2016/05/160525-press-release-FINAL-Senate-DOC-report.pdf","200","application/pdf"],
+
+        ["20161215054246","http://src.wastateleg.org/wp-content/uploads/2016/05/Exhibits-1-15.pdf","200","application/pdf"],
+
+        ["20161215054501","http://src.wastateleg.org/wp-content/uploads/2016/05/Exhibits-16.pdf","200","application/pdf"],
+
+        ["20161215054517","http://src.wastateleg.org/wp-content/uploads/2016/05/Exhibits-17-22.pdf","200","application/pdf"],
+
+        ["20170805220518","http://src.wastateleg.org/wp-content/uploads/2016/05/Majority-Report-FINAL.pdf","200","application/pdf"],
+
+        ["20220523072930","http://src.wastateleg.org/wp-content/uploads/2016/05/Majority-Report-FINAL.pdf?ref=hackernoon.com","200","application/pdf"],
+
+        ["20161215054530","http://src.wastateleg.org/wp-content/uploads/2016/05/S-5264.3.pdf","200","application/pdf"],
+
+        ["20161215054120","http://src.wastateleg.org/wp-content/uploads/2016/05/Senate-Law-and-Justice-Committee-Hearing-Transcripts.pdf","200","application/pdf"],
+
+        ["20161215054611","http://src.wastateleg.org/wp-content/uploads/2016/05/Why-the-Senate-DOC-Investigation-is-Important.pdf","200","application/pdf"],
+
+        ["20161215054130","http://src.wastateleg.org/wp-content/uploads/2016/05/Witness-Statements.pdf","200","application/pdf"],
+
+        ["20161229223337","http://src.wastateleg.org/wp-content/uploads/2016/12/Leg-Accomplishments-for-MCC-anniversary-1.pdf","200","application/pdf"],
+
+        ["20210227001141","https://src.wastateleg.org/wp-content/uploads/2017/01/Improving-Student-Outcome.pdf","200","application/pdf"],
+
+        ["20240713215430","http://src.wastateleg.org/wp-content/uploads/2017/02/District-by-district-breakdown-of-the-Education-Equality-Act.pdf","200","application/pdf"],
+
+        ["20230325231906","http://src.wastateleg.org/wp-content/uploads/2017/02/Education-Equality-Act-District.pdf","200","application/pdf"],
+
+        ["20170629044436","http://src.wastateleg.org/wp-content/uploads/2017/03/0018_001.pdf","200","application/pdf"],
+
+        ["20240718233146","http://src.wastateleg.org/wp-content/uploads/2017/03/2017-Budget-talking-points-Foster-Care.pdf","200","application/pdf"],
+
+        ["20240727012437","http://src.wastateleg.org/wp-content/uploads/2017/03/2017-budget-talking-points-public-employee-compensation.pdf","200","application/pdf"],
+
+        ["20240730063238","http://src.wastateleg.org/wp-content/uploads/2017/03/2017-budget-talking-points-public-safety.pdf","200","application/pdf"],
+
+        ["20240719010558","http://src.wastateleg.org/wp-content/uploads/2017/03/2017-Higher-Ed-Budget-Talking-Points-1.pdf","200","application/pdf"],
+
+        ["20240730183119","http://src.wastateleg.org/wp-content/uploads/2017/03/Budget-Overview-One-Pager.pdf","200","application/pdf"],
+
+        ["20170701222858","http://src.wastateleg.org/wp-content/uploads/2017/03/Highlights-2017-Final-Draft_3.pdf","200","application/pdf"],
+
+        ["20231003043149","http://src.wastateleg.org/wp-content/uploads/2017/03/Hirst-status-summary-3-31-17-1.pdf","200","application/pdf"],
+
+        ["20171009160910","http://src.wastateleg.org/wp-content/uploads/2017/03/House-plans-to-test-strength-of-WA.pdf","200","application/pdf"],
+
+        ["20201125025308","http://src.wastateleg.org/wp-content/uploads/2017/03/OneWaEdEquityActbyDistrict3-21.pdf","200","application/pdf"],
+
+        ["20240706234537","http://src.wastateleg.org/wp-content/uploads/2017/03/Thank-You-SB-5734.pdf","200","application/pdf"],
+
+        ["20231004165609","http://src.wastateleg.org/wp-content/uploads/2017/04/170421-Income-tax-legislation-1985-2017-1.pdf","200","application/pdf"],
+
+        ["20231004174731","http://src.wastateleg.org/wp-content/uploads/2017/04/170421-Members-of-Senate-Democratic-Caucus-who-have-sponsored-or-cosponsored-income-tax-legislation.pdf","200","application/pdf"],
+
+        ["20231004161859","http://src.wastateleg.org/wp-content/uploads/2017/04/History-of-income-tax-votes-in-Washington-.pdf","200","application/pdf"],
+
+        ["20231004174452","http://src.wastateleg.org/wp-content/uploads/2017/04/Mercier-LM-HB-1730SB5111.pdf","200","application/pdf"],
+
+        ["20240414074745","https://src.wastateleg.org/wp-content/uploads/2017/04/statedorscapitalgainsincome.pdf","200","application/pdf"],
+
+        ["20201125032121","http://src.wastateleg.org/wp-content/uploads/2017/05/Finne-blog-bullying-those-you-disagree-with-does-not-help-public-schools-5.4.17.pdf","200","application/pdf"],
+
+        ["20201125031218","http://src.wastateleg.org/wp-content/uploads/2017/05/Finne-Duty-Code-61-How-kids-pay-for-WEA-union-lobbying-5.31.17.pdf","200","application/pdf"],
+
+        ["20201125025908","http://src.wastateleg.org/wp-content/uploads/2017/05/Finne-OpEd-No-Need-to-Raise-Taxes-for-McCleary-4-21-2017.pdf","200","application/pdf"],
+
+        ["20201125025051","http://src.wastateleg.org/wp-content/uploads/2017/05/Finne-oped-State-Senates-budget-makes-increases-not-cuts-5-30-2017.pdf","200","application/pdf"],
+
+        ["20201125030234","http://src.wastateleg.org/wp-content/uploads/2017/05/Schoesler-statement-on-second-session-2.pdf","200","application/pdf"],
+
+        ["20201125031132","http://src.wastateleg.org/wp-content/uploads/2017/07/July-7-2017-Letter-from-Associations-Supporting-SB-5239.pdf","200","application/pdf"],
+
+        ["20201125024222","http://src.wastateleg.org/wp-content/uploads/2017/08/Clark-blog-Where-do-we-go-from-here-to-provide-a-Hirst-fix-to-Washington-families-7.31.17.31.pdf","200","application/pdf"],
+
+        ["20201125024146","http://src.wastateleg.org/wp-content/uploads/2017/08/Frost-PN-8-16-17.pdf","200","application/pdf"],
+
+        ["20201125024625","http://src.wastateleg.org/wp-content/uploads/2017/09/Economic-Study.final_9_7_2017.pdf","200","application/pdf"],
+
+        ["20201125024025","http://src.wastateleg.org/wp-content/uploads/2017/09/Mercier-blog-What-advice-did-Governor-receive-on-BandO-tax-cut-veto-9.22.17.pdf","200","application/pdf"],
+
+        ["20201125032214","http://src.wastateleg.org/wp-content/uploads/2018/01/The-Santa-Clara-Weekly-_-September-2011-_-Issue-37-_-California-Voting-Rights-Act_-An-8-Million-Bill-for-Taxpayers.pdf","200","application/pdf"],
+
+        ["20201125024302","http://src.wastateleg.org/wp-content/uploads/2018/02/SB-6199-Memo.pdf","200","application/pdf"],
+
+        ["20201125031404","http://src.wastateleg.org/wp-content/uploads/2018/06/Supreme-Court-order-in-McCleary.pdf","200","application/pdf"],
+
+        ["20201125032707","http://src.wastateleg.org/wp-content/uploads/2018/11/Affordable-Housing-Homelesness-Press-Conference-Materials.pdf","200","application/pdf"],
+
+        ["20240715021550","https://src.wastateleg.org/wp-content/uploads/2018/12/2019-SRC-Committee-1.pdf","200","application/pdf"],
+
+        ["20261117195406","https://src.wastateleg.org/wp-content/uploads/2019/02/billig-letter-signed.pdf","200","application/pdf"],
+
+        ["20200925103506","http://src.wastateleg.org/wp-content/uploads/2019/02/Castillo-Jr-Noe-Housing-Finance-Commissio-GOV-Application.pdf","200","application/pdf"],
+
+        ["20240801142435","http://src.wastateleg.org/wp-content/uploads/2019/02/Castillo-under-penalty-of-perjury.pdf","200","application/pdf"],
+
+        ["20200925103758","http://src.wastateleg.org/wp-content/uploads/2019/02/Castillo-WATCH-Rapsheet-Washington-State-Patrol-2.12.19.pdf","200","application/pdf"],
+
+        ["20240801150039","http://src.wastateleg.org/wp-content/uploads/2019/08/97195-1.Black_.OBan_.pdf","200","application/pdf"],
+
+        ["20200408124709","http://src.wastateleg.org/wp-content/uploads/2019/08/OBanPaddenAmicusFINAL.pdf","200","application/pdf"],
+
+        ["20201125032540","http://src.wastateleg.org/wp-content/uploads/2020/01/Crisis-at-home-bills.pdf","200","application/pdf"],
+
+        ["20201125031801","http://src.wastateleg.org/wp-content/uploads/2020/01/Fortunato-Housing-Homelessness-Package-012120.pdf","200","application/pdf"],
+
+        ["20200925101136","https://src.wastateleg.org/wp-content/uploads/2020/01/Income-tax-package-2-191021-We-dont-need-the-money-updated-new-nos.pdf","200","application/pdf"],
+
+        ["20200925111634","https://src.wastateleg.org/wp-content/uploads/2020/01/Income-tax-package-3-190916-Whats-the-matter-with-an-income-tax-1.pdf","200","application/pdf"],
+
+        ["20200925101402","https://src.wastateleg.org/wp-content/uploads/2020/01/Income-tax-package-4-190917-Tax-advocates-have-created-a-phony-crisis-1.pdf","200","application/pdf"],
+
+        ["20200925101620","https://src.wastateleg.org/wp-content/uploads/2020/01/Income-tax-package-5-191023-A-capital-gains-income-tax-is-an-income-tax-and-why-it-matters.pdf","200","application/pdf"],
+
+        ["20200925090547","https://src.wastateleg.org/wp-content/uploads/2020/01/Income-tax-package-6-190920-A-capital-gains-income-tax-would-eventually-hit-all-of-us.pdf","200","application/pdf"],
+
+        ["20200925102141","https://src.wastateleg.org/wp-content/uploads/2020/01/Income-tax-package-7-191002-Its-not-about-fairness-its-about-more-ness.pdf","200","application/pdf"],
+
+        ["20200925112830","https://src.wastateleg.org/wp-content/uploads/2020/01/Income-tax-package-8-191001-You-cant-trust-what-people-say-1.pdf","200","application/pdf"],
+
+        ["20201125030045","http://src.wastateleg.org/wp-content/uploads/2020/01/Wisconsins-response.pdf","200","application/pdf"],
+
+        ["20201125025753","http://src.wastateleg.org/wp-content/uploads/2020/02/2020-Propety-Tax-Facts-1.pdf","200","application/pdf"],
+
+        ["20200420050115","http://src.wastateleg.org/wp-content/uploads/2020/03/2020-COVID-19-Letter-to-Gov-RE-residential-construction.pdf","200","application/pdf"],
+
+        ["20210125100235","http://src.wastateleg.org/wp-content/uploads/2020/03/2020-COVID-19-Letter-to-Gov-RE-residential-construction.pdf?fbclid=IwAR2p0KSDbwmopEaG4EQ-s4BkXa8xwWQFSu486liC1cdD4QCYfUC8y66XiSI","200","application/pdf"],
+
+        ["20201125030815","http://src.wastateleg.org/wp-content/uploads/2020/03/WVSD-Spokane-Letter-to-Gov.-Inslee-RE-ESSB-5395.pdf","200","application/pdf"],
+
+        ["20201125030113","http://src.wastateleg.org/wp-content/uploads/2020/04/survey-summary-final3.pdf","200","application/pdf"],
+
+        ["20240801164025","http://src.wastateleg.org/wp-content/uploads/2020/05/Ltr-to-Gov-Special-session-request-5-29-20.pdf","200","application/pdf"],
+
+        ["20200528202233","http://src.wastateleg.org/wp-content/uploads/2020/05/Republican-Guiding-Principles-and-Framework-for-2020-Special-Session-May-21.pdf","200","application/pdf"],
+
+        ["20240619181942","http://src.wastateleg.org/wp-content/uploads/2020/05/Republican-Guiding-Principles-and-Framework-for-2020-Special-Session-May-21.pdf?utm_source=Wire+News+Alerts&utm_campaign=6be1ab00e7-Morning+Wire+April+17_COPY_01&utm_medium=email&utm_term=0_5c5dd551fd-6be1ab00e7-331626073","200","application/pdf"],
+
+        ["20240813084005","http://src.wastateleg.org/wp-content/uploads/2020/06/FINAL-Schoesler-King-statement-on-ruling-on-Inslee-vetoes.pdf","200","application/pdf"],
+
+        ["20210125104614","http://src.wastateleg.org/wp-content/uploads/2020/09/catastrophic-incident-letter-no-signatures.pdf","200","application/pdf"],
+
+        ["20240813050840","http://src.wastateleg.org/wp-content/uploads/2020/09/catastrophic-incident-letter-no-signatures.pdf?fbclid=IwAR1Ph1-sPU5lVoUwhToNRZDKxBdyxDTdg0cRv9zlZ6H-EQtZErk2pSMnEeo","200","application/pdf"],
+
+        ["20201205223522","http://src.wastateleg.org/wp-content/uploads/2020/11/Economic-Sense-32-We-Are-Failing-Our-Children-Literally-and-Figuratively.pdf","200","application/pdf"],
+
+        ["20220303072409","http://src.wastateleg.org/wp-content/uploads/2020/11/K-12-outbreak-report.pdf","200","application/pdf"],
+
+        ["20220303072520","http://src.wastateleg.org/wp-content/uploads/2020/11/King-Co-public-health-advisory-Nov-2.pdf","200","application/pdf"],
+
+        ["20250418195834","https://src.wastateleg.org/wp-content/uploads/2020/12/FINALSpecial-Session-Letter-to-Members_-HOUSE.pdf","200","application/pdf"],
+
+        ["20261117192402","https://src.wastateleg.org/wp-content/uploads/2020/12/Special-Session-Letter-to-Members_Senate.pdf","200","application/pdf"],
+
+        ["20240714112619","https://src.wastateleg.org/wp-content/uploads/2021/01/Appointment-to-the-Redistricting-Commission-2021-LEGPETERSO-RUL.pdf","200","application/pdf"],
+
+        ["20251005132433","https://src.wastateleg.org/wp-content/uploads/2021/01/Braun-letter-to-the-governor-1-5-21.pdf","200","application/pdf"],
+
+        ["20210118215014","http://src.wastateleg.org/wp-content/uploads/2021/01/Copy-of-Vaccine-Shots-by-State.pdf","200","application/pdf"],
+
+        ["20210202235421","http://src.wastateleg.org/wp-content/uploads/2021/01/Legacy-of-Liberty-Booklet-1-2021.pdf","200","application/pdf"],
+
+        ["20250430204119","https://src.wastateleg.org/wp-content/uploads/2021/02/2021-session-comms-cover-sheet-final.pdf","200","application/pdf"],
+
+        ["20240807200229","https://src.wastateleg.org/wp-content/uploads/2021/02/Accelerated-School-Opening-2-23-21.pdf","200","application/pdf"],
+
+        ["20261030204642","https://src.wastateleg.org/wp-content/uploads/2021/02/Braun-fences-letter.pdf","200","application/pdf"],
+
+        ["20250430203749","https://src.wastateleg.org/wp-content/uploads/2021/02/SB-5451-Highlights.pdf","200","application/pdf"],
+
+        ["20210213202514","http://src.wastateleg.org/wp-content/uploads/2021/02/SEEN-AND-HEARD-2_12-21.pdf","200","application/pdf"],
+
+        ["20210227172535","http://src.wastateleg.org/wp-content/uploads/2021/02/SEEN-AND-HEARD-2_26_21.pdf","200","application/pdf"],
+
+        ["20210302213835","http://src.wastateleg.org/wp-content/uploads/2021/03/2021-Democrat-tax-proposals-002.pdf","200","application/pdf"],
+
+        ["20240525010101","https://src.wastateleg.org/wp-content/uploads/2021/03/Accelerated-School-Opening-2-23-21.pdf","200","application/pdf"],
+
+        ["20210306013123","http://src.wastateleg.org/wp-content/uploads/2021/03/Income-Tax-Ballot-Measures.pdf","200","application/pdf"],
+
+        ["20210308215904","http://src.wastateleg.org/wp-content/uploads/2021/03/Open-Safe-Open-now-Letter-to-Gov-3-8.pdf","200","application/pdf"],
+
+        ["20210304215532","http://src.wastateleg.org/wp-content/uploads/2021/03/Open-Safe-Open-Now-the-Republican-plan-for-Phase-3-and-beyond-correct.pdf","200","application/pdf"],
+
+        ["20210304170704","http://src.wastateleg.org/wp-content/uploads/2021/03/Open-Safe-Open-Now-the-Republican-plan-for-Phase-3-and-beyond02.pdf","200","application/pdf"],
+
+        ["20210302211643","http://src.wastateleg.org/wp-content/uploads/2021/03/Phase-3-Letter-022421.pdf","200","application/pdf"],
+
+        ["20210423211013","http://src.wastateleg.org/wp-content/uploads/2021/04/2021-Democrat-Tax-Fee-Proposals.pdf","200","application/pdf"],
+
+        ["20210412193740","http://src.wastateleg.org/wp-content/uploads/2021/04/SEEN-AND-HEARD-4_11_21-2.pdf","200","application/pdf"],
+
+        ["20210412014009","http://src.wastateleg.org/wp-content/uploads/2021/04/SEEN-AND-HEARD-4_11_21.pdf","200","application/pdf"],
+
+        ["20210418014038","http://src.wastateleg.org/wp-content/uploads/2021/04/SEEN-AND-HEARD-4_16_21.pdf","200","application/pdf"],
+
+        ["20210514013434","http://src.wastateleg.org/wp-content/uploads/2021/05/Letter-to-Governor-Hospitality-Industry.pdf","200","application/pdf"],
+
+        ["20210512231518","http://src.wastateleg.org/wp-content/uploads/2021/05/Letter-to-Governor-Hospitality-Industry.pdf?roi=echo3-65219647413-58031386-c617ada5320fa77a99cb67e3323d29a1&","200","application/pdf"],
+
+        ["20210709184117","http://src.wastateleg.org/wp-content/uploads/2021/07/SEEN-AND-HEARD-7_09_21.pdf","200","application/pdf"],
+
+        ["20221222160817","https://src.wastateleg.org/wp-content/uploads/2021/08/20200828-washington-state-patrol-investigative-report.pdf","200","application/pdf"],
+
+        ["20240801141754","http://src.wastateleg.org/wp-content/uploads/2021/09/JF_Leg_Proposal.pdf","200","application/pdf"],
+
+        ["20211007010922","http://src.wastateleg.org/wp-content/uploads/2021/10/Covid-Healthcare-letter_.pdf","200","application/pdf"],
+
+        ["20230529181025","http://src.wastateleg.org/wp-content/uploads/2021/12/211217-SRC-income-tax-package-compressed.pdf","200","application/pdf"],
+
+        ["20230529174548","http://src.wastateleg.org/wp-content/uploads/2021/12/Income-tax-package-3-updated-211216-190916-Whats-the-matter-with-an-income-tax.pdf","200","application/pdf"],
+
+        ["20230529192717","http://src.wastateleg.org/wp-content/uploads/2021/12/Income-tax-package-4-updated-211216-210106-Tax-advocates-have-created-a-phony-crisis.pdf","200","application/pdf"],
+
+        ["20230529184209","http://src.wastateleg.org/wp-content/uploads/2021/12/Income-tax-package-5-updated-211216-191023-A-capital-gains-income-tax-is-an-income-tax-and-why-it-matters.pdf","200","application/pdf"],
+
+        ["20230607003855","http://src.wastateleg.org/wp-content/uploads/2021/12/Income-tax-package-7-191002-Its-not-about-fairness-its-about-more-ness.pdf","200","application/pdf"],
+
+        ["20230529192411","http://src.wastateleg.org/wp-content/uploads/2021/12/Income-tax-package-8-updated-211216-200106-You-cant-trust-what-people-say.pdf","200","application/pdf"],
+
+        ["20240801142322","http://src.wastateleg.org/wp-content/uploads/2022/01/2022-Priorities-Washington-Press-Kit.pdf","200","application/pdf"],
+
+        ["20220111153608","http://src.wastateleg.org/wp-content/uploads/2022/01/Addressing-SBOH-internment-rumors.pdf","200","application/pdf"],
+
+        ["20220114013616","http://src.wastateleg.org/wp-content/uploads/2022/01/COVID-Healthcare-letter-to-Gov.-Inslee-Oct.-6-2021.pdf","200","application/pdf"],
+
+        ["20240611162432","https://src.wastateleg.org/wp-content/uploads/2022/01/RepublicanSafeWashingtonPackageV5.pdf","200","application/pdf"],
+
+        ["20230529185305","http://src.wastateleg.org/wp-content/uploads/2022/01/SRC-Priorities-for-WA-Final-1-3-2022.pdf","200","application/pdf"],
+
+        ["20220209204621","http://src.wastateleg.org/wp-content/uploads/2022/02/Feb.-1-Senate-Republican-letter-to-Gov.-Inslee-End-the-Mask-Mandate.pdf","200","application/pdf"],
+
+        ["20220217191658","http://src.wastateleg.org/wp-content/uploads/2022/02/lettertoGovernorInslee020922.pdf","200","application/pdf"],
+
+        ["20220217203948","http://src.wastateleg.org/wp-content/uploads/2022/02/lettertoGovernorInslee020922.pdf?fbclid=IwAR06f6nr2CFwWeOKtg1WfeD32zSOXKMSiPGLkHhnaG_7wPCbau7zmM5PXzk","200","application/pdf"],
+
+        ["20240222111521","http://src.wastateleg.org/wp-content/uploads/2022/03/Life-Under-Move-Ahead-WA.pdf","200","application/pdf"],
+
+        ["20220301204119","http://src.wastateleg.org/wp-content/uploads/2022/03/pdf-proposal-2-28-22.pdf","200","application/pdf"],
+
+        ["20240222102504","http://src.wastateleg.org/wp-content/uploads/2022/03/R-vs-D-Transportation-Revenue-Comparison002.pdf","200","application/pdf"],
+
+        ["20230607001003","http://src.wastateleg.org/wp-content/uploads/2022/04/2022-Fast-Facts-FINAL.pdf","200","application/pdf"],
+
+        ["20220413174543","http://src.wastateleg.org/wp-content/uploads/2022/04/Election-Districts-court-case-2022.pdf","200","application/pdf"],
+
+        ["20221025200744","http://src.wastateleg.org/wp-content/uploads/2022/10/petition-to-JARRC-re-proposed-rule-about-income-tax-WAC-458-20-300.pdf","200","application/pdf"],
+
+        ["20230528092146","http://src.wastateleg.org/wp-content/uploads/2023/02/Ongoing-Tally-of-Relevant-Affordability-Articles.pdf","200","application/pdf"],
+
+        ["20230604200059","http://src.wastateleg.org/wp-content/uploads/2023/02/Ongoing-Tally-of-Relevant-Education-Articles.pdf","200","application/pdf"],
+
+        ["20230604203714","http://src.wastateleg.org/wp-content/uploads/2023/02/Ongoing-Tally-of-Relevant-Public-Safety-Articles.pdf","200","application/pdf"],
+
+        ["20261117203147","https://src.wastateleg.org/wp-content/uploads/2023/03/Ann-Davison-Bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203144","https://src.wastateleg.org/wp-content/uploads/2023/03/Bruce-Dammeier-bio-WA-of-Distinction-BZ.pdf","200","application/pdf"],
+
+        ["20261117203151","https://src.wastateleg.org/wp-content/uploads/2023/03/Cathy-McMorris-Rodgers-bio-WA-of-Distinction-FINAL.pdf","200","application/pdf"],
+
+        ["20251206110502","https://src.wastateleg.org/wp-content/uploads/2023/03/Dino-Rossi-bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203158","https://src.wastateleg.org/wp-content/uploads/2023/03/Doug-Ericksen-bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203147","https://src.wastateleg.org/wp-content/uploads/2023/03/Ed-Schweitzer-WA-of-Distinction-FINAL.pdf","200","application/pdf"],
+
+        ["20241213120950","https://src.wastateleg.org/wp-content/uploads/2023/03/Irv-Newhouse-bio-WA-of-Distinction-BZ.pdf","200","application/pdf"],
+
+        ["20261117203142","https://src.wastateleg.org/wp-content/uploads/2023/03/Kan-Qiu-bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203148","https://src.wastateleg.org/wp-content/uploads/2023/03/Kemper-Freeman-bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203138","https://src.wastateleg.org/wp-content/uploads/2023/03/Kim-Wyman-bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203157","https://src.wastateleg.org/wp-content/uploads/2023/03/Linda-Parlette-bio-Washingtonians-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203134","https://src.wastateleg.org/wp-content/uploads/2023/03/Linda-Yang-bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203146","https://src.wastateleg.org/wp-content/uploads/2023/03/Ralph-Munro-bio-WA-of-Distinction-FINAL-LAST.pdf","200","application/pdf"],
+
+        ["20261117203142","https://src.wastateleg.org/wp-content/uploads/2023/03/Randi-Becker-bio-WA-of-Distinction-BZ.pdf","200","application/pdf"],
+
+        ["20261117203137","https://src.wastateleg.org/wp-content/uploads/2023/03/Sarah-Rindlaub-bio-WA-of-Distinction-FINAL.pdf","200","application/pdf"],
+
+        ["20261117203141","https://src.wastateleg.org/wp-content/uploads/2023/03/Skip-Rowley-bio-WA-of-Distinction-FINAL.pdf","200","application/pdf"],
+
+        ["20230811124402","http://src.wastateleg.org/wp-content/uploads/2023/07/Brandi-Kruse-letter-to-Hobbs.pdf","200","application/pdf"],
+
+        ["20230811124410","http://src.wastateleg.org/wp-content/uploads/2023/07/Letter-to-SOS-Hobbs-and-ATG-Ferguson.pdf","200","application/pdf"],
+
+        ["20240617193515","https://src.wastateleg.org/wp-content/uploads/2023/08/2023-response-to-legislators-petition-signatures-FINAL.pdf","200","application/pdf"],
+
+        ["20240802181251","https://src.wastateleg.org/wp-content/uploads/2023/09/Garcia-dissent.pdf","200","application/pdf"],
+
+        ["20231003040256","http://src.wastateleg.org/wp-content/uploads/2023/09/Garcia.pdf","200","application/pdf"],
+
+        ["20230930101645","https://src.wastateleg.org/wp-content/uploads/2023/09/SotoPalmerOp.pdf","200","application/pdf"],
+
+        ["20230926021431","http://src.wastateleg.org/wp-content/uploads/2023/09/Student-Achievement-and-the-PandemicAnalysis-of-Test-Scores-Earnings-and-Recovery-Interventions-002.pdf","200","application/pdf"],
+
+        ["20231202024050","http://src.wastateleg.org/wp-content/uploads/2023/10/Good_Bad_Ugly_Bills_2022.pdf","200","application/pdf"],
+
+        ["20231202024152","http://src.wastateleg.org/wp-content/uploads/2023/10/Good_Bad_Ugly_Bills_2023.pdf","200","application/pdf"],
+
+        ["20231202031034","http://src.wastateleg.org/wp-content/uploads/2023/10/Support-for-Israel.pdf","200","application/pdf"],
+
+        ["20231115012139","https://src.wastateleg.org/wp-content/uploads/2023/11/FINAL-Cultivate-Washington-flyer-2023.pdf","200","application/pdf"],
+
+        ["20231226142524","https://src.wastateleg.org/wp-content/uploads/2023/12/TorresLetteronRedistricting.pdf","200","application/pdf"],
+
+        ["20240125204723","https://src.wastateleg.org/wp-content/uploads/2024/01/Rational-Steps-8-Property-Taxes-are-Too-Low%E2%80%A6-Seriously.pdf","200","application/pdf"],
+
+        ["20240714132342","https://src.wastateleg.org/wp-content/uploads/2024/02/Good-Bad-Bills-as-of-Policy-Cutoff-2024-003.pdf","200","application/pdf"],
+
+        ["20240414085749","https://src.wastateleg.org/wp-content/uploads/2024/02/Interior-Plants-Dark-Green-Simple-Newsletter-Template-4.pdf","200","application/pdf"],
+
+        ["20251005131847","https://src.wastateleg.org/wp-content/uploads/2024/03/BILL-LIST-session-wrap-up-2024.pdf","200","application/pdf"],
+
+        ["20240414083256","https://src.wastateleg.org/wp-content/uploads/2024/03/Supplemental-Points-for-Caucus-Final.pdf","200","application/pdf"],
+
+        ["20240813064629","https://src.wastateleg.org/wp-content/uploads/2024/03/TALKING-POINTS-Republican-Wins-2024.pdf","200","application/pdf"],
+
+        ["20240414070553","https://src.wastateleg.org/wp-content/uploads/2024/03/TALKING-POINTS-Supplemental-capital-budget-2024.pdf","200","application/pdf"],
+
+        ["20240414080542","https://src.wastateleg.org/wp-content/uploads/2024/03/TALKING-POINTS-Supplemental-operating-budget-conference-2024.pdf","200","application/pdf"],
+
+        ["20240414074149","https://src.wastateleg.org/wp-content/uploads/2024/03/veto_letter_5950.pdf","200","application/pdf"],
+
+        ["20241213041102","https://src.wastateleg.org/wp-content/uploads/2024/12/2025-CoC-final-member-list-002.pdf","200","application/pdf"],
+
+        ["20250908160550","https://src.wastateleg.org/wp-content/uploads/2024/12/2025-Revenue-Discussion-slides.pdf","200","application/pdf"],
+
+        ["20250908161859","https://src.wastateleg.org/wp-content/uploads/2024/12/2025-SDC-revenue-policy-handout-FINAL.pdf","200","application/pdf"],
+
+        ["20241213042930","https://src.wastateleg.org/wp-content/uploads/2024/12/Final-List-Committee-on-Committee-003.pdf","200","application/pdf"],
+
+        ["20250118011758","https://src.wastateleg.org/wp-content/uploads/2025/01/SRC-Newsflash-0120-0124.pdf","200","application/pdf"],
+
+        ["20251205215428","https://src.wastateleg.org/wp-content/uploads/2025/02/APPROVED-backgrounder-for-Housing-Solutions-Washington-2.pdf","200","application/pdf"],
+
+        ["20250421152410","https://src.wastateleg.org/wp-content/uploads/2025/02/EMC-Research-Poll-Results-Jan.-2025-for-the-web.pdf","200","application/pdf"],
+
+        ["20250325171404","https://src.wastateleg.org/wp-content/uploads/2025/02/EMC-Research-Poll-Results-Jan.-2025.pdf","200","application/pdf"],
+
+        ["20250401050520","https://src.wastateleg.org/wp-content/uploads/2025/03/FINAL-DRAFT-2025-27-tax-bills.pdf","200","application/pdf"],
+
+        ["20250319193642","https://src.wastateleg.org/wp-content/uploads/2025/03/Good-Bad-Bill-List-as-per-House-of-Origin-Cutoff-2025-v5.pdf","200","application/pdf"],
+
+        ["20251005123719","https://src.wastateleg.org/wp-content/uploads/2025/03/Good-Bills-Bad-Bills-3-17.pdf","200","application/pdf"],
+
+        ["20250324172356","https://src.wastateleg.org/wp-content/uploads/2025/03/Save-Washington-Press-Kit-1.pdf","200","application/pdf"],
+
+        ["20250317033341","https://src.wastateleg.org/wp-content/uploads/2025/03/Save-Washington-Press-Kit.pdf","200","application/pdf"],
+
+        ["20250324172921","https://src.wastateleg.org/wp-content/uploads/2025/03/Senate-Republican-Budget-Brief-Long-Version-NO-speaker-notes-1.pdf","200","application/pdf"],
+
+        ["20250313012120","https://src.wastateleg.org/wp-content/uploads/2025/03/Senate-Republican-Budget-Brief-Long-Version-NO-speaker-notes.pdf","200","application/pdf"],
+
+        ["20261117203200","https://src.wastateleg.org/wp-content/uploads/2025/03/Senate-Republican-Budget-Brief-March-6-Draft.pdf","200","application/pdf"],
+
+        ["20260106163612","https://src.wastateleg.org/wp-content/uploads/2025/04/April-2025-Letters-of-Support-for-funding-in-the-2025-27-Capital-Budget-for-the-EL-22-1-Project.pdf","200","application/pdf"],
+
+        ["20260711142735","https://src.wastateleg.org/wp-content/uploads/2025/04/BIAW-housing-graphic-for-print.pdf","200","application/pdf"],
+
+        ["20260711153037","https://src.wastateleg.org/wp-content/uploads/2025/04/Democrats-property-tax-cartoon-PDF-for-print.pdf","200","application/pdf"],
+
+        ["20260711143618","https://src.wastateleg.org/wp-content/uploads/2025/04/Democrats-property-tax-cartoon.pdf","200","application/pdf"],
+
+        ["20250418095514","https://src.wastateleg.org/wp-content/uploads/2025/04/DRAFT-2025-27-tax-bills-v2-corrected.pdf","200","application/pdf"],
+
+        ["20260711140212","https://src.wastateleg.org/wp-content/uploads/2025/04/Fergusons-criteria-comparison-large-without-logo-for-print.pdf","200","application/pdf"],
+
+        ["20250418194959","https://src.wastateleg.org/wp-content/uploads/2025/04/FINAL-DRAFT-property-tax-press-conference-fact-sheet-v2.pdf","200","application/pdf"],
+
+        ["20260711145104","https://src.wastateleg.org/wp-content/uploads/2025/04/Property-tax-analysis-past-decade-for-print.pdf","200","application/pdf"],
+
+        ["20260711141020","https://src.wastateleg.org/wp-content/uploads/2025/04/Property-tax-home-graphic-1.pdf","200","application/pdf"],
+
+        ["20260711154918","https://src.wastateleg.org/wp-content/uploads/2025/04/Property-tax-home-graphic-2.pdf","200","application/pdf"],
+
+        ["20260711145217","https://src.wastateleg.org/wp-content/uploads/2025/04/Property-tax-regressive-for-print.pdf","200","application/pdf"],
+
+        ["20260711143235","https://src.wastateleg.org/wp-content/uploads/2025/04/revenue-growth-chart-print.pdf","200","application/pdf"],
+
+        ["20260711142618","https://src.wastateleg.org/wp-content/uploads/2025/05/Copy-of-Property-Tax-with-CON-count-for-print-1.pdf","200","application/pdf"],
+
+        ["20260711150210","https://src.wastateleg.org/wp-content/uploads/2025/05/PROPERTY-TAX-.pdf","200","application/pdf"],
+
+        ["20260711152925","https://src.wastateleg.org/wp-content/uploads/2025/05/Property-Tax-CON-PIE-for-print.pdf","200","application/pdf"],
+
+        ["20251206131725","https://src.wastateleg.org/wp-content/uploads/2025/09/Employer-costs.pdf","200","application/pdf"],
+
+        ["20260105080632","https://src.wastateleg.org/wp-content/uploads/2025/12/25-07-Atmospheric-River.pdf","200","application/pdf"],
+
+        ["20260116142010","https://src.wastateleg.org/wp-content/uploads/2026/01/podcast_transcript.pdf","200","application/pdf"],
+
+        ["20260105105808","https://src.wastateleg.org/wp-content/uploads/2026/01/Regressivity-study.pdf","200","application/pdf"],
+
+        ["20260213135243","https://src.wastateleg.org/wp-content/uploads/2026/02/Elephant_in_the_Dome_Transcript.pdf","200","application/pdf"],
+
+        ["20260228020830","https://src.wastateleg.org/wp-content/uploads/2026/02/Tax-menu-w-anti-regressivity-argument-3.5-billion-v2.pdf","200","application/pdf"],
+
+        ["20260326022306","https://src.wastateleg.org/wp-content/uploads/2026/03/Capital-and-Transpo-Budgets-FINAL2.pdf","200","application/pdf"],
+
+        ["20260326034625","https://src.wastateleg.org/wp-content/uploads/2026/03/How-the-Sausage-is-Made-edited-for-print-1-1.pdf","200","application/pdf"],
+
+        ["20260326064627","https://src.wastateleg.org/wp-content/uploads/2026/03/Income-tax-explainer-wquotes-final.pdf","200","application/pdf"],
+
+        ["20260326103046","https://src.wastateleg.org/wp-content/uploads/2026/03/Income-Tax-FINAL2.pdf","200","application/pdf"],
+
+        ["20260326030647","https://src.wastateleg.org/wp-content/uploads/2026/03/Income-tax-quotes-10.pdf","200","application/pdf"],
+
+        ["20260326045248","https://src.wastateleg.org/wp-content/uploads/2026/03/Kill-List-FINAL-1-1.pdf","200","application/pdf"],
+
+        ["20260315124912","https://src.wastateleg.org/wp-content/uploads/2026/03/Letter-to-LEG-from-Clark-Co.-businesses.pdf","200","application/pdf"],
+
+        ["20260313044442","https://src.wastateleg.org/wp-content/uploads/2026/03/Letter-to-LEG-from-Snohomish-Co.-businesses.pdf","200","application/pdf"],
+
+        ["20260313044408","https://src.wastateleg.org/wp-content/uploads/2026/03/Letter-to-LEG-from-Whatcom-Co.-businesses.pdf","200","application/pdf"],
+
+        ["20260331144043","https://src.wastateleg.org/wp-content/uploads/2026/03/Letter-to-the-Governor-March-30-Requesting-veto-of-Income-Tax.pdf","200","application/pdf"],
+
+        ["20260326052022","https://src.wastateleg.org/wp-content/uploads/2026/03/Notable-Bills-That-Passed-in-2026.pdf","200","application/pdf"],
+
+        ["20260408132523","https://src.wastateleg.org/wp-content/uploads/2026/03/Operating-Budget-FINAL2.pdf","200","application/pdf"],
+
+        ["20260326074057","https://src.wastateleg.org/wp-content/uploads/2026/03/Overview-FINAL-1.pdf","200","application/pdf"],
+
+        ["20260326024132","https://src.wastateleg.org/wp-content/uploads/2026/03/Tax-Menu-Post-session-version-FINAL-1.pdf","200","application/pdf"],
+
+        ["20260326094030","https://src.wastateleg.org/wp-content/uploads/2026/03/TaxesRevenue-FINAL.pdf","200","application/pdf"],
+
+        ["20260709070441","https://src.wastateleg.org/wp-content/uploads/2026/07/Request.pdf","200","application/pdf"],
+
+        ["20261117064126","https://src.wastateleg.org/wp-content/uploads/2026/07/TRANSCRIPT-Decoding-340B-The-81-Billion-Drug-Discount-Program-Explained-The-Elephant-in-the-Dome.pdf","200","application/pdf"],
+
+        ["20261117203145","https://src.wastateleg.org/wp-content/uploads/2026/08/Brandi-Kruse-bio-Washingtonians-of-Distinction-FINAL-.pdf","200","application/pdf"],
+
+        ["20261117203140","https://src.wastateleg.org/wp-content/uploads/2026/08/Dave-Reichert-bio-Washingtonians-of-Distinction-FINAL-2.pdf","200","application/pdf"],
+
+        ["20261117064049","https://src.wastateleg.org/wp-content/uploads/2026/08/Elephant_in_the_Dome_Retail_Theft.pdf","200","application/pdf"],
+
+        ["20261117061811","https://src.wastateleg.org/wp-content/uploads/2026/08/ESD.pdf","200","application/pdf"],
+
+        ["20261117203149","https://src.wastateleg.org/wp-content/uploads/2026/08/Linda-Smith-bio-Washingtonians-of-Distinction-FINAL-.pdf","200","application/pdf"],
+
+        ["20261117203139","https://src.wastateleg.org/wp-content/uploads/2026/08/Tim-Sheldon-bio-Washingtonians-of-Distinction-FINAL-.pdf","200","application/pdf"],
+
+        ["20150608041927","http://src.wastateleg.org/wp-content/uploads/sites/16/2014/11/Braun-Economic-Sense-FINAL-060914.pdf","200","application/pdf"],
+
+        ["20150608042801","http://src.wastateleg.org/wp-content/uploads/sites/16/2014/11/Braun-Economic-Sense-FINAL-092514.pdf","200","application/pdf"],
+
+        ["20150608040841","http://src.wastateleg.org/wp-content/uploads/sites/9/2014/11/Windows-into-the-Budget-1.pdf","200","application/pdf"],
+
+        ["20150608040359","http://src.wastateleg.org/wp-content/uploads/sites/9/2014/11/Windows-into-the-Budget-2-Reform-works1.pdf","200","application/pdf"],
+
+        ["20150608042625","http://src.wastateleg.org/wp-content/uploads/sites/9/2014/11/Windows-into-the-Budget-3.pdf","200","application/pdf"],
+
+        ["20150608040322","http://src.wastateleg.org/wp-content/uploads/sites/9/2014/11/Windows-into-the-Budget-VIP-Act.pdf","200","application/pdf"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '35529'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:10:38 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.066703, exclusion.robots.policy;dur=0.058381, esindex;dur=0.021728
+      - TR;dur=0,Tw;dur=4457,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app208-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '5958'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

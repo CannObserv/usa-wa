@@ -1,0 +1,945 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://leg.wa.gov/legislators/legislator-directories/
+  response:
+    body:
+      string: "<!DOCTYPE html>\r\n<html lang=\"en\"><head><script type=\"text/javascript\"
+        src=\"/ruxitagentjs_ICA7NVfqrux_10349261020121938.js\" data-dtconfig=\"rid=RID_-700989873|rpid=1917926755|domain=wa.gov|reportUrl=/rb_bf18608ouf|app=c476aa9fa5be6117|srtbv=4|owasp=1|featureHash=ICA7NVfqrux|srsr=10000|rdnt=1|uxrgce=1|cuc=34ku8urp|mel=100000|dpvc=1|lastModification=1794330058098|tp=500,50,0|srbbv=3|agentUri=/ruxitagentjs_ICA7NVfqrux_10349261020121938.js\"></script><script
+        async src=\"https://www.googletagmanager.com/gtag/js?id=G-VSVGTQ2WB2\"></script>\r\n
+        \       <script>\r\n            window.dataLayer = window.dataLayer || [];\r\n
+        \           function gtag() { dataLayer.push(arguments); }\r\n            gtag('js',
+        new Date());\r\n\r\n            gtag('config', 'G-VSVGTQ2WB2');\r\n        </script><script
+        async src=\"https://siteimproveanalytics.com/js/siteanalyze_7013.js\"></script><meta
+        charset=\"utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width,
+        initial-scale=1.0\">\r\n    <meta name=\"application-name\" content=\"Washington
+        State Legislature\">\r\n    <base href=\"/\">\r\n    <link rel=\"stylesheet\"
+        href=\"/lib/font-awesome/css/all.min.css\">\r\n    <link rel=\"stylesheet\"
+        href=\"custom.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\" />\r\n    <link
+        rel=\"stylesheet\" href=\"legtech-table/legtech-table.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <link rel=\"stylesheet\" href=\"legtech-accordion/legtech-accordion.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <link href=\"PublicWebsite.Host.styles.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        rel=\"stylesheet\" />\r\n    <link rel=\"stylesheet\" href=\"./_content/PublicWebsite.Shared.Components/styles/pw-global.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <script src=\"/lib/bootstrap/bootstrap.min.js\"></script>\r\n    <script
+        src=\"/site.min.js?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"></script>\r\n
+        \   <script src=\"./_content/PublicWebsite.Shared.Components/js/navigation.js?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"></script>\r\n\r\n
+        \   <script src=\"https://www.google.com/recaptcha/enterprise.js\"></script>\r\n
+        \   \r\n    \r\n\r\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\"
+        href=\"//app.leg.wa.gov/assets/images/WSLicon192.png\" />\r\n\r\n    <link
+        rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\">\r\n\r\n    \r\n    <link
+        rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"//app.leg.wa.gov/assets/images/WSLicon180.png\"
+        />\r\n\r\n    \r\n    <link rel=\"manifest\" href=\"/manifest.webmanifest\">\r\n\r\n
+        \   \r\n    <meta property=\"og:image\" content=\"//app.leg.wa.gov/assets/images/WSLicon-social-preview.jpg\"
+        />\r\n\r\n    <meta property=\"og:image:width\" content=\"1200\">\r\n\r\n
+        \   <meta property=\"og:image:height\" content=\"630\">\r\n\r\n    <meta property=\"og:image:alt\"
+        content=\"Washington State Legislature\">\r\n\r\n    <meta property=\"og:type\"
+        content=\"website\">\r\n\r\n    <meta property=\"og:title\" content=\"Washington
+        State Legislature\">\r\n\r\n    <title>Legislator directories</title></head>\r\n\r\n<body><div
+        id=\"mainlayoutContainer\">\r\n\r\n    <div class=\"visually-hidden\"><a href=\"#content\">Skip
+        to main content</a></div>\r\n    \r\n    <div class=\"pw-header-component\"
+        b-941zr87zcj><header b-941zr87zcj><div id=\"menu-open\" b-941zr87zcj><button
+        onclick=\"Navigation.openMenu();\" b-941zr87zcj><i class=\"fa-solid fa-bars\"
+        b-941zr87zcj></i> <span b-941zr87zcj>Menu</span></button></div>\r\n        <div
+        class=\"row g-0\" b-941zr87zcj><div class=\"col-4\" b-941zr87zcj><a href=\"https://leg.wa.gov\"
+        b-941zr87zcj><img src=\"_content/PublicWebsite.Shared.Components/images/logo.svg\"
+        class=\"page-logo\" alt=\"Washington State Legislature Home\" id=\"logo\"
+        b-941zr87zcj></a></div>\r\n            <div class=\"col-8\" b-941zr87zcj><div
+        id=\"siteSearch\" class=\"float-end\" b-941zr87zcj><div class=\"input-group\"
+        b-941zr87zcj><label class=\"visually-hidden\" for=\"headerSearchTerm\" b-941zr87zcj>Website
+        Search Term</label>\r\n\r\n                        <input type=\"text\" id=\"headerSearchTerm\"
+        class=\"input-text search-term site-search-input\" placeholder=\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\"
+        b-941zr87zcj>\r\n\r\n                        <button onclick=\"Navigation.siteSearch(this);\"
+        data-use-new-search=\"true\" b-941zr87zcj>\r\n                            Search
+        <i class=\"fa-solid fa-arrow-right\" b-941zr87zcj></i></button></div></div>\r\n\r\n
+        \               <div id=\"googleOptions\" class=\"float-end\" b-941zr87zcj><div
+        id=\"googleTranslate\" b-941zr87zcj></div></div></div></div></header></div>\r\n\r\n<script
+        type=\"text/javascript\" src=\"//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit\"
+        b-941zr87zcj></script>\r\n    <div class=\"pw-navbar-component\" b-bu8pxafeas><nav
+        b-bu8pxafeas><div id=\"menu-close\" b-bu8pxafeas><div b-bu8pxafeas>\r\n                Menu\r\n
+        \           </div>\r\n            <div b-bu8pxafeas><button onclick=\"Navigation.closeMenu();\"
+        b-bu8pxafeas><i class=\"fa-solid fa-xmark\" b-bu8pxafeas></i>\r\n                    <span
+        b-bu8pxafeas>Menu</span></button></div></div>\r\n\r\n        <div id=\"menu-tools\"
+        b-bu8pxafeas><div id=\"nav-google-container\" b-bu8pxafeas></div>\r\n            <div
+        id=\"site-search\" b-bu8pxafeas><div class=\"input-group\" b-bu8pxafeas><label
+        for=\"nav-searchterm\" b-bu8pxafeas>Website Search Term</label>\r\n\r\n                    <input
+        type=\"text\" id=\"nav-searchterm\" class=\"site-search-input\" placeholder=\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\"
+        b-bu8pxafeas>\r\n\r\n                    <button onclick=\"Navigation.siteSearch(this);\"
+        data-use-new-search=\"true\" b-bu8pxafeas>\r\n                        Search
+        <i class=\"fa-solid fa-arrow-right\" b-bu8pxafeas></i></button></div></div></div>\r\n\r\n
+        \       <ul role=\"list\" class=\"level1\" b-bu8pxafeas><li role=\"listitem\"
+        b-bu8pxafeas><span class=\"desktop-link \" b-bu8pxafeas><a href=\"/bills-meetings-and-session/\"
+        class=\"dropdown-item\" b-bu8pxafeas>Bills, meetings, and session</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-expanded=\"false\" aria-label=\"Open or close &#x27;Bills, meetings,
+        and session&#x27; sub-menu\" aria-controls=\"level1-menu-0\" id=\"level1-button-0\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\" b-bu8pxafeas></i></button></span>\r\n
+        \                           <span class=\"mobile-link\" b-bu8pxafeas><a href=\"/bills-meetings-and-session/\"
+        b-bu8pxafeas>Bills, meetings, and session</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or
+        close &#x27;Bills, meetings, and session&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-0\" id=\"level1-button-0\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-0\" role=\"region\" aria-labelledby=\"level1-button-0\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/\"
+        target=\"_self\" b-bu8pxafeas>Bills</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Bills&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-0\" id=\"level2-button-0\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\"
+        id=\"level2-menu-0\" role=\"region\" aria-labelledby=\"level2-button-0\" b-bu8pxafeas><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/how-to-track-a-bill/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to track a bill</a></li><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/how-to-comment-on-a-bill/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to comment on a
+        bill</a></li><li b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/help-with-bills/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Help with bills</a></li><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/data-and-statistics/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Data and statistics</a></li><li
+        b-bu8pxafeas><a href=\"https://app.leg.wa.gov/billinfo/prefiled\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Prefiled bills</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://app.leg.wa.gov/committeeschedules/\"
+        target=\"_self\" b-bu8pxafeas>Meeting schedules</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/session/\" target=\"_self\"
+        b-bu8pxafeas>Session</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Session&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-1\" id=\"level2-button-1\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-1\"
+        role=\"region\" aria-labelledby=\"level2-button-1\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/bills-meetings-and-session/session/how-to-testify-at-a-committee-meeting/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to testify at a
+        committee meeting</a></li><li b-bu8pxafeas><a href=\"/bills-meetings-and-session/session/session-documents/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Session documents</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://app.leg.wa.gov/billinfo/initiatives\"
+        target=\"_self\" b-bu8pxafeas>Initiatives and referenda</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\" b-bu8pxafeas><span
+        class=\"desktop-link \" b-bu8pxafeas><a href=\"/state-laws-and-rules/\" class=\"dropdown-item\"
+        b-bu8pxafeas>State laws and rules</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;State laws and rules&#x27; sub-menu\" aria-controls=\"level1-menu-1\"
+        id=\"level1-button-1\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/\" b-bu8pxafeas>State laws and
+        rules</a>\r\n                                <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;State laws and rules&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-1\" id=\"level1-button-1\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-1\" role=\"region\" aria-labelledby=\"level1-button-1\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-constitution/\"
+        target=\"_self\" b-bu8pxafeas>Washington State Constitution</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/\"
+        target=\"_self\" b-bu8pxafeas>State laws (RCW)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State laws (RCW)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-2\" id=\"level2-button-2\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-2\" role=\"region\"
+        aria-labelledby=\"level2-button-2\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/session-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Session laws</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/past-versions-of-state-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Past versions of state
+        laws</a></li><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/help-with-state-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Help with state laws</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/state-rules-wac/\"
+        target=\"_self\" b-bu8pxafeas>State rules (WAC)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State rules (WAC)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-3\" id=\"level2-button-3\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-3\" role=\"region\"
+        aria-labelledby=\"level2-button-3\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-rules-wac/past-versions-of-state-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Past versions of state
+        rules</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/\"
+        target=\"_self\" b-bu8pxafeas>Washington State Register</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Washington State Register&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-4\" id=\"level2-button-4\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-4\" role=\"region\"
+        aria-labelledby=\"level2-button-4\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-help/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Rule-making help</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-activity/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Rule-making activity</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-help/rule-drafting-service-rds/\"
+        target=\"_self\" b-bu8pxafeas>Rule Drafting Service (RDS)</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\" b-bu8pxafeas><span
+        class=\"desktop-link \" b-bu8pxafeas><a href=\"/learn-and-participate/\" class=\"dropdown-item\"
+        b-bu8pxafeas>Learn and participate</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Learn and participate&#x27; sub-menu\" aria-controls=\"level1-menu-2\"
+        id=\"level1-button-2\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/learn-and-participate/\" b-bu8pxafeas>Learn and participate</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;Learn and participate&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-2\" id=\"level1-button-2\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-2\" role=\"region\" aria-labelledby=\"level1-button-2\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/\"
+        target=\"_self\" b-bu8pxafeas>Civic education programs</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Civic education programs&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-5\" id=\"level2-button-5\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-5\" role=\"region\"
+        aria-labelledby=\"level2-button-5\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/page-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Page Program</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/internship-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Internship Program</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/legislative-scholar-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Scholar
+        Program</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/how-a-bill-becomes-a-law/\"
+        target=\"_self\" b-bu8pxafeas>How a bill becomes a law</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/how-to-participate-in-the-lawmaking-process/\"
+        target=\"_self\" b-bu8pxafeas>How to participate in the lawmaking process</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/\"
+        target=\"_self\" b-bu8pxafeas>Educational resources</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Educational resources&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-6\" id=\"level2-button-6\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-6\"
+        role=\"region\" aria-labelledby=\"level2-button-6\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/learn-and-participate/educational-resources/classroom-and-learning-materials/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Classroom and learning
+        materials</a></li><li b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/legislative-documents-in-alphabetical-order/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative documents
+        in alphabetical order</a></li><li b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/pension-education/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Pension education</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/state-symbols/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>State symbols</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/civics-organizations/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Civics organizations</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://fiscal.wa.gov/\" target=\"_blank\"
+        b-bu8pxafeas>State budgets (fiscal.wa.gov)</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/learn-and-participate/glossary/\" target=\"_self\"
+        b-bu8pxafeas>Glossary of legislative terms</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\"
+        b-bu8pxafeas><span class=\"desktop-link active\" b-bu8pxafeas><a href=\"/legislators/\"
+        class=\"dropdown-item\" b-bu8pxafeas>Legislators</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Legislators&#x27; sub-menu\" aria-controls=\"level1-menu-3\"
+        id=\"level1-button-3\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/legislators/\" b-bu8pxafeas>Legislators</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or
+        close &#x27;Legislators&#x27; sub-menu\" aria-expanded=\"false\" aria-controls=\"level1-menu-3\"
+        id=\"level1-button-3\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span><ul class=\"level2  active\" id=\"level1-menu-3\"
+        role=\"region\" aria-labelledby=\"level1-button-3\" b-bu8pxafeas><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"https://app.leg.wa.gov/districtfinder\" target=\"_self\"
+        b-bu8pxafeas>District Finder</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/legislators/legislator-directories/\" target=\"_self\"
+        b-bu8pxafeas>Legislator directories</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/legislators/how-to-send-a-message-to-a-legislator/\"
+        target=\"_self\" b-bu8pxafeas>How to send a message to a legislator</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/\"
+        target=\"_self\" b-bu8pxafeas>House and Senate class photos</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House and Senate class photos&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-7\" id=\"level2-button-7\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-7\" role=\"region\"
+        aria-labelledby=\"level2-button-7\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/house-class-photos/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>House Class Photos</a></li><li
+        b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/senate-class-photos/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate Class Photos</a></li></ul></div></div></li></ul></li><li
+        role=\"listitem\" b-bu8pxafeas><span class=\"desktop-link \" b-bu8pxafeas><a
+        href=\"/about-the-legislature/\" class=\"dropdown-item\" b-bu8pxafeas>About
+        the Legislature</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\" aria-label=\"Open
+        or close &#x27;About the Legislature&#x27; sub-menu\" aria-controls=\"level1-menu-4\"
+        id=\"level1-button-4\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/about-the-legislature/\" b-bu8pxafeas>About the Legislature</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;About the Legislature&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-4\" id=\"level1-button-4\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-4\" role=\"region\" aria-labelledby=\"level1-button-4\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/\"
+        target=\"_self\" b-bu8pxafeas>House of Representatives</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House of Representatives&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-8\" id=\"level2-button-8\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-8\" role=\"region\"
+        aria-labelledby=\"level2-button-8\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/house-administration/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>House Administration</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/office-of-program-research/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of Program Research</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/senate/\"
+        target=\"_self\" b-bu8pxafeas>Senate</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Senate&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-9\" id=\"level2-button-9\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-9\"
+        role=\"region\" aria-labelledby=\"level2-button-9\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/senate/senate-committee-services/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Senate Committee Services</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/senate/schedules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Schedules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/senate/leadership/\" target=\"_self\" class=\"dropdown-item\"
+        b-bu8pxafeas>Leadership</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/senate/administration/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Administration</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/committees/\"
+        target=\"_self\" b-bu8pxafeas>Committees</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/about-the-legislature/legislative-information-center/\"
+        target=\"_self\" b-bu8pxafeas>Legislative Information Center</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/\"
+        target=\"_self\" b-bu8pxafeas>Legislative agencies</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative agencies&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-10\" id=\"level2-button-10\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-10\"
+        role=\"region\" aria-labelledby=\"level2-button-10\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-agencies/jlarc/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Joint Legislative Audit and Review Committee
+        (JLARC)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/jtc/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Joint Transportation
+        Committee (JTC)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leb/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Ethics Board
+        (LEB)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leap/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Evaluation
+        and Accountability Program (LEAP) Committee</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leg-tech/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Service
+        Center (LEG-TECH)</a></li><li b-bu8pxafeas><a href=\"https://lss.leg.wa.gov/\"
+        target=\"_blank\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Support
+        Services (LSS)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/cro/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of the Code Reviser
+        (CRO)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/osllr/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of State Legislative
+        Labor Relations (OSLLR)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/osa/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of the State
+        Actuary (OSA)</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/\"
+        target=\"_self\" b-bu8pxafeas>Legislative procedures</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative procedures&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-11\" id=\"level2-button-11\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-11\"
+        role=\"region\" aria-labelledby=\"level2-button-11\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/house-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>House rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/senate-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Senate rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/joint-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Joint rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/reeds-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Reed&#x27;s Rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/senate-emergency-parliamentary-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate emergency parliamentary
+        rules</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/senate/administration/senate-hearing-room-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate hearing room
+        rules</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/code-revisers-office-procedures/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Code Reviser&#x27;s
+        Office Procedures</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/ethics-board-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics Board rules</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-constitution/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Washington State Constitution</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/ethics/\"
+        target=\"_self\" b-bu8pxafeas>Ethics</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Ethics&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-12\" id=\"level2-button-12\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\"
+        id=\"level2-menu-12\" role=\"region\" aria-labelledby=\"level2-button-12\"
+        b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-advisory-opinions/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics advisory opinions</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-complaint-opinions/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics complaint opinions</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-alerts/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Ethics alerts</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/ethics/ethics-reports/\" target=\"_self\" class=\"dropdown-item\"
+        b-bu8pxafeas>Ethics reports</a></li><li b-bu8pxafeas><a href=\"https://na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhDBxzMxm9qEzn8gS4ZvtX5ndW2xR0OmlGlKuIpLSJqHtsZIL4IEUmhDnWTVk-tKJpo*\"
+        target=\"_blank\" class=\"dropdown-item\" b-bu8pxafeas>Ethics complaint form</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/\"
+        target=\"_self\" b-bu8pxafeas>History of the Legislature</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;History of the Legislature&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-13\" id=\"level2-button-13\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-13\" role=\"region\"
+        aria-labelledby=\"level2-button-13\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/enabling-act/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Enabling Act</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/territorial-history/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Territorial history</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/senate-presidents/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate Presidents</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/preserving-capitol-furniture/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Preserving Capitol furniture</a></li></ul></div></div></li></ul></li></ul>\r\n
+        \       <div id=\"submenu-container\" b-bu8pxafeas></div></nav></div>\r\n
+        \   <div class=\"row g-0\"><main id=\"content\" class=\"col\">\r\n\r\n<div
+        class=\"row g-0\"><div class=\"col\"><div class=\"template-basicgrid-fullpage\">\r\n
+        \           <div class=\"content-background\"><div class=\"content-container\"><div
+        class=\"block block-breadcrumb\"><div class=\"block-container-inner\"><div
+        class=\"single-column\"><a class=\"link link-links\" href=\"/\">Home</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><a class=\"link link-links\" href=\"/legislators/\">Legislators</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><span>Legislator directories</span></div></div></div></div></div>\r\n
+        \           <div class=\"content-background block-white\"><div class=\"content-container\"><div
+        class=\"block block-white block-title\"><div class=\"block-container-inner
+        \"><div class=\"single-column\"><h1>Legislator directories</h1><p>Browse historical
+        information about state legislators, including contact information, committee
+        assignments, and biographies.</p></div></div></div></div></div><div class=\"content-background
+        block-light-gray\"><div class=\"content-container\"><div class=\"block block-columns\"><div
+        class=\"column-half\"><div class=\"content-background block-transparent\"><div
+        class=\"content-container\"><div class=\"block block-transparent block-heading\"><div
+        class=\"block-container-inner\"><h2>Telephone directory and committee assignments
+        </h2></div></div></div></div><div class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h3 class=\"control\">Telephone directory
+        and committee assignments 2000-2026 <i class=\"fa-solid fa-chevron-up\"></i></h3><div
+        class=\"content d-none\"><div class=\"content-background block-transparent\"><div
+        class=\"content-container\"><div class=\"block block-documents\"><div class=\"block-container-inner\"><h2>2000-2023</h2><ul
+        role=\"list\" class=\"document-links-list\"><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/0pvgo5ic/2025-26-committee-assignment-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2025-26 Telephone Directory &amp;
+        Committee Assignments PDF 492.8 Kilobytes\">2025-26 Telephone Directory &
+        Committee Assignments <span class='extension'>(PDF 492.8 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/rlnfvinj/2023-telephone-directory-committee-assignments.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023-2024 Telephone Directory &amp;
+        Committee Assignments PDF 1.28 Megabytes\">2023-2024 Telephone Directory &
+        Committee Assignments <span class='extension'>(PDF 1.28 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/lt5f0hgz/2022-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2022 Telephone Directory PDF 680.55
+        Kilobytes\">2022 Telephone Directory <span class='extension'>(PDF 680.55 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/c2ibyi4f/2021-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2021 Telephone Directory PDF 682.86
+        Kilobytes\">2021 Telephone Directory <span class='extension'>(PDF 682.86 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/z0ievr31/2020-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 Telephone Directory PDF 927.34
+        Kilobytes\">2020 Telephone Directory <span class='extension'>(PDF 927.34 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/0e4dvljx/2015-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2015 Telephone Directory PDF 265.82
+        Kilobytes\">2015 Telephone Directory <span class='extension'>(PDF 265.82 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/l1flxa02/2019-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 Telephone Directory PDF 852.59
+        Kilobytes\">2019 Telephone Directory <span class='extension'>(PDF 852.59 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/pnemiuyh/2018-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2018 Telephone Directory PDF 664.37
+        Kilobytes\">2018 Telephone Directory <span class='extension'>(PDF 664.37 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kmebaucc/2017-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2017 Telephone Directory PDF 7.19
+        Megabytes\">2017 Telephone Directory <span class='extension'>(PDF 7.19 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1lfao51i/2016-telephone-directory-online.pdf\"
+        target=\"_blank\" aria-label=\"Download 2016 Telephone Directory Online PDF
+        1.23 Megabytes\">2016 Telephone Directory Online <span class='extension'>(PDF
+        1.23 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/t3dcdojb/2014-telephone-directory.pdf\" target=\"_blank\" aria-label=\"Download
+        2014 Telephone Directory PDF 323.33 Kilobytes\">2014 Telephone Directory <span
+        class='extension'>(PDF 323.33 Kilobytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/4mlkmazq/2013-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2013 Telephone Directory PDF 258.98
+        Kilobytes\">2013 Telephone Directory <span class='extension'>(PDF 258.98 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/yjomozir/2012-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2012 Telephone Directory PDF 2.84
+        Megabytes\">2012 Telephone Directory <span class='extension'>(PDF 2.84 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/esjhjpgo/2011-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2011 Telephone Directory PDF 284.49
+        Kilobytes\">2011 Telephone Directory <span class='extension'>(PDF 284.49 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wtbdrog4/2010-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2010 Telephone Directory PDF 1.65
+        Megabytes\">2010 Telephone Directory <span class='extension'>(PDF 1.65 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ttwbzttk/2009-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2009 Telephone Directory PDF 409.02
+        Kilobytes\">2009 Telephone Directory <span class='extension'>(PDF 409.02 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ye0fkpmw/2008-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2008 Telephone Directory PDF 361.49
+        Kilobytes\">2008 Telephone Directory <span class='extension'>(PDF 361.49 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/hach5pon/2007-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2007 Telephone Directory PDF 456.52
+        Kilobytes\">2007 Telephone Directory <span class='extension'>(PDF 456.52 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/3z5ebban/2006-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2006 Telephone Directory PDF 688.41
+        Kilobytes\">2006 Telephone Directory <span class='extension'>(PDF 688.41 Kilobytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/mwtia4e4/2005-telephone-directory-rev.pdf\"
+        target=\"_blank\" aria-label=\"Download 2005 Telephone Directory Rev PDF 223.75
+        Kilobytes\">2005 Telephone Directory Rev <span class='extension'>(PDF 223.75
+        Kilobytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/0ffaog4t/2004-telephone-directory.pdf\" target=\"_blank\" aria-label=\"Download
+        2004 Telephone Directory PDF 2.18 Megabytes\">2004 Telephone Directory <span
+        class='extension'>(PDF 2.18 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/whlot2gq/2003-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2003 Telephone Directory PDF 2.03
+        Megabytes\">2003 Telephone Directory <span class='extension'>(PDF 2.03 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/q3zbcfkl/2002-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2002 Telephone Directory PDF 2 Megabytes\">2002
+        Telephone Directory <span class='extension'>(PDF 2 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ethmsbux/2001-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2001 Telephone Directory PDF 2.22
+        Megabytes\">2001 Telephone Directory <span class='extension'>(PDF 2.22 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/k4oo5fzv/2000-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 2000 Telephone Directory PDF 1.98
+        Megabytes\">2000 Telephone Directory <span class='extension'>(PDF 1.98 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h3 class=\"control\">Telephone directory
+        and committee assignments 1929-1999 <i class=\"fa-solid fa-chevron-up\"></i></h3><div
+        class=\"content d-none\"><div class=\"content-background block-transparent\"><div
+        class=\"content-container\"><div class=\"block block-documents\"><div class=\"block-container-inner\"><h2>1929-1999</h2><ul
+        role=\"list\" class=\"document-links-list\"><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/3nxnycsz/1999-telephone-directory.pdf\" target=\"_blank\" aria-label=\"Download
+        1999 Telephone Directory PDF 2.43 Megabytes\">1999 Telephone Directory <span
+        class='extension'>(PDF 2.43 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/02nalhxx/1998-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1998 Telephone Directory PDF 2.25
+        Megabytes\">1998 Telephone Directory <span class='extension'>(PDF 2.25 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/asdmpz1w/1997-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1997 Telephone Directory PDF 2.27
+        Megabytes\">1997 Telephone Directory <span class='extension'>(PDF 2.27 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xnvblill/1996-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1996 Telephone Directory PDF 2.25
+        Megabytes\">1996 Telephone Directory <span class='extension'>(PDF 2.25 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ax2hdqah/1995-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1995 Telephone Directory PDF 2.66
+        Megabytes\">1995 Telephone Directory <span class='extension'>(PDF 2.66 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jaka4vfw/1993-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1993 Telephone Directory PDF 2.42
+        Megabytes\">1993 Telephone Directory <span class='extension'>(PDF 2.42 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/quadqy2o/1992-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1992 Telephone Directory PDF 2.12
+        Megabytes\">1992 Telephone Directory <span class='extension'>(PDF 2.12 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/gmqf21v3/1990-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1990 Telephone Directory PDF 1.17
+        Megabytes\">1990 Telephone Directory <span class='extension'>(PDF 1.17 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kjtplcuv/1989-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1989 Telephone Directory PDF 1.14
+        Megabytes\">1989 Telephone Directory <span class='extension'>(PDF 1.14 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/22kjsbzz/1988-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1988 Telephone Directory PDF 1.33
+        Megabytes\">1988 Telephone Directory <span class='extension'>(PDF 1.33 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/cwwfgnf5/1987-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1987 Telephone Directory PDF 1.29
+        Megabytes\">1987 Telephone Directory <span class='extension'>(PDF 1.29 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/h0ybny5y/1986-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1986 Telephone Directory PDF 1.17
+        Megabytes\">1986 Telephone Directory <span class='extension'>(PDF 1.17 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jncank0q/1985-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1985 Telephone Directory PDF 1.11
+        Megabytes\">1985 Telephone Directory <span class='extension'>(PDF 1.11 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/2pvfsh4d/1984-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1984 Telephone Directory PDF 2.19
+        Megabytes\">1984 Telephone Directory <span class='extension'>(PDF 2.19 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/p5bjw3yo/1983-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1983 Telephone Directory PDF 2.06
+        Megabytes\">1983 Telephone Directory <span class='extension'>(PDF 2.06 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/nybbbgn1/1982-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1982 Telephone Directory PDF 2.16
+        Megabytes\">1982 Telephone Directory <span class='extension'>(PDF 2.16 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5b2hddw0/1981-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1981 Telephone Directory PDF 1.97
+        Megabytes\">1981 Telephone Directory <span class='extension'>(PDF 1.97 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/qoonb5pk/1979-81-1980-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1979 81 (1980) Telephone Directory
+        PDF 1.82 Megabytes\">1979 81 (1980) Telephone Directory <span class='extension'>(PDF
+        1.82 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/ebpccvvw/1979-81-1979-telephone-directory.pdf\" target=\"_blank\"
+        aria-label=\"Download 1979 81 (1979) Telephone Directory PDF 1.59 Megabytes\">1979
+        81 (1979) Telephone Directory <span class='extension'>(PDF 1.59 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/i5tnzbtf/1977-79-1978-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1977 79 (1978) Telephone Directory
+        PDF 1.69 Megabytes\">1977 79 (1978) Telephone Directory <span class='extension'>(PDF
+        1.69 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/eb4gne0p/1977-79-1977-tellephone-directory.pdf\" target=\"_blank\"
+        aria-label=\"Download 1977 79 (1977) Tellephone Directory PDF 2.83 Megabytes\">1977
+        79 (1977) Tellephone Directory <span class='extension'>(PDF 2.83 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/pmijvtok/1975-telephone-directory-ex-s.pdf\"
+        target=\"_blank\" aria-label=\"Download 1975 Telephone Directory Ex S PDF
+        2.87 Megabytes\">1975 Telephone Directory Ex S <span class='extension'>(PDF
+        2.87 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/o0jnj5lf/1975-telephone-directory.pdf\" target=\"_blank\" aria-label=\"Download
+        1975 Telephone Directory PDF 955.84 Kilobytes\">1975 Telephone Directory <span
+        class='extension'>(PDF 955.84 Kilobytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/kj2gjtnt/1973-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1973 Telephone Directory PDF 1.77
+        Megabytes\">1973 Telephone Directory <span class='extension'>(PDF 1.77 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/pradacec/1973-75-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1973 75 Telephone Directory PDF 884.99
+        Kilobytes\">1973 75 Telephone Directory <span class='extension'>(PDF 884.99
+        Kilobytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/t3tjodkz/1971-73-telephone-directory.pdf\" target=\"_blank\"
+        aria-label=\"Download 1971 73 Telephone Directory PDF 1.13 Megabytes\">1971
+        73 Telephone Directory <span class='extension'>(PDF 1.13 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/4c5as5cv/1969-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1969 Telephone Directory PDF 1.92
+        Megabytes\">1969 Telephone Directory <span class='extension'>(PDF 1.92 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/oivjf0ig/1967-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1967 Telephone Directory PDF 1.86
+        Megabytes\">1967 Telephone Directory <span class='extension'>(PDF 1.86 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/go5mirba/1967-69-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1967 69 Telephone Directory PDF 861.71
+        Kilobytes\">1967 69 Telephone Directory <span class='extension'>(PDF 861.71
+        Kilobytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/mhti1oko/1965-telephone-directory.pdf\" target=\"_blank\" aria-label=\"Download
+        1965 Telephone Directory PDF 2.08 Megabytes\">1965 Telephone Directory <span
+        class='extension'>(PDF 2.08 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/01fpjv30/1963-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1963 Telephone Directory PDF 2.14
+        Megabytes\">1963 Telephone Directory <span class='extension'>(PDF 2.14 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/35qlvnir/1961-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1961 Telephone Directory PDF 2.3 Megabytes\">1961
+        Telephone Directory <span class='extension'>(PDF 2.3 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tkbbqjgj/1959-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1959 Telephone Directory PDF 2.17
+        Megabytes\">1959 Telephone Directory <span class='extension'>(PDF 2.17 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/4flpqck4/1957-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1957 Telephone Directory PDF 2.15
+        Megabytes\">1957 Telephone Directory <span class='extension'>(PDF 2.15 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/x1pdceny/1955-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1955 Telephone Directory PDF 1.91
+        Megabytes\">1955 Telephone Directory <span class='extension'>(PDF 1.91 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/krxndx2f/1951-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1951 Telephone Directory PDF 1.8 Megabytes\">1951
+        Telephone Directory <span class='extension'>(PDF 1.8 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fv3b5com/1949-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1949 Telephone Directory PDF 1.69
+        Megabytes\">1949 Telephone Directory <span class='extension'>(PDF 1.69 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/34oezru0/1947-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1947 Telephone Directory PDF 1.86
+        Megabytes\">1947 Telephone Directory <span class='extension'>(PDF 1.86 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jd0i3xru/1943-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1943 Telephone Directory PDF 2.17
+        Megabytes\">1943 Telephone Directory <span class='extension'>(PDF 2.17 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5rhfupts/1941-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1941 Telephone Directory PDF 1.93
+        Megabytes\">1941 Telephone Directory <span class='extension'>(PDF 1.93 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/s5knrstt/1939-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1939 Telephone Directory PDF 2.02
+        Megabytes\">1939 Telephone Directory <span class='extension'>(PDF 2.02 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/d2xdwqpq/1937-telphone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1937 Telphone Directory PDF 2.34 Megabytes\">1937
+        Telphone Directory <span class='extension'>(PDF 2.34 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/0yqpatuz/1935-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1935 Telephone Directory PDF 2.02
+        Megabytes\">1935 Telephone Directory <span class='extension'>(PDF 2.02 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/y2chiauu/1933-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1933 Telephone Directory PDF 1.22
+        Megabytes\">1933 Telephone Directory <span class='extension'>(PDF 1.22 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ciafahjr/1929-telephone-directory.pdf\"
+        target=\"_blank\" aria-label=\"Download 1929 Telephone Directory PDF 1.21
+        Megabytes\">1929 Telephone Directory <span class='extension'>(PDF 1.21 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div></div>\r\n
+        \           <div class=\"column-half\"><div class=\"content-background block-transparent\"><div
+        class=\"content-container\"><div class=\"block block-transparent block-heading\"><div
+        class=\"block-container-inner\"><h2>Pictorial directory</h2></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h3 class=\"control\">Pictorial directory
+        2000-2026 <i class=\"fa-solid fa-chevron-up\"></i></h3><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>2000-2024</h2><ul
+        role=\"list\" class=\"document-links-list\"><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/0acnzvd4/2025-26-pictorial-guide-to-the-legislature.pdf\" target=\"_blank\"
+        aria-label=\"Download 2025-26 Pictorial Directory PDF 1.64 Megabytes\">2025-26
+        Pictorial Directory <span class='extension'>(PDF 1.64 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/j5ln2ezg/68th-session-2023.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023-2024 Pictorial directory PDF
+        1.64 Megabytes\">2023-2024 Pictorial directory <span class='extension'>(PDF
+        1.64 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/yeipwvde/67th-session-2022.pdf\" target=\"_blank\" aria-label=\"Download
+        2022 Pictorial directory PDF 13.6 Megabytes\">2022 Pictorial directory <span
+        class='extension'>(PDF 13.6 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/ciyffgg1/67th-session-2021.pdf\"
+        target=\"_blank\" aria-label=\"Download 2021 Pictorial directory PDF 14.52
+        Megabytes\">2021 Pictorial directory <span class='extension'>(PDF 14.52 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/lsthocqh/66th-session-2020.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 Pictorial directory PDF 2.02
+        Megabytes\">2020 Pictorial directory <span class='extension'>(PDF 2.02 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kbklhwu0/66th-session-2019.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 Pictorial directory PDF 14.23
+        Megabytes\">2019 Pictorial directory <span class='extension'>(PDF 14.23 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/p0cf52zk/65th-session-2018.pdf\"
+        target=\"_blank\" aria-label=\"Download 2018 Pictorial directory PDF 4.51
+        Megabytes\">2018 Pictorial directory <span class='extension'>(PDF 4.51 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/13wcmzdt/65th-session-2017.pdf\"
+        target=\"_blank\" aria-label=\"Download 2017 Pictorial directory PDF 11.94
+        Megabytes\">2017 Pictorial directory <span class='extension'>(PDF 11.94 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ymzpduoa/64th-session-2016-online.pdf\"
+        target=\"_blank\" aria-label=\"Download 2016 Pictorial directory PDF 8.63
+        Megabytes\">2016 Pictorial directory <span class='extension'>(PDF 8.63 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/05snqael/64th-session-2015.pdf\"
+        target=\"_blank\" aria-label=\"Download 2015 Pictorial directory PDF 2.75
+        Megabytes\">2015 Pictorial directory <span class='extension'>(PDF 2.75 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ydgiumzw/63rd-session-2014.pdf\"
+        target=\"_blank\" aria-label=\"Download 2014 Pictorial directory PDF 2.01
+        Megabytes\">2014 Pictorial directory <span class='extension'>(PDF 2.01 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/bbsjkvt0/63rd-session-2013.pdf\"
+        target=\"_blank\" aria-label=\"Download 2013 Pictorial directory PDF 1.76
+        Megabytes\">2013 Pictorial directory <span class='extension'>(PDF 1.76 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/vmvjylek/62nd-session-2012.pdf\"
+        target=\"_blank\" aria-label=\"Download 2012 Pictorial directory PDF 3.79
+        Megabytes\">2012 Pictorial directory <span class='extension'>(PDF 3.79 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/addpkkxf/62nd-session-2011.pdf\"
+        target=\"_blank\" aria-label=\"Download 2011 Pictorial directory PDF 2.86
+        Megabytes\">2011 Pictorial directory <span class='extension'>(PDF 2.86 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/yhodvke5/61st-session-2010.pdf\"
+        target=\"_blank\" aria-label=\"Download 2010 Pictorial directory PDF 2.34
+        Megabytes\">2010 Pictorial directory <span class='extension'>(PDF 2.34 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/afynpsdy/61st-session-2009.pdf\"
+        target=\"_blank\" aria-label=\"Download 2009 Pictorial directory PDF 1.66
+        Megabytes\">2009 Pictorial directory <span class='extension'>(PDF 1.66 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kytceoa2/60th-session-2008.pdf\"
+        target=\"_blank\" aria-label=\"Download 2008 Pictorial directory PDF 1.95
+        Megabytes\">2008 Pictorial directory <span class='extension'>(PDF 1.95 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ljjjl3yl/60th-session-2007.pdf\"
+        target=\"_blank\" aria-label=\"Download 2007 Pictorial directory PDF 2.29
+        Megabytes\">2007 Pictorial directory <span class='extension'>(PDF 2.29 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/55hndihx/59th-session-2005-2006.pdf\"
+        target=\"_blank\" aria-label=\"Download 2005-2006 Pictorial directory PDF
+        1.54 Megabytes\">2005-2006 Pictorial directory <span class='extension'>(PDF
+        1.54 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/yjdp3vya/58th-session-2003-2004.pdf\" target=\"_blank\" aria-label=\"Download
+        2003-2004 Pictorial directory PDF 60.51 Megabytes\">2003-2004 Pictorial directory
+        <span class='extension'>(PDF 60.51 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/xpjhnfei/57th-session-2002.pdf\"
+        target=\"_blank\" aria-label=\"Download 2002 Pictorial directory PDF 62.47
+        Megabytes\">2002 Pictorial directory <span class='extension'>(PDF 62.47 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fzzntzyg/57th-session-2001.pdf\"
+        target=\"_blank\" aria-label=\"Download 2001 Pictorial directory PDF 62.08
+        Megabytes\">2001 Pictorial directory <span class='extension'>(PDF 62.08 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/s4ifx4lg/56th-session-2000.pdf\"
+        target=\"_blank\" aria-label=\"Download 2000 Pictorial directory PDF 53.73
+        Megabytes\">2000 Pictorial directory <span class='extension'>(PDF 53.73 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h3 class=\"control\">Pictorial directory
+        1949-1999 <i class=\"fa-solid fa-chevron-up\"></i></h3><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>1949-1999</h2><ul
+        role=\"list\" class=\"document-links-list\"><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/cdijaxri/56th-session-1999.pdf\" target=\"_blank\" aria-label=\"Download
+        1999 Pictorial directory PDF 66.08 Megabytes\">1999 Pictorial directory <span
+        class='extension'>(PDF 66.08 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/zovithad/55th-session-1997.pdf\"
+        target=\"_blank\" aria-label=\"Download 1997 Pictorial directory PDF 62.01
+        Megabytes\">1997 Pictorial directory <span class='extension'>(PDF 62.01 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/svabq5dj/54th-session-1996.pdf\"
+        target=\"_blank\" aria-label=\"Download 1996 Pictorial directory PDF 61.77
+        Megabytes\">1996 Pictorial directory <span class='extension'>(PDF 61.77 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/moafm2vc/54th-session-1995.pdf\"
+        target=\"_blank\" aria-label=\"Download 1995 Pictorial directory PDF 58.5
+        Megabytes\">1995 Pictorial directory <span class='extension'>(PDF 58.5 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/s0ror1ii/53rd-session-1993.pdf\"
+        target=\"_blank\" aria-label=\"Download 1993 Pictorial directory PDF 56.52
+        Megabytes\">1993 Pictorial directory <span class='extension'>(PDF 56.52 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/dwrd5xfn/52nd-session-1991.pdf\"
+        target=\"_blank\" aria-label=\"Download 1991 Pictorial directory PDF 53.02
+        Megabytes\">1991 Pictorial directory <span class='extension'>(PDF 53.02 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/iehbphhh/51st-session-1989-1990.pdf\"
+        target=\"_blank\" aria-label=\"Download 1989-1990 Pictorial directory PDF
+        56.34 Megabytes\">1989-1990 Pictorial directory <span class='extension'>(PDF
+        56.34 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/ds5jc3fg/50th-session-1987-1988.pdf\" target=\"_blank\" aria-label=\"Download
+        1987-1988 Pictorial directory PDF 60.61 Megabytes\">1987-1988 Pictorial directory
+        <span class='extension'>(PDF 60.61 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/e5nh1xbw/49th-session-1985-86.pdf\"
+        target=\"_blank\" aria-label=\"Download 1985-1986 Pictorial directory PDF
+        43.15 Megabytes\">1985-1986 Pictorial directory <span class='extension'>(PDF
+        43.15 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/dwdfmejd/48th-session-1983.pdf\" target=\"_blank\" aria-label=\"Download
+        1983 Pictorial directory PDF 46.47 Megabytes\">1983 Pictorial directory <span
+        class='extension'>(PDF 46.47 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/qwbl1f1t/47th-session-1982.pdf\"
+        target=\"_blank\" aria-label=\"Download 1982 Pictorial directory PDF 46.02
+        Megabytes\">1982 Pictorial directory <span class='extension'>(PDF 46.02 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wy3de0ct/47th-session-1981.pdf\"
+        target=\"_blank\" aria-label=\"Download 1981 Pictorial directory PDF 45.06
+        Megabytes\">1981 Pictorial directory <span class='extension'>(PDF 45.06 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jq3b5ymn/46th-session-1980.pdf\"
+        target=\"_blank\" aria-label=\"Download 1980 Pictorial directory PDF 40.18
+        Megabytes\">1980 Pictorial directory <span class='extension'>(PDF 40.18 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/k2ulmnj4/46th-session-1979.pdf\"
+        target=\"_blank\" aria-label=\"Download 1979 Pictorial directory PDF 40.98
+        Megabytes\">1979 Pictorial directory <span class='extension'>(PDF 40.98 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/3yrosal2/45th-session-1977-78.pdf\"
+        target=\"_blank\" aria-label=\"Download 1977-1978 Pictorial directory 2 PDF
+        41.17 Megabytes\">1977-1978 Pictorial directory 2 <span class='extension'>(PDF
+        41.17 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/klal30bf/45th-1977-1978-house-of-representatives-pictorial.pdf\"
+        target=\"_blank\" aria-label=\"Download 1977-1978 Pictorial directory PDF
+        1.35 Megabytes\">1977-1978 Pictorial directory <span class='extension'>(PDF
+        1.35 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/c3dbgcow/44th-1975-1977-senate-pictorial.pdf\" target=\"_blank\"
+        aria-label=\"Download 1975-1977 Pictorial directory 2 PDF 1.17 Megabytes\">1975-1977
+        Pictorial directory 2 <span class='extension'>(PDF 1.17 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5zpbryps/44th-1975-1977-house-of-representatives-pictorial.pdf\"
+        target=\"_blank\" aria-label=\"Download 1975-1977 Pictorial directory PDF
+        1.56 Megabytes\">1975-1977 Pictorial directory <span class='extension'>(PDF
+        1.56 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/domff3lb/44th-session-1975.pdf\" target=\"_blank\" aria-label=\"Download
+        1975 Pictorial directory PDF 39.59 Megabytes\">1975 Pictorial directory <span
+        class='extension'>(PDF 39.59 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/evwpjvq1/43rd-session-1973.pdf\"
+        target=\"_blank\" aria-label=\"Download 1973 Pictorial directory PDF 40.35
+        Megabytes\">1973 Pictorial directory <span class='extension'>(PDF 40.35 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5cnhipt4/42nd-session-1971.pdf\"
+        target=\"_blank\" aria-label=\"Download 1971 Pictorial directory PDF 38.69
+        Megabytes\">1971 Pictorial directory <span class='extension'>(PDF 38.69 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ay0nmo1i/41st-session-1969.pdf\"
+        target=\"_blank\" aria-label=\"Download 1969 Pictorial directory PDF 40.8
+        Megabytes\">1969 Pictorial directory <span class='extension'>(PDF 40.8 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/yuxf513w/40th-session-1967.pdf\"
+        target=\"_blank\" aria-label=\"Download 1967 Pictorial directory PDF 45.48
+        Megabytes\">1967 Pictorial directory <span class='extension'>(PDF 45.48 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/gl5c3mga/39th-session-1965.pdf\"
+        target=\"_blank\" aria-label=\"Download 1965 Pictorial directory PDF 43.54
+        Megabytes\">1965 Pictorial directory <span class='extension'>(PDF 43.54 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xayhtynl/38th-session-1963.pdf\"
+        target=\"_blank\" aria-label=\"Download 1963 Pictorial directory PDF 45.16
+        Megabytes\">1963 Pictorial directory <span class='extension'>(PDF 45.16 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/01qnlcbm/37th-session-1961.pdf\"
+        target=\"_blank\" aria-label=\"Download 1961 Pictorial directory PDF 50.28
+        Megabytes\">1961 Pictorial directory <span class='extension'>(PDF 50.28 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/scaj4yxj/36th-session-1959.pdf\"
+        target=\"_blank\" aria-label=\"Download 1959 Pictorial directory PDF 74.56
+        Megabytes\">1959 Pictorial directory <span class='extension'>(PDF 74.56 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jcuhkzrj/35th-session-1957.pdf\"
+        target=\"_blank\" aria-label=\"Download 1957 Pictorial directory PDF 57.33
+        Megabytes\">1957 Pictorial directory <span class='extension'>(PDF 57.33 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/rupkpanr/34th-session-1955.pdf\"
+        target=\"_blank\" aria-label=\"Download 1955 Pictorial directory PDF 60.28
+        Megabytes\">1955 Pictorial directory <span class='extension'>(PDF 60.28 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ttijunik/32nd-session-1951.pdf\"
+        target=\"_blank\" aria-label=\"Download 1951 Pictorial directory PDF 67.14
+        Megabytes\">1951 Pictorial directory <span class='extension'>(PDF 67.14 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div>\r\n
+        \           <div id=\"blazor-error-ui\" class=\"d-none\">\r\n                An
+        unhandled error has occurred.\r\n                <a href class=\"reload\">Reload</a>\r\n
+        \               <a class=\"dismiss\">\U0001F5D9</a></div></main></div>\r\n
+        \   <div class=\"pw-footer-component\" b-299ysbr2ti><footer b-299ysbr2ti><div
+        class=\"main-footer row g-0\" b-299ysbr2ti><div class=\"left-column col-12
+        col-lg-6\" b-299ysbr2ti><h2 class=\"text-warning\" b-299ysbr2ti>Legislative
+        questions or comments</h2>\r\n                <p b-299ysbr2ti>\r\n                    Call
+        the Legislative Hotline<br b-299ysbr2ti>\r\n                    <a href=\"tel:18005626000\"
+        class=\"text-lg\" b-299ysbr2ti>1-800-562-6000</a><br b-299ysbr2ti>\r\n                    <span
+        class=\"text-sm\" b-299ysbr2ti>TTY for deaf/hard of hearing: <a href=\"tel:18008336388\"
+        b-299ysbr2ti>1-800-833-6388</a></span></p>\r\n                <p b-299ysbr2ti><a
+        href=\"https://leg.wa.gov/help\" b-299ysbr2ti>Learn more about the Legislative
+        Hotline</a></p></div>\r\n            <div class=\"right-column col-12 col-lg-6\"
+        b-299ysbr2ti><div class=\"row\" b-299ysbr2ti><div class=\"first-links-column
+        col-12 col-lg-6\" b-299ysbr2ti><ul role=\"list\" b-299ysbr2ti><li role=\"listitem\"
+        b-299ysbr2ti><a class=\"footer-link\" href=\"/studies-audits-and-reports/\"
+        aria-label=\"Studies, audits, and reports\" b-299ysbr2ti>Studies, audits,
+        and reports</a><ul role=\"list\" b-299ysbr2ti><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/performance-audits/\"
+        aria-label=\"Performance audits\" b-299ysbr2ti>Performance audits</a></li><li
+        role=\"listitem\" class=\"footer-sublink-item\" b-299ysbr2ti><a class=\"link\"
+        href=\"/studies-audits-and-reports/actuarial-reporting/\" aria-label=\"Actuarial
+        reporting\" b-299ysbr2ti>Actuarial reporting</a></li><li role=\"listitem\"
+        class=\"footer-sublink-item\" b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/transportation-studies-and-reports/\"
+        aria-label=\"Transportation studies and reports\" b-299ysbr2ti>Transportation
+        studies and reports</a></li><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"https://app.leg.wa.gov/reportstothelegislature\"
+        aria-label=\"Reports from outside organizations\" b-299ysbr2ti>Reports from
+        outside organizations</a></li><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/investigation-reports/\"
+        aria-label=\"Investigation reports\" b-299ysbr2ti>Investigation reports</a></li></ul></li></ul></div>\r\n
+        \                   <div class=\"second-links-column col-12 col-lg-6\" b-299ysbr2ti><ul
+        role=\"list\" b-299ysbr2ti><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\"
+        href=\"/accessibility/\" aria-label=\"Accessibility\" b-299ysbr2ti>Accessibility</a></li><li
+        role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\" href=\"/jobs/\" aria-label=\"Jobs\"
+        b-299ysbr2ti>Jobs</a></li><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\"
+        href=\"/public-records-requests/\" aria-label=\"Public records requests\"
+        b-299ysbr2ti>Public records requests</a></li><li role=\"listitem\" b-299ysbr2ti><a
+        class=\"footer-link\" href=\"/help/\" aria-label=\"Site help\" b-299ysbr2ti>Site
+        help</a></li><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\" href=\"/help/contact-us/\"
+        aria-label=\"Contact us\" b-299ysbr2ti>Contact us</a></li><li role=\"listitem\"
+        b-299ysbr2ti><a class=\"footer-link\" href=\"https://public.govdelivery.com/accounts/WALEG/subscriber/new\"
+        aria-label=\"Email updates (GovDelivery)\" b-299ysbr2ti>Email updates (GovDelivery)</a></li></ul></div></div></div></div>\r\n\r\n
+        \       <div class=\"bg-light-green\" b-299ysbr2ti><div class=\"bottom-strip
+        row g-0\" b-299ysbr2ti><div class=\"left-column col-12 col-lg-6\" b-299ysbr2ti><ul
+        role=\"list\" b-299ysbr2ti><li role=\"listitem\" b-299ysbr2ti><a href=\"https://leg.wa.gov\"
+        b-299ysbr2ti><img src=\"_content/PublicWebsite.Shared.Components/images/logo.svg\"
+        alt=\"Washington State Legistlature logo of a ring surrounding the capital
+        building dome and oculus\" b-299ysbr2ti></a></li>\r\n                        <li
+        role=\"listitem\" b-299ysbr2ti><a href=\"/disclaimer/\" b-299ysbr2ti>Disclaimer</a></li>\r\n
+        \                       <li role=\"listitem\" b-299ysbr2ti><a href=\"/privacy-notice/\"
+        b-299ysbr2ti>Privacy Notice</a></li></ul></div>\r\n                <div class=\"right-column
+        col-12 col-lg-6\" b-299ysbr2ti><p b-299ysbr2ti>&#xA9; Copyright 2026. All
+        Rights Reserved.</p></div></div></div></footer></div>\r\n    </div>\r\n        <blazor-focus-on-navigate
+        selector=\"h1\"></blazor-focus-on-navigate></body></html>"
+    headers:
+      blazor-enhanced-nav:
+      - allow
+      content-type:
+      - text/html; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 01:04:21 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="c8ee2e1aa9affe38de51a7e9f9ed48e1", dtSInfo;desc="0", dtRpid;desc="1917926755"
+      strict-transport-security:
+      - max-age=2592000
+      transfer-encoding:
+      - chunked
+      x-oneagent-js-injection:
+      - 'true'
+      x-powered-by:
+      - ASP.NET
+      x-ruxit-js-agent:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1

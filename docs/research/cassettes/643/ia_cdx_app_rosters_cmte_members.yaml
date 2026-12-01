@@ -1,0 +1,108 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,length&collapse=urlkey&url=app.leg.wa.gov/Rosters/CommitteeMembersBy&matchType=prefix&limit=500
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","length"],
+
+        ["20150907182936","http://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee","200","9740"],
+
+        ["20150115022448","http://app.leg.wa.gov:80/rosters/CommitteeMembersByCommittee.aspx?","200","19265"],
+
+        ["20150119201414","http://app.leg.wa.gov:80/rosters/CommitteeMembersByCommittee.aspx?Chamber=H","200","13453"],
+
+        ["20150118060208","http://app.leg.wa.gov:80/rosters/CommitteeMembersByCommittee.aspx?Chamber=S","200","9452"],
+
+        ["20150907185026","http://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/House","200","8026"],
+
+        ["20240612065327","https://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/House.In","404","1028"],
+
+        ["20231021023554","http://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/House.Senate","302","371"],
+
+        ["20250322045942","https://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/House?ExportToExcel=true&Agency=House","200","1978"],
+
+        ["20150906190106","http://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/Senate","200","6981"],
+
+        ["20250430183141","http://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/Senate)","302","409"],
+
+        ["20250418074038","https://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/?ExportToExcel=true&Agency=House","200","2262"],
+
+        ["20250318010406","https://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee/?ExportToExcel=true&Agency=Senate","200","1867"],
+
+        ["20250320072437","https://app.leg.wa.gov/Rosters/CommitteeMembersByCommittee?ExportToExcel=true","200","2811"],
+
+        ["20150907011240","http://app.leg.wa.gov/Rosters/CommitteeMembersByMember","200","11065"],
+
+        ["20150118060213","http://app.leg.wa.gov:80/rosters/CommitteeMembersByMember.aspx","200","18930"],
+
+        ["20150118060218","http://app.leg.wa.gov:80/rosters/CommitteeMembersByMember.aspx?Chamber=H","200","13351"],
+
+        ["20150119054819","http://app.leg.wa.gov:80/rosters/CommitteeMembersByMember.aspx?Chamber=S","200","9699"],
+
+        ["20150906193343","http://app.leg.wa.gov/Rosters/CommitteeMembersByMember/House","200","8872"],
+
+        ["20150906185809","http://app.leg.wa.gov/Rosters/CommitteeMembersByMember/Senate","200","7526"],
+
+        ["20250324134347","https://app.leg.wa.gov/Rosters/CommitteeMembersByMember/Senate?ExportToExcel=true&Agency=Senate","200","1792"],
+
+        ["20250324175453","https://app.leg.wa.gov/Rosters/CommitteeMembersByMember?ExportToExcel=true","200","6688"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '2316'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:00:01 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.089841, exclusion.robots.policy;dur=0.076794, esindex;dur=0.008297
+      - TR;dur=0,Tw;dur=3174,Tc;dur=9
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app235-dc6
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '35113'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

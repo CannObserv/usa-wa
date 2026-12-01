@@ -1,0 +1,1269 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - wslwebservices.leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx?wsdl
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<wsdl:definitions xmlns:s=\"http://www.w3.org/2001/XMLSchema\"
+        xmlns:soap12=\"http://schemas.xmlsoap.org/wsdl/soap12/\" xmlns:http=\"http://schemas.xmlsoap.org/wsdl/http/\"
+        xmlns:mime=\"http://schemas.xmlsoap.org/wsdl/mime/\" xmlns:tns=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:soap=\"http://schemas.xmlsoap.org/wsdl/soap/\" xmlns:tm=\"http://microsoft.com/wsdl/mime/textMatching/\"
+        xmlns:soapenc=\"http://schemas.xmlsoap.org/soap/encoding/\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">\r\n  <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information on committee actions
+        by the Washington State Legislature.</wsdl:documentation>\r\n  <wsdl:types>\r\n
+        \   <s:schema elementFormDefault=\"qualified\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\">\r\n
+        \     <s:element name=\"GetDoPassByCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\" type=\"s:string\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetDoPassByCommitteeResponse\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"GetDoPassByCommitteeResult\" type=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:complexType name=\"ArrayOfLegislationInfo\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"unbounded\" name=\"LegislationInfo\"
+        nillable=\"true\" type=\"tns:LegislationInfo\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"LegislationInfo\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"Biennium\" type=\"s:string\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"BillId\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"BillNumber\" type=\"s:int\" />\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"SubstituteVersion\"
+        type=\"s:int\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"EngrossedVersion\" type=\"s:int\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"ShortLegislationType\" type=\"tns:LegislationType\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"OriginalAgency\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"Active\" type=\"s:boolean\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"DisplayNumber\" type=\"s:string\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"LegislationType\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"ShortLegislationType\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"LongLegislationType\" type=\"s:string\"
+        />\r\n        </s:sequence>\r\n      </s:complexType>\r\n      <s:element
+        name=\"GetDoPassWithAmendmentsByCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\" type=\"s:string\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetDoPassWithAmendmentsByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetDoPassWithAmendmentsByCommitteeResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"agency\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetDoPassWithAmendmentsToSubByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetDoPassWithAmendmentsToSubByCommitteeResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetInCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\" type=\"s:string\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetInCommitteeResponse\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"GetInCommitteeResult\" type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n
+        \       </s:complexType>\r\n      </s:element>\r\n      <s:element name=\"GetMajorityReportByCommittee\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"agency\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetMajorityReportByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetMajorityReportByCommitteeResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetMinorityReportByCommittee\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"agency\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetMinorityReportByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetMinorityReportByCommitteeResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetReReferralByCommittee\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"agency\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetReReferralByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetReReferralByCommitteeResult\" type=\"tns:ArrayOfLegislationInfo\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\" type=\"s:string\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetReferredToAnotherCommitteeByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetReferredToAnotherCommitteeByCommitteeResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetReferredToCommittee\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"agency\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetReferredToCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetReferredToCommitteeResult\" type=\"tns:ArrayOfLegislationInfo\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetCommitteeReferralsByCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\" type=\"s:string\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetCommitteeReferralsByCommitteeResponse\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"GetCommitteeReferralsByCommitteeResult\" type=\"tns:ArrayOfCommitteeReferral\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:complexType name=\"ArrayOfCommitteeReferral\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"unbounded\" name=\"CommitteeReferral\"
+        nillable=\"true\" type=\"tns:CommitteeReferral\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"CommitteeReferral\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"LegislationInfo\" type=\"tns:LegislationInfo\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Committee\" type=\"tns:Committee\"
+        />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"ReferredDate\"
+        type=\"s:dateTime\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:complexType name=\"Committee\">\r\n        <s:complexContent mixed=\"false\">\r\n
+        \         <s:extension base=\"tns:LegislativeEntity\">\r\n            <s:sequence>\r\n
+        \             <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Phone\" type=\"s:string\"
+        />\r\n            </s:sequence>\r\n          </s:extension>\r\n        </s:complexContent>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"LegislativeEntity\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"Id\" type=\"s:int\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"Name\" type=\"s:string\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"LongName\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Agency\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Acronym\" type=\"s:string\" />\r\n
+        \       </s:sequence>\r\n      </s:complexType>\r\n      <s:element name=\"GetCommitteeReferralsByBill\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"billNumber\"
+        type=\"s:int\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetCommitteeReferralsByBillResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetCommitteeReferralsByBillResult\"
+        type=\"tns:ArrayOfCommitteeReferral\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetRemovedFromCommittee\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"agency\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetRemovedFromCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetRemovedFromCommitteeResult\" type=\"tns:ArrayOfLegislationInfo\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetDoPassSubstituteByCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\" type=\"s:string\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetDoPassSubstituteByCommitteeResponse\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"GetDoPassSubstituteByCommitteeResult\" type=\"tns:ArrayOfLegislationInfo\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetWithoutRecommendationByCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\" type=\"s:string\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetWithoutRecommendationByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetWithoutRecommendationByCommitteeResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetCommitteeExecutiveActionsByBill\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"billNumber\"
+        type=\"s:int\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetCommitteeExecutiveActionsByBillResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetCommitteeExecutiveActionsByBillResult\"
+        type=\"tns:ArrayOfCommitteeAction\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:complexType name=\"ArrayOfCommitteeAction\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"unbounded\"
+        name=\"CommitteeAction\" nillable=\"true\" type=\"tns:CommitteeAction\" />\r\n
+        \       </s:sequence>\r\n      </s:complexType>\r\n      <s:complexType name=\"CommitteeAction\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"AgendaId\" type=\"s:int\" />\r\n          <s:element minOccurs=\"1\"
+        maxOccurs=\"1\" name=\"HearingDate\" type=\"s:dateTime\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"LegislationInfo\" type=\"tns:LegislationInfo\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Committee\"
+        type=\"tns:Committee\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"ReferredToCommittee\" type=\"tns:Committee\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"CommitteeRecommendations\" type=\"tns:ArrayOfCommitteeRecommendation\"
+        />\r\n        </s:sequence>\r\n      </s:complexType>\r\n      <s:complexType
+        name=\"ArrayOfCommitteeRecommendation\">\r\n        <s:sequence>\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"unbounded\" name=\"CommitteeRecommendation\" nillable=\"true\"
+        type=\"tns:CommitteeRecommendation\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:complexType name=\"CommitteeRecommendation\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Recommendation\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"LongRecommendation\" type=\"s:string\" />\r\n          <s:element minOccurs=\"1\"
+        maxOccurs=\"1\" name=\"RecommendationType\" type=\"tns:RecommendationType\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"MembersSigned\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"Signatures\" type=\"tns:ArrayOfSignature\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:simpleType name=\"RecommendationType\">\r\n
+        \       <s:restriction base=\"s:string\">\r\n          <s:enumeration value=\"Majority\"
+        />\r\n          <s:enumeration value=\"Minority\" />\r\n        </s:restriction>\r\n
+        \     </s:simpleType>\r\n      <s:complexType name=\"ArrayOfSignature\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"unbounded\"
+        name=\"Signature\" nillable=\"true\" type=\"tns:Signature\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"Signature\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"MemberId\" type=\"s:int\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Name\" type=\"s:string\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Position\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"PositionSort\" type=\"s:int\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:element name=\"GetLegislationReportedOutOfCommittee\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"committeeName\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"agency\" type=\"s:string\" />\r\n            <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"beginDate\" type=\"s:dateTime\" />\r\n
+        \           <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"endDate\" type=\"s:dateTime\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetLegislationReportedOutOfCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetLegislationReportedOutOfCommitteeResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetLegislationScheduledHearingsByCommittee\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"agency\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"committeeName\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetLegislationScheduledHearingsByCommitteeResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetLegislationScheduledHearingsByCommitteeResult\"
+        type=\"tns:ArrayOfLegislationFamily\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:complexType name=\"ArrayOfLegislationFamily\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"unbounded\"
+        name=\"LegislationFamily\" nillable=\"true\" type=\"tns:LegislationFamily\"
+        />\r\n        </s:sequence>\r\n      </s:complexType>\r\n      <s:complexType
+        name=\"LegislationFamily\">\r\n        <s:sequence>\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Biennium\" type=\"s:string\" />\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"LegislationNumber\"
+        type=\"s:int\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"LegislationType\" type=\"tns:LegislationType\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"OriginalAgency\" type=\"s:string\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"ScheduledMeetings\"
+        type=\"tns:ArrayOfLegislationFamilyMeeting\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"ArrayOfLegislationFamilyMeeting\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"unbounded\"
+        name=\"LegislationFamilyMeeting\" nillable=\"true\" type=\"tns:LegislationFamilyMeeting\"
+        />\r\n        </s:sequence>\r\n      </s:complexType>\r\n      <s:complexType
+        name=\"LegislationFamilyMeeting\">\r\n        <s:sequence>\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"MeetingTime\" type=\"s:dateTime\" />\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Committees\" type=\"tns:ArrayOfCommittee\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"HearingType\"
+        type=\"s:string\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:complexType name=\"ArrayOfCommittee\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"unbounded\" name=\"Committee\"
+        nillable=\"true\" type=\"tns:Committee\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:element name=\"ArrayOfLegislationInfo\" nillable=\"true\" type=\"tns:ArrayOfLegislationInfo\"
+        />\r\n      <s:element name=\"ArrayOfCommitteeReferral\" nillable=\"true\"
+        type=\"tns:ArrayOfCommitteeReferral\" />\r\n      <s:element name=\"ArrayOfCommitteeAction\"
+        nillable=\"true\" type=\"tns:ArrayOfCommitteeAction\" />\r\n      <s:element
+        name=\"ArrayOfLegislationFamily\" nillable=\"true\" type=\"tns:ArrayOfLegislationFamily\"
+        />\r\n    </s:schema>\r\n  </wsdl:types>\r\n  <wsdl:message name=\"GetDoPassByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassByCommittee\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassWithAmendmentsByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassWithAmendmentsByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsToSubByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassWithAmendmentsToSubByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsToSubByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassWithAmendmentsToSubByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetInCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetInCommittee\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetInCommitteeSoapOut\">\r\n    <wsdl:part name=\"parameters\"
+        element=\"tns:GetInCommitteeResponse\" />\r\n  </wsdl:message>\r\n  <wsdl:message
+        name=\"GetMajorityReportByCommitteeSoapIn\">\r\n    <wsdl:part name=\"parameters\"
+        element=\"tns:GetMajorityReportByCommittee\" />\r\n  </wsdl:message>\r\n  <wsdl:message
+        name=\"GetMajorityReportByCommitteeSoapOut\">\r\n    <wsdl:part name=\"parameters\"
+        element=\"tns:GetMajorityReportByCommitteeResponse\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetMinorityReportByCommitteeSoapIn\">\r\n    <wsdl:part
+        name=\"parameters\" element=\"tns:GetMinorityReportByCommittee\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetMinorityReportByCommitteeSoapOut\">\r\n    <wsdl:part
+        name=\"parameters\" element=\"tns:GetMinorityReportByCommitteeResponse\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetReReferralByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetReReferralByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReReferralByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetReReferralByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToAnotherCommitteeByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetReferredToAnotherCommitteeByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToAnotherCommitteeByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetReferredToAnotherCommitteeByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetReferredToCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetReferredToCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetCommitteeReferralsByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetCommitteeReferralsByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByBillSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetCommitteeReferralsByBill\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByBillSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetCommitteeReferralsByBillResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetRemovedFromCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetRemovedFromCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetRemovedFromCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetRemovedFromCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassSubstituteByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassSubstituteByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassSubstituteByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetDoPassSubstituteByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetWithoutRecommendationByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetWithoutRecommendationByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetWithoutRecommendationByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetWithoutRecommendationByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeExecutiveActionsByBillSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetCommitteeExecutiveActionsByBill\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeExecutiveActionsByBillSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetCommitteeExecutiveActionsByBillResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationReportedOutOfCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetLegislationReportedOutOfCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationReportedOutOfCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetLegislationReportedOutOfCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationScheduledHearingsByCommitteeSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetLegislationScheduledHearingsByCommittee\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationScheduledHearingsByCommitteeSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetLegislationScheduledHearingsByCommitteeResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsToSubByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsToSubByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetInCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetInCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetMajorityReportByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetMajorityReportByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetMinorityReportByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetMinorityReportByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetReReferralByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReReferralByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToAnotherCommitteeByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToAnotherCommitteeByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfCommitteeReferral\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByBillHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billNumber\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByBillHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfCommitteeReferral\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetRemovedFromCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetRemovedFromCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassSubstituteByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassSubstituteByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetWithoutRecommendationByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetWithoutRecommendationByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeExecutiveActionsByBillHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billNumber\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeExecutiveActionsByBillHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfCommitteeAction\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationReportedOutOfCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"committeeName\" type=\"s:string\" />\r\n    <wsdl:part
+        name=\"agency\" type=\"s:string\" />\r\n    <wsdl:part name=\"beginDate\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"endDate\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationReportedOutOfCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationScheduledHearingsByCommitteeHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationScheduledHearingsByCommitteeHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationFamily\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsToSubByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassWithAmendmentsToSubByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetInCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetInCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetMajorityReportByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetMajorityReportByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetMinorityReportByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetMinorityReportByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetReReferralByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReReferralByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToAnotherCommitteeByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToAnotherCommitteeByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetReferredToCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfCommitteeReferral\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByBillHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billNumber\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeReferralsByBillHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfCommitteeReferral\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetRemovedFromCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetRemovedFromCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassSubstituteByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetDoPassSubstituteByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetWithoutRecommendationByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetWithoutRecommendationByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeExecutiveActionsByBillHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billNumber\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetCommitteeExecutiveActionsByBillHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfCommitteeAction\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationReportedOutOfCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"committeeName\" type=\"s:string\" />\r\n    <wsdl:part
+        name=\"agency\" type=\"s:string\" />\r\n    <wsdl:part name=\"beginDate\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"endDate\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationReportedOutOfCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationScheduledHearingsByCommitteeHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"agency\"
+        type=\"s:string\" />\r\n    <wsdl:part name=\"committeeName\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationScheduledHearingsByCommitteeHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationFamily\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:portType name=\"CommitteeActionServiceSoap\">\r\n
+        \   <wsdl:operation name=\"GetDoPassByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status do pass by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassByCommitteeSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetDoPassByCommitteeSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetDoPassWithAmendmentsByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status do pass with amendments by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassWithAmendmentsByCommitteeSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassWithAmendmentsByCommitteeSoapOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status do pass with amendments
+        to sub by committee.&lt;br/&gt;Exception thrown for invalid agency or committee
+        name or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassWithAmendmentsToSubByCommitteeSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassWithAmendmentsToSubByCommitteeSoapOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetInCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status in committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetInCommitteeSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetInCommitteeSoapOut\" />\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMajorityReportByCommittee\">\r\n      <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status majority report by
+        committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetMajorityReportByCommitteeSoapIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetMajorityReportByCommitteeSoapOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetMinorityReportByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status minority report by
+        committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetMinorityReportByCommitteeSoapIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetMinorityReportByCommitteeSoapOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetReReferralByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status re-referral by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReReferralByCommitteeSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetReReferralByCommitteeSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status referred to another
+        committee by committee.&lt;br/&gt;Exception thrown for invalid agency or committee
+        name or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReferredToAnotherCommitteeByCommitteeSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetReferredToAnotherCommitteeByCommitteeSoapOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetReferredToCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status referred to committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReferredToCommitteeSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetReferredToCommitteeSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetCommitteeReferralsByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills that have been referred to the committee by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetCommitteeReferralsByCommitteeSoapIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetCommitteeReferralsByCommitteeSoapOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeReferralsByBill\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills that have been referred to the
+        committee by bill.&lt;br/&gt;Exception thrown for invalid biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetCommitteeReferralsByBillSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetCommitteeReferralsByBillSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetRemovedFromCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status removed by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetRemovedFromCommitteeSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetRemovedFromCommitteeSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetDoPassSubstituteByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status substitute do pass by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassSubstituteByCommitteeSoapIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetDoPassSubstituteByCommitteeSoapOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetWithoutRecommendationByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status without recommendation
+        by committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetWithoutRecommendationByCommitteeSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetWithoutRecommendationByCommitteeSoapOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeExecutiveActionsByBill\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        executive committee executive actions by bill.&lt;br/&gt;Exception thrown
+        for invalid biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetCommitteeExecutiveActionsByBillSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetCommitteeExecutiveActionsByBillSoapOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationReportedOutOfCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills that were reported out of the
+        given committee between the begin and end date.</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetLegislationReportedOutOfCommitteeSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetLegislationReportedOutOfCommitteeSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetLegislationScheduledHearingsByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        bills that have had a hearing scheduled in the committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetLegislationScheduledHearingsByCommitteeSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationScheduledHearingsByCommitteeSoapOut\"
+        />\r\n    </wsdl:operation>\r\n  </wsdl:portType>\r\n  <wsdl:portType name=\"CommitteeActionServiceHttpGet\">\r\n
+        \   <wsdl:operation name=\"GetDoPassByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status do pass by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassByCommitteeHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetDoPassByCommitteeHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetDoPassWithAmendmentsByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status do pass with amendments by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassWithAmendmentsByCommitteeHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassWithAmendmentsByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status do pass with amendments
+        to sub by committee.&lt;br/&gt;Exception thrown for invalid agency or committee
+        name or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassWithAmendmentsToSubByCommitteeHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassWithAmendmentsToSubByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetInCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status in committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetInCommitteeHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetInCommitteeHttpGetOut\" />\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMajorityReportByCommittee\">\r\n      <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status majority report by
+        committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetMajorityReportByCommitteeHttpGetIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetMajorityReportByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetMinorityReportByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status minority report by
+        committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetMinorityReportByCommitteeHttpGetIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetMinorityReportByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetReReferralByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status re-referral by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReReferralByCommitteeHttpGetIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetReReferralByCommitteeHttpGetOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status referred to another
+        committee by committee.&lt;br/&gt;Exception thrown for invalid agency or committee
+        name or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReferredToAnotherCommitteeByCommitteeHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetReferredToAnotherCommitteeByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetReferredToCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status referred to committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReferredToCommitteeHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetReferredToCommitteeHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetCommitteeReferralsByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills that have been referred to the committee by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetCommitteeReferralsByCommitteeHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetCommitteeReferralsByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeReferralsByBill\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills that have been referred to the
+        committee by bill.&lt;br/&gt;Exception thrown for invalid biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetCommitteeReferralsByBillHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetCommitteeReferralsByBillHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetRemovedFromCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status removed by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetRemovedFromCommitteeHttpGetIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetRemovedFromCommitteeHttpGetOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassSubstituteByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status substitute do pass
+        by committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassSubstituteByCommitteeHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassSubstituteByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetWithoutRecommendationByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status without recommendation
+        by committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetWithoutRecommendationByCommitteeHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetWithoutRecommendationByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeExecutiveActionsByBill\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        executive committee executive actions by bill.&lt;br/&gt;Exception thrown
+        for invalid biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetCommitteeExecutiveActionsByBillHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetCommitteeExecutiveActionsByBillHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationReportedOutOfCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills that were reported out of the
+        given committee between the begin and end date.</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetLegislationReportedOutOfCommitteeHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetLegislationReportedOutOfCommitteeHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetLegislationScheduledHearingsByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        bills that have had a hearing scheduled in the committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetLegislationScheduledHearingsByCommitteeHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationScheduledHearingsByCommitteeHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n  </wsdl:portType>\r\n  <wsdl:portType name=\"CommitteeActionServiceHttpPost\">\r\n
+        \   <wsdl:operation name=\"GetDoPassByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status do pass by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassByCommitteeHttpPostIn\" />\r\n      <wsdl:output
+        message=\"tns:GetDoPassByCommitteeHttpPostOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetDoPassWithAmendmentsByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status do pass with amendments by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassWithAmendmentsByCommitteeHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassWithAmendmentsByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status do pass with amendments
+        to sub by committee.&lt;br/&gt;Exception thrown for invalid agency or committee
+        name or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassWithAmendmentsToSubByCommitteeHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassWithAmendmentsToSubByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetInCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status in committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetInCommitteeHttpPostIn\" />\r\n      <wsdl:output
+        message=\"tns:GetInCommitteeHttpPostOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetMajorityReportByCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status majority report by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetMajorityReportByCommitteeHttpPostIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetMajorityReportByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetMinorityReportByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status minority report by
+        committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetMinorityReportByCommitteeHttpPostIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetMinorityReportByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetReReferralByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status re-referral by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReReferralByCommitteeHttpPostIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetReReferralByCommitteeHttpPostOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status referred to another
+        committee by committee.&lt;br/&gt;Exception thrown for invalid agency or committee
+        name or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReferredToAnotherCommitteeByCommitteeHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetReferredToAnotherCommitteeByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetReferredToCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status referred to committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetReferredToCommitteeHttpPostIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetReferredToCommitteeHttpPostOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeReferralsByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills that have been referred to the
+        committee by committee.&lt;br/&gt;Exception thrown for invalid agency or committee
+        name or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetCommitteeReferralsByCommitteeHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetCommitteeReferralsByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeReferralsByBill\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills that have been referred to the
+        committee by bill.&lt;br/&gt;Exception thrown for invalid biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetCommitteeReferralsByBillHttpPostIn\" />\r\n      <wsdl:output
+        message=\"tns:GetCommitteeReferralsByBillHttpPostOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetRemovedFromCommittee\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns summary legislation
+        information on all bills with status removed by committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetRemovedFromCommitteeHttpPostIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetRemovedFromCommitteeHttpPostOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassSubstituteByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status substitute do pass
+        by committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetDoPassSubstituteByCommitteeHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetDoPassSubstituteByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetWithoutRecommendationByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills with status without recommendation
+        by committee.&lt;br/&gt;Exception thrown for invalid agency or committee name
+        or biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06&lt;br/&gt;Agency
+        should be House or Senate.&lt;br/&gt;CommitteeName is the Name Property returned
+        in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetWithoutRecommendationByCommitteeHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetWithoutRecommendationByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeExecutiveActionsByBill\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        executive committee executive actions by bill.&lt;br/&gt;Exception thrown
+        for invalid biennium.&lt;br/&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetCommitteeExecutiveActionsByBillHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetCommitteeExecutiveActionsByBillHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationReportedOutOfCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        summary legislation information on all bills that were reported out of the
+        given committee between the begin and end date.</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetLegislationReportedOutOfCommitteeHttpPostIn\" />\r\n      <wsdl:output
+        message=\"tns:GetLegislationReportedOutOfCommitteeHttpPostOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetLegislationScheduledHearingsByCommittee\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        bills that have had a hearing scheduled in the committee.&lt;br/&gt;Exception
+        thrown for invalid agency or committee name or biennium.&lt;br/&gt;Expects
+        biennium to be in the format: 2005-06&lt;br/&gt;Agency should be House or
+        Senate.&lt;br/&gt;CommitteeName is the Name Property returned in GetActiveHouseCommittees/GetActiveSenateCommittees.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetLegislationScheduledHearingsByCommitteeHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationScheduledHearingsByCommitteeHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n  </wsdl:portType>\r\n  <wsdl:binding name=\"CommitteeActionServiceSoap\"
+        type=\"tns:CommitteeActionServiceSoap\">\r\n    <soap:binding transport=\"http://schemas.xmlsoap.org/soap/http\"
+        />\r\n    <wsdl:operation name=\"GetDoPassByCommittee\">\r\n      <soap:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassByCommittee\" style=\"document\"
+        />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <soap:body use=\"literal\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassWithAmendmentsByCommittee\">\r\n
+        \     <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassWithAmendmentsByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n      <soap:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassWithAmendmentsToSubByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetInCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetInCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMajorityReportByCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetMajorityReportByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMinorityReportByCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetMinorityReportByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReReferralByCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetReReferralByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n      <soap:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetReferredToAnotherCommitteeByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReferredToCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetReferredToCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeReferralsByCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetCommitteeReferralsByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeReferralsByBill\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetCommitteeReferralsByBill\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetRemovedFromCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetRemovedFromCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetDoPassSubstituteByCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassSubstituteByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetWithoutRecommendationByCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetWithoutRecommendationByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeExecutiveActionsByBill\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationReportedOutOfCommittee\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationReportedOutOfCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationScheduledHearingsByCommittee\">\r\n      <soap:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationScheduledHearingsByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"CommitteeActionServiceSoap12\" type=\"tns:CommitteeActionServiceSoap\">\r\n
+        \   <soap12:binding transport=\"http://schemas.xmlsoap.org/soap/http\" />\r\n
+        \   <wsdl:operation name=\"GetDoPassByCommittee\">\r\n      <soap12:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassByCommittee\" style=\"document\"
+        />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <soap12:body use=\"literal\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassWithAmendmentsByCommittee\">\r\n
+        \     <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassWithAmendmentsByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n      <soap12:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassWithAmendmentsToSubByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetInCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetInCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMajorityReportByCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetMajorityReportByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMinorityReportByCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetMinorityReportByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReReferralByCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetReReferralByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n      <soap12:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetReferredToAnotherCommitteeByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReferredToCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetReferredToCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeReferralsByCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetCommitteeReferralsByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeReferralsByBill\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetCommitteeReferralsByBill\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetRemovedFromCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetRemovedFromCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetDoPassSubstituteByCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetDoPassSubstituteByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetWithoutRecommendationByCommittee\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetWithoutRecommendationByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeExecutiveActionsByBill\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationReportedOutOfCommittee\">\r\n      <soap12:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationReportedOutOfCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationScheduledHearingsByCommittee\">\r\n      <soap12:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationScheduledHearingsByCommittee\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"CommitteeActionServiceHttpGet\" type=\"tns:CommitteeActionServiceHttpGet\">\r\n
+        \   <http:binding verb=\"GET\" />\r\n    <wsdl:operation name=\"GetDoPassByCommittee\">\r\n
+        \     <http:operation location=\"/GetDoPassByCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetDoPassWithAmendmentsByCommittee\">\r\n      <http:operation
+        location=\"/GetDoPassWithAmendmentsByCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n
+        \     <http:operation location=\"/GetDoPassWithAmendmentsToSubByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetInCommittee\">\r\n
+        \     <http:operation location=\"/GetInCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetMajorityReportByCommittee\">\r\n      <http:operation
+        location=\"/GetMajorityReportByCommittee\" />\r\n      <wsdl:input>\r\n        <http:urlEncoded
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMinorityReportByCommittee\">\r\n      <http:operation location=\"/GetMinorityReportByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetReReferralByCommittee\">\r\n
+        \     <http:operation location=\"/GetReReferralByCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n
+        \     <http:operation location=\"/GetReferredToAnotherCommitteeByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetReferredToCommittee\">\r\n
+        \     <http:operation location=\"/GetReferredToCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetCommitteeReferralsByCommittee\">\r\n      <http:operation
+        location=\"/GetCommitteeReferralsByCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetCommitteeReferralsByBill\">\r\n      <http:operation
+        location=\"/GetCommitteeReferralsByBill\" />\r\n      <wsdl:input>\r\n        <http:urlEncoded
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetRemovedFromCommittee\">\r\n      <http:operation location=\"/GetRemovedFromCommittee\"
+        />\r\n      <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassSubstituteByCommittee\">\r\n
+        \     <http:operation location=\"/GetDoPassSubstituteByCommittee\" />\r\n
+        \     <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetWithoutRecommendationByCommittee\">\r\n
+        \     <http:operation location=\"/GetWithoutRecommendationByCommittee\" />\r\n
+        \     <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeExecutiveActionsByBill\">\r\n
+        \     <http:operation location=\"/GetCommitteeExecutiveActionsByBill\" />\r\n
+        \     <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationReportedOutOfCommittee\">\r\n
+        \     <http:operation location=\"/GetLegislationReportedOutOfCommittee\" />\r\n
+        \     <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationScheduledHearingsByCommittee\">\r\n
+        \     <http:operation location=\"/GetLegislationScheduledHearingsByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n  </wsdl:binding>\r\n  <wsdl:binding name=\"CommitteeActionServiceHttpPost\"
+        type=\"tns:CommitteeActionServiceHttpPost\">\r\n    <http:binding verb=\"POST\"
+        />\r\n    <wsdl:operation name=\"GetDoPassByCommittee\">\r\n      <http:operation
+        location=\"/GetDoPassByCommittee\" />\r\n      <wsdl:input>\r\n        <mime:content
+        type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetDoPassWithAmendmentsByCommittee\">\r\n      <http:operation
+        location=\"/GetDoPassWithAmendmentsByCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetDoPassWithAmendmentsToSubByCommittee\">\r\n
+        \     <http:operation location=\"/GetDoPassWithAmendmentsToSubByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetInCommittee\">\r\n      <http:operation location=\"/GetInCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMajorityReportByCommittee\">\r\n      <http:operation location=\"/GetMajorityReportByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetMinorityReportByCommittee\">\r\n      <http:operation location=\"/GetMinorityReportByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReReferralByCommittee\">\r\n      <http:operation location=\"/GetReReferralByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetReferredToAnotherCommitteeByCommittee\">\r\n      <http:operation
+        location=\"/GetReferredToAnotherCommitteeByCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetReferredToCommittee\">\r\n
+        \     <http:operation location=\"/GetReferredToCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetCommitteeReferralsByCommittee\">\r\n
+        \     <http:operation location=\"/GetCommitteeReferralsByCommittee\" />\r\n
+        \     <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeReferralsByBill\">\r\n      <http:operation location=\"/GetCommitteeReferralsByBill\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetRemovedFromCommittee\">\r\n      <http:operation location=\"/GetRemovedFromCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetDoPassSubstituteByCommittee\">\r\n      <http:operation location=\"/GetDoPassSubstituteByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetWithoutRecommendationByCommittee\">\r\n      <http:operation location=\"/GetWithoutRecommendationByCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetCommitteeExecutiveActionsByBill\">\r\n      <http:operation location=\"/GetCommitteeExecutiveActionsByBill\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationReportedOutOfCommittee\">\r\n      <http:operation location=\"/GetLegislationReportedOutOfCommittee\"
+        />\r\n      <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationScheduledHearingsByCommittee\">\r\n      <http:operation
+        location=\"/GetLegislationScheduledHearingsByCommittee\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n  </wsdl:binding>\r\n  <wsdl:service name=\"CommitteeActionService\">\r\n
+        \   <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information
+        on committee actions by the Washington State Legislature.</wsdl:documentation>\r\n
+        \   <wsdl:port name=\"CommitteeActionServiceSoap\" binding=\"tns:CommitteeActionServiceSoap\">\r\n
+        \     <soap:address location=\"https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"CommitteeActionServiceSoap12\"
+        binding=\"tns:CommitteeActionServiceSoap12\">\r\n      <soap12:address location=\"https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"CommitteeActionServiceHttpGet\"
+        binding=\"tns:CommitteeActionServiceHttpGet\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"CommitteeActionServiceHttpPost\"
+        binding=\"tns:CommitteeActionServiceHttpPost\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx\"
+        />\r\n    </wsdl:port>\r\n  </wsdl:service>\r\n</wsdl:definitions>"
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '100162'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:54:31 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="7e2a25d968128701f8f616b015a91f5b", dtSInfo;desc="0", dtRpid;desc="2122602279"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

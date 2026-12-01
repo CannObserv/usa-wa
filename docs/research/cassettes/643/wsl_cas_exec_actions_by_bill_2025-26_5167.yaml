@@ -1,0 +1,69 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeExecutiveActionsByBill
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>5167</billNumber></GetCommitteeExecutiveActionsByBill></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '319'
+      content-type:
+      - text/xml; charset=utf-8
+      host:
+      - wslwebservices.leg.wa.gov
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill"'
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"
+        xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><soap:Body><GetCommitteeExecutiveActionsByBillResponse
+        xmlns=\"http://WSLWebServices.leg.wa.gov/\"><GetCommitteeExecutiveActionsByBillResult><CommitteeAction><AgendaId>33129</AgendaId><HearingDate>2025-03-27T16:00:00</HearingDate><LegislationInfo><Biennium>2025-26</Biennium><BillId>SB
+        5167</BillId><BillNumber>5167</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>false</Active><DisplayNumber>5167</DisplayNumber></LegislationInfo><Committee><Id>456</Id><Name>Ways
+        &amp; Means</Name><LongName>Senate Ways &amp; Means</LongName><Agency>Senate</Agency><Acronym>WM</Acronym><Phone
+        /></Committee><ReferredToCommittee><Id>209</Id><Name>Rules</Name><LongName>Senate
+        Rules</LongName><Agency>Senate</Agency><Acronym>RULE</Acronym><Phone /></ReferredToCommittee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DPS</Recommendation><LongRecommendation>That
+        Substitute Senate Bill No. 5167 be substituted therefor, and the substitute
+        bill do pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Robinson, Chair; Stanford, Vice Chair, Operating; Trudeau, Vice
+        Chair, Capital; Frame, Vice Chair, Finance; Cleveland, Conway, Dhingra, Hansen,
+        Hasegawa, Kauffman, Pedersen, Riccelli, Salda\xF1a, Wellman, and Wilson, C..</MembersSigned><Signatures><Signature><MemberId>18265</MemberId><Name>Robinson</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>15809</MemberId><Name>Stanford</Name><Position>Vice
+        Chair, Operating</Position><PositionSort>1470</PositionSort></Signature><Signature><MemberId>20732</MemberId><Name>Trudeau</Name><Position>Vice
+        Chair, Capital</Position><PositionSort>1469</PositionSort></Signature><Signature><MemberId>23902</MemberId><Name>Frame</Name><Position>Vice
+        Chair, Finance</Position><PositionSort>1460</PositionSort></Signature><Signature><MemberId>17294</MemberId><Name>Cleveland</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>972</MemberId><Name>Conway</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>28022</MemberId><Name>Dhingra</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>16499</MemberId><Name>Hansen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>10030</MemberId><Name>Hasegawa</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12073</MemberId><Name>Kauffman</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12002</MemberId><Name>Pedersen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>15706</MemberId><Name>Riccelli</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>27290</MemberId><Name>Salda\xF1a</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>27211</MemberId><Name>Wellman</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>29090</MemberId><Name>Wilson,
+        C.</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation><CommitteeRecommendation><Recommendation>DNP</Recommendation><LongRecommendation>Do
+        not pass</LongRecommendation><RecommendationType>Minority</RecommendationType><MembersSigned>Signed
+        by Senators Gildon, Ranking Member, Operating; Torres, Assistant Ranking Member,
+        Operating; Dozier, Assistant Ranking Member, Capital; Braun, Muzzall, Wagoner,
+        and Warnick.</MembersSigned><Signatures><Signature><MemberId>29101</MemberId><Name>Gildon</Name><Position>Ranking
+        Member, Operating</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>34047</MemberId><Name>Torres</Name><Position>Assistant
+        Ranking Member, Operating</Position><PositionSort>480</PositionSort></Signature><Signature><MemberId>31535</MemberId><Name>Dozier</Name><Position>Assistant
+        Ranking Member, Capital</Position><PositionSort>470</PositionSort></Signature><Signature><MemberId>17289</MemberId><Name>Braun</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>29908</MemberId><Name>Muzzall</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>28317</MemberId><Name>Wagoner</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12084</MemberId><Name>Warnick</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction></GetCommitteeExecutiveActionsByBillResult></GetCommitteeExecutiveActionsByBillResponse></soap:Body></soap:Envelope>"
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '5279'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:54:58 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="9e951fae5380c25e670d28e880805c8e", dtSInfo;desc="0", dtRpid;desc="1365007322"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

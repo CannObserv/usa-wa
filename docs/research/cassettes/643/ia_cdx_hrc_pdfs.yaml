@@ -1,0 +1,1220 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,mimetype&collapse=urlkey&url=houserepublicans.wa.gov/wp-content/uploads/&matchType=prefix&filter=mimetype:application/pdf&limit=5000
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","mimetype"],
+
+        ["20161227233635","http://houserepublicans.wa.gov/wp-content/uploads/13thDistrict_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20140403193946","http://houserepublicans.wa.gov/wp-content/uploads/14thDistrict2012.SessionReviewNewsletter.pdf","200","application/pdf"],
+
+        ["20140403145538","http://houserepublicans.wa.gov/wp-content/uploads/15thDistrictLetterKlickitatSkamaniaThankYou2012.pdf","200","application/pdf"],
+
+        ["20140403193705","http://houserepublicans.wa.gov/wp-content/uploads/17thDistrict.2012.SessionReview.pdf","200","application/pdf"],
+
+        ["20140214231617","http://houserepublicans.wa.gov/wp-content/uploads/2013-session-review.pdf","200","application/pdf"],
+
+        ["20261118032740","https://houserepublicans.wa.gov/wp-content/uploads/2017/03/Advanced20Distillation20Technology20Janicki20Bio.pdf","200","application/pdf"],
+
+        ["20210422134803","https://houserepublicans.wa.gov/wp-content/uploads/2017/03/HB2186BOImpactbyNAICS.pdf","200","application/pdf"],
+
+        ["20211208194715","https://houserepublicans.wa.gov/wp-content/uploads/2017/09/Letter-to-AG-Ferguson-re-Seattle-Income-Tax-litigation.pdf","200","application/pdf"],
+
+        ["20201107004053","http://houserepublicans.wa.gov/wp-content/uploads/2017/09/WAHouseofRepsOnlineCommentPolicy.pdf","200","application/pdf"],
+
+        ["20190502113739","http://houserepublicans.wa.gov/wp-content/uploads/2017/12/H-3295.1.pdf","200","application/pdf"],
+
+        ["20240227235718","https://houserepublicans.wa.gov/wp-content/uploads/2018/01/HouseBill2749.pdf","200","application/pdf"],
+
+        ["20231203044740","http://houserepublicans.wa.gov/wp-content/uploads/2018/02/townhalls2018.pdf","200","application/pdf"],
+
+        ["20210419212519","https://houserepublicans.wa.gov/wp-content/uploads/2018/03/HRClettertoGovInslee030118.pdf","200","application/pdf"],
+
+        ["20240612124432","https://houserepublicans.wa.gov/wp-content/uploads/2018/05/hirsthistoryandsolution2018.pdf","200","application/pdf"],
+
+        ["20250516173959","https://houserepublicans.wa.gov/wp-content/uploads/2018/05/hirstwatermap2018.pdf","200","application/pdf"],
+
+        ["20190215044708","http://houserepublicans.wa.gov/wp-content/uploads/2018/05/ST3RDcomparisons.pdf","200","application/pdf"],
+
+        ["20191026163941","http://houserepublicans.wa.gov/wp-content/uploads/2018/05/thecapitolbuzzpolicy.pdf","200","application/pdf"],
+
+        ["20210513200625","https://houserepublicans.wa.gov/wp-content/uploads/2018/10/thecapitolbuzzpolicy.pdf","200","application/pdf"],
+
+        ["20220814155318","http://houserepublicans.wa.gov/wp-content/uploads/2018/11/leadership-announcement.pdf","200","application/pdf"],
+
+        ["20211208195120","http://houserepublicans.wa.gov/wp-content/uploads/2018/12/HRCcommitteeassignments.pdf","200","application/pdf"],
+
+        ["20190917001328","http://houserepublicans.wa.gov/wp-content/uploads/2019/02/2019-House-Bills-Related-to-Firearms.pdf","200","application/pdf"],
+
+        ["20200430064331","http://houserepublicans.wa.gov/wp-content/uploads/2019/02/2019CutoffCalendar.pdf","200","application/pdf"],
+
+        ["20210616104044","https://houserepublicans.wa.gov/wp-content/uploads/2019/02/TheWeekAheadFeb-25-March-1.pdf","200","application/pdf"],
+
+        ["20240611180122","http://houserepublicans.wa.gov/wp-content/uploads/2019/02/TheWeekAheadFeb11-15.pdf","200","application/pdf"],
+
+        ["20240610095014","http://houserepublicans.wa.gov/wp-content/uploads/2019/02/TheWeekAheadFeb18-22.pdf","200","application/pdf"],
+
+        ["20220303072324","http://houserepublicans.wa.gov/wp-content/uploads/2019/03/Republicantownhalls2019.pdf","200","application/pdf"],
+
+        ["20231209144249","http://houserepublicans.wa.gov/wp-content/uploads/2019/03/TheWeekAheadApril1-5.pdf","200","application/pdf"],
+
+        ["20220625233856","http://houserepublicans.wa.gov/wp-content/uploads/2019/03/TheWeekAheadMarch11-15.pdf","200","application/pdf"],
+
+        ["20220630124558","http://houserepublicans.wa.gov/wp-content/uploads/2019/03/TheWeekAheadMarch18-22.pdf","200","application/pdf"],
+
+        ["20240519112427","http://houserepublicans.wa.gov/wp-content/uploads/2019/03/TheWeekAheadMarch25-29.pdf","200","application/pdf"],
+
+        ["20190917010526","http://houserepublicans.wa.gov/wp-content/uploads/2019/04/stateoperatingbudget.pdf","200","application/pdf"],
+
+        ["20190917001418","http://houserepublicans.wa.gov/wp-content/uploads/2019/05/billsthatdidnotpassbecomingoperatingbudgetprovisos.pdf","200","application/pdf"],
+
+        ["20190917001332","http://houserepublicans.wa.gov/wp-content/uploads/2019/05/EOSAnalysis2019.pdf","200","application/pdf"],
+
+        ["20240610203902","http://houserepublicans.wa.gov/wp-content/uploads/2019/05/historyofstatespending.pdf","200","application/pdf"],
+
+        ["20190604081922","http://houserepublicans.wa.gov/wp-content/uploads/2019/05/SB5997VetoRequest05.20.19.pdf","200","application/pdf"],
+
+        ["20220302224448","http://houserepublicans.wa.gov/wp-content/uploads/2019/05/wilcoxlettertoHDC050319.pdf","200","application/pdf"],
+
+        ["20190917002624","http://houserepublicans.wa.gov/wp-content/uploads/2019/07/Housing_Solutions_Presentation_070819.pdf","200","application/pdf"],
+
+        ["20231209144623","http://houserepublicans.wa.gov/wp-content/uploads/2019/09/CommitteeAssemblyDaysSchedule.pdf","200","application/pdf"],
+
+        ["20191115053724","http://houserepublicans.wa.gov/wp-content/uploads/2019/09/HRCPIOjobannouncement.pdf","200","application/pdf"],
+
+        ["20191220102702","http://houserepublicans.wa.gov/wp-content/uploads/2019/12/RampartGroupReport.pdf","200","application/pdf"],
+
+        ["20220117004011","http://houserepublicans.wa.gov/wp-content/uploads/2020/01/2020cutoffcalendar.pdf","200","application/pdf"],
+
+        ["20210226103406","http://houserepublicans.wa.gov/wp-content/uploads/2020/01/CFAlettertoHousechair012220.pdf","200","application/pdf"],
+
+        ["20210226102814","http://houserepublicans.wa.gov/wp-content/uploads/2020/01/CFAlettertoSenatechair012220.pdf","200","application/pdf"],
+
+        ["20231203040742","http://houserepublicans.wa.gov/wp-content/uploads/2020/02/House-Dems-Clean-Fuels-Letter.pdf","200","application/pdf"],
+
+        ["20220117003622","http://houserepublicans.wa.gov/wp-content/uploads/2020/02/houserepublicantownhalls2020.pdf","200","application/pdf"],
+
+        ["20210126180112","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/16333-01-WA-COVID-19-Press-Release-with-Links-and-Points-of-Contacts.pdf","200","application/pdf"],
+
+        ["20220402145209","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/3Rs_ALL_Lesson_Plans.pdf","200","application/pdf"],
+
+        ["20210126175543","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/Dental_COVID-19.pdf","200","application/pdf"],
+
+        ["20210126184421","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/ELA0-Loan-Application-SBA-Form-5.pdf","200","application/pdf"],
+
+        ["20210126181557","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/ELA0-Personal-Financial-Statement-SBA-Form-413D.pdf","200","application/pdf"],
+
+        ["20210126184905","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/ELA0-Schedule-Of-Liabilities-SBA-Form-2202.pdf","200","application/pdf"],
+
+        ["20200930193757","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/Firearms-Dealers-Letter-to-Governor.pdf","200","application/pdf"],
+
+        ["20200930182914","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/LEO-Firearms-Dealers-Letter-to-Governor.pdf","200","application/pdf"],
+
+        ["20210422145748","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/state-spending.pdf","200","application/pdf"],
+
+        ["20210126184010","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/Three_Step_Process_SBA_Disaster_Loans.pdf","200","application/pdf"],
+
+        ["20210126173316","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/WA_16333_Fact_Sheet_COVID_Gov_Cert_EIDL.pdf","200","application/pdf"],
+
+        ["20210126183553","http://houserepublicans.wa.gov/wp-content/uploads/2020/03/WA_16333_Spanish_Fact_Sheet_COVID_Gov_Cert_EIDL.pdf","200","application/pdf"],
+
+        ["20200930190349","http://houserepublicans.wa.gov/wp-content/uploads/2020/04/Construction-Letter-to-the-Governor.pdf","200","application/pdf"],
+
+        ["20200930183318","https://houserepublicans.wa.gov/wp-content/uploads/2020/04/FINAL-Bunk-Bed-Rule-letter.pdf","200","application/pdf"],
+
+        ["20200930184626","http://houserepublicans.wa.gov/wp-content/uploads/2020/04/Fishing-Letter.pdf","200","application/pdf"],
+
+        ["20200930180210","http://houserepublicans.wa.gov/wp-content/uploads/2020/04/Gov-Inslee-Re-Open.pdf","200","application/pdf"],
+
+        ["20200930183916","http://houserepublicans.wa.gov/wp-content/uploads/2020/04/Legislative-Letter-to-the-Governor.pdf","200","application/pdf"],
+
+        ["20210126185130","https://houserepublicans.wa.gov/wp-content/uploads/2020/04/LettertoGovInslee_FBOs-essential.pdf","200","application/pdf"],
+
+        ["20201029133841","http://houserepublicans.wa.gov/wp-content/uploads/2020/05/Digital-Privacy-Letter.pdf","200","application/pdf"],
+
+        ["20200930174503","https://houserepublicans.wa.gov/wp-content/uploads/2020/05/Goehner-WAC-emergency-Covid-19-rules-for-temporary-ag-worker-housing.pdf","200","application/pdf"],
+
+        ["20200930191920","http://houserepublicans.wa.gov/wp-content/uploads/2020/05/Phase-II-Letter-to-Gov-Decentralize.pdf","200","application/pdf"],
+
+        ["20200930193644","http://houserepublicans.wa.gov/wp-content/uploads/2020/06/Complaint083019.pdf","200","application/pdf"],
+
+        ["20200930182451","http://houserepublicans.wa.gov/wp-content/uploads/2020/06/NO.19-2-04397-34.pdf","200","application/pdf"],
+
+        ["20210126193138","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/HRCcommitteeappointments2021-updated.pdf","200","application/pdf"],
+
+        ["20210126175922","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoAGBarr.pdf","200","application/pdf"],
+
+        ["20210126182924","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleeantibodies.pdf","200","application/pdf"],
+
+        ["20210126183424","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleebowlingcenters.pdf","200","application/pdf"],
+
+        ["20210126182447","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleeboysgirlsclubs.pdf","200","application/pdf"],
+
+        ["20210126191237","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleebuildingcodes.pdf","200","application/pdf"],
+
+        ["20210126185842","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleeESDaudit.pdf","200","application/pdf"],
+
+        ["20210126191444","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleegymsandfitnessfacilities.pdf","200","application/pdf"],
+
+        ["20210126190521","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleepetgrooming.pdf","200","application/pdf"],
+
+        ["20210126181822","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleePointRoberts.pdf","200","application/pdf"],
+
+        ["20210126190310","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleereligiousservices.pdf","200","application/pdf"],
+
+        ["20210126183801","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleesalaryissue.pdf","200","application/pdf"],
+
+        ["20210126184823","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleespecialsession.pdf","200","application/pdf"],
+
+        ["20210126183017","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleestatelands.pdf","200","application/pdf"],
+
+        ["20210126190201","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettertoinsleesupplychainworkforce.pdf","200","application/pdf"],
+
+        ["20210126191103","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/lettetoinsleetelehealth.pdf","200","application/pdf"],
+
+        ["20210616114301","https://houserepublicans.wa.gov/wp-content/uploads/2020/12/New-COVID-Restrictions-for-Private-and-Non-Profit-Gyms-and-Fitness-Facilities.pdf","200","application/pdf"],
+
+        ["20210616120848","https://houserepublicans.wa.gov/wp-content/uploads/2021/01/HouseRepublicanandDemocraticReliefProposals.pdf","200","application/pdf"],
+
+        ["20210513185531","https://houserepublicans.wa.gov/wp-content/uploads/2021/01/HRCRedistrictingCommissionappointment2021.pdf","200","application/pdf"],
+
+        ["20210513191324","https://houserepublicans.wa.gov/wp-content/uploads/2021/01/lettertoinsleeH2Avariance.pdf","200","application/pdf"],
+
+        ["20210513183331","https://houserepublicans.wa.gov/wp-content/uploads/2021/01/lettertoinsleeruralcommunities.pdf","200","application/pdf"],
+
+        ["20210114130559","https://houserepublicans.wa.gov/wp-content/uploads/2021/01/lettertoinsleeschoolemployeevaccinations.pdf","200","application/pdf"],
+
+        ["20210513175906","https://houserepublicans.wa.gov/wp-content/uploads/2021/01/lettertoinsleestateagenciesandemployers.pdf","200","application/pdf"],
+
+        ["20210216194341","http://houserepublicans.wa.gov/wp-content/uploads/2021/02/HRCOperatingBudgetFrameworkFundingPriorities.pdf","200","application/pdf"],
+
+        ["20210512085425","https://houserepublicans.wa.gov/wp-content/uploads/2021/02/HRCOperatingBudgetFrameworkOPRAgencyDetail.pdf","200","application/pdf"],
+
+        ["20210506185526","https://houserepublicans.wa.gov/wp-content/uploads/2021/02/HRCOperatingBudgetFrameworkOPRSummary.pdf","200","application/pdf"],
+
+        ["20210216194516","http://houserepublicans.wa.gov/wp-content/uploads/2021/02/HRCOperatingBudgetFrameworkPresentation.pdf","200","application/pdf"],
+
+        ["20210212155117","https://houserepublicans.wa.gov/wp-content/uploads/2021/02/lettertoinsleecapitolsecurity.pdf","200","application/pdf"],
+
+        ["20210513200251","https://houserepublicans.wa.gov/wp-content/uploads/2021/02/lettertoinsleePhase3.pdf","200","application/pdf"],
+
+        ["20210513195952","https://houserepublicans.wa.gov/wp-content/uploads/2021/02/lettertoinsleereopenKittitasCounty.pdf","200","application/pdf"],
+
+        ["20210513193322","https://houserepublicans.wa.gov/wp-content/uploads/2021/03/lettertoinsleeopensafeopennow-1.pdf","200","application/pdf"],
+
+        ["20210513185445","https://houserepublicans.wa.gov/wp-content/uploads/2021/03/lettertoinsleeschoolreopening.pdf","200","application/pdf"],
+
+        ["20210616105106","https://houserepublicans.wa.gov/wp-content/uploads/2021/03/republican-phase-3.pdf","200","application/pdf"],
+
+        ["20210421153351","https://houserepublicans.wa.gov/wp-content/uploads/2021/04/lettertoinsleerollbacktoPhase2.pdf","200","application/pdf"],
+
+        ["20210616102052","https://houserepublicans.wa.gov/wp-content/uploads/2021/04/regressivepolicies.pdf","200","application/pdf"],
+
+        ["20210803183600","https://houserepublicans.wa.gov/wp-content/uploads/2021/05/lettertoinsleereopeningeconomy.pdf","200","application/pdf"],
+
+        ["20210718201528","http://houserepublicans.wa.gov/wp-content/uploads/2021/07/2021-HRC-Policy-Analyst-Counsel-Job-Announcement-June-2021.pdf","200","application/pdf"],
+
+        ["20210923070932","https://houserepublicans.wa.gov/wp-content/uploads/2021/08/2021-HRC-Policy-Counsel-Analyst-CRJ-PS-Job-Announcement-July-2021.pdf","200","application/pdf"],
+
+        ["20211208182130","https://houserepublicans.wa.gov/wp-content/uploads/2021/08/Inslee-Reykdal-mandatory-vaccines-masks-081821-edited.pdf","200","application/pdf"],
+
+        ["20210810203709","http://houserepublicans.wa.gov/wp-content/uploads/2021/08/lettertoinsleemaskmandateschools.pdf","200","application/pdf"],
+
+        ["20210812140309","http://houserepublicans.wa.gov/wp-content/uploads/2021/08/lettertoinsleemaskmandateschools.pdf?fbclid=IwAR1RtjHBwOT03MynRVd8SCxH568TdFImdvp-b29DKii-z8IqBtIQ19f8A1w","200","application/pdf"],
+
+        ["20240518065327","http://houserepublicans.wa.gov/wp-content/uploads/2021/08/lettertoinsleemaskmandateschools.pdf?fbclid=IwAR2SwUGzOX8wb-b1o5R2plTzQr90e3lZROckW17JDA79HFT7wMVKPiJ-sBc","200","application/pdf"],
+
+        ["20210921211145","http://houserepublicans.wa.gov/wp-content/uploads/2021/08/PierceCountyCouncillettertoLegislativeLeaders.pdf","200","application/pdf"],
+
+        ["20211017002533","https://houserepublicans.wa.gov/wp-content/uploads/2021/09/Dent-elected-officials-mandates-request-mtg-092321.pdf","200","application/pdf"],
+
+        ["20211001000228","https://houserepublicans.wa.gov/wp-content/uploads/2021/09/HRCPIOjobannouncement.pdf","200","application/pdf"],
+
+        ["20220117012850","http://houserepublicans.wa.gov/wp-content/uploads/2021/10/HouseCommitteeAssemblyNovember2021.pdf","200","application/pdf"],
+
+        ["20211208181054","https://houserepublicans.wa.gov/wp-content/uploads/2021/10/lettertoinsleememberbriefingrequest.pdf","200","application/pdf"],
+
+        ["20211101181841","http://houserepublicans.wa.gov/wp-content/uploads/2021/10/LTCinsuranceprogramrepeal.pdf","200","application/pdf"],
+
+        ["20211201211825","https://houserepublicans.wa.gov/wp-content/uploads/2021/11/ORCA-Handout-FINAL-112421.pdf","200","application/pdf"],
+
+        ["20211201071328","https://houserepublicans.wa.gov/wp-content/uploads/2021/11/OrcaPlanReport-FINAL-112421.pdf","200","application/pdf"],
+
+        ["20211122045109","http://houserepublicans.wa.gov/wp-content/uploads/2021/11/WesternStatesScientificSafetyReviewWorkgroupEUAPfizerVax5-1YOFINAL.pdf","200","application/pdf"],
+
+        ["20220110161739","https://houserepublicans.wa.gov/wp-content/uploads/2021/12/2022CutoffCalendar.pdf","200","application/pdf"],
+
+        ["20220117011856","https://houserepublicans.wa.gov/wp-content/uploads/2021/12/letteronLTCinsuranceprogramandtax.pdf","200","application/pdf"],
+
+        ["20220115151455","http://houserepublicans.wa.gov/wp-content/uploads/2022/01/2022SessionOperationsPlan1-9-22.pdf","200","application/pdf"],
+
+        ["20220117001557","https://houserepublicans.wa.gov/wp-content/uploads/2022/01/lettetoInsleeandMillar011422.pdf","200","application/pdf"],
+
+        ["20220120081331","http://houserepublicans.wa.gov/wp-content/uploads/2022/01/TwitterCommentPolicy-2.pdf","200","application/pdf"],
+
+        ["20220625234006","https://houserepublicans.wa.gov/wp-content/uploads/2022/02/2022-kettle-falls-letter-7th-LD.pdf","200","application/pdf"],
+
+        ["20220625235450","https://houserepublicans.wa.gov/wp-content/uploads/2022/02/lettertoinsleemaskmandate.pdf","200","application/pdf"],
+
+        ["20220625222625","https://houserepublicans.wa.gov/wp-content/uploads/2022/02/lettertoinsleemaskmandates.pdf","200","application/pdf"],
+
+        ["20220625233538","https://houserepublicans.wa.gov/wp-content/uploads/2022/02/lettertoinsleetransportation.pdf","200","application/pdf"],
+
+        ["20220222183251","https://houserepublicans.wa.gov/wp-content/uploads/2022/02/safe-wa-2022-budget-summary.pdf","200","application/pdf"],
+
+        ["20260102203642","http://houserepublicans.wa.gov/wp-content/uploads/2022/03/YouTubecommentpolicy.pdf","200","application/pdf"],
+
+        ["20220514191219","http://houserepublicans.wa.gov/wp-content/uploads/2022/05/Special-Session_4_20_2022.pdf","200","application/pdf"],
+
+        ["20230320192614","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/BILL-BRIEF-HB-1732-and-HB-1733-2021.pdf","200","application/pdf"],
+
+        ["20230320195053","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/Bill-Brief-HB-1770.pdf","200","application/pdf"],
+
+        ["20230422135308","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/BRIEF-HB-1076-Qui-Tam-2021-Session.pdf","200","application/pdf"],
+
+        ["20230403115959","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-2021-Operating-Budget.pdf","200","application/pdf"],
+
+        ["20230331020930","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Landlord-Tenant-Issues.pdf","200","application/pdf"],
+
+        ["20230510224451","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Local-Government-Funding-Concerns.pdf","200","application/pdf"],
+
+        ["20230329161606","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Occupational-Licensing-1.pdf","200","application/pdf"],
+
+        ["20230321055638","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-OIC-Credit-History-Ban.pdf","200","application/pdf"],
+
+        ["20230402231526","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Police-Reform.pdf","200","application/pdf"],
+
+        ["20230409002840","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Redistricting.pdf","200","application/pdf"],
+
+        ["20230411195659","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Remote-Learning.pdf","200","application/pdf"],
+
+        ["20230320212419","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Taxes.pdf","200","application/pdf"],
+
+        ["20230320215406","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Unemployment-Taxes.pdf","200","application/pdf"],
+
+        ["20230330233935","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/ISSUE-BRIEF-Wildfire-Funding.pdf","200","application/pdf"],
+
+        ["20230403070348","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/SESSION-REVIEW-Equity-2021-Session.pdf","200","application/pdf"],
+
+        ["20230331122631","https://houserepublicans.wa.gov/wp-content/uploads/2022/11/Session-Review-Good-Bill-Bad-Bill-2022-1.pdf","200","application/pdf"],
+
+        ["20230408042219","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-HB-1080-2021-23-Capital-Budget-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230321075430","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-HB-1091-Low-Carbon-Fuel-Standard-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230404123016","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-HB-1170-Washington-BEST-Manufacturing-April-25-20221.pdf","200","application/pdf"],
+
+        ["20230514181850","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-brief-HB-1334-REAL-Recovery-for-Washington-Act-2021.pdf","200","application/pdf"],
+
+        ["20230518182500","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-brief-HB-1336-Public-Broadband-Feb.-2021-1.pdf","200","application/pdf"],
+
+        ["20230320202343","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-HB-1367-and-HB-1368-Early-Action-Federal-Spending-April-2021.pdf","200","application/pdf"],
+
+        ["20230401173636","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-HB-1786-Supplemental-Transportation-Budget-Feb.-21-2022.pdf","200","application/pdf"],
+
+        ["20230330182112","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5051-Peace-and-Corrections-Officer-Accountability-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230404074845","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5092-2021-23-Operating-Budget-2021-Session.pdf","200","application/pdf"],
+
+        ["20261031063223","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5096-Capital-Gains-Income-Tax-April-20-2021.pdf","200","application/pdf"],
+
+        ["20230331081035","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5126-Climate-Commitment-Act-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230321001301","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5141-Environmental-Justice-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230331115318","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5165-2021-23-Transportation-Budget-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230331021104","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5237-Fair-Start-Act-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230422164830","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Bill-Brief-SB-5476-State-v-Blake-April-25-2021.pdf","200","application/pdf"],
+
+        ["20230114184032","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/capitol_buzz_policy.pdf","200","application/pdf"],
+
+        ["20240805094155","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4612-Boys-and-Girls-Clubs-2021.pdf","200","application/pdf"],
+
+        ["20240806122328","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4622-Washington-State-Patrol-2021.pdf","200","application/pdf"],
+
+        ["20240807012802","http://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4652-Charles-Meacham-2022.pdf","200","application/pdf"],
+
+        ["20240804190117","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4660-Gary-Knowlton-2018.pdf","200","application/pdf"],
+
+        ["20240413200708","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4660-National-Donate-Life-Month-2020.pdf","200","application/pdf"],
+
+        ["20240413184724","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4665-Union-H.S.-Percussion-Ensemble-2018.pdf","200","application/pdf"],
+
+        ["20240413180638","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4670-Ricardo-R.-Garcia-2020.pdf","200","application/pdf"],
+
+        ["20240802154620","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4674-Ridgefield-H.S.-Volleyball-2020.pdf","200","application/pdf"],
+
+        ["20240803173739","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Example-Resolution-4677-Onalaska-Loggers-2020.pdf","200","application/pdf"],
+
+        ["20230330151407","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-2021-Transportation-Budget-Oct.-2020.pdf","200","application/pdf"],
+
+        ["20230321105356","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Broadband-Oct.-2020.pdf","200","application/pdf"],
+
+        ["20230406055750","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Capital-Budget-Overview-Oct.-2020.pdf","200","application/pdf"],
+
+        ["20230422120055","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Carbon-Policy-and-Grid-Electrification-Dec.-2020.pdf","200","application/pdf"],
+
+        ["20230520035304","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Child-Care-Access-Oct.-2020-1.pdf","200","application/pdf"],
+
+        ["20230320190844","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Critical-Access-Hospitals-Nov.-2020.pdf","200","application/pdf"],
+
+        ["20230422155242","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Decarbonization-and-Transportation-2021-Session.pdf","200","application/pdf"],
+
+        ["20230516143541","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-GMA-and-Lack-of-Housing-Nov.-2022.pdf","200","application/pdf"],
+
+        ["20230330155514","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Governors-2021-2023-Transportation-Budget-Dec.-2020.pdf","200","application/pdf"],
+
+        ["20230330032136","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Governors-2022-Supplemental-Transportation-Budget-Dec.-2021.pdf","200","application/pdf"],
+
+        ["20230404043013","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Governors-Emergency-Powers-Dec.-2020.pdf","200","application/pdf"],
+
+        ["20230331213226","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-HRC-Operating-Budget-Framework-2021.pdf","200","application/pdf"],
+
+        ["20230407150252","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-K-12-Funding-and-COVID-Nov.-2020.pdf","200","application/pdf"],
+
+        ["20230408024840","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Long-Term-Care-Trust-Act-June-2021.pdf","200","application/pdf"],
+
+        ["20230519160753","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Reforming-Police-Reform-August-2021.pdf","200","application/pdf"],
+
+        ["20230321015716","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Road-Usage-Charge-Nov.-2020.pdf","200","application/pdf"],
+
+        ["20230515082419","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Transportation-Tax-Proposals-June-2021.pdf","200","application/pdf"],
+
+        ["20230320210808","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Issue-Brief-Water-Banking-Dec.-2020.pdf","200","application/pdf"],
+
+        ["20230330011059","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Messaging-HRC-Priorities-and-Agenda-2021.pdf","200","application/pdf"],
+
+        ["20240806100929","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/PowerPoint-Tips-on-Drafting-Resolutions-2022.pdf","200","application/pdf"],
+
+        ["20230330201420","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Presentation-Capital-Budget-101-August-2021.pdf","200","application/pdf"],
+
+        ["20230402040900","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Presentation-Transportation-Budget-Development-July-2021.pdf","200","application/pdf"],
+
+        ["20230320212516","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Presentation-Transportation-REAL-Solutions-Dec.-9-2021.pdf","200","application/pdf"],
+
+        ["20230404203039","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Broadband-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230423003120","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Climate-Change-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230320205740","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Education-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230511010210","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Elections-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230521094257","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Employer-Issues-2021-Session-June-2021.pdf","200","application/pdf"],
+
+        ["20230330215730","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Home-Ownership-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230330204525","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Landlord-Tenant-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230330011536","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Police-Reform-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230331204902","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Taxes-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20230330222536","https://houserepublicans.wa.gov/wp-content/uploads/2022/12/Session-Review-Unemployment-Insurance-2021-Session-May-2021.pdf","200","application/pdf"],
+
+        ["20240803160019","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/2022-Policy-Staff-Issue-Cross-Reference-December-21-2022.pdf","200","application/pdf"],
+
+        ["20230331035219","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-%E2%80%93-Climate-Change-2021-2023-April-4-2022.pdf","200","application/pdf"],
+
+        ["20230331023221","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-%E2%80%93-Home-Ownership-2021-2023-April-4-2022.pdf","200","application/pdf"],
+
+        ["20230510004944","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-%E2%80%93-Taxes-%E2%80%93-2021-2023-April-4-2022.pdf","200","application/pdf"],
+
+        ["20230331111140","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-Broadband-2021-2023-April-4-2022.pdf","200","application/pdf"],
+
+        ["20230330001940","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-Education-2021-2023-April-4-2022.pdf","200","application/pdf"],
+
+        ["20230331013346","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/BIENNIUM-REVIEW-Elections-2021-23.pdf","200","application/pdf"],
+
+        ["20230516172251","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-Employers-2021-2023-April-4-2022.pdf","200","application/pdf"],
+
+        ["20230331090120","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-Homelessness-2021-2023-March-25-2022.pdf","200","application/pdf"],
+
+        ["20230331061709","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/BIENNIUM-REVIEW-Landlord-Tenant-2021-23.pdf","200","application/pdf"],
+
+        ["20230320211831","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Biennium-Review-Unemployment-Insurance-2021-2023-April-4-2022-1.pdf","200","application/pdf"],
+
+        ["20240803014534","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Constituent-Relations-Agency-Casework-Contacts-Fall-2022.pdf","200","application/pdf"],
+
+        ["20240804150632","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Contacts-HRC-Policy-Staff-Cmte-Assignments-January-2023.pdf","200","application/pdf"],
+
+        ["20230408231618","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/End-of-Session-Messaging-2021-1.pdf","200","application/pdf"],
+
+        ["20240806232422","http://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Constituent-Response-Campaign-Contribution.pdf","200","application/pdf"],
+
+        ["20240804062157","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Constituent-Response-Electoral-College.pdf","200","application/pdf"],
+
+        ["20240413191551","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Constituent-Response-Legal-Assistance-Prohibition.pdf","200","application/pdf"],
+
+        ["20240805201117","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Constituent-Response-Refer-to-Congress.pdf","200","application/pdf"],
+
+        ["20240714091859","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Constituent-Response-Refer-to-Local-Jurisdiction.pdf","200","application/pdf"],
+
+        ["20240413181930","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Constituent-Response-Thank-You-for-Contacting.pdf","200","application/pdf"],
+
+        ["20240806141007","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-Eagle-Scout.pdf","200","application/pdf"],
+
+        ["20240413192750","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-Historic-Preservation-Award.pdf","200","application/pdf"],
+
+        ["20240804193737","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-National-Educator-Award.pdf","200","application/pdf"],
+
+        ["20240802145040","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-School-Principal-Award.pdf","200","application/pdf"],
+
+        ["20240714160150","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-Thank-You-Capitol-Visit.pdf","200","application/pdf"],
+
+        ["20240413182714","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-Thank-You-Page.pdf","200","application/pdf"],
+
+        ["20240413181340","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-WA-Scholar-1.pdf","200","application/pdf"],
+
+        ["20240716082236","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-WA-Scholar-2.pdf","200","application/pdf"],
+
+        ["20240714140423","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Example-Letter-WAVE-Scholarship.pdf","200","application/pdf"],
+
+        ["20230512201138","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Issue-Brief-%E2%80%93-Motor-Vehicle-Fuel-Prices-March-2022.pdf","200","application/pdf"],
+
+        ["20230331021654","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Issue-Brief-Abortion-June-24-2022.pdf","200","application/pdf"],
+
+        ["20230330212426","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Issue-Brief-Road-Usage-Charge-Jan.-2023.pdf","200","application/pdf"],
+
+        ["20230403072904","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Issue-Brief-School-Safety-June-29-2022.pdf","200","application/pdf"],
+
+        ["20230319015340","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/K-12educationfacts.pdf","200","application/pdf"],
+
+        ["20230119141655","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/lettertoinsleelawenforcementtrainingcenter.pdf","200","application/pdf"],
+
+        ["20240806201257","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Participating-in-the-Legislative-Process-How-to-Contact-the-Legislature.pdf","200","application/pdf"],
+
+        ["20230116200211","http://houserepublicans.wa.gov/wp-content/uploads/2023/01/Republican_Perspective_Representative_Peter_Abbarno_2023.pdf","200","application/pdf"],
+
+        ["20240802100505","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Resolutions-2023-House-Procedures-for-Processing-Resolutions.pdf","200","application/pdf"],
+
+        ["20230331061148","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Session-Review-2021-Top-10-Good-Bad-Bipartisan-Bills.pdf","200","application/pdf"],
+
+        ["20240803174716","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Session-Review-2022-Top-10-Good-Bad-Bipartisan-Bills.pdf","200","application/pdf"],
+
+        ["20230320202938","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Session-Review-Reforming-Police-Reform-2022-Session-April-4-2022.pdf","200","application/pdf"],
+
+        ["20230331124347","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/The-Week-Ahead-Jan.-23-Jan.-27-2023.pdf","200","application/pdf"],
+
+        ["20230128163807","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/ThisWeekJan.23-27.pdf","200","application/pdf"],
+
+        ["20230512180647","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Week-Ahead-Jan.-16-Jan.-20-2023.pdf","200","application/pdf"],
+
+        ["20230403182348","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Week-Ahead-Jan.-30-Feb.-3-2023-v2-2.pdf","200","application/pdf"],
+
+        ["20230331141813","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Week-Ahead-Jan.-30-Feb.-3-2023-v2-4.pdf","200","application/pdf"],
+
+        ["20230320191509","https://houserepublicans.wa.gov/wp-content/uploads/2023/01/Week-Ahead-Jan.-9-Jan.-13-2023-v3.pdf","200","application/pdf"],
+
+        ["20230508210150","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/Bill-Brief-HB-1131-Solid-Waste-Management-Feb.-13-2023.pdf","200","application/pdf"],
+
+        ["20240802173144","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/Constituent-Casework-Intake-Form-Examples.pdf","200","application/pdf"],
+
+        ["20240806162247","http://houserepublicans.wa.gov/wp-content/uploads/2023/02/Constituent-Casework-Parameters-and-Q-A.pdf","200","application/pdf"],
+
+        ["20240802085204","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/Contacts-Agency-Legislative-Liaisons-Jan.-6-2023.pdf","200","application/pdf"],
+
+        ["20230330003345","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/End-of-Session-Messaging-2022.pdf","200","application/pdf"],
+
+        ["20230320071554","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/ThisWeekFeb.13-17.pdf","200","application/pdf"],
+
+        ["20230204184152","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/ThisWeekFeb.6-10.pdf","200","application/pdf"],
+
+        ["20230405223201","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/Week-Ahead-Feb.-13-Feb.-17-2023.pdf","200","application/pdf"],
+
+        ["20230321193309","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/Week-Ahead-Feb.-20-Feb.-24-2023-v2.pdf","200","application/pdf"],
+
+        ["20230410055415","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/Week-Ahead-Feb.-27-March-3-2023.pdf","200","application/pdf"],
+
+        ["20230331075622","https://houserepublicans.wa.gov/wp-content/uploads/2023/02/Week-Ahead-Feb.-6-Feb.-10-2023.pdf","200","application/pdf"],
+
+        ["20230322193413","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/2023-Compare-and-Contrast-FINAL-Rep.-Graham.pdf","200","application/pdf"],
+
+        ["20230320193437","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/2023sessionmessaging.pdf","200","application/pdf"],
+
+        ["20230331224222","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Bill-Brief-HB-1047-Cosmetic-Chemicals-March-1-2023.pdf","200","application/pdf"],
+
+        ["20230330145213","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Bill-Brief-HB-1131-Solid-Waste-Management-March-2-2023.pdf","200","application/pdf"],
+
+        ["20240803003948","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Bill-Brief-HB-1140-House-Proposed-2023-25-Operating-Budget-v2-March-31-2023.pdf","200","application/pdf"],
+
+        ["20230330134838","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Bill-Brief-HB-1181-GMA-Climate-Change-March-2-2023.pdf","200","application/pdf"],
+
+        ["20230517095036","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Bill-Brief-HB-1389-Residential-Rent-Increases-March-2-2023.pdf","200","application/pdf"],
+
+        ["20230330065747","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Bill-Brief-HB-1550-Transition-to-Kindergarten-March-6-2023.pdf","200","application/pdf"],
+
+        ["20230512133846","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/FINAL-Week-Ahead-March-20-24-2023.pdf","200","application/pdf"],
+
+        ["20230307121928","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/HB1436.pdf","200","application/pdf"],
+
+        ["20230603054125","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/specialeducationfundingcomparisonsHB1436.pdf","200","application/pdf"],
+
+        ["20230321000047","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Week-Ahead-March-13-17-2023.pdf","200","application/pdf"],
+
+        ["20240802095113","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Week-Ahead-March-27-31-2023.pdf","200","application/pdf"],
+
+        ["20230330210631","https://houserepublicans.wa.gov/wp-content/uploads/2023/03/Week-Ahead-March-6-10-2023.pdf","200","application/pdf"],
+
+        ["20250319075629","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-HB-1125-Final-Transportation-Budget-Conference-April-21-2023-1.pdf","200","application/pdf"],
+
+        ["20240417064553","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-HB-1125-House-Proposed-Transportation-Budget-April-3-2023.pdf","200","application/pdf"],
+
+        ["20240803122003","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-SB-5200-Final-2023-25-Capital-Budget-April-20-2023-1.pdf","200","application/pdf"],
+
+        ["20240804024402","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-SB-5217-Ergonomic-Rules-April-6-2023.pdf","200","application/pdf"],
+
+        ["20240413193644","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-SB-5280-Clergy-Penitent-Privilege-April-6-2023.pdf","200","application/pdf"],
+
+        ["20240417055903","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-SB-5334-STR-Excise-Tax-April-5-2023-1.pdf","200","application/pdf"],
+
+        ["20240714105236","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-SB-5536-Blake-Drug-Possession-April-24-2023.pdf","200","application/pdf"],
+
+        ["20250324084118","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-SB-5583-Driver-Education-April-5-2023.pdf","200","application/pdf"],
+
+        ["20240413201055","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Bill-Brief-SB-5783-Abortion-Pills-April-20-2023.pdf","200","application/pdf"],
+
+        ["20240804012142","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Contacts-House-Contact-Card-April-28-2023.pdf","200","application/pdf"],
+
+        ["20240223211602","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/EOSmessaging2023final-loaded.pdf","200","application/pdf"],
+
+        ["20230424113719","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/SB5536MayorsLetter.pdf","200","application/pdf"],
+
+        ["20240223200451","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/Session-Review-2023-Top-10-Good-Bad-Bipartisan-Bills.pdf","200","application/pdf"],
+
+        ["20231207192511","https://houserepublicans.wa.gov/wp-content/uploads/2023/04/sessionmessaging2023.pdf","200","application/pdf"],
+
+        ["20230415181945","http://houserepublicans.wa.gov/wp-content/uploads/2023/04/WASPCLettertoHouseESB-53523.20.23.pdf","200","application/pdf"],
+
+        ["20240227225218","https://houserepublicans.wa.gov/wp-content/uploads/2023/05/Bill-Brief-SB-5536-Blake-Drug-Possession-Special-Session-May-15-2023.docx.pdf","200","application/pdf"],
+
+        ["20230509171804","https://houserepublicans.wa.gov/wp-content/uploads/2023/05/Blakelettertogovernor.pdf","200","application/pdf"],
+
+        ["20240706193736","https://houserepublicans.wa.gov/wp-content/uploads/2023/05/EOSmessaging2023-0428.pdf","200","application/pdf"],
+
+        ["20240705100441","http://houserepublicans.wa.gov/wp-content/uploads/2023/05/Letter-to-Governor-35th-District-Response-to-Clemency-and-Pardons-Board-Decision.pdf","200","application/pdf"],
+
+        ["20230603044555","https://houserepublicans.wa.gov/wp-content/uploads/2023/05/SenateBill5536comparisons.pdf","200","application/pdf"],
+
+        ["20240808114550","https://houserepublicans.wa.gov/wp-content/uploads/2023/06/Issue-Brief-Motor-Vehicle-Fuel-Prices-June-2023.pdf","200","application/pdf"],
+
+        ["20230921213708","https://houserepublicans.wa.gov/wp-content/uploads/2023/07/CCA-Implementation-Letter-.pdf","200","application/pdf"],
+
+        ["20240808142017","https://houserepublicans.wa.gov/wp-content/uploads/2023/07/Issue-Brief-WA-Cares-Long-Term-Care-Trust-Act-July-2023.pdf","200","application/pdf"],
+
+        ["20240807151242","https://houserepublicans.wa.gov/wp-content/uploads/2023/07/Session-Review-Community-Safety-2023-Session-July-18-2023-.pdf","200","application/pdf"],
+
+        ["20240714221354","https://houserepublicans.wa.gov/wp-content/uploads/2023/08/Issue-Brief-Rent-Control-Aug.-22-2023-.pdf","200","application/pdf"],
+
+        ["20240714215952","https://houserepublicans.wa.gov/wp-content/uploads/2023/08/Session-Review-Housing-Affordability-2023-Session-Aug.-7-2023.pdf","200","application/pdf"],
+
+        ["20231202225300","https://houserepublicans.wa.gov/wp-content/uploads/2023/09/21-23-Conference-Operating-Budget.pdf","200","application/pdf"],
+
+        ["20240715134622","https://houserepublicans.wa.gov/wp-content/uploads/2023/09/Bill-Brief-CAR-Act-Sept.-22-2023-1.pdf","200","application/pdf"],
+
+        ["20240714194830","https://houserepublicans.wa.gov/wp-content/uploads/2023/09/Messaging-CAR-Payments-Sept.-18-2023-3.pdf","200","application/pdf"],
+
+        ["20230921213558","http://houserepublicans.wa.gov/wp-content/uploads/2023/09/Percent-Final.pdf","200","application/pdf"],
+
+        ["20240413182544","https://houserepublicans.wa.gov/wp-content/uploads/2023/11/Backgrounder-Gas-Tax-Revenues-Only-for-Highway-Purposes-October-2023.pdf","200","application/pdf"],
+
+        ["20240807160329","https://houserepublicans.wa.gov/wp-content/uploads/2023/11/Presentation-Capital-Budget-101-Nov.-2023.pdf","200","application/pdf"],
+
+        ["20240413193407","https://houserepublicans.wa.gov/wp-content/uploads/2023/12/Resolutions-2024-House-Procedures-for-Processing-Resolutions.pdf","200","application/pdf"],
+
+        ["20240812130317","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Bill-Brief-HB-1589-PSE-Decarbonization-January-17-2024.pdf","200","application/pdf"],
+
+        ["20240812134900","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Bill-Brief-HB-2201-Carbon-Market-Linkage-Jan.-27-2024-1.pdf","200","application/pdf"],
+
+        ["20240812175240","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Bill-Brief-HB-2459-ITL-Alternative-Measure-Disclsoures-Jan.-31-2024.pdf","200","application/pdf"],
+
+        ["20240226150330","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/capitolbuzzpolicy.pdf","200","application/pdf"],
+
+        ["20240714155636","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Constituent-Relations-Agency-Casework-Contacts-Jan.-2024.pdf","200","application/pdf"],
+
+        ["20240714130351","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Contacts-Agency-Legislative-Liaisons-Jan.-9-2024.pdf","200","application/pdf"],
+
+        ["20240413194936","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Contacts-HRC-Contact-Card-Jan.-2024-1.pdf","200","application/pdf"],
+
+        ["20240714212810","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Contacts-HRC-Policy-Staff-Cmte-Assignments-January-2024.pdf","200","application/pdf"],
+
+        ["20240414015429","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Crime-fact-card-3.1.pdf","200","application/pdf"],
+
+        ["20240223201341","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Education-card-2024.pdf","200","application/pdf"],
+
+        ["20240223203652","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Housing-card-2024-FINAL.pdf","200","application/pdf"],
+
+        ["20240806124312","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Messaging-Fact-Card-Crime-Jan.-2024.pdf","200","application/pdf"],
+
+        ["20240806194503","http://houserepublicans.wa.gov/wp-content/uploads/2024/01/Messaging-Fact-Card-Education-Jan.-2024.pdf","200","application/pdf"],
+
+        ["20240807035547","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Messaging-Fact-Card-Housing-Jan.-2024.pdf","200","application/pdf"],
+
+        ["20250320053254","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Messaging-HRC-Agenda-2024-2024-Environment-Crises-Fix-Washington-Jan.-2024-1.pdf","200","application/pdf"],
+
+        ["20250319072419","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Messaging-HRC-Agenda-2024-Fix-Washington-Graphic-Jan.-2024-1.pdf","200","application/pdf"],
+
+        ["20240812104412","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Messaging-HRC-Agenda-2024-Fix-Washington-Jan.-2024-1.pdf","200","application/pdf"],
+
+        ["20240413195020","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/PowerPoint-Tips-on-Drafting-Resolutions-2024.pdf","200","application/pdf"],
+
+        ["20250315062419","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Week-Ahead-Jan-15-19-2024.pdf","200","application/pdf"],
+
+        ["20250324022709","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Week-Ahead-Jan.-22-26-2024-1.pdf","200","application/pdf"],
+
+        ["20250318104133","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Week-Ahead-Jan.-29-Feb.-2-2024.pdf","200","application/pdf"],
+
+        ["20250313082739","https://houserepublicans.wa.gov/wp-content/uploads/2024/01/Week-Ahead-January-8-12-2024.pdf","200","application/pdf"],
+
+        ["20240524142504","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/0011_001.pdf","200","application/pdf"],
+
+        ["20240517002355","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/0016_001.pdf","200","application/pdf"],
+
+        ["20240513054549","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/0021_001.pdf","200","application/pdf"],
+
+        ["20240517002240","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/0028_001.pdf","200","application/pdf"],
+
+        ["20240513040803","http://houserepublicans.wa.gov/wp-content/uploads/2024/02/0030_001.pdf","200","application/pdf"],
+
+        ["20240517002205","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/0036_001.pdf","200","application/pdf"],
+
+        ["20240813020315","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/2024-Good-Bad-Bipartisan-House-Origin-Cutoff-Feb.-16-2024-1.pdf","200","application/pdf"],
+
+        ["20240714150248","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-HB-2049-Solid-Waste-Management-February-10-2024-1.pdf","200","application/pdf"],
+
+        ["20250324222510","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-HB-2114-%E2%80%93-Rent-Stabilization-Feb.-12-2024.pdf","200","application/pdf"],
+
+        ["20250312060605","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-HB-2134-Supplemental-Transportation-Budget-Feb.-23-2024.pdf","200","application/pdf"],
+
+        ["20250508143925","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-HB-2160-%E2%80%93-Transit-Oriented-Development-Feb.-10-2024-1.pdf","200","application/pdf"],
+
+        ["20240812085446","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-I-2081-Parents-Bill-of-Rights-Feb.-2024.pdf","200","application/pdf"],
+
+        ["20240813004408","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-I-2109-Capital-Gains-Tax-Jan.-2024.pdf","200","application/pdf"],
+
+        ["20240813160710","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-I-2111-Income-Tax-Feb.-2024.pdf","200","application/pdf"],
+
+        ["20240812091651","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-I-2113-Vehicular-Pursuit-Feb.-2024.pdf","200","application/pdf"],
+
+        ["20240705001815","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-I-2124-Opt-in-for-WA-Cares-Feb.-2024.pdf","200","application/pdf"],
+
+        ["20240813031705","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-PSHB-2089-2024-House-Proposed-Supplemental-Capital-Budget-Feb.-2024.pdf","200","application/pdf"],
+
+        ["20250324222601","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-SB-5334-Short-Term-Rental-Excise-Tax-Feb.-25-2024.pdf","200","application/pdf"],
+
+        ["20250508165229","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Bill-Brief-SB-6058-Carbon-Market-Linkage-Feb.-29-2024-1.pdf","200","application/pdf"],
+
+        ["20250507115259","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Contacts-HRC-Contact-Card-Feb.-2024.pdf","200","application/pdf"],
+
+        ["20240223194913","http://houserepublicans.wa.gov/wp-content/uploads/2024/02/I2081.pdf","200","application/pdf"],
+
+        ["20240223205636","http://houserepublicans.wa.gov/wp-content/uploads/2024/02/I2111andI2109.pdf","200","application/pdf"],
+
+        ["20240223211902","http://houserepublicans.wa.gov/wp-content/uploads/2024/02/I2113.pdf","200","application/pdf"],
+
+        ["20240223205312","http://houserepublicans.wa.gov/wp-content/uploads/2024/02/I2117.pdf","200","application/pdf"],
+
+        ["20240223200401","http://houserepublicans.wa.gov/wp-content/uploads/2024/02/I2124.pdf","200","application/pdf"],
+
+        ["20240517002232","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/INITIATIVE-2109.pdf","200","application/pdf"],
+
+        ["20240812102332","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Messaging-HRC-Agenda-2024-Catalog-of-Crises-Fix-Washington-Feb.-2024.pdf","200","application/pdf"],
+
+        ["20240524141249","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/WASPC-Letter-to-House-ESB-5352-Pursuits-3.20.23.pdf","200","application/pdf"],
+
+        ["20250321000850","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Week-Ahead-Feb-5-9-2024.pdf","200","application/pdf"],
+
+        ["20240812175748","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Week-Ahead-Feb.-26-March-1-2024.pdf","200","application/pdf"],
+
+        ["20240715063349","https://houserepublicans.wa.gov/wp-content/uploads/2024/02/Week-Ahead-v2-Feb.-12-16-2024.pdf","200","application/pdf"],
+
+        ["20250312060118","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Bill-Brief-ESHB-1589-PSE-Decarbonization-March-6-2024.pdf","200","application/pdf"],
+
+        ["20250320120634","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Bill-Brief-HB-2134-2024-Supplemental-Transportation-Budget-March-7-2024.pdf","200","application/pdf"],
+
+        ["20250510100814","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Bill-Brief-SB-5949-2024-Supplemental-Capital-Budget.pdf","200","application/pdf"],
+
+        ["20250509213915","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Bill-Brief-SB-5950-2024-Supplemental-Operating-Budget-March-2024.pdf","200","application/pdf"],
+
+        ["20240813065635","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/brief-i-2117-carbon-tax-feb-2024.pdf","200","application/pdf"],
+
+        ["20240806235546","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Capital-Budget-Grant-Program-Links-and-Process.pdf","200","application/pdf"],
+
+        ["20240707120810","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Issue-Brief-Vehicle-Registration-Fees-March-2024.pdf","200","application/pdf"],
+
+        ["20250508154448","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Messaging-HB-2134-2024-Transportation-Budget-March-7-2024.pdf","200","application/pdf"],
+
+        ["20240508180827","http://houserepublicans.wa.gov/wp-content/uploads/2024/03/Session-Review-2024-Bad-Dem-Roll-Call-Votes-March-8-2024.pdf","200","application/pdf"],
+
+        ["20240707142629","https://houserepublicans.wa.gov/wp-content/uploads/2024/03/Session-Review-2024-Good-Bad-Bipartisan-Bills-1.pdf","200","application/pdf"],
+
+        ["20240524141757","https://houserepublicans.wa.gov/wp-content/uploads/2024/04/2024-HRC-Agenda_-Environment-Crises.pdf","200","application/pdf"],
+
+        ["20240524122845","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/2024-session-recap-fix-wa.pdf","200","application/pdf"],
+
+        ["20240513014828","https://houserepublicans.wa.gov/wp-content/uploads/2024/04/2024-Session-Recap-Fix-Washington.pdf","200","application/pdf"],
+
+        ["20240708053349","https://houserepublicans.wa.gov/wp-content/uploads/2024/04/EOSmessaging2024edit0410.pdf","200","application/pdf"],
+
+        ["20240708053539","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1099.pdf","200","application/pdf"],
+
+        ["20240524134230","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1100.pdf","200","application/pdf"],
+
+        ["20240708053605","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1104.pdf","200","application/pdf"],
+
+        ["20240524124710","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1107.pdf","200","application/pdf"],
+
+        ["20240524135509","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1108.pdf","200","application/pdf"],
+
+        ["20240524124914","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1109.pdf","200","application/pdf"],
+
+        ["20240708053519","https://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1164-fentanyl.pdf","200","application/pdf"],
+
+        ["20240705171610","https://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-1259.pdf","200","application/pdf"],
+
+        ["20240524125854","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-840.pdf","200","application/pdf"],
+
+        ["20240708053522","http://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-867.pdf","200","application/pdf"],
+
+        ["20240708053530","https://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-899.pdf","200","application/pdf"],
+
+        ["20240708053543","https://houserepublicans.wa.gov/wp-content/uploads/2024/04/roll-call-i-2113.pdf","200","application/pdf"],
+
+        ["20240713182916","https://houserepublicans.wa.gov/wp-content/uploads/2024/06/Issue-Brief-SCOTUS-Bump-Stock-Ruling-June-18-2024.pdf","200","application/pdf"],
+
+        ["20240807063021","https://houserepublicans.wa.gov/wp-content/uploads/2024/06/Training-Lawmaking-Unit-1-Handout-Interim-2024.pdf","200","application/pdf"],
+
+        ["20240806181344","http://houserepublicans.wa.gov/wp-content/uploads/2024/06/Training-Lawmaking-Unit-1-Legislative-Authority-Interim-2024.pdf","200","application/pdf"],
+
+        ["20240806193605","http://houserepublicans.wa.gov/wp-content/uploads/2024/06/Training-Lawmaking-Unit-2-Handout-Interim-2024.pdf","200","application/pdf"],
+
+        ["20240806174550","http://houserepublicans.wa.gov/wp-content/uploads/2024/06/Training-Lawmaking-Unit-2-Legislative-Sessions-and-Rules-Interim-2024.pdf","200","application/pdf"],
+
+        ["20240806182015","http://houserepublicans.wa.gov/wp-content/uploads/2024/07/Training-Agency-Presentation-ESD-July-24-2024.pdf","200","application/pdf"],
+
+        ["20240806125740","https://houserepublicans.wa.gov/wp-content/uploads/2024/07/Training-Lawmaking-Unit-3-Constitutional-Requirements-for-Bills-Interim-2024.pdf","200","application/pdf"],
+
+        ["20250508170737","https://houserepublicans.wa.gov/wp-content/uploads/2024/08/Agency-Presentation-LNI-Business-Office-August-7-2024.pdf","200","application/pdf"],
+
+        ["20250319215457","https://houserepublicans.wa.gov/wp-content/uploads/2024/08/Training-Agency-Presentation-DSHS-August-21-2024.pdf","200","application/pdf"],
+
+        ["20250319171841","https://houserepublicans.wa.gov/wp-content/uploads/2024/08/Training-Law-of-Lawmaking-Unit-4-Article-II-Amendments-Interim-2024.pdf","200","application/pdf"],
+
+        ["20250324073757","https://houserepublicans.wa.gov/wp-content/uploads/2024/09/Training-Agency-Presentation-Veterans-Affairs-September-10-2024.pdf","200","application/pdf"],
+
+        ["20250324222514","https://houserepublicans.wa.gov/wp-content/uploads/2024/11/Resource-Programs-for-Seniors-Mobile-Home-Owners-Nov.-2024-1.pdf","200","application/pdf"],
+
+        ["20250317164331","https://houserepublicans.wa.gov/wp-content/uploads/2024/12/2025-Policy-Staff-Issue-CrossReference-December-13-2024-1.pdf","200","application/pdf"],
+
+        ["20241219213859","http://houserepublicans.wa.gov/wp-content/uploads/2024/12/25-26HouseStandingCommittees.pdf","200","application/pdf"],
+
+        ["20250318234431","https://houserepublicans.wa.gov/wp-content/uploads/2024/12/Contacts-HDC-Policy-Staff-Committee-Assignments.pdf","200","application/pdf"],
+
+        ["20250319134414","https://houserepublicans.wa.gov/wp-content/uploads/2024/12/Contacts-HRC-Policy-Development-2025.pdf","200","application/pdf"],
+
+        ["20250209014034","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/2025-Catalog-of-Crises-1-29-25.pdf","200","application/pdf"],
+
+        ["20250127140305","http://houserepublicans.wa.gov/wp-content/uploads/2025/01/2025-Catalog-of-Crises.pdf","200","application/pdf"],
+
+        ["20250401112727","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/2025-HRC-Members-LAs-Contact-Info-1.pdf","200","application/pdf"],
+
+        ["20250326203416","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/Contact-SRC-Caucus-Staff-2025.pdf","200","application/pdf"],
+
+        ["20250326203415","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/Contacts-HRC-Contact-Card-Jan.-2025.pdf","200","application/pdf"],
+
+        ["20250326185828","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/Contacts-HRC-PIO-CommitteeMember-Assignments-2025-2026.pdf","200","application/pdf"],
+
+        ["20250206033242","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/Republican_Perspective_Representative_Gloria_Mendoza_2025.pdf","200","application/pdf"],
+
+        ["20261031063547","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/Resolutions-2025-House-Procedures-for-Processing-Resolutions.pdf","200","application/pdf"],
+
+        ["20250318110014","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/The-Week-Ahead-January-20-January-24-1.pdf","200","application/pdf"],
+
+        ["20250323153311","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/The-Week-Ahead-January-27-January-31-1.pdf","200","application/pdf"],
+
+        ["20250320041739","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/The-Week-Ahead-January-27-January-31.pdf","200","application/pdf"],
+
+        ["20250318172643","https://houserepublicans.wa.gov/wp-content/uploads/2025/01/Week-Ahead-Jan.-13-17-2025.pdf","200","application/pdf"],
+
+        ["20250314075902","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/2025-Agency-Contacts-2.0-Copy.pdf","200","application/pdf"],
+
+        ["20250220064706","http://houserepublicans.wa.gov/wp-content/uploads/2025/02/2025-Catalog-of-Crises-2-7-25.pdf","200","application/pdf"],
+
+        ["20250305193158","http://houserepublicans.wa.gov/wp-content/uploads/2025/02/2025-Catalog-of-Crises-as-of-2-26-25.pdf","200","application/pdf"],
+
+        ["20250321235626","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/2025-HRC-Members-LAs-Contact-Info-1.pdf","200","application/pdf"],
+
+        ["20250228231545","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/274763.pdf","200","application/pdf"],
+
+        ["20250508134747","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Bill-Brief-HB-1217-Rent-Stabilization-1-9-2025.pdf","200","application/pdf"],
+
+        ["20250301085359","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Budget-Problem-Statement-in-Spanish.pdf","200","application/pdf"],
+
+        ["20250228230538","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Budget-Problem-Statement-New.pdf","200","application/pdf"],
+
+        ["20250225064628","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/educationfactswashingtonstate.pdf","200","application/pdf"],
+
+        ["20250309122116","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Housing-card-2025-FINAL.pdf","200","application/pdf"],
+
+        ["20250307045313","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/HRC-2025-Agenda.pdf","200","application/pdf"],
+
+        ["20250324114413","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Issue-Brief-Rolling-Resistance-Tires-12-2024.pdf","200","application/pdf"],
+
+        ["20250508185444","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Issue-Brief-Safe-System-Approach-12-5-2024.pdf","200","application/pdf"],
+
+        ["20250315211757","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Issue-Brief-School-Safety-06-29-2022.pdf","200","application/pdf"],
+
+        ["20250314004609","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Issue-Brief-Scope-and-Object-08-2024.pdf","200","application/pdf"],
+
+        ["20250309093653","http://houserepublicans.wa.gov/wp-content/uploads/2025/02/ScheduleWeek8.pdf","200","application/pdf"],
+
+        ["20250320090154","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/Session-Review-2024-Bad-Dem-Roll-Call-Votes-3-8-2024.pdf","200","application/pdf"],
+
+        ["20250321055317","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/The-Week-Ahead-February-10-February-14-1.pdf","200","application/pdf"],
+
+        ["20250508180923","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/The-Week-Ahead-February-17-February-22.pdf","200","application/pdf"],
+
+        ["20250320004151","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/The-Week-Ahead-February-24-February-28.pdf","200","application/pdf"],
+
+        ["20250323154030","https://houserepublicans.wa.gov/wp-content/uploads/2025/02/The-Week-Ahead-February-3-February-7.pdf","200","application/pdf"],
+
+        ["20250323055020","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/2025-Policy-Staff-Committee-Assignments.pdf","200","application/pdf"],
+
+        ["20250508162201","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/Bill-Brief-1409-Clean-Fuels-Program.pdf","200","application/pdf"],
+
+        ["20250508124706","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/Bill-Brief-HB-1015-Home-Energy-Audit-Final.pdf","200","application/pdf"],
+
+        ["20250508175628","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/Bill-Brief-HB-1227-Transportation-Budget-House-Consideration.pdf","200","application/pdf"],
+
+        ["20250508151317","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/Bill-Brief-HB-1254-Wildland-Urban-Interface-Code-Final.pdf","200","application/pdf"],
+
+        ["20250508131554","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/Bill-Brief-HB-1607-Bottle-Bill.pdf","200","application/pdf"],
+
+        ["20250508172049","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/Bill-Brief-HB-2043-Transportation-Revenue-House-Consideration-003.pdf","200","application/pdf"],
+
+        ["20250509085243","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/BRIEF-House-Proposed-2025-27-Capital-Budget-1.pdf","200","application/pdf"],
+
+        ["20250508155859","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/ESHB-HB1296-ParentsRights-Bill-Brief-1.pdf","200","application/pdf"],
+
+        ["20250320041752","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/HB-1491-Bill-Brief.pdf","200","application/pdf"],
+
+        ["20250508163108","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/The-Week-Ahead-March-17-March-21.pdf","200","application/pdf"],
+
+        ["20250508202712","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/The-Week-Ahead-March-24-March-28-final.pdf","200","application/pdf"],
+
+        ["20250508192127","https://houserepublicans.wa.gov/wp-content/uploads/2025/03/The-Week-Ahead-March-31-April-5-final.pdf","200","application/pdf"],
+
+        ["20260105131228","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/04092025-SB-5284.pdf","200","application/pdf"],
+
+        ["20250507163057","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/2025-Catalog-of-Crises-April-Update-1.pdf","200","application/pdf"],
+
+        ["20250425235858","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/2025-Catalog-of-Crises-April-Update.pdf","200","application/pdf"],
+
+        ["20250508154226","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/288776.pdf","200","application/pdf"],
+
+        ["20250508183935","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/Bill-Brief-SB-5161-Transportation-Budget-As-Passed-House-Final.pdf","200","application/pdf"],
+
+        ["20250508143313","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/Bill-Brief-SB-5161-Transportation-Budget-Conference-Report-Final-2.pdf","200","application/pdf"],
+
+        ["20250508164541","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/Bill-Brief-SB-5284-Solid-Waste-Management.pdf","200","application/pdf"],
+
+        ["20250508141529","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/Bill-Brief-SB-5801-Transportation-Taxes-Revised-002.pdf","200","application/pdf"],
+
+        ["20250508183642","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/BRIEF-Final-2025-27-Capital-Budget-1.pdf","200","application/pdf"],
+
+        ["20250418213637","https://houserepublicans.wa.gov/wp-content/uploads/2025/04/Revenue-Impact-of-HB-2049.pdf","200","application/pdf"],
+
+        ["20250805144122","https://houserepublicans.wa.gov/wp-content/uploads/2025/05/2025sessionnarrative.pdf","200","application/pdf"],
+
+        ["20250508143751","https://houserepublicans.wa.gov/wp-content/uploads/2025/05/EOS-Brief-5296.pdf","200","application/pdf"],
+
+        ["20250508144348","https://houserepublicans.wa.gov/wp-content/uploads/2025/05/EOS-Brief-5375-1.pdf","200","application/pdf"],
+
+        ["20260207190132","https://houserepublicans.wa.gov/wp-content/uploads/2025/05/Issue-Brief-Vehicle-Registration-Fees-May-2025-Final.pdf","200","application/pdf"],
+
+        ["20260106134034","http://houserepublicans.wa.gov/wp-content/uploads/2025/06/JointCommitteeonVeteransandMilitaryAffairs2025_Hunter-Abell.pdf","200","application/pdf"],
+
+        ["20250923041915","http://houserepublicans.wa.gov/wp-content/uploads/2025/09/AGCLemonheadsProgramUpdate.pdf","200","application/pdf"],
+
+        ["20260207134038","https://houserepublicans.wa.gov/wp-content/uploads/2025/09/Bill-Brief-SB-5801-Transportation-Taxes-Revised.pdf","200","application/pdf"],
+
+        ["20261031062506","https://houserepublicans.wa.gov/wp-content/uploads/2025/10/2026-Policy-Staff-Committee-Assignments.pdf","200","application/pdf"],
+
+        ["20261031062510","https://houserepublicans.wa.gov/wp-content/uploads/2025/10/2026-Policy-Staff-Issue-Cross-Reference.pdf","200","application/pdf"],
+
+        ["20260208065246","https://houserepublicans.wa.gov/wp-content/uploads/2025/10/HRC-Issue-Brief-CCA-Fuel-Price-Impact-October-2025-FINAL.pdf","200","application/pdf"],
+
+        ["20260207174547","https://houserepublicans.wa.gov/wp-content/uploads/2025/10/HRC-Issue-Brief_Electricity-Prices-October-2025.pdf","200","application/pdf"],
+
+        ["20260207115758","https://houserepublicans.wa.gov/wp-content/uploads/2025/10/Issue-Brief-Impaired-Driving-Final.pdf","200","application/pdf"],
+
+        ["20260207100603","https://houserepublicans.wa.gov/wp-content/uploads/2025/11/HRC-Issue-Brief-Forest-Buffer-Rule-November-2025.pdf","200","application/pdf"],
+
+        ["20260207082829","https://houserepublicans.wa.gov/wp-content/uploads/2025/11/Lit-Update-November-5-2025.pdf","200","application/pdf"],
+
+        ["20261031081638","https://houserepublicans.wa.gov/wp-content/uploads/2025/11/Media-Calls.pdf","200","application/pdf"],
+
+        ["20251219041714","http://houserepublicans.wa.gov/wp-content/uploads/2025/12/Affordability-First-A-Budget-for-the-Working-Class-Executive-Summary.pdf","200","application/pdf"],
+
+        ["20251219055958","http://houserepublicans.wa.gov/wp-content/uploads/2025/12/Affordability-First-A-Budget-for-the-Working-Class.pdf","200","application/pdf"],
+
+        ["20260106201200","https://houserepublicans.wa.gov/wp-content/uploads/2025/12/HRCPIOassignments2026.pdf","200","application/pdf"],
+
+        ["20260106201035","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/2026SessionCutoffCalendar.pdf","200","application/pdf"],
+
+        ["20261117065815","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/education-card-2026-public.pdf","200","application/pdf"],
+
+        ["20260208003543","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/education-card-2026.pdf","200","application/pdf"],
+
+        ["20260206194920","http://houserepublicans.wa.gov/wp-content/uploads/2026/01/floodingdisasterdeclarationrequest.pdf","200","application/pdf"],
+
+        ["20261031081640","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/GovDelivery-LA-2026.pdf","200","application/pdf"],
+
+        ["20260207082640","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/ISSUE-BRIEF-IL26-638-Girls-Sports-Initiative-SG.pdf","200","application/pdf"],
+
+        ["20261031063116","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/The-Week-Ahead-February-2-%E2%80%93-7-2026.pdf","200","application/pdf"],
+
+        ["20261031063057","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/The-Week-Ahead-January-12-16-V2.pdf","200","application/pdf"],
+
+        ["20260207083017","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/The-Week-Ahead-January-19-23.pdf","200","application/pdf"],
+
+        ["20260207115002","https://houserepublicans.wa.gov/wp-content/uploads/2026/01/The-Week-Ahead-January-26-January-30-2026.pdf","200","application/pdf"],
+
+        ["20261031062746","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/2026-Bill-Brief-HB-2544-1.pdf","200","application/pdf"],
+
+        ["20261117143609","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/battle-damage-assessment-house-cutoff.pdf","200","application/pdf"],
+
+        ["20261031063114","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/Bill-Brief-HB-2306-Supplemental-Transportation-Budget-1.pdf","200","application/pdf"],
+
+        ["20261031063100","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/BRIEF-2026-House-Proposed-Supplemental-Capital-Budget.pdf","200","application/pdf"],
+
+        ["20261031063155","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/The-Week-Ahead-February-16-20-2.pdf","200","application/pdf"],
+
+        ["20261031063439","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/The-Week-Ahead-February-23-%E2%80%93-27-2026.pdf","200","application/pdf"],
+
+        ["20260207082704","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/The-Week-Ahead-February-9-15-2026.pdf","200","application/pdf"],
+
+        ["20261031062754","https://houserepublicans.wa.gov/wp-content/uploads/2026/02/The-Week-Ahead-March-2-%E2%80%93-8-2026-1.pdf","200","application/pdf"],
+
+        ["20260328015611","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/2026SessionRecapSpread_Full.pdf","200","application/pdf"],
+
+        ["20260422023307","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BDA-Opposite-House-final.pdf","200","application/pdf"],
+
+        ["20261031063346","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-1128-Childcare-Workforce-Standards-Board.pdf","200","application/pdf"],
+
+        ["20261031062958","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-1170-AI-Disclosure.pdf","200","application/pdf"],
+
+        ["20261031063105","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-1574-Harm-Reduction.pdf","200","application/pdf"],
+
+        ["20261031062831","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-1607-Bottle-Bill.pdf","200","application/pdf"],
+
+        ["20261031063319","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-1710-Voting-Rights-Act-Compliance.pdf","200","application/pdf"],
+
+        ["20261031063237","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2034-LEOFF-1-Termination-and-Restatement.pdf","200","application/pdf"],
+
+        ["20261031063453","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2225-AI-Chatbots.pdf","200","application/pdf"],
+
+        ["20261031063428","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2233-Bag-Ban.pdf","200","application/pdf"],
+
+        ["20261031063446","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2266-STEP-Housing.pdf","200","application/pdf"],
+
+        ["20261031063437","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2275-Utility-Wildfire-Liability-Fund.pdf","200","application/pdf"],
+
+        ["20261031063139","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2294-Groceries-and-Pharmacies.pdf","200","application/pdf"],
+
+        ["20261031063155","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2471-NLRB.pdf","200","application/pdf"],
+
+        ["20261031063015","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2489-Homeless-Encampments.pdf","200","application/pdf"],
+
+        ["20261031063221","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-HB-2711-Transportation-Resources-1.pdf","200","application/pdf"],
+
+        ["20261031063252","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-5360-Environmental-Crimes.pdf","200","application/pdf"],
+
+        ["20261031063231","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-5496-Home-Buying-by-Investment-Companies.pdf","200","application/pdf"],
+
+        ["20261031063254","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-5925-AGO-Investigation-Authority.pdf","200","application/pdf"],
+
+        ["20261031062709","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-5974-Sheriff-Certification.pdf","200","application/pdf"],
+
+        ["20261031063011","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-5981-340B.pdf","200","application/pdf"],
+
+        ["20261031062855","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-5998-Operating-Budget.pdf","200","application/pdf"],
+
+        ["20261031062844","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-6003-2026-Supplemental-Capital-Budget-2.pdf","200","application/pdf"],
+
+        ["20261031062920","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-6005-2026-Supplemental-Transportation-Budget.pdf","200","application/pdf"],
+
+        ["20261031062813","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-6200-Tenant-Cooling-Devices.pdf","200","application/pdf"],
+
+        ["20261031063301","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/BILL-BRIEF-SB-6355-Transmission-Authority.pdf","200","application/pdf"],
+
+        ["20260424152433","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/Chase-letter-Ferguson-Hobbs.pdf","200","application/pdf"],
+
+        ["20260418060341","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/HRC-Letter-to-OSPI-3.5.26.pdf","200","application/pdf"],
+
+        ["20261031062848","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/ISSUE-BRIEF-IL26-001-Parents-Rights-Initiative.pdf","200","application/pdf"],
+
+        ["20261031063331","https://houserepublicans.wa.gov/wp-content/uploads/2026/03/ISSUE-BRIEF-IL26-638-Girls-Sports-Initiative.pdf","200","application/pdf"],
+
+        ["20260309074814","http://houserepublicans.wa.gov/wp-content/uploads/2026/03/Legislative-Letter-%E2%80%93-Proposed-Kennewick-LRA-Placement-%E2%80%93-March-5-2026.pdf","200","application/pdf"],
+
+        ["20260422235353","https://houserepublicans.wa.gov/wp-content/uploads/2026/04/2026-legislative-session.pdf","200","application/pdf"],
+
+        ["20260429205637","https://houserepublicans.wa.gov/wp-content/uploads/2026/04/Breaking-Down-the-Income-Tax-SB-6346.pdf","200","application/pdf"],
+
+        ["20261031062452","https://houserepublicans.wa.gov/wp-content/uploads/2026/04/Carbon-Market-Linkage-002.pdf","200","application/pdf"],
+
+        ["20260718114252","https://houserepublicans.wa.gov/wp-content/uploads/2026/04/Income-Tax-Myths-vs-Reality.pdf","200","application/pdf"],
+
+        ["20261031062822","https://houserepublicans.wa.gov/wp-content/uploads/2026/05/Backgrounder-Gas-Tax-Revenues-Only-for-Highway-Purposes-Oct-2023.pdf","200","application/pdf"],
+
+        ["20261031062440","https://houserepublicans.wa.gov/wp-content/uploads/2026/06/2026-Background-Fuel-Prices-Final.pdf","200","application/pdf"],
+
+        ["20261031062435","https://houserepublicans.wa.gov/wp-content/uploads/2026/06/EOSmessaging2025final.pdf","200","application/pdf"],
+
+        ["20261031062933","https://houserepublicans.wa.gov/wp-content/uploads/2026/06/SB-5950-2024-Supplemental-Operating-Budget.pdf","200","application/pdf"],
+
+        ["20261031063246","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/2024-Good-Bad-Bipartisan-House-Origin-Cutoff-02-16-24.pdf","200","application/pdf"],
+
+        ["20261031063539","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/2025-Agency-Contacts-2.0.pdf","200","application/pdf"],
+
+        ["20261031062504","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/2025-Legislative-Liaison-List.pdf","200","application/pdf"],
+
+        ["20261031062756","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Bill-Brief-HB-2389-Juvenile-Rehabilitation-Sentencing-2026.pdf","200","application/pdf"],
+
+        ["20261031063206","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Bill-Brief-SB-5949-Supplemental-Capital-Budget-2024.pdf","200","application/pdf"],
+
+        ["20261031063554","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Constituent-Response-Electoral-College.pdf","200","application/pdf"],
+
+        ["20261031062406","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/eos-messaging-2024-edit-04-10.pdf","200","application/pdf"],
+
+        ["20261031063401","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/HB-1491-Bill-Brief-03-2025.pdf","200","application/pdf"],
+
+        ["20261031062502","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/HRC-Policy-Development-Contacts-2025.pdf","200","application/pdf"],
+
+        ["20261031063213","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Issue-Brief-Scope-and-Object.pdf","200","application/pdf"],
+
+        ["20261031063048","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Issue-Brief-SCOTUS-Bump-Stock-Ruling.pdf","200","application/pdf"],
+
+        ["20261031062840","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Issue-Brief-Vehicle-Registration-Fees-03-24.pdf","200","application/pdf"],
+
+        ["20261031062251","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Session-Review-Good-Bad-Bipartisan-Bills-2024.pdf","200","application/pdf"],
+
+        ["20261031063601","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Tips-on-Drafting-Resolutions-2024.pdf","200","application/pdf"],
+
+        ["20261031062437","https://houserepublicans.wa.gov/wp-content/uploads/2026/07/Training-Agency-Presentation-DSHS-Aug-21-2024-1.pdf","200","application/pdf"],
+
+        ["20261031063212","https://houserepublicans.wa.gov/wp-content/uploads/2026/09/2026-GBDA-List-EOS.pdf","200","application/pdf"],
+
+        ["20261031062506","https://houserepublicans.wa.gov/wp-content/uploads/2026/09/HRC-LA-Contacts.pdf","200","application/pdf"],
+
+        ["20140404155738","http://houserepublicans.wa.gov/wp-content/uploads/8thDistrict_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227190035","http://houserepublicans.wa.gov/wp-content/uploads/Ahern.2012.SessionReviewNewsletter.pdf","200","application/pdf"],
+
+        ["20161227233702","http://houserepublicans.wa.gov/wp-content/uploads/AlexanderDeBolt_2012EOSnewsletter.pdf","200","application/pdf"],
+
+        ["20161227233417","http://houserepublicans.wa.gov/wp-content/uploads/Anderson_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20121222042626","http://houserepublicans.wa.gov:80/wp-content/uploads/Angel.2012.SessionReview.pdf","200","application/pdf"],
+
+        ["20161227233459","http://houserepublicans.wa.gov/wp-content/uploads/Armstrong_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227185111","http://houserepublicans.wa.gov/wp-content/uploads/Bailey_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20130203093359","http://houserepublicans.wa.gov:80/wp-content/uploads/Bailey_EOS_Newsletter_20121.pdf","200","application/pdf"],
+
+        ["20161227185422","http://houserepublicans.wa.gov/wp-content/uploads/Condotta_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227231532","http://houserepublicans.wa.gov/wp-content/uploads/CRCLetterFINAL.pdf","200","application/pdf"],
+
+        ["20161227233519","http://houserepublicans.wa.gov/wp-content/uploads/Dahlquist_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227233649","http://houserepublicans.wa.gov/wp-content/uploads/GetConnectedKristiansen2015final.pdf","200","application/pdf"],
+
+        ["20150319062404","http://houserepublicans.wa.gov:80/wp-content/uploads/here.pdf","200","application/pdf"],
+
+        ["20130403152925","http://houserepublicans.wa.gov/wp-content/uploads/HowLegislatureOperates.pdf","200","application/pdf"],
+
+        ["20150423180632","http://houserepublicans.wa.gov/wp-content/uploads/Letter-to-the-President-Port-Slowdown.pdf","200","application/pdf"],
+
+        ["20161227185133","http://houserepublicans.wa.gov/wp-content/uploads/McCune_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227233336","http://houserepublicans.wa.gov/wp-content/uploads/McCune_EOS_Newsletter_20121.pdf","200","application/pdf"],
+
+        ["20150504011727","http://houserepublicans.wa.gov/wp-content/uploads/Moses.Lake_.Dam_.Four_.Corners.Letter1.pdf","200","application/pdf"],
+
+        ["20161224212814","http://houserepublicans.wa.gov/wp-content/uploads/Nealey_2012_EOS_Newsletter.pdf","200","application/pdf"],
+
+        ["20140404155953","http://houserepublicans.wa.gov/wp-content/uploads/Rodne_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227184858","http://houserepublicans.wa.gov/wp-content/uploads/Smith_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227190043","http://houserepublicans.wa.gov/wp-content/uploads/UBEditorialSept1813revenueforecast.pdf","200","application/pdf"],
+
+        ["20161227190104","http://houserepublicans.wa.gov/wp-content/uploads/Walsh2012SessionReviewNewsletterFinal.pdf","200","application/pdf"],
+
+        ["20161224214423","http://houserepublicans.wa.gov/wp-content/uploads/WarnickGaudinoLetterOct4_2012_CommercialActivities.pdf","200","application/pdf"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '84996'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:10:17 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.125000, exclusion.robots.policy;dur=0.107139, esindex;dur=0.018060
+      - TR;dur=0,Tw;dur=4794,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app208-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '7470'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

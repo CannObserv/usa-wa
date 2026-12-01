@@ -1,0 +1,206 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,length&collapse=urlkey&url=leg.wa.gov/media/&matchType=prefix&filter=original:.*(directory|Directory).*&limit=500
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","length"],
+
+        ["20241121124924","https://leg.wa.gov/media/01fpjv30/1963-telephone-directory.pdf","200","2173363"],
+
+        ["20241121124709","http://leg.wa.gov/media/02nalhxx/1998-telephone-directory.pdf","302","363"],
+
+        ["20241121124725","http://leg.wa.gov/media/0e4dvljx/2015-telephone-directory.pdf","-","399"],
+
+        ["20241121124759","http://leg.wa.gov/media/0ffaog4t/2004-telephone-directory.pdf","-","410"],
+
+        ["20250413175609","https://leg.wa.gov/media/0pvgo5ic/2025-26-committee-assignment-telephone-directory.pdf","200","372681"],
+
+        ["20241121124811","http://leg.wa.gov/media/0yqpatuz/1935-telephone-directory.pdf","-","401"],
+
+        ["20241121124733","http://leg.wa.gov/media/1lfao51i/2016-telephone-directory-online.pdf","-","421"],
+
+        ["20241121124721","http://leg.wa.gov/media/22kjsbzz/1988-telephone-directory.pdf","-","402"],
+
+        ["20241121124722","http://leg.wa.gov/media/2pvfsh4d/1984-telephone-directory.pdf","-","399"],
+
+        ["20241121124753","http://leg.wa.gov/media/34oezru0/1947-telephone-directory.pdf","-","401"],
+
+        ["20241121124750","http://leg.wa.gov/media/35qlvnir/1961-telephone-directory.pdf","-","402"],
+
+        ["20241121124720","http://leg.wa.gov/media/3nxnycsz/1999-telephone-directory.pdf","302","365"],
+
+        ["20241121124807","http://leg.wa.gov/media/3z5ebban/2006-telephone-directory.pdf","302","366"],
+
+        ["20241121124730","http://leg.wa.gov/media/4c5as5cv/1969-telephone-directory.pdf","-","417"],
+
+        ["20241121124753","http://leg.wa.gov/media/4flpqck4/1957-telephone-directory.pdf","-","416"],
+
+        ["20241121124954","https://leg.wa.gov/media/4mlkmazq/2013-telephone-directory.pdf","200","189474"],
+
+        ["20241121124719","http://leg.wa.gov/media/5b2hddw0/1981-telephone-directory.pdf","-","399"],
+
+        ["20241121124711","http://leg.wa.gov/media/5rhfupts/1941-telephone-directory.pdf","302","364"],
+
+        ["20241121124729","http://leg.wa.gov/media/asdmpz1w/1997-telephone-directory.pdf","-","400"],
+
+        ["20241121125006","https://leg.wa.gov/media/ax2hdqah/1995-telephone-directory.pdf","200","2771640"],
+
+        ["20241121124749","http://leg.wa.gov/media/c2ibyi4f/2021-telephone-directory.pdf","-","401"],
+
+        ["20241121124955","http://leg.wa.gov/media/ciafahjr/1929-telephone-directory.pdf","-","400"],
+
+        ["20241121124723","http://leg.wa.gov/media/cwwfgnf5/1987-telephone-directory.pdf","-","400"],
+
+        ["20241121124757","http://leg.wa.gov/media/d2xdwqpq/1937-telphone-directory.pdf","-","415"],
+
+        ["20241121124921","https://leg.wa.gov/media/eb4gne0p/1977-79-1977-tellephone-directory.pdf","200","2864111"],
+
+        ["20241121124714","http://leg.wa.gov/media/ebpccvvw/1979-81-1979-telephone-directory.pdf","302","366"],
+
+        ["20241121124742","http://leg.wa.gov/media/esjhjpgo/2011-telephone-directory.pdf","302","365"],
+
+        ["20241121124807","http://leg.wa.gov/media/ethmsbux/2001-telephone-directory.pdf","-","398"],
+
+        ["20241121124930","https://leg.wa.gov/media/fv3b5com/1949-telephone-directory.pdf","200","1729766"],
+
+        ["20241121124742","https://leg.wa.gov/media/gmqf21v3/1990-telephone-directory.pdf","200","1191420"],
+
+        ["20241121124936","https://leg.wa.gov/media/go5mirba/1967-69-telephone-directory.pdf","200","854487"],
+
+        ["20241121124746","http://leg.wa.gov/media/h0ybny5y/1986-telephone-directory.pdf","302","364"],
+
+        ["20241121124956","http://leg.wa.gov/media/hach5pon/2007-telephone-directory.pdf","-","399"],
+
+        ["20241121124714","http://leg.wa.gov/media/i5tnzbtf/1977-79-1978-telephone-directory.pdf","-","421"],
+
+        ["20241121124719","http://leg.wa.gov/media/jaka4vfw/1993-telephone-directory.pdf","302","368"],
+
+        ["20241121124754","http://leg.wa.gov/media/jd0i3xru/1943-telephone-directory.pdf","-","414"],
+
+        ["20241121124739","http://leg.wa.gov/media/jncank0q/1985-telephone-directory.pdf","-","404"],
+
+        ["20241121124712","http://leg.wa.gov/media/k4oo5fzv/2000-telephone-directory.pdf","302","366"],
+
+        ["20241121124920","https://leg.wa.gov/media/kj2gjtnt/1973-telephone-directory.pdf","200","1778541"],
+
+        ["20241121124742","http://leg.wa.gov/media/kjtplcuv/1989-telephone-directory.pdf","-","416"],
+
+        ["20241121124947","https://leg.wa.gov/media/kmebaucc/2017-telephone-directory.pdf","200","7493130"],
+
+        ["20241121124905","https://leg.wa.gov/media/krxndx2f/1951-telephone-directory.pdf","200","1830365"],
+
+        ["20241121124731","http://leg.wa.gov/media/l1flxa02/2019-telephone-directory.pdf","-","401"],
+
+        ["20241121124730","http://leg.wa.gov/media/lt5f0hgz/2022-telephone-directory.pdf","-","399"],
+
+        ["20241121124939","https://leg.wa.gov/media/mhti1oko/1965-telephone-directory.pdf","200","2109153"],
+
+        ["20241121124937","https://leg.wa.gov/media/mwtia4e4/2005-telephone-directory-rev.pdf","200","208388"],
+
+        ["20241121124808","http://leg.wa.gov/media/nybbbgn1/1982-telephone-directory.pdf","-","400"],
+
+        ["20241121124916","https://leg.wa.gov/media/o0jnj5lf/1975-telephone-directory.pdf","200","939798"],
+
+        ["20241121124808","http://leg.wa.gov/media/oivjf0ig/1967-telephone-directory.pdf","-","397"],
+
+        ["20241121124748","http://leg.wa.gov/media/p5bjw3yo/1983-telephone-directory.pdf","-","399"],
+
+        ["20241121124720","http://leg.wa.gov/media/pmijvtok/1975-telephone-directory-ex-s.pdf","-","423"],
+
+        ["20241121124718","http://leg.wa.gov/media/pnemiuyh/2018-telephone-directory.pdf","-","415"],
+
+        ["20241121124746","http://leg.wa.gov/media/pradacec/1973-75-telephone-directory.pdf","-","402"],
+
+        ["20241121124919","https://leg.wa.gov/media/q3zbcfkl/2002-telephone-directory.pdf","200","2042731"],
+
+        ["20241121124951","https://leg.wa.gov/media/qoonb5pk/1979-81-1980-telephone-directory.pdf","200","1864441"],
+
+        ["20241121124719","http://leg.wa.gov/media/quadqy2o/1992-telephone-directory.pdf","302","367"],
+
+        ["20241121124754","http://leg.wa.gov/media/rlnfvinj/2023-telephone-directory-committee-assignments.pdf","-","421"],
+
+        ["20241121124749","http://leg.wa.gov/media/s5knrstt/1939-telephone-directory.pdf","-","420"],
+
+        ["20241121124806","https://leg.wa.gov/media/t3dcdojb/2014-telephone-directory.pdf","200","244168"],
+
+        ["20241121124956","http://leg.wa.gov/media/t3tjodkz/1971-73-telephone-directory.pdf","-","402"],
+
+        ["20241121124759","http://leg.wa.gov/media/tkbbqjgj/1959-telephone-directory.pdf","-","413"],
+
+        ["20241121124717","http://leg.wa.gov/media/ttwbzttk/2009-telephone-directory.pdf","-","403"],
+
+        ["20241121124928","https://leg.wa.gov/media/whlot2gq/2003-telephone-directory.pdf","200","2072429"],
+
+        ["20241121124729","http://leg.wa.gov/media/wtbdrog4/2010-telephone-directory.pdf","-","400"],
+
+        ["20241121124810","https://leg.wa.gov/media/x1pdceny/1955-telephone-directory.pdf","200","1935314"],
+
+        ["20241121124719","http://leg.wa.gov/media/xnvblill/1996-telephone-directory.pdf","-","396"],
+
+        ["20241121124809","http://leg.wa.gov/media/y2chiauu/1933-telephone-directory.pdf","-","401"],
+
+        ["20241121124714","http://leg.wa.gov/media/ye0fkpmw/2008-telephone-directory.pdf","302","361"],
+
+        ["20241121124925","https://leg.wa.gov/media/yjomozir/2012-telephone-directory.pdf","200","2904891"],
+
+        ["20241121124929","https://leg.wa.gov/media/z0ievr31/2020-telephone-directory.pdf","200","877731"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '6894'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 00:59:10 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.079725, exclusion.robots.policy;dur=0.065954, esindex;dur=0.008233
+      - TR;dur=0,Tw;dur=4951,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app207-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '15790'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,170 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,length&collapse=urlkey&url=senatedemocrats.wa.gov/wp-content/uploads/&matchType=prefix&filter=mimetype:application/pdf&limit=3000
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","length"],
+
+        ["20241104142102","https://senatedemocrats.wa.gov/wp-content/uploads/2014/02/Education-Revenue-handout.pdf","200","97153"],
+
+        ["20210616232355","https://senatedemocrats.wa.gov/wp-content/uploads/2014/02/TownHallWeekendFeb22.pdf","200","182866"],
+
+        ["20211204180906","https://senatedemocrats.wa.gov/wp-content/uploads/2014/04/SmallBusinessRetirementPresentation.pdf","200","880057"],
+
+        ["20231211132059","https://senatedemocrats.wa.gov/wp-content/uploads/2014/12/SDC-2015-Leadership-and-Committees-FINAL.pdf","200","240857"],
+
+        ["20240524092135","https://senatedemocrats.wa.gov/wp-content/uploads/2016/03/Bullying-One-Pager.pdf","200","466925"],
+
+        ["20240503045824","https://senatedemocrats.wa.gov/wp-content/uploads/2016/12/SDCCommittees2017-1.pdf","200","38125"],
+
+        ["20210127004110","https://senatedemocrats.wa.gov/wp-content/uploads/2017/01/Education-Funding-Task-Force-D-Recommendations-press-one-pager_1_4.pdf","200","104089"],
+
+        ["20210127013955","https://senatedemocrats.wa.gov/wp-content/uploads/2017/01/EFTF-Democrat-Answers-Cost-Estimate.pdf","200","313066"],
+
+        ["20210127004005","https://senatedemocrats.wa.gov/wp-content/uploads/2017/01/FINAL-6195-Democratic-Caucus-EFTF-Recommendations.pdf","200","320459"],
+
+        ["20240429065905","https://senatedemocrats.wa.gov/wp-content/uploads/2017/01/Levy-Cliff-Letter.pdf","200","1552583"],
+
+        ["20210126233652","https://senatedemocrats.wa.gov/wp-content/uploads/2017/01/LevyCliffImpact-OSPI-Oct2016.pdf","200","83306"],
+
+        ["20210127000950","https://senatedemocrats.wa.gov/wp-content/uploads/2017/02/Levy-Cliff-Letter-New-Final.pdf","200","304329"],
+
+        ["20240714014058","https://senatedemocrats.wa.gov/wp-content/uploads/2017/02/REAL__ID__FAQ.pdf","200","66126"],
+
+        ["20210227175435","https://senatedemocrats.wa.gov/wp-content/uploads/2017/03/Tax_Impact_SSB5607_.pdf","200","416410"],
+
+        ["20240719052441","https://senatedemocrats.wa.gov/wp-content/uploads/2017/03/Tax_Impacts_Map_with10.pdf","200","73251"],
+
+        ["20240720223603","https://senatedemocrats.wa.gov/wp-content/uploads/2017/03/Tax_Impacts_Map_without10.pdf","200","73289"],
+
+        ["20240515091646","https://senatedemocrats.wa.gov/wp-content/uploads/2017/06/McCleary-Summary.pdf","200","418670"],
+
+        ["20240719024926","https://senatedemocrats.wa.gov/wp-content/uploads/2017/08/SDC_Staff_2017.08.7.pdf","200","48254"],
+
+        ["20240727164428","https://senatedemocrats.wa.gov/wp-content/uploads/2017/11/SDC_Staff_2017.11.30.pdf","200","47489"],
+
+        ["20240229162400","https://senatedemocrats.wa.gov/wp-content/uploads/2019/01/The-Washington-Privacy-Act-FAQs-revised.pdf","200","333729"],
+
+        ["20210124132956","https://senatedemocrats.wa.gov/wp-content/uploads/2021/01/2021-COC-Committee-Leadership-Proposal.pdf","200","90133"],
+
+        ["20210509193614","https://senatedemocrats.wa.gov/wp-content/uploads/2021/03/Senate-MOCC-AAPI-statement-v3.pdf","200","160604"],
+
+        ["20210509194128","https://senatedemocrats.wa.gov/wp-content/uploads/2021/04/2021_SDC_Priorities-1.pdf","200","965758"],
+
+        ["20211023225823","https://senatedemocrats.wa.gov/wp-content/uploads/2021/04/2021_SDC_Priorities.pdf","200","954151"],
+
+        ["20210509200551","https://senatedemocrats.wa.gov/wp-content/uploads/2021/04/MOCC-Statement-on-George-Floyd-case-verdict-FINAL-2.pdf","200","241675"],
+
+        ["20210701210916","https://senatedemocrats.wa.gov/wp-content/uploads/2021/07/Communication-Specialist-Job-PostingFINAL7.1.pdf","200","86489"],
+
+        ["20211026220136","https://senatedemocrats.wa.gov/wp-content/uploads/2021/10/Analysis-of-9.21-Commissioner-Proposed-Leg-Maps.pdf","200","1262228"],
+
+        ["20211021193029","https://senatedemocrats.wa.gov/wp-content/uploads/2021/10/Barreto-WA-Redistricting-Public-Version.pdf","200","586461"],
+
+        ["20211106012208","https://senatedemocrats.wa.gov/wp-content/uploads/2021/11/2022-Session-Plan.pdf","200","126454"],
+
+        ["20211216194930","https://senatedemocrats.wa.gov/wp-content/uploads/2021/12/2022-Legislative-session-Standing-Cmte-Membership_SDC_FINAL.pdf","200","151977"],
+
+        ["20211208202922","https://senatedemocrats.wa.gov/wp-content/uploads/2021/12/SessionCommJob12.8FINAL.pdf","200","86003"],
+
+        ["20220221162758","https://senatedemocrats.wa.gov/wp-content/uploads/2022/02/2022_Proposed_Supplemental_Budget.pdf","200","1217597"],
+
+        ["20220221235522","https://senatedemocrats.wa.gov/wp-content/uploads/2022/02/2022_Proposed_Supplemental_Budget_.pdf","200","1218880"],
+
+        ["20220313013153","https://senatedemocrats.wa.gov/wp-content/uploads/2022/03/2022_session.pdf","200","459637"],
+
+        ["20240610112912","https://senatedemocrats.wa.gov/wp-content/uploads/2022/03/2022ReportFinal.pdf","200","459670"],
+
+        ["20220426210145","https://senatedemocrats.wa.gov/wp-content/uploads/2022/04/Budget-Committee-Chairs-Budget-Reserves-Follow-up-002.pdf","200","81081"],
+
+        ["20221202192744","https://senatedemocrats.wa.gov/wp-content/uploads/2022/11/2023-SDC-Committee-Membership-and-Leadership.pdf","200","165951"],
+
+        ["20221202031221","https://senatedemocrats.wa.gov/wp-content/uploads/2022/12/2023-SDC-Committee-Membership-and-Leadership.pdf","200","114478"],
+
+        ["20230526230052","https://senatedemocrats.wa.gov/wp-content/uploads/2023/05/2023SessionBillTotals.pdf","200","397622"],
+
+        ["20231014173829","https://senatedemocrats.wa.gov/wp-content/uploads/2023/09/2024-Cmtes_By-Cmte_proposal-003.pdf","200","152815"],
+
+        ["20240715014935","https://senatedemocrats.wa.gov/wp-content/uploads/2024/02/2022-Cap-Gains-Tax-Statistics.pdf","200","141541"],
+
+        ["20250421080748","https://senatedemocrats.wa.gov/wp-content/uploads/2024/02/lesiglative-town-hall-2025-parkingpass.pdf","200","268584"],
+
+        ["20240402204304","https://senatedemocrats.wa.gov/wp-content/uploads/2024/03/2024-WA-Leg-Bipartisan-Bills.pdf","200","499717"],
+
+        ["20241121232138","https://senatedemocrats.wa.gov/wp-content/uploads/2024/11/2025-Cmtes_By-Cmte_Proposal-for-Floor.pdf","200","169886"],
+
+        ["20241121232240","https://senatedemocrats.wa.gov/wp-content/uploads/2024/11/LeadershipList2025-3.pdf","200","94442"],
+
+        ["20250214051541","https://senatedemocrats.wa.gov/wp-content/uploads/2025/01/2025-Cmtes_By-Cmte_January-Proposal_for-floorAWEdits.pdf","200","161258"],
+
+        ["20250310142317","https://senatedemocrats.wa.gov/wp-content/uploads/2025/03/RecyclingReformAct-SUB-howdoesitwork.pdf","200","785610"],
+
+        ["20250924042216","https://senatedemocrats.wa.gov/wp-content/uploads/2025/03/RecyclingReformAct-SUB-howdoesitwork.pdf?ref=cascadepbs.org","200","786603"],
+
+        ["20250926090651","https://senatedemocrats.wa.gov/wp-content/uploads/2025/03/RecyclingReformAct-SUB-howdoesitwork.pdf?ref=dev.cascadepbs.org","200","786563"],
+
+        ["20261117093827","https://senatedemocrats.wa.gov/wp-content/uploads/2026/02/Highline-College-Campus-Maps.pdf","200","273521"],
+
+        ["20260310232806","https://senatedemocrats.wa.gov/wp-content/uploads/2026/02/Highline-College-Campus-Maps.pdf?ref=thehighlinejournal.com","200","273531"],
+
+        ["20261128064237","https://senatedemocrats.wa.gov/wp-content/uploads/2026/11/StandingCommitteeMembership2027.pdf","200","140813"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '6934'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:03:05 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.094309, exclusion.robots.policy;dur=0.082493, esindex;dur=0.009684
+      - TR;dur=0,Tw;dur=4828,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app207-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '32961'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

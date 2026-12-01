@@ -1,0 +1,137 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - wslwebservices.leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://wslwebservices.leg.wa.gov/AmendmentService.asmx?wsdl
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<wsdl:definitions xmlns:s=\"http://www.w3.org/2001/XMLSchema\"
+        xmlns:soap12=\"http://schemas.xmlsoap.org/wsdl/soap12/\" xmlns:http=\"http://schemas.xmlsoap.org/wsdl/http/\"
+        xmlns:mime=\"http://schemas.xmlsoap.org/wsdl/mime/\" xmlns:tns=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:soap=\"http://schemas.xmlsoap.org/wsdl/soap/\" xmlns:tm=\"http://microsoft.com/wsdl/mime/textMatching/\"
+        xmlns:soapenc=\"http://schemas.xmlsoap.org/soap/encoding/\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">\r\n  <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information on Amendments
+        to legislation considered by the Washington State Legislature.</wsdl:documentation>\r\n
+        \ <wsdl:types>\r\n    <s:schema elementFormDefault=\"qualified\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\">\r\n
+        \     <s:element name=\"GetAmendments\">\r\n        <s:complexType>\r\n          <s:sequence>\r\n
+        \           <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"year\" type=\"s:int\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetAmendmentsResponse\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"GetAmendmentsResult\" type=\"tns:ArrayOfAmendment\" />\r\n          </s:sequence>\r\n
+        \       </s:complexType>\r\n      </s:element>\r\n      <s:complexType name=\"ArrayOfAmendment\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"unbounded\"
+        name=\"Amendment\" nillable=\"true\" type=\"tns:Amendment\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"Amendment\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"BillNumber\" type=\"s:int\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Name\" type=\"s:string\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"BillId\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"LegislativeSession\" type=\"s:string\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"Type\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"FloorNumber\" type=\"s:int\" />\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"SponsorName\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"Description\" type=\"s:string\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"Drafter\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"FloorAction\" type=\"s:string\" />\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"FloorActionDate\"
+        type=\"s:dateTime\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"DocumentExists\" type=\"s:boolean\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"HtmUrl\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"PdfUrl\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Agency\" type=\"s:string\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:element name=\"ArrayOfAmendment\" nillable=\"true\"
+        type=\"tns:ArrayOfAmendment\" />\r\n    </s:schema>\r\n  </wsdl:types>\r\n
+        \ <wsdl:message name=\"GetAmendmentsSoapIn\">\r\n    <wsdl:part name=\"parameters\"
+        element=\"tns:GetAmendments\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetAmendmentsSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetAmendmentsResponse\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetAmendmentsHttpGetIn\">\r\n
+        \   <wsdl:part name=\"year\" type=\"s:string\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetAmendmentsHttpGetOut\">\r\n    <wsdl:part name=\"Body\"
+        element=\"tns:ArrayOfAmendment\" />\r\n  </wsdl:message>\r\n  <wsdl:message
+        name=\"GetAmendmentsHttpPostIn\">\r\n    <wsdl:part name=\"year\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetAmendmentsHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfAmendment\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:portType name=\"AmendmentServiceSoap\">\r\n    <wsdl:operation name=\"GetAmendments\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        list of amendments submitted to the rostrum during the year. &lt;BR&gt;Exception
+        thrown for invalid year.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetAmendmentsSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetAmendmentsSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \ </wsdl:portType>\r\n  <wsdl:portType name=\"AmendmentServiceHttpGet\">\r\n
+        \   <wsdl:operation name=\"GetAmendments\">\r\n      <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        list of amendments submitted to the rostrum during the year. &lt;BR&gt;Exception
+        thrown for invalid year.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetAmendmentsHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetAmendmentsHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \ </wsdl:portType>\r\n  <wsdl:portType name=\"AmendmentServiceHttpPost\">\r\n
+        \   <wsdl:operation name=\"GetAmendments\">\r\n      <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        list of amendments submitted to the rostrum during the year. &lt;BR&gt;Exception
+        thrown for invalid year.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetAmendmentsHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetAmendmentsHttpPostOut\" />\r\n    </wsdl:operation>\r\n
+        \ </wsdl:portType>\r\n  <wsdl:binding name=\"AmendmentServiceSoap\" type=\"tns:AmendmentServiceSoap\">\r\n
+        \   <soap:binding transport=\"http://schemas.xmlsoap.org/soap/http\" />\r\n
+        \   <wsdl:operation name=\"GetAmendments\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetAmendments\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"AmendmentServiceSoap12\" type=\"tns:AmendmentServiceSoap\">\r\n
+        \   <soap12:binding transport=\"http://schemas.xmlsoap.org/soap/http\" />\r\n
+        \   <wsdl:operation name=\"GetAmendments\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetAmendments\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"AmendmentServiceHttpGet\" type=\"tns:AmendmentServiceHttpGet\">\r\n
+        \   <http:binding verb=\"GET\" />\r\n    <wsdl:operation name=\"GetAmendments\">\r\n
+        \     <http:operation location=\"/GetAmendments\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \ </wsdl:binding>\r\n  <wsdl:binding name=\"AmendmentServiceHttpPost\" type=\"tns:AmendmentServiceHttpPost\">\r\n
+        \   <http:binding verb=\"POST\" />\r\n    <wsdl:operation name=\"GetAmendments\">\r\n
+        \     <http:operation location=\"/GetAmendments\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n  </wsdl:binding>\r\n  <wsdl:service name=\"AmendmentService\">\r\n
+        \   <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information
+        on Amendments to legislation considered by the Washington State Legislature.</wsdl:documentation>\r\n
+        \   <wsdl:port name=\"AmendmentServiceSoap\" binding=\"tns:AmendmentServiceSoap\">\r\n
+        \     <soap:address location=\"https://wslwebservices.leg.wa.gov/AmendmentService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"AmendmentServiceSoap12\" binding=\"tns:AmendmentServiceSoap12\">\r\n
+        \     <soap12:address location=\"https://wslwebservices.leg.wa.gov/AmendmentService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"AmendmentServiceHttpGet\"
+        binding=\"tns:AmendmentServiceHttpGet\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/AmendmentService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"AmendmentServiceHttpPost\"
+        binding=\"tns:AmendmentServiceHttpPost\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/AmendmentService.asmx\"
+        />\r\n    </wsdl:port>\r\n  </wsdl:service>\r\n</wsdl:definitions>"
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '8167'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:54:30 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="b36948d4fe499613f6d826f9fd552681", dtSInfo;desc="0", dtRpid;desc="1794754963"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

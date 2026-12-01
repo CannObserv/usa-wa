@@ -1,0 +1,610 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - housedemocrats.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://housedemocrats.wa.gov/blog/2014/12/10/house-committees-chairs-finalized/
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t<meta name=\"viewport\"
+        content=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\n\t<meta
+        name=\"mobile-web-app-capable\" content=\"yes\">\n\t<meta name=\"apple-mobile-web-app-capable\"
+        content=\"yes\">\n\t<meta name=\"apple-mobile-web-app-title\" content=\"Washington
+        State House Democrats - \">\n\t<meta name=\"format-detection\" content=\"date=no\">\n\t<link
+        rel=\"profile\" href=\"http://gmpg.org/xfn/11\">\n\t<link rel=\"pingback\"
+        href=\"\">\n\t<title>House committees, chairs finalized &#8211; Washington
+        State House Democrats</title>\n<meta name='robots' content='max-image-preview:large'
+        />\n\n<!-- Google Tag Manager for WordPress by gtm4wp.com -->\n<script data-cfasync=\"false\"
+        data-pagespeed-no-defer>\n\tvar gtm4wp_datalayer_name = \"dataLayer\";\n\tvar
+        dataLayer = dataLayer || [];\n\t(function(){dataLayer.push(arguments);})('set',
+        'developer_id.dNGJiYT', true);\n</script>\n<!-- End Google Tag Manager for
+        WordPress by gtm4wp.com --><link rel=\"alternate\" type=\"application/rss+xml\"
+        title=\"Washington State House Democrats &raquo; Feed\" href=\"https://housedemocrats.wa.gov/feed/\"
+        />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Washington
+        State House Democrats &raquo; Comments Feed\" href=\"https://housedemocrats.wa.gov/comments/feed/\"
+        />\n<link rel=\"alternate\" title=\"oEmbed (JSON)\" type=\"application/json+oembed\"
+        href=\"https://housedemocrats.wa.gov/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhousedemocrats.wa.gov%2Fblog%2F2014%2F12%2F10%2Fhouse-committees-chairs-finalized%2F\"
+        />\n<link rel=\"alternate\" title=\"oEmbed (XML)\" type=\"text/xml+oembed\"
+        href=\"https://housedemocrats.wa.gov/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhousedemocrats.wa.gov%2Fblog%2F2014%2F12%2F10%2Fhouse-committees-chairs-finalized%2F&#038;format=xml\"
+        />\n<style id=\"wp-img-auto-sizes-contain-inline-css\">\nimg:is([sizes=auto
+        i],[sizes^=\"auto,\" i]){contain-intrinsic-size:3000px 1500px}\n/*# sourceURL=wp-img-auto-sizes-contain-inline-css
+        */\n</style>\n<link rel='stylesheet' id='sbi-tokens-local-css' href='https://housedemocrats.wa.gov/wp-content/plugins/instagram-feed/assets/tokens/sb-tokens-local.css?ver=6.17.1'
+        media='all' />\n<link rel='stylesheet' id='sbi_styles-css' href='https://housedemocrats.wa.gov/wp-content/plugins/instagram-feed/css/sbi-styles.min.css?ver=6.17.1'
+        media='all' />\n<style id=\"wp-emoji-styles-inline-css\">\n\n\timg.wp-smiley,
+        img.emoji {\n\t\tdisplay: inline !important;\n\t\tborder: none !important;\n\t\tbox-shadow:
+        none !important;\n\t\theight: 1em !important;\n\t\twidth: 1em !important;\n\t\tmargin:
+        0 0.07em !important;\n\t\tvertical-align: -0.1em !important;\n\t\tbackground:
+        none !important;\n\t\tpadding: 0 !important;\n\t}\n/*# sourceURL=wp-emoji-styles-inline-css
+        */\n</style>\n<style id=\"wp-block-library-inline-css\">\n:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media
+        (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root
+        .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root
+        .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root
+        .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root
+        .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb
+        50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root
+        .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root
+        .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root
+        .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root
+        .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root
+        .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root
+        .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px
+        23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html
+        :where([style^=border-color],[style*=\";border-color\"],[style*=\"; border-color\"]){border-style:solid}html
+        :where([style^=border-top-color],[style*=\";border-top-color\"],[style*=\";
+        border-top-color\"]){border-top-style:solid}html :where([style^=border-right-color],[style*=\";border-right-color\"],[style*=\";
+        border-right-color\"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=\";border-bottom-color\"],[style*=\";
+        border-bottom-color\"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=\";border-left-color\"],[style*=\";
+        border-left-color\"]){border-left-style:solid}html :where([style^=border-width],[style*=\";border-width\"],[style*=\";
+        border-width\"]){border-style:solid}html :where([style^=border-top-width],[style*=\";border-top-width\"],[style*=\";
+        border-top-width\"]){border-top-style:solid}html :where([style^=border-right-width],[style*=\";border-right-width\"],[style*=\";
+        border-right-width\"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=\";border-bottom-width\"],[style*=\";
+        border-bottom-width\"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=\";border-left-width\"],[style*=\";
+        border-left-width\"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0
+        0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media
+        screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}\n\n/*#
+        sourceURL=/wp-includes/css/dist/block-library/common.min.css */\n</style>\n<style
+        id=\"classic-theme-styles-inline-css\">\n/*! This file is auto-generated */\n.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em
+        + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}\n/*#
+        sourceURL=/wp-includes/css/classic-themes.min.css */\n</style>\n\n<style id=\"global-styles-inline-css\">\n:root{--wp--preset--aspect-ratio--square:
+        1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2:
+        3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9:
+        16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray:
+        #abb8c3;--wp--preset--color--white: #fff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red:
+        #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber:
+        #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan:
+        #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue:
+        #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--blue:
+        #007bff;--wp--preset--color--indigo: #6610f2;--wp--preset--color--purple:
+        #5533ff;--wp--preset--color--pink: #e83e8c;--wp--preset--color--red: #dc3545;--wp--preset--color--orange:
+        #fd7e14;--wp--preset--color--yellow: #ffc107;--wp--preset--color--green: #28a745;--wp--preset--color--teal:
+        #20c997;--wp--preset--color--cyan: #17a2b8;--wp--preset--color--gray: #6c757d;--wp--preset--color--gray-dark:
+        #343a40;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227)
+        0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan:
+        linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange:
+        linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red:
+        linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray:
+        linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum:
+        linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186)
+        40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple:
+        linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux:
+        linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62)
+        100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112)
+        0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean:
+        linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181)
+        100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128)
+        0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129)
+        0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium:
+        20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large:
+        42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40:
+        1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70:
+        3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural:
+        6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px
+        rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0,
+        0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255),
+        6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25:
+        25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100:
+        100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap:
+        0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items:
+        center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display:
+        grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right:
+        0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button,
+        .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family:
+        inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing:
+        inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right:
+        calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em
+        + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color:
+        var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color:
+        var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color:
+        var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink)
+        !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red)
+        !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange)
+        !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber)
+        !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan)
+        !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan)
+        !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue)
+        !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue)
+        !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple)
+        !important;}.has-blue-color{color: var(--wp--preset--color--blue) !important;}.has-indigo-color{color:
+        var(--wp--preset--color--indigo) !important;}.has-purple-color{color: var(--wp--preset--color--purple)
+        !important;}.has-pink-color{color: var(--wp--preset--color--pink) !important;}.has-red-color{color:
+        var(--wp--preset--color--red) !important;}.has-orange-color{color: var(--wp--preset--color--orange)
+        !important;}.has-yellow-color{color: var(--wp--preset--color--yellow) !important;}.has-green-color{color:
+        var(--wp--preset--color--green) !important;}.has-teal-color{color: var(--wp--preset--color--teal)
+        !important;}.has-cyan-color{color: var(--wp--preset--color--cyan) !important;}.has-gray-color{color:
+        var(--wp--preset--color--gray) !important;}.has-gray-dark-color{color: var(--wp--preset--color--gray-dark)
+        !important;}.has-black-background-color{background-color: var(--wp--preset--color--black)
+        !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray)
+        !important;}.has-white-background-color{background-color: var(--wp--preset--color--white)
+        !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink)
+        !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red)
+        !important;}.has-luminous-vivid-orange-background-color{background-color:
+        var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color:
+        var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color:
+        var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color:
+        var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color:
+        var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color:
+        var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color:
+        var(--wp--preset--color--vivid-purple) !important;}.has-blue-background-color{background-color:
+        var(--wp--preset--color--blue) !important;}.has-indigo-background-color{background-color:
+        var(--wp--preset--color--indigo) !important;}.has-purple-background-color{background-color:
+        var(--wp--preset--color--purple) !important;}.has-pink-background-color{background-color:
+        var(--wp--preset--color--pink) !important;}.has-red-background-color{background-color:
+        var(--wp--preset--color--red) !important;}.has-orange-background-color{background-color:
+        var(--wp--preset--color--orange) !important;}.has-yellow-background-color{background-color:
+        var(--wp--preset--color--yellow) !important;}.has-green-background-color{background-color:
+        var(--wp--preset--color--green) !important;}.has-teal-background-color{background-color:
+        var(--wp--preset--color--teal) !important;}.has-cyan-background-color{background-color:
+        var(--wp--preset--color--cyan) !important;}.has-gray-background-color{background-color:
+        var(--wp--preset--color--gray) !important;}.has-gray-dark-background-color{background-color:
+        var(--wp--preset--color--gray-dark) !important;}.has-black-border-color{border-color:
+        var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color:
+        var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color:
+        var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color:
+        var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color:
+        var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color:
+        var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color:
+        var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color:
+        var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color:
+        var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color:
+        var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color:
+        var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color:
+        var(--wp--preset--color--vivid-purple) !important;}.has-blue-border-color{border-color:
+        var(--wp--preset--color--blue) !important;}.has-indigo-border-color{border-color:
+        var(--wp--preset--color--indigo) !important;}.has-purple-border-color{border-color:
+        var(--wp--preset--color--purple) !important;}.has-pink-border-color{border-color:
+        var(--wp--preset--color--pink) !important;}.has-red-border-color{border-color:
+        var(--wp--preset--color--red) !important;}.has-orange-border-color{border-color:
+        var(--wp--preset--color--orange) !important;}.has-yellow-border-color{border-color:
+        var(--wp--preset--color--yellow) !important;}.has-green-border-color{border-color:
+        var(--wp--preset--color--green) !important;}.has-teal-border-color{border-color:
+        var(--wp--preset--color--teal) !important;}.has-cyan-border-color{border-color:
+        var(--wp--preset--color--cyan) !important;}.has-gray-border-color{border-color:
+        var(--wp--preset--color--gray) !important;}.has-gray-dark-border-color{border-color:
+        var(--wp--preset--color--gray-dark) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background:
+        var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background:
+        var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background:
+        var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange)
+        !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background:
+        var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background:
+        var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background:
+        var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background:
+        var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background:
+        var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background:
+        var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background:
+        var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background:
+        var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background:
+        var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size:
+        var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size:
+        var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size:
+        var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size:
+        var(--wp--preset--font-size--x-large) !important;}\n/*# sourceURL=global-styles-inline-css
+        */\n</style>\n\n<link rel='stylesheet' id='hdc-members-css' href='https://housedemocrats.wa.gov/wp-content/plugins/hdc-members/public/css/hdc-members-public.css?ver=1.0.0'
+        media='all' />\n<link rel='stylesheet' id='perfect-pullquotes-styles-css'
+        href='https://housedemocrats.wa.gov/wp-content/plugins/perfect-pullquotes/perfect-pullquotes.css?ver=1.7.5'
+        media='all' />\n<link rel='stylesheet' id='child-understrap-styles-css' href='https://housedemocrats.wa.gov/wp-content/themes/hdcbootstrap/css/child-theme.min.css?ver=0.5.2'
+        media='all' />\n<script id=\"jquery-core-js\" src=\"https://housedemocrats.wa.gov/wp-includes/js/jquery/jquery.min.js?ver=3.7.1\"></script>\n<script
+        id=\"jquery-migrate-js\" src=\"https://housedemocrats.wa.gov/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1\"></script>\n<script
+        id=\"hdc-members-js\" src=\"https://housedemocrats.wa.gov/wp-content/plugins/hdc-members/public/js/hdc-members-public.js?ver=1.0.0\"></script>\n<script
+        id=\"popper-scripts-js\" src=\"https://housedemocrats.wa.gov/wp-content/themes/understrap/js/popper.min.js?ver=7.1.5\"></script>\n<link
+        rel=\"https://api.w.org/\" href=\"https://housedemocrats.wa.gov/wp-json/\"
+        /><link rel=\"alternate\" title=\"JSON\" type=\"application/json\" href=\"https://housedemocrats.wa.gov/wp-json/wp/v2/posts/13756\"
+        /><meta name=\"generator\" content=\"WordPress 7.1.5\" />\n<link rel=\"canonical\"
+        href=\"https://housedemocrats.wa.gov/blog/2014/12/10/house-committees-chairs-finalized/\"
+        />\n<link rel='shortlink' href='https://housedemocrats.wa.gov/?p=13756' />\n\n<!--
+        Google Tag Manager for WordPress by gtm4wp.com -->\n<!-- GTM Container placement
+        set to automatic -->\n<script data-cfasync=\"false\" data-pagespeed-no-defer>\n\tvar
+        dataLayer_content = {\"pagePostType\":\"post\",\"pagePostType2\":\"single-post\",\"pageCategory\":[\"featured\",\"news\"]};\n\tdataLayer.push(
+        dataLayer_content );\n</script>\n<script data-cfasync=\"false\" data-pagespeed-no-defer>\n(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew
+        Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-MRQJTCH');\n</script>\n<!--
+        End Google Tag Manager for WordPress by gtm4wp.com --><meta name=\"mobile-web-app-capable\"
+        content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta
+        name=\"apple-mobile-web-app-title\" content=\"Washington State House Democrats
+        - \">\n<link rel=\"icon\" href=\"https://housedemocrats.wa.gov/tmp/2016/01/cropped-HDC-Logo-1-32x32.png\"
+        sizes=\"32x32\" />\n<link rel=\"icon\" href=\"https://housedemocrats.wa.gov/tmp/2016/01/cropped-HDC-Logo-1-192x192.png\"
+        sizes=\"192x192\" />\n<link rel=\"apple-touch-icon\" href=\"https://housedemocrats.wa.gov/tmp/2016/01/cropped-HDC-Logo-1-180x180.png\"
+        />\n<meta name=\"msapplication-TileImage\" content=\"https://housedemocrats.wa.gov/tmp/2016/01/cropped-HDC-Logo-1-270x270.png\"
+        />\n<style id=\"wp-custom-css\">\n.post p {line-height: 1.5em;padding-bottom:
+        15px;}\n.bodystarwars {\n  width: 100%;\n  height: 100%;\n  background: #000;\n
+        \ overflow: hidden;\n}\n\n.fade {\n  position: relative;\n  width: 100%;\n
+        \ min-height: 60vh;\n  top: -25px;\n  background-image: linear-gradient(0deg,
+        transparent, black 75%);\n  z-index: 1;\n}\n\n.star-wars {\n  display: flex;\n
+        \ justify-content: center;\n  position: relative;\n  height: 800px;\n\tbackground:
+        #000;\n  color: #feda4a;\n  font-family: 'Pathway Gothic One', sans-serif;\n
+        \ font-size: 500%;\n  font-weight: 600;\n  letter-spacing: 6px;\n  line-height:
+        150%;\n  perspective: 400px;\n  text-align: justify;\n}\n\n.crawl {\n  position:
+        relative;\n  top: 9999px;\n  transform-origin: 50% 100%;\n  animation: crawl
+        90s linear;\n}\n\n.crawl > .title {\n  font-size: 90%;\n  text-align: center;\n}\n\n.crawl
+        > .title h1 {\n  margin: 0 0 100px;\n  text-transform: uppercase;\n}\n\n@keyframes
+        crawl {\n  0% {\n    top: 0;\n    transform: rotateX(20deg)  translateZ(0);\n
+        \ }\n  100% { \n    top: -6000px;\n    transform: rotateX(25deg) translateZ(-2500px);\n
+        \ }\n}\n</style>\n</head>\n\n<body class=\"wp-singular post-template-default
+        single single-post postid-13756 single-format-standard wp-custom-logo wp-embed-responsive
+        wp-theme-understrap wp-child-theme-hdcbootstrap group-blog understrap-has-sidebar\">\n
+        \   \n<div id=\"fb-root\"></div>\n<script async defer crossorigin=\"anonymous\"
+        src=\"https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v10.0&appId=224722707583311&autoLogAppEvents=1\"
+        nonce=\"A1XOHh8I\"></script>\n\t\n\n<div class=\"hfeed site\" id=\"page\">\n\n\t<!--
+        ******************* The Navbar Area ******************* -->\n\t<div id=\"wrapper-navbar\"
+        itemscope itemtype=\"http://schema.org/WebSite\">\n\n\t\t<a class=\"skip-link
+        screen-reader-text sr-only\" href=\"#content\">Skip to content</a>\n\t<div
+        class=\"social_container\">\n      <div class=\"social_box\">\n        <ul
+        id=\"social\">\n          <li>\n            <a href=\"https://bsky.app/profile/housedemocrats.wa.gov\"
+        id=\"bk\" rel=\"me\" target=\"_blank\">BlueSky</a>\n\t\t  </li>\n          <li>\n
+        \           <a href=\"http://www.facebook.com/wahousedems\" id=\"fb\" rel=\"me\"
+        target=\"_blank\">Facebook</a>\n          </li>\n          <li>\n            <a
+        href=\"http://instagram.com/wahousedems\" id=\"ig\" rel=\"me\" target=\"_blank\">Instagram</a>\n
+        \         </li>\n          <li>\n            <a href=\"https://www.threads.net/@wahousedems\"
+        id=\"thr\" rel=\"me\" target=\"_blank\">Threads</a>\n          </li>\n          <li>\n
+        \           <a href=\"https://www.youtube.com/user/WAHouseDems\" id=\"yt\"
+        rel=\"me\" target=\"_blank\">YouTube</a>\n          </li>\n\n        </ul>\n
+        \     </div>\n    </div>\n\t\t<div class=\"container\">\n\t\t\t<div class=\"row\">\n\t\t\t\t\t<div
+        class=\"masthead\">\n\t\t\t\t\t\t<div class=\"masttext1\">\n\t\t\t\t\t\t\t<h1>\n\t\t\t\t\t\t\tWASHINGTON
+        STATE\n\t\t\t\t\t\t\t</h1>\n\t\t\t\t\t\t</div>\n\n\t\t\t\t\t<!-- Your site
+        title as branding in the menu -->\n\t\t\t\t\t<a href=\"https://housedemocrats.wa.gov/\"
+        class=\"navbar-brand custom-logo-link\" rel=\"home\"><img width=\"75\" height=\"75\"
+        src=\"https://housedemocrats.wa.gov/tmp/2018/11/HDC-Logo75px.png\" class=\"img-fluid\"
+        alt=\"Washington State House Democrats\" decoding=\"async\" /></a><!-- end
+        custom logo -->\t\t\t\t\n\t\t\t\t\t\t<div class=\"masttext2\">\n\t\t\t\t\t\t\t<h1>\n\t\t\t\t\t\t\tHOUSE
+        DEMOCRATS\n\t\t\t\t\t\t\t</h1>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t</div>
+        <!-- end row -->\n\t\t</div> <!-- End new masthead container -->\n\n\t\t<nav
+        class=\"navbar navbar-expand-md navbar-dark bg-dark hdc-menu\">\n\n\t\t\t\t\t<div
+        class=\"container\" >\n\t\t\n\t\t\t\t<button class=\"navbar-toggler\" type=\"button\"
+        data-toggle=\"collapse\" data-target=\"#navbarNavDropdown\" aria-controls=\"navbarNavDropdown\"
+        aria-expanded=\"false\" aria-label=\"Toggle navigation\">\n\t\t\t\t\t<span
+        class=\"navbar-toggler-icon\"></span>\n\t\t\t\t</button>\n\n\t\t\t\t<!-- The
+        WordPress Menu goes here -->\n\t\t\t\t<div id=\"navbarNavDropdown\" class=\"collapse
+        navbar-collapse\"><ul id=\"main-menu\" class=\"navbar-nav d-flex\"><li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-16954\"
+        class=\"flex-fill menu-item menu-item-type-custom menu-item-object-custom
+        menu-item-home menu-item-16954 nav-item\"><a title=\"Returns to the main page\"
+        href=\"http://housedemocrats.wa.gov/\" class=\"nav-link\">Home</a></li>\n<li
+        itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-54777\" class=\"flex-fill menu-item menu-item-type-custom menu-item-object-custom
+        menu-item-has-children dropdown menu-item-54777 nav-item\"><a title=\"Opens
+        up submenu\" href=\"#\" data-toggle=\"dropdown\" data-bs-toggle=\"dropdown\"
+        aria-haspopup=\"true\" aria-expanded=\"false\" class=\"dropdown-toggle nav-link\"
+        id=\"menu-item-dropdown-54777\">Our Work</a>\n<ul class=\"dropdown-menu\"
+        aria-labelledby=\"menu-item-dropdown-54777\" >\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-54779\"
+        class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-54779
+        nav-item\"><a title=\"Opens page on policies related to affordability\" href=\"https://housedemocrats.wa.gov/affordability-for-washington-families/\"
+        class=\"dropdown-item\">Affordability for Washington Families</a></li>\n\t<li
+        itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-54778\" class=\"menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-54778 nav-item\"><a title=\"Opens page on policies related to law
+        enforcement accountability and public safety\" href=\"https://housedemocrats.wa.gov/protecting-washingtonians/\"
+        class=\"dropdown-item\">Protecting Washingtonians</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-55242\"
+        class=\"flex-fill menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-55242 nav-item\"><a title=\"Frequently asked questions about SB
+        6346, the Millionaires Tax\" href=\"https://housedemocrats.wa.gov/millionaires-tax-frequently-asked-questions/\"
+        class=\"dropdown-item\">Millionaires Tax FAQ</a></li>\n</ul>\n</li>\n<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-16968\"
+        class=\"flex-fill menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-16968 nav-item\"><a title=\"Archive of press releases\" href=\"https://housedemocrats.wa.gov/the-advance-blog/\"
+        class=\"nav-link\">News</a></li>\n<li itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-16973\" class=\"flex-fill menu-item menu-item-type-post_type
+        menu-item-object-page menu-item-has-children dropdown menu-item-16973 nav-item\"><a
+        title=\"Opens submenu for media\" href=\"#\" data-toggle=\"dropdown\" data-bs-toggle=\"dropdown\"
+        aria-haspopup=\"true\" aria-expanded=\"false\" class=\"dropdown-toggle nav-link\"
+        id=\"menu-item-dropdown-16973\">Media</a>\n<ul class=\"dropdown-menu\" aria-labelledby=\"menu-item-dropdown-16973\"
+        >\n\t<li itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-16976\" class=\"menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-16976 nav-item\"><a title=\"Page displaying news stories \" href=\"https://housedemocrats.wa.gov/media/daily-e-clips/\"
+        class=\"dropdown-item\">Daily E-Clips</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-18487\"
+        class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-18487
+        nav-item\"><a title=\"Page with a weekly email during the session on important
+        bills in the legislature\" href=\"https://housedemocrats.wa.gov/media/the-hot-sheet/\"
+        class=\"dropdown-item\">The Hot Sheet</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-54559\"
+        class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-54559
+        nav-item\"><a title=\"Page with links to podcast stories\" href=\"https://housedemocrats.wa.gov/capitol-ideas-podcast/\"
+        class=\"dropdown-item\">Capitol Ideas Podcast</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-51777\"
+        class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-51777
+        nav-item\"><a title=\"Page with links to the podcast stories from the House
+        Speaker\" href=\"https://housedemocrats.wa.gov/speakers-scoop/\" class=\"dropdown-item\">The
+        Speaker\u2019s Scoop</a></li>\n\t<li itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-16992\" class=\"menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-16992 nav-item\"><a title=\"Collection of photographs from the caucus\"
+        href=\"https://housedemocrats.wa.gov/media/photos/\" class=\"dropdown-item\">Photos</a></li>\n\t<li
+        itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-16974\" class=\"menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-16974 nav-item\"><a title=\"Collection of videos from the caucus\"
+        href=\"https://housedemocrats.wa.gov/media/videos/\" class=\"dropdown-item\">Videos</a></li>\n\t<li
+        itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-41599\" class=\"menu-item menu-item-type-custom menu-item-object-custom
+        menu-item-41599 nav-item\"><a title=\"An external link to sign up for press
+        releases\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://public.govdelivery.com/accounts/WALEGHDCMEDIA/subscriber/topics?qsp=CODE_MEDIA\"
+        class=\"dropdown-item\">Press Release Sign-Up</a></li>\n</ul>\n</li>\n<li
+        itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-16969\" class=\"flex-fill menu-item menu-item-type-post_type
+        menu-item-object-page menu-item-has-children dropdown menu-item-16969 nav-item\"><a
+        title=\"Provides access to submenu related to House members\" href=\"#\" data-toggle=\"dropdown\"
+        data-bs-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\"
+        class=\"dropdown-toggle nav-link\" id=\"menu-item-dropdown-16969\">Legislators</a>\n<ul
+        class=\"dropdown-menu\" aria-labelledby=\"menu-item-dropdown-16969\" >\n\t<li
+        itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-24348\" class=\"menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-24348 nav-item\"><a title=\"Page displaying the current leadership
+        members of the House Democratic Caucus\" href=\"https://housedemocrats.wa.gov/legislators/leadership/\"
+        class=\"dropdown-item\">Leadership</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-24349\"
+        class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-24349
+        nav-item\"><a title=\"Roster page of HDC members\" href=\"https://housedemocrats.wa.gov/legislators/\"
+        class=\"dropdown-item\">House Democratic Members</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-49602\"
+        class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-49602
+        nav-item\"><a title=\"Link to the MOCC webpage\" href=\"https://housedemocrats.wa.gov/mocc\"
+        class=\"dropdown-item\">The Members of Color Caucus</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-49601\"
+        class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-49601
+        nav-item\"><a title=\"List in table format of upcoming events featuring lawmakers\"
+        href=\"https://housedemocrats.wa.gov/blog/2026/01/06/2026-town-halls/\" class=\"dropdown-item\">2026
+        Town Halls</a></li>\n</ul>\n</li>\n<li itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-16977\" class=\"flex-fill menu-item menu-item-type-post_type
+        menu-item-object-page menu-item-has-children dropdown menu-item-16977 nav-item\"><a
+        title=\"Dropdown list of options for contact\" href=\"#\" data-toggle=\"dropdown\"
+        data-bs-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\"
+        class=\"dropdown-toggle nav-link\" id=\"menu-item-dropdown-16977\">Contact</a>\n<ul
+        class=\"dropdown-menu\" aria-labelledby=\"menu-item-dropdown-16977\" >\n\t<li
+        itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-16978\" class=\"menu-item menu-item-type-post_type menu-item-object-page
+        menu-item-16978 nav-item\"><a title=\"List of staff and their assignments\"
+        href=\"https://housedemocrats.wa.gov/contact-page/hdc-staff/\" class=\"dropdown-item\">HDC
+        Staff</a></li>\n\t<li itemscope=\"itemscope\" itemtype=\"https://www.schema.org/SiteNavigationElement\"
+        id=\"menu-item-20471\" class=\"menu-item menu-item-type-custom menu-item-object-custom
+        menu-item-20471 nav-item\"><a title=\"Link to legislative website with legislators
+        and their contact info\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://leg.wa.gov/legislators/?activeView=MemberList&#038;chamber=House\"
+        class=\"dropdown-item\">Rep. Offices</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-16994\"
+        class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-16994
+        nav-item\"><a title=\"Link to legislative website where you can find your
+        district and lawmakers\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://app.leg.wa.gov/DistrictFinder/\"
+        class=\"dropdown-item\">Find your legislators</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-23943\"
+        class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-23943
+        nav-item\"><a title=\"External link to SurveyMonkey form to request a speech
+        from a legislator\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.surveymonkey.com/r/LZBBSXQ\"
+        class=\"dropdown-item\">Speech Request</a></li>\n\t<li itemscope=\"itemscope\"
+        itemtype=\"https://www.schema.org/SiteNavigationElement\" id=\"menu-item-16993\"
+        class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-16993
+        nav-item\"><a title=\"Link to job listings for the House Democratic Caucus\"
+        href=\"https://housedemocrats.wa.gov/contact-page/employment/\" class=\"dropdown-item\">Employment</a></li>\n</ul>\n</li>\n</ul></div>\n
+        \   \t\t\t</div><!-- .container -->\n\t\t\t\n\t\t</nav><!-- .site-navigation
+        -->\n\t\t\n</div><!-- #wrapper-navbar end -->\n\n<div class=\"wrapper\" id=\"single-wrapper\">\n\n\t<div
+        class=\"container\" id=\"content\" tabindex=\"-1\">\n\n\t\t<div class=\"row\">\n\n\t\t\t<main
+        class=\"site-main\" id=\"main\">\n\n\t\t\t\t\n\t\t\t\t\t<article class=\"post-13756
+        post type-post status-publish format-standard has-post-thumbnail hentry category-featured
+        category-news\" id=\"post-13756\">\n\n\t<header class=\"entry-header\">\n\n\t\t<h2
+        class=\"entry-title\">House committees, chairs finalized</h2>\n\t\t<div class=\"entry-meta\">\n\n\t\t\t<p><strong>December
+        10, 2014</p></strong>\n\t\t</div><!-- .entry-meta -->\n\n\t</header><!-- .entry-header
+        -->\n\n\t<div class=\"entry-content\">\n\n\t\t<p>The House Democratic Caucus
+        today approved the committee chairs and vice chairs for the upcoming legislative
+        session. (<a href=\"https://housedemocrats.wa.gov/tmp/2014/12/Complete-List-of-House-Democratic-Caucus-Committee-Members.pdf\">Click
+        here for a complete HDC committee list.</a>)</p>\n<p>Policy Committees</p>\n<ul>\n<ul>\n<li><strong>Agriculture
+        and Natural Resources</strong>: Rep. Brian Blake (Aberdeen), chair; Rep. Kris
+        Lytton (Anacortes), vice-chair</li>\n<li><strong>Business and Financial Services</strong>:
+        Rep. Steve Kirby (Tacoma), chair; Rep. Cindy Ryu (Shoreline), vice-chair</li>\n<li><strong>Commerce
+        and Gaming</strong>: Rep. Chris Hurst (Enumclaw), chair; Rep. Sharon Wylie
+        (Vancouver), vice-chair</li>\n<li><strong>Community Development, Housing,
+        and Tribal Affairs</strong>: Rep. Sherry Appleton(Poulsbo), chair; Rep. June
+        Robinson (Everett), vice-chair</li>\n<li><strong>Early Learning and Human
+        Services</strong>: Rep. Ruth Kagi (Lake Forest Park), chair; Rep. Brady Walkinshaw
+        (Seattle), vice-chair</li>\n<li><strong>Education</strong>: Rep. Sharon Santos
+        (Seattle), chair; Rep. Lillian Ortiz-Self (Everett), vice-chair; Rep. Chris
+        Reykdal (Tumwater), vice-chair</li>\n<li><strong>Environment</strong>: Rep.
+        Joe Fitzgibbon (Burien), chair; Rep. Strom Peterson (Edmonds), vice-chair</li>\n<li><strong>Health
+        Care and Wellness</strong>: Rep. Eileen Cody (West Seattle), chair; Rep. Marcus
+        Riccelli (Spokane), vice-chair</li>\n<li><strong>Higher Education</strong>:
+        Rep. Drew Hansen (Bainbridge Island), chair; Rep. Gerry Pollet (Seattle),
+        vice-chair</li>\n</ul>\n</ul>\n<p><span id=\"more-13756\"></span></p>\n<ul>\n<li><strong>Judiciary</strong>:
+        Rep. Laurie Jinkins (Tacoma), chair; Rep. Christine Kilduff (University Place),
+        vice-chair</li>\n<li><strong>Labor</strong>: Rep. Mike Sells (Everett), chair;
+        Rep. Mia Gregerson (SeaTac), vice-chair</li>\n<li><strong>Local Government</strong>:
+        Rep. Dean Takko (Longview), chair; Rep. Mia Gregerson (SeaTac), vice-chair</li>\n<li><strong>Public
+        Safety</strong>: Rep. Roger Goodman (Kirkland), chair; Rep. Tina Orwall (Des
+        Moines), vice-chair</li>\n<li><strong>State Government</strong>: Rep. Sam
+        Hunt (Olympia), chair; Rep. Steve Bergquist (Renton), vice-chair</li>\n<li><strong>Technology
+        and Economic Development</strong>: Rep. Jeff Morris (Mount Vernon), chair;
+        Rep. Gael Tarleton (Ballard), vice-chair</li>\n</ul>\n<p>Fiscal Committees</p>\n<ul>\n<li><strong>Appropriations</strong>:
+        Rep. Ross Hunter (Medina), chair; Rep. Timm Ormsby (Spokane), vice-chair</li>\n<li><strong>Capital
+        Budget</strong>: Rep. Hans Dunshee (Snohomish), chair; Rep. Derek Stanford
+        (Bothell), vice-chair</li>\n<li><strong>Finance</strong>: Rep. Reuven Carlyle
+        (Seattle), chair; Rep. Steve Tharinger (Dungeness), vice-chair</li>\n<li><strong>General
+        Government and Information Technology:</strong> Rep. Zack Hudgins (Tukwila),
+        chair; Rep. Tana Senn (Mercer Island), vice-chair</li>\n<li><strong>Transportation</strong>:
+        Rep. Judy Clibborn (Mercer Island), chair; Rep. Jessyn Farrell (Seattle),
+        vice-chair; Rep. Jake Fey (Tacoma), vice-chair; Rep. Luis Moscoso (Mountlake
+        Terrace), vice-chair</li>\n</ul>\n<p><a href=\"https://housedemocrats.wa.gov/tmp/2014/12/Complete-List-of-House-Democratic-Caucus-Committee-Members.pdf\">The
+        complete list of HDC committee assignments is available for download here.</a></p>\n<p>Committee
+        changes this biennium include:</p>\n<p><strong>Eliminating three committees</strong>:</p>\n<ul>\n<li>The
+        Appropriations Subcommittee on Education</li>\n<li>The Appropriations Subcommittee
+        on General Government</li>\n<li>The Appropriations Subcommittee on Health
+        and Human Services</li>\n</ul>\n<p><strong>Adding two committees:</strong></p>\n<ul>\n<li>The
+        Commerce and Gaming Committee (with jurisdiction over alcohol, tobacco and
+        cannabis sales, and gambling)</li>\n<li>The General Government and Information
+        Technology Committee (which considers state government audits and information
+        technology projects; reviews general government, natural resources and corrections
+        budgets; and considers fiscal bills with limited impact in these issue areas)</li>\n</ul>\n<p><strong>Renaming
+        two committees:</strong></p>\n<ul>\n<li>The Labor and Workforce Development
+        Committee was renamed the Labor Committee.</li>\n<li>The Government Operations
+        and Elections Committee was renamed State Government.</li>\n</ul>\n<p>The
+        issues previously handled by the Government Accountability and Oversight Committee
+        will go to the General Government and Information Technology Committee or
+        the Commerce and Gaming Committee.</p>\n<p>&nbsp;</p>\n<br /><div class=\"social-content\"
+        style=\"padding-top:100px;\"><hr /><div class=\"row\"><strong>SHARE ON:</strong></div><div
+        class=\"row\"><ul id=\"social\"><li><a href=\"bluesky://intent/compose?text=https://housedemocrats.wa.gov/blog/2014/12/10/house-committees-chairs-finalized/\"
+        id=\"bk\" rel=\"me\" target=\"_blank\">Bluesky</a></li><li><a href=\"https://www.threads.net/intent/post?text=https://housedemocrats.wa.gov/blog/2014/12/10/house-committees-chairs-finalized/\"
+        id=\"thr\" rel=\"me\" target=\"_blank\">Threads</a></li><li><a href=\"https://www.facebook.com/sharer/sharer.php?u=https://housedemocrats.wa.gov/blog/2014/12/10/house-committees-chairs-finalized/\"
+        id=\"fb\" rel=\"me\" target=\"_blank\">Facebook</a></li></ul></div>\n\t\t\t</div><!--
+        .entry-content -->\n\n\t<footer class=\"entry-footer\">\n\n\t\t\n\t</footer><!--
+        .entry-footer -->\n\n</article><!-- #post-## -->\n\t\t\t\t\t\t<hr>\n\t\t\t\t\t\t\t<nav
+        aria-label=\"breadcrumb\">\n\t\t\t\t\t\t\t\t<div class=\"breadcrumbs\" typeof=\"BreadcrumbList\">\n\t\t\t\t\t\t\t\t\t<span
+        property=\"itemListElement\" typeof=\"ListItem\"><a property=\"item\" typeof=\"WebPage\"
+        title=\"Go to Washington State House Democrats.\" href=\"https://housedemocrats.wa.gov\"
+        class=\"home\"><span property=\"name\">Washington State House Democrats</span></a><meta
+        property=\"position\" content=\"1\"></span> &gt; <span property=\"itemListElement\"
+        typeof=\"ListItem\"><a property=\"item\" typeof=\"WebPage\" title=\"Go to
+        the Featured category archives.\" href=\"https://housedemocrats.wa.gov/blog/category/featured/\"
+        class=\"taxonomy category\"><span property=\"name\">Featured</span></a><meta
+        property=\"position\" content=\"2\"></span> &gt; <span property=\"itemListElement\"
+        typeof=\"ListItem\"><span property=\"name\">House committees, chairs finalized</span><meta
+        property=\"position\" content=\"3\"></span>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</nav>\n\n\t\t\t\t\n\t\t\t</main><!--
+        #main -->\n\n\n\t</div><!-- .row -->\n\n</div><!-- Container end -->\n\n</div><!--
+        Wrapper end -->\n\n\n\n\n\t<!-- ******************* The Footer Full-width
+        Widget Area ******************* -->\n\n\t<div class=\"wrapper\" id=\"wrapper-footer-full\">\n\t\t<div
+        class=\"container\" id=\"footer-full-content\" tabindex=\"-1\">\n\n\t\t\t<div
+        class=\"row\">\n\n\t\t\t\t<div id=\"custom_html-7\" class=\"widget_text footer-widget
+        widget_custom_html widget-count-1 col-md-12\"><div class=\"textwidget custom-html-widget\"><center>\n\t<h4>\n\t\tWashington
+        State Government\n\t</h4>\n\t<ul>\n<li><a href=\"https://www.governor.wa.gov/\"
+        target=\"_blank\">Washington State Governor</a></li>\n<li><a href=\"https://sdc.wastateleg.org/\"
+        target=\"_blank\">Senate Democrats</a></li>\n<li><a href=\"https://leg.wa.gov\"
+        target=\"_blank\">State Legislature</a></li>\n<li><a href=\"https://leg.wa.gov/about-the-legislature/house-of-representatives/\"
+        target=\"_blank\">State House of Representatives</a></li>\n<li><a href=\"https://leg.wa.gov/about-the-legislature/senate/\"
+        target=\"_blank\">State Senate</a></li>\n<li><a href=\"https://app.leg.wa.gov/districtfinder/\"
+        target=\"_blank\">Find your lawmakers</a></li>\n<li><a href=\"https://capitol.wa.gov/\"
+        target=\"_blank\">Visiting the Capitol</a></li>\n<li><a href=\"https://leg.wa.gov/bills-meetings-and-session/bills/\"
+        target=\"_blank\">Bill Information</a></li>\n\t\t<li><a href=\"https://housedemocrats.wa.gov/website-social-media-comment-policy/\">Website
+        and Social Media Comment Policy</a></li>\n\t\t<li><a href=\"https://housedemocrats.wa.gov/website-accessibility-goal/\">Website
+        Accessibility Goal</a></li>\n\t</ul>\n\t\n\t</center></div></div><!-- .footer-widget
+        -->\n\t\t\t</div>\n\n\t\t</div>\n\n\t</div><!-- #wrapper-footer-full -->\n\n\n<div
+        class=\"wrapper\" id=\"wrapper-footer\">\n\n\t<div class=\"container\">\n\n\t\t<div
+        class=\"row\">\n\n\t\t\t<div class=\"col-md-8\">\n\n\t\t\t\t<footer class=\"site-footer\"
+        id=\"colophon\">\n\n\t\t\t\t\t<div class=\"site-info\">\n\n\t\t\t\t\t\t\n\t\t
+        \       <p>\n          <b>Washington State House Democrats</b><br /><br />\n\n
+        \         The information on these pages was created by House staff for legislative
+        purposes and is a historical record of legislative events and activities.
+        None of this material is intended to either directly or indirectly assist
+        any campaign for office or ballot proposition. RCW 42.52.180 prohibits the
+        use of public resources for campaign purposes.\n        </p>\n\t\t\t\t\t</div><!--
+        .site-info -->\n\n\t\t\t\t</footer><!-- #colophon -->\n\n\t\t\t</div><!--col
+        end -->\n\n\t\t</div><!-- row end -->\n\n\t</div><!-- container end -->\n\n</div><!--
+        wrapper end -->\n\n</div><!-- #page we need this extra closing tag here -->\n\n<script
+        type=\"speculationrules\">\n{\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_matches\":[\"/wp-*.php\",\"/wp-admin/*\",\"/tmp/*\",\"/wp-content/*\",\"/wp-content/plugins/*\",\"/wp-content/themes/hdcbootstrap/*\",\"/wp-content/themes/understrap/*\",\"/*\\\\?(.+)\"]}},{\"not\":{\"selector_matches\":\"a[rel~=\\\"nofollow\\\"]\"}},{\"not\":{\"selector_matches\":\".no-prefetch,
+        .no-prefetch a\"}}]},\"eagerness\":\"conservative\"}]}\n</script>\n\t\t\t<script>\n\t\t\t\t//
+        Used by Gallery Custom Links to handle tenacious Lightboxes.\n\t\t\t\t//\n\t\t\t\t//
+        2026/08/15: Until now this walked the DOM on load and set onclick = null on\n\t\t\t\t//
+        the images. That only ever removed handlers assigned as an onclick *property*,\n\t\t\t\t//
+        so every lightbox binding through addEventListener survived it: jQuery ones,\n\t\t\t\t//
+        delegated ones, and WordPress core's own \"Expand on click\" (the Interactivity\n\t\t\t\t//
+        API binds data-wp-on--click on the img, and its showLightbox() calls neither\n\t\t\t\t//
+        preventDefault nor stopPropagation). The lightbox opened and the link was\n\t\t\t\t//
+        followed at the same time, or the lightbox swallowed the click entirely.\n\t\t\t\t//\n\t\t\t\t//
+        One listener on window in the capture phase fixes all of them at once: capture\n\t\t\t\t//
+        runs from the top of the tree down, so we see the click before anything bound\n\t\t\t\t//
+        on the image itself and can stop it from ever getting there. We deliberately
+        do\n\t\t\t\t// NOT preventDefault, which leaves the browser to follow the
+        link on its own, so\n\t\t\t\t// target, ctrl/cmd-click and middle-click all
+        keep behaving natively. Being\n\t\t\t\t// delegated, it also covers galleries
+        added to the page after load (AJAX,\n\t\t\t\t// infinite scroll), which the
+        old load-time pass never saw.\n\t\t\t\twindow.addEventListener('click', function
+        (ev) {\n\t\t\t\t\tif (!ev.target || !ev.target.closest) {\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif
+        (!ev.target.closest('a.no-lightbox, a.set-target')) {\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tev.stopPropagation();\n\t\t\t\t\tif
+        (ev.stopImmediatePropagation) {\n\t\t\t\t\t\tev.stopImmediatePropagation();\n\t\t\t\t\t}\n\t\t\t\t},
+        true);\n\t\t\t</script>\n\t\t<!-- Instagram Feed JS -->\r\n<script type=\"text/javascript\">\r\nvar
+        sbiajaxurl = \"https://housedemocrats.wa.gov/wp-admin/admin-ajax.php\";\r\n</script>\r\n<script
+        id=\"child-understrap-scripts-js\" src=\"https://housedemocrats.wa.gov/wp-content/themes/hdcbootstrap/js/child-theme.min.js?ver=0.5.2\"></script>\n<script
+        id=\"wp-emoji-settings\" type=\"application/json\">\n{\"baseUrl\":\"https://s.w.org/images/core/emoji/17.0.2/72x72/\",\"ext\":\".png\",\"svgUrl\":\"https://s.w.org/images/core/emoji/17.0.2/svg/\",\"svgExt\":\".svg\",\"source\":{\"concatemoji\":\"https://housedemocrats.wa.gov/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5\"}}\n</script>\n<script
+        type=\"module\">\n/*! This file is auto-generated */\nvar e=\"script#wp-emoji-settings\",t=document.querySelector(e);if(!(t
+        instanceof HTMLScriptElement))throw new Error(\"Element missing: \"+e);const
+        r=JSON.parse(t.text),s=(window._wpemojiSettings=r,\"wpEmojiSettingsSupports\"),o=[\"flag\",\"emoji\"];function
+        i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function
+        c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new
+        Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const
+        r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return
+        t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var
+        n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function
+        u(e,t,n,r){switch(t){case\"flag\":return n(e,\"\\ud83c\\udff3\\ufe0f\\u200d\\u26a7\\ufe0f\",\"\\ud83c\\udff3\\ufe0f\\u200b\\u26a7\\ufe0f\")?!1:!n(e,\"\\ud83c\\udde8\\ud83c\\uddf6\",\"\\ud83c\\udde8\\u200b\\ud83c\\uddf6\")&&!n(e,\"\\ud83c\\udff4\\udb40\\udc67\\udb40\\udc62\\udb40\\udc65\\udb40\\udc6e\\udb40\\udc67\\udb40\\udc7f\",\"\\ud83c\\udff4\\u200b\\udb40\\udc67\\u200b\\udb40\\udc62\\u200b\\udb40\\udc65\\u200b\\udb40\\udc6e\\u200b\\udb40\\udc67\\u200b\\udb40\\udc7f\");case\"emoji\":return!r(e,\"\\ud83e\\u1fac8\")}return!1}function
+        f(e,t,n,r){let a;const s=(a=\"undefined\"!=typeof WorkerGlobalScope&&self
+        instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement(\"canvas\")).getContext(\"2d\",{willReadFrequently:!0}),o=(s.textBaseline=\"top\",s.font=\"600
+        32px Arial\",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var
+        t=document.createElement(\"script\");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new
+        Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if(\"object\"==typeof
+        e&&\"number\"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&\"object\"==typeof
+        e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if(\"undefined\"!=typeof
+        Worker&&\"undefined\"!=typeof OffscreenCanvas&&\"undefined\"!=typeof URL&&URL.createObjectURL&&\"undefined\"!=typeof
+        Blob)try{var e=\"postMessage(\"+f.toString()+\"(\"+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(\",\")+\"));\",r=new
+        Blob([e],{type:\"text/javascript\"});const a=new Worker(URL.createObjectURL(r),{name:\"wpTestEmojiSupports\"});return
+        void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const
+        n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],\"flag\"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var
+        t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});\n//#
+        sourceURL=https://housedemocrats.wa.gov/wp-includes/js/wp-emoji-loader.min.js\n</script>\n
+        \   <script type=\"text/javascript\">\r\n        jQuery(document).ready(function
+        ($) {\r\n\r\n            for (let i = 0; i < document.forms.length; ++i) {\r\n
+        \               let form = document.forms[i];\r\n\t\t\t\tif ($(form).attr(\"method\")
+        != \"get\") { $(form).append('<input type=\"hidden\" name=\"zbxiSVtWgPjf\"
+        value=\"bl1o3W\" />'); }\nif ($(form).attr(\"method\") != \"get\") { $(form).append('<input
+        type=\"hidden\" name=\"oJSeDqvaMy\" value=\"LPj9viRwCgANfEX7\" />'); }\nif
+        ($(form).attr(\"method\") != \"get\") { $(form).append('<input type=\"hidden\"
+        name=\"mIHWhXLNBYlb_n\" value=\"MfbcFqWoTCr473\" />'); }\n            }\r\n\r\n
+        \           $(document).on('submit', 'form', function () {\r\n\t\t\t\tif ($(this).attr(\"method\")
+        != \"get\") { $(this).append('<input type=\"hidden\" name=\"zbxiSVtWgPjf\"
+        value=\"bl1o3W\" />'); }\nif ($(this).attr(\"method\") != \"get\") { $(this).append('<input
+        type=\"hidden\" name=\"oJSeDqvaMy\" value=\"LPj9viRwCgANfEX7\" />'); }\nif
+        ($(this).attr(\"method\") != \"get\") { $(this).append('<input type=\"hidden\"
+        name=\"mIHWhXLNBYlb_n\" value=\"MfbcFqWoTCr473\" />'); }\n                return
+        true;\r\n            });\r\n\r\n            jQuery.ajaxSetup({\r\n                beforeSend:
+        function (e, data) {\r\n\r\n                    if (data.type !== 'POST')
+        return;\r\n\r\n                    if (typeof data.data === 'object' && data.data
+        !== null) {\r\n\t\t\t\t\t\tdata.data.append(\"zbxiSVtWgPjf\", \"bl1o3W\");\ndata.data.append(\"oJSeDqvaMy\",
+        \"LPj9viRwCgANfEX7\");\ndata.data.append(\"mIHWhXLNBYlb_n\", \"MfbcFqWoTCr473\");\n
+        \                   }\r\n                    else {\r\n                        data.data
+        = data.data + '&zbxiSVtWgPjf=bl1o3W&oJSeDqvaMy=LPj9viRwCgANfEX7&mIHWhXLNBYlb_n=MfbcFqWoTCr473';\r\n
+        \                   }\r\n                }\r\n            });\r\n\r\n        });\r\n
+        \   </script>\r\n\t\n<!-- Gallery Custom Links: 1 images scanned, 0 linked
+        (HtmlDomParser). -->\n</body>\n\n</html>\n\n\n<!-- Dynamic page generated
+        in 0.203 seconds. -->\n<!-- Cached page generated by WP-Super-Cache on 2026-11-30
+        17:11:35 -->\n\n<!-- super cache -->"
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '54188'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 01 Dec 2026 01:11:35 GMT
+      link:
+      - <https://housedemocrats.wa.gov/wp-json/>; rel="https://api.w.org/", <https://housedemocrats.wa.gov/wp-json/wp/v2/posts/13756>;
+        rel="alternate"; title="JSON"; type="application/json", <https://housedemocrats.wa.gov/?p=13756>;
+        rel=shortlink
+      server:
+      - nginx
+      vary:
+      - Accept-Encoding,Cookie
+    status:
+      code: 200
+      message: OK
+version: 1

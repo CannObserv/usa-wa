@@ -1,0 +1,1066 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,length&collapse=urlkey&url=leg.wa.gov/Senate/Committees/WM/&matchType=prefix&limit=500
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","length"],
+
+        ["20050404045752","http://www1.leg.wa.gov:80/Senate/Committees/WM/","200","5403"],
+
+        ["20060222161122","http://www1.leg.wa.gov:80/Senate/Committees/WM%20%20","200","2309"],
+
+        ["20240612135736","http://www.leg.wa.gov/Senate/Committees/WM.%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93","301","359"],
+
+        ["20210414183744","http://www1.leg.wa.gov/senate/committees/wm.html","301","504"],
+
+        ["20240623121031","http://www.leg.wa.gov/Senate/Committees/WM/%20","404","852"],
+
+        ["20220303074346","http://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0","404","889"],
+
+        ["20240221175330","http://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0360%E2%80%90786%E2%80%907715%C2%A0","404","937"],
+
+        ["20240326042010","https://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0360%E2%80%90786%E2%80%907715%C2%A0%C2%A0","404","533"],
+
+        ["20240405225431","https://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0360%E2%80%90786%E2%80%907715%C2%A0%C2%A0Senate%C2%A0Transportation%C2%A0Committee%C2%A0","404","545"],
+
+        ["20250218044318","http://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0360%E2%80%90786%E2%80%907715%C2%A0%C2%A0Senate%C2%A0Transportation%C2%A0Committee%C2%A0http://www1.leg.wa.gov/Senate/Committees/TRAN/%C2%A0","302","714"],
+
+        ["20250218205251","https://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0360%E2%80%90786%E2%80%907715%C2%A0%C2%A0Senate%C2%A0Transportation%C2%A0Committee%C2%A0http://www1.leg.wa.gov/Senate/Committees/TRAN/%C2%A0360%E2%80%90786%E2%80%907300%C2%A0","404","839"],
+
+        ["20250218044654","https://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0360%E2%80%90786%E2%80%907715%C2%A0%C2%A0Senate%C2%A0Transportation%C2%A0Committee%C2%A0http://www1.leg.wa.gov/Senate/Committees/TRAN/%C2%A0360%E2%80%90786%E2%80%907300%C2%A0%C2%A0","404","837"],
+
+        ["20250218204232","https://www1.leg.wa.gov/Senate/Committees/WM/%C2%A0360%E2%80%90786%E2%80%907715%C2%A0%C2%A0Senate%C2%A0Transportation%C2%A0Committee%C2%A0http://www1.leg.wa.gov/Senate/Committees/TRAN/%C2%A0360%E2%80%90786%E2%80%907300%C2%A0%C2%A0House%C2%A0Ways%C2%A0and%C2%A0Means%C2%A0Committee%C2%A0","404","860"],
+
+        ["20230805163921","http://www1.leg.wa.gov/Senate/Committees/WM/%E2%80%94%E2%80%94%E2%80%94","301","363"],
+
+        ["20240429142354","http://www.leg.wa.gov/Senate/Committees/WM/.%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93%E2%80%93","301","369"],
+
+        ["20240910081551","http://www1.leg.wa.gov/Senate/Committees/WM/51","301","364"],
+
+        ["20240910082650","http://www1.leg.wa.gov/Senate/Committees/WM/51%20%20%20Based%20on%20typical%20awards%20from%20the%20State%20Need%20Grant%20and%20Pell%20grant,%20and%20federal%20tax%20benefits%20for%20a%20family%20of%20four%20for%20","404","1085"],
+
+        ["20241117004344","http://leg.wa.gov/Senate/Committees/WM/51%20%20%20Based%20on%20typical%20awards%20from%20the%20State%20Need%20Grant%20and%20Pell%20grant,%20and%20federal%20tax%20benefits%20for%20a%20family%20of%20four%20for%20academic%20years%202008-09%20and%202009-10.%20Authors%E2%80%99%20calculations%20from%20HECB%20data;%20U.S.%20Department%20of%20Education,","301","835"],
+
+        ["20240910074254","http://www1.leg.wa.gov/Senate/Committees/WM/51%20%20%20Based%20on%20typical%20awards%20from%20the%20State%20Need%20Grant%20and%20Pell%20grant,%20and%20federal%20tax%20benefits%20for%20a%20family%20of%20four%20for%20academic%20years%202008-09%20and%202009-10.%20Authors%E2%80%99%20calculations%20from%20HECB%20data;%20U.S.%20Department%20of%20Education,%20","301","644"],
+
+        ["20240910114108","http://leg.wa.gov/Senate/Committees/WM/51%20%20%20Based%20on%20typical%20awards%20from%20the%20State%20Need%20Grant%20and%20Pell%20grant,%20and%20federal%20tax%20benefits%20for%20a%20family%20of%20four%20for%20academic%20years%202008-09%20and%202009-10.%20Authors%E2%80%99%20calculations%20from%20HECB%20data;%20U.S.%20Department%20of%20Education,%20%E2%80%9CDistribution%20of%20Federal%20Pell%20Grant%20Recipients%20by%20Family%20Income%20and%20Grant%20Level,%20Award%20Year%202007-08,%E2%80%9D","301","982"],
+
+        ["20240910105515","http://www1.leg.wa.gov/Senate/Committees/WM/51%20%20%20Based%20on%20typical%20awards%20from%20the%20State%20Need%20Grant%20and%20Pell%20grant,%20and%20federal%20tax%20benefits%20for%20a%20family%20of%20four%20for%20academic%20years%202008-09%20and%202009-10.%20Authors%E2%80%99%20calculations%20from%20HECB%20data;%20U.S.%20Department%20of%20Education,%20%E2%80%9CDistribution%20of%20Federal%20Pell%20Grant%20Recipients%20by%20Family%20Income%20and%20Grant%20Level,%20Award%20Year%202007-08,%E2%80%9D%20","301","775"],
+
+        ["20240719150012","http://www.leg.wa.gov/Senate/Committees/WM/9","301","351"],
+
+        ["20240719121918","http://www.leg.wa.gov/Senate/Committees/WM/9%20%20The%20Institute%20on%20Taxation%20and%20Economic%20Policy,%20Who%20Pays","301","431"],
+
+        ["20240720231920","http://www.leg.wa.gov/Senate/Committees/WM/9%20%20The%20Institute%20on%20Taxation%20and%20Economic%20Policy,%20Who%20Pays?%20A%20Distributional%20Analysis%20of%20the%20Tax%20Systems%20in%20All%2050%20States,%202002,%20","301","511"],
+
+        ["20240719155911","http://www.leg.wa.gov/Senate/Committees/WM/9%20%20The%20Institute%20on%20Taxation%20and%20Economic%20Policy,%20Who%20Pays?%20A%20Distributional%20Analysis%20of%20the%20Tax%20Systems%20in%20All%2050%20States,%202002,%20January,%202003,","301","553"],
+
+        ["20150104035425","http://leg.wa.gov/Senate/Committees/WM/_vti_bin/spsdisco.aspx","200","1248"],
+
+        ["20090218140240","http://leg.wa.gov:80/senate/committees/wm/agendas/","200","8030"],
+
+        ["20210410235222","http://www.leg.wa.gov/senate/committees/wm/agendas.","404","896"],
+
+        ["20051117172829","http://www1.leg.wa.gov:80/Senate/Committees/WM/Agendas.htm","200","3889"],
+
+        ["20081205043403","http://www1.leg.wa.gov/Senate/Committees/WM/archived+reports+and+publications.htm","200","2535"],
+
+        ["20090430073639","http://www.leg.wa.gov:80/Senate/Committees/WM/archivedreports.htm","200","4865"],
+
+        ["20051025155206","http://www1.leg.wa.gov:80/Senate/Committees/WM/BudgetInformation/","200","4018"],
+
+        ["20070830025228","http://leg.wa.gov:80/senate/committees/wm/budgetinformation/budget%20proposals.htm","200","4173"],
+
+        ["20090521185706","http://leg.wa.gov/senate/committees/wm/budgetinformation/budget+proposals.htm","200","4447"],
+
+        ["20090929231608","http://www.leg.wa.gov/Senate/Committees/WM/budgetinformation/Pages/budget%20proposals.aspx","404","760"],
+
+        ["20060813165900","http://www1.leg.wa.gov:80/senate/committees/wm/committee%20staff.htm","200","6707"],
+
+        ["20051025155438","http://www1.leg.wa.gov:80/Senate/Committees/WM/committee+staff.htm","200","5260"],
+
+        ["20090803232230","http://www1.leg.wa.gov/senate/committees/wm/default.htm","200","6074"],
+
+        ["20220308221641","http://leg.wa.gov/Senate/Committees/WM/Documen","301","478"],
+
+        ["20220416010345","http://leg.wa.gov/Senate/Committees/WM/Documents/","301","411"],
+
+        ["20241102051701","https://leg.wa.gov/Senate/Committees/WM/Documents/%20Citizen%27s%20guides/2022%20Guide%20to%20Washington%20State%27s%20Tax%20Structure.pdf.","404","1544"],
+
+        ["20170207023148","http://leg.wa.gov/Senate/Committees/WM/Documents/(1)%20Medicaid%20Overview%20Briefing%20for%20Ways%20and%20Means%20(02042015)_FINAL.pdf","200","231944"],
+
+        ["20140929040751","http://www.leg.wa.gov/Senate/Committees/WM/Documents/01%2016%202013%20The%20Ways%20and%20Means.pdf","200","983977"],
+
+        ["20140928232312","http://www.leg.wa.gov/Senate/Committees/WM/Documents/01%2024%202013%20Medicaid%20Overview%20Briefing_v4.pdf","200","525221"],
+
+        ["20170207024435","http://leg.wa.gov/Senate/Committees/WM/Documents/01-10-14%20AGENDA%20Advanced%20Tuition%20Advisory%20Committee%20Agenda%20-%20detailed%20(2)%20(2).pdf","200","38126"],
+
+        ["20161229082835","http://www.leg.wa.gov/Senate/Committees/WM/Documents/01-10-14%20Operating%20Procedures-Rules%20(2)%20(2).pdf","301","559"],
+
+        ["20170125170453","http://www.leg.wa.gov/Senate/Committees/WM/Documents/01-10-14%20Staff%20Differential%20Tuition%20Options_1%201%2014%20(2)%20(2).pdf","301","577"],
+
+        ["20170212103431","http://leg.wa.gov/Senate/Committees/WM/Documents/04%2014%202014%20Joint%20Select%20Committee%20on%20Article%20IX%20Agenda.pdf","200","13037"],
+
+        ["20170206220114","http://leg.wa.gov/Senate/Committees/WM/Documents/06%2028%202012%20Andvanced%20Tuition%20Advisory%20Committee%20Agenda.pdf","200","38374"],
+
+        ["20140903180114","http://www.leg.wa.gov/Senate/Committees/WM/Documents/06-28-12%20Preliminary_Results-Actuarial_Valuation%20OSA.pdf","200","3065735"],
+
+        ["20140903191604","http://www.leg.wa.gov/Senate/Committees/WM/Documents/06-28-2012%20PFC%20Agenda.pdf","200","6044"],
+
+        ["20140903194203","http://www.leg.wa.gov/Senate/Committees/WM/Documents/07-25-2012%20PFC%20Agenda.pdf","200","8331"],
+
+        ["20170222091226","http://leg.wa.gov/Senate/Committees/WM/Documents/08%2003%202012%20Joint%20Task%20Force%20on%20Education%20Funding%20Agenda.pdf","200","12266"],
+
+        ["20170222091245","http://leg.wa.gov/Senate/Committees/WM/Documents/08%2028%202012%20Joint%20Task%20Force%20on%20Education%20Funding%20Agenda.pdf","200","13688"],
+
+        ["20170206230002","http://leg.wa.gov/Senate/Committees/WM/Documents/09%2012%202012%20Joint%20Select%20Committee%20on%20Article%20IX%20Agenda.pdf","200","11055"],
+
+        ["20170222091254","http://leg.wa.gov/Senate/Committees/WM/Documents/09%2019%202012%20Joint%20Task%20Force%20on%20Education%20Funding%20Agenda.pdf","200","12953"],
+
+        ["20240615025534","http://leg.wa.gov/Senate/Committees/WM/Documents/0Mental%20and%20Physical%20Health%20Work%20Session_","301","498"],
+
+        ["20160827045049","http://leg.wa.gov/Senate/Committees/WM/Documents/0Mental%20and%20Physical%20Health%20Work%20Session_Fina.pdf","200","625718"],
+
+        ["20170212111602","http://leg.wa.gov/Senate/Committees/WM/Documents/1%20%20Overview%20of%20TANF%20WCCC%20and%20Other%20Public%20Assistance%20(Boggs)%20-%20Feb%2010%202015%20-Final%20-3.pdf","200","389161"],
+
+        ["20170211063640","http://leg.wa.gov/Senate/Committees/WM/Documents/1%20K-12BudgetOverview_WM(012213).pdf","200","896179"],
+
+        ["20140929041000","http://www.leg.wa.gov/Senate/Committees/WM/Documents/1%20Operating%20Budget%20-%20Session%20Preview%20(Nov%202013)%20(2).pdf","200","310176"],
+
+        ["20170221025533","http://leg.wa.gov/Senate/Committees/WM/Documents/1-10-14%20GET2_1%207_14%20(2)%20(2).pdf","200","128176"],
+
+        ["20170206220118","http://leg.wa.gov/Senate/Committees/WM/Documents/10%2002%202012%20Andvanced%20Tuition%20Advisory%20Committee%20Agenda.pdf","200","37191"],
+
+        ["20170221111037","http://leg.wa.gov/Senate/Committees/WM/Documents/10-1-09BudgetReductionConsiderations.pdf","200","101282"],
+
+        ["20170131215510","http://leg.wa.gov/Senate/Committees/WM/Documents/10-1-09BudgetUpdateBM.pdf","200","108158"],
+
+        ["20170222094524","http://leg.wa.gov/Senate/Committees/WM/Documents/11%2005%202013%20Andvanced%20Tuition%20Advisory%20Committee%20Agenda%20-%20detailed.pdf","200","37456"],
+
+        ["20170221213258","http://leg.wa.gov/Senate/Committees/WM/Documents/1166%20AMS%20-%20Bond%20Bill%20-S-2965%201.pdf","200","14204"],
+
+        ["20170125162944","http://www.leg.wa.gov/Senate/Committees/WM/Documents/13-15CapBudBillAsPassedCommittee.pdf","301","529"],
+
+        ["20170202094758","http://leg.wa.gov/Senate/Committees/WM/Documents/13-15CapBudProjList%20-%20REVISED.pdf","200","249575"],
+
+        ["20170211063706","http://leg.wa.gov/Senate/Committees/WM/Documents/1517CapitalOverviewAndProjectList.pdf","200","1003935"],
+
+        ["20150413001930","http://leg.wa.gov:80/Senate/Committees/WM/Documents/1517OperBudgetBillPASSEDSen.pdf","200","2003014"],
+
+        ["20150413011842","http://leg.wa.gov:80/Senate/Committees/WM/Documents/1517OperBudgetSummaryDocPASSEDSen.pdf","200","382674"],
+
+        ["20150418064456","http://leg.wa.gov:80/Senate/Committees/WM/Documents/1517SenateChairAgencyDetail.pdf","200","818544"],
+
+        ["20170220164230","http://leg.wa.gov/Senate/Committees/WM/Documents/1576%20AMD%20-%20S-2662%201.pdf","200","31090"],
+
+        ["20170202054813","http://leg.wa.gov/Senate/Committees/WM/Documents/1940%20AMD%20-%20S-2664%201.pdf","200","47379"],
+
+        ["20170203115351","http://leg.wa.gov/Senate/Committees/WM/Documents/1990%20SCS%20Interim%20Committee%20Reports.pdf","200","5733450"],
+
+        ["20140929040940","http://www.leg.wa.gov/Senate/Committees/WM/Documents/1a%20Compensation%20Work%20Session%20January%2028%20.pdf","200","415461"],
+
+        ["20170211055145","http://leg.wa.gov/Senate/Committees/WM/Documents/1a%20DDD%20LTC%20work%20session.pdf","200","388032"],
+
+        ["20170221202223","http://leg.wa.gov/Senate/Committees/WM/Documents/1a%20TANF%20Box%20Overview%202013%20Final.pdf","200","621354"],
+
+        ["20170203162120","http://leg.wa.gov/Senate/Committees/WM/Documents/1ALTSA%20%20DDA%20Work%20Session-%20February%202015-Final.pdf","200","967249"],
+
+        ["20170222021218","http://leg.wa.gov/Senate/Committees/WM/Documents/1Capital%20Operating%20worksession%2012Feb15.pdf","200","216294"],
+
+        ["20170216181102","http://leg.wa.gov/Senate/Committees/WM/Documents/1CommitteeAssignment.pdf","200","331988"],
+
+        ["20220224230144","http://www.leg.wa.gov/Senate/Committees/WM/Documents/1CommitteeAssignment.pdf12","301","368"],
+
+        ["20140903185224","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2%20SIB%20TW%20PFC%202013.pdf","200","925865"],
+
+        ["20140903190922","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2006%20motion%20PFC.pdf","200","780915"],
+
+        ["20140903190104","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2008%20motion%20PFC.pdf","200","712092"],
+
+        ["20100307165256","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2010%20Highlight%20Passed%20Senate%20Final%20Combined.pdf","200","233665"],
+
+        ["20140929041004","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2011.pdf","200","500111"],
+
+        ["20140929003111","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2011InterimProjects.pdf","200","197653"],
+
+        ["20170201071613","http://leg.wa.gov/Senate/Committees/WM/Documents/2012%20Enacted%20Budget.pdf","200","1117516"],
+
+        ["20140903193111","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2012%20minutes%20and%20angenda%20PFC.pdf","200","11826"],
+
+        ["20140903174246","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2012%20rate%20adoption%20motion%20and%20Murray%20letter.pdf","200","307021"],
+
+        ["20170125164543","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2013%20briefing%20book%2001%2021%202013.pdf","301","549"],
+
+        ["20130606114126","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2013%20CGTB.pdf","200","779502"],
+
+        ["20220120153228","http://leg.wa.gov/Senate/Committees/WM/Documents/2013%20CGTB.pdf30","301","491"],
+
+        ["20170203131340","http://leg.wa.gov/Senate/Committees/WM/Documents/2014%20Gov%20Summary%20Senate%20Ways%20and%20Means.pdf","200","333029"],
+
+        ["20140412061931","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2014%20K12%20Citizens%20Guide.pdf","200","1316798"],
+
+        ["20240726210538","http://leg.wa.gov/Senate/Committees/WM/Documents/2014%20K12%20Citizens%20Guide.pdf.142","301","612"],
+
+        ["20240726200727","http://leg.wa.gov/Senate/Committees/WM/Documents/2014%20K12%20Citizens%20Guide.pdf.142.WASH","301","620"],
+
+        ["20170203114722","http://leg.wa.gov/Senate/Committees/WM/Documents/2014%20Senate%20Chair%20Supp%20Highlights.pdf","200","465776"],
+
+        ["20170222084519","http://leg.wa.gov/Senate/Committees/WM/Documents/2014%20Supp%20Highlights%20-%20As%20Passed%20Senate%20(combined).pdf","200","508908"],
+
+        ["20140919165947","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2014%20Supplemental%20Budget%20Conference%20Proposal%20Overview.pdf","200","445192"],
+
+        ["20240802072709","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2014K12CitizensGuide.pdf","301","378"],
+
+        ["20170202094803","http://leg.wa.gov/Senate/Committees/WM/Documents/2014SenateChairRecSumAgencyDetail.pdf","200","492375"],
+
+        ["20170131193658","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2014SuppCapBudOverviewAndProjList.pdf","301","533"],
+
+        ["20170212023152","http://leg.wa.gov/Senate/Committees/WM/Documents/2015%20Operating%20Budget%20Briefing%20Book.pdf","200","2235176"],
+
+        ["20150320093605","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2015CGTB.pdf","301","515"],
+
+        ["20250819121229","http://leg.wa.gov/Senate/Committees/WM/Documents/2018%20PSSBs%20AMDs%20Draft%20Bills/S-5994.2.pdf","302","440"],
+
+        ["20221220190117","http://leg.wa.gov/Senate/Committees/WM/Documents/2136%20AMS%20-%20S-","301","476"],
+
+        ["20170210213941","http://leg.wa.gov/Senate/Committees/WM/Documents/2136%20AMS%20-%20S-3153%201.pdf","200","237813"],
+
+        ["20221220190205","http://leg.wa.gov/Senate/Committees/WM/Documents/2136%20AMS%20-%20S-3153%201.pdf.117","301","489"],
+
+        ["20161221234552","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2261%202776%20overview.pptx","301","533"],
+
+        ["20170211063820","http://leg.wa.gov/Senate/Committees/WM/Documents/2572%20WM%20Striker%20-S-5045%202.pdf","200","74367"],
+
+        ["20100415194237","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2836%20STRIKE%20S-5586%202%20(2).pdf","200","774209"],
+
+        ["20140929011916","http://www.leg.wa.gov/Senate/Committees/WM/Documents/2a%20ABD%20and%20HEN%202012%20Final.pdf","200","650779"],
+
+        ["20170222021250","http://leg.wa.gov/Senate/Committees/WM/Documents/2ESSB%205034%20Striker%20RecSum%2027June2013.pdf","200","1157902"],
+
+        ["20170222041850","http://leg.wa.gov/Senate/Committees/WM/Documents/2JTFEF%20K-12%20Funding%20Overview%20Final%208-24.pdf","200","550772"],
+
+        ["20170125162947","http://www.leg.wa.gov/Senate/Committees/WM/Documents/3(082212)DemographicsCostDrivers.pdf","301","534"],
+
+        ["20250924202058","http://www.leg.wa.gov/Senate/Committees/WM/Documents/3(082212)DemographicsCostDrivers.pdf?ref=dev.cascadepbs.org","302","723"],
+
+        ["20170217204830","http://leg.wa.gov/Senate/Committees/WM/Documents/4(082812)50StateComparison.pdf","200","104146"],
+
+        ["20170211063828","http://leg.wa.gov/Senate/Committees/WM/Documents/5%20jtfef%20august%202012%20draft.pdf","200","1523371"],
+
+        ["20170212093300","http://leg.wa.gov/Senate/Committees/WM/Documents/5034%202nd%20Engrossed%20Striking%20AMD%20-%20S-3053%203.pdf","200","2152950"],
+
+        ["20161229083512","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5034%20PSSB%20As%20amended%20in%20committee%20-%20S-2445%203.pdf","301","565"],
+
+        ["20161221202306","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5034-S%20E2.pdf","301","522"],
+
+        ["20161221141325","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5035%20PSSB%20-%20S-2516%203.pdf","301","541"],
+
+        ["20161221141332","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5036%20PSSB%20-%20S-2517%201.pdf","301","539"],
+
+        ["20170215071605","http://leg.wa.gov/Senate/Committees/WM/Documents/5041%20PSSB.pdf","200","123202"],
+
+        ["20170220174508","http://leg.wa.gov/Senate/Committees/WM/Documents/5042%20PSSB%20-%20S-2697%202.pdf","200","31976"],
+
+        ["20170202072658","http://leg.wa.gov/Senate/Committees/WM/Documents/5052%20P2SSB%20-%20S-1522%201.pdf","200","317235"],
+
+        ["20170215071613","http://leg.wa.gov/Senate/Committees/WM/Documents/5072%20PSSB.pdf","200","14956"],
+
+        ["20150418064501","http://leg.wa.gov:80/Senate/Committees/WM/Documents/5077%20-As%20Passed%20Committee-%20S-2855%203.pdf","200","1977512"],
+
+        ["20150413011847","http://leg.wa.gov:80/Senate/Committees/WM/Documents/5077%20PSSB%20-%20SenChair-%20S-2855%202.pdf","200","2003170"],
+
+        ["20170220174512","http://leg.wa.gov/Senate/Committees/WM/Documents/5152%20PSSB%20-%20S-3173%201.pdf","200","103858"],
+
+        ["20170202085129","http://leg.wa.gov/Senate/Committees/WM/Documents/5195%20PSSB%20%20-%20S-1622%201.pdf","200","26925"],
+
+        ["20170220174521","http://leg.wa.gov/Senate/Committees/WM/Documents/5197%20AMS%20WM%20GREL%20240.pdf","200","83378"],
+
+        ["20170202072726","http://leg.wa.gov/Senate/Committees/WM/Documents/5237%20P2SSB%20-%20S-1589%202.pdf","200","47055"],
+
+        ["20170131021745","http://leg.wa.gov/Senate/Committees/WM/Documents/5237%20P2SSB.pdf","200","47363"],
+
+        ["20170220174605","http://leg.wa.gov/Senate/Committees/WM/Documents/5275%20PSSB%20-%20S-1032%201.pdf","200","132711"],
+
+        ["20170215071617","http://leg.wa.gov/Senate/Committees/WM/Documents/5283%20PSSB.pdf","200","14151"],
+
+        ["20170215071623","http://leg.wa.gov/Senate/Committees/WM/Documents/5287%20PSSB.pdf","200","164559"],
+
+        ["20170202164354","http://leg.wa.gov/Senate/Committees/WM/Documents/5329%20P2SSB%20Litzow%20S-1619%201.pdf","200","94698"],
+
+        ["20161222013021","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5367%20P2SSB-%20S-2532%204.pdf","301","540"],
+
+        ["20161221202319","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5442%20PSSB.pdf","301","523"],
+
+        ["20170220174624","http://leg.wa.gov/Senate/Committees/WM/Documents/5445%20AMS%20WM%20GREL%20239.pdf","200","89120"],
+
+        ["20170215071633","http://leg.wa.gov/Senate/Committees/WM/Documents/5445%20PSSB.pdf","200","361511"],
+
+        ["20170221213305","http://leg.wa.gov/Senate/Committees/WM/Documents/5445-PS%20Bright%20Green%20WM%20SIMS%20109.pdf","200","83024"],
+
+        ["20170220195905","http://leg.wa.gov/Senate/Committees/WM/Documents/5445-PS%20Gray%20WM%20SIMS%20108.pdf","200","81117"],
+
+        ["20170125163251","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5445-PS%20Salmon%20WM%20SIMS%20107.pdf","301","545"],
+
+        ["20170202065820","http://leg.wa.gov/Senate/Committees/WM/Documents/5449%20PSSB%20-%20S-2683%201.pdf","200","218635"],
+
+        ["20170202065835","http://leg.wa.gov/Senate/Committees/WM/Documents/5463%20PSSB%20-%20S-1537%201.pdf","200","107435"],
+
+        ["20170203093135","http://leg.wa.gov/Senate/Committees/WM/Documents/5519%20P2SSB%20.pdf","200","218823"],
+
+        ["20170202065852","http://leg.wa.gov/Senate/Committees/WM/Documents/5551%20PSSB%20-%20S-1825%203.pdf","200","14157"],
+
+        ["20170220174657","http://leg.wa.gov/Senate/Committees/WM/Documents/5575%20PSSB%20-%20S-2108%201.pdf","200","34646"],
+
+        ["20170201111607","http://leg.wa.gov/Senate/Committees/WM/Documents/5624%20P2SSB%20S-1671%201.pdf","200","21789"],
+
+        ["20170220174717","http://leg.wa.gov/Senate/Committees/WM/Documents/5680%20PSSB%20-%20S-1815%201.pdf","200","26411"],
+
+        ["20170202065902","http://leg.wa.gov/Senate/Committees/WM/Documents/5681%20PSSB%20-%20S-1442%202.pdf","200","22179"],
+
+        ["20170220181518","http://leg.wa.gov/Senate/Committees/WM/Documents/5689%20P2SSB%20-%20S-1773%201.pdf","200","60470"],
+
+        ["20170211032247","http://leg.wa.gov/Senate/Committees/WM/Documents/5700%20PSSB%20-%20S-2704%201.pdf","200","58206"],
+
+        ["20170217163253","http://leg.wa.gov/Senate/Committees/WM/Documents/5811%20PSSB%20-S-1724%201.pdf","200","91761"],
+
+        ["20170217044653","http://leg.wa.gov/Senate/Committees/WM/Documents/5813%20PSSB%20S-1799%201.pdf","200","31973"],
+
+        ["20170202065911","http://leg.wa.gov/Senate/Committees/WM/Documents/5827%20PSSB%20-%20S-2757%201.pdf","200","58165"],
+
+        ["20170210075753","http://leg.wa.gov/Senate/Committees/WM/Documents/5831%20PSSB%20S-1745%201.pdf","200","8187"],
+
+        ["20161221202328","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5871%20PSSB.pdf","301","524"],
+
+        ["20161221202359","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5872%20PSSB.pdf","301","525"],
+
+        ["20170211032257","http://leg.wa.gov/Senate/Committees/WM/Documents/5873%20PSSB%20-%20S-2902%203.pdf","200","263787"],
+
+        ["20170220174729","http://leg.wa.gov/Senate/Committees/WM/Documents/5874%20PSSB%20-%20S-2298%204.pdf","200","39814"],
+
+        ["20170202065919","http://leg.wa.gov/Senate/Committees/WM/Documents/5875%20PSSB%20-%20S-5041%203.pdf","200","96720"],
+
+        ["20170202065959","http://leg.wa.gov/Senate/Committees/WM/Documents/5876%20PSSB%20-%20S-2900%201.pdf","200","11172"],
+
+        ["20170220174803","http://leg.wa.gov/Senate/Committees/WM/Documents/5876%20PSSB%20-%20S-2900%202.pdf","200","8622"],
+
+        ["20170202072824","http://leg.wa.gov/Senate/Committees/WM/Documents/5880%20PSSB%20-%20S-4843%201x.pdf","200","99892"],
+
+        ["20161221165338","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5881%20PSSB%20-%20S-5006%202.pdf","301","540"],
+
+        ["20250924182651","http://www.leg.wa.gov/Senate/Committees/WM/Documents/5881%20PSSB%20-%20S-5006%202.pdf?ref=dev.cascadepbs.org","302","718"],
+
+        ["20170220174817","http://leg.wa.gov/Senate/Committees/WM/Documents/5881%20PSSB%20-%20S-5006%203.pdf","200","23635"],
+
+        ["20170212095134","http://leg.wa.gov/Senate/Committees/WM/Documents/6%20Year%20Outlook/6%20YearGF-SOutlook%20Feb%2016%20Update.pdf","200","8167"],
+
+        ["20170222040746","http://leg.wa.gov/Senate/Committees/WM/Documents/6%20Year%20Outlook/6YearGF-SOutlookApril11Update.pdf","200","9864"],
+
+        ["20170212083913","http://leg.wa.gov/Senate/Committees/WM/Documents/6%20Year%20Outlook/June%202008%20Six%20Year%20Outlook.pdf","200","14500"],
+
+        ["20170203124859","http://leg.wa.gov/Senate/Committees/WM/Documents/6%20Year%20Outlook/SenateSixYearOutlookJan%2030.pdf","200","12701"],
+
+        ["20170222034153","http://leg.wa.gov/Senate/Committees/WM/Documents/6%20Year%20Outlook/September2008SixYearOutlook.pdf","200","11436"],
+
+        ["20170203014517","http://leg.wa.gov/Senate/Committees/WM/Documents/6002%20Amendments%2026Feb2014%20FINAL.pdf","200","5858392"],
+
+        ["20140919165056","http://www.leg.wa.gov/Senate/Committees/WM/Documents/6002%20Conf%20Proposal%20Budget%20Bill%20-%20H-4562%202.pdf","200","2207338"],
+
+        ["20170210114542","http://leg.wa.gov/Senate/Committees/WM/Documents/6002%20PSSB%20-S-4699%202.pdf","200","1801863"],
+
+        ["20150421210848","http://www.leg.wa.gov/Senate/Committees/WM/Documents/6002%20Revised%20PSSB%20-%20S-4699%203.pdf","301","547"],
+
+        ["20161221110313","http://leg.wa.gov/Senate/Committees/WM/Documents/6002-S.E.pdf","200","987588"],
+
+        ["20170202070029","http://leg.wa.gov/Senate/Committees/WM/Documents/6020%20PSSB%20-%20S-4667%203.pdf","200","329581"],
+
+        ["20170128093412","http://leg.wa.gov/Senate/Committees/WM/Documents/6027%20PSSB.pdf","200","33258"],
+
+        ["20170201111703","http://leg.wa.gov/Senate/Committees/WM/Documents/6049%20PSSB%20-S-3389%202.pdf","200","70273"],
+
+        ["20170220174819","http://leg.wa.gov/Senate/Committees/WM/Documents/6050%20PSSB%20-%20S-3233%202.pdf","200","2032461"],
+
+        ["20170212023205","http://leg.wa.gov/Senate/Committees/WM/Documents/6051%20PSSB-ContinuityOfStateGov-S-3301%206.pdf","200","1773822"],
+
+        ["20170202070043","http://leg.wa.gov/Senate/Committees/WM/Documents/6052%20PSSB%20-%20S-3322%203.pdf","200","2098494"],
+
+        ["20151221114802","http://leg.wa.gov/Senate/Committees/WM/Documents/6052%20SSB%20Striking%20Amendment%20-1517OperBudgetBill.pdf","200","2020931"],
+
+        ["20170211150552","http://leg.wa.gov/Senate/Committees/WM/Documents/6052PSSB%20-%20AgencyDetailand10pager.pdf","200","793434"],
+
+        ["20170211032305","http://leg.wa.gov/Senate/Committees/WM/Documents/6057%20PSSB%20-%20S-3306%202.pdf","200","693238"],
+
+        ["20170211032315","http://leg.wa.gov/Senate/Committees/WM/Documents/6059%20PSSB%20-%20S-3316%201.pdf","200","265139"],
+
+        ["20150405055206","http://leg.wa.gov:80/Senate/Committees/WM/Documents/6062%20PSSB%20-%20S-2863%201.pdf","200","71520"],
+
+        ["20170211032326","http://leg.wa.gov/Senate/Committees/WM/Documents/6080%20PSSB%20-%20S-2962%201.pdf","200","40245"],
+
+        ["20170202164414","http://leg.wa.gov/Senate/Committees/WM/Documents/6102%20PSSB%20-%20S-3993%201%20(2).pdf","200","51543"],
+
+        ["20170211032329","http://leg.wa.gov/Senate/Committees/WM/Documents/6103%20PSSB%20-%20S-3117%201.pdf","200","77413"],
+
+        ["20170220174831","http://leg.wa.gov/Senate/Committees/WM/Documents/6130%20PSSB%20-%20S-3274%201.pdf","200","302638"],
+
+        ["20100312173026","http://www.leg.wa.gov/Senate/Committees/WM/Documents/6143%20PSSB%20S-5334%201.pdf","200","847483"],
+
+        ["20170220181523","http://leg.wa.gov/Senate/Committees/WM/Documents/6215%20P2SSB%20-%20S-4467%201.pdf","200","84093"],
+
+        ["20100307165206","http://www.leg.wa.gov/Senate/Committees/WM/Documents/6250%20PSSB%20S-5325%201.pdf","200","199152"],
+
+        ["20170131194114","http://www.leg.wa.gov/Senate/Committees/WM/Documents/6259%20PSSB%20-%20S-3976%202%20(2).pdf","301","549"],
+
+        ["20161229073453","http://www.leg.wa.gov/Senate/Committees/WM/Documents/6483%20PSSB%20-%20S-5001%203.pdf","301","541"],
+
+        ["20170220174847","http://leg.wa.gov/Senate/Committees/WM/Documents/6570%20PSSB%20-%20S-4707%201.pdf","200","74790"],
+
+        ["20170202070054","http://leg.wa.gov/Senate/Committees/WM/Documents/6572%20PSSB%20-%20S-4728%201.pdf","200","32414"],
+
+        ["20100312173055","http://www.leg.wa.gov/Senate/Committees/WM/Documents/6874%20PSSB%20S-5315%201.pdf","200","36791"],
+
+        ["20170203104746","http://leg.wa.gov/Senate/Committees/WM/Documents/6august2012outlook.pdf","200","175820"],
+
+        ["20140903184937","http://www.leg.wa.gov/Senate/Committees/WM/Documents/7-25-12%20Actuarial%20Valuation%20Audit%20Presentation-Cheiron.pdf","200","216374"],
+
+        ["20150918211108","http://leg.wa.gov/Senate/Committees/WM/Documents/7-29-2010%20rate-adoption-motion-signed.pdf","200","374915"],
+
+        ["20170211055214","http://leg.wa.gov/Senate/Committees/WM/Documents/7JT%20on%20Basic%20Ed%20Funding.pdf","200","802132"],
+
+        ["20170203121249","http://leg.wa.gov/Senate/Committees/WM/Documents/8Related%20Groups%20Powerpoint-OPR%20SCS%202.pdf","200","132362"],
+
+        ["20170131215515","http://leg.wa.gov/Senate/Committees/WM/Documents/Actuarial_Update_2013.pdf","200","4811809"],
+
+        ["20170202083152","http://leg.wa.gov/Senate/Committees/WM/Documents/AgencyDetail%20-%20PSSB%206050.pdf","200","765211"],
+
+        ["20170212023212","http://leg.wa.gov/Senate/Committees/WM/Documents/Apple%20Valley%20School%20District%20Portal.pdf","200","123592"],
+
+        ["20170131201052","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Balance%20Sheets/June%2007%20GF-S%20Balance%20Sheet.doc","301","550"],
+
+        ["20170131200955","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Balance%20Sheets/Nov%2007%20GF-S%20Balance%20Sheet.doc","301","551"],
+
+        ["20091215172752","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Balance%20Sheets/Nov2006BalSheet.pdf","200","3278"],
+
+        ["20130727041035","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Briefing%20Book%20-%20Feb%202012.pdf","200","1544361"],
+
+        ["20170220195918","http://leg.wa.gov/Senate/Committees/WM/Documents/Briefing%20Book%20-%20Feb%202013.pdf","200","1547844"],
+
+        ["20240325022011","https://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/2376%20-","404","745"],
+
+        ["20170212095356","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/2376%20-%20Operating/ESHB%202376_website.pdf","200","832318"],
+
+        ["20170212101622","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/2376%20-%20Operating/Highlights_3-28-16_website.pdf","200","230102"],
+
+        ["20170222091259","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/2376%20-%20Operating/RecSum10pager_3-28-16%20(website).pdf","200","579224"],
+
+        ["20160808094045","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/6667%20-%20Operating/PSSB%206667%20Overview%20doc_Final%20%28website%29.pdf","200","219875"],
+
+        ["20160808094755","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/6667%20-%20Operating/PSSB%206667_Final%20%28website%29.pdf","200","762045"],
+
+        ["20160808091720","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/6667%20-%20Operating/RecSumAgencyDetailand10pager_March%202016_Final%20%28website%29.pdf","200","417292"],
+
+        ["20170212110752","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/Capital/2016SuppCap%20Budget%20Overview-Project%20List_final%20(website).pdf","200","113084"],
+
+        ["20170212093348","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/Capital/PSSB%206201_final%20(website).pdf","200","341074"],
+
+        ["20170222045512","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/Capital/Senate%20Passed%20Feb%2026.pdf","200","52766"],
+
+        ["20170212105014","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/Capital/Senate%20Ways%20and%20Means%20Committee%20Feb%2025.pdf","200","116933"],
+
+        ["20170207023810","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/Operating/RecSum%20and%2010%20pager_Final%20(searchable)%20(website).pdf","200","408955"],
+
+        ["20170212094634","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/Operating/S-4871%201_Final%20(website).pdf","200","1497951"],
+
+        ["20170212103612","http://leg.wa.gov/Senate/Committees/WM/Documents/Budget%20docs/2016/Operating/Senate%20Chair%20Highlights_Final%20(website).pdf","200","250829"],
+
+        ["20170125163423","http://www.leg.wa.gov/Senate/Committees/WM/Documents/CapBondBill%205036%20-%20S-3078%202.pdf","301","549"],
+
+        ["20170222034206","http://leg.wa.gov/Senate/Committees/WM/Documents/CapBud%20-%201115%20AMD%20EHB%20-%20S-2942%205.pdf","200","988207"],
+
+        ["20140929011949","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Capital%20budget%20presentation%20committee%20assembly%20-%20November%202013.pdf","200","391949"],
+
+        ["20140829024106","http://www.leg.wa.gov/Senate/Committees/WM/Documents/CGTB%202014.pdf","200","763465"],
+
+        ["20250421154624","https://leg.wa.gov/Senate/Committees/WM/Documents/Citi","200","5713"],
+
+        ["20240228172843","https://leg.wa.gov/Senate/Committees/WM/Documents/Citiz","404","717"],
+
+        ["20231227130554","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen","404","898"],
+
+        ["20250408233832","http://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20","302","415"],
+
+        ["20210125053245","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen%27s%20guides/2021%20Citizen%27s%20Guide%20to%20Operating%20Budget.pdf","200","430182"],
+
+        ["20240630233704","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2021%20Citizens%20Guide%20to%20Capital%20Bud","404","728"],
+
+        ["20210125052220","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen%27s%20guides/2021%20Citizens%20Guide%20to%20Capital%20Budget.pdf","200","1033328"],
+
+        ["20240701113250","http://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2021%20Citizens%20Guide%25","301","505"],
+
+        ["20210125045238","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen%27s%20guides/2021%20Guide%20to%20Washington%20State%27s%20Tax%20Structure_Final.pdf","200","577029"],
+
+        ["20240911110900","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2021%252","404","814"],
+
+        ["20240526160912","http://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2022%20Guide%20to","301","487"],
+
+        ["20220120050137","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2022%20Guide%20to%20Washington%20State''s%20Tax%20Structure.pdf","200","537701"],
+
+        ["20241106101908","http://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2022%20Guide%20to%20Washington%20State''s%20Tax%20Structure.pdf.6","301","629"],
+
+        ["20240722020230","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2023%20Citizens%20Guide%20to%20","404","1166"],
+
+        ["20230112085523","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/2023%20Citizens%20Guide%20to%20Operating%20Budget.pdf","200","450514"],
+
+        ["20230607214205","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen%27s%20guides/2023%20Guide%20to%20Washington%20State%27s%20Tax%20Structure-Final.pdf","200","503449"],
+
+        ["20210410213117","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen%27s%20guides/K-12%20Booklet_2021%20Final.pdf","200","650656"],
+
+        ["20240330215628","http://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/K12%20","404","974"],
+
+        ["20220122034538","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen''s%20guides/K12%20Booklet_2022.pdf","200","824109"],
+
+        ["20240620220733","https://leg.wa.gov/Senate/Committees/WM/Documents/Citizen%27s%20guides/K12%20Booklet_2024%20Update%20Final.pdf","200","874662"],
+
+        ["20161221131612","http://www.leg.wa.gov/Senate/Committees/WM/Documents/ClipArt/new.docx","301","516"],
+
+        ["20090927042651","http://www.leg.wa.gov/Senate/Committees/WM/Documents/ClipArt/newflag.gif","200","684"],
+
+        ["20170212101628","http://leg.wa.gov/Senate/Committees/WM/Documents/Combined%20highlights%20fro%20striking%20amd%208June13%201130%20am.pdf","200","518315"],
+
+        ["20170212040851","http://leg.wa.gov/Senate/Committees/WM/Documents/Committee%20SWM%20Passed%20Summary%204April15.pdf","200","79243"],
+
+        ["20160705042427","http://leg.wa.gov:80/Senate/Committees/WM/Documents/Compensation%203-17-15%20(2).pdf","200","630175"],
+
+        ["20140919184855","http://www.leg.wa.gov/Senate/Committees/WM/Documents/ConfCombinedDoc.pdf","200","702521"],
+
+        ["20170203115412","http://leg.wa.gov/Senate/Committees/WM/Documents/ContinuityOfStateGov-30%20Day%20DetailSumm.pdf","200","1532811"],
+
+        ["20170206204233","http://leg.wa.gov/Senate/Committees/WM/Documents/Copy%20of%20Copy%20of%20Compromise%20Project%20Lists%206-29-13.pdf","200","562852"],
+
+        ["20170212105752","http://leg.wa.gov/Senate/Committees/WM/Documents/Copy%20of%20Sen%20Balance%20Sheet%20June%208%20Striker%20(with%20outlook)%20upd.pdf","200","13640"],
+
+        ["20170221223636","http://leg.wa.gov/Senate/Committees/WM/Documents/Copy%20of%20WMstaffAssignment%20Sept%202012.pdf","200","271956"],
+
+        ["20170211150618","http://leg.wa.gov/Senate/Committees/WM/Documents/Corrections%20Overview%20WM%201-26-15.pdf","200","722058"],
+
+        ["20170221193347","http://leg.wa.gov/Senate/Committees/WM/Documents/Differential%20Tuition%20Options%20(4).pdf","200","162686"],
+
+        ["20170203060103","http://leg.wa.gov/Senate/Committees/WM/Documents/draft%204410%20report%209%2010%20450pm.pdf","200","1073211"],
+
+        ["20250925045046","http://www.leg.wa.gov/Senate/Committees/WM/Documents/draft%204410%20report%209%2010%20450pm.pdf?ref=dev.cascadepbs.org","302","724"],
+
+        ["20170212085736","http://leg.wa.gov/Senate/Committees/WM/Documents/Draft%20Liquor%20RFP%20Comments/SenateDraftRFPComments.pdf","200","2364171"],
+
+        ["20170207024000","http://leg.wa.gov/Senate/Committees/WM/Documents/Driving%20Directions%20to%20the%20Mercer%20Island%20Community%20and%20Event%20Center%20(3).pdf","200","38967"],
+
+        ["20150418064504","http://leg.wa.gov:80/Senate/Committees/WM/Documents/EarlyActionSupp1105.pdf","200","128334"],
+
+        ["20240511165946","https://www.leg.wa.gov/Senate/Committees/WM/Documents/ESHB2261_","301","416"],
+
+        ["20170211061525","http://leg.wa.gov/Senate/Committees/WM/Documents/ESHB2261_SHB2776ReviewPowerPoint.pdf","200","1087860"],
+
+        ["20220225011738","http://leg.wa.gov/Senate/Committees/WM/Documents/ESHB2261_SHB2776ReviewPowerPoint.pdf11","301","503"],
+
+        ["20161229080613","http://www.leg.wa.gov/Senate/Committees/WM/Documents/ESSB%205034%20striking%20AMD%20RecSum.pdf","301","550"],
+
+        ["20240222063551","http://leg.wa.gov/Senate/Committees/WM/Documents/Forms/AllItems.aspx?RootFolder=%2fSenate%2fCommittees%2fWM%2fDocuments%2fPresentations&FolderCTID=0x0120005F7B7189B4E3FC42ABFA46214AC9D778","301","548"],
+
+        ["20240320013636","http://leg.wa.gov/Senate/Committees/WM/Documents/Forms/AllItems.aspx?RootFolder=%2fSenate%2fCommittees%2fWM%2fDocuments%2fPresentations%2f2011&FolderCTID=0x0120005F7B7189B4E3FC42ABFA46214AC9D778","301","576"],
+
+        ["20240217033103","http://leg.wa.gov/Senate/Committees/WM/Documents/Forms/AllItems.aspx?RootFolder=%2fSenate%2fCommittees%2fWM%2fDocuments%2fPublications&FolderCTID=0x0120005F7B7189B4E3FC42ABFA46214AC9D778","301","569"],
+
+        ["20240706161503","http://leg.wa.gov/Senate/Committees/WM/Documents/Forms/AllItems.aspx?RootFolder=%2fSenate%2fCommittees%2fWM%2fDocuments%2fPublications%2fBudgetGuides%2f2010&FolderCTID=0x0120005F7B7189B4E3FC42ABFA46214AC9D778","301","528"],
+
+        ["20170202165642","http://leg.wa.gov/Senate/Committees/WM/Documents/GET%20Breakdown%20of%20Unit%20Price.pdf","200","66168"],
+
+        ["20170212080027","http://leg.wa.gov/Senate/Committees/WM/Documents/GET%20Presentation_Advisory%20Committee_11-13_FINAL.pdf","200","1240095"],
+
+        ["20150510202249","http://leg.wa.gov/Senate/Committees/WM/Documents/Gov%202015-17%20Summary%20%28Final%29.pdf","200","576064"],
+
+        ["20160808032917","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/2016%20Gov%20Summary%20Supplemental.pdf","200","75884"],
+
+        ["20170203055812","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/Final%20Gov%202012%20Summary.pdf","200","75878"],
+
+        ["20170206231425","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/GFS-NGFS2007.pdf","200","6667"],
+
+        ["20170203152609","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/Gov%202011-13%20Budget%20Four%20Page%20Summary.pdf","200","33938"],
+
+        ["20170211061536","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/GovernorsThree%20Pager.pdf","200","9170"],
+
+        ["20170210194645","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/GregoireOverview.doc","200","47365"],
+
+        ["20170201211834","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/GregoireOverview.pdf","200","51596"],
+
+        ["20170202083244","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/GregoireOverview2007.pdf","200","72581"],
+
+        ["20170220201846","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/GregoireOverview2009-11.pdf","200","52598"],
+
+        ["20170222050554","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/MASTER%20Overview%20of%20Governor%20Gregoire.doc","200","54989"],
+
+        ["20170212085748","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/MASTER%20Overview%20of%20Governor%20Gregoire.pdf","200","85038"],
+
+        ["20170212082826","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/OverviewGov%202011-13%20Summary12-17%205PM.pdf","200","55057"],
+
+        ["20170207023534","http://leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/Summary%20of%20Governor%20Gregoire''s%202009-2011%20Biennial%20Budget(final).doc","200","64260"],
+
+        ["20091215151752","http://www.leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/SummaryGovernorGregoire%27s2010Supp%20(4.1).pdf","200","89149"],
+
+        ["20091222073059","http://www.leg.wa.gov/Senate/Committees/WM/Documents/GovBudget/SWMSummaryGov%27sProposal2010Supp.pdf","200","88570"],
+
+        ["20170220195939","http://leg.wa.gov/Senate/Committees/WM/Documents/Governor''s%20Three%20Pager%20(2).XLS","200","8530"],
+
+        ["20240807072632","https://leg.wa.gov/Senate/Committees/WM/Documents/Grad_and_StudentPerformance_Data_JtTas%E2%80%A6","404","788"],
+
+        ["20170131202205","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Grad_and_StudentPerformance_Data_JtTaskForce_EducFunding%209%202012%20Update.pdf","301","575"],
+
+        ["20240807072803","https://leg.wa.gov/Senate/Committees/WM/Documents/Grad_and_StudentPerformance_Data_JtTaskForce_EducFunding+9+2012+Update.pdf","404","820"],
+
+        ["20170131184315","http://leg.wa.gov/Senate/Committees/WM/Documents/GregoireOverview.doc","200","43946"],
+
+        ["20150418064516","http://leg.wa.gov:80/Senate/Committees/WM/Documents/Guide%20to%20Washington%20State%27s%20Tax%20Structure%202015.pdf","200","387399"],
+
+        ["20170216162149","http://leg.wa.gov/Senate/Committees/WM/Documents/HB2824PowerPoint.pdf","200","523428"],
+
+        ["20170206220131","http://leg.wa.gov/Senate/Committees/WM/Documents/High%20Technology%20Research%20and%20Development%20Incentives22Jan14.pdf","200","187285"],
+
+        ["20170222040750","http://leg.wa.gov/Senate/Committees/WM/Documents/Higher%20Ed%20Capital%20Budget%20Overview22Jan15.pdf","200","934155"],
+
+        ["20140929040908","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Higher%20Ed%20WMCommittee_Jan2013.pdf","200","384578"],
+
+        ["20170222050600","http://leg.wa.gov/Senate/Committees/WM/Documents/Higher%20Education%20Operating%20Budget%20Overview_103.pdf","200","803350"],
+
+        ["20160213074507","http://leg.wa.gov:80/Senate/Committees/WM/Documents/ICE%20docs/2016%20Briefing%20Book_Final%20%283%29.pdf","200","1301418"],
+
+        ["20160221233504","http://leg.wa.gov:80/Senate/Committees/WM/Documents/ICE%20docs/2016%20Briefing%20Book_Final_online.pdf","200","1245204"],
+
+        ["20170212101027","http://leg.wa.gov/Senate/Committees/WM/Documents/ICE%20docs/2017%20Briefing%20Book%20Draft%20(6)_Final_online_2up.pdf","200","929532"],
+
+        ["20090927042810","http://www.leg.wa.gov/Senate/Committees/WM/documents/images/spacer.gif","404","775"],
+
+        ["20161221205451","http://www.leg.wa.gov/Senate/Committees/WM/Documents/InterimPlans2012.pdf","301","520"],
+
+        ["20170222094058","http://leg.wa.gov/Senate/Committees/WM/Documents/Joint%20Task%20Force%20on%20Funding%20-%20K-12%20Outcomes%202012%2008%2027%20(3).pdf","200","874981"],
+
+        ["20170131225237","http://leg.wa.gov/Senate/Committees/WM/Documents/JTEF_AssignmentHB2824.pptx","200","62194"],
+
+        ["20170211052546","http://leg.wa.gov/Senate/Committees/WM/Documents/JTFEF%201080%20%2024%20credits.pdf","200","487398"],
+
+        ["20170209211612","http://leg.wa.gov/Senate/Committees/WM/Documents/JTFEF%20Comp%20Overview.pdf","200","560416"],
+
+        ["20231019203536","https://www.leg.wa.gov/Senate/Committees/WM/Documents/June%2027%20","404","465"],
+
+        ["20231019203544","https://leg.wa.gov/Senate/Committees/WM/Documents/June%2027%202ESSB%205034%20Striker%20","404","1045"],
+
+        ["20150323025933","http://www.leg.wa.gov/Senate/Committees/WM/Documents/June%2027%202ESSB%205034%20Striker%20Highlights.pdf","301","556"],
+
+        ["20240217192820","http://www.leg.wa.gov/Senate/Committees/WM/Documents/June%2027%202ESSB%205034%20Striker%20Highlights.pdf.33","301","413"],
+
+        ["20220413171349","http://leg.wa.gov/Senate/Committees/WM/Documents/K-","301","477"],
+
+        ["20220416011016","http://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Booklet_20","301","490"],
+
+        ["20231227102817","http://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Booklet_201","301","479"],
+
+        ["20150510202226","http://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Booklet_2015%202-10-15.pdf","200","1185817"],
+
+        ["20230521010525","http://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Booklet_2015%202-10-15.pdf.cccxxx","301","493"],
+
+        ["20230619132908","https://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Booklet_2015%202-10-15.pdf051915","404","677"],
+
+        ["20220413171435","http://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Booklet_2015%202-10-15.pdf:","301","444"],
+
+        ["20140929011937","http://www.leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Capital%20Overview%20-%2016Jan2014.pdf","200","194406"],
+
+        ["20170201111755","http://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Funding%20Formulas.pdf","200","385112"],
+
+        ["20170220201926","http://leg.wa.gov/Senate/Committees/WM/Documents/K-12%20Overview%20Jan%2019%202015.pdf","200","799337"],
+
+        ["20140929040952","http://www.leg.wa.gov/Senate/Committees/WM/Documents/k12%2010%20yr%20capital%20budget%20presentation%20-%2019Jan2014.pdf","200","219416"],
+
+        ["20220120200425","http://leg.wa.gov/Senate/Committees/WM/Documents/K12%20Booklet_2015%202-10-15.pdf","301","505"],
+
+        ["20250417204841","https://leg.wa.gov/Senate/Committees/WM/Documents/K12%20Booklet_2015%202-10-15.pdf%3C%5C/a%3E.","200","5753"],
+
+        ["20250417133727","https://leg.wa.gov/Senate/Committees/WM/Documents/K12%20Booklet_2015%202-10-15.pdf%5C","404","440"],
+
+        ["20221115035336","http://leg.wa.gov/Senate/Committees/WM/Documents/K12%20Guide","301","401"],
+
+        ["20240713151029","https://leg.wa.gov/Senate/Committees/WM/Documents/K12%20Guide%2020","404","635"],
+
+        ["20240709072717","http://www.leg.wa.gov/Senate/Committees/WM/Documents/K12%20Guide%202012%20FI","301","351"],
+
+        ["20120913041104","http://www.leg.wa.gov/Senate/Committees/WM/Documents/K12%20Guide%202012%20FINAL5.pdf","200","1379043"],
+
+        ["20220120163420","http://www.leg.wa.gov/Senate/Committees/WM/Documents/K12%20Guide%202012%20FINAL5.pdf15","301","398"],
+
+        ["20250925170712","http://www.leg.wa.gov/Senate/Committees/WM/Documents/K12%20Guide%202012%20FINAL5.pdf?ref=dev.cascadepbs.org","302","720"],
+
+        ["20240709085134","http://leg.wa.gov/Senate/Committees/WM/Documents/K12%20Guide%202012%25","301","466"],
+
+        ["20170203135330","http://leg.wa.gov/Senate/Committees/WM/Documents/land%20acquisition%20by%20state%20agencies%20-%20Sims.pdf","200","157833"],
+
+        ["20170221111101","http://leg.wa.gov/Senate/Committees/WM/Documents/LandAcquisitionPresentation21Jan2014.pdf","200","448537"],
+
+        ["20170211220553","http://leg.wa.gov/Senate/Committees/WM/Documents/Leg_GET_Cmtt_1-10-14_meeting_FINAL%20(2).pdf","200","576851"],
+
+        ["20170212010419","http://leg.wa.gov/Senate/Committees/WM/Documents/Local%20Distributions%20worksession13Jan15.pdf","200","244135"],
+
+        ["20170202164452","http://leg.wa.gov/Senate/Committees/WM/Documents/Local%20Levies%20-%20SWM%2011Feb15.pdf","200","597093"],
+
+        ["20150824013014","http://leg.wa.gov:80/Senate/Committees/WM/Documents/Local%20Levies%20Part%20II%203-17-15.pdf","200","180873"],
+
+        ["20170212100035","http://leg.wa.gov/Senate/Committees/WM/Documents/M%20Smith%20GET_Leg_Advisory_Cmte_Update_1-10-14%20(2)%20(2).pdf","200","2717088"],
+
+        ["20170207023210","http://leg.wa.gov/Senate/Committees/WM/Documents/Mental%20Health%20and%20CD%20Briefing%20for%20Ways%20and%20Means%20(02182015)FINAL.pdf","200","193080"],
+
+        ["20170203100041","http://leg.wa.gov/Senate/Committees/WM/Documents/MinutesTop%20(2).pdf","200","107711"],
+
+        ["20170222043415","http://leg.wa.gov/Senate/Committees/WM/Documents/MiscInfo/2005/Estate%20Tax%20Decision%20-%20hearing.pdf","200","25325"],
+
+        ["20170202083305","http://leg.wa.gov/Senate/Committees/WM/Documents/MiscInfo/2005/fiscal%20analyst.pdf","200","30164"],
+
+        ["20170131203516","http://leg.wa.gov/Senate/Committees/WM/Documents/Nov2008BalanceSheet.pdf","200","5424"],
+
+        ["20170203130335","http://leg.wa.gov/Senate/Committees/WM/Documents/Nov2013_GET_Advisory_Commtt_Staff_Presentation_V1.pdf","200","371118"],
+
+        ["20170202070058","http://leg.wa.gov/Senate/Committees/WM/Documents/Operating%20Procedures-Rules.pdf","200","5689"],
+
+        ["20140903175521","http://www.leg.wa.gov/Senate/Committees/WM/Documents/OSA_Recommendation_Economic_Assumptions.pdf","200","188765"],
+
+        ["20140903173510","http://www.leg.wa.gov/Senate/Committees/WM/Documents/PFC%20Agenda%20Sept%2018%202013.pdf","200","169717"],
+
+        ["20170131201705","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Preliminary%20Estimate%20of%20SHB%202776%20Enhancements.pdf","301","558"],
+
+        ["20140929040948","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentation%20Capital%20101.pdf","200","833795"],
+
+        ["20240221214356","https://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations","301","409"],
+
+        ["20140929011850","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/budget101part1.pdf","200","210438"],
+
+        ["20140929040834","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/budget101part2.pdf","200","16534"],
+
+        ["20140928232609","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/capitalpresentation011601.pdf","200","87965"],
+
+        ["20140929011912","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/childrensservicesbudgetfinal011801.pdf","200","184901"],
+
+        ["20140929040826","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/compensationissuesandthe2001budget.pdf","200","86932"],
+
+        ["20170222034245","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/criminaljusticebudgetissues.pdf","200","63440"],
+
+        ["20140928231221","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/EasternandWesternWashingtonComparison.pdf","200","262993"],
+
+        ["20140929040736","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/k12capitalsummary012501.pdf","200","32154"],
+
+        ["20140929011857","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/k12compensationissues.pdf","200","34336"],
+
+        ["20140929011819","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/k12fiscal012501version3.pdf","200","34930"],
+
+        ["20140929040856","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/localgovernmentfinances.pdf","200","74850"],
+
+        ["20140929011920","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/medicalcostsandthestatebudget.pdf","200","26765"],
+
+        ["20140929011842","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/novemberminiversion4.pdf","200","29411"],
+
+        ["20170203120045","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/Reductions011601version2.pdf","200","8980"],
+
+        ["20170203121339","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/salmonrecoveryworksession.pdf","200","46016"],
+
+        ["20161229082347","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/statehospitalwardclosures.pdf","301","536"],
+
+        ["20140928231643","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2001/taxstructuretoday.pdf","200","35851"],
+
+        ["20140929011823","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/2002OutlookColor.pdf","200","94251"],
+
+        ["20170131193702","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/bmpresentation.pdf","301","523"],
+
+        ["20170211032347","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/Budget101.pdf","200","544111"],
+
+        ["20170211144351","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/CBM_EPresentation.pdf","200","24418"],
+
+        ["20140929011931","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/cbtaxpresentation.pdf","200","57378"],
+
+        ["20170211063934","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/dspresentation.pdf","200","44681"],
+
+        ["20170221025559","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/GovLocke2002Supp.pdf","200","53972"],
+
+        ["20140928231704","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/SJPresentation.pdf","200","1733727"],
+
+        ["20140928231846","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2002/TYPresentation.pdf","200","42340"],
+
+        ["20140928232818","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/Budgetproblem03-05bgd.pdf","200","42342"],
+
+        ["20140929011835","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/capbudpreview.pdf","200","202373"],
+
+        ["20140929040747","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/ContractOut.pdf","200","64708"],
+
+        ["20140929011832","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/hiedCAP.pdf","200","39370"],
+
+        ["20140929040755","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/hiedenro.pdf","200","41187"],
+
+        ["20140929011809","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/homecareworkers.pdf","200","31044"],
+
+        ["20140929040932","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/hsadeficit.pdf","200","50121"],
+
+        ["20140928232333","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/K-12BudComp.pdf","200","50001"],
+
+        ["20140928233201","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/lockeoverview.pdf","200","57053"],
+
+        ["20140929011813","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/previewcurrent.pdf","200","94475"],
+
+        ["20140929040838","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/RHCfuture.pdf","200","36617"],
+
+        ["20170211035448","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/Sentencing.pdf","200","124269"],
+
+        ["20140928233438","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2003/TYMA_BHPsvccvd.pdf","200","82916"],
+
+        ["20121203050132","http://www.leg.wa.gov:80/Senate/Committees/WM/Documents/Presentations/2003/TYMA_theBHP.pdf","200","70096"],
+
+        ["20140928232701","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2004/2004BudgetPreview.pdf","200","90589"],
+
+        ["20140929011839","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2004/doc.pdf","200","35613"],
+
+        ["20170202070100","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2004/genassist.pdf","200","125273"],
+
+        ["20170202165720","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2004/govlocke2004supp.pdf","200","40782"],
+
+        ["20140929040759","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2004/hied.pdf","200","23327"],
+
+        ["20140928232629","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2004/medassist.pdf","200","137071"],
+
+        ["20140928234523","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/BudgetOutlook.pdf","200","61364"],
+
+        ["20170211110909","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/EconomicServices.pdf","200","54530"],
+
+        ["20170212073522","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/EmployeeCompandCollectiveBarg.pdf","200","48562"],
+
+        ["20140929040936","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/HiEdOverview.pdf","200","192568"],
+
+        ["20140929011909","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/K-12Overview.pdf","200","89948"],
+
+        ["20170211032411","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/localgovt.pdf","200","53187"],
+
+        ["20140929040916","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/MedAssistance.pdf","200","72572"],
+
+        ["20140929011934","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/MntlHlthHospitalandResidentialCare.pdf","200","32046"],
+
+        ["20170221202235","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/OverviewofMentalHealth.pdf","200","89368"],
+
+        ["20170220202035","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/PensionFunding.pdf","200","61840"],
+
+        ["20140929011816","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2005/PrisonCapacity.pdf","200","78586"],
+
+        ["20091215173031","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/07-09Preview.pdf","200","44181"],
+
+        ["20170211110913","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/BriefGovOverview.pdf","200","6378"],
+
+        ["20091215173151","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/BudgetSituation.pdf","200","45250"],
+
+        ["20091215171023","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/CapitalBudget2006-Public.pdf","200","181726"],
+
+        ["20091215172538","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/GregoireOverview.pdf","200","51468"],
+
+        ["20091215173117","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/ProprtyTax.pdf","200","29157"],
+
+        ["20091215171457","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/SeniorPropTaxExmptn.pdf","200","61916"],
+
+        ["20091215172445","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2006/TANFWorkfirst2006.pdf","200","22043"],
+
+        ["20091215171327","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/BasicInfrastructure2007.pdf","200","97041"],
+
+        ["20091215171603","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/CompWorkSession01-11-07.pdf","200","32292"],
+
+        ["20091215172504","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/DDOverview.pdf","200","68191"],
+
+        ["20091215171229","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/EarlyLearningOverview.pdf","200","329464"],
+
+        ["20091215172401","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/GFSBudgetOutlook.pdf","200","24515"],
+
+        ["20091215172044","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/HealthCareBudgetIssues.pdf","200","30775"],
+
+        ["20091215171438","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/HiEdPresentation.pdf","200","157303"],
+
+        ["20091215172426","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/K-12BudgetIssues.pdf","200","75779"],
+
+        ["20091215171534","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/ProprtyTaxBkgrnd.pdf","200","38735"],
+
+        ["20091215172936","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2007/TribalPropertyTax.pdf","200","87626"],
+
+        ["20091215172643","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/Budget%20Update%20PresentJan%2008.pdf","200","28801"],
+
+        ["20090929232857","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/BudgetOutlook12-4-08.pdf","200","417984"],
+
+        ["20091215173317","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/Initiative%20960Jan16.pdf","200","76687"],
+
+        ["20091215171733","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/K-12%20UpdateJan2008.pdf","200","26006"],
+
+        ["20091215171700","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/PropertyTaxRoadshow2008Tacoma.pdf","200","95585"],
+
+        ["20170221193426","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/PropertyTaxWA5-8-08.pdf","200","72537"],
+
+        ["20091215171516","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/SenateBill%206567Presentation.pdf","200","29937"],
+
+        ["20090929232818","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/TaxesDebt12-4-2008.pdf","200","40158"],
+
+        ["20091215172412","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2008/TaxLegUpdate5-8-08.pdf","200","58835"],
+
+        ["20090929232706","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/CapitalBudgetWorkSession2-23.pdf","200","278386"],
+
+        ["20090929232940","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/FederalStimulus%20Overview2-23.pdf","200","62741"],
+
+        ["20090929232826","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/GA-U%20final%202-11%20Elaine.pdf","200","805743"],
+
+        ["20090929232807","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/HEBudgetOverview1-14.pdf","200","574963"],
+
+        ["20090929232909","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/Higher%20Ed%20Budget%20Overview%20-%20Feb%2012.pdf","200","454686"],
+
+        ["20090929232627","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/HLTConADSA1-15.pdf","200","307647"],
+
+        ["20090929232738","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/LowIncomeHealthCare1-19.pdf","200","859013"],
+
+        ["20090929232726","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/NaturalsFISCALINFO1-16.pdf","200","102567"],
+
+        ["20090929232559","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/OverviewGovCapital1-19.pdf","200","256417"],
+
+        ["20090929232657","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/PEBBforHLTC1-19.pdf","200","337013"],
+
+        ["20090929232609","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/Pension%20Overview%20012609.pdf","200","134605"],
+
+        ["20090929232924","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/WM%20DOH%20presentation%201-14%20final.pdf","200","532674"],
+
+        ["20090929232714","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2009/WMBudgetOutlookJan09.pdf","200","348610"],
+
+        ["20140929040819","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2010/12-6-10%20CapBudgetOutlook.pdf","200","93569"],
+
+        ["20140929011846","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2010/12-6-10%20OperOutlook.pdf","200","394157"],
+
+        ["20240302143907","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/","301","367"],
+
+        ["20140929040830","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/09-12-11K12BudgetRecap%20(2).pdf","200","219941"],
+
+        ["20170222085655","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-10-11%20Jones%20Senate%20Committee%20Procedures.pdf","200","366968"],
+
+        ["20140929040852","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-10-11%20Moore%20Overview%20of%20Gov%20Budget(2).pdf","200","164310"],
+
+        ["20170212102835","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-10-11%20Sims%20Govs%20Capital%20budget%20overview.pdf","200","110168"],
+
+        ["20140929040848","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-17-11%20Greef%20K-12%20Education%20(2).pdf","200","192907"],
+
+        ["20140929040944","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-18-11%20Hovde%20Higher%20Education.pdf","200","798856"],
+
+        ["20140929040732","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-19-11%20Atkinson%20ADSA%20work%20session%20briefing.pdf","200","179660"],
+
+        ["20170125170354","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-24-11%20Yowell%20Medical%20Staff%20Overview.pdf","301","562"],
+
+        ["20170203121411","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-26-11%20Bezanson%20TANF.pdf","200","293760"],
+
+        ["20161229081929","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-26-11%BEzanson%20TANF.pdf","301","548"],
+
+        ["20170212040858","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-26-11%C2%BEzanson%20TANF.pdf","404","914"],
+
+        ["20170119115953","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-26-11%C3%82%C2%BEzanson%20TANF.pdf","404","1094"],
+
+        ["20140929040844","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-31-11%20Yowell%20DL%20Medical%20Assistance.pdf","200","195354"],
+
+        ["20131019184953","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-31-11%20Yowell%20Mental%20Health.pdf","200","576372"],
+
+        ["20140929040811","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/1-31-2011%20Bezanson-%20Disability%20Lifeline%20Cash%20Work%20Session_EBB.pdf","200","412714"],
+
+        ["20140929011802","http://www.leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/2-3-11%20Atkinson%20Nursing%20Home%20Rate%20Analysis.pdf","200","62472"],
+
+        ["20170212104303","http://leg.wa.gov/Senate/Committees/WM/Documents/Presentations/2011/SWM%20Budget%20Update%20-%20Fall%202011%20(Revised)%20(5).pdf","200","924457"],
+
+        ["20150418053102","http://leg.wa.gov:80/Senate/Committees/WM/Documents/Property%20Tax%20Guide%202015.pdf","200","623288"],
+
+        ["20151221115807","http://leg.wa.gov/Senate/Committees/WM/Documents/Proposed%20Amendment%20to%20SSB%206052%20Overview.pdf","200","936749"],
+
+        ["20150807002554","http://leg.wa.gov:80/Senate/Committees/WM/Documents/Prototypical%20Schools%20Staffing%20Model%20-%20Ed%20Funding%20Taskforce%209-19-2012.pdf","200","545994"],
+
+        ["20170203055850","http://leg.wa.gov/Senate/Committees/WM/Documents/PrototypicalValues_%20BaselineEnhanced.pdf","200","273883"],
+
+        ["20170202083319","http://leg.wa.gov/Senate/Committees/WM/Documents/PSSB%205613%20-%20Blue%20paper.pdf","200","43756"],
+
+        ["20170211061537","http://leg.wa.gov/Senate/Committees/WM/Documents/PSSB%206050OverviewDocREVISED%20.pdf","200","1664577"],
+
+        ["20170221201257","http://leg.wa.gov/Senate/Committees/WM/Documents/PSSB%206052%20-%20AgencyDetailand10pager.pdf","200","813118"],
+
+        ["20170206231429","http://leg.wa.gov/Senate/Committees/WM/Documents/PSSB%206052%20Overview.pdf","200","1508060"],
+
+        ["20170221223646","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/1997%20AMS%20WM%20S-2572%201.pdf","200","134514"],
+
+        ["20170221024318","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/4-6-11%20S-2671%201.pdf","200","223101"],
+
+        ["20170206224635","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5450%20PSSB%20-%20S-0974%202%20Mineral%20Severance%20Tax.pdf","200","16270"],
+
+        ["20170221193351","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5534%20P2SSB%20S-4112.1.pdf","200","42354"],
+
+        ["20170203113631","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5576%20P2SSB%20S-4049%201.pdf","200","200434"],
+
+        ["20170212050100","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5622%20P2SSB%20S-2548%201%20(2).pdf","200","290961"],
+
+        ["20170211220622","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5669%20P2SSB%20S-2785%204.pdf","200","445240"],
+
+        ["20170221201305","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5808%20P2SSB%20S-4901%201.pdf","200","48664"],
+
+        ["20170211213730","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5891%20PSSB%20S-2943%202.pdf","200","400106"],
+
+        ["20170203061018","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5895%20PSSB%20S-4566%201.pdf","200","188772"],
+
+        ["20170203061027","http://leg.wa.gov/Senate/Committees/WM/Documents/PSsDrafts/2012/5896%20PSSB%20S-4567%201.pdf","200","90128"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '67825'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:02:09 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.090166, exclusion.robots.policy;dur=0.078211, esindex;dur=0.008597
+      - TR;dur=0,Tw;dur=4658,Tc;dur=2
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app251-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '24924'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

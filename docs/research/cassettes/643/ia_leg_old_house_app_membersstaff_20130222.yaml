@@ -1,0 +1,447 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/web/20130222051948id_/http://www.leg.wa.gov:80/House/Committees/APP/Pages/MembersStaff.aspx
+  response:
+    body:
+      string: "\r\n<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\"
+        \"http://www.w3.org/TR/html4/loose.dtd\">\r\n\r\n\r\n<html>\r\n\r\n\r\n\r\n\r\n<head>\r\n\t\t<title>\r\n
+        \       \r\n\tCommittee Members and Staff\r\n\r\n      </title>\r\n    \n\n<link
+        rel=\"stylesheet\" type=\"text/css\" href=\"/_layouts/1033/styles/core.css?rev=5msmprmeONfN6lJ3wtbAlA%3D%3D\"/>\n<link
+        rel=\"stylesheet\" type=\"text/css\" href=\"/Style%20Library/PublicSite.css\"
+        /><link rel=\"stylesheet\" type=\"text/css\" href=\"/Style%20Library/PublicPrint.css\"
+        media=\"print\" />\r\n<script type=\"text/javascript\" src=\"/SiteCollectionDocuments/jquery-1.3.2.min.js\"></script>\r\n<script
+        type=\"text/javascript\" src=\"/SiteCollectionDocuments/jquery.corners.min.js\"></script>\r\n<script
+        type=\"text/javascript\" src=\"/SiteCollectionDocuments/jquery.cookie.js\"></script>\r\n<script
+        type=\"text/javascript\" src=\"/SiteCollectionDocuments/publicSite.js\"></script>\r\n<script
+        type=\"text/javascript\" src=\"/SiteCollectionDocuments/print.js\"></script>\r\n<script
+        type=\"text/javascript\" src=\"/SiteCollectionDocuments/gaLinkTracker.js\"></script>\r\n<script
+        type=\"text/javascript\" src=\"http://app.leg.wa.gov/assets/javascript/framework/Utilities.js\"></script>\r\n<title>\r\n\r\n</title></head>\r\n\r\n\r\n<body
+        onload=\"javascript:_spBodyOnLoadWrapper();\">\r\n\r\n\r\n<div id=\"divSearch\"></div>\r\n<form
+        name=\"aspnetForm\" method=\"post\" action=\"MembersStaff.aspx\" id=\"aspnetForm\">\r\n<div>\r\n<input
+        type=\"hidden\" name=\"__SPSCEditMenu\" id=\"__SPSCEditMenu\" value=\"true\"
+        />\r\n<input type=\"hidden\" name=\"MSOWebPartPage_PostbackSource\" id=\"MSOWebPartPage_PostbackSource\"
+        value=\"\" />\r\n<input type=\"hidden\" name=\"MSOTlPn_SelectedWpId\" id=\"MSOTlPn_SelectedWpId\"
+        value=\"\" />\r\n<input type=\"hidden\" name=\"MSOTlPn_View\" id=\"MSOTlPn_View\"
+        value=\"0\" />\r\n<input type=\"hidden\" name=\"MSOTlPn_ShowSettings\" id=\"MSOTlPn_ShowSettings\"
+        value=\"False\" />\r\n<input type=\"hidden\" name=\"MSOGallery_SelectedLibrary\"
+        id=\"MSOGallery_SelectedLibrary\" value=\"\" />\r\n<input type=\"hidden\"
+        name=\"MSOGallery_FilterString\" id=\"MSOGallery_FilterString\" value=\"\"
+        />\r\n<input type=\"hidden\" name=\"MSOTlPn_Button\" id=\"MSOTlPn_Button\"
+        value=\"none\" />\r\n<input type=\"hidden\" name=\"__REQUESTDIGEST\" id=\"__REQUESTDIGEST\"
+        value=\"0x2B306876B2754C3D187EECBE443706CA235FFBF5EF4D9C881013D7B7041EAE5A310C2E52D73BFCA0CD4537D1F7F3EA4F177CF5D76E610D2CDD5C064819DBA7C0,22
+        Feb 2013 05:19:48 -0000\" />\r\n<input type=\"hidden\" name=\"MSOAuthoringConsole_FormContext\"
+        id=\"MSOAuthoringConsole_FormContext\" value=\"\" />\r\n<input type=\"hidden\"
+        name=\"MSOAC_EditDuringWorkflow\" id=\"MSOAC_EditDuringWorkflow\" value=\"\"
+        />\r\n<input type=\"hidden\" name=\"MSOSPWebPartManager_DisplayModeName\"
+        id=\"MSOSPWebPartManager_DisplayModeName\" value=\"Browse\" />\r\n<input type=\"hidden\"
+        name=\"MSOWebPartPage_Shared\" id=\"MSOWebPartPage_Shared\" value=\"\" />\r\n<input
+        type=\"hidden\" name=\"MSOLayout_LayoutChanges\" id=\"MSOLayout_LayoutChanges\"
+        value=\"\" />\r\n<input type=\"hidden\" name=\"MSOLayout_InDesignMode\" id=\"MSOLayout_InDesignMode\"
+        value=\"\" />\r\n<input type=\"hidden\" name=\"MSOSPWebPartManager_OldDisplayModeName\"
+        id=\"MSOSPWebPartManager_OldDisplayModeName\" value=\"Browse\" />\r\n<input
+        type=\"hidden\" name=\"MSOSPWebPartManager_StartWebPartEditingName\" id=\"MSOSPWebPartManager_StartWebPartEditingName\"
+        value=\"false\" />\r\n<input type=\"hidden\" name=\"__VIEWSTATE\" id=\"__VIEWSTATE\"
+        value=\"/wEPDwUBMA9kFgJmD2QWBAIGD2QWAmYPZBYCAgEPZBYCAgEPFgIeE1ByZXZpb3VzQ29udHJvbE1vZGULKYgBTWljcm9zb2Z0LlNoYXJlUG9pbnQuV2ViQ29udHJvbHMuU1BDb250cm9sTW9kZSwgTWljcm9zb2Z0LlNoYXJlUG9pbnQsIFZlcnNpb249MTIuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49NzFlOWJjZTExMWU5NDI5YwFkAggPZBYQAgUPDxYCHghJbWFnZVVybAVGaHR0cDovL3d3dy5sZWcud2EuZ292L0hvdXNlL0NvbW1pdHRlZXMvQVBQL1B1Ymxpc2hpbmdJbWFnZXMvYmFubmVyLmpwZ2RkAgkPDxYCHgdWaXNpYmxlaGRkAgsPDxYEHgRUZXh0BQ5BcHByb3ByaWF0aW9ucx4LTmF2aWdhdGVVcmwFKmh0dHA6Ly93d3cubGVnLndhLmdvdi9Ib3VzZS9Db21taXR0ZWVzL0FQUGRkAhEPDxYCHwJoZBYCAgUPZBYCAgEPPCsACQEADxYCHg1OZXZlckV4cGFuZGVkZ2RkAhkPDxYCHwJoZBYEAgEPZBYCAgIPDxYCHwJnFgIeBXN0eWxlBQ5kaXNwbGF5OmJsb2NrO2QCAw9kFgICAQ8WAh8CaBYCZg9kFgQCAg9kFgICAw8WAh8CaGQCAw8PFgIeCUFjY2Vzc0tleQUBL2RkAhsPZBYCZg8PFgIfAmhkFgQCAQ8PFgIfAmhkZAIDDw8WAh8CaGQWAgIBDw8WAh8CZ2QWBAIBDw8WAh8CaGQWHAIBDw8WAh8CaGRkAgMPFgIfAmhkAgUPDxYCHwJoZGQCBw8WAh8CaGQCCQ8PFgIfAmhkZAILDw8WAh8CaGRkAg0PDxYCHwJoZGQCDw8PFgQeB0VuYWJsZWRoHwJoZGQCEQ8PFgIfAmhkZAITDw8WBB8IaB8CaGRkAhUPDxYCHwJoZGQCFw8WAh8CaGQCGQ8WAh8CaGQCGw8PFgIfAmdkZAIDDw8WAh8CZ2QWBgIBDw8WAh8CZ2RkAgMPDxYCHwJnZGQCBQ8PFgIfAmdkZAIfDw8WBB8DBRlObyBkaXNwb25pYmxlIGVuIEVzcGHDsW9sHwhoZGQCIQ9kFgwCAQ8PFgIfAwUOQXBwcm9wcmlhdGlvbnNkZAIDDxYCHwALKwQBZAIFDzwrAAsCAA8WCB4IRGF0YUtleXMWAB4LXyFJdGVtQ291bnQCHx4JUGFnZUNvdW50AgEeFV8hRGF0YVNvdXJjZUl0ZW1Db3VudAIfZAEUKwADPCsABAEAFgIeCkhlYWRlclRleHQFDlJlcHJlc2VudGF0aXZlZGQWAmYPZBY+AgEPZBYGZg9kFgICAQ8PFgIfAwVNPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9odW50ZXIuYXNweCc+SHVudGVyLCBSb3NzPC9hPiAoRCkgQ2hhaXJkZAIBDw8WAh8DBQhKTE9CIDMxNWRkAgIPDxYCHwMFDigzNjApIDc4Ni03OTM2ZGQCAg9kFgZmD2QWAgIBDw8WAh8DBVI8YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL29ybXNieS5hc3B4Jz5Pcm1zYnksIFRpbW08L2E+IChEKSBWaWNlIENoYWlyZGQCAQ8PFgIfAwUITEVHIDEyMkhkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzk0NmRkAgMPZBYGZg9kFgICAQ8PFgIfAwVPPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9hbGV4YW5kZXIuYXNweCc+QWxleGFuZGVyLCBHYXJ5PC9hPiAoUikgKmRkAgEPDxYCHwMFCExFRyA0MjZCZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc4MjRkZAIED2QWBmYPZBYCAgEPDxYCHwMFTzxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvY2hhbmRsZXIuYXNweCc+Q2hhbmRsZXIsIEJydWNlPC9hPiAoUikgKipkZAIBDw8WAh8DBQhMRUcgNDI3QmRkAgIPDxYCHwMFDigzNjApIDc4Ni03OTYwZGQCBQ9kFgZmD2QWAgIBDw8WAh8DBUo8YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL3dpbGNveC5hc3B4Jz5XaWxjb3gsIEouVC48L2E+IChSKSAqKmRkAgEPDxYCHwMFCExFRyA0MjZBZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc5MTJkZAIGD2QWBmYPZBYCAgEPDxYCHwMFRzxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvYnV5cy5hc3B4Jz5CdXlzLCBWaW5jZW50PC9hPiAoUikgZGQCAQ8PFgIfAwUISkxPQiA0NjVkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzg1NGRkAgcPZBYGZg9kFgICAQ8PFgIfAwVMPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9jYXJseWxlLmFzcHgnPkNhcmx5bGUsIFJldXZlbjwvYT4gKEQpIGRkAgEPDxYCHwMFCEpMT0IgMzI1ZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc4MTRkZAIID2QWBmYPZBYCAgEPDxYCHwMFRjxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvY29keS5hc3B4Jz5Db2R5LCBFaWxlZW48L2E+IChEKSBkZAIBDw8WAh8DBQhKTE9CIDMwM2RkAgIPDxYCHwMFDigzNjApIDc4Ni03OTc4ZGQCCQ9kFgZmD2QWAgIBDw8WAh8DBU88YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL2RhaGxxdWlzdC5hc3B4Jz5EYWhscXVpc3QsIENhdGh5PC9hPiAoUikgZGQCAQ8PFgIfAwUISkxPQiA0MjZkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzg0NmRkAgoPZBYGZg9kFgICAQ8PFgIfAwVKPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9kdW5zaGVlLmFzcHgnPkR1bnNoZWUsIEhhbnM8L2E+IChEKSBkZAIBDw8WAh8DBQhKTE9CIDMxNGRkAgIPDxYCHwMFDigzNjApIDc4Ni03ODA0ZGQCCw9kFgZmD2QWAgIBDw8WAh8DBUc8YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL2ZhZ2FuLmFzcHgnPkZhZ2FuLCBTdXNhbjwvYT4gKFIpIGRkAgEPDxYCHwMFCEpMT0IgNDA2ZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc5NDJkZAIMD2QWBmYPZBYCAgEPDxYCHwMFRjxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvZ3JlZW4uYXNweCc+R3JlZW4sIFRhbWk8L2E+IChEKSBkZAIBDw8WAh8DBQhMRUcgNDI5QWRkAgIPDxYCHwMFDigzNjApIDc4Ni03OTU4ZGQCDQ9kFgZmD2QWAgIBDw8WAh8DBUc8YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL2hhaWdoLmFzcHgnPkhhaWdoLCBLYXRoeTwvYT4gKEQpIGRkAgEPDxYCHwMFCEpMT0IgMzIwZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc5NjZkZAIOD2QWBmYPZBYCAgEPDxYCHwMFRzxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvaGFsZXIuYXNweCc+SGFsZXIsIExhcnJ5PC9hPiAoUikgZGQCAQ8PFgIfAwUITEVHIDEyMkRkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzk4NmRkAg8PZBYGZg9kFgICAQ8PFgIfAwVIPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9oYXJyaXMuYXNweCc+SGFycmlzLCBQYXVsPC9hPiAoUikgZGQCAQ8PFgIfAwUISkxPQiA0MDNkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzk3NmRkAhAPZBYGZg9kFgICAQ8PFgIfAwVKPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9odWRnaW5zLmFzcHgnPkh1ZGdpbnMsIFphY2s8L2E+IChEKSBkZAIBDw8WAh8DBQhMRUcgNDM4QWRkAgIPDxYCHwMFDigzNjApIDc4Ni03OTU2ZGQCEQ9kFgZmD2QWAgIBDw8WAh8DBUM8YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL2h1bnQuYXNweCc+SHVudCwgU2FtPC9hPiAoRCkgZGQCAQ8PFgIfAwUITEVHIDQzOEJkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzk5MmRkAhIPZBYGZg9kFgICAQ8PFgIfAwVMPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9qaW5raW5zLmFzcHgnPkppbmtpbnMsIExhdXJpZTwvYT4gKEQpIGRkAgEPDxYCHwMFCEpMT0IgMzExZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc5MzBkZAITD2QWBmYPZBYCAgEPDxYCHwMFRDxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMva2FnaS5hc3B4Jz5LYWdpLCBSdXRoPC9hPiAoRCkgZGQCAQ8PFgIfAwUISkxPQiAzMDhkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzkxMGRkAhQPZBYGZg9kFgICAQ8PFgIfAwVMPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9tYXh3ZWxsLmFzcHgnPk1heHdlbGwsIE1hcmNpZTwvYT4gKEQpIGRkAgEPDxYCHwMFCEpMT0IgMzI3ZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc4OTRkZAIVD2QWBmYPZBYCAgEPDxYCHwMFSjxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvbW9ycmVsbC5hc3B4Jz5Nb3JyZWxsLCBEYXduPC9hPiAoRCkgZGQCAQ8PFgIfAwUISkxPQiAzMDZkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzk0OGRkAhYPZBYGZg9kFgICAQ8PFgIfAwVJPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9wYXJrZXIuYXNweCc+UGFya2VyLCBLZXZpbjwvYT4gKFIpIGRkAgEPDxYCHwMFCEpMT0IgNDIxZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc5MjJkZAIXD2QWBmYPZBYCAgEPDxYCHwMFTTxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvcGVkZXJzZW4uYXNweCc+UGVkZXJzZW4sIEphbWllPC9hPiAoRCkgZGQCAQ8PFgIfAwUITEVHIDQzNkJkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzgyNmRkAhgPZBYGZg9kFgICAQ8PFgIfAwVOPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9wZXR0aWdyZXcuYXNweCc+UGV0dGlncmV3LCBFcmljPC9hPiAoRCkgZGQCAQ8PFgIfAwUITEVHIDQzNEJkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzgzOGRkAhkPZBYGZg9kFgICAQ8PFgIfAwVDPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9waWtlLmFzcHgnPlBpa2UsIExpejwvYT4gKFIpIGRkAgEPDxYCHwMFCExFRyAxMjJCZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc4MTJkZAIaD2QWBmYPZBYCAgEPDxYCHwMFRzxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvcm9zcy5hc3B4Jz5Sb3NzLCBDaGFybGVzPC9hPiAoUikgZGQCAQ8PFgIfAwUITEVHIDEyMkFkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzg1NmRkAhsPZBYGZg9kFgICAQ8PFgIfAwVJPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9zY2htaWNrLmFzcHgnPlNjaG1pY2ssIEpvZTwvYT4gKFIpIGRkAgEPDxYCHwMFCEpMT0IgNDMyZGQCAg8PFgIfAwUOKDM2MCkgNzg2LTc4NDRkZAIcD2QWBmYPZBYCAgEPDxYCHwMFTTxhIGhyZWY9Jy9Ib3VzZS9SZXByZXNlbnRhdGl2ZXMvUGFnZXMvc2VhcXVpc3QuYXNweCc+U2VhcXVpc3QsIExhcnJ5PC9hPiAoRCkgZGQCAQ8PFgIfAwUITEVHIDEzMkNkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzgwMmRkAh0PZBYGZg9kFgICAQ8PFgIfAwVNPGEgaHJlZj0nL0hvdXNlL1JlcHJlc2VudGF0aXZlcy9QYWdlcy9zcHJpbmdlci5hc3B4Jz5TcHJpbmdlciwgTGFycnk8L2E+IChEKSBkZAIBDw8WAh8DBQhMRUcgMTMyRWRkAgIPDxYCHwMFDigzNjApIDc4Ni03ODIyZGQCHg9kFgZmD2QWAgIBDw8WAh8DBUs8YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL3N1bGxpdmFuLmFzcHgnPlN1bGxpdmFuLCBQYXQ8L2E+IChEKSBkZAIBDw8WAh8DBQhMRUcgMzM5QWRkAgIPDxYCHwMFDigzNjApIDc4Ni03ODU4ZGQCHw9kFgZmD2QWAgIBDw8WAh8DBUk8YSBocmVmPScvSG91c2UvUmVwcmVzZW50YXRpdmVzL1BhZ2VzL3RheWxvci5hc3B4Jz5UYXlsb3IsIERhdmlkPC9hPiAoUikgZGQCAQ8PFgIfAwUISkxPQiA0MjhkZAICDw8WAh8DBQ4oMzYwKSA3ODYtNzg3NGRkAgcPDxYCHwJnZGQCCQ8PFgIfAmdkZAIXDxYCHwALKwQBZBgBBRVjdGwwMCRRdWlja0xhdW5jaE1lbnUPD2QFG0NvbW1pdHRlZSBNZW1iZXJzIGFuZCBTdGFmZmR29fLJw1ulJQCdKOcAqtNmkDqGwA==\"
+        />\r\n</div>\r\n\r\n<script> var MSOWebPartPageFormName = 'aspnetForm';</script><script
+        type=\"text/javascript\" language=\"javascript\" src=\"/SiteCollectionDocuments/initNoPresence.js?rev=SKi7C%2FTrsh1U%2FCnIwkB9Ag%3D%3D\"></script>\n\r\n<script>\r\nfunction
+        _spNavigateHierarchy(nodeDiv, dataSourceId, dataPath, url, listInContext,
+        type) {\r\n    ProcessDefaultNavigateHierarchy(nodeDiv, dataSourceId, dataPath,
+        url, listInContext, type, document.forms.aspnetForm, \"\", \"\\u002fHouse\\u002fCommittees\\u002fAPP\\u002fPages\\u002fMembersStaff.aspx\");\r\n}\r\n</script><script
+        type=\"text/javascript\" language=\"javascript\" src=\"/_layouts/1033/non_ie.js?rev=yfNry4hY0Gwa%2FPDNGrqXVg%3D%3D\"></script>\r\n<script
+        src=\"/WebResource.axd?d=QoZ8KCZMPHUd9gNVGYVi35g2tgxv6uBXrsV5NVWYPr0hmBXQOPNTTKAMjqN7dhI3fSGQNY7SmWFQPCFtbDrC2zmIyII1&amp;t=634885195734627924\"
+        type=\"text/javascript\"></script>\r\n\t<div id=\"divBanner\">\r\n\t\t<div
+        id=\"bannerNavLinksTop\">\r\n\t\t\t<a href=\"http://leg.wa.gov\">Test&nbsp;1</a>
+        | <a href=\"/senate\">Test&nbsp;2</a> | <a href=\"/house\">Test&nbsp;3</a>\r\n\t\t</div>\r\n\t\t<div
+        id=\"bannerNavLinksBottom\">\r\n\t\t\t<a href=\"/\">Legislature&nbsp;Home</a>
+        | <a href=\"/senate\">Senate</a> | <a href=\"/house\">House&nbsp;of&nbsp;Representatives</a>
+        | <a href=\"/legislature/pages/contactus.aspx\">Contact&nbsp;Us</a> | <a href=\"http://search.leg.wa.gov\">Search</a>
+        | <a href=\"/help\">Help</a> | <a href=\"http://app.leg.wa.gov/m/mobile\">Mobile</a>\r\n\t\t</div>\r\n\t\t<div
+        style=\"float: left\">\r\n\t\t\t<img id=\"ctl00_imgBanner\" src=\"http://www.leg.wa.gov/House/Committees/APP/PublishingImages/banner.jpg\"
+        style=\"border-width:0px;\" />\r\n\t\t</div>\r\n\t</div>\r\n\t<div>\r\n\t\t<div
+        id=\"divNav\">\r\n\t\t\t\r\n\t\t\t\t<div id=\"navBox\">\r\n\t\t\t\t\t\r\n\t\t\t\t\t<div
+        id=\"quickLaunchCustomHeader\" class=\"navSectionHeader\">\r\n\t\t\t\t\t\t<table
+        cellpadding=\"0\" cellspacing=\"0\">\r\n\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t<td
+        class=\"navSectionHeader\">\r\n\t\t\t\t\t\t\t\t<a id=\"ctl00_hlQuickLaunchHeading\"
+        href=\"http://www.leg.wa.gov/House/Committees/APP\">Appropriations</a>\r\n\t\t\t\t\t\t\t\t</td>\r\n\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t</table>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div
+        class=\"navSectionContent\">\r\n\t\t\t\t\t<div id=\"divQuickLaunch\">\r\n\t\t\t\t<div
+        class=\"ms-quicklaunchouter\">\r\n\t\t\t\t\t<div class=\"ms-quickLaunch\"
+        style=\"width: 100%\">\r\n\t\t\t\t\t\t<h3 class=\"ms-standardheader\"><label
+        class=\"ms-hidden\">\r\n\t\t\t\t\t\tQuick Launch\r\n\t\t\t\t\t\t</label></h3>\r\n\t\t\t\t\t\t<div
+        id=\"ctl00_QuickLaunchNavigationManager\">\r\n\t\r\n\t\t\t\t<div>\r\n\t\t\t\t\t\r\n\t\t\t\t\t<table
+        id=\"zz1_QuickLaunchMenu\" class=\"ms-navSubMenu1\" cellpadding=\"0\" cellspacing=\"0\"
+        border=\"0\">\r\n\t\t<tr onmouseover=\"Menu_HoverRoot(this)\" onmouseout=\"Menu_Unhover(this)\"
+        onkeyup=\"Menu_Key(event)\" id=\"zz1_QuickLaunchMenun0\">\r\n\t\t\t<td><table
+        class=\"ms-selectednavheader ms-navheader\" cellpadding=\"0\" cellspacing=\"0\"
+        border=\"0\" width=\"100%\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td style=\"width:100%;\"><a
+        class=\"ms-selectednavheader ms-navheader\" href=\"/House/Committees/APP/Pages/MembersStaff.aspx\"
+        style=\"text-decoration:none;border-style:none;\">Committee Members and Staff</a></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table></td>\r\n\t\t</tr><tr
+        onmouseover=\"Menu_HoverRoot(this)\" onmouseout=\"Menu_Unhover(this)\" onkeyup=\"Menu_Key(event)\"
+        id=\"zz1_QuickLaunchMenun1\">\r\n\t\t\t<td><table class=\"ms-navheader\" cellpadding=\"0\"
+        cellspacing=\"0\" border=\"0\" width=\"100%\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td
+        style=\"width:100%;\"><a class=\"ms-navheader\" href=\"/House/Committees/APP/Pages/Agendas.aspx\"
+        style=\"text-decoration:none;border-style:none;\">Agendas</a></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table></td>\r\n\t\t</tr><tr
+        onmouseover=\"Menu_HoverRoot(this)\" onmouseout=\"Menu_Unhover(this)\" onkeyup=\"Menu_Key(event)\"
+        id=\"zz1_QuickLaunchMenun2\">\r\n\t\t\t<td><table class=\"ms-navheader\" cellpadding=\"0\"
+        cellspacing=\"0\" border=\"0\" width=\"100%\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td
+        style=\"width:100%;\"><a class=\"ms-navheader\" href=\"http://app.leg.wa.gov/m/cmd/main.htm?cid=app\"
+        target=\"_blank\" style=\"text-decoration:none;border-style:none;\">Committee
+        Meeting Documents</a></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table></td>\r\n\t\t</tr><tr
+        onmouseover=\"Menu_HoverRoot(this)\" onmouseout=\"Menu_Unhover(this)\" onkeyup=\"Menu_Key(event)\"
+        id=\"zz1_QuickLaunchMenun3\">\r\n\t\t\t<td><table class=\"ms-navheader\" cellpadding=\"0\"
+        cellspacing=\"0\" border=\"0\" width=\"100%\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td
+        style=\"width:100%;\"><a class=\"ms-navheader\" href=\"/House/Committees/APP/Pages/Reports.aspx\"
+        style=\"text-decoration:none;border-style:none;\">Current Committee Reports
+        and Issues</a></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table></td>\r\n\t\t</tr><tr
+        onmouseover=\"Menu_HoverRoot(this)\" onmouseout=\"Menu_Unhover(this)\" onkeyup=\"Menu_Key(event)\"
+        id=\"zz1_QuickLaunchMenun4\">\r\n\t\t\t<td><table class=\"ms-navheader\" cellpadding=\"0\"
+        cellspacing=\"0\" border=\"0\" width=\"100%\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td
+        style=\"width:100%;\"><a class=\"ms-navheader\" href=\"/House/Committees/APP/Pages/ArchivedReports.aspx\"
+        style=\"text-decoration:none;border-style:none;\">Archived Reports</a></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table></td>\r\n\t\t</tr><tr
+        onmouseover=\"Menu_HoverRoot(this)\" onmouseout=\"Menu_Unhover(this)\" onkeyup=\"Menu_Key(event)\"
+        title=\"Ratio Study Report 2009\" id=\"zz1_QuickLaunchMenun5\">\r\n\t\t\t<td><table
+        class=\"ms-navheader\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td
+        style=\"width:100%;\"><a class=\"ms-navheader\" href=\"/House/Committees/APP/Pages/Ratio2009.aspx\"
+        style=\"text-decoration:none;border-style:none;\">Ratio Study Report 2009</a></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table></td>\r\n\t\t</tr>\r\n\t</table>\r\n\t\t\t\t</div>\r\n\t\t\t\t\r\n</div>\r\n\t\t\t\t\t\t<!---->\r\n\t\t\t\t\t\t<!--<table
+        width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\r\n\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t<td>\r\n\t\t\t\t\t\t\t\t<table
+        class=\"ms-recyclebin\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"
+        border=\"0\">\r\n\t\t\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t\t\t<td nowrap>\r\n\t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t\t</td>\r\n\t\t\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t\t\t</table>\r\n\t\t\t\t\t\t\t\t</td>\r\n\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t</table>-->\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</div></div>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div
+        class=\"navSectionHeader\">\r\n\t\t\t\t\t\t<table cellpadding=\"0\" cellspacing=\"0\">\r\n\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t<td
+        class=\"navSectionHeader\">Inside the Legislature\r\n\t\t\t\t\t\t\t\t</td>\r\n\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t</table>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div
+        class=\"navSectionContent\">\r\n\t\t\t\t\t\t<table cellpadding=\"0\" cellspacing=\"0\">\r\n\t\t\t\t\t\t\t<tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"http://app.leg.wa.gov/DistrictFinder/\"
+        class=\"navSectionContentLink\">Find Your Legislator</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"/legislature/pages/visitingthelegislature.aspx\"
+        class=\"navSectionContentLink\">Visiting the Legislature</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"/legislature/pages/calendar.aspx\"
+        class=\"navSectionContentLink\">Agendas, Schedules and Calendars</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"http://apps.leg.wa.gov/billinfo/\"
+        class=\"navSectionContentLink\">Bill Information</a></td>\r\n</tr><tr class=\"navSectionContentLink\">\r\n\t<td
+        valign=\"top\"><img class=\"transparentStar\" src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\"
+        style=\"border-width:0px;\" /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a
+        href=\"/LawsAndAgencyRules/\" class=\"navSectionContentLink\">Laws and Agency
+        Rules</a></td>\r\n</tr><tr class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img
+        class=\"transparentStar\" src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\"
+        style=\"border-width:0px;\" /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a
+        href=\"/legislature/pages/committeelisting.aspx\" class=\"navSectionContentLink\">Legislative
+        Committees</a></td>\r\n</tr><tr class=\"navSectionContentLink\">\r\n\t<td
+        valign=\"top\"><img class=\"transparentStar\" src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\"
+        style=\"border-width:0px;\" /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a
+        href=\"/legislature/pages/legislativeagencies.aspx\" class=\"navSectionContentLink\">Legislative
+        Agencies</a></td>\r\n</tr><tr class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img
+        class=\"transparentStar\" src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\"
+        style=\"border-width:0px;\" /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a
+        href=\"/lic\" class=\"navSectionContentLink\">Legislative Information Center</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"https://public.govdelivery.com/accounts/WALEG/subscriber/new\"
+        class=\"navSectionContentLink\">E-mail Notifications</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"/civiced/Pages/default.aspx\"
+        class=\"navSectionContentLink\">Civic Education</a></td>\r\n</tr><tr class=\"navSectionContentLink\">\r\n\t<td
+        valign=\"top\"><img class=\"transparentStar\" src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\"
+        style=\"border-width:0px;\" /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a
+        href=\"/history\" class=\"navSectionContentLink\">History of the State Legislature</a></td>\r\n</tr>\r\n\t\t\t\t\t\t</table>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div
+        class=\"navSectionHeader\">\r\n\t\t\t\t\t\t<table cellpadding=\"0\" cellspacing=\"0\">\r\n\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t<td
+        class=\"navSectionHeader\">Outside the Legislature\r\n\t\t\t\t\t\t\t\t</td>\r\n\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t</table>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div
+        class=\"navSectionContent\">\r\n\t\t\t\t\t\t<table cellpadding=\"0\" cellspacing=\"0\">\r\n\t\t\t\t\t\t\t<tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"http://apps.leg.wa.gov/districtfinder/congress.aspx\"
+        target=\"_blank\" class=\"navSectionContentLink\">Congress - the Other Washington</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"http://www.tvw.org\"
+        target=\"_blank\" class=\"navSectionContentLink\">TVW</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"http://www.courts.wa.gov/\"
+        target=\"_blank\" class=\"navSectionContentLink\">Washington Courts</a></td>\r\n</tr><tr
+        class=\"navSectionContentLink\">\r\n\t<td valign=\"top\"><img class=\"transparentStar\"
+        src=\"http://www.leg.wa.gov/SiteCollectionImages/transparentstar.gif\" style=\"border-width:0px;\"
+        /></td><td class=\"navSectionContentLinkTd\" valign=\"top\"><a href=\"https://fortress.wa.gov/ofm/fnspublic\"
+        target=\"_blank\" class=\"navSectionContentLink\">OFM Fiscal Note Website</a></td>\r\n</tr>\r\n\t\t\t\t\t\t</table>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div
+        style=\"text-align:center;padding-top:5px;\"><a href=\"http://access.wa.gov\"
+        target=\"_blank\"><img border=\"0\" alt=\"Access Washington\" src=\"/SiteCollectionImages/accesswa.gif\"/></a>\r\n\t\t\t\t<br
+        /><br /><a href=\"http://www.ncsl.org/default.aspx?TabId=20748\" target=\"_blank\"><img
+        border=\"0\" alt=\"NCSL Online Democracy Award icon\" src=\"http://www.leg.wa.gov/SiteCollectionImages/ncsl_award.gif\"></a></div>\r\n\t\t\t</div>\r\n\t\t\t<div
+        id=\"divContent\">\r\n\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t\t<div style=\"display:inline-block;width:100%\">\r\n\t\t\t\t<table
+        style=\"width:100%\" cellpadding=\"0\" cellspacing=\"0\">\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td
+        valign=\"top\"><div id=\"divBreadCrumb\">\r\n\t<div class=\"breadcrumb\">\r\n\t\t<span
+        id=\"ctl00_PlaceHolderTitleBreadcrumb_siteMapPath\"><span><a class=\"ms-sitemapdirectional\"
+        href=\"/Pages/mobileredirect.aspx\">Legislature Home</a></span><span> &gt;
+        </span><span><a title=\"House of Representatives\" class=\"ms-sitemapdirectional\"
+        href=\"/HOUSE/Pages/default.aspx\">House of Representatives</a></span><span>
+        &gt; </span><span><a class=\"ms-sitemapdirectional\" href=\"/House/Committees/Pages/default.aspx\">Committees</a></span><span>
+        &gt; </span><span><a class=\"ms-sitemapdirectional\" href=\"/House/Committees/APP/Pages/default.aspx\">Appropriations</a></span><span>
+        &gt; </span><span class=\"breadcrumbCurrent\">Committee Members and Staff</span></span>\r\n\t</div>\r\n</div></td>\r\n\t\t\t\t\t\t<td
+        valign=\"top\" align=\"right\" style=\"white-space:nowrap\"><div id=\"divLanguageAndPrint\"><a
+        href=\"#\" id=\"printVersionLink\">Print Version</a> | \r\n\t\t\t\t\t<a id=\"ctl00_lnkLanguage\"
+        disabled=\"disabled\" style=\"font-style:italic;\">No disponible en Espa\xF1ol</a></div>\r\n\t\t\t\t</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t</table>\r\n\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t\t\r\n<span
+        id=\"PageHeading\"><span id=\"ctl00_PlaceHolderMain_lblCommitteeHeading\">Appropriations</span></span><br/><hr
+        align=\"left\"/>\r\n<div id=\"PageContent\">\r\n<div id=\"ctl00_PlaceHolderMain_ctl00__ControlWrapper_RichHtmlField\"
+        style=\"display:inline\"><span class=CommitteeAddress>222A John L. O'Brien,
+        P.O. Box 40600, Olympia, WA 98504-0600 <br>Committee Hearings &amp; Bill Information:
+        (360) 786-7155<br>Legislative Hotline Operators: 1-800-562-6000<br></span></div>\r\n<br
+        /><span id=\"h2\">Committee Members</span><br/><br/>\r\n\t<table cellspacing=\"0\"
+        cellpadding=\"5\" rules=\"all\" border=\"1\" id=\"ctl00_PlaceHolderMain_grid\"
+        style=\"border-color:#CCCCCC;border-width:1px;border-style:solid;border-collapse:collapse;\">\r\n\t<tr
+        class=\"TableShadedRow\" align=\"left\" style=\"font-weight:bold;\">\r\n\t\t<td>Representative</td><td>Room</td><td>Phone</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl02_lblMember\"><a href='/House/Representatives/Pages/hunter.aspx'>Hunter,
+        Ross</a> (D) Chair</span>\r\n\t\t\t\t</td><td>JLOB 315</td><td>(360) 786-7936</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl03_lblMember\"><a
+        href='/House/Representatives/Pages/ormsby.aspx'>Ormsby, Timm</a> (D) Vice
+        Chair</span>\r\n\t\t\t\t</td><td>LEG 122H</td><td>(360) 786-7946</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl04_lblMember\"><a href='/House/Representatives/Pages/alexander.aspx'>Alexander,
+        Gary</a> (R) *</span>\r\n\t\t\t\t</td><td>LEG 426B</td><td>(360) 786-7824</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl05_lblMember\"><a
+        href='/House/Representatives/Pages/chandler.aspx'>Chandler, Bruce</a> (R)
+        **</span>\r\n\t\t\t\t</td><td>LEG 427B</td><td>(360) 786-7960</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl06_lblMember\"><a href='/House/Representatives/Pages/wilcox.aspx'>Wilcox,
+        J.T.</a> (R) **</span>\r\n\t\t\t\t</td><td>LEG 426A</td><td>(360) 786-7912</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl07_lblMember\"><a
+        href='/House/Representatives/Pages/buys.aspx'>Buys, Vincent</a> (R) </span>\r\n\t\t\t\t</td><td>JLOB
+        465</td><td>(360) 786-7854</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl08_lblMember\"><a href='/House/Representatives/Pages/carlyle.aspx'>Carlyle,
+        Reuven</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB 325</td><td>(360) 786-7814</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl09_lblMember\"><a
+        href='/House/Representatives/Pages/cody.aspx'>Cody, Eileen</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB
+        303</td><td>(360) 786-7978</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl10_lblMember\"><a href='/House/Representatives/Pages/dahlquist.aspx'>Dahlquist,
+        Cathy</a> (R) </span>\r\n\t\t\t\t</td><td>JLOB 426</td><td>(360) 786-7846</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl11_lblMember\"><a
+        href='/House/Representatives/Pages/dunshee.aspx'>Dunshee, Hans</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB
+        314</td><td>(360) 786-7804</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl12_lblMember\"><a href='/House/Representatives/Pages/fagan.aspx'>Fagan,
+        Susan</a> (R) </span>\r\n\t\t\t\t</td><td>JLOB 406</td><td>(360) 786-7942</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl13_lblMember\"><a
+        href='/House/Representatives/Pages/green.aspx'>Green, Tami</a> (D) </span>\r\n\t\t\t\t</td><td>LEG
+        429A</td><td>(360) 786-7958</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl14_lblMember\"><a href='/House/Representatives/Pages/haigh.aspx'>Haigh,
+        Kathy</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB 320</td><td>(360) 786-7966</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl15_lblMember\"><a
+        href='/House/Representatives/Pages/haler.aspx'>Haler, Larry</a> (R) </span>\r\n\t\t\t\t</td><td>LEG
+        122D</td><td>(360) 786-7986</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl16_lblMember\"><a href='/House/Representatives/Pages/harris.aspx'>Harris,
+        Paul</a> (R) </span>\r\n\t\t\t\t</td><td>JLOB 403</td><td>(360) 786-7976</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl17_lblMember\"><a
+        href='/House/Representatives/Pages/hudgins.aspx'>Hudgins, Zack</a> (D) </span>\r\n\t\t\t\t</td><td>LEG
+        438A</td><td>(360) 786-7956</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl18_lblMember\"><a href='/House/Representatives/Pages/hunt.aspx'>Hunt,
+        Sam</a> (D) </span>\r\n\t\t\t\t</td><td>LEG 438B</td><td>(360) 786-7992</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl19_lblMember\"><a
+        href='/House/Representatives/Pages/jinkins.aspx'>Jinkins, Laurie</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB
+        311</td><td>(360) 786-7930</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl20_lblMember\"><a href='/House/Representatives/Pages/kagi.aspx'>Kagi,
+        Ruth</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB 308</td><td>(360) 786-7910</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl21_lblMember\"><a
+        href='/House/Representatives/Pages/maxwell.aspx'>Maxwell, Marcie</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB
+        327</td><td>(360) 786-7894</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl22_lblMember\"><a href='/House/Representatives/Pages/morrell.aspx'>Morrell,
+        Dawn</a> (D) </span>\r\n\t\t\t\t</td><td>JLOB 306</td><td>(360) 786-7948</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl23_lblMember\"><a
+        href='/House/Representatives/Pages/parker.aspx'>Parker, Kevin</a> (R) </span>\r\n\t\t\t\t</td><td>JLOB
+        421</td><td>(360) 786-7922</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl24_lblMember\"><a href='/House/Representatives/Pages/pedersen.aspx'>Pedersen,
+        Jamie</a> (D) </span>\r\n\t\t\t\t</td><td>LEG 436B</td><td>(360) 786-7826</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl25_lblMember\"><a
+        href='/House/Representatives/Pages/pettigrew.aspx'>Pettigrew, Eric</a> (D)
+        </span>\r\n\t\t\t\t</td><td>LEG 434B</td><td>(360) 786-7838</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl26_lblMember\"><a href='/House/Representatives/Pages/pike.aspx'>Pike,
+        Liz</a> (R) </span>\r\n\t\t\t\t</td><td>LEG 122B</td><td>(360) 786-7812</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl27_lblMember\"><a
+        href='/House/Representatives/Pages/ross.aspx'>Ross, Charles</a> (R) </span>\r\n\t\t\t\t</td><td>LEG
+        122A</td><td>(360) 786-7856</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl28_lblMember\"><a href='/House/Representatives/Pages/schmick.aspx'>Schmick,
+        Joe</a> (R) </span>\r\n\t\t\t\t</td><td>JLOB 432</td><td>(360) 786-7844</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl29_lblMember\"><a
+        href='/House/Representatives/Pages/seaquist.aspx'>Seaquist, Larry</a> (D)
+        </span>\r\n\t\t\t\t</td><td>LEG 132C</td><td>(360) 786-7802</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl30_lblMember\"><a href='/House/Representatives/Pages/springer.aspx'>Springer,
+        Larry</a> (D) </span>\r\n\t\t\t\t</td><td>LEG 132E</td><td>(360) 786-7822</td>\r\n\t</tr><tr
+        class=\"TableShadedRow\">\r\n\t\t<td>\r\n\t\t\t\t\t<span id=\"ctl00_PlaceHolderMain_grid_ctl31_lblMember\"><a
+        href='/House/Representatives/Pages/sullivan.aspx'>Sullivan, Pat</a> (D) </span>\r\n\t\t\t\t</td><td>LEG
+        339A</td><td>(360) 786-7858</td>\r\n\t</tr><tr>\r\n\t\t<td>\r\n\t\t\t\t\t<span
+        id=\"ctl00_PlaceHolderMain_grid_ctl32_lblMember\"><a href='/House/Representatives/Pages/taylor.aspx'>Taylor,
+        David</a> (R) </span>\r\n\t\t\t\t</td><td>JLOB 428</td><td>(360) 786-7874</td>\r\n\t</tr>\r\n</table>\r\n\t<span
+        id=\"ctl00_PlaceHolderMain_lblHouseStar1\" style=\"FONT-SIZE: smaller\">*Ranking
+        Minority Member&nbsp;</span>\r\n\t<span id=\"ctl00_PlaceHolderMain_lblHouseStar2\"
+        style=\"FONT-SIZE: smaller\">**Asst. Ranking Minority Member</span>\r\n\t\r\n\t\r\n\t\r\n\t\r\n\t\r\n\t\r\n<br
+        /><br/>\r\n<div id=\"ctl00_PlaceHolderMain_ctl01__ControlWrapper_RichHtmlField\"
+        style=\"display:inline\"><h2><a id=staff></a>Committee Staff</h2>\r\n<table
+        style=\"border-bottom:#cccccc 1px solid;border-left:#cccccc 1px solid;border-collapse:collapse;border-top:#cccccc
+        1px solid;border-right:#cccccc 1px solid\" id=grid border=1 rules=all cellspacing=0
+        bordercolor=\"#cccccc\" cellpadding=5>\r\n<tbody>\r\n<tr style=\"font-weight:bold\"
+        class=TableShadedRow align=left>\r\n<td>Staff</td>\r\n<td>Room</td>\r\n<td>Phone</td></tr>\r\n<tr>\r\n<td><b>Charlie
+        Gavigan</b>, Coordinator</td>\r\n<td>JLOB 223</td>\r\n<td>(360) 786-7340</td></tr>\r\n<tr
+        class=TableShadedRow>\r\n<td><b>Dave Johnson</b>, Budget Coordinator</td>\r\n<td>JLOB
+        218</td>\r\n<td>(360) 786-7154</td></tr>\r\n<tr>\r\n<td><b>Kristen Fraser</b>,
+        Counsel</td>\r\n<td>JLOB 220</td>\r\n<td>(360) 786-7148</td></tr>\r\n<tr class=TableShadedRow>\r\n<td><b>Lisa
+        McCollum</b>, Legislative Asst.</td>\r\n<td>JLOB 222A</td>\r\n<td>(360) 786-7155</td></tr>\r\n<tr>\r\n<td><b>Rebecca
+        Lewis</b>, Legislative Asst.</td>\r\n<td>JLOB 225A</td>\r\n<td>(360) 786-7204</td></tr>\r\n<tr>\r\n<td
+        height=24 valign=bottom colspan=3>\r\n<h4><br>Compensation/Pensions </h4></td></tr>\r\n<tr
+        class=TableShadedRow>\r\n<td><b>David Pringle</b>, Counsel</td>\r\n<td>JLOB
+        226</td>\r\n<td>(360) 786-7310</td></tr>\r\n<tr>\r\n<td height=24 valign=bottom
+        colspan=3>\r\n<h4><br>Education </h4></td></tr>\r\n<tr class=TableShadedRow>\r\n<td><b>Jessica
+        Harrell</b>, Fiscal Analyst</td>\r\n<td>JLOB 210</td>\r\n<td>(360) 786-7349
+        </td></tr>\r\n<tr>\r\n<td><b>Wendy Polzin</b>, Fiscal Analyst</td>\r\n<td>JLOB
+        230</td>\r\n<td>(360) 786-7137</td></tr>\r\n<tr class=TableShadedRow>\r\n<td><b>Catrina
+        Lucero</b>, Fiscal Analyst</td>\r\n<td>JLOB 216</td>\r\n<td>(360) 786-7192</td></tr>\r\n<tr>\r\n<td
+        height=24 valign=bottom colspan=3>\r\n<h4><br>Government Operations </h4></td></tr>\r\n<tr
+        class=TableShadedRow>\r\n<td><b>Danielle Cruver</b>, Fiscal Analyst</td>\r\n<td>JLOB
+        211</td>\r\n<td>(360) 786-7157</td></tr>\r\n<tr>\r\n<td><b>Alex MacBain</b>,
+        Fiscal Analyst</td>\r\n<td>JLOB 221</td>\r\n<td>(360) 786-7288</td></tr>\r\n<tr
+        class=TableShadedRow>\r\n<td><b>Mary Mulholland</b>, Fiscal Analyst</td>\r\n<td>JLOB
+        219</td>\r\n<td>(360) 786-7391</td></tr>\r\n<tr>\r\n<td><b>Jeff Olsen,</b>\_Fiscal
+        Analyst</td>\r\n<td>JLOB 229</td>\r\n<td>(360) 786-7175</td></tr>\r\n<tr class=TableShadedRow>\r\n<td><b><b>Wendy
+        Polzin</b></b>, Fiscal Analyst</td>\r\n<td>JLOB 230</td>\r\n<td>(360) 786-7137</td></tr>\r\n<tr>\r\n<td
+        height=24 valign=bottom colspan=3>\r\n<h4><br>Human Services</h4></td></tr>\r\n<tr
+        class=TableShadedRow>\r\n<td><b>Erik Cornellier</b>, Fiscal Analyst</td>\r\n<td>JLOB
+        231</td>\r\n<td>(360) 786-7116</td></tr>\r\n<tr>\r\n<td><b>James Kettel</b>,
+        Fiscal Analyst</td>\r\n<td>JLOB 214</td>\r\n<td>(360) 786-7123 </td></tr>\r\n<tr
+        class=TableShadedRow>\r\n<td><b>Mary Mulholland</b>, Fiscal Analyst</td>\r\n<td>JLOB
+        219</td>\r\n<td>(360) 786-7391</td></tr>\r\n<tr>\r\n<td><b>Melissa Palmer</b>,
+        Fiscal Analyst</td>\r\n<td>JLOB 212</td>\r\n<td>(360) 786-7388</td></tr>\r\n<tr
+        class=TableShadedRow>\r\n<td><b>Andy Toulon</b>, Fiscal Analyst</td>\r\n<td>JLOB
+        222</td>\r\n<td>(360) 786-7178</td></tr>\r\n<tr>\r\n<td height=24 valign=bottom
+        colspan=3>\r\n<h4><br>Natural Resources</h4></td></tr>\r\n<tr class=TableShadedRow>\r\n<td><b>Michael
+        Bennion</b>, Fiscal Analyst</td>\r\n<td>JLOB 213</td>\r\n<td>(360) 786-7118</td></tr></tbody></table>\r\n<p><a
+        title=\"Office of Program Research Phone List\" href=\"/House/Committees/Documents/OPRPhone.pdf\">Office
+        of Program Research Phone List</a></p>\r\n<p><a title=\"\" href=\"/House/Committees/Documents/FiscalAssignments.pdf#APP\">House
+        Operating Budget Staff Assignments</a> </p></div>\r\n</div>\r\n\r\n\t\t\t\t\t<div
+        id=\"footerLinks\">\r\n\t\t\t\t\t\t<hr />\r\n\t\t\t\t\t\t<a href=\"http://apps.leg.wa.gov/billinfo/glossary.aspx\">Glossary&nbsp;of&nbsp;Terms</a>
+        | <a href=\"mailto:support@leg.wa.gov\">Comments&nbsp;about&nbsp;this&nbsp;site</a>
+        | <a href=\"/legislature/pages/PrivacyNotice.aspx\">Privacy&nbsp;Notice</a>
+        | <a href=\"/legislature/pages/adainfo.aspx\">Accessibility&nbsp;Information</a>
+        | <a href=\"/legislature/pages/disclaimer.aspx\">Disclaimer</a> | <a href=\"/legislature/pages/aboutus.aspx\">About&nbsp;Us</a><br/><br/>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t\t\r\n</div>\r\n\t\t\r\n\r\n<script
+        type=\"text/javascript\">\r\n//<![CDATA[\r\nfunction removeDiv(){var div=document.getElementById('footerLinks');var
+        divTemp=div;var done=false;var found=false;while(!done){if(divTemp.previousSibling==null){divTemp==null;done=true;break;}divTemp=divTemp.previousSibling;if(divTemp.nodeName.toUpperCase()=='DIV'){if(divTemp.style){if(divTemp.style.clear=='both'){done=true;found=true;}}}}if(found){div.parentNode.removeChild(divTemp);}}removeDiv();//]]>\r\n</script>\r\n<script
+        type='text/javascript'>var gaJsHost=(('https:'==document.location.protocol)?'https://ssl.':'http://www.');var
+        g_a_scr=document.createElement('script');g_a_scr.setAttribute('type','text/javascript');g_a_scr.setAttribute('src',gaJsHost+'google-analytics.com/ga.js');var
+        g_a_scr2=document.createElement('script');g_a_scr2.setAttribute('type','text/javascript');g_a_scr2.text=\"try{var
+        pageTracker=_gat._getTracker('UA-798075-27');pageTracker._trackPageview();}catch(e){}\";document.body.insertBefore(g_a_scr,document.body.firstChild);setTimeout(function(){document.body.insertBefore(g_a_scr2,document.body.firstChild.nextSibling);},1);</script>\r\n<script
+        type=\"text/javascript\">\r\n//<![CDATA[\r\nShowShortInsideTheLegMenu();var
+        __wpmExportWarning='This Web Part Page has been personalized. As a result,
+        one or more Web Part properties may contain confidential information. Make
+        sure the properties contain information that is safe for others to read. After
+        exporting this Web Part, view properties in the Web Part description file
+        (.WebPart) by using a text editor such as Microsoft Notepad.';var __wpmCloseProviderWarning='You
+        are about to close this Web Part.  It is currently providing data to other
+        Web Parts, and these connections will be deleted if this Web Part is closed.
+        \ To close this Web Part, click OK.  To keep this Web Part, click Cancel.';var
+        __wpmDeleteWarning='You are about to permanently delete this Web Part.  Are
+        you sure you want to do this?  To delete this Web Part, click OK.  To keep
+        this Web Part, click Cancel.';var zz1_QuickLaunchMenu_Data = new Object();\r\nzz1_QuickLaunchMenu_Data.disappearAfter
+        = 500;\r\nzz1_QuickLaunchMenu_Data.horizontalOffset = 0;\r\nzz1_QuickLaunchMenu_Data.verticalOffset
+        = 0;\r\nif (typeof(overrideMenu_HoverStatic) == 'function' && typeof(Menu_HoverStatic)
+        == 'function')\n{\n_spBodyOnLoadFunctionNames.push('enableFlyoutsAfterDelay');\nMenu_HoverStatic
+        = overrideMenu_HoverStatic;\n}\nvar flyoutsAllowed = false;\nfunction enableFlyoutsAfterDelay()\n{\nsetTimeout('flyoutsAllowed
+        = true;', 50);\n}\nfunction overrideMenu_HoverStatic(item)\n{\nif (!flyoutsAllowed
+        || (document.readyState != null && document.readyState != 'complete'))\n{\nsetTimeout(delayMenu_HoverStatic(item),
+        50);\n}\nelse\n{\n// this code is the default ASP.NET implementation of Menu_HoverStatic\nvar
+        node = Menu_HoverRoot(item);\nvar data = Menu_GetData(item);\nif (!data) return;\n__disappearAfter
+        = data.disappearAfter;\nMenu_Expand(node, data.horizontalOffset, data.verticalOffset);\n}\n}\nfunction
+        delayMenu_HoverStatic(item)\n{\nreturn (function()\n{\noverrideMenu_HoverStatic(item);\n});\n}\n//]]>\r\n</script>\r\n</form>\r\n\r\n</body>\r\n\r\n</html>\r\n"
+    headers:
+      cache-control:
+      - max-age=1800
+      - private
+      connection:
+      - keep-alive
+      content-length:
+      - '39233'
+      content-security-policy:
+      - 'default-src ''self'' ''unsafe-eval'' ''unsafe-inline'' data: blob: archive.org
+        web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org
+        analytics.archive.org pragma.archivelab.org wwwb-events.archive.org'
+      content-type:
+      - text/html; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 01:18:18 GMT
+      link:
+      - <http://www.leg.wa.gov:80/House/Committees/APP/Pages/MembersStaff.aspx>; rel="original",
+        <https://web.archive.org/web/timemap/link/http://www.leg.wa.gov:80/House/Committees/APP/Pages/MembersStaff.aspx>;
+        rel="timemap"; type="application/link-format", <https://web.archive.org/web/http://www.leg.wa.gov:80/House/Committees/APP/Pages/MembersStaff.aspx>;
+        rel="timegate"
+      memento-datetime:
+      - Fri, 22 Feb 2013 05:19:48 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - captures_list;dur=0.408952, exclusion.robots;dur=0.051067, exclusion.robots.policy;dur=0.044412,
+        esindex;dur=0.006105, cdx.remote;dur=3.424596, LoadShardBlock;dur=90.378486,
+        PetaboxLoader3.datanode;dur=104.839564, PetaboxLoader3.resolve;dur=131.946615,
+        load_resource;dur=210.102430
+      - TR;dur=0,Tw;dur=0,Tc;dur=1
+      - MISS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app26-dc8
+      x-archive-orig-cache-control:
+      - private
+      x-archive-orig-connection:
+      - close
+      x-archive-orig-content-length:
+      - '39233'
+      x-archive-orig-date:
+      - Fri, 22 Feb 2013 05:19:48 GMT
+      x-archive-orig-expires:
+      - Fri, 22 Feb 2013 05:29:48 GMT
+      x-archive-orig-server:
+      - Microsoft-IIS/6.0
+      x-archive-orig-vary:
+      - '*'
+      x-archive-orig-x-aspnet-version:
+      - 2.0.50727
+      x-archive-orig-x-powered-by:
+      - ASP.NET
+      x-archive-src:
+      - alexa20130223-08/52_32_20130222051921_crawl100.arc.gz
+      x-as:
+      - '16509'
+      x-location:
+      - All
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - MISS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '319'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

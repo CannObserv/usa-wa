@@ -1,0 +1,203 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - wslwebservices.leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://wslwebservices.leg.wa.gov/RcwCiteAffectedService.asmx?wsdl
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<wsdl:definitions xmlns:s=\"http://www.w3.org/2001/XMLSchema\"
+        xmlns:soap12=\"http://schemas.xmlsoap.org/wsdl/soap12/\" xmlns:http=\"http://schemas.xmlsoap.org/wsdl/http/\"
+        xmlns:mime=\"http://schemas.xmlsoap.org/wsdl/mime/\" xmlns:tns=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:soap=\"http://schemas.xmlsoap.org/wsdl/soap/\" xmlns:tm=\"http://microsoft.com/wsdl/mime/textMatching/\"
+        xmlns:soapenc=\"http://schemas.xmlsoap.org/soap/encoding/\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">\r\n  <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information on RCW cites affected
+        by legislation of the Washington State Legislature.</wsdl:documentation>\r\n
+        \ <wsdl:types>\r\n    <s:schema elementFormDefault=\"qualified\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\">\r\n
+        \     <s:element name=\"GetLegislationAffectingRcwCite\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"rcwCite\" type=\"s:string\" />\r\n          </s:sequence>\r\n
+        \       </s:complexType>\r\n      </s:element>\r\n      <s:element name=\"GetLegislationAffectingRcwCiteResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetLegislationAffectingRcwCiteResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:complexType name=\"ArrayOfLegislationInfo\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"unbounded\"
+        name=\"LegislationInfo\" nillable=\"true\" type=\"tns:LegislationInfo\" />\r\n
+        \       </s:sequence>\r\n      </s:complexType>\r\n      <s:complexType name=\"LegislationInfo\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"Biennium\" type=\"s:string\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"BillId\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"BillNumber\" type=\"s:int\" />\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"SubstituteVersion\"
+        type=\"s:int\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"EngrossedVersion\" type=\"s:int\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"ShortLegislationType\" type=\"tns:LegislationType\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"OriginalAgency\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"Active\" type=\"s:boolean\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"DisplayNumber\" type=\"s:string\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"LegislationType\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"ShortLegislationType\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"LongLegislationType\" type=\"s:string\"
+        />\r\n        </s:sequence>\r\n      </s:complexType>\r\n      <s:element
+        name=\"GetLegislationAffectingRcw\">\r\n        <s:complexType>\r\n          <s:sequence>\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\"
+        />\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"rcwCite\"
+        type=\"s:string\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetLegislationAffectingRcwResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetLegislationAffectingRcwResult\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"ArrayOfLegislationInfo\" nillable=\"true\"
+        type=\"tns:ArrayOfLegislationInfo\" />\r\n    </s:schema>\r\n  </wsdl:types>\r\n
+        \ <wsdl:message name=\"GetLegislationAffectingRcwCiteSoapIn\">\r\n    <wsdl:part
+        name=\"parameters\" element=\"tns:GetLegislationAffectingRcwCite\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwCiteSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetLegislationAffectingRcwCiteResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetLegislationAffectingRcw\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetLegislationAffectingRcwResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwCiteHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"rcwCite\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwCiteHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"rcwCite\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwCiteHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"rcwCite\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwCiteHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"rcwCite\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetLegislationAffectingRcwHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfLegislationInfo\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:portType name=\"RcwCiteAffectedServiceSoap\">\r\n
+        \   <wsdl:operation name=\"GetLegislationAffectingRcwCite\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns legislation that affect
+        the RCW Cite. &lt;BR&gt;Exception thrown for invalid biennium or rcwCite.
+        &lt;BR&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetLegislationAffectingRcwCiteSoapIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetLegislationAffectingRcwCiteSoapOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationAffectingRcw\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        legislation that affect the RCW within the title, chapter, or section. &lt;BR&gt;Exception
+        thrown for invalid biennium or rcwCite. &lt;BR&gt;Expects biennium to be in
+        the format: 2005-06</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetLegislationAffectingRcwSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationAffectingRcwSoapOut\"
+        />\r\n    </wsdl:operation>\r\n  </wsdl:portType>\r\n  <wsdl:portType name=\"RcwCiteAffectedServiceHttpGet\">\r\n
+        \   <wsdl:operation name=\"GetLegislationAffectingRcwCite\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns legislation that affect
+        the RCW Cite. &lt;BR&gt;Exception thrown for invalid biennium or rcwCite.
+        &lt;BR&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetLegislationAffectingRcwCiteHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationAffectingRcwCiteHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationAffectingRcw\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        legislation that affect the RCW within the title, chapter, or section. &lt;BR&gt;Exception
+        thrown for invalid biennium or rcwCite. &lt;BR&gt;Expects biennium to be in
+        the format: 2005-06</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetLegislationAffectingRcwHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationAffectingRcwHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n  </wsdl:portType>\r\n  <wsdl:portType name=\"RcwCiteAffectedServiceHttpPost\">\r\n
+        \   <wsdl:operation name=\"GetLegislationAffectingRcwCite\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns legislation that affect
+        the RCW Cite. &lt;BR&gt;Exception thrown for invalid biennium or rcwCite.
+        &lt;BR&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetLegislationAffectingRcwCiteHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationAffectingRcwCiteHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationAffectingRcw\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        legislation that affect the RCW within the title, chapter, or section. &lt;BR&gt;Exception
+        thrown for invalid biennium or rcwCite. &lt;BR&gt;Expects biennium to be in
+        the format: 2005-06</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetLegislationAffectingRcwHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetLegislationAffectingRcwHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n  </wsdl:portType>\r\n  <wsdl:binding name=\"RcwCiteAffectedServiceSoap\"
+        type=\"tns:RcwCiteAffectedServiceSoap\">\r\n    <soap:binding transport=\"http://schemas.xmlsoap.org/soap/http\"
+        />\r\n    <wsdl:operation name=\"GetLegislationAffectingRcwCite\">\r\n      <soap:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationAffectingRcwCite\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationAffectingRcw\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationAffectingRcw\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"RcwCiteAffectedServiceSoap12\" type=\"tns:RcwCiteAffectedServiceSoap\">\r\n
+        \   <soap12:binding transport=\"http://schemas.xmlsoap.org/soap/http\" />\r\n
+        \   <wsdl:operation name=\"GetLegislationAffectingRcwCite\">\r\n      <soap12:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationAffectingRcwCite\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetLegislationAffectingRcw\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetLegislationAffectingRcw\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"RcwCiteAffectedServiceHttpGet\" type=\"tns:RcwCiteAffectedServiceHttpGet\">\r\n
+        \   <http:binding verb=\"GET\" />\r\n    <wsdl:operation name=\"GetLegislationAffectingRcwCite\">\r\n
+        \     <http:operation location=\"/GetLegislationAffectingRcwCite\" />\r\n
+        \     <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationAffectingRcw\">\r\n
+        \     <http:operation location=\"/GetLegislationAffectingRcw\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \ </wsdl:binding>\r\n  <wsdl:binding name=\"RcwCiteAffectedServiceHttpPost\"
+        type=\"tns:RcwCiteAffectedServiceHttpPost\">\r\n    <http:binding verb=\"POST\"
+        />\r\n    <wsdl:operation name=\"GetLegislationAffectingRcwCite\">\r\n      <http:operation
+        location=\"/GetLegislationAffectingRcwCite\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetLegislationAffectingRcw\">\r\n
+        \     <http:operation location=\"/GetLegislationAffectingRcw\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n  </wsdl:binding>\r\n  <wsdl:service name=\"RcwCiteAffectedService\">\r\n
+        \   <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information
+        on RCW cites affected by legislation of the Washington State Legislature.</wsdl:documentation>\r\n
+        \   <wsdl:port name=\"RcwCiteAffectedServiceSoap\" binding=\"tns:RcwCiteAffectedServiceSoap\">\r\n
+        \     <soap:address location=\"https://wslwebservices.leg.wa.gov/RcwCiteAffectedService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"RcwCiteAffectedServiceSoap12\"
+        binding=\"tns:RcwCiteAffectedServiceSoap12\">\r\n      <soap12:address location=\"https://wslwebservices.leg.wa.gov/RcwCiteAffectedService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"RcwCiteAffectedServiceHttpGet\"
+        binding=\"tns:RcwCiteAffectedServiceHttpGet\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/RcwCiteAffectedService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"RcwCiteAffectedServiceHttpPost\"
+        binding=\"tns:RcwCiteAffectedServiceHttpPost\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/RcwCiteAffectedService.asmx\"
+        />\r\n    </wsdl:port>\r\n  </wsdl:service>\r\n</wsdl:definitions>"
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '13517'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:54:37 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="3de86e5110fb3e49cb4c962c513575d4", dtSInfo;desc="0", dtRpid;desc="1729601117"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

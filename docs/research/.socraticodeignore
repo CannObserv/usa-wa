@@ -1,0 +1,5 @@
+# SocratiCode ignore for the docs/research directory artifact (#643).
+# A directory artifact reads only this file at its root; the repo-root
+# .socraticodeignore does not reach it. The cassettes are vcrpy recordings,
+# base64 PDF bodies among them: evidence to replay, not prose to search.
+cassettes/

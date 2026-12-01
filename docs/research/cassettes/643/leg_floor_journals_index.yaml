@@ -1,0 +1,1327 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://leg.wa.gov/bills-meetings-and-session/session/session-documents/floor-journals/
+  response:
+    body:
+      string: "<!DOCTYPE html>\r\n<html lang=\"en\"><head><script type=\"text/javascript\"
+        src=\"/ruxitagentjs_ICA7NVfqrux_10349261020121938.js\" data-dtconfig=\"rid=RID_1051949674|rpid=-363956166|domain=wa.gov|reportUrl=/rb_bf18608ouf|app=c476aa9fa5be6117|srtbv=4|owasp=1|featureHash=ICA7NVfqrux|srsr=10000|rdnt=1|uxrgce=1|cuc=34ku8urp|mel=100000|dpvc=1|lastModification=1794330058098|tp=500,50,0|srbbv=3|agentUri=/ruxitagentjs_ICA7NVfqrux_10349261020121938.js\"></script><script
+        async src=\"https://www.googletagmanager.com/gtag/js?id=G-VSVGTQ2WB2\"></script>\r\n
+        \       <script>\r\n            window.dataLayer = window.dataLayer || [];\r\n
+        \           function gtag() { dataLayer.push(arguments); }\r\n            gtag('js',
+        new Date());\r\n\r\n            gtag('config', 'G-VSVGTQ2WB2');\r\n        </script><script
+        async src=\"https://siteimproveanalytics.com/js/siteanalyze_7013.js\"></script><meta
+        charset=\"utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width,
+        initial-scale=1.0\">\r\n    <meta name=\"application-name\" content=\"Washington
+        State Legislature\">\r\n    <base href=\"/\">\r\n    <link rel=\"stylesheet\"
+        href=\"/lib/font-awesome/css/all.min.css\">\r\n    <link rel=\"stylesheet\"
+        href=\"custom.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\" />\r\n    <link
+        rel=\"stylesheet\" href=\"legtech-table/legtech-table.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <link rel=\"stylesheet\" href=\"legtech-accordion/legtech-accordion.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <link href=\"PublicWebsite.Host.styles.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        rel=\"stylesheet\" />\r\n    <link rel=\"stylesheet\" href=\"./_content/PublicWebsite.Shared.Components/styles/pw-global.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <script src=\"/lib/bootstrap/bootstrap.min.js\"></script>\r\n    <script
+        src=\"/site.min.js?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"></script>\r\n
+        \   <script src=\"./_content/PublicWebsite.Shared.Components/js/navigation.js?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"></script>\r\n\r\n
+        \   <script src=\"https://www.google.com/recaptcha/enterprise.js\"></script>\r\n
+        \   \r\n    \r\n\r\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\"
+        href=\"//app.leg.wa.gov/assets/images/WSLicon192.png\" />\r\n\r\n    <link
+        rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\">\r\n\r\n    \r\n    <link
+        rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"//app.leg.wa.gov/assets/images/WSLicon180.png\"
+        />\r\n\r\n    \r\n    <link rel=\"manifest\" href=\"/manifest.webmanifest\">\r\n\r\n
+        \   \r\n    <meta property=\"og:image\" content=\"//app.leg.wa.gov/assets/images/WSLicon-social-preview.jpg\"
+        />\r\n\r\n    <meta property=\"og:image:width\" content=\"1200\">\r\n\r\n
+        \   <meta property=\"og:image:height\" content=\"630\">\r\n\r\n    <meta property=\"og:image:alt\"
+        content=\"Washington State Legislature\">\r\n\r\n    <meta property=\"og:type\"
+        content=\"website\">\r\n\r\n    <meta property=\"og:title\" content=\"Washington
+        State Legislature\">\r\n\r\n    <title>Floor journals by session</title></head>\r\n\r\n<body><div
+        id=\"mainlayoutContainer\">\r\n\r\n    <div class=\"visually-hidden\"><a href=\"#content\">Skip
+        to main content</a></div>\r\n    \r\n    <div class=\"pw-header-component\"
+        b-941zr87zcj><header b-941zr87zcj><div id=\"menu-open\" b-941zr87zcj><button
+        onclick=\"Navigation.openMenu();\" b-941zr87zcj><i class=\"fa-solid fa-bars\"
+        b-941zr87zcj></i> <span b-941zr87zcj>Menu</span></button></div>\r\n        <div
+        class=\"row g-0\" b-941zr87zcj><div class=\"col-4\" b-941zr87zcj><a href=\"https://leg.wa.gov\"
+        b-941zr87zcj><img src=\"_content/PublicWebsite.Shared.Components/images/logo.svg\"
+        class=\"page-logo\" alt=\"Washington State Legislature Home\" id=\"logo\"
+        b-941zr87zcj></a></div>\r\n            <div class=\"col-8\" b-941zr87zcj><div
+        id=\"siteSearch\" class=\"float-end\" b-941zr87zcj><div class=\"input-group\"
+        b-941zr87zcj><label class=\"visually-hidden\" for=\"headerSearchTerm\" b-941zr87zcj>Website
+        Search Term</label>\r\n\r\n                        <input type=\"text\" id=\"headerSearchTerm\"
+        class=\"input-text search-term site-search-input\" placeholder=\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\"
+        b-941zr87zcj>\r\n\r\n                        <button onclick=\"Navigation.siteSearch(this);\"
+        data-use-new-search=\"true\" b-941zr87zcj>\r\n                            Search
+        <i class=\"fa-solid fa-arrow-right\" b-941zr87zcj></i></button></div></div>\r\n\r\n
+        \               <div id=\"googleOptions\" class=\"float-end\" b-941zr87zcj><div
+        id=\"googleTranslate\" b-941zr87zcj></div></div></div></div></header></div>\r\n\r\n<script
+        type=\"text/javascript\" src=\"//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit\"
+        b-941zr87zcj></script>\r\n    <div class=\"pw-navbar-component\" b-bu8pxafeas><nav
+        b-bu8pxafeas><div id=\"menu-close\" b-bu8pxafeas><div b-bu8pxafeas>\r\n                Menu\r\n
+        \           </div>\r\n            <div b-bu8pxafeas><button onclick=\"Navigation.closeMenu();\"
+        b-bu8pxafeas><i class=\"fa-solid fa-xmark\" b-bu8pxafeas></i>\r\n                    <span
+        b-bu8pxafeas>Menu</span></button></div></div>\r\n\r\n        <div id=\"menu-tools\"
+        b-bu8pxafeas><div id=\"nav-google-container\" b-bu8pxafeas></div>\r\n            <div
+        id=\"site-search\" b-bu8pxafeas><div class=\"input-group\" b-bu8pxafeas><label
+        for=\"nav-searchterm\" b-bu8pxafeas>Website Search Term</label>\r\n\r\n                    <input
+        type=\"text\" id=\"nav-searchterm\" class=\"site-search-input\" placeholder=\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\"
+        b-bu8pxafeas>\r\n\r\n                    <button onclick=\"Navigation.siteSearch(this);\"
+        data-use-new-search=\"true\" b-bu8pxafeas>\r\n                        Search
+        <i class=\"fa-solid fa-arrow-right\" b-bu8pxafeas></i></button></div></div></div>\r\n\r\n
+        \       <ul role=\"list\" class=\"level1\" b-bu8pxafeas><li role=\"listitem\"
+        b-bu8pxafeas><span class=\"desktop-link active\" b-bu8pxafeas><a href=\"/bills-meetings-and-session/\"
+        class=\"dropdown-item\" b-bu8pxafeas>Bills, meetings, and session</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-expanded=\"false\" aria-label=\"Open or close &#x27;Bills, meetings,
+        and session&#x27; sub-menu\" aria-controls=\"level1-menu-0\" id=\"level1-button-0\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\" b-bu8pxafeas></i></button></span>\r\n
+        \                           <span class=\"mobile-link\" b-bu8pxafeas><a href=\"/bills-meetings-and-session/\"
+        b-bu8pxafeas>Bills, meetings, and session</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or
+        close &#x27;Bills, meetings, and session&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-0\" id=\"level1-button-0\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  active\"
+        id=\"level1-menu-0\" role=\"region\" aria-labelledby=\"level1-button-0\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/\"
+        target=\"_self\" b-bu8pxafeas>Bills</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Bills&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-0\" id=\"level2-button-0\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\"
+        id=\"level2-menu-0\" role=\"region\" aria-labelledby=\"level2-button-0\" b-bu8pxafeas><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/how-to-track-a-bill/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to track a bill</a></li><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/how-to-comment-on-a-bill/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to comment on a
+        bill</a></li><li b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/help-with-bills/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Help with bills</a></li><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/data-and-statistics/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Data and statistics</a></li><li
+        b-bu8pxafeas><a href=\"https://app.leg.wa.gov/billinfo/prefiled\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Prefiled bills</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://app.leg.wa.gov/committeeschedules/\"
+        target=\"_self\" b-bu8pxafeas>Meeting schedules</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/session/\" target=\"_self\"
+        b-bu8pxafeas>Session</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Session&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-1\" id=\"level2-button-1\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-1\"
+        role=\"region\" aria-labelledby=\"level2-button-1\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/bills-meetings-and-session/session/how-to-testify-at-a-committee-meeting/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to testify at a
+        committee meeting</a></li><li b-bu8pxafeas><a href=\"/bills-meetings-and-session/session/session-documents/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Session documents</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://app.leg.wa.gov/billinfo/initiatives\"
+        target=\"_self\" b-bu8pxafeas>Initiatives and referenda</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\" b-bu8pxafeas><span
+        class=\"desktop-link \" b-bu8pxafeas><a href=\"/state-laws-and-rules/\" class=\"dropdown-item\"
+        b-bu8pxafeas>State laws and rules</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;State laws and rules&#x27; sub-menu\" aria-controls=\"level1-menu-1\"
+        id=\"level1-button-1\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/\" b-bu8pxafeas>State laws and
+        rules</a>\r\n                                <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;State laws and rules&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-1\" id=\"level1-button-1\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-1\" role=\"region\" aria-labelledby=\"level1-button-1\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-constitution/\"
+        target=\"_self\" b-bu8pxafeas>Washington State Constitution</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/\"
+        target=\"_self\" b-bu8pxafeas>State laws (RCW)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State laws (RCW)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-2\" id=\"level2-button-2\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-2\" role=\"region\"
+        aria-labelledby=\"level2-button-2\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/session-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Session laws</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/past-versions-of-state-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Past versions of state
+        laws</a></li><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/help-with-state-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Help with state laws</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/state-rules-wac/\"
+        target=\"_self\" b-bu8pxafeas>State rules (WAC)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State rules (WAC)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-3\" id=\"level2-button-3\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-3\" role=\"region\"
+        aria-labelledby=\"level2-button-3\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-rules-wac/past-versions-of-state-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Past versions of state
+        rules</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/\"
+        target=\"_self\" b-bu8pxafeas>Washington State Register</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Washington State Register&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-4\" id=\"level2-button-4\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-4\" role=\"region\"
+        aria-labelledby=\"level2-button-4\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-help/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Rule-making help</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-activity/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Rule-making activity</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-help/rule-drafting-service-rds/\"
+        target=\"_self\" b-bu8pxafeas>Rule Drafting Service (RDS)</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\" b-bu8pxafeas><span
+        class=\"desktop-link \" b-bu8pxafeas><a href=\"/learn-and-participate/\" class=\"dropdown-item\"
+        b-bu8pxafeas>Learn and participate</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Learn and participate&#x27; sub-menu\" aria-controls=\"level1-menu-2\"
+        id=\"level1-button-2\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/learn-and-participate/\" b-bu8pxafeas>Learn and participate</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;Learn and participate&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-2\" id=\"level1-button-2\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-2\" role=\"region\" aria-labelledby=\"level1-button-2\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/\"
+        target=\"_self\" b-bu8pxafeas>Civic education programs</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Civic education programs&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-5\" id=\"level2-button-5\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-5\" role=\"region\"
+        aria-labelledby=\"level2-button-5\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/page-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Page Program</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/internship-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Internship Program</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/legislative-scholar-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Scholar
+        Program</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/how-a-bill-becomes-a-law/\"
+        target=\"_self\" b-bu8pxafeas>How a bill becomes a law</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/how-to-participate-in-the-lawmaking-process/\"
+        target=\"_self\" b-bu8pxafeas>How to participate in the lawmaking process</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/\"
+        target=\"_self\" b-bu8pxafeas>Educational resources</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Educational resources&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-6\" id=\"level2-button-6\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-6\"
+        role=\"region\" aria-labelledby=\"level2-button-6\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/learn-and-participate/educational-resources/classroom-and-learning-materials/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Classroom and learning
+        materials</a></li><li b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/legislative-documents-in-alphabetical-order/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative documents
+        in alphabetical order</a></li><li b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/pension-education/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Pension education</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/state-symbols/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>State symbols</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/civics-organizations/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Civics organizations</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://fiscal.wa.gov/\" target=\"_blank\"
+        b-bu8pxafeas>State budgets (fiscal.wa.gov)</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/learn-and-participate/glossary/\" target=\"_self\"
+        b-bu8pxafeas>Glossary of legislative terms</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\"
+        b-bu8pxafeas><span class=\"desktop-link \" b-bu8pxafeas><a href=\"/legislators/\"
+        class=\"dropdown-item\" b-bu8pxafeas>Legislators</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Legislators&#x27; sub-menu\" aria-controls=\"level1-menu-3\"
+        id=\"level1-button-3\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/legislators/\" b-bu8pxafeas>Legislators</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or
+        close &#x27;Legislators&#x27; sub-menu\" aria-expanded=\"false\" aria-controls=\"level1-menu-3\"
+        id=\"level1-button-3\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span><ul class=\"level2  \" id=\"level1-menu-3\"
+        role=\"region\" aria-labelledby=\"level1-button-3\" b-bu8pxafeas><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"https://app.leg.wa.gov/districtfinder\" target=\"_self\"
+        b-bu8pxafeas>District Finder</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/legislators/legislator-directories/\" target=\"_self\"
+        b-bu8pxafeas>Legislator directories</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/legislators/how-to-send-a-message-to-a-legislator/\"
+        target=\"_self\" b-bu8pxafeas>How to send a message to a legislator</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/\"
+        target=\"_self\" b-bu8pxafeas>House and Senate class photos</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House and Senate class photos&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-7\" id=\"level2-button-7\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-7\" role=\"region\"
+        aria-labelledby=\"level2-button-7\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/house-class-photos/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>House Class Photos</a></li><li
+        b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/senate-class-photos/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate Class Photos</a></li></ul></div></div></li></ul></li><li
+        role=\"listitem\" b-bu8pxafeas><span class=\"desktop-link \" b-bu8pxafeas><a
+        href=\"/about-the-legislature/\" class=\"dropdown-item\" b-bu8pxafeas>About
+        the Legislature</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\" aria-label=\"Open
+        or close &#x27;About the Legislature&#x27; sub-menu\" aria-controls=\"level1-menu-4\"
+        id=\"level1-button-4\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/about-the-legislature/\" b-bu8pxafeas>About the Legislature</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;About the Legislature&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-4\" id=\"level1-button-4\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-4\" role=\"region\" aria-labelledby=\"level1-button-4\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/\"
+        target=\"_self\" b-bu8pxafeas>House of Representatives</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House of Representatives&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-8\" id=\"level2-button-8\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-8\" role=\"region\"
+        aria-labelledby=\"level2-button-8\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/house-administration/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>House Administration</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/office-of-program-research/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of Program Research</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/senate/\"
+        target=\"_self\" b-bu8pxafeas>Senate</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Senate&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-9\" id=\"level2-button-9\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-9\"
+        role=\"region\" aria-labelledby=\"level2-button-9\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/senate/senate-committee-services/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Senate Committee Services</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/senate/schedules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Schedules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/senate/leadership/\" target=\"_self\" class=\"dropdown-item\"
+        b-bu8pxafeas>Leadership</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/senate/administration/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Administration</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/committees/\"
+        target=\"_self\" b-bu8pxafeas>Committees</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/about-the-legislature/legislative-information-center/\"
+        target=\"_self\" b-bu8pxafeas>Legislative Information Center</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/\"
+        target=\"_self\" b-bu8pxafeas>Legislative agencies</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative agencies&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-10\" id=\"level2-button-10\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-10\"
+        role=\"region\" aria-labelledby=\"level2-button-10\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-agencies/jlarc/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Joint Legislative Audit and Review Committee
+        (JLARC)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/jtc/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Joint Transportation
+        Committee (JTC)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leb/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Ethics Board
+        (LEB)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leap/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Evaluation
+        and Accountability Program (LEAP) Committee</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leg-tech/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Service
+        Center (LEG-TECH)</a></li><li b-bu8pxafeas><a href=\"https://lss.leg.wa.gov/\"
+        target=\"_blank\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Support
+        Services (LSS)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/cro/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of the Code Reviser
+        (CRO)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/osllr/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of State Legislative
+        Labor Relations (OSLLR)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/osa/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of the State
+        Actuary (OSA)</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/\"
+        target=\"_self\" b-bu8pxafeas>Legislative procedures</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative procedures&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-11\" id=\"level2-button-11\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-11\"
+        role=\"region\" aria-labelledby=\"level2-button-11\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/house-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>House rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/senate-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Senate rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/joint-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Joint rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/reeds-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Reed&#x27;s Rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/senate-emergency-parliamentary-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate emergency parliamentary
+        rules</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/senate/administration/senate-hearing-room-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate hearing room
+        rules</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/code-revisers-office-procedures/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Code Reviser&#x27;s
+        Office Procedures</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/ethics-board-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics Board rules</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-constitution/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Washington State Constitution</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/ethics/\"
+        target=\"_self\" b-bu8pxafeas>Ethics</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Ethics&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-12\" id=\"level2-button-12\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\"
+        id=\"level2-menu-12\" role=\"region\" aria-labelledby=\"level2-button-12\"
+        b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-advisory-opinions/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics advisory opinions</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-complaint-opinions/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics complaint opinions</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-alerts/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Ethics alerts</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/ethics/ethics-reports/\" target=\"_self\" class=\"dropdown-item\"
+        b-bu8pxafeas>Ethics reports</a></li><li b-bu8pxafeas><a href=\"https://na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhDBxzMxm9qEzn8gS4ZvtX5ndW2xR0OmlGlKuIpLSJqHtsZIL4IEUmhDnWTVk-tKJpo*\"
+        target=\"_blank\" class=\"dropdown-item\" b-bu8pxafeas>Ethics complaint form</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/\"
+        target=\"_self\" b-bu8pxafeas>History of the Legislature</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;History of the Legislature&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-13\" id=\"level2-button-13\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-13\" role=\"region\"
+        aria-labelledby=\"level2-button-13\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/enabling-act/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Enabling Act</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/territorial-history/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Territorial history</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/senate-presidents/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate Presidents</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/preserving-capitol-furniture/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Preserving Capitol furniture</a></li></ul></div></div></li></ul></li></ul>\r\n
+        \       <div id=\"submenu-container\" b-bu8pxafeas></div></nav></div>\r\n
+        \   <div class=\"row g-0\"><main id=\"content\" class=\"col\">\r\n\r\n<div
+        class=\"row g-0\"><div class=\"col\"><div class=\"template-basicgrid-fullpage\">\r\n
+        \           <div class=\"content-background\"><div class=\"content-container\"><div
+        class=\"block block-breadcrumb\"><div class=\"block-container-inner\"><div
+        class=\"single-column\"><a class=\"link link-links\" href=\"/\">Home</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><a class=\"link link-links\" href=\"/bills-meetings-and-session/\">Bills,
+        meetings, and session</a>\r\n    <span>&nbsp;/&nbsp;</span><a class=\"link
+        link-links\" href=\"/bills-meetings-and-session/session/\">Session</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><a class=\"link link-links\" href=\"/bills-meetings-and-session/session/session-documents/\">Session
+        documents</a>\r\n    <span>&nbsp;/&nbsp;</span><span>Floor journals by session</span></div></div></div></div></div>\r\n
+        \           <div class=\"content-background block-white\"><div class=\"content-container\"><div
+        class=\"block block-white block-title\"><div class=\"block-container-inner
+        \"><div class=\"single-column\"><h1>Floor journals by session</h1><p>Floor
+        journals have information about specific legislative sessions from 1890 to
+        2026. </p></div></div></div></div></div><div class=\"content-background block-transparent\"><div
+        class=\"content-container\"><div class=\"block block-transparent block-columns\"><div
+        class=\"column-main\"><div class=\"content-background block-transparent\"><div
+        class=\"content-container\"><div class=\"block block-body\"><div class=\"block-container-inner\"><div
+        class=\"single-column\"><p style=\"text-align: left\">Approved by the voters
+        November 6, 1979, annual sessions convened in 1980.&nbsp;</p></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">House journals
+        1996-2026 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>House
+        journals 1996-2023</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/a1hfgfqf/2026-house-journal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2026 House journal PDF 27.14 Megabytes\">2026
+        House journal <span class='extension'>(PDF 27.14 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/2cqprbeq/2025-house-journal-vol3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2025 House journal vol 3 PDF 14.34
+        Megabytes\">2025 House journal vol 3 <span class='extension'>(PDF 14.34 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/mfdblrkx/2025-house-journal-vol-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2025 House journal vol 2 PDF 11.85
+        Megabytes\">2025 House journal vol 2 <span class='extension'>(PDF 11.85 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xutfbxsh/2025-house-journal-vol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2025 House journal vol 1 PDF 13.15
+        Megabytes\">2025 House journal vol 1 <span class='extension'>(PDF 13.15 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/bacbxib0/2024-house-journal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2024 House journal PDF 36.24 Megabytes\">2024
+        House journal <span class='extension'>(PDF 36.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/n4sln43p/2023housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023 House journal vol 1 PDF 7.95
+        Megabytes\">2023 House journal vol 1 <span class='extension'>(PDF 7.95 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/t5ojzra5/2023housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023 House journal vol 2 PDF 7.26
+        Megabytes\">2023 House journal vol 2 <span class='extension'>(PDF 7.26 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/uvaclhi4/2023housejournalvol3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023 House journal vol 3 PDF 8.04
+        Megabytes\">2023 House journal vol 3 <span class='extension'>(PDF 8.04 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/z4tjuy0e/2023housejournalvol4.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023 House journal vol 4 PDF 14.96
+        Megabytes\">2023 House journal vol 4 <span class='extension'>(PDF 14.96 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/bnrdn0vv/2022housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2022 House journal vol 1 PDF 6.73
+        Megabytes\">2022 House journal vol 1 <span class='extension'>(PDF 6.73 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/pzhfk2ta/2022housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2022 House journal vol 2 PDF 6.62
+        Megabytes\">2022 House journal vol 2 <span class='extension'>(PDF 6.62 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/j34nl1e4/2022housejournalvol3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2022 House journal vol 3 PDF 5.01
+        Megabytes\">2022 House journal vol 3 <span class='extension'>(PDF 5.01 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/uichnihk/2022housejournalvol4.pdf\"
+        target=\"_blank\" aria-label=\"Download 2022 House journal vol 4 PDF 12.89
+        Megabytes\">2022 House journal vol 4 <span class='extension'>(PDF 12.89 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/0z1ltszq/2021-house-journal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2021 House journal PDF 25.53 Megabytes\">2021
+        House journal <span class='extension'>(PDF 25.53 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/o3haice5/2020-house-journal-volume-1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 House journal vol 1 PDF 5.71
+        Megabytes\">2020 House journal vol 1 <span class='extension'>(PDF 5.71 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fz0dqe0t/2020-house-journal-volume-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 House journal vol 2 PDF 9.09
+        Megabytes\">2020 House journal vol 2 <span class='extension'>(PDF 9.09 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/zyoibs3i/2020-house-journal-volume-3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 House journal vol 3 PDF 14.7
+        Megabytes\">2020 House journal vol 3 <span class='extension'>(PDF 14.7 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/3puhbkyj/2019-house-journal-vol-1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 House journal vol 1 PDF 11.02
+        Megabytes\">2019 House journal vol 1 <span class='extension'>(PDF 11.02 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ierhdq34/2019-house-journal-vol-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 House journal vol 2 PDF 13.1
+        Megabytes\">2019 House journal vol 2 <span class='extension'>(PDF 13.1 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/3trmdaqs/2019-house-journal-vol-3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 House journal vol 3 PDF 11 Megabytes\">2019
+        House journal vol 3 <span class='extension'>(PDF 11 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/gv1f10ar/2019-house-journal-vol-4.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 House journal vol 4 PDF 13.45
+        Megabytes\">2019 House journal vol 4 <span class='extension'>(PDF 13.45 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ye1feovb/2018housejounal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2018 House journal PDF 16.26 Megabytes\">2018
+        House journal <span class='extension'>(PDF 16.26 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/4ehlebox/2017housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2017 House journal PDF 19.24 Megabytes\">2017
+        House journal <span class='extension'>(PDF 19.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/n3nbavjy/2016housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2016 House journal PDF 11.67 Megabytes\">2016
+        House journal <span class='extension'>(PDF 11.67 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5dogdsm3/2015-house-journal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2015 House journal PDF 22.8 Megabytes\">2015
+        House journal <span class='extension'>(PDF 22.8 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/2r3mko3g/2014housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2014 House journal PDF 15.71 Megabytes\">2014
+        House journal <span class='extension'>(PDF 15.71 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jybohptc/2013housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2013 House journal PDF 16.39 Megabytes\">2013
+        House journal <span class='extension'>(PDF 16.39 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/am1ldoct/2012housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2012 House journal PDF 12.43 Megabytes\">2012
+        House journal <span class='extension'>(PDF 12.43 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kyal1ic5/2011housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2011 House journal PDF 22.36 Megabytes\">2011
+        House journal <span class='extension'>(PDF 22.36 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/b4mlegy5/2010housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2010 House journal PDF 18.63 Megabytes\">2010
+        House journal <span class='extension'>(PDF 18.63 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jnhdu4dy/2009housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2009 House journal PDF 25.45 Megabytes\">2009
+        House journal <span class='extension'>(PDF 25.45 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/r4agn4uf/2008housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2008 House journal PDF 16.1 Megabytes\">2008
+        House journal <span class='extension'>(PDF 16.1 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/pd3hhbqd/2007housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2007 House journal PDF 25.18 Megabytes\">2007
+        House journal <span class='extension'>(PDF 25.18 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jnrcrwrg/2006housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2006 House journal PDF 15.29 Megabytes\">2006
+        House journal <span class='extension'>(PDF 15.29 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/hf5d3lt0/2005housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2005 House journal PDF 17.9 Megabytes\">2005
+        House journal <span class='extension'>(PDF 17.9 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/z5ce4apb/2004housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2004 House journal PDF 10.23 Megabytes\">2004
+        House journal <span class='extension'>(PDF 10.23 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/y4kozdij/2003housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2003 House journal PDF 16.53 Megabytes\">2003
+        House journal <span class='extension'>(PDF 16.53 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ejael1mk/2002housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2002 House journal PDF 10.24 Megabytes\">2002
+        House journal <span class='extension'>(PDF 10.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/pf4p0klc/2001housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2001 House journal PDF 11.3 Megabytes\">2001
+        House journal <span class='extension'>(PDF 11.3 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/dqbkeo5i/2000housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2000 House journal PDF 9.88 Megabytes\">2000
+        House journal <span class='extension'>(PDF 9.88 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/14apgrf3/1999housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1999 House journal PDF 13.9 Megabytes\">1999
+        House journal <span class='extension'>(PDF 13.9 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ivaltdlq/1998housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1998 House journal PDF 12.12 Megabytes\">1998
+        House journal <span class='extension'>(PDF 12.12 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ehbbwbmt/1997housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1997 House journal PDF 20.07 Megabytes\">1997
+        House journal <span class='extension'>(PDF 20.07 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jm2l1jik/1996housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1996 House journal PDF 15.75 Megabytes\">1996
+        House journal <span class='extension'>(PDF 15.75 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">House journals
+        1961-1995 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>House
+        journals 1961-1995</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fvxbaonv/1995housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1995 House journal PDF 20.34 Megabytes\">1995
+        House journal <span class='extension'>(PDF 20.34 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ogpip4gr/1994housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1994 House journal PDF 13.27 Megabytes\">1994
+        House journal <span class='extension'>(PDF 13.27 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/t5ol4hhp/1993housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1993 House journal PDF 19.79 Megabytes\">1993
+        House journal <span class='extension'>(PDF 19.79 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/sdgmah15/1992housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1992 House journal vol 1 PDF 80.66
+        Megabytes\">1992 House journal vol 1 <span class='extension'>(PDF 80.66 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/0uphnlxe/1992housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1992 House journal vol 2 PDF 61.21
+        Megabytes\">1992 House journal vol 2 <span class='extension'>(PDF 61.21 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/libj54la/1991housejournalvol1a.pdf\"
+        target=\"_blank\" aria-label=\"Download 1991 House journal vol 1a PDF 42.98
+        Megabytes\">1991 House journal vol 1a <span class='extension'>(PDF 42.98 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/zbrpkgel/1991housejournalvol1b.pdf\"
+        target=\"_blank\" aria-label=\"Download 1991 House journal vol 1b PDF 58.66
+        Megabytes\">1991 House journal vol 1b <span class='extension'>(PDF 58.66 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ll4bzpvc/1991housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1991 House journal vol 2 PDF 96.88
+        Megabytes\">1991 House journal vol 2 <span class='extension'>(PDF 96.88 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/2xghz5t4/1990housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1990 House journal vol 1 PDF 49.45
+        Megabytes\">1990 House journal vol 1 <span class='extension'>(PDF 49.45 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1jvdim2y/1990housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1990 House journal vol 2 PDF 50.84
+        Megabytes\">1990 House journal vol 2 <span class='extension'>(PDF 50.84 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/qgbly0iw/1989housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1989 House journal vol 1 PDF 78.15
+        Megabytes\">1989 House journal vol 1 <span class='extension'>(PDF 78.15 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/34eng5jg/1989housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1989 House journal vol 2 PDF 73.29
+        Megabytes\">1989 House journal vol 2 <span class='extension'>(PDF 73.29 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/guxp1x4x/1988housejournals.pdf\"
+        target=\"_blank\" aria-label=\"Download 1988 House journal PDF 80.82 Megabytes\">1988
+        House journal <span class='extension'>(PDF 80.82 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ikqaeglv/1987housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1987 House journal vol 1 PDF 62.72
+        Megabytes\">1987 House journal vol 1 <span class='extension'>(PDF 62.72 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/gdrfozhh/1987housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1987 House journal vol 2 PDF 69.65
+        Megabytes\">1987 House journal vol 2 <span class='extension'>(PDF 69.65 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/trdh0y2i/1986housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1986 House journal PDF 83.47 Megabytes\">1986
+        House journal <span class='extension'>(PDF 83.47 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/aycbk5k0/1985housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1985 House journal vol 1 PDF 56.55
+        Megabytes\">1985 House journal vol 1 <span class='extension'>(PDF 56.55 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/eyiameql/1985housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1985 House journal vol 2 PDF 58.33
+        Megabytes\">1985 House journal vol 2 <span class='extension'>(PDF 58.33 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5tvdvidl/1984housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1984 House journal PDF 74.22 Megabytes\">1984
+        House journal <span class='extension'>(PDF 74.22 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fsvg0bau/1983housejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1983 House journal vol 1 PDF 75.68
+        Megabytes\">1983 House journal vol 1 <span class='extension'>(PDF 75.68 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/bkwijhzu/1983housejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1983 House journal vol 2 PDF 42 Megabytes\">1983
+        House journal vol 2 <span class='extension'>(PDF 42 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/in1p34ik/1981-82housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1981-82 House journal PDF 75.78 Megabytes\">1981-82
+        House journal <span class='extension'>(PDF 75.78 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tzylovli/1981housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1981 House journal PDF 77.24 Megabytes\">1981
+        House journal <span class='extension'>(PDF 77.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1yzja515/1980housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1980 House journal PDF 40.96 Megabytes\">1980
+        House journal <span class='extension'>(PDF 40.96 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/0bonm3ha/1979housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1979 House journal PDF 55.38 Megabytes\">1979
+        House journal <span class='extension'>(PDF 55.38 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/lxjhw1ny/1979exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1979 Ex House journal PDF 47.21 Megabytes\">1979
+        Ex House journal <span class='extension'>(PDF 47.21 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/riidjacj/1977housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1977 House journal PDF 59.04 Megabytes\">1977
+        House journal <span class='extension'>(PDF 59.04 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xandveqc/1977exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1977 Ex House journal PDF 48.4 Megabytes\">1977
+        Ex House journal <span class='extension'>(PDF 48.4 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jcfb4gvm/1975housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1975 House journal PDF 24.45 Megabytes\">1975
+        House journal <span class='extension'>(PDF 24.45 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xb3hepon/1975exhousejournal-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1975 Ex House journal vol 2 PDF 76.9
+        Megabytes\">1975 Ex House journal vol 2 <span class='extension'>(PDF 76.9
+        Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/sushon5c/1975ex2ndhousejournal.pdf\" target=\"_blank\" aria-label=\"Download
+        1975 Ex 2nd House journal PDF 48.32 Megabytes\">1975 Ex 2nd House journal
+        <span class='extension'>(PDF 48.32 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/h5alpq40/1974exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1974 Ex House journal PDF 62.54 Megabytes\">1974
+        Ex House journal <span class='extension'>(PDF 62.54 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/2hnh5ol2/1973housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1973 House journal PDF 52.18 Megabytes\">1973
+        House journal <span class='extension'>(PDF 52.18 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1d0nzmv2/1973exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1973 Ex House journal PDF 89.18 Megabytes\">1973
+        Ex House journal <span class='extension'>(PDF 89.18 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/q50elfvf/1972exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1972 Ex House journal PDF 57.82 Megabytes\">1972
+        Ex House journal <span class='extension'>(PDF 57.82 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/oj1l5mqm/1971housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1971 House journal PDF 35.24 Megabytes\">1971
+        House journal <span class='extension'>(PDF 35.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/u2rmem3j/1971exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1971 Ex House journal PDF 85.07 Megabytes\">1971
+        Ex House journal <span class='extension'>(PDF 85.07 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/cz5lvylh/1970exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1970 Ex House journal PDF 28.64 Megabytes\">1970
+        Ex House journal <span class='extension'>(PDF 28.64 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/adhkbzjq/1969housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1969 House journal PDF 33.91 Megabytes\">1969
+        House journal <span class='extension'>(PDF 33.91 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/by1i45kv/1969exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1969 Ex House journal PDF 67.4 Megabytes\">1969
+        Ex House journal <span class='extension'>(PDF 67.4 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ph2kyuih/1967housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1967 House journal PDF 59.3 Megabytes\">1967
+        House journal <span class='extension'>(PDF 59.3 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xxyfbegw/1967exhousejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1967 Ex House journal PDF 53.24 Megabytes\">1967
+        Ex House journal <span class='extension'>(PDF 53.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1kvngpqg/1965housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1965 House journal PDF 91.96 Megabytes\">1965
+        House journal <span class='extension'>(PDF 91.96 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tkudo3qt/1963housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1963 House journal PDF 70.27 Megabytes\">1963
+        House journal <span class='extension'>(PDF 70.27 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wpgbddfc/1961housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1961 House journal PDF 72.29 Megabytes\">1961
+        House journal <span class='extension'>(PDF 72.29 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">House journals
+        1926-1960 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>House
+        journals 1926-1960</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/hbdei1bi/1959housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1959 House journal PDF 66.21 Megabytes\">1959
+        House journal <span class='extension'>(PDF 66.21 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/4e1blc5k/1957housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1957 House journal PDF 62.01 Megabytes\">1957
+        House journal <span class='extension'>(PDF 62.01 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/asqnbhx0/1955housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1955 House journal PDF 69.08 Megabytes\">1955
+        House journal <span class='extension'>(PDF 69.08 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kpulq2ej/1951-53housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1951-53 House journal PDF 52.76 Megabytes\">1951-53
+        House journal <span class='extension'>(PDF 52.76 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/doadnxog/1950-51housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1950-51 House journal PDF 58.36 Megabytes\">1950-51
+        House journal <span class='extension'>(PDF 58.36 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/prgjkylv/1949housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1949 House journal PDF 51.76 Megabytes\">1949
+        House journal <span class='extension'>(PDF 51.76 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/3kwluyxx/1947housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1947 House journal PDF 45.73 Megabytes\">1947
+        House journal <span class='extension'>(PDF 45.73 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/w52boa0j/1944-45housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1944-45 House journal PDF 55.31 Megabytes\">1944-45
+        House journal <span class='extension'>(PDF 55.31 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/qypbffoe/1943housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1943 House journal PDF 44.11 Megabytes\">1943
+        House journal <span class='extension'>(PDF 44.11 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/zi4phwgk/1941housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1941 House journal PDF 54.04 Megabytes\">1941
+        House journal <span class='extension'>(PDF 54.04 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/gagl0tz3/1939housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1939 House journal PDF 62.35 Megabytes\">1939
+        House journal <span class='extension'>(PDF 62.35 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/c3yow25c/1937housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1937 House journal PDF 46.54 Megabytes\">1937
+        House journal <span class='extension'>(PDF 46.54 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/qzup05g1/1935housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1935 House journal PDF 46.92 Megabytes\">1935
+        House journal <span class='extension'>(PDF 46.92 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/sj0gel10/1933housejournalexs.pdf\"
+        target=\"_blank\" aria-label=\"Download 1933 House journal PDF 20.41 Megabytes\">1933
+        House journal <span class='extension'>(PDF 20.41 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/yeqeddgp/1931housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1931 House journal PDF 34.4 Megabytes\">1931
+        House journal <span class='extension'>(PDF 34.4 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/upidkspa/1929housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1929 House journal PDF 41.43 Megabytes\">1929
+        House journal <span class='extension'>(PDF 41.43 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5fjgzzek/1927housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1927 House journal PDF 41.14 Megabytes\">1927
+        House journal <span class='extension'>(PDF 41.14 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">House journals
+        1891-1925 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>House
+        journals 1891-1925</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/4jhdigu3/1925housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1925 House journal PDF 40.33 Megabytes\">1925
+        House journal <span class='extension'>(PDF 40.33 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/vj4dk1gk/1923housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1923 House journal PDF 27.51 Megabytes\">1923
+        House journal <span class='extension'>(PDF 27.51 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/2nbljwje/1920-21housejournalexs.pdf\"
+        target=\"_blank\" aria-label=\"Download 1920-21 House journal exs PDF 29.17
+        Megabytes\">1920-21 House journal exs <span class='extension'>(PDF 29.17 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ng4p2scj/1917housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1917 House journal PDF 39.15 Megabytes\">1917
+        House journal <span class='extension'>(PDF 39.15 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ziycuggn/1915housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1915 House journal PDF 35.2 Megabytes\">1915
+        House journal <span class='extension'>(PDF 35.2 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/nlbjfp1r/1913housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1913 House journal PDF 41.58 Megabytes\">1913
+        House journal <span class='extension'>(PDF 41.58 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/chyblqnt/1909housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1909 House journal PDF 39.48 Megabytes\">1909
+        House journal <span class='extension'>(PDF 39.48 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/4r3e3nob/1907housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1907 House journal PDF 35.59 Megabytes\">1907
+        House journal <span class='extension'>(PDF 35.59 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/oojdtnvw/1905housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1905 House journal PDF 27.96 Megabytes\">1905
+        House journal <span class='extension'>(PDF 27.96 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5yndlncb/1903housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1903 House journal PDF 28.11 Megabytes\">1903
+        House journal <span class='extension'>(PDF 28.11 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ljxptvp4/1901housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1901 House journal PDF 29.27 Megabytes\">1901
+        House journal <span class='extension'>(PDF 29.27 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/payicrfa/1899housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1899 House journal PDF 38.08 Megabytes\">1899
+        House journal <span class='extension'>(PDF 38.08 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/f21fqc1o/1897housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1897 House journal PDF 37.86 Megabytes\">1897
+        House journal <span class='extension'>(PDF 37.86 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/qjqfvp03/1895housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1895 House journal PDF 40.69 Megabytes\">1895
+        House journal <span class='extension'>(PDF 40.69 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fiupfrik/1893housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1893 House journal PDF 29.85 Megabytes\">1893
+        House journal <span class='extension'>(PDF 29.85 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/g0dk0oz3/1891housejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1891 House journal PDF 44.35 Megabytes\">1891
+        House journal <span class='extension'>(PDF 44.35 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">Senate journals
+        1996-2025 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>Senate
+        journals 1996-2025</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/s1wjssrg/2025-senate-journal-vol-1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2025 Senate journal vol 1 PDF 14.53
+        Megabytes\">2025 Senate journal vol 1 <span class='extension'>(PDF 14.53 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/cxmpietg/2025-senate-journal-vol-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2025 Senate journal vol 2 PDF 10.58
+        Megabytes\">2025 Senate journal vol 2 <span class='extension'>(PDF 10.58 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/prijuev1/2025-senate-journal-vol-3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2025 Senate journal vol 3 PDF 19.41
+        Megabytes\">2025 Senate journal vol 3 <span class='extension'>(PDF 19.41 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/4shdxeyp/2024-senate-journal-volume-1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2024 Senate journal vol 1 PDF 5.79
+        Megabytes\">2024 Senate journal vol 1 <span class='extension'>(PDF 5.79 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/w3wl50pw/2024-senate-journal-volume-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2024 Senate journal vol 2 PDF 6.78
+        Megabytes\">2024 Senate journal vol 2 <span class='extension'>(PDF 6.78 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kxelegfm/2024-senate-journal-volume-3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2024 Senate journal vol 3 PDF 11.68
+        Megabytes\">2024 Senate journal vol 3 <span class='extension'>(PDF 11.68 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ym1dsql2/2023senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023 Senate journal vol 1 PDF 10.87
+        Megabytes\">2023 Senate journal vol 1 <span class='extension'>(PDF 10.87 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wyzdrqyt/2023senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023 Senate journal vol 2 PDF 12.24
+        Megabytes\">2023 Senate journal vol 2 <span class='extension'>(PDF 12.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/dzonn5mx/2023senatejournalvol3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2023 Senate journal vol 3 PDF 12.49
+        Megabytes\">2023 Senate journal vol 3 <span class='extension'>(PDF 12.49 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/bjfb5ll1/2022senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2022 Senate journal vol 1 PDF 11.71
+        Megabytes\">2022 Senate journal vol 1 <span class='extension'>(PDF 11.71 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/auyoybkp/2022senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2022 Senate journal vol 2 PDF 20.66
+        Megabytes\">2022 Senate journal vol 2 <span class='extension'>(PDF 20.66 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ysifjm0a/2021-senate-journal-vol-1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2021 Senate journal vol 1 PDF 13.09
+        Megabytes\">2021 Senate journal vol 1 <span class='extension'>(PDF 13.09 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/3deehfs0/2021-senate-journal-vol-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2021 Senate journal vol 2 PDF 13.75
+        Megabytes\">2021 Senate journal vol 2 <span class='extension'>(PDF 13.75 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xoups5rv/2021-senate-journal-vol-3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2021 Senate journal vol 3 PDF 12.71
+        Megabytes\">2021 Senate journal vol 3 <span class='extension'>(PDF 12.71 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/yxfly1pz/2020-senate-journal-volume-1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 Senate journal vol 1 PDF 5.94
+        Megabytes\">2020 Senate journal vol 1 <span class='extension'>(PDF 5.94 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/szig02xw/2020-senate-journal-volume-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 Senate journal vol 2 PDF 7.78
+        Megabytes\">2020 Senate journal vol 2 <span class='extension'>(PDF 7.78 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/eosj5pw0/2020-senate-journal-volume-3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2020 Senate journal vol 3 PDF 11.46
+        Megabytes\">2020 Senate journal vol 3 <span class='extension'>(PDF 11.46 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/kkqfvo5i/2019-senate-journal-vol-1.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 Senate journal vol 1 PDF 9.61
+        Megabytes\">2019 Senate journal vol 1 <span class='extension'>(PDF 9.61 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xi1jap4j/2019-senate-journal-vol-2.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 Senate journal vol 2 PDF 12.2
+        Megabytes\">2019 Senate journal vol 2 <span class='extension'>(PDF 12.2 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/oqfdtaqu/2019-senate-journals-vol-3.pdf\"
+        target=\"_blank\" aria-label=\"Download 2019 Senate journal vol 3 PDF 7.98
+        Megabytes\">2019 Senate journal vol 3 <span class='extension'>(PDF 7.98 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/j2nh1thv/2018senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2018 Senate journal PDF 21.99 Megabytes\">2018
+        Senate journal <span class='extension'>(PDF 21.99 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/s4zhym3d/2017senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2017 Senate journal PDF 18.61 Megabytes\">2017
+        Senate journal <span class='extension'>(PDF 18.61 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/w4ephoak/2016senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2016 Senate journal PDF 11.78 Megabytes\">2016
+        Senate journal <span class='extension'>(PDF 11.78 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xkkfu5g1/2015senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2015 Senate journal PDF 22.18 Megabytes\">2015
+        Senate journal <span class='extension'>(PDF 22.18 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wmoc5qvi/2014senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2014 Senate journal PDF 17.88 Megabytes\">2014
+        Senate journal <span class='extension'>(PDF 17.88 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fp4p3hvh/2013senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2013 Senate journal PDF 21.68 Megabytes\">2013
+        Senate journal <span class='extension'>(PDF 21.68 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/arro5xdb/2012senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2012 Senate journal PDF 13.37 Megabytes\">2012
+        Senate journal <span class='extension'>(PDF 13.37 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/pdndzwqq/2011senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2011 Senate journal PDF 17.7 Megabytes\">2011
+        Senate journal <span class='extension'>(PDF 17.7 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xt4dpjur/2010senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2010 Senate journal PDF 17.88 Megabytes\">2010
+        Senate journal <span class='extension'>(PDF 17.88 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/mrtjpgh2/2009senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2009 Senate journal PDF 27.37 Megabytes\">2009
+        Senate journal <span class='extension'>(PDF 27.37 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/50albera/2008senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2008 Senate journal PDF 14.77 Megabytes\">2008
+        Senate journal <span class='extension'>(PDF 14.77 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/qi0ffxhy/2007senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2007 Senate journal PDF 22.72 Megabytes\">2007
+        Senate journal <span class='extension'>(PDF 22.72 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/mjzd44px/2006senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2006 Senate journal PDF 14.95 Megabytes\">2006
+        Senate journal <span class='extension'>(PDF 14.95 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/akcp2bja/2005senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2005 Senate journal PDF 19.55 Megabytes\">2005
+        Senate journal <span class='extension'>(PDF 19.55 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/zrlngycj/2004senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2004 Senate journal PDF 10.67 Megabytes\">2004
+        Senate journal <span class='extension'>(PDF 10.67 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/vxnbuvhn/2003senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2003 Senate journal PDF 17.67 Megabytes\">2003
+        Senate journal <span class='extension'>(PDF 17.67 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/lrud4fk4/2002senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2002 Senate journal PDF 5.13 Megabytes\">2002
+        Senate journal <span class='extension'>(PDF 5.13 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/joegq4of/2001senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2001 Senate journal PDF 21.88 Megabytes\">2001
+        Senate journal <span class='extension'>(PDF 21.88 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1tgfr5lb/2000senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 2000 Senate journal PDF 11.84 Megabytes\">2000
+        Senate journal <span class='extension'>(PDF 11.84 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/lfajtd0u/1999senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1999 Senate journal PDF 22.32 Megabytes\">1999
+        Senate journal <span class='extension'>(PDF 22.32 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ucony0bz/1998senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1998 Senate journal PDF 13.19 Megabytes\">1998
+        Senate journal <span class='extension'>(PDF 13.19 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/oopbnlio/1997senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1997 Senate journal PDF 23.5 Megabytes\">1997
+        Senate journal <span class='extension'>(PDF 23.5 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/z0wbtidg/1996senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1996 Senate journal PDF 11.96 Megabytes\">1996
+        Senate journal <span class='extension'>(PDF 11.96 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">Senate journals
+        1961-1995 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>Senate
+        journals 1961-1995</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/x4opcefd/1995senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1995 Senate journal PDF 18.99 Megabytes\">1995
+        Senate journal <span class='extension'>(PDF 18.99 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/t2niypt4/1994senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1994 Senate journal PDF 12.89 Megabytes\">1994
+        Senate journal <span class='extension'>(PDF 12.89 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/hxph0rgl/1993senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1993 Senate journal PDF 17.26 Megabytes\">1993
+        Senate journal <span class='extension'>(PDF 17.26 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/awtoj2sm/1992senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1992 Senate journal vol 1 PDF 58.35
+        Megabytes\">1992 Senate journal vol 1 <span class='extension'>(PDF 58.35 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5bgmvr4i/1992senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1992 Senate journal vol 2 PDF 57.6
+        Megabytes\">1992 Senate journal vol 2 <span class='extension'>(PDF 57.6 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tnilx1ku/1991senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1991 Senate journal vol 1 PDF 96.94
+        Megabytes\">1991 Senate journal vol 1 <span class='extension'>(PDF 96.94 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/x0oloi4d/1991senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1991 Senate journal vol 2 PDF 83.78
+        Megabytes\">1991 Senate journal vol 2 <span class='extension'>(PDF 83.78 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/il1ciupk/1990senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1990 Senate journal vol 1 PDF 56.99
+        Megabytes\">1990 Senate journal vol 1 <span class='extension'>(PDF 56.99 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/p4hl0u13/1990senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1990 Senate journal vol 2 PDF 50.01
+        Megabytes\">1990 Senate journal vol 2 <span class='extension'>(PDF 50.01 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1p2mqxn3/1989senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1989 Senate journal vol 1 PDF 77.64
+        Megabytes\">1989 Senate journal vol 1 <span class='extension'>(PDF 77.64 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jdlfnwwp/1989senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1989 Senate journal vol 2 PDF 79.22
+        Megabytes\">1989 Senate journal vol 2 <span class='extension'>(PDF 79.22 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/nficxki3/1988senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1988 Senate journal PDF 85.52 Megabytes\">1988
+        Senate journal <span class='extension'>(PDF 85.52 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xnkj34um/1987senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1987 Senate journal vol 1 PDF 66.32
+        Megabytes\">1987 Senate journal vol 1 <span class='extension'>(PDF 66.32 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/bunfls2z/1987senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1987 Senate journal vol 2 PDF 70.09
+        Megabytes\">1987 Senate journal vol 2 <span class='extension'>(PDF 70.09 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ty1flhme/1986senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1986 Senate journal PDF 88.38 Megabytes\">1986
+        Senate journal <span class='extension'>(PDF 88.38 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1a0jblbe/1985senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1985 Senate journal vol 1 PDF 62.71
+        Megabytes\">1985 Senate journal vol 1 <span class='extension'>(PDF 62.71 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tkfj1vv1/1985senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1985 Senate journal vol 2 PDF 71.92
+        Megabytes\">1985 Senate journal vol 2 <span class='extension'>(PDF 71.92 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tcrcwsir/1984senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1984 Senate journal PDF 89.52 Megabytes\">1984
+        Senate journal <span class='extension'>(PDF 89.52 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/xa3hmzf1/1983senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1983 Senate journal vol 1 PDF 71.48
+        Megabytes\">1983 Senate journal vol 1 <span class='extension'>(PDF 71.48 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/vulnigfc/1983senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1983 Senate journal vol 2 PDF 44.88
+        Megabytes\">1983 Senate journal vol 2 <span class='extension'>(PDF 44.88 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/r3ka4ejo/1981-82senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1981-82 Senate journal vol 1 PDF 66.47
+        Megabytes\">1981-82 Senate journal vol 1 <span class='extension'>(PDF 66.47
+        Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/12kelsw0/1981-82senatejournalvol2.pdf\" target=\"_blank\" aria-label=\"Download
+        1981-82 Senate journal vol 2 PDF 63.84 Megabytes\">1981-82 Senate journal
+        vol 2 <span class='extension'>(PDF 63.84 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/z51lc3jf/1981senatejournalvol1.pdf\"
+        target=\"_blank\" aria-label=\"Download 1981 Senate journal vol 1 PDF 69.17
+        Megabytes\">1981 Senate journal vol 1 <span class='extension'>(PDF 69.17 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/0k3gw130/1981senatejournalvol2.pdf\"
+        target=\"_blank\" aria-label=\"Download 1981 Senate journal vol 2 PDF 54.69
+        Megabytes\">1981 Senate journal vol 2 <span class='extension'>(PDF 54.69 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/skvpbof0/1980senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1980 Senate journal PDF 59.6 Megabytes\">1980
+        Senate journal <span class='extension'>(PDF 59.6 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tvyaoi0y/1979senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1979 Senate journal PDF 62.45 Megabytes\">1979
+        Senate journal <span class='extension'>(PDF 62.45 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/aadfhhyp/1979exsenatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1979 Ex senate journal PDF 69.77 Megabytes\">1979
+        Ex senate journal <span class='extension'>(PDF 69.77 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ji3l3wnu/1977senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1977 Senate journal PDF 74.49 Megabytes\">1977
+        Senate journal <span class='extension'>(PDF 74.49 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/y1xmbi3o/1977exsenatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1977 Ex senate journal PDF 61.07 Megabytes\">1977
+        Ex senate journal <span class='extension'>(PDF 61.07 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/52hhowsy/1975senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1975 Senate journal PDF 60.42 Megabytes\">1975
+        Senate journal <span class='extension'>(PDF 60.42 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wxcplf3n/1975senatejournalvol2a.pdf\"
+        target=\"_blank\" aria-label=\"Download 1975 Senate journal vol 2a PDF 50.49
+        Megabytes\">1975 Senate journal vol 2a <span class='extension'>(PDF 50.49
+        Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/ygkg0b1f/1975senatejournalvol2b.pdf\" target=\"_blank\" aria-label=\"Download
+        1975 Senate journal vol 2b PDF 56.52 Megabytes\">1975 Senate journal vol 2b
+        <span class='extension'>(PDF 56.52 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/qcwh2pp0/1973-74senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1973-74 Senate journal PDF 65.94 Megabytes\">1973-74
+        Senate journal <span class='extension'>(PDF 65.94 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ci2hnlfl/1973-1973-senate-journal-reg-and-ex-s.pdf\"
+        target=\"_blank\" aria-label=\"Download 1973 Senate journal Reg, And Ex S
+        PDF 98.92 Megabytes\">1973 Senate journal Reg, And Ex S <span class='extension'>(PDF
+        98.92 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/2drdldda/1972senatejournal.pdf\" target=\"_blank\" aria-label=\"Download
+        1972 Senate journal PDF 37.1 Megabytes\">1972 Senate journal <span class='extension'>(PDF
+        37.1 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/3ybdvmtf/1971senatejournal.pdf\" target=\"_blank\" aria-label=\"Download
+        1971 Senate journal PDF 43.81 Megabytes\">1971 Senate journal <span class='extension'>(PDF
+        43.81 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/gveeli20/1971exsenatejournal.pdf\" target=\"_blank\" aria-label=\"Download
+        1971 Ex Senate journal PDF 79.39 Megabytes\">1971 Ex Senate journal <span
+        class='extension'>(PDF 79.39 Megabytes)</span></a></li><li role=\"listitem\"
+        class=\"document-item\"><a href=\"/media/f43amrp0/1970senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1970 Senate journal PDF 30.79 Megabytes\">1970
+        Senate journal <span class='extension'>(PDF 30.79 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/lhklpkx0/1969senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1969 Senate journal PDF 92.44 Megabytes\">1969
+        Senate journal <span class='extension'>(PDF 92.44 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/tuzj0zgd/1967senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1967 Senate journal PDF 95.13 Megabytes\">1967
+        Senate journal <span class='extension'>(PDF 95.13 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/240erb4u/1965senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1965 Senate journal PDF 71.51 Megabytes\">1965
+        Senate journal <span class='extension'>(PDF 71.51 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/32pkshq5/1963senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1963 Senate journal PDF 57.36 Megabytes\">1963
+        Senate journal <span class='extension'>(PDF 57.36 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/udmjsggd/1961exsenatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1961 Ex Senate journal PDF 66.21 Megabytes\">1961
+        Ex Senate journal <span class='extension'>(PDF 66.21 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">Senate journals
+        1926-1960 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>Senate
+        journals 1926-1960</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/jyvh34ma/1955senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1955 Senate journal PDF 48.01 Megabytes\">1955
+        Senate journal <span class='extension'>(PDF 48.01 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/cahd5uea/1951-53senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1951-53 Senate journal PDF 42.95 Megabytes\">1951-53
+        Senate journal <span class='extension'>(PDF 42.95 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/dhmp01lh/1950-51senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1950-51 Senate journal PDF 43.8 Megabytes\">1950-51
+        Senate journal <span class='extension'>(PDF 43.8 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/hojhziql/1949senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1949 Senate journal PDF 34.77 Megabytes\">1949
+        Senate journal <span class='extension'>(PDF 34.77 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/rtviloqv/1947senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1947 Senate journal PDF 40.38 Megabytes\">1947
+        Senate journal <span class='extension'>(PDF 40.38 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ijphc5ez/1944-45senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1944-45 Senate journal PDF 47.41 Megabytes\">1944-45
+        Senate journal <span class='extension'>(PDF 47.41 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wy3nsj31/1943senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1943 Senate journal PDF 35.74 Megabytes\">1943
+        Senate journal <span class='extension'>(PDF 35.74 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/nwhf14wh/1941senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1941 Senate journal PDF 41.37 Megabytes\">1941
+        Senate journal <span class='extension'>(PDF 41.37 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/mkdfleyf/1939senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1939 Senate journal PDF 50.05 Megabytes\">1939
+        Senate journal <span class='extension'>(PDF 50.05 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/erebddyg/1937senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1937 Senate journal PDF 48.97 Megabytes\">1937
+        Senate journal <span class='extension'>(PDF 48.97 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/flkopbkg/1935senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1935 Senate journal PDF 52.63 Megabytes\">1935
+        Senate journal <span class='extension'>(PDF 52.63 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/zedlpqxy/1933senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1933 Senate journal PDF 50.33 Megabytes\">1933
+        Senate journal <span class='extension'>(PDF 50.33 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/agjbgm2e/1933senatejournalsp.pdf\"
+        target=\"_blank\" aria-label=\"Download 1933 Senate journal - special session
+        PDF 20.06 Megabytes\">1933 Senate journal - special session <span class='extension'>(PDF
+        20.06 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/zf3aof3l/1931senatejournal.pdf\" target=\"_blank\" aria-label=\"Download
+        1931 Senate journal PDF 39.42 Megabytes\">1931 Senate journal <span class='extension'>(PDF
+        39.42 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/slbohzvc/1929senatejournal.pdf\" target=\"_blank\" aria-label=\"Download
+        1929 Senate journal PDF 45.78 Megabytes\">1929 Senate journal <span class='extension'>(PDF
+        45.78 Megabytes)</span></a></li><li role=\"listitem\" class=\"document-item\"><a
+        href=\"/media/nehiuhlp/1927senatejournal.pdf\" target=\"_blank\" aria-label=\"Download
+        1927 Senate journal PDF 45.42 Megabytes\">1927 Senate journal <span class='extension'>(PDF
+        45.42 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div><div
+        class=\"block block-accordion\"><div class=\"block-container-inner\"><div
+        class=\"accordion accordion-outline\"><h2 class=\"control\">Senate journals
+        1890-1925 <i class=\"fa-solid fa-chevron-up\"></i></h2><div class=\"content
+        d-none\"><div class=\"content-background block-transparent\"><div class=\"content-container\"><div
+        class=\"block block-documents\"><div class=\"block-container-inner\"><h2>Senate
+        journals 1890-1925</h2><ul role=\"list\" class=\"document-links-list\"><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/2dbdxr4s/1925senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1925 Senate journal PDF 47.47 Megabytes\">1925
+        Senate journal <span class='extension'>(PDF 47.47 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/belldffu/1923senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1923 Senate journal PDF 34.71 Megabytes\">1923
+        Senate journal <span class='extension'>(PDF 34.71 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ellddsq0/1920-21senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1920-21 Senate journal PDF 38.13 Megabytes\">1920-21
+        Senate journal <span class='extension'>(PDF 38.13 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/1ebdaxfo/1919senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1919 Senate journal PDF 39.73 Megabytes\">1919
+        Senate journal <span class='extension'>(PDF 39.73 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/byehiw4u/1917senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1917 Senate journal PDF 39.15 Megabytes\">1917
+        Senate journal <span class='extension'>(PDF 39.15 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/on4lsm4t/1915senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1915 Senate journal PDF 49.92 Megabytes\">1915
+        Senate journal <span class='extension'>(PDF 49.92 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/ba2hkhna/1913senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1913 Senate journal PDF 56.55 Megabytes\">1913
+        Senate journal <span class='extension'>(PDF 56.55 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/qgwf5aiv/1911-senate-journal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1911 Senate journal PDF 34.8 Megabytes\">1911
+        Senate journal <span class='extension'>(PDF 34.8 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/5sdcci05/1909senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1909 Senate journal PDF 59.03 Megabytes\">1909
+        Senate journal <span class='extension'>(PDF 59.03 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/sphdm12p/1907senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1907 Senate journal PDF 49.7 Megabytes\">1907
+        Senate journal <span class='extension'>(PDF 49.7 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/t0inqoxo/1905senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1905 Senate journal PDF 34.79 Megabytes\">1905
+        Senate journal <span class='extension'>(PDF 34.79 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/wm0cmplz/1903senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1903 Senate journal PDF 31.58 Megabytes\">1903
+        Senate journal <span class='extension'>(PDF 31.58 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/asxfsbim/1901senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1901 Senate journal PDF 35.35 Megabytes\">1901
+        Senate journal <span class='extension'>(PDF 35.35 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/b21mnmuu/1899senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1899 Senate journal PDF 34.19 Megabytes\">1899
+        Senate journal <span class='extension'>(PDF 34.19 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/relhsdcp/1897senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1897 Senate journal PDF 37.08 Megabytes\">1897
+        Senate journal <span class='extension'>(PDF 37.08 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/j3wnuosf/1895senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1895 Senate journal PDF 37.24 Megabytes\">1895
+        Senate journal <span class='extension'>(PDF 37.24 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/odgd1y45/1893senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1893 Senate journal PDF 29.28 Megabytes\">1893
+        Senate journal <span class='extension'>(PDF 29.28 Megabytes)</span></a></li><li
+        role=\"listitem\" class=\"document-item\"><a href=\"/media/fajjocfg/1891senatejournal.pdf\"
+        target=\"_blank\" aria-label=\"Download 1890-91 Senate journal PDF 40.46 Megabytes\">1890-91
+        Senate journal <span class='extension'>(PDF 40.46 Megabytes)</span></a></li></ul></div></div></div></div></div></div></div></div></div>\r\n
+        \           <div class=\"column-sidebar\"><div class=\"block-peer-pages block\"><div><div><a
+        href=\"/bills-meetings-and-session/session/session-documents/\"><i class=\"fa-solid
+        fa-arrow-left\"></i> Session documents</a></div>\r\n            <ul role=\"list\"
+        style=\"\"><li role=\"listitem\" class=\"\"><a href=\"/bills-meetings-and-session/session/session-documents/latest-session-documents/\">Latest
+        session documents</a></li><li role=\"listitem\" class=\"\"><a href=\"/bills-meetings-and-session/session/session-documents/cutoff-calendars/\">Cutoff
+        calendars</a></li><li role=\"listitem\" class=\"\"><a href=\"/bills-meetings-and-session/session/session-documents/daily-journals/\">Daily
+        journals</a></li><li role=\"listitem\" class=\"\"><a href=\"/bills-meetings-and-session/session/session-documents/discontinued-publications/\">Discontinued
+        publications</a></li><li role=\"listitem\" class=\"on-page\"><a href=\"/bills-meetings-and-session/session/session-documents/floor-journals/\">Floor
+        journals</a></li><li role=\"listitem\" class=\"\"><a href=\"/bills-meetings-and-session/session/session-documents/legislative-manuals/\">Legislative
+        manuals</a></li><li role=\"listitem\" class=\"\"><a href=\"/bills-meetings-and-session/session/session-documents/roll-call-transcripts/\">Roll
+        call transcripts</a></li></ul></div></div></div></div></div></div></div></div></div>\r\n
+        \           <div id=\"blazor-error-ui\" class=\"d-none\">\r\n                An
+        unhandled error has occurred.\r\n                <a href class=\"reload\">Reload</a>\r\n
+        \               <a class=\"dismiss\">\U0001F5D9</a></div></main></div>\r\n
+        \   <div class=\"pw-footer-component\" b-299ysbr2ti><footer b-299ysbr2ti><div
+        class=\"main-footer row g-0\" b-299ysbr2ti><div class=\"left-column col-12
+        col-lg-6\" b-299ysbr2ti><h2 class=\"text-warning\" b-299ysbr2ti>Legislative
+        questions or comments</h2>\r\n                <p b-299ysbr2ti>\r\n                    Call
+        the Legislative Hotline<br b-299ysbr2ti>\r\n                    <a href=\"tel:18005626000\"
+        class=\"text-lg\" b-299ysbr2ti>1-800-562-6000</a><br b-299ysbr2ti>\r\n                    <span
+        class=\"text-sm\" b-299ysbr2ti>TTY for deaf/hard of hearing: <a href=\"tel:18008336388\"
+        b-299ysbr2ti>1-800-833-6388</a></span></p>\r\n                <p b-299ysbr2ti><a
+        href=\"https://leg.wa.gov/help\" b-299ysbr2ti>Learn more about the Legislative
+        Hotline</a></p></div>\r\n            <div class=\"right-column col-12 col-lg-6\"
+        b-299ysbr2ti><div class=\"row\" b-299ysbr2ti><div class=\"first-links-column
+        col-12 col-lg-6\" b-299ysbr2ti><ul role=\"list\" b-299ysbr2ti><li role=\"listitem\"
+        b-299ysbr2ti><a class=\"footer-link\" href=\"/studies-audits-and-reports/\"
+        aria-label=\"Studies, audits, and reports\" b-299ysbr2ti>Studies, audits,
+        and reports</a><ul role=\"list\" b-299ysbr2ti><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/performance-audits/\"
+        aria-label=\"Performance audits\" b-299ysbr2ti>Performance audits</a></li><li
+        role=\"listitem\" class=\"footer-sublink-item\" b-299ysbr2ti><a class=\"link\"
+        href=\"/studies-audits-and-reports/actuarial-reporting/\" aria-label=\"Actuarial
+        reporting\" b-299ysbr2ti>Actuarial reporting</a></li><li role=\"listitem\"
+        class=\"footer-sublink-item\" b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/transportation-studies-and-reports/\"
+        aria-label=\"Transportation studies and reports\" b-299ysbr2ti>Transportation
+        studies and reports</a></li><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"https://app.leg.wa.gov/reportstothelegislature\"
+        aria-label=\"Reports from outside organizations\" b-299ysbr2ti>Reports from
+        outside organizations</a></li><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/investigation-reports/\"
+        aria-label=\"Investigation reports\" b-299ysbr2ti>Investigation reports</a></li></ul></li></ul></div>\r\n
+        \                   <div class=\"second-links-column col-12 col-lg-6\" b-299ysbr2ti><ul
+        role=\"list\" b-299ysbr2ti><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\"
+        href=\"/accessibility/\" aria-label=\"Accessibility\" b-299ysbr2ti>Accessibility</a></li><li
+        role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\" href=\"/jobs/\" aria-label=\"Jobs\"
+        b-299ysbr2ti>Jobs</a></li><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\"
+        href=\"/public-records-requests/\" aria-label=\"Public records requests\"
+        b-299ysbr2ti>Public records requests</a></li><li role=\"listitem\" b-299ysbr2ti><a
+        class=\"footer-link\" href=\"/help/\" aria-label=\"Site help\" b-299ysbr2ti>Site
+        help</a></li><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\" href=\"/help/contact-us/\"
+        aria-label=\"Contact us\" b-299ysbr2ti>Contact us</a></li><li role=\"listitem\"
+        b-299ysbr2ti><a class=\"footer-link\" href=\"https://public.govdelivery.com/accounts/WALEG/subscriber/new\"
+        aria-label=\"Email updates (GovDelivery)\" b-299ysbr2ti>Email updates (GovDelivery)</a></li></ul></div></div></div></div>\r\n\r\n
+        \       <div class=\"bg-light-green\" b-299ysbr2ti><div class=\"bottom-strip
+        row g-0\" b-299ysbr2ti><div class=\"left-column col-12 col-lg-6\" b-299ysbr2ti><ul
+        role=\"list\" b-299ysbr2ti><li role=\"listitem\" b-299ysbr2ti><a href=\"https://leg.wa.gov\"
+        b-299ysbr2ti><img src=\"_content/PublicWebsite.Shared.Components/images/logo.svg\"
+        alt=\"Washington State Legistlature logo of a ring surrounding the capital
+        building dome and oculus\" b-299ysbr2ti></a></li>\r\n                        <li
+        role=\"listitem\" b-299ysbr2ti><a href=\"/disclaimer/\" b-299ysbr2ti>Disclaimer</a></li>\r\n
+        \                       <li role=\"listitem\" b-299ysbr2ti><a href=\"/privacy-notice/\"
+        b-299ysbr2ti>Privacy Notice</a></li></ul></div>\r\n                <div class=\"right-column
+        col-12 col-lg-6\" b-299ysbr2ti><p b-299ysbr2ti>&#xA9; Copyright 2026. All
+        Rights Reserved.</p></div></div></div></footer></div>\r\n    </div>\r\n        <blazor-focus-on-navigate
+        selector=\"h1\"></blazor-focus-on-navigate></body></html>"
+    headers:
+      blazor-enhanced-nav:
+      - allow
+      content-type:
+      - text/html; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 01:16:45 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="352f8091e7258bfdd34c5e1523cb3dcc", dtSInfo;desc="0", dtRpid;desc="-363956166"
+      strict-transport-security:
+      - max-age=2592000
+      transfer-encoding:
+      - chunked
+      x-oneagent-js-injection:
+      - 'true'
+      x-powered-by:
+      - ASP.NET
+      x-ruxit-js-agent:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1
