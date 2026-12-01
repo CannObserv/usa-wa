@@ -164,6 +164,8 @@ for good, whatever the working tree holds.
   (`campaign_finance_summary_house_2024.yaml`). A recording over the ceiling
   narrows its request (a SoQL `$limit`, one committee) or becomes a trimmed
   fixture. History is the real cost, and the ceiling bounds it.
+  `scripts/tests/test_cassette_policy.py` enforces it, and the two research
+  rules below (#643).
 - **If an old one is gone:** only tests fail, and production never reads
   cassettes. The tests that fail are the one that replays it and, for WSL, two
   more that read the stored envelopes: `test_parsing.py` (the offline parse
@@ -180,7 +182,8 @@ for good, whatever the working tree holds.
   - `docs/research/.socraticodeignore` keeps them out of the directory artifact's
     index.
 
-  The rules above still bind: one request per file, and the 256 K ceiling. A
+  The rules above still bind, and the guard test checks them: one request per
+  file, the 256 K ceiling, and no credential header. A
   response over the ceiling is not committed: its URL, byte count and SHA-256
   go in that directory's `OVERSIZE.tsv`, and a re-fetch is compared by digest.
   Recorder settings: `record_mode='once'`, `decode_compressed_response=True`,
