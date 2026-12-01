@@ -7,6 +7,7 @@ payload the script would POST to the exe.dev email gateway.
 
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -23,6 +24,24 @@ ALERTING_UNITS = sorted(
     for path in DEPLOY.glob("*.service")
     if "usa-wa-notify-failure@%n.service" in unit_values(path, "Unit", "OnFailure")
 )
+
+_RUNBOOK_COMMENT = re.compile(r"^#.*\bRunbook:\s*(docs/[\w./-]+?\.md)", re.MULTILINE)
+
+
+def _comment_runbooks(units: list[Path]) -> dict[str, str]:
+    """``{unit name: runbook}`` for each unit whose comments say ``Runbook: docs/….md``.
+
+    Derived, not listed (#658): #654 added a unit whose comment named its runbook while
+    #657 pinned a hand-kept list of such units, and neither saw the other.
+    """
+    found = {}
+    for unit in units:
+        if match := _RUNBOOK_COMMENT.search(unit.read_text()):
+            found[unit.name] = match.group(1)
+    return found
+
+
+COMMENT_RUNBOOKS = _comment_runbooks(ALERTING_UNITS)
 
 REPO = SCRIPTS.parent
 FAILURE_ID = "d9b373ed55a64feb8242e02dbe79a49c"
@@ -177,14 +196,25 @@ def test_backup_credential_meaning_names_every_loaded_credential():
         assert source in meaning, f"X-ExitMeaning=243 does not name {source}"
 
 
+def test_runbook_comments_are_found():
+    """The derivation below has teeth: a regex that matched nothing would pass vacuously."""
+    assert {
+        "usa-wa-caucus-coc-recheck.service",
+        "usa-wa-leg-documents-recheck.service",
+        "usa-wa-roster-pdf-recheck.service",
+        "usa-wa-wsl-availability-probe.service",
+    } <= COMMENT_RUNBOOKS.keys()
+
+
 @pytest.mark.parametrize(
-    "runbook_unit",
-    [
-        "usa-wa-caucus-coc-recheck",
-        "usa-wa-roster-pdf-recheck",
-        "usa-wa-wsl-availability-probe",
-        "usa-wa-backup",
-    ],
+    "unit",
+    # usa-wa-backup names docs/RECOVERY.md only in X-Runbook=, so it is listed by hand.
+    sorted(COMMENT_RUNBOOKS.keys() | {"usa-wa-backup.service"}),
 )
-def test_units_whose_comments_name_a_runbook_declare_it(runbook_unit):
-    assert unit_values(DEPLOY / f"{runbook_unit}.service", "Unit", "X-Runbook")
+def test_units_whose_comments_name_a_runbook_declare_it(unit):
+    declared = unit_values(DEPLOY / unit, "Unit", "X-Runbook")
+    assert declared, f"{unit}: no X-Runbook="
+    if unit in COMMENT_RUNBOOKS:
+        assert COMMENT_RUNBOOKS[unit] in declared, (
+            f"{unit}: its comment names {COMMENT_RUNBOOKS[unit]}, X-Runbook= says {declared}"
+        )
