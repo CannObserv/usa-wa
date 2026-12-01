@@ -16,6 +16,10 @@ Wants=network-online.target
 # or the cycle closed (past day one, 2027-01-11: retire this timer or roll CURRENT_CYCLE).
 # Exit 1: a bug. Runbook: docs/COMMANDS-CAUCUS.md. %n → this unit's full name.
 OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=4 an operator condition: a caucus vanished, an index or document is unreadable (often a passing Internet Archive outage; the next run retries), or the cycle closed
+X-ExitMeaning=1 a bug
+X-Runbook=docs/COMMANDS-CAUCUS.md
 
 [Service]
 Type=oneshot
