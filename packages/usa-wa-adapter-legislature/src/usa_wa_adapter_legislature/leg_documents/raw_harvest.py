@@ -17,11 +17,11 @@ never overwrite what it revises.
 
 **Conditional on the href.** The site serves no ``ETag`` or ``Last-Modified``, and every
 re-issue mints a new media key, so a run GETs the index pages and only the hrefs the store
-hasn't recorded. A quiet month is six index GETs and writes nothing: no run manifest is opened
-unless something is new. Held bytes under a new key are recorded once under their existing
-resource id (``rekeyed``), so the next run knows the new URL. ``--refetch`` GETs every href
-anyway and compares digests: the audit for bytes replaced in place, which the site has not been
-seen to do.
+hasn't recorded. A quiet month is five index GETs (two more each biennium from 2027) and writes
+nothing: no run manifest is opened unless something is new. Held bytes under a new key are
+recorded once under their existing resource id (``rekeyed``), so the next run knows the new URL.
+``--refetch`` GETs every href anyway and compares digests: the audit for bytes replaced in
+place, which the site has not been seen to do.
 
 **Stated URLs** (``--url``) are for an issue the index no longer lists but the site still
 serves: ``sj_25_001`` was issued three times and ``hj_25_001`` twice, and the index lists only

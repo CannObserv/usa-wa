@@ -27,7 +27,7 @@ is a new resource, never an overwrite. The index page's link text is recorded as
 keyed on.
 
 **Conditional on the href.** `leg.wa.gov` serves no `ETag` or `Last-Modified`, so a run GETs
-the index pages and only the hrefs the store hasn't recorded. A quiet run is eight index GETs
+the index pages and only the hrefs the store hasn't recorded. A quiet run is five index GETs (two more each biennium from 2027)
 and writes nothing. Held bytes under a new key are recorded once under their resource
 (`rekeyed`). `--refetch` GETs every href and compares digests, to audit for bytes replaced in
 place. Requests share the roster harvest's `leg.wa.gov` limiter

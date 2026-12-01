@@ -47,9 +47,10 @@ EnvironmentFile=/etc/usa-wa/.env
 # journal years from code, so 2027's day one arrives with no change here.
 ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.leg_documents.raw_harvest
 
-# A quiet month is eight index GETs. The first run, started by hand, fetches every edition
-# (~80 GETs, 116 MiB) spaced 1s apart. The client's 120s timeout bounds each connect/read, not
-# a whole request, so this is the run's real bound; a hang past it fails into OnFailure=.
+# A quiet month is five index GETs (two more each biennium from 2027). The first run,
+# started by hand, fetches every edition (80 GETs, 119 MiB, 79s live) spaced 1s apart.
+# The client's 120s timeout bounds each connect/read, not a whole request, so this is the
+# run's real bound; a hang past it fails into OnFailure=.
 TimeoutStartSec=1800
 
 # This unit is started by usa-wa-leg-documents-recheck.timer; no [Install] WantedBy.

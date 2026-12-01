@@ -38,7 +38,7 @@ TIMER = DEPLOY / "usa-wa-leg-documents-recheck.timer"
 ROSTER_TIMER = DEPLOY / "usa-wa-roster-pdf-recheck.timer"
 HARVEST_MODULE = "usa_wa_adapter_legislature.leg_documents.raw_harvest"
 
-#: A first run's requests: 70 directory editions, five journal issues, eight index pages,
+#: A first run's requests: 70 directory editions, five journal issues, five index pages,
 #: with headroom for the editions to come.
 FIRST_RUN_GETS = 100
 #: Per GET on top of the courtesy gate: the largest edition (7.5 MB) took ~2 s live.
