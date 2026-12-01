@@ -14,6 +14,10 @@ Wants=network-online.target
 # rows; growth alone is logged, not mailed) — WSL started (or stopped) publishing 2027-28.
 # Exit 1: an outage. Runbook: docs/RUNBOOK-ROLLOVER.md. %n → this unit.
 OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=4 news, not a fault: a 2027-28 count changed state (faulting, empty, has rows), so WSL started or stopped publishing the biennium
+X-ExitMeaning=1 an outage: WSL did not answer
+X-Runbook=docs/RUNBOOK-ROLLOVER.md
 
 [Service]
 Type=oneshot

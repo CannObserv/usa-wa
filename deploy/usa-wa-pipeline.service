@@ -9,6 +9,8 @@ Wants=network-online.target
 # Alert on any counted stage failure (#49): harvest outage, registrar triage
 # backlog, a dbt warning, publish-gate refusal, a probe failure — all exit 1 here.
 OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=1 a counted stage failed (a harvest outage, registrar triage, a dbt warning, a publish-gate refusal or a probe); the stage list shows what already ran
 
 [Service]
 Type=oneshot

@@ -11,6 +11,9 @@ After=network.target postgresql.service usa-wa-migrate.service
 # at-rest tamper detector (#54), so a silent failure defeats its purpose. %n
 # expands to this unit's full name (the notify handler's instance).
 OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=1 a raw-store object no longer hashes to its name: corruption or tamper (#54)
+X-ExitMeaning=4 nothing to verify: the raw store is missing or empty under --expect-objects (a misconfiguration)
 
 [Service]
 Type=oneshot

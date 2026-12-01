@@ -44,8 +44,23 @@ fi
 
 host=$(hostname 2>/dev/null || echo "unknown")
 subject="[usa-wa] ${unit} failed (exit ${exit_code:-unknown}, ${result:-unknown})"
-body=$(printf 'Unit:   %s\nHost:   %s\nResult: %s\nExit:   %s\n\n--- last journal lines ---\n%s\n' \
-    "$unit" "$host" "${result:-unknown}" "${exit_code:-unknown}" "${tail_lines:-(none available)}")
+
+# Triage summary (#656): line 1 replaces the subject; the rest leads the body —
+# what failed and why, what the exit code means for this unit, each stage's
+# outcome, the last success and the next run. Standard library only (python3 -I),
+# so a broken venv or a down database still gets one. Best-effort: any failure,
+# empty output or overrun sends the plain alert above instead. Bounded well
+# inside the handler's TimeoutStartSec=30, leaving room for the 20 s POST.
+summary=$(timeout 8 python3 -I "$(dirname "$0")/notify_summary.py" \
+    "$unit" "${exit_code:-}" "${result:-}" "${invocation:-}" 2>/dev/null) || summary=""
+summary_body=""
+if [ -n "$summary" ]; then
+    subject="[usa-wa] ${summary%%$'\n'*}"
+    summary_body="${summary#*$'\n'}"$'\n\n'
+fi
+
+body=$(printf '%sUnit:   %s\nHost:   %s\nResult: %s\nExit:   %s\n\n--- last journal lines ---\n%s\n' \
+    "$summary_body" "$unit" "$host" "${result:-unknown}" "${exit_code:-unknown}" "${tail_lines:-(none available)}")
 
 # exe.dev email gateway — link-local metadata endpoint, POST only, recipient must
 # be you / a team member (USA_WA_ALERT_EMAIL). jq -nc --arg builds a JSON-safe

@@ -81,9 +81,11 @@ unit's full name) becomes the handler's instance. The canonical disk GC's
 runs [`scripts/notify-failure.sh`](../scripts/notify-failure.sh), which emails the
 operator via the **exe.dev email gateway** (`POST
 http://169.254.169.254/gateway/email/send`, a documented VM feature — no MTA/SMTP
-creds needed). The failing unit's exit code and systemd result (`exit-code`,
-`timeout`) are surfaced **in the subject line**, and the journal's tail in the body,
-so a failure is triageable without opening the journal. Recipient is `USA_WA_ALERT_EMAIL`
+creds needed). The subject names what failed and why; the body leads with a triage
+summary (the code's meaning from the unit's `X-ExitMeaning=` keys, each stage's
+outcome, last success, next run, `X-Runbook=`) above the journal's tail —
+[`scripts/notify_summary.py`](../scripts/notify_summary.py) (#656), stdlib-only so a
+broken venv or a down database still gets one; on any error the plain alert goes out. Recipient is `USA_WA_ALERT_EMAIL`
 (`/etc/usa-wa/.env`); the script **fails closed** if it's unset — set it before
 relying on alerts. The handler has no `OnFailure=` on itself (a failed send must
 not recurse); a dropped alert still leaves the failure in the journal. The
