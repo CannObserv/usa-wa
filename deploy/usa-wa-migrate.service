@@ -15,6 +15,8 @@ Before=usa-wa.service
 OnFailure=usa-wa-notify-failure@%n.service
 # What the failure email (#656) says each code means. systemd ignores X- keys.
 X-ExitMeaning=1 alembic upgrade or the grants step failed: check whether the schema is half-applied before restarting usa-wa
+X-ExitMeaning=2 psql could not connect for the grants step (alembic had already run): check DATABASE_URL_OWNER and Postgres
+X-ExitMeaning=3 grants.sql stopped partway (psql ON_ERROR_STOP): the migration applied, grants may be half-applied; rerun before restarting usa-wa
 
 [Service]
 Type=oneshot

@@ -66,7 +66,9 @@ GENERIC_EXIT_MEANINGS = {
     3: "aborted: the job stopped before acting and changed nothing",
     4: "degraded: the run finished but its work did not land (an operator condition, not a crash)",
 }
-"""The job harness's codes (``clearinghouse_core.job``), for a unit that adds nothing."""
+"""The job harness's codes (``clearinghouse_core.job``), for a unit that adds nothing.
+Labelled as the convention they are: a shell unit (``migrate.sh``'s psql) can exit with
+the same number for an unrelated reason, so the unit's own ``X-ExitMeaning=`` wins."""
 
 RESULT_MEANINGS = {
     "timeout": "killed at TimeoutStartSec: the run hung or overran its bound",
@@ -262,9 +264,11 @@ def exit_meaning(exit_code: str, result: str, meanings: dict[int, str]) -> str:
     code = int(exit_code)
     if code == 0 and result == "exit-code":
         return PRE_START_MEANING
-    return (
-        meanings.get(code) or GENERIC_EXIT_MEANINGS.get(code) or "no meaning recorded for this code"
-    )
+    if code in meanings:
+        return meanings[code]
+    if code in GENERIC_EXIT_MEANINGS:
+        return f"{GENERIC_EXIT_MEANINGS[code]} (job-harness convention)"
+    return "no meaning recorded for this code"
 
 
 def _utc(microseconds: str) -> str:

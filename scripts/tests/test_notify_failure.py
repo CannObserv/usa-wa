@@ -154,6 +154,9 @@ def test_alerting_unit_runbooks_exist(unit):
         ("usa-wa-caucus-coc-recheck.service", 4, "Internet Archive"),
         ("usa-wa-backup.service", 2, "USA_WA_BACKUP_BUCKET"),
         ("usa-wa-integrity-sweep.service", 1, "tamper"),
+        # psql -v ON_ERROR_STOP=1 in migrate.sh: 3 = grants.sql failed partway, 2 = no connection.
+        ("usa-wa-migrate.service", 3, "half-applied"),
+        ("usa-wa-migrate.service", 2, "connect"),
     ],
 )
 def test_news_and_unit_specific_codes_are_not_left_generic(unit, code, words):

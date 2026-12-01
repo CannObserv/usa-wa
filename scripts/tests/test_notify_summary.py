@@ -140,6 +140,11 @@ def test_exit_meaning_prefers_the_units_own_meaning():
     )
 
 
+def test_a_generic_meaning_says_it_is_only_the_harness_convention():
+    """A shell unit can exit with any code: a fallback must not read as this unit's fact."""
+    assert ns.exit_meaning("3", "exit-code", {}).endswith("(job-harness convention)")
+
+
 def test_exit_meaning_falls_back_to_the_harness_codes():
     assert "degraded" in ns.exit_meaning("4", "exit-code", {})
     assert "configuration" in ns.exit_meaning("2", "exit-code", {})
