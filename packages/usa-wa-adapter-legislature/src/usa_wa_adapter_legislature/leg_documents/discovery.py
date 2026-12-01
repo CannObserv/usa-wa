@@ -110,9 +110,10 @@ def _links(html: str, base_url: str) -> list[_Link]:
 
 
 def _media_file(url: str) -> str | None:
-    """The file name of a ``leg.wa.gov`` media PDF, else ``None``."""
+    """The file name of a ``leg.wa.gov`` media PDF, else ``None``. ``https`` only: the site
+    serves nothing else, and an ``http`` spelling of a recorded href would read as new (CR 6)."""
     parts = urlsplit(url)
-    if parts.scheme not in {"http", "https"} or parts.hostname != LEG_HOST:
+    if parts.scheme != "https" or parts.hostname != LEG_HOST:
         return None
     match = _MEDIA_PDF.match(parts.path)
     return match["file"] if match else None

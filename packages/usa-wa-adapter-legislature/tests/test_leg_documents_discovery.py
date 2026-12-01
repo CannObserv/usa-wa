@@ -171,6 +171,8 @@ class TestStatedUrls:
             "https://leg.wa.gov/media/vj4dk1gk/1923housejournal.pdf",
             "https://web.archive.org/web/1id_/https://leg.wa.gov/media/x/sj_25_001.pdf",
             "http://leg.wa.gov.example.org/media/x/sj_25_001.pdf",
+            # CR 6: a second spelling of an https href would defeat the known-URL check.
+            "http://leg.wa.gov/media/uvyisxpn/sj_25_001.pdf",
             "file:///etc/passwd",
         ],
     )
