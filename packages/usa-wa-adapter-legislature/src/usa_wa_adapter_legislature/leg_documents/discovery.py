@@ -63,6 +63,10 @@ class _Link:
     text: str
 
 
+#: HTML's void elements: they never close, so they must never count as nesting (CR 11).
+_VOID_ELEMENTS = frozenset("area base br col embed hr img input link meta source track wbr".split())
+
+
 class _Anchors(HTMLParser):
     """Every ``<a href>`` with its own text, the text of nested elements excluded (the size
     ``<span>`` on the directory page, the icon on the journal pages)."""
@@ -79,7 +83,7 @@ class _Anchors(HTMLParser):
             self._close()
             self._href = dict(attrs).get("href")
             self._text, self._nested = [], 0
-        elif self._href is not None and tag not in {"br", "img", "wbr"}:
+        elif self._href is not None and tag not in _VOID_ELEMENTS:
             self._nested += 1
 
     def handle_endtag(self, tag: str) -> None:

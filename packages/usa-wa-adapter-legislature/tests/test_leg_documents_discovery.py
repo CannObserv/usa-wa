@@ -65,6 +65,15 @@ class TestDirectories:
             "2025-26 Telephone Directory & Committee Assignments"
         )
 
+    def test_a_void_element_inside_a_link_keeps_the_rest_of_its_label(self) -> None:
+        """CR 11: an unclosed void element must not swallow the label's tail."""
+        page = (
+            '<a href="/media/x/1929-telephone-directory.pdf">1929<input type="hidden">'
+            " Telephone Directory<hr></a>"
+        )
+        [doc] = directory_documents(page, DIRECTORIES_INDEX)
+        assert doc.label == "1929 Telephone Directory"
+
     def test_a_new_media_key_and_a_new_edition_need_no_code_change(self) -> None:
         page = (
             '<ul><li><a href="/media/zzzzzzzz/'
