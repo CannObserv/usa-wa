@@ -9,6 +9,10 @@ each for the officer keywords; it parsed no rows. So every officer claim is ``as
 so, until #650's parse turns presence into counts and promotes it. Edition presence itself was
 measured edition by edition, so ``directory_edition`` is ``verified``, with the years that have
 no edition as ``absent`` claims.
+
+**The ceiling is the audited edition, 2025-26** (CR 12). The monthly re-check archives a later
+edition on its own and exits 0, but archiving is not auditing: a claim's range is raised by a
+re-audit (#650's parse of the new edition), never by the harvest.
 """
 
 from __future__ import annotations

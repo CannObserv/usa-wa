@@ -71,6 +71,9 @@ process. When its `OnFailure=` email arrives, act on what the summary line names
 - **`unreadable`:** check the page by hand. A transient 5xx clears on the next run, which
   fetches only what this one missed. A changed shape needs a fix in
   `leg_documents/discovery.py`, with a test from the new page.
+- **A new directory edition** arrives silently (exit 0, `leg_documents_new_resource` in the
+  journal). The coverage claims in `leg_documents/coverage.py` stay at the audited 2025-26
+  until a re-audit raises them (#650's parse).
 - **`vanished`:** the documents that were there are gone from their index: a redesign, or the
   series moved. The archived editions stay put. Find the new page and update the feed's
   `index_urls` in `leg_documents/coverage.py`.
