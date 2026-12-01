@@ -168,6 +168,15 @@ def test_news_and_unit_specific_codes_are_not_left_generic(unit, code, words):
     assert words in meanings.get(code, ""), f"{unit}: X-ExitMeaning={code} should mention {words!r}"
 
 
+def test_backup_credential_meaning_names_every_loaded_credential():
+    """243/CREDENTIALS is any LoadCredential= source missing: name each, or the email misleads."""
+    unit = DEPLOY / "usa-wa-backup.service"
+    [meaning] = [m for m in unit_values(unit, "Unit", "X-ExitMeaning") if m.startswith("243 ")]
+    for credential in unit_values(unit, "Service", "LoadCredential"):
+        source = credential.split(":", 1)[1]
+        assert source in meaning, f"X-ExitMeaning=243 does not name {source}"
+
+
 @pytest.mark.parametrize(
     "runbook_unit",
     [
