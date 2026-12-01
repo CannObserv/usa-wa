@@ -53,6 +53,12 @@ PROVENANCE_INTERNET_ARCHIVE = "internet-archive"
 #: ``url`` is where the operator *says* they came from, which nothing here verified.
 PROVENANCE_OPERATOR_SUPPLIED = "operator-supplied"
 
+#: The fields every manifest entry carries. ``extra`` may add keys beside them, never
+#: replace one: a forged ``sha256`` or ``url`` would mis-cite the stored bytes (#647 CR 2).
+ENTRY_FIELDS = frozenset(
+    {"resource_id", "sha256", "bytes", "fetched_at", "url", "status", "content_type"}
+)
+
 
 def get_raw_root() -> Path:
     """The raw store root: ``USA_WA_RAW_ROOT``, defaulting to ``raw/`` under the cwd."""
@@ -335,9 +341,13 @@ def ingest_operator_file(
     file came with a digest, is checked before anything is written.
 
     Raises ``ValueError``, writing nothing, on an empty file, a stated URL that is not an
-    ``http(s)`` address, or a digest mismatch. The caller owns the resource id: an adapter
+    ``http(s)`` address, a digest mismatch, or an ``extra`` key naming one of the entry's
+    own :data:`ENTRY_FIELDS`. The caller owns the resource id: an adapter
     computes the one its own fetch would have used.
     """
+    clashes = sorted(ENTRY_FIELDS & set(extra or {}))
+    if clashes:
+        raise ValueError(f"extra may not replace the entry's own fields: {clashes}")
     if not stated_url.strip().lower().startswith(("http://", "https://")):
         raise ValueError(f"stated_url must be an http(s) address, got {stated_url!r}")
     body = Path(path).read_bytes()

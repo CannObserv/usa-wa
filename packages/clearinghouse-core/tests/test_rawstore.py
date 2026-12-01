@@ -453,6 +453,22 @@ class TestIngestOperatorFile:
         assert entry["seen_on"] == "2026-12-01"
         assert entry[PROVENANCE_KEY] == PROVENANCE_OPERATOR_SUPPLIED
 
+    @pytest.mark.parametrize(
+        "key", ["sha256", "url", "status", "bytes", "resource_id", "fetched_at", "content_type"]
+    )
+    def test_extra_cannot_overwrite_an_entry_field(self, store, tmp_path, key) -> None:
+        """CR 2: a forged ``sha256`` would point the integrity sweep and ``stg_raw_fetches``
+        at bytes that were never stored."""
+        with pytest.raises(ValueError, match=key):
+            ingest_operator_file(
+                store,
+                "doc:1",
+                self._file(tmp_path),
+                stated_url="https://example.org/a.pdf",
+                extra={key: "forged"},
+            )
+        assert store.manifest_paths() == []
+
     def test_the_integrity_sweep_verifies_it(self, store: RawStore, tmp_path) -> None:
         ingest_operator_file(
             store, "doc:1", self._file(tmp_path), stated_url="https://example.org/a.pdf"
