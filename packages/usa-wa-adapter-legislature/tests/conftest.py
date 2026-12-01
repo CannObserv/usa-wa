@@ -14,7 +14,10 @@ from typing import Any
 import pytest
 import vcr
 
-from usa_wa_adapter_legislature.caucus.transport import configure_caucus_rate_limit
+from usa_wa_adapter_legislature.caucus.transport import (
+    configure_caucus_backoff,
+    configure_caucus_rate_limit,
+)
 from usa_wa_adapter_legislature.roster_pdf.transport import configure_leg_rate_limit
 from usa_wa_adapter_legislature.transport import configure_wsl_rate_limit
 
@@ -39,6 +42,8 @@ def _no_courtesy_rate_limits() -> None:
     configure_wsl_rate_limit(0.0)
     configure_leg_rate_limit(0.0)
     configure_caucus_rate_limit(0.0)
+    # The caucus transport's retry backoff (#647 CR 9) is a sleep too: no retries here.
+    configure_caucus_backoff(())
 
 
 @pytest.fixture

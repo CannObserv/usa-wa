@@ -23,11 +23,12 @@ import shlex
 from unittest.mock import patch
 
 import pytest
-from systemd_units import DEPLOY, unit_value, unit_values
+from systemd_units import DEPLOY, parse_seconds, unit_value, unit_values
 
 from clearinghouse_core.job import EXIT_DEGRADED, EXIT_OK
 from clearinghouse_core.testing import patch_job_runtime
 from usa_wa_adapter_legislature.caucus import raw_harvest as harvest_module
+from usa_wa_adapter_legislature.caucus import transport as transport_module
 from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES
 from usa_wa_adapter_legislature.caucus.raw_harvest import CaucusHarvestSummary
 
@@ -109,3 +110,13 @@ def test_the_timer_is_daily_and_catches_up_after_downtime() -> None:
     (on_calendar,) = unit_values(TIMER, "Timer", "OnCalendar")
     assert on_calendar.startswith("*-*-* "), f"{TIMER.name}: {on_calendar!r} is not daily"
     assert unit_value(TIMER, "Timer", "Persistent") == "true"
+
+
+def test_the_timeout_outlasts_the_archives_worst_case() -> None:
+    """CR 9: a run makes two Archive queries (SRC, HRC). If every attempt of both times out
+    and every backoff is waited, the run must still end inside ``TimeoutStartSec``, with a
+    third of it left for everything else."""
+    attempts = len(transport_module.DEFAULT_BACKOFF) + 1
+    per_get = attempts * transport_module.DEFAULT_TIMEOUT + sum(transport_module.DEFAULT_BACKOFF)
+    timeout = parse_seconds(unit_value(SERVICE, "Service", "TimeoutStartSec"))
+    assert 2 * per_get <= timeout * 2 / 3

@@ -15,8 +15,16 @@ bind it:
   The gate is an httpx request hook, so redirect hops are spaced too. It is in-process, and a
   fresh run's first request never waits.
 
-Status handling is the caller's: a non-2xx raises ``httpx.HTTPStatusError``, except a 404
-the caller asked to see (``missing_ok``, the end of a paged feed).
+**Transient failures are retried** (CR 9). The Internet Archive's CDX answers 503 when it
+rate-limits and 504 when a query outruns its gateway, and it takes up to a minute for a
+prefix query. Live, on 2026-12-01, the same HRC query returned 200 in 30 s and then 504 at
+60 s. A daily run that alerted on that would teach the operator to ignore the alert. So
+429/502/503/504 and timeouts are retried after :data:`DEFAULT_BACKOFF` (a ``Retry-After``
+wins, up to :data:`MAX_RETRY_AFTER`). Anything else, a 403 above all, is a lasting answer
+and is never retried.
+
+Otherwise status handling is the caller's: a non-2xx raises ``httpx.HTTPStatusError``, except
+a 404 the caller asked to see (``missing_ok``, the end of a paged feed).
 """
 
 from __future__ import annotations
@@ -24,7 +32,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import threading
-from collections.abc import Callable, Mapping
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from types import TracebackType
 from typing import Any
@@ -41,6 +49,27 @@ GENERIC_USER_AGENT = "archival-fetcher/1.0"
 DEFAULT_CAUCUS_MIN_REQUEST_INTERVAL = 1.5
 
 CAUCUS_MIN_INTERVAL_ENV = "USA_WA_CAUCUS_MIN_REQUEST_INTERVAL"
+
+#: Per-request httpx timeout (each connect and each read). A CDX prefix query took 30 s live.
+DEFAULT_TIMEOUT = 120.0
+
+#: Waits before the second and third attempts of a transiently failed GET.
+DEFAULT_BACKOFF: tuple[float, ...] = (30.0, 90.0)
+
+#: The longest ``Retry-After`` honoured; a longer one waits this long.
+MAX_RETRY_AFTER = 120.0
+
+_TRANSIENT_STATUSES = frozenset({429, 502, 503, 504})
+
+#: The backoff a client built without one uses: :data:`DEFAULT_BACKOFF`, unless the test
+#: suite's autouse fixture has set ``()`` through :func:`configure_caucus_backoff`.
+_backoff: list[tuple[float, ...]] = [DEFAULT_BACKOFF]
+
+
+def configure_caucus_backoff(backoff: tuple[float, ...]) -> None:
+    """Set the retry waits every later :class:`CaucusClient` defaults to; ``()`` retries
+    nothing."""
+    _backoff[0] = tuple(backoff)
 
 
 def _env_min_interval() -> float:
@@ -111,9 +140,18 @@ class Fetched:
 class CaucusClient:
     """An async GET client for one run. Use as ``async with CaucusClient() as client``."""
 
-    def __init__(self, *, timeout: float = 60.0, limiters: HostLimiters | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        timeout: float = DEFAULT_TIMEOUT,
+        limiters: HostLimiters | None = None,
+        backoff: tuple[float, ...] | None = None,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    ) -> None:
         self._timeout = timeout
         self._limiters = limiters if limiters is not None else _CAUCUS_LIMITERS
+        self._backoff = backoff if backoff is not None else _backoff[0]
+        self._sleep = sleep
         self._client: httpx.AsyncClient | None = None
 
     async def __aenter__(self) -> CaucusClient:
@@ -138,10 +176,11 @@ class CaucusClient:
     async def get(
         self, url: str, *, params: Any = None, missing_ok: bool = False
     ) -> Fetched | None:
-        """GET ``url``. ``None`` for a 404 when ``missing_ok``; any other non-2xx raises."""
+        """GET ``url``. ``None`` for a 404 when ``missing_ok``; any other non-2xx raises,
+        after the retries a transient failure gets."""
         if self._client is None:
             raise RuntimeError("CaucusClient.get outside `async with`")
-        response = await self._client.get(url, params=params)
+        response = await self._get_with_retries(self._client, url, params)
         if missing_ok and response.status_code == 404:
             return None
         response.raise_for_status()
@@ -152,7 +191,33 @@ class CaucusClient:
             headers=dict(response.headers),
         )
 
+    async def _get_with_retries(
+        self, client: httpx.AsyncClient, url: str, params: Any
+    ) -> httpx.Response:
+        for wait in (*self._backoff, None):
+            try:
+                response = await client.get(url, params=params)
+            except httpx.TimeoutException:
+                if wait is None:
+                    raise
+            else:
+                if response.status_code not in _TRANSIENT_STATUSES or wait is None:
+                    return response
+                wait = _retry_after(response, default=wait)
+            await self._sleep(wait)
+        raise AssertionError("unreachable")  # pragma: no cover
+
     async def _gate(self, request: httpx.Request) -> None:
         """Request hook: wait on the request's host limiter, in a worker thread so the
         event loop isn't stalled by ``time.sleep``."""
         await asyncio.to_thread(self._limiters.acquire, request.url.host)
+
+
+def _retry_after(response: httpx.Response, *, default: float) -> float:
+    """The response's ``Retry-After`` in seconds (capped), else ``default``. The HTTP-date
+    form reads as ``default``: rare, and a date in the past or far future helps no one."""
+    try:
+        seconds = float(response.headers.get("retry-after", ""))
+    except ValueError:
+        return default
+    return min(max(seconds, 0.0), MAX_RETRY_AFTER)

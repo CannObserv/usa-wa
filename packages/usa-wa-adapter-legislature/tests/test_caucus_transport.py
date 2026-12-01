@@ -141,3 +141,78 @@ def test_the_default_interval(monkeypatch) -> None:
     assert transport_module._env_min_interval() == DEFAULT_CAUCUS_MIN_REQUEST_INTERVAL
     monkeypatch.setenv(CAUCUS_MIN_INTERVAL_ENV, "3")
     assert transport_module._env_min_interval() == 3.0
+
+
+class TestRetry:
+    """CR 9: the Internet Archive answers 503/504 under load and when it rate-limits. Weather
+    like that must not become a daily operator alert, so transient failures are retried with
+    backoff before they reach the harvest."""
+
+    def _client(self, slept: list[float]) -> CaucusClient:
+        async def sleep(seconds: float) -> None:
+            slept.append(seconds)
+
+        return CaucusClient(backoff=(20.0, 60.0), sleep=sleep)
+
+    @pytest.mark.parametrize("status", [429, 502, 503, 504])
+    @respx.mock
+    async def test_a_transient_status_is_retried(self, status: int) -> None:
+        route = respx.get(URL).mock(
+            side_effect=[httpx.Response(status), httpx.Response(200, content=b"ok")]
+        )
+        slept: list[float] = []
+        async with self._client(slept) as client:
+            fetched = await client.get(URL)
+        assert fetched.wire == b"ok"
+        assert route.call_count == 2
+        assert slept == [20.0]
+
+    @respx.mock
+    async def test_a_timeout_is_retried(self) -> None:
+        respx.get(URL).mock(
+            side_effect=[httpx.ReadTimeout("slow"), httpx.Response(200, content=b"ok")]
+        )
+        async with self._client([]) as client:
+            assert (await client.get(URL)).wire == b"ok"
+
+    @respx.mock
+    async def test_it_gives_up_after_the_backoff_runs_out(self) -> None:
+        route = respx.get(URL).mock(return_value=httpx.Response(503))
+        slept: list[float] = []
+        async with self._client(slept) as client:
+            with pytest.raises(httpx.HTTPStatusError):
+                await client.get(URL)
+        assert route.call_count == 3
+        assert slept == [20.0, 60.0]
+
+    @respx.mock
+    async def test_retry_after_is_honoured_up_to_a_ceiling(self) -> None:
+        respx.get(URL).mock(
+            side_effect=[
+                httpx.Response(429, headers={"retry-after": "45"}),
+                httpx.Response(429, headers={"retry-after": "100000"}),
+                httpx.Response(200),
+            ]
+        )
+        slept: list[float] = []
+        async with self._client(slept) as client:
+            await client.get(URL)
+        assert slept == [45.0, transport_module.MAX_RETRY_AFTER]
+
+    @pytest.mark.parametrize("status", [403, 404, 500])
+    @respx.mock
+    async def test_a_lasting_refusal_is_not_retried(self, status: int) -> None:
+        route = respx.get(URL).mock(return_value=httpx.Response(status))
+        async with self._client([]) as client:
+            with pytest.raises(httpx.HTTPStatusError):
+                await client.get(URL)
+        assert route.call_count == 1
+
+
+def test_production_clients_retry_by_default() -> None:
+    """The suite runs with no retries (conftest); production must not inherit that."""
+    transport_module.configure_caucus_backoff(transport_module.DEFAULT_BACKOFF)
+    try:
+        assert CaucusClient()._backoff == transport_module.DEFAULT_BACKOFF
+    finally:
+        transport_module.configure_caucus_backoff(())

@@ -38,6 +38,8 @@ Exit codes:
   `caucus_coc_new_revision` and counted in `new_revisions`, never mailed.
 - **`4`:** an operator condition, named per caucus in the summary.
   - **`unreadable`:** an index or document came back as an error or in a shape we can't read.
+    A 429/502/503/504 or a timeout counts only after two retries, 30 s and 90 s apart, because the
+    Internet Archive rate-limits and its CDX queries can take a minute.
   - **`vanished`:** discovery found nothing although the store holds what it found before.
   - **`cycle_closed`:** see below.
 - **`1`:** a bug.

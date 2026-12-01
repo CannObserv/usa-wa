@@ -45,9 +45,11 @@ EnvironmentFile=/etc/usa-wa/.env
 # caucuses, a real run (not --dry-run: this IS the capture), and the end date in code.
 ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.caucus.raw_harvest
 
-# A run is ~15 GETs spaced 1.5s per host (≤40 on a long feed walk), each bounded by the
-# client's 60s timeout per connect/read. This is the run's real bound; a hang past it fails
-# into OnFailure=.
-TimeoutStartSec=900
+# A run is ~15 GETs spaced 1.5s per host (≤40 on a long feed walk). The client's 120s timeout
+# bounds each connect/read, and a 429/502/503/504 or timeout is retried after 30s, then 90s
+# (the Internet Archive rate-limits and its CDX queries can take a minute). Two Archive
+# queries at their worst are 2 × (3 × 120 + 120) = 960s; this is the run's real bound, pinned
+# by scripts/tests/test_caucus_recheck_unit.py. A hang past it fails into OnFailure=.
+TimeoutStartSec=1500
 
 # This unit is started by usa-wa-caucus-coc-recheck.timer; no [Install] WantedBy.
