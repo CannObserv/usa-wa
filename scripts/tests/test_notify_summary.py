@@ -52,9 +52,16 @@ def caucus() -> list[str]:
     return _messages("usa-wa-caucus-coc-recheck")
 
 
-def _history(*events: tuple[str, int]) -> list[str]:
-    """``journalctl -r`` lines, newest first: (message id, realtime µs)."""
-    return [json.dumps({"MESSAGE_ID": mid, "__REALTIME_TIMESTAMP": str(us)}) for mid, us in events]
+CURRENT = "edf343934c9543f0ac02bf09db343813"
+"""The failed run's invocation id, as the shell script passes it."""
+
+
+def _history(*events: tuple[str, int, str]) -> list[str]:
+    """``journalctl -r`` lines, newest first: (message id, realtime µs, invocation id)."""
+    return [
+        json.dumps({"MESSAGE_ID": mid, "__REALTIME_TIMESTAMP": str(us), "INVOCATION_ID": inv})
+        for mid, us, inv in events
+    ]
 
 
 # --- journal parsing ---------------------------------------------------------
@@ -173,15 +180,24 @@ def test_exit_meaning_of_an_unknown_code_says_so():
 
 def test_history_counts_failures_back_to_the_last_success():
     lines = _history(
-        (FAILURE, 3_000_000), (FAILURE, 2_000_000), (SUCCESS, 1_000_000), (FAILURE, 500_000)
+        (FAILURE, 3_000_000, CURRENT),
+        (FAILURE, 2_000_000, "b"),
+        (SUCCESS, 1_000_000, "c"),
+        (FAILURE, 500_000, "d"),
     )
-    history = ns.run_history(lines)
+    history = ns.run_history(lines, CURRENT)
     assert history.consecutive_failures == 2
     assert history.last_success == "1970-01-01T00:00:01Z"
 
 
+def test_history_counts_the_current_failure_before_journald_stores_it():
+    """journald ingests systemd's record asynchronously; the handler may read first."""
+    lines = _history((FAILURE, 2_000_000, "b"), (SUCCESS, 1_000_000, "c"))
+    assert ns.run_history(lines, CURRENT).consecutive_failures == 2
+
+
 def test_history_with_no_success_in_retention():
-    history = ns.run_history(_history((FAILURE, 2_000_000)))
+    history = ns.run_history(_history((FAILURE, 2_000_000, CURRENT)), CURRENT)
     assert (history.consecutive_failures, history.last_success) == (1, None)
 
 
@@ -196,7 +212,7 @@ def _render(
             unit=unit,
             exit_code=code,
             result=result,
-            invocation="edf343934c9543f0ac02bf09db343813",
+            invocation=CURRENT,
             messages=messages,
             unit_text=unit_text,
             history=list(history),
@@ -242,7 +258,7 @@ def test_body_gives_history_next_run_and_where_to_look(caucus):
         unit="usa-wa-caucus-coc-recheck.service",
         code="4",
         unit_text=CAUCUS_UNIT_TEXT,
-        history=_history((FAILURE, 3_000_000), (SUCCESS, 2_000_000)),
+        history=_history((FAILURE, 3_000_000, CURRENT), (SUCCESS, 2_000_000, "b")),
         timer="usa-wa-caucus-coc-recheck.timer",
         next_run="Wed 2026-12-02 09:41:07 UTC",
     )

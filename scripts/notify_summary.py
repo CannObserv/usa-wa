@@ -275,13 +275,20 @@ def _utc(microseconds: str) -> str:
     return datetime.fromtimestamp(int(microseconds) / 1_000_000, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def run_history(lines: list[str]) -> History:
-    """systemd's success/failure records for the unit, newest first → the streak."""
-    failures = 0
+def run_history(lines: list[str], current_invocation: str) -> History:
+    """systemd's success/failure records for the unit, newest first → the streak.
+
+    The failed run itself counts as one whether or not its own record is there yet:
+    journald stores systemd's records asynchronously, so the handler can read the
+    journal first. That record is skipped by its ``INVOCATION_ID``, never counted twice.
+    """
+    failures = 1
     for line in lines:
         try:
             entry = json.loads(line)
         except ValueError:
+            continue
+        if current_invocation and entry.get("INVOCATION_ID") == current_invocation:
             continue
         if entry.get("MESSAGE_ID") == SUCCESS_ID:
             return History(
@@ -385,7 +392,7 @@ def _problem_lines(facts: Facts) -> list[str]:
 def _context_lines(facts: Facts) -> list[str]:
     lines = [""]
     if facts.history:
-        history = run_history(facts.history)
+        history = run_history(facts.history, facts.invocation)
         plural = "" if history.consecutive_failures == 1 else "s"
         streak = f"{history.consecutive_failures} consecutive failure{plural}"
         last = history.last_success or "none in the journal"
