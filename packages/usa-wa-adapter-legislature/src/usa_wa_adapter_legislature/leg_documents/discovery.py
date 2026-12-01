@@ -102,16 +102,30 @@ class _Anchors(HTMLParser):
         self._close()
 
 
+def canonical_url(url: str) -> str:
+    """``url`` with ``http://leg.wa.gov`` spelled ``https://``; any other URL unchanged.
+
+    The site serves only ``https``, and the harvest knows an href by its URL, so one spelling
+    per href is what keeps a recorded document from reading as new (CR 6). Canonicalising
+    rather than refusing means an index that writes ``http`` loses no edition (CR 10).
+    """
+    url = url.strip()
+    parts = urlsplit(url)
+    if parts.scheme == "http" and parts.hostname == LEG_HOST:
+        return parts._replace(scheme="https").geturl()
+    return url
+
+
 def _links(html: str, base_url: str) -> list[_Link]:
     parser = _Anchors()
     parser.feed(html)
     parser.close()
-    return [_Link(urljoin(base_url, link.href.strip()), link.text) for link in parser.links]
+    return [_Link(canonical_url(urljoin(base_url, link.href)), link.text) for link in parser.links]
 
 
 def _media_file(url: str) -> str | None:
-    """The file name of a ``leg.wa.gov`` media PDF, else ``None``. ``https`` only: the site
-    serves nothing else, and an ``http`` spelling of a recorded href would read as new (CR 6)."""
+    """The file name of a ``leg.wa.gov`` media PDF, else ``None``. ``https`` only, as
+    :func:`canonical_url` spells it."""
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.hostname != LEG_HOST:
         return None
@@ -184,6 +198,7 @@ def stated_feed(url: str) -> str:
     journals' earlier issues). Raises ``ValueError`` for anything that isn't a ``leg.wa.gov``
     directory edition or day-one journal.
     """
+    url = canonical_url(url)
     if directory_shaped(url):
         return DIRECTORY.code
     if _day_one_year(url) is not None:

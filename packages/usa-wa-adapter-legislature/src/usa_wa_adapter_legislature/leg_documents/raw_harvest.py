@@ -71,6 +71,7 @@ from usa_wa_adapter_legislature.leg_documents.coverage import (
     Feed,
 )
 from usa_wa_adapter_legislature.leg_documents.discovery import (
+    canonical_url,
     day_one_journals,
     directory_documents,
     journal_stem_year,
@@ -362,10 +363,10 @@ def _stated_by_feed(stated_urls: Iterable[str], feeds: Sequence[Feed]) -> dict[s
     selected = {f.code for f in feeds}
     by_feed: dict[str, list[str]] = {f.code: [] for f in feeds}
     for url in stated_urls:
-        code = stated_feed(url.strip())
+        code = stated_feed(url)
         if code not in selected:
             raise ValueError(f"{url!r} belongs to the {code} feed, which this run doesn't visit")
-        by_feed[code].append(url.strip())
+        by_feed[code].append(canonical_url(url))
     return by_feed
 
 

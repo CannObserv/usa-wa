@@ -10,6 +10,7 @@ import yaml
 
 from usa_wa_adapter_legislature.leg_documents.discovery import (
     UnreadableIndex,
+    canonical_url,
     day_one_journals,
     directory_documents,
     directory_shaped,
@@ -74,6 +75,12 @@ class TestDirectories:
         assert doc.url == (
             "https://leg.wa.gov/media/zzzzzzzz/2027-28-committee-assignment-telephone-directory.pdf"
         )
+
+    def test_an_http_href_is_canonicalised_not_skipped(self) -> None:
+        """CR 10: one spelling per href, and no edition dropped for its scheme."""
+        page = '<a href="http://leg.wa.gov/media/x/1929-telephone-directory.pdf">1929</a>'
+        [doc] = directory_documents(page, DIRECTORIES_INDEX)
+        assert doc.url == "https://leg.wa.gov/media/x/1929-telephone-directory.pdf"
 
     def test_a_page_with_no_directory_is_unreadable(self) -> None:
         """The shape is gone (a redesign, an error page): an operator condition."""
@@ -164,6 +171,14 @@ class TestStatedUrls:
     def test_a_stated_url_is_classified_by_its_shape(self, url: str, feed: str) -> None:
         assert stated_feed(url) == feed
 
+    def test_an_http_stated_url_is_the_https_one(self) -> None:
+        """CR 10: canonicalised, so it meets the recorded href rather than a second spelling."""
+        assert canonical_url("http://leg.wa.gov/media/uvyisxpn/sj_25_001.pdf") == (
+            "https://leg.wa.gov/media/uvyisxpn/sj_25_001.pdf"
+        )
+        assert stated_feed("http://leg.wa.gov/media/uvyisxpn/sj_25_001.pdf") == "journal"
+        assert canonical_url("http://example.org/x") == "http://example.org/x"
+
     @pytest.mark.parametrize(
         "url",
         [
@@ -171,8 +186,6 @@ class TestStatedUrls:
             "https://leg.wa.gov/media/vj4dk1gk/1923housejournal.pdf",
             "https://web.archive.org/web/1id_/https://leg.wa.gov/media/x/sj_25_001.pdf",
             "http://leg.wa.gov.example.org/media/x/sj_25_001.pdf",
-            # CR 6: a second spelling of an https href would defeat the known-URL check.
-            "http://leg.wa.gov/media/uvyisxpn/sj_25_001.pdf",
             "file:///etc/passwd",
         ],
     )

@@ -254,6 +254,16 @@ class TestStatedUrls:
         assert summary.feeds["journal"]["new"] == 3
 
     @respx.mock
+    async def test_an_http_stated_url_meets_the_recorded_href(self, tmp_path) -> None:
+        """CR 10: the http spelling of a held href fetches nothing."""
+        routes = _site()
+        await harvest_leg_documents_raw(tmp_path, today=TODAY)
+        http = SJ_NOW.replace("https://", "http://")
+        summary = await harvest_leg_documents_raw(tmp_path, today=TODAY, stated_urls=[http])
+        assert routes[SJ_NOW].call_count == 1
+        assert summary.new_resources == []
+
+    @respx.mock
     async def test_a_stated_url_is_fetched_once(self, tmp_path) -> None:
         routes = _site()
         await harvest_leg_documents_raw(tmp_path, today=TODAY, stated_urls=[SJ_JAN15])
