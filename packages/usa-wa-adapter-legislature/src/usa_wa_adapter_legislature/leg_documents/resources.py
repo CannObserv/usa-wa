@@ -28,6 +28,7 @@ JOURNAL_RESOURCE_PREFIX = "legjournal:"
 _PREFIXES = (DIRECTORY_RESOURCE_PREFIX, JOURNAL_RESOURCE_PREFIX)
 _SHA12 = re.compile(r"^[0-9a-f]{12}$")
 _STEM = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+_OUTSIDE_ALPHABET = re.compile(r"[^a-z0-9._-]+")
 
 
 @dataclass(frozen=True)
@@ -40,12 +41,19 @@ class LegDocumentResource:
 
 
 def document_stem(url: str) -> str:
-    """The file's name without its directory, media key or ``.pdf``, lowercased."""
+    """The file's name without its directory, media key or ``.pdf``, lowercased.
+
+    Each run of characters outside the id alphabet (a space, a parenthesis, an en dash)
+    becomes one ``-``, and the ends are trimmed, so any file the site names yields a valid
+    id (CR 1). Every name on the site in 2026 is already in the alphabet and comes through
+    unchanged.
+    """
     name = unquote(urlsplit(url.strip()).path).rsplit("/", 1)[-1]
     stem = name[:-4] if name.lower().endswith(".pdf") else name
+    stem = _OUTSIDE_ALPHABET.sub("-", stem.lower()).strip("-._")
     if not stem:
         raise ValueError(f"{url!r} names no file")
-    return stem.lower()
+    return stem
 
 
 def resource_id(prefix: str, stem: str, sha256: str) -> str:

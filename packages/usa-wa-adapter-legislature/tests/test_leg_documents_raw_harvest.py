@@ -310,6 +310,20 @@ class TestOperatorConditions:
         assert routes[D1929].call_count == 1
 
     @respx.mock
+    async def test_an_oddly_named_edition_is_archived_and_the_journals_still_run(
+        self, tmp_path
+    ) -> None:
+        """CR 1: a filename outside the id alphabet must not stall the run."""
+        odd = f"{LEG}/media/qqqqqqqq/2027-28%20Directory%20(Rev).pdf"
+        _site(directories=(odd,), bodies={**BODIES, odd: b"%PDF-1.7 odd name"})
+        summary = await harvest_leg_documents_raw(tmp_path, today=TODAY)
+        assert not summary.degraded
+        assert f"legdir:2027-28-directory-rev:{_sha(b'%PDF-1.7 odd name')[:12]}" in (
+            summary.new_resources
+        )
+        assert summary.feeds["journal"]["new"] == 2
+
+    @respx.mock
     async def test_a_body_that_is_not_a_pdf_is_refused(self, tmp_path) -> None:
         """A 200 carrying the CMS's HTML error page is not an edition."""
         routes = _site()

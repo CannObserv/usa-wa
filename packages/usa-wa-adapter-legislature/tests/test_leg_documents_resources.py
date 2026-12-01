@@ -73,11 +73,20 @@ def test_resource_id_refuses_an_unknown_prefix() -> None:
             "1937-telphone-directory",
         ),
         ("/media/mwtia4e4/2005-telephone-directory-rev.pdf", "2005-telephone-directory-rev"),
+        # CR 1: a name outside the id alphabet still yields a valid stem.
+        ("/media/x/2027-28%20Directory%20(Rev).pdf", "2027-28-directory-rev"),
+        ("/media/x/2027 – directory.pdf", "2027-directory"),
     ],
 )
 def test_the_stem_is_the_filename_without_its_media_key(url: str, stem: str) -> None:
     """The media key changes on every re-upload; the stem is the edition's own label."""
     assert document_stem(url) == stem
+
+
+def test_every_stem_makes_a_valid_id() -> None:
+    """CR 1: whatever the site names a file, its id can be formed."""
+    stem = document_stem("https://leg.wa.gov/media/x/__2027 (rev)!!.pdf")
+    assert resource_id(DIRECTORY_RESOURCE_PREFIX, stem, SHA_A).startswith("legdir:2027-rev:")
 
 
 def test_document_stem_refuses_a_url_with_no_file() -> None:
