@@ -399,6 +399,24 @@ class TestOperatorConditions:
         assert summary.caucuses["hdc"]["new_revisions"] == 1
         assert summary.degraded
 
+    async def test_a_malformed_index_entry_is_unreadable_not_a_crash(self, tmp_path, sites) -> None:
+        """CR 1: one entry naming no document (a bare host) must not fail the run and skip
+        the caucuses after it."""
+        sites.media = [_media_entry(f"{SDC.site}/?", "2026-11-24T21:10:16")]
+        sites.media[0]["title"]["rendered"] = "Committee list"
+        post = (
+            "Rep. A elected chair",
+            f"{HDC.site}/blog/2026/12/10/a/",
+            "Thu, 10 Dec 2026 18:00:00 +0000",
+        )
+        sites.feed_pages = [_rss(post, OLD_CLIP)]
+        sites.documents[post[1]] = b"<html/>"
+
+        summary = await _harvest(tmp_path, caucuses=(SDC, HDC))
+
+        assert "names no document" in summary.caucuses["sdc"]["unreadable"]
+        assert summary.caucuses["hdc"]["new_revisions"] == 1
+
     async def test_a_document_that_fails_to_fetch_is_unreadable(self, tmp_path, sites) -> None:
         sites.media = [_media_entry(SDC_2027)]
         sites.document_route.side_effect = lambda request: httpx.Response(503)

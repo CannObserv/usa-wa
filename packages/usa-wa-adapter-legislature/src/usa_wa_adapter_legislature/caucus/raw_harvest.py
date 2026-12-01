@@ -345,7 +345,9 @@ async def _harvest_one(
     outcome = summary.caucuses[caucus.code] = _outcome(known)
     try:
         candidates = await _DISCOVERY[caucus.route](client, caucus, cycle)
-    except (UnreadableIndex, httpx.HTTPError) as exc:
+    except (ValueError, httpx.HTTPError) as exc:
+        # ValueError covers UnreadableIndex and an index entry naming no document (CR 1):
+        # either way the index can't be read, and the other caucuses must still run.
         outcome["unreadable"] = f"{type(exc).__name__}: {exc}"
         logger.warning("caucus_coc_unreadable", extra={"caucus": caucus.code, "detail": str(exc)})
         return
