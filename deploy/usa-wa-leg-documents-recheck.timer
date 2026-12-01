@@ -1,0 +1,18 @@
+[Unit]
+Description=usa-wa — monthly directories and day-one journals re-check
+Documentation=https://github.com/CannObserv/usa-wa/issues/648
+
+[Timer]
+# Monthly, the 2nd at 09:00 UTC. Not the 1st: the roster re-check runs then, on the same host,
+# and the leg.wa.gov limiter only spaces requests within one process (#236). Monthly, because a
+# new directory edition comes about once a biennium and a journal re-issue can come months
+# after its day (sj_25_001's third issue is dated 2025-09-10).
+OnCalendar=*-*-02 09:00:00 UTC
+# Run on next boot if the box was down at the scheduled time; at this cadence a missed run
+# would otherwise wait a month.
+Persistent=true
+# Jitter to avoid firing on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

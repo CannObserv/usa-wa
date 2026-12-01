@@ -101,6 +101,11 @@
       "description": "Caucus Committee-on-Committees proposal capture (#647): the raw harvest, its daily re-check until day one with the alert runbook, and the operator-supplied-file path."
     },
     {
+      "name": "commands-leg-documents",
+      "path": "./docs/COMMANDS-LEG-DOCUMENTS.md",
+      "description": "Telephone directories and day-one journals capture (#648): the raw harvest, its monthly href-conditional re-check with the alert runbook, and earlier journal issues by --url."
+    },
+    {
       "name": "commands-roster",
       "path": "./docs/COMMANDS-ROSTER.md",
       "description": "Roster PDF commands \u2014 the raw harvest of an edition and its monthly dry-run edition re-check (#225/#237/#421) with the alert runbook."

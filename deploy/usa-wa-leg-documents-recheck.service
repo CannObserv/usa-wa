@@ -1,0 +1,56 @@
+[Unit]
+Description=usa-wa — directories and day-one journals re-check (#648: archive each new edition or issue) one-shot
+Documentation=https://github.com/CannObserv/usa-wa/issues/648
+# The Legislature's telephone directories (1929-2025-26) and the day-one daily journals are the
+# committee officers' record (#643). A new edition appears about once a biennium, and a journal
+# can be re-issued months later under a new media key (sj_25_001 three times in 2025), so this
+# unit archives each one the month it appears. Raw store only: no parse, no staging, nothing
+# downstream reads it yet (#650 does, later). A quiet month writes nothing.
+# usa-wa-migrate.service: schema at head before the job ledger's writes (#178). Ordering only.
+# Egress to leg.wa.gov, so network-online.
+After=network-online.target postgresql.service usa-wa-migrate.service
+Wants=network-online.target
+# Exit 0 includes NEW editions or issues: expected news, logged as leg_documents_new_resource,
+# never an alert. So is a year whose day one isn't posted yet ("pending"). Exit 4
+# (EXIT_DEGRADED) is an operator condition: an index page or a document we can't fetch or read,
+# or a feed whose discovery finds nothing although the store holds what it found before
+# (vanished). Exit 1: a bug. Runbook: docs/COMMANDS-LEG-DOCUMENTS.md. %n → this unit's name.
+OnFailure=usa-wa-notify-failure@%n.service
+
+[Service]
+Type=oneshot
+User=exedev
+WorkingDirectory=/home/exedev/usa-wa
+
+# Refuse to start off a non-main checkout (#87): the enforcement behind the
+# "main is the deployed code" convention, which #84 showed is not self-enforcing.
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-main-checkout.sh
+
+# Refuse to start against a venv whose editable installs resolve outside
+# /home/exedev/usa-wa/packages/ (#279). A `uv run` in a worktree that shares this
+# venv restamps them at .worktrees/<slug>/packages/…; the checkout stays on main,
+# so the guard above passes and every import here fails once that worktree is
+# gone — days later, reported as `Unable to configure formatter 'json'`.
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-venv-integrity.sh
+
+# Pin PATH so `uv` resolves regardless of the inherited systemd default.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# App role only: the one DB write is the job ledger's run row. USA_WA_RAW_ROOT names the
+# store; USA_WA_LEG_MIN_REQUEST_INTERVAL (optional, default 1.0s, #236) spaces the leg.wa.gov
+# requests through the limiter the roster harvest shares.
+EnvironmentFile=/etc/usa-wa/.env
+
+# --frozen --no-sync: run against the installed venv as-is (AGENTS.md § Server Lifecycle, #30).
+# No arguments, deliberately (pinned by scripts/tests/test_leg_documents_recheck_unit.py): both
+# feeds, a real run (this IS the capture), only hrefs not yet recorded (no --refetch), and the
+# journal years from code, so 2027's day one arrives with no change here.
+ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.leg_documents.raw_harvest
+
+# A quiet month is five index GETs (two more each biennium from 2027). The first run,
+# started by hand, fetches every edition (80 GETs, 119 MiB, 79s live) spaced 1s apart.
+# The client's 120s timeout bounds each connect/read, not a whole request, so this is the
+# run's real bound; a hang past it fails into OnFailure=.
+TimeoutStartSec=1800
+
+# This unit is started by usa-wa-leg-documents-recheck.timer; no [Install] WantedBy.
