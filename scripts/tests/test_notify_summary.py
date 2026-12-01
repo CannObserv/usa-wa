@@ -298,6 +298,16 @@ def test_body_lines_are_bounded(pipeline):
     assert max(len(line) for line in body.splitlines()) <= ns.LINE_WIDTH
 
 
+def test_control_characters_never_reach_the_email():
+    """Upstream error text can carry ANSI escapes or a stray CR; mail clients show garbage."""
+    record = json.dumps(
+        {"level": "ERROR", "logger": "x", "message": "boom", "detail": "\x1b[31mred\x1b[0m\rok\x07"}
+    )
+    subject, body = _render([record], unit="usa-wa-backup.service", code="1")
+    for text in (subject, body):
+        assert not any(ord(ch) < 32 and ch != "\n" for ch in text), repr(text)
+
+
 def test_a_run_with_nothing_parseable_still_renders():
     subject, body = _render([], unit="usa-wa-backup.service", code="1")
     assert subject == "backup: failed (exit 1)"

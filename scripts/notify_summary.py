@@ -92,6 +92,8 @@ PRE_START_MEANING = (
 LEVEL_RANK = {"CRITICAL": 0, "ERROR": 1, "WARNING": 2}
 """Record levels the summary shows, most severe first."""
 
+_ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 _CONTROL_EXIT = re.compile(r": Control process exited, code=\w+, (status=\S+)")
 _MAIN_EXIT = re.compile(r": Main process exited, ")
 _FAILED_STAGE = re.compile(r"^[\w-]+: failed stage: (.+? \(exit \d+\))")
@@ -325,8 +327,9 @@ def run_history(lines: list[str], current_invocation: str) -> History:
 
 
 def _clip(text: str, width: int) -> str:
-    """One line of at most ``width`` characters. Line breaks become spaces; column padding stays."""
-    text = " ".join(text.splitlines())
+    """One printable line of at most ``width`` characters: ANSI escapes dropped, line breaks
+    and other control characters made spaces, column padding kept."""
+    text = _CONTROL.sub(" ", " ".join(_ANSI.sub("", text).splitlines()))
     return text if len(text) <= width else text[: width - 1] + "…"
 
 
