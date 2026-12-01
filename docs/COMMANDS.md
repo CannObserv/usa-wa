@@ -164,12 +164,37 @@ for good, whatever the working tree holds.
   (`campaign_finance_summary_house_2024.yaml`). A recording over the ceiling
   narrows its request (a SoQL `$limit`, one committee) or becomes a trimmed
   fixture. History is the real cost, and the ceiling bounds it.
+  `scripts/tests/test_cassette_policy.py` enforces it, and the two research
+  rules below (#643).
 - **If an old one is gone:** only tests fail, and production never reads
   cassettes. The tests that fail are the one that replays it and, for WSL, two
   more that read the stored envelopes: `test_parsing.py` (the offline parse
   seam) and `test_transport_wsdl.py` (each recorded `?wsdl` against the vendored
   copy). A re-recorded WSL cassette therefore follows MODULES-LEGISLATURE.md
   § Vendored WSDLs.
+- **Research recordings (#643):** a source audit records every request it makes
+  to a WSL service, the WSL website, a caucus site or the Internet Archive, so
+  the audit can be replayed. They live in `docs/research/cassettes/<issue>/`,
+  beside the report they evidence, for three reasons:
+  - outside every package's `tests/`, so no conftest, glob or collection reaches
+    them. `test_transport_wsdl.py` globs the legislature directory's `*.yaml`;
+  - nothing in the suite replays them, unless the audit adds a test that does;
+  - `docs/research/.socraticodeignore` keeps them out of the directory artifact's
+    index.
+
+  The rules above still bind, and the guard test checks them: one request per
+  file, the 256 K ceiling, and no credential header. A
+  response over the ceiling is not committed: its URL, byte count and SHA-256
+  go in that directory's `OVERSIZE.tsv`, and a re-fetch is compared by digest.
+  Recorder settings: `record_mode='once'`, `decode_compressed_response=True`,
+  and the legislature conftest's match keys for SOAP (`method, scheme, host,
+  port, path`, so two operations on one path never share a file; `query` added
+  for GETs). Strip `Cookie`, `Authorization` and every `*set-cookie*` response
+  header (the Internet Archive replays the origin's as
+  `x-archive-orig-set-cookie`). Never keep a 5xx: delete it and re-fetch. Send
+  a generic `User-Agent` that names neither the project nor a person. They are
+  evidence, not the raw store: a source the audit recommends is archived into
+  `raw/` by its own Phase A.
 
 ## Database migrations
 

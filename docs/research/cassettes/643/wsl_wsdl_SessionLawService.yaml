@@ -1,0 +1,424 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - wslwebservices.leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://wslwebservices.leg.wa.gov/SessionLawService.asmx?wsdl
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<wsdl:definitions xmlns:s=\"http://www.w3.org/2001/XMLSchema\"
+        xmlns:soap12=\"http://schemas.xmlsoap.org/wsdl/soap12/\" xmlns:http=\"http://schemas.xmlsoap.org/wsdl/http/\"
+        xmlns:mime=\"http://schemas.xmlsoap.org/wsdl/mime/\" xmlns:tns=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:soap=\"http://schemas.xmlsoap.org/wsdl/soap/\" xmlns:tm=\"http://microsoft.com/wsdl/mime/textMatching/\"
+        xmlns:soapenc=\"http://schemas.xmlsoap.org/soap/encoding/\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\"
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">\r\n  <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information on legislation
+        relating to session laws of the Washington State Legislature.</wsdl:documentation>\r\n
+        \ <wsdl:types>\r\n    <s:schema elementFormDefault=\"qualified\" targetNamespace=\"http://WSLWebServices.leg.wa.gov/\">\r\n
+        \     <s:element name=\"GetSessionLawByBill\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"biennium\" type=\"s:string\" />\r\n            <s:element minOccurs=\"1\"
+        maxOccurs=\"1\" name=\"billNumber\" type=\"s:int\" />\r\n          </s:sequence>\r\n
+        \       </s:complexType>\r\n      </s:element>\r\n      <s:element name=\"GetSessionLawByBillResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetSessionLawByBillResult\" type=\"tns:SessionLaw\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:complexType name=\"SessionLaw\">\r\n        <s:sequence>\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"ChapterNumber\" type=\"s:int\" />\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"Year\" type=\"s:int\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"LegislativeSession\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"LegislatureNumber\" type=\"s:int\" />\r\n          <s:element minOccurs=\"1\"
+        maxOccurs=\"1\" name=\"EffectiveDate\" type=\"s:dateTime\" />\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"MultipleEffectiveDates\" type=\"s:boolean\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"BillId\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"Biennium\" type=\"s:string\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"BillTitle\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"PartialVeto\" type=\"s:boolean\" />\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"Veto\" type=\"s:boolean\"
+        />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"LegTypeId\"
+        type=\"s:int\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n      <s:element
+        name=\"GetBillByChapterNumber\">\r\n        <s:complexType>\r\n          <s:sequence>\r\n
+        \           <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"year\" type=\"s:int\"
+        />\r\n            <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"session\"
+        type=\"s:int\" />\r\n            <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"chapterNumber\" type=\"s:int\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetBillByChapterNumberResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetBillByChapterNumberResult\" type=\"tns:Legislation\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:complexType name=\"Legislation\">\r\n        <s:complexContent mixed=\"false\">\r\n
+        \         <s:extension base=\"tns:LegislationInfo\">\r\n            <s:sequence>\r\n
+        \             <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"StateFiscalNote\"
+        type=\"s:boolean\" />\r\n              <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"LocalFiscalNote\" type=\"s:boolean\" />\r\n              <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"Appropriations\" type=\"s:boolean\"
+        />\r\n              <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"RequestedByGovernor\"
+        type=\"s:boolean\" />\r\n              <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"RequestedByBudgetCommittee\" type=\"s:boolean\" />\r\n              <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"RequestedByDepartment\" type=\"s:boolean\"
+        />\r\n              <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"RequestedByOther\"
+        type=\"s:boolean\" />\r\n              <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"ShortDescription\" type=\"s:string\" />\r\n              <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Request\" type=\"s:string\" />\r\n
+        \             <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"IntroducedDate\"
+        type=\"s:dateTime\" />\r\n              <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"CurrentStatus\" type=\"tns:LegislativeStatus\" />\r\n              <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Sponsor\" type=\"s:string\" />\r\n
+        \             <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"PrimeSponsorID\"
+        type=\"s:int\" />\r\n              <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"LongDescription\" type=\"s:string\" />\r\n              <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"LegalTitle\" type=\"s:string\" />\r\n
+        \             <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Companions\"
+        type=\"tns:ArrayOfCompanion\" />\r\n            </s:sequence>\r\n          </s:extension>\r\n
+        \       </s:complexContent>\r\n      </s:complexType>\r\n      <s:complexType
+        name=\"LegislationInfo\">\r\n        <s:sequence>\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Biennium\" type=\"s:string\" />\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"BillId\" type=\"s:string\"
+        />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"BillNumber\"
+        type=\"s:int\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"SubstituteVersion\" type=\"s:int\" />\r\n          <s:element minOccurs=\"1\"
+        maxOccurs=\"1\" name=\"EngrossedVersion\" type=\"s:int\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"ShortLegislationType\" type=\"tns:LegislationType\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"OriginalAgency\"
+        type=\"s:string\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"Active\" type=\"s:boolean\" />\r\n          <s:element minOccurs=\"0\"
+        maxOccurs=\"1\" name=\"DisplayNumber\" type=\"s:string\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:complexType name=\"LegislationType\">\r\n
+        \       <s:sequence>\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"ShortLegislationType\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"LongLegislationType\" type=\"s:string\"
+        />\r\n        </s:sequence>\r\n      </s:complexType>\r\n      <s:complexType
+        name=\"LegislativeStatus\">\r\n        <s:sequence>\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"BillId\" type=\"s:string\" />\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"HistoryLine\" type=\"s:string\" />\r\n
+        \         <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"ActionDate\" type=\"s:dateTime\"
+        />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\" name=\"AmendedByOppositeBody\"
+        type=\"s:boolean\" />\r\n          <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"PartialVeto\" type=\"s:boolean\" />\r\n          <s:element minOccurs=\"1\"
+        maxOccurs=\"1\" name=\"Veto\" type=\"s:boolean\" />\r\n          <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"AmendmentsExist\" type=\"s:boolean\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Status\"
+        type=\"s:string\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:complexType name=\"ArrayOfCompanion\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"unbounded\" name=\"Companion\"
+        nillable=\"true\" type=\"tns:Companion\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:complexType name=\"Companion\">\r\n        <s:sequence>\r\n          <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"Biennium\" type=\"s:string\" />\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"BillId\" type=\"s:string\"
+        />\r\n          <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"Status\"
+        type=\"s:string\" />\r\n        </s:sequence>\r\n      </s:complexType>\r\n
+        \     <s:element name=\"GetChapterNumbersByYear\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"1\" maxOccurs=\"1\"
+        name=\"year\" type=\"s:int\" />\r\n          </s:sequence>\r\n        </s:complexType>\r\n
+        \     </s:element>\r\n      <s:element name=\"GetChapterNumbersByYearResponse\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"GetChapterNumbersByYearResult\" type=\"tns:ArrayOfSessionLaw\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:complexType name=\"ArrayOfSessionLaw\">\r\n        <s:sequence>\r\n
+        \         <s:element minOccurs=\"0\" maxOccurs=\"unbounded\" name=\"SessionLaw\"
+        nillable=\"true\" type=\"tns:SessionLaw\" />\r\n        </s:sequence>\r\n
+        \     </s:complexType>\r\n      <s:element name=\"GetSessionLawByBillId\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"0\" maxOccurs=\"1\" name=\"biennium\" type=\"s:string\" />\r\n
+        \           <s:element minOccurs=\"0\" maxOccurs=\"1\" name=\"billId\" type=\"s:string\"
+        />\r\n          </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetSessionLawByBillIdResponse\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"GetSessionLawByBillIdResult\" type=\"tns:SessionLaw\" />\r\n          </s:sequence>\r\n
+        \       </s:complexType>\r\n      </s:element>\r\n      <s:element name=\"GetSessionLawByInitiativeNumber\">\r\n
+        \       <s:complexType>\r\n          <s:sequence>\r\n            <s:element
+        minOccurs=\"1\" maxOccurs=\"1\" name=\"initiativeNumber\" type=\"s:int\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"GetSessionLawByInitiativeNumberResponse\">\r\n        <s:complexType>\r\n
+        \         <s:sequence>\r\n            <s:element minOccurs=\"0\" maxOccurs=\"1\"
+        name=\"GetSessionLawByInitiativeNumberResult\" type=\"tns:SessionLaw\" />\r\n
+        \         </s:sequence>\r\n        </s:complexType>\r\n      </s:element>\r\n
+        \     <s:element name=\"SessionLaw\" nillable=\"true\" type=\"tns:SessionLaw\"
+        />\r\n      <s:element name=\"Legislation\" nillable=\"true\" type=\"tns:Legislation\"
+        />\r\n      <s:element name=\"ArrayOfSessionLaw\" nillable=\"true\" type=\"tns:ArrayOfSessionLaw\"
+        />\r\n    </s:schema>\r\n  </wsdl:types>\r\n  <wsdl:message name=\"GetSessionLawByBillSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetSessionLawByBill\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetSessionLawByBillResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetBillByChapterNumberSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetBillByChapterNumber\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetBillByChapterNumberSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetBillByChapterNumberResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetChapterNumbersByYearSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetChapterNumbersByYear\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetChapterNumbersByYearSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetChapterNumbersByYearResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillIdSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetSessionLawByBillId\" />\r\n
+        \ </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillIdSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetSessionLawByBillIdResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByInitiativeNumberSoapIn\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetSessionLawByInitiativeNumber\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByInitiativeNumberSoapOut\">\r\n
+        \   <wsdl:part name=\"parameters\" element=\"tns:GetSessionLawByInitiativeNumberResponse\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillHttpGetIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billNumber\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:SessionLaw\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetBillByChapterNumberHttpGetIn\">\r\n    <wsdl:part
+        name=\"year\" type=\"s:string\" />\r\n    <wsdl:part name=\"session\" type=\"s:string\"
+        />\r\n    <wsdl:part name=\"chapterNumber\" type=\"s:string\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetBillByChapterNumberHttpGetOut\">\r\n    <wsdl:part
+        name=\"Body\" element=\"tns:Legislation\" />\r\n  </wsdl:message>\r\n  <wsdl:message
+        name=\"GetChapterNumbersByYearHttpGetIn\">\r\n    <wsdl:part name=\"year\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetChapterNumbersByYearHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfSessionLaw\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetSessionLawByBillIdHttpGetIn\">\r\n    <wsdl:part
+        name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billId\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillIdHttpGetOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:SessionLaw\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetSessionLawByInitiativeNumberHttpGetIn\">\r\n    <wsdl:part
+        name=\"initiativeNumber\" type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message
+        name=\"GetSessionLawByInitiativeNumberHttpGetOut\">\r\n    <wsdl:part name=\"Body\"
+        element=\"tns:SessionLaw\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillHttpPostIn\">\r\n
+        \   <wsdl:part name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billNumber\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:SessionLaw\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetBillByChapterNumberHttpPostIn\">\r\n    <wsdl:part
+        name=\"year\" type=\"s:string\" />\r\n    <wsdl:part name=\"session\" type=\"s:string\"
+        />\r\n    <wsdl:part name=\"chapterNumber\" type=\"s:string\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetBillByChapterNumberHttpPostOut\">\r\n    <wsdl:part
+        name=\"Body\" element=\"tns:Legislation\" />\r\n  </wsdl:message>\r\n  <wsdl:message
+        name=\"GetChapterNumbersByYearHttpPostIn\">\r\n    <wsdl:part name=\"year\"
+        type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetChapterNumbersByYearHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:ArrayOfSessionLaw\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetSessionLawByBillIdHttpPostIn\">\r\n    <wsdl:part
+        name=\"biennium\" type=\"s:string\" />\r\n    <wsdl:part name=\"billId\" type=\"s:string\"
+        />\r\n  </wsdl:message>\r\n  <wsdl:message name=\"GetSessionLawByBillIdHttpPostOut\">\r\n
+        \   <wsdl:part name=\"Body\" element=\"tns:SessionLaw\" />\r\n  </wsdl:message>\r\n
+        \ <wsdl:message name=\"GetSessionLawByInitiativeNumberHttpPostIn\">\r\n    <wsdl:part
+        name=\"initiativeNumber\" type=\"s:string\" />\r\n  </wsdl:message>\r\n  <wsdl:message
+        name=\"GetSessionLawByInitiativeNumberHttpPostOut\">\r\n    <wsdl:part name=\"Body\"
+        element=\"tns:SessionLaw\" />\r\n  </wsdl:message>\r\n  <wsdl:portType name=\"SessionLawServiceSoap\">\r\n
+        \   <wsdl:operation name=\"GetSessionLawByBill\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns session law information
+        for a bill. Note: This will not return information on Initiatives to the Legislature.
+        &lt;BR&gt;Exception thrown for invalid biennium or when no session law found.
+        &lt;BR&gt;Expects biennium to be in the format: 2005-06.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetSessionLawByBillSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetSessionLawByBillSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetBillByChapterNumber\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns Bill information for
+        a chapter. &lt;BR&gt;Exception thrown for invalid year or when no legislation
+        found. &lt;BR&gt;Expects year in the format: YYYY. Session is the SessionCode
+        (0=Regular Session, 1=1st Special Session, etc.).</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetBillByChapterNumberSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetBillByChapterNumberSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetChapterNumbersByYear\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns all Chapters for a
+        year. &lt;BR&gt;Exception thrown for invalid year. &lt;BR&gt;Expects year
+        in the format: YYYY.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetChapterNumbersByYearSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetChapterNumbersByYearSoapOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByBillId\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        session law information for a billId. &lt;BR&gt;Exception thrown for invalid
+        biennium or when no session law found. &lt;BR&gt;Expects biennium to be in
+        the format: 2005-06.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetSessionLawByBillIdSoapIn\"
+        />\r\n      <wsdl:output message=\"tns:GetSessionLawByBillIdSoapOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByInitiativeNumber\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        session law information for an Initiative to the Legislature. &lt;BR&gt;Exception
+        thrown when no session law found.</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetSessionLawByInitiativeNumberSoapIn\" />\r\n      <wsdl:output
+        message=\"tns:GetSessionLawByInitiativeNumberSoapOut\" />\r\n    </wsdl:operation>\r\n
+        \ </wsdl:portType>\r\n  <wsdl:portType name=\"SessionLawServiceHttpGet\">\r\n
+        \   <wsdl:operation name=\"GetSessionLawByBill\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns session law information
+        for a bill. Note: This will not return information on Initiatives to the Legislature.
+        &lt;BR&gt;Exception thrown for invalid biennium or when no session law found.
+        &lt;BR&gt;Expects biennium to be in the format: 2005-06.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetSessionLawByBillHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetSessionLawByBillHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetBillByChapterNumber\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns Bill information for
+        a chapter. &lt;BR&gt;Exception thrown for invalid year or when no legislation
+        found. &lt;BR&gt;Expects year in the format: YYYY. Session is the SessionCode
+        (0=Regular Session, 1=1st Special Session, etc.).</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetBillByChapterNumberHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetBillByChapterNumberHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetChapterNumbersByYear\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns all Chapters for a
+        year. &lt;BR&gt;Exception thrown for invalid year. &lt;BR&gt;Expects year
+        in the format: YYYY.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetChapterNumbersByYearHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetChapterNumbersByYearHttpGetOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByBillId\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        session law information for a billId. &lt;BR&gt;Exception thrown for invalid
+        biennium or when no session law found. &lt;BR&gt;Expects biennium to be in
+        the format: 2005-06.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetSessionLawByBillIdHttpGetIn\"
+        />\r\n      <wsdl:output message=\"tns:GetSessionLawByBillIdHttpGetOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByInitiativeNumber\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        session law information for an Initiative to the Legislature. &lt;BR&gt;Exception
+        thrown when no session law found.</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetSessionLawByInitiativeNumberHttpGetIn\" />\r\n      <wsdl:output
+        message=\"tns:GetSessionLawByInitiativeNumberHttpGetOut\" />\r\n    </wsdl:operation>\r\n
+        \ </wsdl:portType>\r\n  <wsdl:portType name=\"SessionLawServiceHttpPost\">\r\n
+        \   <wsdl:operation name=\"GetSessionLawByBill\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns session law information
+        for a bill. Note: This will not return information on Initiatives to the Legislature.
+        &lt;BR&gt;Exception thrown for invalid biennium or when no session law found.
+        &lt;BR&gt;Expects biennium to be in the format: 2005-06.</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetSessionLawByBillHttpPostIn\" />\r\n      <wsdl:output
+        message=\"tns:GetSessionLawByBillHttpPostOut\" />\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetBillByChapterNumber\">\r\n      <wsdl:documentation
+        xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns Bill information for
+        a chapter. &lt;BR&gt;Exception thrown for invalid year or when no legislation
+        found. &lt;BR&gt;Expects year in the format: YYYY. Session is the SessionCode
+        (0=Regular Session, 1=1st Special Session, etc.).</wsdl:documentation>\r\n
+        \     <wsdl:input message=\"tns:GetBillByChapterNumberHttpPostIn\" />\r\n
+        \     <wsdl:output message=\"tns:GetBillByChapterNumberHttpPostOut\" />\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetChapterNumbersByYear\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        all Chapters for a year. &lt;BR&gt;Exception thrown for invalid year. &lt;BR&gt;Expects
+        year in the format: YYYY.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetChapterNumbersByYearHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetChapterNumbersByYearHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByBillId\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        session law information for a billId. &lt;BR&gt;Exception thrown for invalid
+        biennium or when no session law found. &lt;BR&gt;Expects biennium to be in
+        the format: 2005-06.</wsdl:documentation>\r\n      <wsdl:input message=\"tns:GetSessionLawByBillIdHttpPostIn\"
+        />\r\n      <wsdl:output message=\"tns:GetSessionLawByBillIdHttpPostOut\"
+        />\r\n    </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByInitiativeNumber\">\r\n
+        \     <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Returns
+        session law information for an Initiative to the Legislature. &lt;BR&gt;Exception
+        thrown when no session law found.</wsdl:documentation>\r\n      <wsdl:input
+        message=\"tns:GetSessionLawByInitiativeNumberHttpPostIn\" />\r\n      <wsdl:output
+        message=\"tns:GetSessionLawByInitiativeNumberHttpPostOut\" />\r\n    </wsdl:operation>\r\n
+        \ </wsdl:portType>\r\n  <wsdl:binding name=\"SessionLawServiceSoap\" type=\"tns:SessionLawServiceSoap\">\r\n
+        \   <soap:binding transport=\"http://schemas.xmlsoap.org/soap/http\" />\r\n
+        \   <wsdl:operation name=\"GetSessionLawByBill\">\r\n      <soap:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetSessionLawByBill\" style=\"document\"
+        />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <soap:body use=\"literal\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetBillByChapterNumber\">\r\n
+        \     <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetBillByChapterNumber\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetChapterNumbersByYear\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetChapterNumbersByYear\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetSessionLawByBillId\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetSessionLawByBillId\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetSessionLawByInitiativeNumber\">\r\n      <soap:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetSessionLawByInitiativeNumber\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"SessionLawServiceSoap12\" type=\"tns:SessionLawServiceSoap\">\r\n
+        \   <soap12:binding transport=\"http://schemas.xmlsoap.org/soap/http\" />\r\n
+        \   <wsdl:operation name=\"GetSessionLawByBill\">\r\n      <soap12:operation
+        soapAction=\"http://WSLWebServices.leg.wa.gov/GetSessionLawByBill\" style=\"document\"
+        />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <soap12:body use=\"literal\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetBillByChapterNumber\">\r\n
+        \     <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetBillByChapterNumber\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetChapterNumbersByYear\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetChapterNumbersByYear\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetSessionLawByBillId\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetSessionLawByBillId\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetSessionLawByInitiativeNumber\">\r\n      <soap12:operation soapAction=\"http://WSLWebServices.leg.wa.gov/GetSessionLawByInitiativeNumber\"
+        style=\"document\" />\r\n      <wsdl:input>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <soap12:body use=\"literal\"
+        />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:binding name=\"SessionLawServiceHttpGet\" type=\"tns:SessionLawServiceHttpGet\">\r\n
+        \   <http:binding verb=\"GET\" />\r\n    <wsdl:operation name=\"GetSessionLawByBill\">\r\n
+        \     <http:operation location=\"/GetSessionLawByBill\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetBillByChapterNumber\">\r\n      <http:operation
+        location=\"/GetBillByChapterNumber\" />\r\n      <wsdl:input>\r\n        <http:urlEncoded
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n    <wsdl:operation
+        name=\"GetChapterNumbersByYear\">\r\n      <http:operation location=\"/GetChapterNumbersByYear\"
+        />\r\n      <wsdl:input>\r\n        <http:urlEncoded />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByBillId\">\r\n
+        \     <http:operation location=\"/GetSessionLawByBillId\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \   <wsdl:operation name=\"GetSessionLawByInitiativeNumber\">\r\n      <http:operation
+        location=\"/GetSessionLawByInitiativeNumber\" />\r\n      <wsdl:input>\r\n
+        \       <http:urlEncoded />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n
+        \       <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n
+        \ </wsdl:binding>\r\n  <wsdl:binding name=\"SessionLawServiceHttpPost\" type=\"tns:SessionLawServiceHttpPost\">\r\n
+        \   <http:binding verb=\"POST\" />\r\n    <wsdl:operation name=\"GetSessionLawByBill\">\r\n
+        \     <http:operation location=\"/GetSessionLawByBill\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetBillByChapterNumber\">\r\n
+        \     <http:operation location=\"/GetBillByChapterNumber\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetChapterNumbersByYear\">\r\n
+        \     <http:operation location=\"/GetChapterNumbersByYear\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByBillId\">\r\n
+        \     <http:operation location=\"/GetSessionLawByBillId\" />\r\n      <wsdl:input>\r\n
+        \       <mime:content type=\"application/x-www-form-urlencoded\" />\r\n      </wsdl:input>\r\n
+        \     <wsdl:output>\r\n        <mime:mimeXml part=\"Body\" />\r\n      </wsdl:output>\r\n
+        \   </wsdl:operation>\r\n    <wsdl:operation name=\"GetSessionLawByInitiativeNumber\">\r\n
+        \     <http:operation location=\"/GetSessionLawByInitiativeNumber\" />\r\n
+        \     <wsdl:input>\r\n        <mime:content type=\"application/x-www-form-urlencoded\"
+        />\r\n      </wsdl:input>\r\n      <wsdl:output>\r\n        <mime:mimeXml
+        part=\"Body\" />\r\n      </wsdl:output>\r\n    </wsdl:operation>\r\n  </wsdl:binding>\r\n
+        \ <wsdl:service name=\"SessionLawService\">\r\n    <wsdl:documentation xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\">Information
+        on legislation relating to session laws of the Washington State Legislature.</wsdl:documentation>\r\n
+        \   <wsdl:port name=\"SessionLawServiceSoap\" binding=\"tns:SessionLawServiceSoap\">\r\n
+        \     <soap:address location=\"https://wslwebservices.leg.wa.gov/SessionLawService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"SessionLawServiceSoap12\"
+        binding=\"tns:SessionLawServiceSoap12\">\r\n      <soap12:address location=\"https://wslwebservices.leg.wa.gov/SessionLawService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"SessionLawServiceHttpGet\"
+        binding=\"tns:SessionLawServiceHttpGet\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/SessionLawService.asmx\"
+        />\r\n    </wsdl:port>\r\n    <wsdl:port name=\"SessionLawServiceHttpPost\"
+        binding=\"tns:SessionLawServiceHttpPost\">\r\n      <http:address location=\"https://wslwebservices.leg.wa.gov/SessionLawService.asmx\"
+        />\r\n    </wsdl:port>\r\n  </wsdl:service>\r\n</wsdl:definitions>"
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '30560'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:54:38 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="2fb7b69d7d0cd3119586d22f9e51cb3e", dtSInfo;desc="0", dtRpid;desc="515196735"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

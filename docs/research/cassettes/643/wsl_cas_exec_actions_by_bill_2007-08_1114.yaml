@@ -1,0 +1,67 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeExecutiveActionsByBill
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2007-08</biennium><billNumber>1114</billNumber></GetCommitteeExecutiveActionsByBill></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '319'
+      content-type:
+      - text/xml; charset=utf-8
+      host:
+      - wslwebservices.leg.wa.gov
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill"'
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeExecutiveActionsByBillResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeExecutiveActionsByBillResult><CommitteeAction><AgendaId>8038</AgendaId><HearingDate>2007-02-13T10:00:00</HearingDate><LegislationInfo><Biennium>2007-08</Biennium><BillId>HB
+        1114</BillId><BillNumber>1114</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><DisplayNumber>1114</DisplayNumber></LegislationInfo><Committee><Id>902</Id><Name>Judiciary</Name><LongName>House
+        Judiciary</LongName><Agency>House</Agency><Acronym>JUDI</Acronym><Phone /></Committee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DPS</Recommendation><LongRecommendation>The
+        substitute bill be substituted therefor and the substitute bill do pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Representatives Lantz, Chair; Goodman, Vice Chair; Rodne, Ranking Minority
+        Member; Warnick, Assistant Ranking Minority Member; Ahern, Flannigan, Kirby,
+        Moeller, Pedersen, Ross, and Williams.</MembersSigned><Signatures><Signature><MemberId>2159</MemberId><Name>Lantz</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>11999</MemberId><Name>Goodman</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>9710</MemberId><Name>Rodne</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>12084</MemberId><Name>Warnick</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>5159</MemberId><Name>Ahern</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>8412</MemberId><Name>Flannigan</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>5154</MemberId><Name>Kirby</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>8212</MemberId><Name>Moeller</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12002</MemberId><Name>Pedersen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12082</MemberId><Name>Ross</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1611</MemberId><Name>Williams</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction><CommitteeAction><AgendaId>8356</AgendaId><HearingDate>2007-03-21T15:30:00</HearingDate><LegislationInfo><Biennium>2007-08</Biennium><BillId>ESHB
+        1114</BillId><BillNumber>1114</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>1</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><DisplayNumber>1114-S</DisplayNumber></LegislationInfo><Committee><Id>3518</Id><Name>Judiciary</Name><LongName>Senate
+        Judiciary</LongName><Agency>Senate</Agency><Acronym>JUD</Acronym><Phone /></Committee><ReferredToCommittee><Id>209</Id><Name>Rules</Name><LongName>Senate
+        Rules</LongName><Agency>Senate</Agency><Acronym>RULE</Acronym><Phone /></ReferredToCommittee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Kline, Chair; McCaslin, Ranking Minority Member; Hargrove, Murray,
+        and Weinstein.</MembersSigned><Signatures><Signature><MemberId>2304</MemberId><Name>Kline</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>268</MemberId><Name>McCaslin</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>171</MemberId><Name>Hargrove</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1907</MemberId><Name>Murray</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>10057</MemberId><Name>Weinstein</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation><CommitteeRecommendation><Recommendation>w/oRec</Recommendation><LongRecommendation>That
+        it be referred without recommendation</LongRecommendation><RecommendationType>Minority</RecommendationType><MembersSigned>Signed
+        by Senators Carrell and Roach.</MembersSigned><Signatures><Signature><MemberId>1586</MemberId><Name>Carrell</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>361</MemberId><Name>Roach</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction></GetCommitteeExecutiveActionsByBillResult></GetCommitteeExecutiveActionsByBillResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '5590'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:56:04 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="d2d706b571133aaff8a569bc0f57aee4", dtSInfo;desc="0", dtRpid;desc="-573905057"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

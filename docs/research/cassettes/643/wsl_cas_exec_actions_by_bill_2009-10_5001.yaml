@@ -1,0 +1,73 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeExecutiveActionsByBill
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2009-10</biennium><billNumber>5001</billNumber></GetCommitteeExecutiveActionsByBill></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '319'
+      content-type:
+      - text/xml; charset=utf-8
+      host:
+      - wslwebservices.leg.wa.gov
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill"'
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeExecutiveActionsByBillResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeExecutiveActionsByBillResult><CommitteeAction><AgendaId>10257</AgendaId><HearingDate>2009-02-04T15:30:00</HearingDate><LegislationInfo><Biennium>2009-10</Biennium><BillId>SB
+        5001</BillId><BillNumber>5001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>false</Active><DisplayNumber>5001</DisplayNumber></LegislationInfo><Committee><Id>14216</Id><Name>Higher
+        Education &amp; Workforce Development</Name><LongName>Senate Higher Education
+        &amp; Workforce Development</LongName><Agency>Senate</Agency><Acronym>HEWD</Acronym><Phone
+        /></Committee><ReferredToCommittee><Id>456</Id><Name>Ways &amp; Means</Name><LongName>Senate
+        Ways &amp; Means</LongName><Agency>Senate</Agency><Acronym>WM</Acronym><Phone
+        /></ReferredToCommittee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DPS</Recommendation><LongRecommendation>That
+        Substitute Senate Bill No. 5001 be substituted therefor, and the substitute
+        bill do pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Kilmer, Chair; Jarrett, Vice Chair; Becker, Ranking Minority Member;
+        Hewitt, Jacobsen, Kastama, McAuliffe, Pflug, Shin, and Stevens.</MembersSigned><Signatures><Signature><MemberId>10038</MemberId><Name>Kilmer</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>5166</MemberId><Name>Jarrett</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>14083</MemberId><Name>Becker</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>5880</MemberId><Name>Hewitt</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>207</MemberId><Name>Jacobsen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>2168</MemberId><Name>Kastama</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>564</MemberId><Name>McAuliffe</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3479</MemberId><Name>Pflug</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>655</MemberId><Name>Shin</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>657</MemberId><Name>Stevens</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction><CommitteeAction><AgendaId>10717</AgendaId><HearingDate>2009-03-20T08:00:00</HearingDate><LegislationInfo><Biennium>2009-10</Biennium><BillId>SSB
+        5001</BillId><BillNumber>5001</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>true</Active><DisplayNumber>5001-S</DisplayNumber></LegislationInfo><Committee><Id>12168</Id><Name>Higher
+        Education</Name><LongName>House Higher Education</LongName><Agency>House</Agency><Acronym>HE</Acronym><Phone
+        /></Committee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Representatives Wallace, Chair; Sells, Vice Chair; Carlyle, Driscoll, Grant-Herriot,
+        and White.</MembersSigned><Signatures><Signature><MemberId>8420</MemberId><Name>Wallace</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>9997</MemberId><Name>Sells</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>14325</MemberId><Name>Carlyle</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>14256</MemberId><Name>Driscoll</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>14874</MemberId><Name>Grant-Herriot</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>14206</MemberId><Name>White</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation><CommitteeRecommendation><Recommendation>w/oRec</Recommendation><LongRecommendation>Without
+        recommendation</LongRecommendation><RecommendationType>Minority</RecommendationType><MembersSigned>Signed
+        by Representatives Anderson, Ranking Minority Member; Schmick, Assistant Ranking
+        Minority Member; Angel, and Haler.</MembersSigned><Signatures><Signature><MemberId>5160</MemberId><Name>Anderson</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>13209</MemberId><Name>Schmick</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>14208</MemberId><Name>Angel</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>9996</MemberId><Name>Haler</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction></GetCommitteeExecutiveActionsByBillResult></GetCommitteeExecutiveActionsByBillResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '6001'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:55:24 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="b86352187916be9546594ffe584c554d", dtSInfo;desc="0", dtRpid;desc="1386450797"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

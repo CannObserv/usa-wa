@@ -1,0 +1,204 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,digest&url=leg.wa.gov/about-the-legislature/committees/senate/wm/&limit=500
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","digest"],
+
+        ["20241210053351","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","FXRZA4H37GAAZFMACBVYQKEKQU3RR5B5"],
+
+        ["20241210211433","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","QQZ4C7ST36DZWBO47GUEA2VNHAUWAN7K"],
+
+        ["20241217223047","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","GU2IN34CMWPDOERRHI53ABK7NJAQI6BY"],
+
+        ["20241226055942","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","GXHMHNKQM2HSSY4BDYQUPLOASVY6U2XE"],
+
+        ["20250117202159","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","GENUGNYFVQWDCG7X7LOVR7U33RLCDAHB"],
+
+        ["20250119021749","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","PJCOGRFSTYIXMJNCLBKGBC5TD7GRM2ER"],
+
+        ["20250126095154","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","GPMGSBUSPXOSKH3NAZH5TWQK4XZJGBI6"],
+
+        ["20250129033140","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","G2CMMZ4PVFHU3O3A6CQNWIRTBGZ6NMVV"],
+
+        ["20250202194523","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","OCNQ5X7F5ZZVF3ZXPTWYPCNJRK2DNANW"],
+
+        ["20250203170707","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","RUGF7HGLH7W3IRXBUVDSLAXVDLJ2C55X"],
+
+        ["20250205232105","https://www.leg.wa.gov/about-the-legislature/committees/senate/wm/","200","RCT45TQL5AEKXU3ZGJ6QIL4MJGMHXKGX"],
+
+        ["20250208230937","http://leg.wa.gov/about-the-legislature/committees/senate/wm/","302","UBOCEJ3IYK3QJHVJ3CTULRMCIOFXJDVD"],
+
+        ["20250210121146","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","QEDY747XUIMH7TMZL47EX3CCNEWWSGKP"],
+
+        ["20250214221112","https://www.leg.wa.gov/about-the-legislature/committees/senate/wm/","200","QYW2CDWE3GOAKEB7LGB42C5Z5DS6ZVIP"],
+
+        ["20250216113054","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","OEDUJWS7CYTU2XYBHXGXMJLVJADSLSKM"],
+
+        ["20250306061152","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","44HDJCDVXKOYRAYMW4NG5PEPWNB4DYW6"],
+
+        ["20250315045616","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","IX7IKVMJO7HGCQPGYSPLO4S23R6XVCJO"],
+
+        ["20250321025658","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","U47YWLO4DIPZDOYJ2ZYO34C5YGOG73JL"],
+
+        ["20250322202406","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","KO7XWPQ5RWALJUCEC534X3DZ53ZCLAWM"],
+
+        ["20250328104532","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","UGQR2MLXQVC3DFY4WM7CI4TMZFSKGWVS"],
+
+        ["20250328105745","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","KTJGSWIUELZ7CISTKY44OWKE4LDG27LA"],
+
+        ["20250402214804","https://www.leg.wa.gov/about-the-legislature/committees/senate/wm/","200","3T24L7UGBFOXUTZRED6W3WSG5OY3PJPD"],
+
+        ["20250403052857","http://leg.wa.gov/about-the-legislature/committees/senate/WM","302","UBOCEJ3IYK3QJHVJ3CTULRMCIOFXJDVD"],
+
+        ["20250419170303","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","2PHKEHHSCJRHDCVOFKQ4CNTV6EOX24FM"],
+
+        ["20250504094238","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","DYJNVAZKPU2UPYUIU7O73ZNCFRJD737K"],
+
+        ["20250514053734","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","CFOK3HU4LCQDAY3ETFKVXGLOJ74BWKMV"],
+
+        ["20250514055040","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","GQD332UDVNQ72Z2GSOTXTSMSFDCL6ILR"],
+
+        ["20250516061234","http://leg.wa.gov/about-the-legislature/committees/senate/WM","302","UBOCEJ3IYK3QJHVJ3CTULRMCIOFXJDVD"],
+
+        ["20250531210157","http://leg.wa.gov/about-the-legislature/committees/senate/wm/","302","UBOCEJ3IYK3QJHVJ3CTULRMCIOFXJDVD"],
+
+        ["20250606035431","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","77IFTTYSRPEUQ7ETGCDGVPZNQGIAHGMX"],
+
+        ["20250721093935","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","DOYRP7JK4CMQLBAGHA45YEHDH4L6JD5O"],
+
+        ["20250804054441","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","CS7K4VQNAX3VEGD7TRXGEK3PLJVP7I23"],
+
+        ["20250804065438","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","REOAAGP563TCC6PVDY32GSKOSPVIDGYR"],
+
+        ["20250913174951","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","Y6XYLSMD3HFNMB7HIXLOSVL5E3YLNK57"],
+
+        ["20251012031258","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","3K3WVF2L2BQPJNAOUGZ6X4WIET7HKGA5"],
+
+        ["20251016072046","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","7UVSF35I3NN6YWWB2PAC6GLFODYEGITV"],
+
+        ["20251016072046","https://www.leg.wa.gov/about-the-legislature/committees/senate/wm/","301","6HC5O7WVUO6ZOIG7L5F6NWCN2QEVVNED"],
+
+        ["20251107143442","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","JDPSZL4PIP46NEXERNMNGB4RD6G2ZXSP"],
+
+        ["20251114073709","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","LTLZLVM24B6H44ZH3BEZEATRSKYATWUN"],
+
+        ["20251121094329","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","SL3AWD36ZFTANELG6ZX7XR72MZ3IKUWW"],
+
+        ["20251216092413","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","ESGKTNCV75FCT6LJMILDZGSGMJJ6CQY4"],
+
+        ["20251223012204","https://leg.wa.gov/about-the-legislature/committees/senate/wm","200","B3NVCRPSTRLYVFKBVLIGQ25GN4XIPC3R"],
+
+        ["20260207104657","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","S7RFFYLU7J6X5QSWJSS5LWZGI4SROX3H"],
+
+        ["20260207220257","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","5KVLHZNT3YKD4H3YLP2JOLKS7BYDAZPM"],
+
+        ["20260213113751","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","TWWNFQJDOMV5BXLGIOA4KB3SMNWCCA5P"],
+
+        ["20260302130805","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","Q2TG27HAYHSJCPHWDIPVP4MBUD2HJ72O"],
+
+        ["20260309010109","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","ZNN764NCMQAXFKPEYJA2LDMOT42M57JF"],
+
+        ["20260315053612","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","NOJ4BZ774TT4E72GLC6FD4LPTCAYR7YX"],
+
+        ["20260319031546","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","QJ2QXVXW4OJKPKSJ33LFICKJVIUD25SK"],
+
+        ["20260514094639","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","KT52O7SIB2KW4MFTWYA2A3RGRYYEOWMN"],
+
+        ["20260715201555","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","GFRLYBUB4K77GOK3ZFIOGSKCQ55D2D6K"],
+
+        ["20260810010343","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","JDC5CX4AM6Q3YEJUIRCO5UYDPYADW7UK"],
+
+        ["20261012091612","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","KZWCXY4RAF5VCEFIISKJBMPXNNAKIZ4Q"],
+
+        ["20261021094255","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","TAXHU4PTKCL6AQNNLS3C4WYAWNL6FGLM"],
+
+        ["20261030034220","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","KRW5OBVXV2E433MTUJLHKTAH4H5BC4JR"],
+
+        ["20261030035214","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","3NH7HJEG5N4PZYPBSGDWWIRUIOI7XA4Y"],
+
+        ["20261030072801","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","Y5RMUC6SSSCW225LWMT2J23LP4O4IVYY"],
+
+        ["20261030192031","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","65WJSHAKYP2KOKSRPMBCAC4C2V5Z5KJ7"],
+
+        ["20261117052244","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","A7BRINTQBRL2636FVSPOF4BUFLQVA7L7"],
+
+        ["20261117052631","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200","2CXS3ZR4U4OAATXQA5K57KW5RBHC3W2B"],
+
+        ["20261117053015","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","CBE7FS5YYPIC4QUAMYACFBLDZBG3PCP7"],
+
+        ["20261117055015","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","XXSZJD34J2MLMNXXQEOCQ3RJB6XVSFWY"],
+
+        ["20261117080500","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","66WJ53S4ABCFRH5H2IZMTLPW5MDFRGU7"],
+
+        ["20261117082940","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","XMPQAU5BKX2M332A7XJQRJA5BZ35QCNK"],
+
+        ["20261117145303","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","RB4G56IQEY7ZGXDRE5S7PYAYBGHZZO3K"],
+
+        ["20261117145918","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","Q3X6R7YRU6Q6ZUMZYQ55KXOPPXUE5MCQ"],
+
+        ["20261118045000","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","XPNHQX2G54IAHXZXKN6ZE7DXBSWLIFSV"],
+
+        ["20261118045026","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","2O7ZNWLQTF4EYBLEQLUS6OPPFRZEIZWF"],
+
+        ["20261118130749","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200","2LDILVOV23YJEGJOOIYIYM7IMRVIQUVR"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '8735'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:18:20 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.124747, exclusion.robots.policy;dur=0.108134, esindex;dur=0.009311
+      - TR;dur=0,Tw;dur=0,Tc;dur=0
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app240-dc6
+      x-be:
+      - wb_cdx_pygwb_nomatch
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '622'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

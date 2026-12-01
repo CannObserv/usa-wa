@@ -1,0 +1,143 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - senatedemocrats.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://senatedemocrats.wa.gov/robots.txt
+  response:
+    body:
+      string: '# START YOAST BLOCK
+
+        # ---------------------------
+
+        User-agent: *
+
+        Disallow:
+
+
+        Sitemap: https://senatedemocrats.wa.gov/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/nobles/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/alpha/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/riccelli/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/frame/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/cleveland/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/conway/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/kauffman/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/dhingra/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/valdez/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/hasegawa/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/lovick/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/bateman/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/orwall/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/slatter/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/liias/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/lovelett/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/hunt/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/alvarado/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/pedersen/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/Krishnadasan/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/robinson/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/hansen/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/saldana/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/salomon/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/stanford/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/shewmake/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/chapman/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/wellman/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/wilson/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/bravo/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/charlie/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/delta/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/echo/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/cortes/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/billigarchive/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/mulletarchive/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/randallarchive/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/kudererarchive/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/keiserarchive/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/vandewegearchive/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/huntarchive/sitemap_index.xml
+
+        Sitemap: https://senatedemocrats.wa.gov/nguyenarchive/sitemap_index.xml
+
+        # ---------------------------
+
+        # END YOAST BLOCK'
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '2995'
+      content-type:
+      - text/plain; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:53:17 GMT
+      link:
+      - <https://senatedemocrats.wa.gov/wp-json/>; rel="https://api.w.org/"
+      server:
+      - nginx
+      vary:
+      - Accept-Encoding
+      x-robots-tag:
+      - noindex, follow
+      x-tec-api-origin:
+      - https://senatedemocrats.wa.gov
+      x-tec-api-root:
+      - https://senatedemocrats.wa.gov/wp-json/tribe/events/v1/
+      x-tec-api-version:
+      - v1
+    status:
+      code: 200
+      message: OK
+version: 1

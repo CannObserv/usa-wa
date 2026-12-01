@@ -1,0 +1,454 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode&url=leg.wa.gov/about-the-legislature/committees/senate/&matchType=prefix&from=202412&to=202502&filter=statuscode:200&limit=2000
+  response:
+    body:
+      string: '[["timestamp","original","statuscode"],
+
+        ["20250112221045","https://leg.wa.gov/about-the-legislature/committees/senate/anr/","200"],
+
+        ["20250202192940","https://leg.wa.gov/about-the-legislature/committees/senate/anr/","200"],
+
+        ["20250203170419","https://leg.wa.gov/about-the-legislature/committees/senate/ANR","200"],
+
+        ["20250206051033","https://www.leg.wa.gov/about-the-legislature/committees/senate/anr/","200"],
+
+        ["20250212082132","https://leg.wa.gov/about-the-legislature/committees/senate/ANR","200"],
+
+        ["20250214204810","https://www.leg.wa.gov/about-the-legislature/committees/senate/anr/","200"],
+
+        ["20241209174857","https://leg.wa.gov/about-the-legislature/committees/senate/AWNP","200"],
+
+        ["20241210200203","https://leg.wa.gov/about-the-legislature/committees/senate/awnp/","200"],
+
+        ["20241211160619","https://leg.wa.gov/about-the-legislature/committees/senate/AWNP","200"],
+
+        ["20241221222053","https://leg.wa.gov/about-the-legislature/committees/senate/awnp/","200"],
+
+        ["20250119015854","https://leg.wa.gov/about-the-legislature/committees/senate/AWNP","200"],
+
+        ["20250213100219","https://leg.wa.gov/about-the-legislature/committees/senate/AWNP","200"],
+
+        ["20241210204717","https://leg.wa.gov/about-the-legislature/committees/senate/bfgt/","200"],
+
+        ["20241222001727","https://leg.wa.gov/about-the-legislature/committees/senate/bfgt/","200"],
+
+        ["20250119031259","https://leg.wa.gov/about-the-legislature/committees/senate/BFGT","200"],
+
+        ["20250112204241","https://leg.wa.gov/about-the-legislature/committees/senate/bft/","200"],
+
+        ["20250126180931","https://leg.wa.gov/about-the-legislature/committees/senate/BFT","200"],
+
+        ["20250202210842","https://leg.wa.gov/about-the-legislature/committees/senate/bft/","200"],
+
+        ["20250203172123","https://leg.wa.gov/about-the-legislature/committees/senate/BFT","200"],
+
+        ["20250206050730","https://www.leg.wa.gov/about-the-legislature/committees/senate/bft/","200"],
+
+        ["20250218184312","https://www.leg.wa.gov/about-the-legislature/committees/senate/bft/","200"],
+
+        ["20241210205517","https://leg.wa.gov/about-the-legislature/committees/senate/edu/","200"],
+
+        ["20250119034603","https://leg.wa.gov/about-the-legislature/committees/senate/EDU","200"],
+
+        ["20250126090740","https://leg.wa.gov/about-the-legislature/committees/senate/EDU","200"],
+
+        ["20250130215934","https://leg.wa.gov/about-the-legislature/committees/senate/EDU","200"],
+
+        ["20250202135814","https://leg.wa.gov/about-the-legislature/committees/senate/edu/","200"],
+
+        ["20250203172350","https://leg.wa.gov/about-the-legislature/committees/senate/EDU","200"],
+
+        ["20250205230439","https://www.leg.wa.gov/about-the-legislature/committees/senate/edu/","200"],
+
+        ["20250211005648","https://leg.wa.gov/about-the-legislature/committees/senate/EDU","200"],
+
+        ["20250211041902","https://leg.wa.gov/about-the-legislature/committees/senate/EDU","200"],
+
+        ["20250214211016","https://www.leg.wa.gov/about-the-legislature/committees/senate/edu/","200"],
+
+        ["20241209200332","https://leg.wa.gov/about-the-legislature/committees/senate/ENET","200"],
+
+        ["20241210034145","https://leg.wa.gov/about-the-legislature/committees/senate/ENET","200"],
+
+        ["20241210202056","https://leg.wa.gov/about-the-legislature/committees/senate/enet/","200"],
+
+        ["20241211182326","https://leg.wa.gov/about-the-legislature/committees/senate/ENET","200"],
+
+        ["20241212074844","https://leg.wa.gov/about-the-legislature/committees/senate/ENET","200"],
+
+        ["20241224022234","https://leg.wa.gov/about-the-legislature/committees/senate/enet/","200"],
+
+        ["20250111043437","https://leg.wa.gov/about-the-legislature/committees/senate/enet/","200"],
+
+        ["20250112163231","https://leg.wa.gov/about-the-legislature/committees/senate/enet/","200"],
+
+        ["20250121042307","https://leg.wa.gov/about-the-legislature/committees/senate/ENET","200"],
+
+        ["20250203180244","https://leg.wa.gov/about-the-legislature/committees/senate/ENET","200"],
+
+        ["20250205230941","https://www.leg.wa.gov/about-the-legislature/committees/senate/enet/","200"],
+
+        ["20250208232806","https://leg.wa.gov/about-the-legislature/committees/senate/enet/","200"],
+
+        ["20250214202835","https://www.leg.wa.gov/about-the-legislature/committees/senate/enet/","200"],
+
+        ["20241210214653","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20241224021244","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250116211246","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250117115425","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250122052236","https://leg.wa.gov/about-the-legislature/committees/senate/HEWD","200"],
+
+        ["20250124101137","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250126101700","https://leg.wa.gov/about-the-legislature/committees/senate/HEWD","200"],
+
+        ["20250202095055","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250202194501","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250203172109","https://leg.wa.gov/about-the-legislature/committees/senate/HEWD","200"],
+
+        ["20250205040853","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250210040604","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250214213125","https://www.leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250223030937","https://www.leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20250226162938","https://leg.wa.gov/about-the-legislature/committees/senate/hewd/","200"],
+
+        ["20241210203322","https://leg.wa.gov/about-the-legislature/committees/senate/hltc/","200"],
+
+        ["20250202234840","https://leg.wa.gov/about-the-legislature/committees/senate/hltc/","200"],
+
+        ["20250203171147","https://leg.wa.gov/about-the-legislature/committees/senate/HLTC","200"],
+
+        ["20250205232151","https://www.leg.wa.gov/about-the-legislature/committees/senate/hltc/","200"],
+
+        ["20250208071710","https://leg.wa.gov/about-the-legislature/committees/senate/hltc/","200"],
+
+        ["20250214110214","https://leg.wa.gov/about-the-legislature/committees/senate/HLTC","200"],
+
+        ["20250214213515","https://www.leg.wa.gov/about-the-legislature/committees/senate/hltc/","200"],
+
+        ["20250216092542","https://leg.wa.gov/about-the-legislature/committees/senate/hltc/","200"],
+
+        ["20250220235946","https://leg.wa.gov/about-the-legislature/committees/senate/hltc/","200"],
+
+        ["20241209190435","https://leg.wa.gov/about-the-legislature/committees/senate/HS","200"],
+
+        ["20241210040731","https://leg.wa.gov/about-the-legislature/committees/senate/HS","200"],
+
+        ["20241210211647","https://leg.wa.gov/about-the-legislature/committees/senate/hs/","200"],
+
+        ["20241211221603","https://leg.wa.gov/about-the-legislature/committees/senate/HS","200"],
+
+        ["20241211225048","https://leg.wa.gov/about-the-legislature/committees/senate/HS","200"],
+
+        ["20241224024101","https://leg.wa.gov/about-the-legislature/committees/senate/hs/","200"],
+
+        ["20250202200756","https://leg.wa.gov/about-the-legislature/committees/senate/hs/","200"],
+
+        ["20250203170251","https://leg.wa.gov/about-the-legislature/committees/senate/HS","200"],
+
+        ["20250207134608","https://leg.wa.gov/about-the-legislature/committees/senate/HS","200"],
+
+        ["20250208070656","https://leg.wa.gov/about-the-legislature/committees/senate/hs/","200"],
+
+        ["20250214210141","https://www.leg.wa.gov/about-the-legislature/committees/senate/hs/","200"],
+
+        ["20250227144542","https://leg.wa.gov/about-the-legislature/committees/senate/HS","200"],
+
+        ["20241209190816","https://leg.wa.gov/about-the-legislature/committees/senate/HSG","200"],
+
+        ["20241210033716","https://leg.wa.gov/about-the-legislature/committees/senate/HSG","200"],
+
+        ["20241210203946","https://leg.wa.gov/about-the-legislature/committees/senate/hsg/","200"],
+
+        ["20241211154419","https://leg.wa.gov/about-the-legislature/committees/senate/HSG","200"],
+
+        ["20241212021648","https://leg.wa.gov/about-the-legislature/committees/senate/HSG","200"],
+
+        ["20241217224352","https://leg.wa.gov/about-the-legislature/committees/senate/hsg/","200"],
+
+        ["20250122213901","https://leg.wa.gov/about-the-legislature/committees/senate/HSG","200"],
+
+        ["20250202193134","https://leg.wa.gov/about-the-legislature/committees/senate/hsg/","200"],
+
+        ["20250203171744","https://leg.wa.gov/about-the-legislature/committees/senate/HSG","200"],
+
+        ["20250205225825","https://www.leg.wa.gov/about-the-legislature/committees/senate/hsg/","200"],
+
+        ["20250208071529","https://leg.wa.gov/about-the-legislature/committees/senate/hsg/","200"],
+
+        ["20250210024436","https://leg.wa.gov/about-the-legislature/committees/senate/hsg/","200"],
+
+        ["20250214214104","https://www.leg.wa.gov/about-the-legislature/committees/senate/hsg/","200"],
+
+        ["20250215162734","https://leg.wa.gov/about-the-legislature/committees/senate/HSG","200"],
+
+        ["20241209163954","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20241209190415","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20241210091848","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20241210210934","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20241211165246","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20241211220053","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20241218023515","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20241223134722","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20241227161015","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20250119040257","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20250125080843","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20250128194629","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20250202131936","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20250203173426","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20250205230905","https://www.leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20250209011630","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20250218200710","https://www.leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20250226114600","https://leg.wa.gov/about-the-legislature/committees/senate/LAW","200"],
+
+        ["20250226161849","https://leg.wa.gov/about-the-legislature/committees/senate/law/","200"],
+
+        ["20241210201535","https://leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20241212094657","https://leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20241221220925","https://leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20250119032329","https://leg.wa.gov/about-the-legislature/committees/senate/LC","200"],
+
+        ["20250126091936","https://leg.wa.gov/about-the-legislature/committees/senate/LC","200"],
+
+        ["20250129083825","https://leg.wa.gov/about-the-legislature/committees/senate/LC","200"],
+
+        ["20250130141649","https://leg.wa.gov/about-the-legislature/committees/senate/LC","200"],
+
+        ["20250202195006","https://leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20250204115755","https://leg.wa.gov/about-the-legislature/committees/senate/LC","200"],
+
+        ["20250205225826","https://www.leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20250208204206","https://leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20250213123626","https://leg.wa.gov/about-the-legislature/committees/senate/LC","200"],
+
+        ["20250218192106","https://www.leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20250226105809","https://leg.wa.gov/about-the-legislature/committees/senate/lc/","200"],
+
+        ["20241210203248","https://leg.wa.gov/about-the-legislature/committees/senate/lglt/","200"],
+
+        ["20241213170445","https://leg.wa.gov/about-the-legislature/committees/senate/lglt/","200"],
+
+        ["20250126151024","https://leg.wa.gov/about-the-legislature/committees/senate/LGLT","200"],
+
+        ["20250129174108","https://leg.wa.gov/about-the-legislature/committees/senate/lglt/","200"],
+
+        ["20250112205804","https://leg.wa.gov/about-the-legislature/committees/senate/lgv/","200"],
+
+        ["20250202132330","https://leg.wa.gov/about-the-legislature/committees/senate/lgv/","200"],
+
+        ["20250203172014","https://leg.wa.gov/about-the-legislature/committees/senate/LGV","200"],
+
+        ["20250205225835","https://www.leg.wa.gov/about-the-legislature/committees/senate/lgv/","200"],
+
+        ["20250208210401","https://leg.wa.gov/about-the-legislature/committees/senate/lgv/","200"],
+
+        ["20250214204333","https://www.leg.wa.gov/about-the-legislature/committees/senate/lgv/","200"],
+
+        ["20250220164607","https://leg.wa.gov/about-the-legislature/committees/senate/LGV","200"],
+
+        ["20241210203848","https://leg.wa.gov/about-the-legislature/committees/senate/rule/","200"],
+
+        ["20241217232844","https://leg.wa.gov/about-the-legislature/committees/senate/rule/","200"],
+
+        ["20250117210820","https://leg.wa.gov/about-the-legislature/committees/senate/rule/","200"],
+
+        ["20250119020321","https://leg.wa.gov/about-the-legislature/committees/senate/RULE","200"],
+
+        ["20250119025928","https://leg.wa.gov/about-the-legislature/committees/senate/RULE","200"],
+
+        ["20250122000435","https://leg.wa.gov/about-the-legislature/committees/senate/rule/","200"],
+
+        ["20250126135259","https://leg.wa.gov/about-the-legislature/committees/senate/RULE","200"],
+
+        ["20250204145652","https://leg.wa.gov/about-the-legislature/committees/senate/RULE","200"],
+
+        ["20250207175330","https://leg.wa.gov/about-the-legislature/committees/senate/rule/","200"],
+
+        ["20250218101712","https://leg.wa.gov/about-the-legislature/committees/senate/RULE","200"],
+
+        ["20250218195122","https://www.leg.wa.gov/about-the-legislature/committees/senate/rule/","200"],
+
+        ["20250223025053","https://www.leg.wa.gov/about-the-legislature/committees/senate/rule/","200"],
+
+        ["20250218101712","https://leg.wa.gov/about-the-legislature/committees/senate/rule/guide-to-rules/","200"],
+
+        ["20250218161200","https://leg.wa.gov/about-the-legislature/committees/senate/rule/guide-to-rules/","200"],
+
+        ["20241210213015","https://leg.wa.gov/about-the-legislature/committees/senate/sge/","200"],
+
+        ["20241212010228","https://leg.wa.gov/about-the-legislature/committees/senate/sge/","200"],
+
+        ["20241212040814","https://leg.wa.gov/about-the-legislature/committees/senate/SGE","200"],
+
+        ["20241213014611","https://leg.wa.gov/about-the-legislature/committees/senate/SGE","200"],
+
+        ["20241221230512","https://leg.wa.gov/about-the-legislature/committees/senate/sge/","200"],
+
+        ["20241226192214","https://leg.wa.gov/about-the-legislature/committees/senate/sge/","200"],
+
+        ["20250119042313","https://leg.wa.gov/about-the-legislature/committees/senate/SGE","200"],
+
+        ["20250211023509","https://leg.wa.gov/about-the-legislature/committees/senate/SGE","200"],
+
+        ["20250112215257","https://leg.wa.gov/about-the-legislature/committees/senate/sgte/","200"],
+
+        ["20250201212807","https://leg.wa.gov/about-the-legislature/committees/senate/sgte/","200"],
+
+        ["20250203165837","https://leg.wa.gov/about-the-legislature/committees/senate/SGTE","200"],
+
+        ["20250205225603","https://www.leg.wa.gov/about-the-legislature/committees/senate/sgte/","200"],
+
+        ["20250214203531","https://leg.wa.gov/about-the-legislature/committees/senate/sgte/","200"],
+
+        ["20250218185833","https://www.leg.wa.gov/about-the-legislature/committees/senate/sgte/","200"],
+
+        ["20241210204354","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20241221230149","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20241222140420","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20241225003619","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20250119030820","https://leg.wa.gov/about-the-legislature/committees/senate/TRAN","200"],
+
+        ["20250126171305","https://leg.wa.gov/about-the-legislature/committees/senate/TRAN","200"],
+
+        ["20250201080603","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20250202194907","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20250204124731","https://leg.wa.gov/about-the-legislature/committees/senate/TRAN","200"],
+
+        ["20250205230851","https://www.leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20250214120934","https://leg.wa.gov/about-the-legislature/committees/senate/TRAN","200"],
+
+        ["20250214221228","https://www.leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20250219220212","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20250227143049","https://leg.wa.gov/about-the-legislature/committees/senate/tran/","200"],
+
+        ["20241210053351","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20241210211433","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20241217223047","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20241226055942","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20250117202159","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200"],
+
+        ["20250119021749","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200"],
+
+        ["20250126095154","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200"],
+
+        ["20250129033140","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20250202194523","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20250203170707","https://leg.wa.gov/about-the-legislature/committees/senate/WM","200"],
+
+        ["20250205232105","https://www.leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20250210121146","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20250214221112","https://www.leg.wa.gov/about-the-legislature/committees/senate/wm/","200"],
+
+        ["20250216113054","https://leg.wa.gov/about-the-legislature/committees/senate/wm/","200"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '18003'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:18:52 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.093369, exclusion.robots.policy;dur=0.081128, esindex;dur=0.009447
+      - TR;dur=0,Tw;dur=4983,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app208-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '6649'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

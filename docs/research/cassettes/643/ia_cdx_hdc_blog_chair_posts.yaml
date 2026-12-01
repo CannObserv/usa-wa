@@ -1,0 +1,836 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,mimetype&collapse=urlkey&url=housedemocrats.wa.gov/blog/&matchType=prefix&filter=original:.*(chair|committee).*&limit=5000
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","mimetype"],
+
+        ["20261117081917","https://housedemocrats.wa.gov/blog/2010/12/23/ross-elected-chairman-of-ways-and-means/","200","text/html"],
+
+        ["20261119141457","https://housedemocrats.wa.gov/blog/2010/12/23/ross-elected-chairman-of-ways-and-means/feed/","200","application/rss+xml"],
+
+        ["20261117081807","https://housedemocrats.wa.gov/blog/2011/01/05/tukwila-representative-hudgins-to-chair-budget-committee-in-state-house/","200","text/html"],
+
+        ["20250506070925","https://housedemocrats.wa.gov/blog/2011/01/07/rep-appleton-elected-vice-chair-of-key-house-budget-panel/","200","text/html"],
+
+        ["20250505093255","https://housedemocrats.wa.gov/blog/2011/01/10/van-de-wege-assumes-co-chairmanship-of-heritage-caucus/","200","text/html"],
+
+        ["20261117081521","https://housedemocrats.wa.gov/blog/2011/01/24/moscoso-elected-assistant-majority-whip-and-assigned-to-key-committees/","200","text/html"],
+
+        ["20261117081205","https://housedemocrats.wa.gov/blog/2011/02/02/statement-from-house-ways-and-means-chair-ross-hunter-regarding-the-senate-supplemental-budget-proposal/","200","text/html"],
+
+        ["20210208221034","https://housedemocrats.wa.gov/blog/2011/02/11/miloscia-living-wage-bill-supported-in-house-labor-committee/","200","text/html"],
+
+        ["20240221195345","https://housedemocrats.wa.gov/blog/2011/02/18/blake%E2%80%99s-cougar-hound-hunting-bill-passes-committee/","200","text/html"],
+
+        ["20220124233152","https://housedemocrats.wa.gov/blog/2011/04/12/statement-from-house-ways-and-means-chair-ross-hunter-regarding-the-senate-operating-budget-proposal/","200","text/html"],
+
+        ["20191021100911","https://housedemocrats.wa.gov/blog/2011/07/05/rep-zack-hudgins-appointed-to-committee-on-veterans%E2%80%99-and-military-affairs/","200","text/html"],
+
+        ["20250508122455","https://housedemocrats.wa.gov/blog/2011/07/05/rep-zack-hudgins-appointed-to-committee-on-veterans%E2%80%99-and-military-affairs/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20260412054645","https://housedemocrats.wa.gov/blog/2011/07/05/rep-zack-hudgins-appointed-to-committee-on-veterans%E2%80%99-and-military-affairs/gtm.js","404","text/html"],
+
+        ["20260106174010","https://housedemocrats.wa.gov/blog/2011/07/05/ryu-nets-appointment-to-key-trade-policy-committee/","200","text/html"],
+
+        ["20260214053115","https://housedemocrats.wa.gov/blog/2011/07/14/kagi-appointed-to-welfare-reform-and-childrens-oversight-committees/","200","text/html"],
+
+        ["20261117081410","https://housedemocrats.wa.gov/blog/2011/08/16/gutierrez-kenney-takes-on-new-responsibility-and-keeps-post-in-key-economic-development-committee/","200","text/html"],
+
+        ["20261117081610","https://housedemocrats.wa.gov/blog/2011/09/22/media-advisory-house-agriculture-and-natural-resources-committee-to-hold-work-session-in-okanogan/","200","text/html"],
+
+        ["20260108215040","https://housedemocrats.wa.gov/blog/2011/12/05/wylie-elected-assistant-majority-whip-and-assigned-to-key-committees/","200","text/html"],
+
+        ["20211016155755","https://housedemocrats.wa.gov/blog/2011/12/15/rep-pollet-receives-committee-assignmentsnewly-appointed-representative-hits-the-ground-running/","200","text/html"],
+
+        ["20261117081423","https://housedemocrats.wa.gov/blog/2011/12/30/infrastructure-financing-taskforce-committee-update/","200","text/html"],
+
+        ["20261117081242","https://housedemocrats.wa.gov/blog/2012/01/31/innovation-coordination-bills-approved-by-house-higher-education-committee/","200","text/html"],
+
+        ["20260207122130","https://housedemocrats.wa.gov/blog/2012/01/31/innovation-coordination-bills-approved-by-house-higher-education-committee/graduation/","200","text/html"],
+
+        ["20211128091331","https://housedemocrats.wa.gov/blog/2012/02/02/bill-to-cap-towing-fees-clears-key-committee-hurdle/","200","text/html"],
+
+        ["20190920222211","https://housedemocrats.wa.gov/blog/2012/02/17/house-education-committee-approves-teacher-evaluation-bill/","200","text/html"],
+
+        ["20261117081433","https://housedemocrats.wa.gov/blog/2012/04/04/gutierrez-kenney-named-chair-of-national-task-force/","200","text/html"],
+
+        ["20261117081442","https://housedemocrats.wa.gov/blog/2012/05/16/vancouver-legislator-appointed-to-joint-higher-education-committee/","200","text/html"],
+
+        ["20261117081944","https://housedemocrats.wa.gov/blog/2012/06/14/new-legislative-position-multiplies-takkos-workload-clout-19th-district-lawmaker-takes-a-seat-on-a-key-finance-committee/","200","text/html"],
+
+        ["20261117081623","https://housedemocrats.wa.gov/blog/2012/06/26/rep-lytton-appointed-to-joint-select-committee-on-education-accountability/","200","text/html"],
+
+        ["20261117081731","https://housedemocrats.wa.gov/blog/2012/12/06/epa-picks-rep-morris-for-key-advisory-committee/","200","text/html"],
+
+        ["20261119112544","https://housedemocrats.wa.gov/blog/2012/12/06/epa-picks-rep-morris-for-key-advisory-committee/morris125x150/","200","text/html"],
+
+        ["20261117081241","https://housedemocrats.wa.gov/blog/2012/12/10/blake-to-continue-as-chair-of-agriculture-in-2013/","200","text/html"],
+
+        ["20260204073939","https://housedemocrats.wa.gov/blog/2012/12/10/hansen-to-serve-as-vice-chair-of-judiciary-committee/","200","text/html"],
+
+        ["20201125030349","https://housedemocrats.wa.gov/blog/2012/12/10/house-committees-chairs-approved-2/","200","text/html"],
+
+        ["20240107134132","https://housedemocrats.wa.gov/blog/2012/12/10/house-committees-chairs-approved-2/gtm.js","404","text/html"],
+
+        ["20231224023731","https://housedemocrats.wa.gov/blog/2012/12/10/kirby-returns-to-leadership-of-house-business-committee/","200","text/html"],
+
+        ["20261117081219","https://housedemocrats.wa.gov/blog/2012/12/11/goodman-named-chair-of-house-public-safety-committee/","200","text/html"],
+
+        ["20261117081134","https://housedemocrats.wa.gov/blog/2012/12/11/harbor-legislators-named-to-house-committees/","200","text/html"],
+
+        ["20261117081940","https://housedemocrats.wa.gov/blog/2012/12/11/peninsula-legislators-named-to-house-committees/","200","text/html"],
+
+        ["20261117081353","https://housedemocrats.wa.gov/blog/2012/12/11/pettigrew-receives-committee-assignments-retains-leadership-position/","200","text/html"],
+
+        ["20261117081434","https://housedemocrats.wa.gov/blog/2012/12/11/rep-appleton-elected-vice-chair-of-house-community-development-housing-tribal-affairs-committee/","200","text/html"],
+
+        ["20261117081257","https://housedemocrats.wa.gov/blog/2012/12/11/rep-lytton-elected-vice-chair-of-house-agriculture-natural-resources-committee/","200","text/html"],
+
+        ["20190920231846","https://housedemocrats.wa.gov/blog/2012/12/11/rep-timm-ormsby-elected-vice-chair-of-house-appropriations-committee/","200","text/html"],
+
+        ["20250325033743","https://housedemocrats.wa.gov/blog/2012/12/11/rep-timm-ormsby-elected-vice-chair-of-house-appropriations-committee/gtm.js","404","text/html"],
+
+        ["20261117081727","https://housedemocrats.wa.gov/blog/2012/12/11/reykdal-secures-spot-on-newly-formed-finance-committee/","200","text/html"],
+
+        ["20261117074520","https://housedemocrats.wa.gov/blog/2012/12/11/reykdal-secures-spot-on-newly-formed-finance-committee-2/","200","text/html"],
+
+        ["20261117074243","https://housedemocrats.wa.gov/blog/2012/12/11/reykdal-secures-spot-on-newly-formed-finance-committee-3/","200","text/html"],
+
+        ["20261117081124","https://housedemocrats.wa.gov/blog/2012/12/11/sells-elected-to-chair-labor-committee-again/","200","text/html"],
+
+        ["20200925004944","https://housedemocrats.wa.gov/blog/2012/12/11/wylie-appointed-vice-chair-of-government-accountability-committee/","200","text/html"],
+
+        ["20261117081111","https://housedemocrats.wa.gov/blog/2012/12/12/fitzgibbon-reappointed-to-vice-chair-role-elected-to-caucus-leadership-post/","200","text/html"],
+
+        ["20261117081514","https://housedemocrats.wa.gov/blog/2012/12/12/maxwell-receives-committee-assignments-re-elected-to-leadership-post/","200","text/html"],
+
+        ["20261117081600","https://housedemocrats.wa.gov/blog/2012/12/14/ryu-elected-vice-chair-of-business-and-financial-services/","200","text/html"],
+
+        ["20261117081752","https://housedemocrats.wa.gov/blog/2012/12/14/stanford-takes-a-major-post-in-new-leadership-lineup-for-house-committees/","200","text/html"],
+
+        ["20261117081810","https://housedemocrats.wa.gov/blog/2012/12/17/santos-reappointed-to-chair-the-house-education-committee/","200","text/html"],
+
+        ["20261117081451","https://housedemocrats.wa.gov/blog/2012/12/18/kagi-retains-leadership-of-house-early-learning-and-human-services-committee/","200","text/html"],
+
+        ["20261117081455","https://housedemocrats.wa.gov/blog/2012/12/18/rep-moscoso-to-vice-chair-transportation-committee/","200","text/html"],
+
+        ["20261117081420","https://housedemocrats.wa.gov/blog/2012/12/19/hudgins-named-chair-of-appropriations-subcommittee-on-general-government/","200","text/html"],
+
+        ["20200529033232","https://housedemocrats.wa.gov/blog/2013/01/14/morrell-tapped-to-lead-key-sub-committee/","200","text/html"],
+
+        ["20251206194059","https://housedemocrats.wa.gov/blog/2013/01/15/rep-habib-to-help-lead-key-technology-committee/","200","text/html"],
+
+        ["20261117081336","https://housedemocrats.wa.gov/blog/2013/01/21/house-finance-committee-heavy-lifting-ahead/","200","text/html"],
+
+        ["20261117074919","https://housedemocrats.wa.gov/blog/2013/01/21/house-finance-committee-heavy-lifting-ahead-2/","200","text/html"],
+
+        ["20261117074507","https://housedemocrats.wa.gov/blog/2013/01/21/house-finance-committee-heavy-lifting-ahead-3/","200","text/html"],
+
+        ["20261117081933","https://housedemocrats.wa.gov/blog/2013/01/22/house-higher-education-chair-seeks-videos-photos-on-student-debt/","200","text/html"],
+
+        ["20261119141648","https://housedemocrats.wa.gov/blog/2013/01/22/house-higher-education-chair-seeks-videos-photos-on-student-debt/www.ProjectStudentDebt.org","404","text/html"],
+
+        ["20261119141648","https://housedemocrats.wa.gov/blog/2013/01/22/house-higher-education-chair-seeks-videos-photos-on-student-debt/www.twitter.com/larryseaquist","404","text/html"],
+
+        ["20261119140822","https://housedemocrats.wa.gov/blog/2013/02/07/rep-freeman-pushing-to-reduce-metal-theft-crime/rep-roger-freeman-testifies-on-hb-1552-in-the-public-safety-committee-2/","200","text/html"],
+
+        ["20261117081143","https://housedemocrats.wa.gov/blog/2013/02/14/safe-keys-bill-heard-in-house-judiciary-committee/","200","text/html"],
+
+        ["20261117081905","https://housedemocrats.wa.gov/blog/2013/02/20/boost-for-high-tech-start-ups-gets-green-light-in-house-committee/","200","text/html"],
+
+        ["20261119141300","https://housedemocrats.wa.gov/blog/2013/02/20/boost-for-high-tech-start-ups-gets-green-light-in-house-committee/circuitboard/","200","text/html"],
+
+        ["20201125033244","https://housedemocrats.wa.gov/blog/2013/02/20/rep-riccelli-on-house-passage-of-his-student-advisory-committees-bill/","200","text/html"],
+
+        ["20190918094648","https://housedemocrats.wa.gov/blog/2013/02/22/house-committee-hears-seaquists-aquaculture-bill/","200","text/html"],
+
+        ["20190406075159","https://housedemocrats.wa.gov/blog/2013/02/26/bills-sponsored-by-rep-freeman-advance-out-of-committee/","200","text/html"],
+
+        ["20261119133528","https://housedemocrats.wa.gov/blog/2013/02/26/bills-sponsored-by-rep-freeman-advance-out-of-committee/rep-roger-freeman-testifies-on-hb-1552-in-the-public-safety-committee-4/","200","text/html"],
+
+        ["20261117081745","https://housedemocrats.wa.gov/blog/2013/03/09/caucus-chair-eric-pettigrew/","200","text/html"],
+
+        ["20231225104051","https://housedemocrats.wa.gov/blog/2013/03/22/fey-to-help-lead-transportation-planning-on-key-steering-committee/","200","text/html"],
+
+        ["20201125032040","https://housedemocrats.wa.gov/blog/2013/04/03/house-appropriations-chair-ross-hunter-on-the-senate-republican-budget/","200","text/html"],
+
+        ["20261117081653","https://housedemocrats.wa.gov/blog/2013/05/10/governor-approves-student-advisory-committees-at-universities/","200","text/html"],
+
+        ["20201125024408","https://housedemocrats.wa.gov/blog/2013/05/10/governor-approves-student-advisory-committees-at-universities-2/","200","text/html"],
+
+        ["20261119135029","https://housedemocrats.wa.gov/blog/2013/05/10/governor-approves-student-advisory-committees-at-universities/img_0665/","200","text/html"],
+
+        ["20261117081639","https://housedemocrats.wa.gov/blog/2013/08/07/tharinger-appointed-to-committee-preparing-for-age-wave/","200","text/html"],
+
+        ["20261119134543","https://housedemocrats.wa.gov/blog/2013/08/07/tharinger-appointed-to-committee-preparing-for-age-wave/file000868689848/","200","text/html"],
+
+        ["20261117081311","https://housedemocrats.wa.gov/blog/2013/08/08/rep-habib-to-serve-on-energy-committee/","200","text/html"],
+
+        ["20261119120312","https://housedemocrats.wa.gov/blog/2013/08/08/rep-habib-to-serve-on-energy-committee/windturbines2/","200","text/html"],
+
+        ["20261117081413","https://housedemocrats.wa.gov/blog/2013/08/13/tharinger-jinkins-ride-age-wave-to-new-committee-assignment/","200","text/html"],
+
+        ["20261119122735","https://housedemocrats.wa.gov/blog/2013/08/13/tharinger-jinkins-ride-age-wave-to-new-committee-assignment/golf_putt/","200","text/html"],
+
+        ["20261117081145","https://housedemocrats.wa.gov/blog/2013/09/30/statement-from-rep-tharinger-on-co-chairmanship-of-age-wave-committee/","200","text/html"],
+
+        ["20201125031730","https://housedemocrats.wa.gov/blog/2013/12/17/2014-hdc-committee-changes/","200","text/html"],
+
+        ["20201125023956","https://housedemocrats.wa.gov/blog/2013/12/17/rep-riccelli-appointed-vice-chair-of-house-healthcare-and-wellness-committee/","200","text/html"],
+
+        ["20261117081615","https://housedemocrats.wa.gov/blog/2014/01/02/rep-appleton-to-chair-house-community-development-housing-tribal-affairs-committee/","200","text/html"],
+
+        ["20261117081546","https://housedemocrats.wa.gov/blog/2014/01/03/fitzgibbon-to-chair-house-environment-committee/","200","text/html"],
+
+        ["20261117081914","https://housedemocrats.wa.gov/blog/2014/01/06/jinkins-named-chair-of-house-judiciary-committee/","200","text/html"],
+
+        ["20261117081757","https://housedemocrats.wa.gov/blog/2014/01/20/focus-on-trade-workshops-begin-in-house-transportation-committee/","200","text/html"],
+
+        ["20190421160629","https://housedemocrats.wa.gov/blog/2014/01/27/newly-appointed-21st-legislative-district-representative-gets-committee-assignments/","200","text/html"],
+
+        ["20250216215840","https://housedemocrats.wa.gov/blog/2014/01/27/senn-named-vice-chair-of-environment-committee/","200","text/html"],
+
+        ["20230428233633","https://housedemocrats.wa.gov/blog/2014/01/29/meet-the-new-legislator-mia-gregerson/house-local-government-committee-holds-a-public-hearing-january-15-2014-2/","200","text/html"],
+
+        ["20261117073931","https://housedemocrats.wa.gov/blog/2014/02/06/house-committee-approves-environmental-protection-bills/","200","text/html"],
+
+        ["20190919191242","https://housedemocrats.wa.gov/blog/2014/02/10/rep-gregersons-legislative-update/house-higher-education-committee-hearing-2/","200","text/html"],
+
+        ["20210917171759","https://housedemocrats.wa.gov/blog/2014/02/27/just-now-capital-budget-committee-unanimously-passes-school-construction-plan/","200","text/html"],
+
+        ["20261117073539","https://housedemocrats.wa.gov/blog/2014/03/25/rep-jinkins-appointed-to-civil-legal-aid-oversight-committee/","200","text/html"],
+
+        ["20190421163436","https://housedemocrats.wa.gov/blog/2014/06/12/today-committees-discuss-spiral-of-unpaid-legal-fees/","200","text/html"],
+
+        ["20190531081932","https://housedemocrats.wa.gov/blog/2014/12/10/house-committees-chairs-finalized/","200","text/html"],
+
+        ["20190531081343","https://housedemocrats.wa.gov/blog/2014/12/11/rep-hunter-reelected-to-chair-house-appropriations-committee/","200","text/html"],
+
+        ["20191119033725","https://housedemocrats.wa.gov/blog/2014/12/11/rep-marcus-riccelli-named-vice-chair-to-health-care-wellness-committee/","200","text/html"],
+
+        ["20241106024034","https://housedemocrats.wa.gov/blog/2014/12/11/rep-marcus-riccelli-named-vice-chair-to-health-care-wellness-committee/gtm.js","404","text/html"],
+
+        ["20190531081439","https://housedemocrats.wa.gov/blog/2014/12/11/rep-morris-reelected-to-chair-technology-economic-development-committee/","200","text/html"],
+
+        ["20190531081826","https://housedemocrats.wa.gov/blog/2014/12/11/reykdal-to-serve-as-vice-chair-of-house-education-committee/","200","text/html"],
+
+        ["20190421161704","https://housedemocrats.wa.gov/blog/2014/12/12/rep-tharinger-named-vice-chair-of-finance-committee/","200","text/html"],
+
+        ["20261117074156","https://housedemocrats.wa.gov/blog/2014/12/12/rep-tharinger-named-vice-chair-of-finance-committee-2/","200","text/html"],
+
+        ["20261117074445","https://housedemocrats.wa.gov/blog/2014/12/12/rep-tharinger-named-vice-chair-of-finance-committee-3/","200","text/html"],
+
+        ["20190531081754","https://housedemocrats.wa.gov/blog/2014/12/14/rep-goodman-reappointed-as-public-safety-committee-chair/","200","text/html"],
+
+        ["20190531075815","https://housedemocrats.wa.gov/blog/2014/12/14/rep-jinkins-reappointed-as-chair-of-house-judiciary-committee/","200","text/html"],
+
+        ["20190531075639","https://housedemocrats.wa.gov/blog/2014/12/14/rep-kagi-to-chair-early-learning-human-services-committee/","200","text/html"],
+
+        ["20190531080556","https://housedemocrats.wa.gov/blog/2014/12/16/wylie-to-vice-chair-commerce-gaming-committee-and-serve-on-finance-and-technology-economic-development/","200","text/html"],
+
+        ["20190531075851","https://housedemocrats.wa.gov/blog/2014/12/17/rep-appleton-retains-chairmanship-of-house-community-development-housing-tribal-affairs-committee/","200","text/html"],
+
+        ["20190531102739","https://housedemocrats.wa.gov/blog/2015/01/08/rep-senn-elected-to-important-house-appropriations-committee/","200","text/html"],
+
+        ["20190531101315","https://housedemocrats.wa.gov/blog/2015/01/13/rep-derek-stanford-elected-to-chair-bipartisan-legislative-accountability-committee/","200","text/html"],
+
+        ["20190421161908","https://housedemocrats.wa.gov/blog/2015/01/23/house-appropriations-committee-to-hear-first-supplemental-operating-budget/","200","text/html"],
+
+        ["20190421161934","https://housedemocrats.wa.gov/blog/2015/01/29/joint-committee-for-drought-preparedness-can-only-meet-after-drought-begins/","200","text/html"],
+
+        ["20190421162015","https://housedemocrats.wa.gov/blog/2015/02/03/pettigrew-bill-to-save-african-elephants-moves-out-of-committee/","200","text/html"],
+
+        ["20201203164251","https://housedemocrats.wa.gov/blog/2015/02/11/rep-kagis-year-act-moves-out-of-committee/","200","text/html"],
+
+        ["20190421162121","https://housedemocrats.wa.gov/blog/2015/02/13/house-appropriations-chair-ross-hunter-on-supplemental-budget-passage/","200","text/html"],
+
+        ["20190421162752","https://housedemocrats.wa.gov/blog/2015/02/17/proposal-to-raise-smoking-age-passes-house-health-care-committee-with-bipartisan-vote/","200","text/html"],
+
+        ["20190421162213","https://housedemocrats.wa.gov/blog/2015/02/19/judiciary-committee-chair-rep-jinkins-advances-bills-to-repair-mental-health-system/","200","text/html"],
+
+        ["20201204085625","https://housedemocrats.wa.gov/blog/2015/02/19/rep-jessyn-farrells-statement-on-house-appropriations-committee-approval-of-minimum-wage-bill/","200","text/html"],
+
+        ["20201205031052","https://housedemocrats.wa.gov/blog/2015/07/30/goodman-appointed-to-leadership-post-on-national-conference-of-state-legislatures-committee/","200","text/html"],
+
+        ["20190918092534","https://housedemocrats.wa.gov/blog/2015/09/21/dunshee-chosen-to-serve-as-house-budget-chair/","200","text/html"],
+
+        ["20201019205846","https://housedemocrats.wa.gov/blog/2015/10/14/chairs-announced-for-two-state-house-committees/","200","text/html"],
+
+        ["20201019215342","https://housedemocrats.wa.gov/blog/2015/10/14/kristine-lytton-to-chair-state-house-finance-committee/","200","text/html"],
+
+        ["20261117074424","https://housedemocrats.wa.gov/blog/2015/10/14/kristine-lytton-to-chair-state-house-finance-committee-2/","200","text/html"],
+
+        ["20261117074325","https://housedemocrats.wa.gov/blog/2015/10/14/kristine-lytton-to-chair-state-house-finance-committee-3/","200","text/html"],
+
+        ["20250805221752","https://housedemocrats.wa.gov/blog/2015/10/14/kristine-lytton-to-chair-state-house-finance-committee/gtm.js","404","text/html"],
+
+        ["20261117074113","https://housedemocrats.wa.gov/blog/2015/11/20/kitsap-rep-sherry-appleton-to-chair-house-local-government-committee/","200","text/html"],
+
+        ["20210515233034","https://housedemocrats.wa.gov/blog/2015/11/20/rep-ryu-elected-chair-of-community-development-housing-and-tribal-affairs/","200","text/html"],
+
+        ["20191119033059","https://housedemocrats.wa.gov/blog/2015/11/23/rep-steve-bergquist-elected-to-house-rules-committee-for-2016-2/","200","text/html"],
+
+        ["20250126125514","https://housedemocrats.wa.gov/blog/2015/11/23/rep-steve-bergquist-elected-to-house-rules-committee-for-2016-2/gtm.js","404","text/html"],
+
+        ["20210423050119","https://housedemocrats.wa.gov/blog/2016/01/13/house-judiciary-committee-scheduled-to-hear-rep-laurie-jinkins-gun-safety-bill/","200","text/html"],
+
+        ["20260116144702","https://housedemocrats.wa.gov/blog/2016/01/13/house-judiciary-committee-scheduled-to-hear-rep-laurie-jinkins-gun-safety-bill/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20201125024311","https://housedemocrats.wa.gov/blog/2016/01/20/spokane-rep-marcus-riccelli-appointed-chair-of-accountability-committee/","200","text/html"],
+
+        ["20190818213917","https://housedemocrats.wa.gov/blog/2016/01/22/judiciary-committee-looks-to-improve-suicide-awareness-and-prevention/","200","text/html"],
+
+        ["20211204174325","https://housedemocrats.wa.gov/blog/2016/01/27/release-rep-morris-solar-energy-legislation-passes-committee/","200","text/html"],
+
+        ["20201125024411","https://housedemocrats.wa.gov/blog/2016/01/28/expanding-county-commission-gets-unanimous-vote-in-committee/","200","text/html"],
+
+        ["20201125031943","https://housedemocrats.wa.gov/blog/2016/02/02/budget-committee-hears-from-13-year-old-girl-passes-able-act-29-3/","200","text/html"],
+
+        ["20260120230931","https://housedemocrats.wa.gov/blog/2016/02/02/house-finance-chair-lytton-looks-to-simplify-business-taxes-and-licensing/","200","text/html"],
+
+        ["20220528163022","https://housedemocrats.wa.gov/blog/2016/02/02/washington-promise-to-be-heard-in-house-higher-education-committee/","200","text/html"],
+
+        ["20210926055026","https://housedemocrats.wa.gov/blog/2016/02/03/free-community-college-proposal-gets-public-testimony-in-house-higher-education-committee-will-open-the-door-to-opportunity-for-washington-families/","200","text/html"],
+
+        ["20201125025138","https://housedemocrats.wa.gov/blog/2016/05/04/rep-timm-ormsby-of-spokane-to-chair-house-budget-panel/","200","text/html"],
+
+        ["20201204121348","https://housedemocrats.wa.gov/blog/2016/06/27/senn-elected-chair-of-childrens-mental-health-work-group/","200","text/html"],
+
+        ["20210228070957","https://housedemocrats.wa.gov/blog/2016/06/28/lovick-appointed-to-education-and-budget-committees/","200","text/html"],
+
+        ["20250315202937","https://housedemocrats.wa.gov/blog/2016/06/28/lovick-appointed-to-education-and-budget-committees/gtm.js","404","text/html"],
+
+        ["20220808232202","https://housedemocrats.wa.gov/blog/2016/06/29/goodman-elected-co-chair-of-task-force-reviewing-use-of-deadly-force-by-police/","200","text/html"],
+
+        ["20201019221540","https://housedemocrats.wa.gov/blog/2016/12/09/house-democrats-finalize-2017-committee-assignments/","200","text/html"],
+
+        ["20211020000116","https://housedemocrats.wa.gov/blog/2016/12/12/appleton-to-repeat-as-chair-of-house-local-government-committee/","200","text/html"],
+
+        ["20210228074506","https://housedemocrats.wa.gov/blog/2016/12/13/wylie-to-serve-as-vice-chair-of-transportation-committee/","200","text/html"],
+
+        ["20210423043814","https://housedemocrats.wa.gov/blog/2016/12/15/hansen-to-lead-house-higher-education-committee/","200","text/html"],
+
+        ["20201204121620","https://housedemocrats.wa.gov/blog/2016/12/19/peterson-picked-as-vice-chair-of-environment-and-capital-budget-committees/","200","text/html"],
+
+        ["20210926043443","https://housedemocrats.wa.gov/blog/2016/12/20/goodman-reappointed-chair-of-house-public-safety-committee/","200","text/html"],
+
+        ["20201026222642","https://housedemocrats.wa.gov/blog/2017/01/16/bipartisan-committee-sends-mental-health-recommendations-to-governor-inslee/","200","text/html"],
+
+        ["20261117074518","https://housedemocrats.wa.gov/blog/2017/01/16/ortiz-self-is-vice-chairwoman-of-house-democratic-caucus/","200","text/html"],
+
+        ["20210423174300","https://housedemocrats.wa.gov/blog/2017/01/19/labor-committee-hears-paid-family-and-medical-leave-bill/","200","text/html"],
+
+        ["20260124151848","https://housedemocrats.wa.gov/blog/2017/01/26/ortiz-self-update-caucus-vice-chair-levy-cliff-fair-chance-act/","200","text/html"],
+
+        ["20201125032508","https://housedemocrats.wa.gov/blog/2017/01/30/labor-committee-approves-equal-pay-salary-history-and-fair-chance-measures/","200","text/html"],
+
+        ["20261117074923","https://housedemocrats.wa.gov/blog/2017/01/30/labor-committee-approves-equal-pay-salary-history-and-fair-chance-measures-2/","200","text/html"],
+
+        ["20261117074837","https://housedemocrats.wa.gov/blog/2017/01/30/labor-committee-approves-equal-pay-salary-history-and-fair-chance-measures-3/","200","text/html"],
+
+        ["20221003081334","https://housedemocrats.wa.gov/blog/2017/01/30/labor-committee-approves-equal-pay-salary-history-and-fair-chance-measures-4/","200","text/html"],
+
+        ["20201030125426","https://housedemocrats.wa.gov/blog/2017/02/07/media-advisory-committee-hearing-for-the-washington-state-voting-rights-act/","200","text/html"],
+
+        ["20240610052749","https://housedemocrats.wa.gov/blog/2017/02/07/media-advisory-committee-hearing-for-the-washington-state-voting-rights-act/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20201204110221","https://housedemocrats.wa.gov/blog/2017/02/15/distracted-driving-bill-clears-committee-ahead-of-policy-cutoff-deadline/","200","text/html"],
+
+        ["20260910234431","https://housedemocrats.wa.gov/blog/2017/02/15/distracted-driving-bill-clears-committee-ahead-of-policy-cutoff-deadline/gtm.js","404","text/html"],
+
+        ["20201204121437","https://housedemocrats.wa.gov/blog/2017/02/15/pellicciottis-bill-to-shine-light-on-special-interest-dark-money-passes-committee/","200","text/html"],
+
+        ["20201204121626","https://housedemocrats.wa.gov/blog/2017/02/16/house-public-safety-committee-chair-roger-goodmans-statement-re-use-of-force-bill/","200","text/html"],
+
+        ["20210618021220","https://housedemocrats.wa.gov/blog/2017/02/22/duckys-bill-set-to-die-in-committee-if-no-action-by-friday/","200","text/html"],
+
+        ["20261117074915","https://housedemocrats.wa.gov/blog/2017/02/27/student-loan-reforms-pass-house-budget-committee/","200","text/html"],
+
+        ["20201204103037","https://housedemocrats.wa.gov/blog/2017/02/27/student-loan-reforms-pass-house-budget-committee-2/","200","text/html"],
+
+        ["20201125024656","https://housedemocrats.wa.gov/blog/2017/03/21/house-appropriations-chair-timm-ormsby-comments-on-senate-republican-budget-proposal/","200","text/html"],
+
+        ["20201202004340","https://housedemocrats.wa.gov/blog/2017/04/04/investigatewest-article-house-committee-votes-on-extending-tug-escorts-to-oil-barges/","200","text/html"],
+
+        ["20221204004419","https://housedemocrats.wa.gov/blog/2017/06/01/statement-by-rep-joe-fitzgibbon-d-burien-chairman-of-the-house-environment-committee-on-president-trumps-decision-to-withdraw-the-united-states-from-the-paris-climate-agreement/","200","text/html"],
+
+        ["20190509175415","https://housedemocrats.wa.gov/blog/2017/06/02/statement-by-rep-drew-hansen-d-bainbridge-island-chairman-of-the-house-higher-education-committee-on-proposal-to-end-public-funding-of-the-evergreen-state-college/","200","text/html"],
+
+        ["20240319032605","https://housedemocrats.wa.gov/blog/2017/06/02/statement-by-rep-drew-hansen-d-bainbridge-island-chairman-of-the-house-higher-education-committee-on-proposal-to-end-public-funding-of-the-evergreen-state-college/gtm.js","404","text/html"],
+
+        ["20211020011922","https://housedemocrats.wa.gov/blog/2017/06/21/newest-house-member-receives-committee-assignments/","200","text/html"],
+
+        ["20201019205104","https://housedemocrats.wa.gov/blog/2017/07/18/federal-way-legislator-kristine-reeves-appointed-to-veterans-committee/","200","text/html"],
+
+        ["20201125024138","https://housedemocrats.wa.gov/blog/2017/08/16/rep-orwall-to-co-chair-national-military-and-veterans-task-force/","200","text/html"],
+
+        ["20211127213320","https://housedemocrats.wa.gov/blog/2017/09/15/statement-by-rep-joe-fitzgibbon-d-burien-chairman-of-the-house-environment-committee-on-settlement-of-pse-rate-case/","200","text/html"],
+
+        ["20190918180112","https://housedemocrats.wa.gov/blog/2017/11/20/rep-orwalls-11-20-17-update-committee-days-wahealthplanfinder-preventing-mass-shootings-education-funding-podcast-on-veterans-atlantic-salmon/","200","text/html"],
+
+        ["20250515161008","https://housedemocrats.wa.gov/blog/2017/11/20/rep-orwalls-11-20-17-update-committee-days-wahealthplanfinder-preventing-mass-shootings-education-funding-podcast-on-veterans-atlantic-salmon/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20190919025741","https://housedemocrats.wa.gov/blog/2018/01/04/statement-from-house-commerce-gaming-chair-david-sawyer-d-tacoma-on-usdojs-decision-to-rescind-policy-allowing-washington-state-to-implement-legalized-and-regulated-marijuana-market/","200","text/html"],
+
+        ["20260120004655","https://housedemocrats.wa.gov/blog/2018/01/04/statement-from-house-commerce-gaming-chair-david-sawyer-d-tacoma-on-usdojs-decision-to-rescind-policy-allowing-washington-state-to-implement-legalized-and-regulated-marijuana-market/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20211127205447","https://housedemocrats.wa.gov/blog/2018/01/09/statement-from-rep-joe-fitzgibbon-d-burien-chair-of-the-house-environment-committee-on-governor-inslees-carbon-tax-proposal/","200","text/html"],
+
+        ["20221129181346","https://housedemocrats.wa.gov/blog/2018/02/01/proposed-change-to-spokane-county-commissioner-elections-receives-unanimous-committee-support/","200","text/html"],
+
+        ["20200810073726","https://housedemocrats.wa.gov/blog/2018/02/06/house-ted-committee-moves-key-bills-through-legislature/","200","text/html"],
+
+        ["20201125025752","https://housedemocrats.wa.gov/blog/2018/03/08/kagi-a-champion-for-children-and-families-chair-of-early-learning-and-human-services-will-not-seek-re-election-in-2018/","200","text/html"],
+
+        ["20240920160228","https://housedemocrats.wa.gov/blog/2018/03/08/kagi-a-champion-for-children-and-families-chair-of-early-learning-and-human-services-will-not-seek-re-election-in-2018/gtm.js","404","text/html"],
+
+        ["20210926062141","https://housedemocrats.wa.gov/blog/2018/05/13/update-on-airplane-noise-equal-pay-and-the-page-sponsorship-committee/","200","text/html"],
+
+        ["20210926040324","https://housedemocrats.wa.gov/blog/2018/12/12/rep-sherry-appleton-to-chair-council-of-state-governments-new-public-safety-committee/","200","text/html"],
+
+        ["20250430215908","https://housedemocrats.wa.gov/blog/2018/12/12/rep-sherry-appleton-to-chair-council-of-state-governments-new-public-safety-committee/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20190104072840","https://housedemocrats.wa.gov/blog/2018/12/13/house-democratic-caucus-announces-committees-and-d-member-assignments/","200","text/html"],
+
+        ["20250829133931","https://housedemocrats.wa.gov/blog/2018/12/13/house-democratic-caucus-announces-committees-and-d-member-assignments/gtm.js","404","text/html"],
+
+        ["20190918182913","https://housedemocrats.wa.gov/blog/2018/12/13/rep-fey-new-chair-of-transportation-says-solutions-will-require-creativity-and-cooperation/","200","text/html"],
+
+        ["20250829134104","https://housedemocrats.wa.gov/blog/2018/12/13/rep-fey-new-chair-of-transportation-says-solutions-will-require-creativity-and-cooperation/gtm.js","404","text/html"],
+
+        ["20190716081734","https://housedemocrats.wa.gov/blog/2018/12/13/rep-fey-new-chair-of-transportation-says-solutions-will-require-creativity-and-cooperation/rural-summit-elected-officials/","200","text/html"],
+
+        ["20250508221044","https://housedemocrats.wa.gov/blog/2018/12/13/rep-fey-new-chair-of-transportation-says-solutions-will-require-creativity-and-cooperation/rural-summit-elected-officials/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20190412221002","https://housedemocrats.wa.gov/blog/2018/12/13/rep-hansen-to-chair-newly-renamed-college-workforce-development-committee/","200","text/html"],
+
+        ["20190412221420","https://housedemocrats.wa.gov/blog/2018/12/13/rep-mia-gregerson-selected-as-chair-of-the-state-government-and-tribal-relations-committee/","200","text/html"],
+
+        ["20190825184325","https://housedemocrats.wa.gov/blog/2018/12/17/rep-tana-senn-elected-as-chair-of-the-human-services-and-early-learning-committee/","200","text/html"],
+
+        ["20190918180008","https://housedemocrats.wa.gov/blog/2019/01/02/rep-gael-tarleton-brings-her-collaborative-problem-solving-skills-to-table-as-new-finance-chair/","200","text/html"],
+
+        ["20230813054809","https://housedemocrats.wa.gov/blog/2019/01/02/rep-gael-tarleton-brings-her-collaborative-problem-solving-skills-to-table-as-new-finance-chair/gtm.js","404","text/html"],
+
+        ["20201130212531","https://housedemocrats.wa.gov/blog/2019/01/17/ortiz-self-reelected-as-majority-caucus-vice-chair/","200","text/html"],
+
+        ["20190716082400","https://housedemocrats.wa.gov/blog/2019/01/17/rep-kristine-reeves-elected-deputy-majority-whip-vice-chair-on-two-committees/","200","text/html"],
+
+        ["20190818212220","https://housedemocrats.wa.gov/blog/2019/01/18/rep-mari-leavitt-appointed-vice-chair-of-college-workforce-development/","200","text/html"],
+
+        ["20210228075017","https://housedemocrats.wa.gov/blog/2019/01/18/whatcoms-new-rep-shewmake-named-vice-chair-of-key-house-committee-in-olympia/","200","text/html"],
+
+        ["20250516160309","https://housedemocrats.wa.gov/blog/2019/01/18/whatcoms-new-rep-shewmake-named-vice-chair-of-key-house-committee-in-olympia/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20190919022512","https://housedemocrats.wa.gov/blog/2019/02/22/kilduff-bill-to-protect-public-from-sexually-violent-predators-passes-committee/","200","text/html"],
+
+        ["20190825180551","https://housedemocrats.wa.gov/blog/2019/05/23/lekanoff-appointed-co-chair-on-water-supply-task-force/","200","text/html"],
+
+        ["20261118163847","https://housedemocrats.wa.gov/blog/2019/07/30/photo-gallery-rep-laurie-jinkins/house-of-appropriations-committee-february-6-2018/","200","text/html"],
+
+        ["20261118160313","https://housedemocrats.wa.gov/blog/2019/07/30/photo-gallery-rep-laurie-jinkins/house-technology-economic-development-committee-feb-1-2017-2/","200","text/html"],
+
+        ["20261119061345","https://housedemocrats.wa.gov/blog/2019/07/30/photo-gallery-rep-laurie-jinkins/the-house-civil-rights-judiciary-committee-convenes-on-february-22nd-2019/","200","text/html"],
+
+        ["20191021101344","https://housedemocrats.wa.gov/blog/2019/09/12/changes-to-committee-assignments/","200","text/html"],
+
+        ["20191021103754","https://housedemocrats.wa.gov/blog/2019/09/12/kilduff-to-chair-house-civil-rights-judiciary-committee/","200","text/html"],
+
+        ["20191221032631","https://housedemocrats.wa.gov/blog/2019/12/19/statement-by-house-transportation-chair-jake-fey-on-the-governors-transportation-budget-proposal/","200","text/html"],
+
+        ["20201001160123","https://housedemocrats.wa.gov/blog/2020/01/14/rep-shelley-kloba-to-serve-as-vice-chair-of-the-house-commerce-and-gaming-committee/","200","text/html"],
+
+        ["20200810091324","https://housedemocrats.wa.gov/blog/2020/01/21/house-committee-votes-for-pellicciotti-bill-to-close-lobbyist-revolving-door/","200","text/html"],
+
+        ["20200925011915","https://housedemocrats.wa.gov/blog/2020/04/10/chair-of-house-public-safety-committee-and-office-of-the-corrections-ombuds-visit-monroe-correctional-complex-on-fact-finding-mission-after-recent-disturbance/","200","text/html"],
+
+        ["20261117080021","https://housedemocrats.wa.gov/blog/2020/06/17/statement-from-house-appropriations-chair-rep-timm-ormsby-regarding-the-june-17-revenue-forecast/","200","text/html"],
+
+        ["20200925011406","https://housedemocrats.wa.gov/blog/2020/06/17/statement-from-house-appropriations-chair-rep-timm-ormsby-regarding-the-june-17-revenue-forecast-2/","200","text/html"],
+
+        ["20201107173138","https://housedemocrats.wa.gov/blog/2020/11/06/parkland-rep-melanie-morgan-elected-co-chair-to-cannabis-social-equity-task-force/","200","text/html"],
+
+        ["20201204114621","https://housedemocrats.wa.gov/blog/2020/11/14/ortiz-self-elected-new-house-democratic-caucus-chair/","200","text/html"],
+
+        ["20201120233108","https://housedemocrats.wa.gov/blog/2020/11/20/statement-from-house-appropriations-chair-rep-timm-ormsby-on-community-and-small-business-economic-supports-announced-by-governor-jay-inslee/","200","text/html"],
+
+        ["20230530072115","https://housedemocrats.wa.gov/blog/2020/11/24/media-advisory-policing-policy-leadership-team-joins-house-public-safety-committee-for-legislative-preview-of-police-reforms/","200","text/html"],
+
+        ["20240811174707","https://housedemocrats.wa.gov/blog/2020/11/24/media-advisory-policing-policy-leadership-team-joins-house-public-safety-committee-for-legislative-preview-of-police-reforms/gtm.js","404","text/html"],
+
+        ["20211128085224","https://housedemocrats.wa.gov/blog/2020/12/10/legislative-news-recently-elected-majority-caucus-chair-takes-on-labor-issues/","200","text/html"],
+
+        ["20211208224554","https://housedemocrats.wa.gov/blog/2020/12/11/legislative-news-ramos-to-vice-chair-transportation-and-serve-on-public-safety-in-2021/","200","text/html"],
+
+        ["20250417215747","https://housedemocrats.wa.gov/blog/2020/12/11/ryu-named-chair-of-new-community-and-economic-development-committee/","200","text/html"],
+
+        ["20261117080337","https://housedemocrats.wa.gov/blog/2020/12/14/legislative-news-slatter-to-chair-college-and-workforce-development-in-2021/","200","text/html"],
+
+        ["20210117070605","https://housedemocrats.wa.gov/blog/2020/12/15/gregerson-to-vice-chair-house-appropriations-committee/","200","text/html"],
+
+        ["20201218053102","https://housedemocrats.wa.gov/blog/2020/12/17/house-budget-chair-rep-timm-ormsbys-statement-regarding-gov-inslees-operating-budget-and-covid-19-relief-proposals/","200","text/html"],
+
+        ["20210117061723","https://housedemocrats.wa.gov/blog/2020/12/21/rep-melanie-morgan-elected-chair-of-house-members-of-color-caucus-re-elected-deputy-majority-floor-leader/","200","text/html"],
+
+        ["20210117072552","https://housedemocrats.wa.gov/blog/2021/01/13/taylor-elected-to-chair-black-members-caucus/","200","text/html"],
+
+        ["20210118235815","https://housedemocrats.wa.gov/blog/2021/01/18/statement-from-rep-jamila-taylor-chair-of-the-black-members-caucus-on-dr-martin-luther-king-jr-day/","200","text/html"],
+
+        ["20210228070253","https://housedemocrats.wa.gov/blog/2021/02/08/healthy-homes-and-clean-buildings-act-passes-out-of-house-environment-energy-committee/","200","text/html"],
+
+        ["20210801001832","https://housedemocrats.wa.gov/blog/2021/07/01/statement-from-the-house-democratic-members-of-color-caucus-chair-rep-melanie-morgan-on-rep-jim-walshs-recent-comments-and-actions-regarding-the-holocaust/","200","text/html"],
+
+        ["20211127121620","https://housedemocrats.wa.gov/blog/2021/11/16/media-advisory-house-public-safety-committee-to-hold-work-session-on-drug-policy-reform/","200","text/html"],
+
+        ["20211216225823","https://housedemocrats.wa.gov/blog/2021/12/16/house-budget-chair-rep-timm-ormsbys-statement-regarding-gov-inslees-operating-budget-proposal/","200","text/html"],
+
+        ["20261117080249","https://housedemocrats.wa.gov/blog/2022/02/08/senate-and-house-transportation-chairs-introduce-16-year-move-ahead-washington-funding-proposal/","200","text/html"],
+
+        ["20260606172529","https://housedemocrats.wa.gov/blog/2022/12/13/berry-named-chair-of-wa-house-labor-workplace-standards-committee/","200","text/html"],
+
+        ["20250429143750","https://housedemocrats.wa.gov/blog/2022/12/13/legislative-news-ramos-to-chair-house-state-government-and-tribal-relations-committee/","200","text/html"],
+
+        ["20221223021730","https://housedemocrats.wa.gov/blog/2022/12/14/berg-named-chair-of-finance-committee/","200","text/html"],
+
+        ["20250418112106","https://housedemocrats.wa.gov/blog/2022/12/14/duerr-elected-chair-of-local-government-committee/","200","text/html"],
+
+        ["20261117075334","https://housedemocrats.wa.gov/blog/2022/12/14/house-budget-chair-rep-timm-ormsbys-statement-on-governor-inslees-operating-budget-proposal/","200","text/html"],
+
+        ["20250508133419","https://housedemocrats.wa.gov/blog/2022/12/16/legislative-news-walen-named-chair-of-house-consumer-protection-business-committee/","200","text/html"],
+
+        ["20230101154310","https://housedemocrats.wa.gov/blog/2022/12/21/kloba-wylie-named-co-chairs-of-house-regulated-substances-gaming-committee/","200","text/html"],
+
+        ["20260423033045","https://housedemocrats.wa.gov/blog/2023/01/12/rep-taylor-elected-majority-caucus-vice-chair/","200","text/html"],
+
+        ["20230131040923","https://housedemocrats.wa.gov/blog/2023/01/19/bill-to-pay-incarcerated-workers-minimum-wage-passes-house-community-safety-justice-reentry-committee/","200","text/html"],
+
+        ["20230131031618","https://housedemocrats.wa.gov/blog/2023/01/19/rep-mia-gregerson-elected-chair-of-house-members-of-color/","200","text/html"],
+
+        ["20230131044642","https://housedemocrats.wa.gov/blog/2023/01/21/bill-expanding-access-to-unemployment-benefits-for-workers-passes-house-labor-workplace-standards-committee/","200","text/html"],
+
+        ["20230131043138","https://housedemocrats.wa.gov/blog/2023/01/24/bill-limiting-the-use-of-solitary-confinement-passes-house-community-safety-justice-reentry-committee/","200","text/html"],
+
+        ["20230321150554","https://housedemocrats.wa.gov/blog/2023/01/25/bill-concerning-the-usage-of-master-and-servant-terms-in-employment-law-passes-house-labor-workplace-standards-committee/","200","text/html"],
+
+        ["20260206175735","https://housedemocrats.wa.gov/blog/2023/01/25/bill-concerning-the-usage-of-master-and-servant-terms-in-employment-law-passes-house-labor-workplace-standards-committee/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20240523120416","https://housedemocrats.wa.gov/blog/2023/01/30/media-advisory-bill-to-limit-traffic-stops-for-non-moving-violations-to-be-heard-in-house-community-safety-justice-reentry-committee-today/","200","text/html"],
+
+        ["20230321144051","https://housedemocrats.wa.gov/blog/2023/01/30/washington-state-legislative-black-caucus-chair-releases-statement-on-the-death-of-tyre-nichols/","200","text/html"],
+
+        ["20230321131433","https://housedemocrats.wa.gov/blog/2023/01/31/bill-creating-the-washington-climate-corps-network-passes-house-postsecondary-education-workforce-committee/","200","text/html"],
+
+        ["20250418081859","https://housedemocrats.wa.gov/blog/2023/01/31/legislation-on-illegal-robocalls-passes-house-consumer-protection-business-committee/","200","text/html"],
+
+        ["20250403040311","https://housedemocrats.wa.gov/blog/2023/02/05/media-advisory-bill-to-set-accountability-measures-in-the-operation-of-private-detention-facilities-to-be-heard-in-house-community-safety-justice-reentry-committee-this-tuesday/","200","text/html"],
+
+        ["20230228072348","https://housedemocrats.wa.gov/blog/2023/02/17/legislation-creating-a-private-right-of-action-for-unlawful-harm-from-police-passes-house-civil-rights-judiciary-committee/","200","text/html"],
+
+        ["20250403022435","https://housedemocrats.wa.gov/blog/2023/02/17/legislation-creating-a-private-right-of-action-for-unlawful-harm-from-police-passes-house-civil-rights-judiciary-committee/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20250508143625","https://housedemocrats.wa.gov/blog/2023/02/17/timmons-graduate-student-loan-bill-passes-out-of-committee/","200","text/html"],
+
+        ["20240523131810","https://housedemocrats.wa.gov/blog/2023/02/17/traffic-safety-for-all-act-passes-house-community-safety-justice-reentry-committee/","200","text/html"],
+
+        ["20240616101844","https://housedemocrats.wa.gov/blog/2023/02/20/legislative-news-riparian-habitat-legislation-passes-ag-committee-now-includes-200-million-in-requested-funding/","200","text/html"],
+
+        ["20250615061834","https://housedemocrats.wa.gov/blog/2023/02/24/farivars-bill-seeking-justice-for-child-sex-abuse-victims-passes-out-of-committee/","200","text/html"],
+
+        ["20230609014154","https://housedemocrats.wa.gov/blog/2023/03/23/senate-committee-passes-leavitt-bill-addressing-controlled-substance-equipment/","200","text/html"],
+
+        ["20240806042611","https://housedemocrats.wa.gov/blog/2023/03/23/senate-committee-passes-leavitt-bill-addressing-controlled-substance-equipment/gtm.js","404","text/html"],
+
+        ["20250516171653","https://housedemocrats.wa.gov/blog/2023/03/28/house-committee-amends-senate-bill-to-create-comprehensive-system-for-drug-treatment-and-possession/","200","text/html"],
+
+        ["20250419234635","https://housedemocrats.wa.gov/blog/2023/03/28/senate-committee-passes-fosse-bill-expanding-unemployment-benefits/","200","text/html"],
+
+        ["20230701093528","https://housedemocrats.wa.gov/blog/2023/06/22/fosse-appointed-to-aerospace-workforce-council-correctional-industries-advisory-committee/","200","text/html"],
+
+        ["20230803055656","https://housedemocrats.wa.gov/blog/2023/07/11/higher-education-chairs-issue-statement-on-scotus-rulings-for-affirmative-action-loan-forgiveness/","200","text/html"],
+
+        ["20250502032805","https://housedemocrats.wa.gov/blog/2023/07/11/higher-education-chairs-issue-statement-on-scotus-rulings-for-affirmative-action-loan-forgiveness/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20231021030704","https://housedemocrats.wa.gov/blog/2023/08/14/senn-appointed-by-house-speaker-to-joint-committee-on-behavioral-health/","200","text/html"],
+
+        ["20231109163844","https://housedemocrats.wa.gov/blog/2023/11/01/fey-named-co-chair-of-national-conference-of-state-legislatures-standing-committee-on-transportation/","200","text/html"],
+
+        ["20250506123508","https://housedemocrats.wa.gov/blog/2023/11/01/fey-named-co-chair-of-national-conference-of-state-legislatures-standing-committee-on-transportation/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20231128221144","https://housedemocrats.wa.gov/blog/2023/11/13/taylor-appointed-chair-of-house-civil-rights-and-judiciary-committee/","200","text/html"],
+
+        ["20250430230624","https://housedemocrats.wa.gov/blog/2024/01/10/rep-street-elected-vice-chair-of-the-house-democratic-caucus/","200","text/html"],
+
+        ["20250420032044","https://housedemocrats.wa.gov/blog/2024/01/12/bill-increasing-access-to-public-service-loan-forgiveness-passes-committee/","200","text/html"],
+
+        ["20240413121020","https://housedemocrats.wa.gov/blog/2024/01/16/we-dont-want-wa-state-to-be-an-arms-dealer-senns-hb-2021-heard-in-committee/","200","text/html"],
+
+        ["20251222011154","https://housedemocrats.wa.gov/blog/2024/01/16/we-dont-want-wa-state-to-be-an-arms-dealer-senns-hb-2021-heard-in-committee/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20240413122123","https://housedemocrats.wa.gov/blog/2024/01/18/berg-bill-to-provide-predictable-sustainable-funding-for-affordable-housing-heard-in-house-finance-committee/","200","text/html"],
+
+        ["20240719110613","https://housedemocrats.wa.gov/blog/2024/01/18/berg-bill-to-provide-predictable-sustainable-funding-for-affordable-housing-heard-in-house-finance-committee/gtm.js","404","text/html"],
+
+        ["20250418145335","https://housedemocrats.wa.gov/blog/2024/01/18/donaghy-legislation-to-prevent-speeding-related-collisions-heard-in-committee/","200","text/html"],
+
+        ["20240616094455","https://housedemocrats.wa.gov/blog/2024/01/18/riccellis-universal-free-school-meals-bill-approved-by-education-committee/","200","text/html"],
+
+        ["20250414161225","https://housedemocrats.wa.gov/blog/2024/01/18/riccellis-universal-free-school-meals-bill-approved-by-education-committee/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20240624205357","https://housedemocrats.wa.gov/blog/2024/01/19/bronoske-bill-to-expand-access-to-anaphylaxis-meds-in-schools-passed-out-of-committee/","200","text/html"],
+
+        ["20250421080149","https://housedemocrats.wa.gov/blog/2024/01/19/committee-passes-bill-recognizing-lunar-new-year/","200","text/html"],
+
+        ["20240424000453","https://housedemocrats.wa.gov/blog/2024/01/22/simmons-judicial-discretion-act-hb-2001-to-hear-public-testimony-in-the-house-community-safety-justice-reentry-committee/","200","text/html"],
+
+        ["20240424000639","https://housedemocrats.wa.gov/blog/2024/01/22/two-simmons-bills-hear-public-testimony-in-the-house-health-care-wellness-committee/","200","text/html"],
+
+        ["20240207215311","https://housedemocrats.wa.gov/blog/2024/01/25/timmons-bill-to-provide-a-cost-of-living-increase-to-retirees-passes-out-of-committee/","200","text/html"],
+
+        ["20240417021635","https://housedemocrats.wa.gov/blog/2024/01/25/timmons-bill-to-provide-a-cost-of-living-increase-to-retirees-passes-out-of-committee/gtm.js","404","text/html"],
+
+        ["20240723214301","https://housedemocrats.wa.gov/blog/2024/01/26/legislative-news-committee-passes-legislation-empowering-h-2a-workers/","200","text/html"],
+
+        ["20240522013733","https://housedemocrats.wa.gov/blog/2024/01/29/legislative-news-committee-passes-bill-expanding-dual-language-tribal-language-education/","200","text/html"],
+
+        ["20250216220735","https://housedemocrats.wa.gov/blog/2024/02/01/bergquists-13-year-free-bill-passes-in-committee/","200","text/html"],
+
+        ["20251223100901","https://housedemocrats.wa.gov/blog/2024/02/01/bergquists-13-year-free-bill-passes-in-committee/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20240724130222","https://housedemocrats.wa.gov/blog/2024/02/06/joint-statement-from-chairs-of-members-of-color-caucuses-on-rent-stabilization/","200","text/html"],
+
+        ["20240507183144","https://housedemocrats.wa.gov/blog/2024/04/11/reeves-elected-interim-chair-of-the-legislative-black-caucus/","200","text/html"],
+
+        ["20241220012158","https://housedemocrats.wa.gov/blog/2024/12/12/rep-mena-elected-chair-of-house-state-government-tribal-relations-committee/","200","text/html"],
+
+        ["20250413074056","https://housedemocrats.wa.gov/blog/2024/12/12/rep-mena-elected-chair-of-house-state-government-tribal-relations-committee/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20250124171526","https://housedemocrats.wa.gov/blog/2024/12/17/house-budget-chair-rep-timm-ormsby-statement-on-gov-inslees-budget-proposal/","200","text/html"],
+
+        ["20250413203150","https://housedemocrats.wa.gov/blog/2024/12/17/house-budget-chair-rep-timm-ormsby-statement-on-gov-inslees-budget-proposal/&via=WAHouseDems&hashtags=waleg","404","text/html"],
+
+        ["20250124123515","https://housedemocrats.wa.gov/blog/2025/01/10/dave-paul-elected-chair-of-postsecondary-education-workforce-committee/","200","text/html"],
+
+        ["20250113203901","https://housedemocrats.wa.gov/blog/2025/01/13/representative-kristine-reeves-unanimously-elected-to-chair-house-agriculture-natural-resources-committee/","200","text/html"],
+
+        ["20250309144309","https://housedemocrats.wa.gov/blog/2025/02/06/stearns-bill-to-retroactively-remove-juvenile-points-from-adult-sentencing-passes-committee/","200","text/html"],
+
+        ["20261117075234","https://housedemocrats.wa.gov/blog/2025/02/07/committee-approves-obras-bill-enforcing-protections-for-housekeepers-security-guards-and-janitors/","200","text/html"],
+
+        ["20250305182745","https://housedemocrats.wa.gov/blog/2025/02/07/committee-passes-walen-bill-to-make-clergy-mandatory-reporters/","200","text/html"],
+
+        ["20250214063859","https://housedemocrats.wa.gov/blog/2025/02/10/thomas-bill-to-protect-home-ownership-is-heard-committee/","200","text/html"],
+
+        ["20251223001512","https://housedemocrats.wa.gov/blog/2025/02/14/klobas-peoples-privacy-act-clears-committee/","200","text/html"],
+
+        ["20261117075534","https://housedemocrats.wa.gov/blog/2025/02/18/bill-establishing-washington-guaranteed-admissions-program-passes-committee/","200","text/html"],
+
+        ["20250323014843","https://housedemocrats.wa.gov/blog/2025/02/19/bill-for-reasonable-rest-breaks-for-hospital-workers-clears-committee/","200","text/html"],
+
+        ["20250304220543","https://housedemocrats.wa.gov/blog/2025/02/21/health-care-chair-boost-transparency-with-provider-directory/","200","text/html"],
+
+        ["20260108150000","https://housedemocrats.wa.gov/blog/2025/02/28/committee-advances-andrea-smith-hudson-act-to-prevent-speeding-deaths/","200","text/html"],
+
+        ["20251206182443","https://housedemocrats.wa.gov/blog/2025/03/04/expanding-representation-on-the-correctional-industries-advisory-committee/","200","text/html"],
+
+        ["20250404064305","https://housedemocrats.wa.gov/blog/2025/04/03/chair-vice-chair-of-latino-democratic-caucus-issue-warning-condemn-ice-raids/","200","text/html"],
+
+        ["20251201090430","https://housedemocrats.wa.gov/blog/2025/11/20/chair-dave-paul-named-washington-stem-legislator-of-the-year/","200","text/html"],
+
+        ["20260110065821","https://housedemocrats.wa.gov/blog/2026/01/09/house-committee-to-hear-rep-simmons-bill-requiring-coverage-for-treatment-of-pandas-pans-pediatric-disorders/","200","text/html"],
+
+        ["20260116012340","https://housedemocrats.wa.gov/blog/2026/01/15/healthcare-wellness-committee-to-hear-chair-bronoskes-priority-bills-friday/","200","text/html"],
+
+        ["20260226012557","https://housedemocrats.wa.gov/blog/2026/02/24/finance-chair-april-berg-on-public-comment-manipulation-on-the-millionaires-tax/","200","text/html"],
+
+        ["20261117072412","https://housedemocrats.wa.gov/blog/tag/2013-house-committee-list/","200","text/html"],
+
+        ["20261117115903","https://housedemocrats.wa.gov/blog/tag/2013-house-committee-list/feed/","200","application/rss+xml"],
+
+        ["20261117072038","https://housedemocrats.wa.gov/blog/tag/ag-committee-tour/","200","text/html"],
+
+        ["20261117115241","https://housedemocrats.wa.gov/blog/tag/ag-committee-tour/feed/","200","application/rss+xml"],
+
+        ["20261117072831","https://housedemocrats.wa.gov/blog/tag/appropriations-subcommittee-on-health-and-human-services/","200","text/html"],
+
+        ["20261117120739","https://housedemocrats.wa.gov/blog/tag/appropriations-subcommittee-on-health-and-human-services/feed/","200","application/rss+xml"],
+
+        ["20261117072529","https://housedemocrats.wa.gov/blog/tag/business-committee/","200","text/html"],
+
+        ["20261117120156","https://housedemocrats.wa.gov/blog/tag/business-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072530","https://housedemocrats.wa.gov/blog/tag/business-financials-services-committee/","200","text/html"],
+
+        ["20261117120158","https://housedemocrats.wa.gov/blog/tag/business-financials-services-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072558","https://housedemocrats.wa.gov/blog/tag/caucus-chair/","200","text/html"],
+
+        ["20261117120258","https://housedemocrats.wa.gov/blog/tag/caucus-chair/feed/","200","application/rss+xml"],
+
+        ["20261117072423","https://housedemocrats.wa.gov/blog/tag/chair/","200","text/html"],
+
+        ["20261117115927","https://housedemocrats.wa.gov/blog/tag/chair/feed/","200","application/rss+xml"],
+
+        ["20261117072357","https://housedemocrats.wa.gov/blog/tag/committee/","200","text/html"],
+
+        ["20261117072749","https://housedemocrats.wa.gov/blog/tag/committee-assignments/","200","text/html"],
+
+        ["20261117120613","https://housedemocrats.wa.gov/blog/tag/committee-assignments/feed/","200","application/rss+xml"],
+
+        ["20261117115830","https://housedemocrats.wa.gov/blog/tag/committee/feed/","200","application/rss+xml"],
+
+        ["20261117072938","https://housedemocrats.wa.gov/blog/tag/committees/","200","text/html"],
+
+        ["20261117120938","https://housedemocrats.wa.gov/blog/tag/committees/feed/","200","application/rss+xml"],
+
+        ["20261117072734","https://housedemocrats.wa.gov/blog/tag/early-learning-and-human-services-committee/","200","text/html"],
+
+        ["20261117120543","https://housedemocrats.wa.gov/blog/tag/early-learning-and-human-services-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072940","https://housedemocrats.wa.gov/blog/tag/education-committee/","200","text/html"],
+
+        ["20261117120940","https://housedemocrats.wa.gov/blog/tag/education-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072803","https://housedemocrats.wa.gov/blog/tag/finance-committee/","200","text/html"],
+
+        ["20261117120640","https://housedemocrats.wa.gov/blog/tag/finance-committee/feed/","200","application/rss+xml"],
+
+        ["20261117120641","https://housedemocrats.wa.gov/blog/tag/finance-committee/page/2/","200","text/html"],
+
+        ["20261117120641","https://housedemocrats.wa.gov/blog/tag/finance-committee/page/3/","200","text/html"],
+
+        ["20261117072621","https://housedemocrats.wa.gov/blog/tag/government-operations-and-elections-committee/","200","text/html"],
+
+        ["20261117120333","https://housedemocrats.wa.gov/blog/tag/government-operations-and-elections-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072835","https://housedemocrats.wa.gov/blog/tag/hdc-committee-chairs/","200","text/html"],
+
+        ["20261117120746","https://housedemocrats.wa.gov/blog/tag/hdc-committee-chairs/feed/","200","application/rss+xml"],
+
+        ["20261117072335","https://housedemocrats.wa.gov/blog/tag/hdc-committee-list/","200","text/html"],
+
+        ["20261117115745","https://housedemocrats.wa.gov/blog/tag/hdc-committee-list/feed/","200","application/rss+xml"],
+
+        ["20261117073047","https://housedemocrats.wa.gov/blog/tag/higher-education-committee/","200","text/html"],
+
+        ["20261117121141","https://housedemocrats.wa.gov/blog/tag/higher-education-committee/feed/","200","application/rss+xml"],
+
+        ["20261117121141","https://housedemocrats.wa.gov/blog/tag/higher-education-committee/page/2/","200","text/html"],
+
+        ["20261117072201","https://housedemocrats.wa.gov/blog/tag/house-education-committee/","200","text/html"],
+
+        ["20261117115432","https://housedemocrats.wa.gov/blog/tag/house-education-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072918","https://housedemocrats.wa.gov/blog/tag/house-environment-committee/","200","text/html"],
+
+        ["20261117120907","https://housedemocrats.wa.gov/blog/tag/house-environment-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072555","https://housedemocrats.wa.gov/blog/tag/house-finace-committee/","200","text/html"],
+
+        ["20261117120252","https://housedemocrats.wa.gov/blog/tag/house-finace-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072712","https://housedemocrats.wa.gov/blog/tag/house-finance-committee/","200","text/html"],
+
+        ["20261117120507","https://housedemocrats.wa.gov/blog/tag/house-finance-committee/feed/","200","application/rss+xml"],
+
+        ["20261117120507","https://housedemocrats.wa.gov/blog/tag/house-finance-committee/page/2/","200","text/html"],
+
+        ["20261117072045","https://housedemocrats.wa.gov/blog/tag/joint-committee-on-energy-supply-and-conservation/","200","text/html"],
+
+        ["20261117115251","https://housedemocrats.wa.gov/blog/tag/joint-committee-on-energy-supply-and-conservation/feed/","200","application/rss+xml"],
+
+        ["20261117072845","https://housedemocrats.wa.gov/blog/tag/joint-legislative-committee-on-aging-and-disability/","200","text/html"],
+
+        ["20261117120808","https://housedemocrats.wa.gov/blog/tag/joint-legislative-committee-on-aging-and-disability/feed/","200","application/rss+xml"],
+
+        ["20261117072501","https://housedemocrats.wa.gov/blog/tag/joint-legislative-committee-on-water-supply/","200","text/html"],
+
+        ["20261117120056","https://housedemocrats.wa.gov/blog/tag/joint-legislative-committee-on-water-supply/feed/","200","application/rss+xml"],
+
+        ["20261117072529","https://housedemocrats.wa.gov/blog/tag/judiciary-committee/","200","text/html"],
+
+        ["20261117120156","https://housedemocrats.wa.gov/blog/tag/judiciary-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072934","https://housedemocrats.wa.gov/blog/tag/labor-and-workforce-development-committee/","200","text/html"],
+
+        ["20261117120931","https://housedemocrats.wa.gov/blog/tag/labor-and-workforce-development-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072532","https://housedemocrats.wa.gov/blog/tag/local-government-committee/","200","text/html"],
+
+        ["20261117120159","https://housedemocrats.wa.gov/blog/tag/local-government-committee/feed/","200","application/rss+xml"],
+
+        ["20261117073101","https://housedemocrats.wa.gov/blog/tag/rules-committee/","200","text/html"],
+
+        ["20261117121205","https://housedemocrats.wa.gov/blog/tag/rules-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072434","https://housedemocrats.wa.gov/blog/tag/select-committee-on-pension-policy/","200","text/html"],
+
+        ["20261117115957","https://housedemocrats.wa.gov/blog/tag/select-committee-on-pension-policy/feed/","200","application/rss+xml"],
+
+        ["20261117071914","https://housedemocrats.wa.gov/blog/tag/state-government-and-tribal-relations-committee/","200","text/html"],
+
+        ["20261117115031","https://housedemocrats.wa.gov/blog/tag/state-government-and-tribal-relations-committee/feed/","200","application/rss+xml"],
+
+        ["20261117072530","https://housedemocrats.wa.gov/blog/tag/wheelchairs/","200","text/html"],
+
+        ["20261117120157","https://housedemocrats.wa.gov/blog/tag/wheelchairs/feed/","200","application/rss+xml"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '60623'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:15:53 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.094108, exclusion.robots.policy;dur=0.079827, esindex;dur=0.009520
+      - TR;dur=0,Tw;dur=4412,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app208-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '26170'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

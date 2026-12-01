@@ -1,0 +1,82 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeExecutiveActionsByBill
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2005-06</biennium><billNumber>1112</billNumber></GetCommitteeExecutiveActionsByBill></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '319'
+      content-type:
+      - text/xml; charset=utf-8
+      host:
+      - wslwebservices.leg.wa.gov
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill"'
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeExecutiveActionsByBillResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeExecutiveActionsByBillResult><CommitteeAction><AgendaId>5330</AgendaId><HearingDate>2005-01-25T10:00:00</HearingDate><LegislationInfo><Biennium>2005-06</Biennium><BillId>HB
+        1112</BillId><BillNumber>1112</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><DisplayNumber>1112</DisplayNumber></LegislationInfo><Committee><Id>902</Id><Name>Judiciary</Name><LongName>House
+        Judiciary</LongName><Agency>House</Agency><Acronym>JUDI</Acronym><Phone /></Committee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Representatives Lantz, Chair; Flannigan, Vice Chair; Williams, Vice Chair;
+        Priest, Ranking Minority Member; Campbell, Assistant Ranking Minority Member;
+        Kirby, Serben, and Wood.</MembersSigned><Signatures><Signature><MemberId>2159</MemberId><Name>Lantz</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>8412</MemberId><Name>Flannigan</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>1611</MemberId><Name>Williams</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>8297</MemberId><Name>Priest</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>619</MemberId><Name>Campbell</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>5154</MemberId><Name>Kirby</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>10004</MemberId><Name>Serben</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>2166</MemberId><Name>Wood</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction><CommitteeAction><AgendaId>5708</AgendaId><HearingDate>2005-02-09T15:30:00</HearingDate><LegislationInfo><Biennium>2005-06</Biennium><BillId>HB
+        1112</BillId><BillNumber>1112</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><DisplayNumber>1112</DisplayNumber></LegislationInfo><Committee><Id>875</Id><Name>Appropriations</Name><LongName>House
+        Appropriations</LongName><Agency>House</Agency><Acronym>WAYS</Acronym><Phone
+        /></Committee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Representatives Sommers, Chair; Fromhold, Vice Chair; Alexander, Ranking
+        Minority Member; Anderson, Assistant Ranking Minority Member; McDonald, Assistant
+        Ranking Minority Member; Bailey, Buri, Clements, Cody, Conway, Darneille,
+        Dunshee, Grant, Haigh, Hunter, Kagi, Kenney, Kessler, Linville, McDermott,
+        McIntire, Miloscia, Pearson, Priest, Schual-Berke, Talcott, and Walsh.</MembersSigned><Signatures><Signature><MemberId>407</MemberId><Name>Sommers</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>5158</MemberId><Name>Fromhold</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>2157</MemberId><Name>Alexander</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>5160</MemberId><Name>Anderson</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>1887</MemberId><Name>McDonald</Name><Position>Assistant
+        Ranking Minority Member</Position><PositionSort>490</PositionSort></Signature><Signature><MemberId>8238</MemberId><Name>Bailey</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>4579</MemberId><Name>Buri</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1587</MemberId><Name>Clements</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1543</MemberId><Name>Cody</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>972</MemberId><Name>Conway</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>5156</MemberId><Name>Darneille</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>630</MemberId><Name>Dunshee</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>157</MemberId><Name>Grant</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3475</MemberId><Name>Haigh</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>8222</MemberId><Name>Hunter</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3487</MemberId><Name>Kagi</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>2314</MemberId><Name>Kenney</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>643</MemberId><Name>Kessler</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>646</MemberId><Name>Linville</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>5141</MemberId><Name>McDermott</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3447</MemberId><Name>McIntire</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3478</MemberId><Name>Miloscia</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>5163</MemberId><Name>Pearson</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>8297</MemberId><Name>Priest</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3484</MemberId><Name>Schual-Berke</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>658</MemberId><Name>Talcott</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1232</MemberId><Name>Walsh</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation><CommitteeRecommendation><Recommendation>DNP</Recommendation><LongRecommendation>Do
+        not pass</LongRecommendation><RecommendationType>Minority</RecommendationType><MembersSigned>Signed
+        by Representative Hinkle.</MembersSigned><Signatures><Signature><MemberId>8240</MemberId><Name>Hinkle</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction><CommitteeAction><AgendaId>6287</AgendaId><HearingDate>2005-03-29T13:30:00</HearingDate><LegislationInfo><Biennium>2005-06</Biennium><BillId>HB
+        1112</BillId><BillNumber>1112</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><DisplayNumber>1112</DisplayNumber></LegislationInfo><Committee><Id>3518</Id><Name>Judiciary</Name><LongName>Senate
+        Judiciary</LongName><Agency>Senate</Agency><Acronym>JUD</Acronym><Phone /></Committee><ReferredToCommittee><Id>209</Id><Name>Rules</Name><LongName>Senate
+        Rules</LongName><Agency>Senate</Agency><Acronym>RULE</Acronym><Phone /></ReferredToCommittee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Kline, Chair; Weinstein, Vice Chair; Johnson, Ranking Minority
+        Member; Carrell, Esser, McCaslin, Rasmussen, and Thibaudeau.</MembersSigned><Signatures><Signature><MemberId>2304</MemberId><Name>Kline</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>10057</MemberId><Name>Weinstein</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>1602</MemberId><Name>Johnson</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>1586</MemberId><Name>Carrell</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>3472</MemberId><Name>Esser</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>268</MemberId><Name>McCaslin</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>347</MemberId><Name>Rasmussen</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>659</MemberId><Name>Thibaudeau</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction></GetCommitteeExecutiveActionsByBillResult></GetCommitteeExecutiveActionsByBillResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '10233'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:56:03 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="b2972a16e064f9bd4ea7df803b8a9c58", dtSInfo;desc="0", dtRpid;desc="-1944761872"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

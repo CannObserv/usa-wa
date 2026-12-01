@@ -1,0 +1,939 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - leg.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://leg.wa.gov/about-the-legislature/committees/senate/wm/
+  response:
+    body:
+      string: "<!DOCTYPE html>\r\n<html lang=\"en\"><head><script type=\"text/javascript\"
+        src=\"/ruxitagentjs_ICA7NVfqrux_10349261020121938.js\" data-dtconfig=\"rid=RID_10597377|rpid=1883868934|domain=wa.gov|reportUrl=/rb_bf18608ouf|app=c476aa9fa5be6117|srtbv=4|owasp=1|featureHash=ICA7NVfqrux|srsr=10000|rdnt=1|uxrgce=1|cuc=34ku8urp|mel=100000|dpvc=1|lastModification=1794330058098|tp=500,50,0|srbbv=3|agentUri=/ruxitagentjs_ICA7NVfqrux_10349261020121938.js\"></script><script
+        async src=\"https://www.googletagmanager.com/gtag/js?id=G-VSVGTQ2WB2\"></script>\r\n
+        \       <script>\r\n            window.dataLayer = window.dataLayer || [];\r\n
+        \           function gtag() { dataLayer.push(arguments); }\r\n            gtag('js',
+        new Date());\r\n\r\n            gtag('config', 'G-VSVGTQ2WB2');\r\n        </script><script
+        async src=\"https://siteimproveanalytics.com/js/siteanalyze_7013.js\"></script><meta
+        charset=\"utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width,
+        initial-scale=1.0\">\r\n    <meta name=\"application-name\" content=\"Washington
+        State Legislature\">\r\n    <base href=\"/\">\r\n    <link rel=\"stylesheet\"
+        href=\"/lib/font-awesome/css/all.min.css\">\r\n    <link rel=\"stylesheet\"
+        href=\"custom.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\" />\r\n    <link
+        rel=\"stylesheet\" href=\"legtech-table/legtech-table.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <link rel=\"stylesheet\" href=\"legtech-accordion/legtech-accordion.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <link href=\"PublicWebsite.Host.styles.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        rel=\"stylesheet\" />\r\n    <link rel=\"stylesheet\" href=\"./_content/PublicWebsite.Shared.Components/styles/pw-global.css?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"
+        />\r\n    <script src=\"/lib/bootstrap/bootstrap.min.js\"></script>\r\n    <script
+        src=\"/site.min.js?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"></script>\r\n
+        \   <script src=\"./_content/PublicWebsite.Shared.Components/js/navigation.js?v=e572a981-7ef5-4f80-979e-6ba3a31e02cb\"></script>\r\n\r\n
+        \   <script src=\"https://www.google.com/recaptcha/enterprise.js\"></script>\r\n
+        \   \r\n    \r\n\r\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\"
+        href=\"//app.leg.wa.gov/assets/images/WSLicon192.png\" />\r\n\r\n    <link
+        rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\">\r\n\r\n    \r\n    <link
+        rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"//app.leg.wa.gov/assets/images/WSLicon180.png\"
+        />\r\n\r\n    \r\n    <link rel=\"manifest\" href=\"/manifest.webmanifest\">\r\n\r\n
+        \   \r\n    <meta property=\"og:image\" content=\"//app.leg.wa.gov/assets/images/WSLicon-social-preview.jpg\"
+        />\r\n\r\n    <meta property=\"og:image:width\" content=\"1200\">\r\n\r\n
+        \   <meta property=\"og:image:height\" content=\"630\">\r\n\r\n    <meta property=\"og:image:alt\"
+        content=\"Washington State Legislature\">\r\n\r\n    <meta property=\"og:type\"
+        content=\"website\">\r\n\r\n    <meta property=\"og:title\" content=\"Washington
+        State Legislature\">\r\n\r\n    <title>Senate Ways &amp; Means Committee</title></head>\r\n\r\n<body><div
+        id=\"mainlayoutContainer\">\r\n\r\n    <div class=\"visually-hidden\"><a href=\"#content\">Skip
+        to main content</a></div>\r\n    \r\n    <div class=\"pw-header-component\"
+        b-941zr87zcj><header b-941zr87zcj><div id=\"menu-open\" b-941zr87zcj><button
+        onclick=\"Navigation.openMenu();\" b-941zr87zcj><i class=\"fa-solid fa-bars\"
+        b-941zr87zcj></i> <span b-941zr87zcj>Menu</span></button></div>\r\n        <div
+        class=\"row g-0\" b-941zr87zcj><div class=\"col-4\" b-941zr87zcj><a href=\"https://leg.wa.gov\"
+        b-941zr87zcj><img src=\"_content/PublicWebsite.Shared.Components/images/logo.svg\"
+        class=\"page-logo\" alt=\"Washington State Legislature Home\" id=\"logo\"
+        b-941zr87zcj></a></div>\r\n            <div class=\"col-8\" b-941zr87zcj><div
+        id=\"siteSearch\" class=\"float-end\" b-941zr87zcj><div class=\"input-group\"
+        b-941zr87zcj><label class=\"visually-hidden\" for=\"headerSearchTerm\" b-941zr87zcj>Website
+        Search Term</label>\r\n\r\n                        <input type=\"text\" id=\"headerSearchTerm\"
+        class=\"input-text search-term site-search-input\" placeholder=\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\"
+        b-941zr87zcj>\r\n\r\n                        <button onclick=\"Navigation.siteSearch(this);\"
+        data-use-new-search=\"true\" b-941zr87zcj>\r\n                            Search
+        <i class=\"fa-solid fa-arrow-right\" b-941zr87zcj></i></button></div></div>\r\n\r\n
+        \               <div id=\"googleOptions\" class=\"float-end\" b-941zr87zcj><div
+        id=\"googleTranslate\" b-941zr87zcj></div></div></div></div></header></div>\r\n\r\n<script
+        type=\"text/javascript\" src=\"//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit\"
+        b-941zr87zcj></script>\r\n    <div class=\"pw-navbar-component\" b-bu8pxafeas><nav
+        b-bu8pxafeas><div id=\"menu-close\" b-bu8pxafeas><div b-bu8pxafeas>\r\n                Menu\r\n
+        \           </div>\r\n            <div b-bu8pxafeas><button onclick=\"Navigation.closeMenu();\"
+        b-bu8pxafeas><i class=\"fa-solid fa-xmark\" b-bu8pxafeas></i>\r\n                    <span
+        b-bu8pxafeas>Menu</span></button></div></div>\r\n\r\n        <div id=\"menu-tools\"
+        b-bu8pxafeas><div id=\"nav-google-container\" b-bu8pxafeas></div>\r\n            <div
+        id=\"site-search\" b-bu8pxafeas><div class=\"input-group\" b-bu8pxafeas><label
+        for=\"nav-searchterm\" b-bu8pxafeas>Website Search Term</label>\r\n\r\n                    <input
+        type=\"text\" id=\"nav-searchterm\" class=\"site-search-input\" placeholder=\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search\"
+        b-bu8pxafeas>\r\n\r\n                    <button onclick=\"Navigation.siteSearch(this);\"
+        data-use-new-search=\"true\" b-bu8pxafeas>\r\n                        Search
+        <i class=\"fa-solid fa-arrow-right\" b-bu8pxafeas></i></button></div></div></div>\r\n\r\n
+        \       <ul role=\"list\" class=\"level1\" b-bu8pxafeas><li role=\"listitem\"
+        b-bu8pxafeas><span class=\"desktop-link \" b-bu8pxafeas><a href=\"/bills-meetings-and-session/\"
+        class=\"dropdown-item\" b-bu8pxafeas>Bills, meetings, and session</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-expanded=\"false\" aria-label=\"Open or close &#x27;Bills, meetings,
+        and session&#x27; sub-menu\" aria-controls=\"level1-menu-0\" id=\"level1-button-0\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\" b-bu8pxafeas></i></button></span>\r\n
+        \                           <span class=\"mobile-link\" b-bu8pxafeas><a href=\"/bills-meetings-and-session/\"
+        b-bu8pxafeas>Bills, meetings, and session</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or
+        close &#x27;Bills, meetings, and session&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-0\" id=\"level1-button-0\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-0\" role=\"region\" aria-labelledby=\"level1-button-0\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/\"
+        target=\"_self\" b-bu8pxafeas>Bills</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Bills&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-0\" id=\"level2-button-0\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\"
+        id=\"level2-menu-0\" role=\"region\" aria-labelledby=\"level2-button-0\" b-bu8pxafeas><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/how-to-track-a-bill/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to track a bill</a></li><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/how-to-comment-on-a-bill/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to comment on a
+        bill</a></li><li b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/help-with-bills/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Help with bills</a></li><li
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/bills/data-and-statistics/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Data and statistics</a></li><li
+        b-bu8pxafeas><a href=\"https://app.leg.wa.gov/billinfo/prefiled\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Prefiled bills</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://app.leg.wa.gov/committeeschedules/\"
+        target=\"_self\" b-bu8pxafeas>Meeting schedules</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/bills-meetings-and-session/session/\" target=\"_self\"
+        b-bu8pxafeas>Session</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Session&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-1\" id=\"level2-button-1\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-1\"
+        role=\"region\" aria-labelledby=\"level2-button-1\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/bills-meetings-and-session/session/how-to-testify-at-a-committee-meeting/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>How to testify at a
+        committee meeting</a></li><li b-bu8pxafeas><a href=\"/bills-meetings-and-session/session/session-documents/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Session documents</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://app.leg.wa.gov/billinfo/initiatives\"
+        target=\"_self\" b-bu8pxafeas>Initiatives and referenda</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\" b-bu8pxafeas><span
+        class=\"desktop-link \" b-bu8pxafeas><a href=\"/state-laws-and-rules/\" class=\"dropdown-item\"
+        b-bu8pxafeas>State laws and rules</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;State laws and rules&#x27; sub-menu\" aria-controls=\"level1-menu-1\"
+        id=\"level1-button-1\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/\" b-bu8pxafeas>State laws and
+        rules</a>\r\n                                <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;State laws and rules&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-1\" id=\"level1-button-1\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-1\" role=\"region\" aria-labelledby=\"level1-button-1\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-constitution/\"
+        target=\"_self\" b-bu8pxafeas>Washington State Constitution</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/\"
+        target=\"_self\" b-bu8pxafeas>State laws (RCW)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State laws (RCW)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-2\" id=\"level2-button-2\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-2\" role=\"region\"
+        aria-labelledby=\"level2-button-2\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/session-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Session laws</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/past-versions-of-state-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Past versions of state
+        laws</a></li><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-laws-rcw/help-with-state-laws/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Help with state laws</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/state-rules-wac/\"
+        target=\"_self\" b-bu8pxafeas>State rules (WAC)</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;State rules (WAC)&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-3\" id=\"level2-button-3\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-3\" role=\"region\"
+        aria-labelledby=\"level2-button-3\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/state-rules-wac/past-versions-of-state-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Past versions of state
+        rules</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/\"
+        target=\"_self\" b-bu8pxafeas>Washington State Register</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Washington State Register&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-4\" id=\"level2-button-4\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-4\" role=\"region\"
+        aria-labelledby=\"level2-button-4\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-help/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Rule-making help</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-activity/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Rule-making activity</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-register/rule-making-help/rule-drafting-service-rds/\"
+        target=\"_self\" b-bu8pxafeas>Rule Drafting Service (RDS)</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\" b-bu8pxafeas><span
+        class=\"desktop-link \" b-bu8pxafeas><a href=\"/learn-and-participate/\" class=\"dropdown-item\"
+        b-bu8pxafeas>Learn and participate</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Learn and participate&#x27; sub-menu\" aria-controls=\"level1-menu-2\"
+        id=\"level1-button-2\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/learn-and-participate/\" b-bu8pxafeas>Learn and participate</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;Learn and participate&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-2\" id=\"level1-button-2\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  \"
+        id=\"level1-menu-2\" role=\"region\" aria-labelledby=\"level1-button-2\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/\"
+        target=\"_self\" b-bu8pxafeas>Civic education programs</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Civic education programs&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-5\" id=\"level2-button-5\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-5\" role=\"region\"
+        aria-labelledby=\"level2-button-5\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/page-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Page Program</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/internship-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Internship Program</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/civic-education-programs/legislative-scholar-program/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Scholar
+        Program</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/how-a-bill-becomes-a-law/\"
+        target=\"_self\" b-bu8pxafeas>How a bill becomes a law</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/how-to-participate-in-the-lawmaking-process/\"
+        target=\"_self\" b-bu8pxafeas>How to participate in the lawmaking process</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/\"
+        target=\"_self\" b-bu8pxafeas>Educational resources</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Educational resources&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-6\" id=\"level2-button-6\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-6\"
+        role=\"region\" aria-labelledby=\"level2-button-6\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/learn-and-participate/educational-resources/classroom-and-learning-materials/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Classroom and learning
+        materials</a></li><li b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/legislative-documents-in-alphabetical-order/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative documents
+        in alphabetical order</a></li><li b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/pension-education/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Pension education</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/state-symbols/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>State symbols</a></li><li
+        b-bu8pxafeas><a href=\"/learn-and-participate/educational-resources/civics-organizations/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Civics organizations</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"https://fiscal.wa.gov/\" target=\"_blank\"
+        b-bu8pxafeas>State budgets (fiscal.wa.gov)</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/learn-and-participate/glossary/\" target=\"_self\"
+        b-bu8pxafeas>Glossary of legislative terms</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li></ul></li><li role=\"listitem\"
+        b-bu8pxafeas><span class=\"desktop-link \" b-bu8pxafeas><a href=\"/legislators/\"
+        class=\"dropdown-item\" b-bu8pxafeas>Legislators</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\"
+        aria-label=\"Open or close &#x27;Legislators&#x27; sub-menu\" aria-controls=\"level1-menu-3\"
+        id=\"level1-button-3\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/legislators/\" b-bu8pxafeas>Legislators</a>\r\n                                <button
+        class=\"level1\" onclick=\"Navigation.showMenu(this)\" aria-label=\"Open or
+        close &#x27;Legislators&#x27; sub-menu\" aria-expanded=\"false\" aria-controls=\"level1-menu-3\"
+        id=\"level1-button-3\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span><ul class=\"level2  \" id=\"level1-menu-3\"
+        role=\"region\" aria-labelledby=\"level1-button-3\" b-bu8pxafeas><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"https://app.leg.wa.gov/districtfinder\" target=\"_self\"
+        b-bu8pxafeas>District Finder</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/legislators/legislator-directories/\" target=\"_self\"
+        b-bu8pxafeas>Legislator directories</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/legislators/how-to-send-a-message-to-a-legislator/\"
+        target=\"_self\" b-bu8pxafeas>How to send a message to a legislator</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/\"
+        target=\"_self\" b-bu8pxafeas>House and Senate class photos</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House and Senate class photos&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-7\" id=\"level2-button-7\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-7\" role=\"region\"
+        aria-labelledby=\"level2-button-7\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/house-class-photos/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>House Class Photos</a></li><li
+        b-bu8pxafeas><a href=\"/legislators/house-and-senate-class-photos/senate-class-photos/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate Class Photos</a></li></ul></div></div></li></ul></li><li
+        role=\"listitem\" b-bu8pxafeas><span class=\"desktop-link active\" b-bu8pxafeas><a
+        href=\"/about-the-legislature/\" class=\"dropdown-item\" b-bu8pxafeas>About
+        the Legislature</a>\r\n                                <button class=\"level1\"
+        onclick=\"Navigation.showMenu(this)\" aria-expanded=\"false\" aria-label=\"Open
+        or close &#x27;About the Legislature&#x27; sub-menu\" aria-controls=\"level1-menu-4\"
+        id=\"level1-button-4\" b-bu8pxafeas><i class=\"fa-solid fa-chevron-down\"
+        b-bu8pxafeas></i></button></span>\r\n                            <span class=\"mobile-link\"
+        b-bu8pxafeas><a href=\"/about-the-legislature/\" b-bu8pxafeas>About the Legislature</a>\r\n
+        \                               <button class=\"level1\" onclick=\"Navigation.showMenu(this)\"
+        aria-label=\"Open or close &#x27;About the Legislature&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level1-menu-4\" id=\"level1-button-4\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-down\" b-bu8pxafeas></i></button></span><ul class=\"level2  active\"
+        id=\"level1-menu-4\" role=\"region\" aria-labelledby=\"level1-button-4\" b-bu8pxafeas><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/\"
+        target=\"_self\" b-bu8pxafeas>House of Representatives</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;House of Representatives&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-8\" id=\"level2-button-8\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-8\" role=\"region\"
+        aria-labelledby=\"level2-button-8\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/house-administration/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>House Administration</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/house-of-representatives/office-of-program-research/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of Program Research</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/senate/\"
+        target=\"_self\" b-bu8pxafeas>Senate</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Senate&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-9\" id=\"level2-button-9\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-9\"
+        role=\"region\" aria-labelledby=\"level2-button-9\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/senate/senate-committee-services/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Senate Committee Services</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/senate/schedules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Schedules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/senate/leadership/\" target=\"_self\" class=\"dropdown-item\"
+        b-bu8pxafeas>Leadership</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/senate/administration/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Administration</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/committees/\"
+        target=\"_self\" b-bu8pxafeas>Committees</a></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas></div></div></li><li class=\"level2-item\"
+        b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span
+        b-bu8pxafeas><a href=\"/about-the-legislature/legislative-information-center/\"
+        target=\"_self\" b-bu8pxafeas>Legislative Information Center</a></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/\"
+        target=\"_self\" b-bu8pxafeas>Legislative agencies</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative agencies&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-10\" id=\"level2-button-10\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-10\"
+        role=\"region\" aria-labelledby=\"level2-button-10\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-agencies/jlarc/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Joint Legislative Audit and Review Committee
+        (JLARC)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/jtc/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Joint Transportation
+        Committee (JTC)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leb/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Ethics Board
+        (LEB)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leap/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Evaluation
+        and Accountability Program (LEAP) Committee</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/leg-tech/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Service
+        Center (LEG-TECH)</a></li><li b-bu8pxafeas><a href=\"https://lss.leg.wa.gov/\"
+        target=\"_blank\" class=\"dropdown-item\" b-bu8pxafeas>Legislative Support
+        Services (LSS)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/cro/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of the Code Reviser
+        (CRO)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/osllr/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of State Legislative
+        Labor Relations (OSLLR)</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-agencies/osa/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Office of the State
+        Actuary (OSA)</a></li></ul></div></div></li><li class=\"level2-item\" b-bu8pxafeas><div
+        b-bu8pxafeas><div class=\"left-menu\" b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/\"
+        target=\"_self\" b-bu8pxafeas>Legislative procedures</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Legislative procedures&#x27; sub-menu\"
+        aria-expanded=\"false\" aria-controls=\"level2-menu-11\" id=\"level2-button-11\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\" id=\"level2-menu-11\"
+        role=\"region\" aria-labelledby=\"level2-button-11\" b-bu8pxafeas><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/house-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>House rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/senate-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Senate rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/joint-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Joint rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/reeds-rules/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Reed&#x27;s Rules</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/legislative-procedures/senate-emergency-parliamentary-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate emergency parliamentary
+        rules</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/senate/administration/senate-hearing-room-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate hearing room
+        rules</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/code-revisers-office-procedures/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Code Reviser&#x27;s
+        Office Procedures</a></li><li b-bu8pxafeas><a href=\"/about-the-legislature/legislative-procedures/ethics-board-rules/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics Board rules</a></li><li
+        b-bu8pxafeas><a href=\"/state-laws-and-rules/washington-state-constitution/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Washington State Constitution</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/ethics/\"
+        target=\"_self\" b-bu8pxafeas>Ethics</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;Ethics&#x27; sub-menu\" aria-expanded=\"false\"
+        aria-controls=\"level2-menu-12\" id=\"level2-button-12\" b-bu8pxafeas><i class=\"fa-solid
+        fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n                                                        <div
+        class=\"right-menu\" b-bu8pxafeas><ul class=\"level3\" style=\"columns:2\"
+        id=\"level2-menu-12\" role=\"region\" aria-labelledby=\"level2-button-12\"
+        b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-advisory-opinions/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics advisory opinions</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-complaint-opinions/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Ethics complaint opinions</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/ethics/ethics-alerts/\" target=\"_self\"
+        class=\"dropdown-item\" b-bu8pxafeas>Ethics alerts</a></li><li b-bu8pxafeas><a
+        href=\"/about-the-legislature/ethics/ethics-reports/\" target=\"_self\" class=\"dropdown-item\"
+        b-bu8pxafeas>Ethics reports</a></li><li b-bu8pxafeas><a href=\"https://na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhDBxzMxm9qEzn8gS4ZvtX5ndW2xR0OmlGlKuIpLSJqHtsZIL4IEUmhDnWTVk-tKJpo*\"
+        target=\"_blank\" class=\"dropdown-item\" b-bu8pxafeas>Ethics complaint form</a></li></ul></div></div></li><li
+        class=\"level2-item\" b-bu8pxafeas><div b-bu8pxafeas><div class=\"left-menu\"
+        b-bu8pxafeas><span b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/\"
+        target=\"_self\" b-bu8pxafeas>History of the Legislature</a>\r\n                                                                <button
+        class=\"level2\" onclick=\"Navigation.showSubmenu(this)\" onmouseover=\"Navigation.showSubmenu(this,
+        true)\" aria-label=\"Open or close &#x27;History of the Legislature&#x27;
+        sub-menu\" aria-expanded=\"false\" aria-controls=\"level2-menu-13\" id=\"level2-button-13\"
+        b-bu8pxafeas><i class=\"fa-solid fa-chevron-right\" b-bu8pxafeas></i></button></span></div>\r\n
+        \                                                       <div class=\"right-menu\"
+        b-bu8pxafeas><ul class=\"level3\" style=\"\" id=\"level2-menu-13\" role=\"region\"
+        aria-labelledby=\"level2-button-13\" b-bu8pxafeas><li b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/enabling-act/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Enabling Act</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/territorial-history/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Territorial history</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/senate-presidents/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Senate Presidents</a></li><li
+        b-bu8pxafeas><a href=\"/about-the-legislature/history-of-the-legislature/preserving-capitol-furniture/\"
+        target=\"_self\" class=\"dropdown-item\" b-bu8pxafeas>Preserving Capitol furniture</a></li></ul></div></div></li></ul></li></ul>\r\n
+        \       <div id=\"submenu-container\" b-bu8pxafeas></div></nav></div>\r\n
+        \   <div class=\"row g-0\"><main id=\"content\" class=\"col\"><div class=\"template-committee\"><div
+        class=\"content-background committee-background\">\r\n\r\n            <div
+        class=\"content-container\"><div class=\"block block-banner\"><div class=\"content-background\"><div
+        class=\"content-container\"><div class=\"block block-breadcrumb\"><div class=\"block-container-inner\"><div
+        class=\"single-column\"><a class=\"link link-links\" href=\"/\">Home</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><a class=\"link link-links\" href=\"/\">Home</a>\r\n
+        \   <span>&nbsp;/&nbsp;</span><a class=\"link link-links\" href=\"/about-the-legislature/\">About
+        the Legislature</a>\r\n    <span>&nbsp;/&nbsp;</span><a class=\"link link-links\"
+        href=\"/about-the-legislature/committees/\">Committees</a>\r\n    <span>&nbsp;/&nbsp;</span><a
+        class=\"link link-links\" href=\"/about-the-legislature/committees/senate/\">Senate
+        committees</a>\r\n    <span>&nbsp;/&nbsp;</span><span>Senate Ways &amp; Means
+        Committee</span></div></div></div></div></div>\r\n                    <div
+        class=\"block-container-inner\"><div class=\"title-summary\"><h1>Senate Ways
+        &amp; Means Committee</h1>\r\n                            <p>Committees hold
+        public hearings on bills, vote in executive sessions, and study issues in
+        work sessions. Learn about the Senate Ways & Means Committee (WM) and its
+        membership, meetings, and how to participate.</p></div></div></div></div></div><div
+        class=\"content-background anchor-bar-background\"><div class=\"content-container\"><div
+        id=\"anchorMenuBar\"><ul id=\"anchorList\"></ul></div></div></div><div class=\"content-background\"><div
+        class=\"content-container\"><anchorbaritem title=\"About\"></anchorbaritem>\r\n
+        \               <div class=\"about block-columns-with-contact-info\"><div
+        class=\"left-column\"><p>The Senate Ways and Means Committee considers issues
+        relating to:&nbsp;</p>\n<ul>\n<li>Operating budget</li>\n<li>Capital budget</li>\n<li>Authorization
+        of state debt</li>\n<li>Tax policy</li>\n<li>Pension policy</li>\n<li>Bills
+        with large state fiscal impacts&nbsp;</li>\n</ul>\r\n                        <div
+        class=\"summary-info\"><div class=\"content-background\"><div class=\"content-container\"><div
+        class=\"info-box\"><i class=\"fa-solid fa-circle-info\"></i>\r\n            <div><div><span>Chamber</span></div>\r\n
+        \               <div><span>Senate</span></div></div></div></div></div>\r\n
+        \                           <div class=\"content-background\"><div class=\"content-container\"><div
+        class=\"info-box\"><i class=\"fa-solid fa-circle-info\"></i>\r\n            <div><div><span>Committee
+        status</span></div>\r\n                <div><span>Standing</span></div></div></div></div></div></div><div
+        class=\"disclaimer\"><div class=\"fa-solid fa-circle-info\"></div>\r\n                                <div>&#x200B;(Please
+        note: This general description is intended to be a general guideline only
+        and should not be considered the definitive listing of issues considered by
+        this committee. Bill referrals are ultimately at the discretion of the Floor
+        Leader.)</div></div></div><div class=\"right-column\"><div class=\"content-background
+        block-block-white\"><div class=\"content-container\"><div class=\"block block-contact-information\"><div
+        class=\"block-container-inner\"><div class=\"single-column contact-information\"><div
+        class=\"contact-info-section-header\"><strong>Contact</strong></div><div class=\"contact-info-content\"><div
+        class=\"contact-info-data-container\"><div class=\"contact-info-heading-no-url\"><span
+        class=\"h3\">Senate Committee Services</span></div><div class=\"contact-info-phone\"><span
+        class=\"h4\">PHONE</span><p class=\"phone-input\"><a href=\"tel:360-786-7400\"
+        arial-label=\"Call 360-786-7400\">360-786-7400</a></p></div><div class=\"contact-info-mailing-address\"><span
+        class=\"h4\">MAILING ADDRESS</span>\r\n                                                    <div
+        class=\"mailing-address\"><p>P.O. Box 40466</p><p>Olympia, WA 98504-0466</p></div></div></div></div></div></div></div></div></div></div></div></div></div><div
+        class=\"content-background block-gray-gradient\"><div class=\"content-container\"><anchorbaritem
+        title=\"Calendar\"></anchorbaritem>\r\n                    <div class=\"committee-meetings\"><h2
+        anchor=\"true\">Upcoming committee activity</h2>\r\n                        <p
+        class=\"committee-events-summary\">\r\n                            See current
+        and upcoming debates, votes, and activities in the\r\n                            Senate
+        Ways &amp; Means Committee.</p>\r\n                        <p class=\"committee-events-summary\">\r\n
+        \                           Meeting videos are provided by <a href=\"https://tvw.org/\">TVW</a>.
+        Live video is available at the stated time.\r\n                        </p>\r\n\r\n
+        \                       <div class=\"committee-meetings-calendar\"><div class=\"meetings-table\"><h3>Monday,
+        December 07, 2026</h3><table class=\"meetings-table-standard-layout\"><thead><tr><th
+        scope=\"col\">Time</th>\r\n                            <th scope=\"col\">Chamber</th>\r\n
+        \                           <th scope=\"col\">Committee</th>\r\n                            <th
+        scope=\"col\">Location</th>\r\n                            <th scope=\"col\">Agenda</th>\r\n
+        \                           <th scope=\"col\">View docs</th>\r\n                            <th
+        scope=\"col\">View video</th></tr></thead>\r\n                    <caption>Upcoming
+        committee meetings for Monday, December 07, 2026</caption>\r\n                    <tbody><tr><td>4:00
+        PM</td>\r\n                                <td>Senate</td>\r\n                                <td>Ways
+        &amp; Means</td>\r\n                                <td>SHR 4 and Virtual</td>\r\n
+        \                               <td><a href=\"https://app.leg.wa.gov/committeeschedules/Home/Agenda/34305\"
+        aria-label=\"Agenda for Ways &amp; Means at 4:00 PM\">\r\n                                            Agenda\r\n
+        \                                       </a></td>\r\n                                <td><a
+        href=\"https://app.leg.wa.gov/committeeschedules/Home/Documents/34305\" aria-label=\"View
+        docs for Ways &amp; Means at 4:00 PM\">\r\n                                            View
+        docs\r\n                                        </a></td>\r\n                                <td><a
+        href=\"https://tvw.org/watch/?eventID=2026121074\" aria-label=\"View video
+        for Ways &amp; Means at 4:00 PM\">\r\n                                            View
+        video\r\n                                        </a></td></tr></tbody></table><table
+        class=\"meetings-table-mobile-layout\"><thead></thead>\r\n                    <caption>Upcoming
+        committee meetings for Monday, December 07, 2026</caption>\r\n                    <tbody><tr><td><p><strong>Time:
+        </strong>4:00 PM</p><p><strong>Chamber: </strong>Senate</p><p><strong>Committee:
+        </strong>Ways &amp; Means</p><p><strong>Location: </strong>SHR 4 and Virtual</p><p><strong>Agenda:
+        </strong>\r\n                                            <a href=\"https://app.leg.wa.gov/committeeschedules/Home/Agenda/34305\"
+        aria-label=\"Agenda for Ways &amp; Means at 4:00 PM\">\r\n                                                Agenda\r\n
+        \                                           </a></p><p><strong>View docs:
+        </strong>\r\n                                            <a href=\"https://app.leg.wa.gov/committeeschedules/Home/Documents/34305\"
+        aria-label=\"Documents for Ways &amp; Means at 4:00 PM\">\r\n                                                View
+        docs\r\n                                            </a></p><p><strong>View
+        video: </strong>\r\n                                            <a href=\"https://tvw.org/watch/?eventID=2026121074\"
+        aria-label=\"View video for Ways &amp; Means at 4:00 PM\">\r\n                                                View
+        video\r\n                                            </a></p></td></tr></tbody></table></div><div
+        class=\"row\"><div class=\"col-12 col-lg-5 col-xl-5 \"><div class=\"see-all-meetings-btn\"><a
+        href=\"https://app.leg.wa.gov/committeeschedules#//456/11-30-2026/12-31-2027/Schedule///Bill/true\"
+        class=\"btn btn-outline\" target=\"_self\">Go to full committee calendar <i
+        class='fa-solid fa-calendar-days'></i></a></div></div></div></div></div></div></div><anchorbaritem
+        title=\"Members and staff\"></anchorbaritem>\r\n            <div class=\"content-background
+        members-background\"><div class=\"content-container\"><div class=\"members\"><h2>Committee
+        members and staff</h2>\r\n            <div class=\"left-column\"><div class=\"title\">24
+        members\r\n                </div>\r\n                in the Senate Ways &amp;
+        Means Committee</div><div class=\"right-column\"><table><caption class=\"visually-hidden\">List
+        of ranking members of the committee</caption><tr><th role=\"columnheader\">Chair:</th>\r\n
+        \                               <td><a href=\"/legislators/member/june-robinson\">Robinson,
+        June</a></td></tr><tr><th role=\"columnheader\">Vice Chair, Operating:</th>\r\n
+        \                               <td><a href=\"/legislators/member/derek-stanford\">Stanford,
+        Derek</a></td></tr><tr><th role=\"columnheader\">Vice Chair, Capital:</th>\r\n
+        \                               <td><a href=\"/legislators/member/yasmin-trudeau\">Trudeau,
+        Yasmin</a></td></tr><tr><th role=\"columnheader\">Vice Chair, Finance:</th>\r\n
+        \                               <td><a href=\"/legislators/member/noel-frame\">Frame,
+        Noel</a></td></tr><tr><th role=\"columnheader\">Ranking Member, Operating:</th>\r\n
+        \                               <td><a href=\"/legislators/member/chris-gildon\">Gildon,
+        Chris</a></td></tr><tr><th role=\"columnheader\">Assistant Ranking Member,
+        Operating:</th>\r\n                                <td><a href=\"/legislators/member/nikki-torres\">Torres,
+        Nikki</a></td></tr><tr><th role=\"columnheader\">Ranking Member, Capital:</th>\r\n
+        \                               <td><a href=\"/legislators/member/mark-schoesler\">Schoesler,
+        Mark</a></td></tr><tr><th role=\"columnheader\">Assistant Ranking Member,
+        Capital:</th>\r\n                                <td><a href=\"/legislators/member/perry-dozier\">Dozier,
+        Perry</a></td></tr></table></div><div class=\"row staff-list\"><div class=\"col\"><div
+        id=\"members-staff-accordion\" class=\"accordion\"><div class=\"control\"><div>Committee
+        members and staff <i class=\"fa-solid fa-chevron-down\"></i></div></div>\r\n
+        \                       <div class=\"content d-none\"><h3>Legislative Members</h3>\r\n
+        \                               <table class=\"data\"><caption>List of legislative
+        members of the committee</caption>\r\n                                    <thead><tr><th
+        role=\"rowheader\" data-priority=\"true\" scope=\"col\">Member</th>\r\n                                            <th
+        role=\"rowheader\" data-priority=\"true\" scope=\"col\">District</th>\r\n
+        \                                           <th role=\"rowheader\" data-priority=\"true\"
+        scope=\"col\">Room</th>\r\n                                            <th
+        role=\"rowheader\" scope=\"col\">Phone</th></tr></thead>\r\n                                    <tbody><tr><td>Robinson,
+        June (D)<br>Chair</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/38\" role=\"link\"
+        aria-label=\"Link to district 38\">38</a></td>\r\n                                                    <td>303
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867674\" >360-786-7674</a></td></tr><tr><td>Stanford, Derek
+        (D)<br>Vice Chair, Operating</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/1\" role=\"link\"
+        aria-label=\"Link to district 1\">1</a></td>\r\n                                                    <td>237
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867600\" >360-786-7600</a></td></tr><tr><td>Trudeau, Yasmin
+        (D)<br>Vice Chair, Capital</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/27\" role=\"link\"
+        aria-label=\"Link to district 27\">27</a></td>\r\n                                                    <td>227
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867652\" >360-786-7652</a></td></tr><tr><td>Frame, Noel (D)<br>Vice
+        Chair, Finance</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/36\" role=\"link\"
+        aria-label=\"Link to district 36\">36</a></td>\r\n                                                    <td>220
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867670\" >360-786-7670</a></td></tr><tr><td>Gildon, Chris
+        (R)<br>Ranking Member, Operating</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/25\" role=\"link\"
+        aria-label=\"Link to district 25\">25</a></td>\r\n                                                    <td>311A
+        Irv Newhouse Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867648\" >360-786-7648</a></td></tr><tr><td>Torres, Nikki
+        (R)<br>Assistant Ranking Member, Operating</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/15\" role=\"link\"
+        aria-label=\"Link to district 15\">15</a></td>\r\n                                                    <td>323A
+        Irv Newhouse Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867684\" >360-786-7684</a></td></tr><tr><td>Schoesler, Mark
+        (R)<br>Ranking Member, Capital</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/9\" role=\"link\"
+        aria-label=\"Link to district 9\">9</a></td>\r\n                                                    <td>417
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867620\" >360-786-7620</a></td></tr><tr><td>Dozier, Perry
+        (R)<br>Assistant Ranking Member, Capital</td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/16\" role=\"link\"
+        aria-label=\"Link to district 16\">16</a></td>\r\n                                                    <td>342
+        Irv Newhouse Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867630\" >360-786-7630</a></td></tr><tr><td>Boehnke, Matt
+        (R)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/8\" role=\"link\"
+        aria-label=\"Link to district 8\">8</a></td>\r\n                                                    <td>241A
+        Irv Newhouse Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867614\" >360-786-7614</a></td></tr><tr><td>Braun, John (R)<br></td>\r\n
+        \                                                   <td><a href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/20\"
+        role=\"link\" aria-label=\"Link to district 20\">20</a></td>\r\n                                                    <td>314
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867638\" >360-786-7638</a></td></tr><tr><td>Cleveland, Annette
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/49\" role=\"link\"
+        aria-label=\"Link to district 49\">49</a></td>\r\n                                                    <td>223
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867696\" >360-786-7696</a></td></tr><tr><td>Conway, Steve
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/29\" role=\"link\"
+        aria-label=\"Link to district 29\">29</a></td>\r\n                                                    <td>241
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867656\" >360-786-7656</a></td></tr><tr><td>Dhingra, Manka
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/45\" role=\"link\"
+        aria-label=\"Link to district 45\">45</a></td>\r\n                                                    <td>239
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867672\" >360-786-7672</a></td></tr><tr><td>Hansen, Drew
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/23\" role=\"link\"
+        aria-label=\"Link to district 23\">23</a></td>\r\n                                                    <td>403
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867644\" >360-786-7644</a></td></tr><tr><td>Hasegawa, Bob
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/11\" role=\"link\"
+        aria-label=\"Link to district 11\">11</a></td>\r\n                                                    <td>305
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867616\" >360-786-7616</a></td></tr><tr><td>Kauffman, Claudia
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/47\" role=\"link\"
+        aria-label=\"Link to district 47\">47</a></td>\r\n                                                    <td>218
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867692\" >360-786-7692</a></td></tr><tr><td>Muzzall, Ron
+        (R)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/10\" role=\"link\"
+        aria-label=\"Link to district 10\">10</a></td>\r\n                                                    <td>310A
+        Irv Newhouse Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867618\" >360-786-7618</a></td></tr><tr><td>Pedersen, Jamie
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/43\" role=\"link\"
+        aria-label=\"Link to district 43\">43</a></td>\r\n                                                    <td>307
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867628\" >360-786-7628</a></td></tr><tr><td>Riccelli, Marcus
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/3\" role=\"link\"
+        aria-label=\"Link to district 3\">3</a></td>\r\n                                                    <td>309
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867604\" >360-786-7604</a></td></tr><tr><td>Salda&#xF1;a,
+        Rebecca (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/37\" role=\"link\"
+        aria-label=\"Link to district 37\">37</a></td>\r\n                                                    <td>219
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867688\" >360-786-7688</a></td></tr><tr><td>Wagoner, Keith
+        (R)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/39\" role=\"link\"
+        aria-label=\"Link to district 39\">39</a></td>\r\n                                                    <td>332A
+        Irv Newhouse Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867676\" >360-786-7676</a></td></tr><tr><td>Warnick, Judy
+        (R)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/13\" role=\"link\"
+        aria-label=\"Link to district 13\">13</a></td>\r\n                                                    <td>316
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867624\" >360-786-7624</a></td></tr><tr><td>Wellman, Lisa
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/41\" role=\"link\"
+        aria-label=\"Link to district 41\">41</a></td>\r\n                                                    <td>224
+        John A. Cherberg Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867641\" >360-786-7641</a></td></tr><tr><td>Wilson, Claire
+        (D)<br></td>\r\n                                                    <td><a
+        href=\"https://app.leg.wa.gov/districtfinder/displaydistrict/30\" role=\"link\"
+        aria-label=\"Link to district 30\">30</a></td>\r\n                                                    <td>407
+        Legislative Building</td>\r\n                                                    <td><a
+        href=\"tel:+13607867658\" >360-786-7658</a></td></tr></tbody></table><h3>Committee
+        Staff</h3>\r\n                                <table class=\"data\"><caption>List
+        of staff members of the committee</caption>\r\n                                    <thead><tr><th
+        role=\"rowheader\" scope=\"col\">Staff</th>\r\n                                            <th
+        role=\"rowheader\" scope=\"col\">Position</th>\r\n                                            <th
+        role=\"rowheader\" scope=\"col\">Room</th>\r\n                                            <th
+        role=\"rowheader\" scope=\"col\">Phone</th></tr></thead>\r\n                                    <tbody><tr><td>Brooks,
+        Susan</td>\r\n                                                <td>Fiscal Committee
+        Staff Coordinator</td>\r\n                                                <td>334
+        John A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867273\" >360-786-7273</a></td></tr><tr><td>Bezanson, Michael</td>\r\n
+        \                                               <td>Capital Budget Coordinator</td>\r\n
+        \                                               <td>329 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867449\"
+        >360-786-7449</a></td></tr><tr><td>Kettel, James</td>\r\n                                                <td>Operating
+        Budget Coordinator</td>\r\n                                                <td>332
+        John A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867459\" >360-786-7459</a></td></tr><tr><td>Mitchell, Jeffrey</td>\r\n
+        \                                               <td>Revenue Coordinator</td>\r\n
+        \                                               <td>438 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867438\"
+        >360-786-7438</a></td></tr><tr><td>Brown, Samuel</td>\r\n                                                <td>Budget
+        Counsel</td>\r\n                                                <td>328 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867470\" >360-786-7470</a></td></tr><tr><td>Alishahi, Michele</td>\r\n
+        \                                               <td>Fiscal Analyst</td>\r\n
+        \                                               <td>339 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867433\"
+        >360-786-7433</a></td></tr><tr><td>Bauer, Shani</td>\r\n                                                <td>Fiscal
+        Counsel</td>\r\n                                                <td>325 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867468\" >360-786-7468</a></td></tr><tr><td>Brown, Wendy</td>\r\n
+        \                                               <td>Fiscal Analyst</td>\r\n
+        \                                               <td>329A John A. Cherberg
+        Building</td>\r\n                                                <td><a href=\"tel:+13607867359\"
+        >360-786-7359</a></td></tr><tr><td>Cecil, Amanda</td>\r\n                                                <td>Fiscal
+        Analyst</td>\r\n                                                <td>324 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867460\" >360-786-7460</a></td></tr><tr><td>Eide, Kimmy</td>\r\n
+        \                                               <td>Fiscal Analyst</td>\r\n
+        \                                               <td>335 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867471\"
+        >360-786-7471</a></td></tr><tr><td>Fontaine, Monica</td>\r\n                                                <td>Fiscal
+        Analyst</td>\r\n                                                <td>340 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867341\" >360-786-7341</a></td></tr><tr><td>Hammer, Kayla</td>\r\n
+        \                                               <td>Fiscal Analyst</td>\r\n
+        \                                               <td>326 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867305\"
+        >360-786-7305</a></td></tr><tr><td>Herman, Jed</td>\r\n                                                <td>Fiscal
+        Analyst</td>\r\n                                                <td>331 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867346\" >360-786-7346</a></td></tr><tr><td>Hinman, Josh</td>\r\n
+        \                                               <td>Fiscal Analyst</td>\r\n
+        \                                               <td>337 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867281\"
+        >360-786-7281</a></td></tr><tr><td>Hovde, Maria</td>\r\n                                                <td>Fiscal
+        Analyst</td>\r\n                                                <td>323 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867474\" >360-786-7474</a></td></tr><tr><td>Kennedy, Alia</td>\r\n
+        \                                               <td>Fiscal Counsel</td>\r\n
+        \                                               <td>434 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867405\"
+        >360-786-7405</a></td></tr><tr><td>Lan, Tianyi</td>\r\n                                                <td>Fiscal
+        Analyst</td>\r\n                                                <td>449 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867432\" >360-786-7432</a></td></tr><tr><td>Nemeth, Corban</td>\r\n
+        \                                               <td>Outlook Coordinator</td>\r\n
+        \                                               <td>333 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867736\"
+        >360-786-7736</a></td></tr><tr><td>Press, Trevor</td>\r\n                                                <td>Fiscal
+        Analyst</td>\r\n                                                <td>336 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867446\" >360-786-7446</a></td></tr><tr><td>Scott, Sarian</td>\r\n
+        \                                               <td>Fiscal Analyst</td>\r\n
+        \                                               <td>327 John A. Cherberg Building</td>\r\n
+        \                                               <td><a href=\"tel:+13607867729\"
+        >360-786-7729</a></td></tr><tr><td>Stith, Sandy</td>\r\n                                                <td>Fiscal
+        Analyst</td>\r\n                                                <td>330 John
+        A. Cherberg Building</td>\r\n                                                <td><a
+        href=\"tel:+13607867710\" >360-786-7710</a></td></tr><tr><td>Daley, Sierra</td>\r\n
+        \                                               <td>Committee Assistant</td>\r\n
+        \                                               <td>311B John A. Cherberg
+        Building</td>\r\n                                                <td><a href=\"tel:+13607867463\"
+        >360-786-7463</a></td></tr></tbody></table></div></div></div></div></div></div></div><anchorbaritem
+        title=\"Updates\"></anchorbaritem>\r\n            <div class=\"content-background
+        block-dark-green navigation-card-background\"><div class=\"content-container\"><div
+        class=\"block\"><div class=\"block-container-inner\"><div class=\"single-column\"><h2>Committee
+        updates</h2><div><ul role=\"list\" class=\"card-list\"><li role=\"listitem\"><a
+        href=\"https://app.leg.wa.gov/committeeschedules/#/Senate/456/\" class=\"nav-card\"
+        target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">Committee
+        agendas and meeting materials</span><div class=\"summary\"><p>Search for current
+        and past committee meetings and agendas. View documents and videos from current
+        and past committee meetings.</p></div></div></div></a></li><li role=\"listitem\"><a
+        href=\"https://public.govdelivery.com/accounts/WALEG/subscriber/new\" class=\"nav-card\"
+        target=\"_blank\"><div><div class=\"nav-card-text\"><span class=\"title\">Subscribe
+        to the committee schedule email list<span>&nbsp;</span>\r\n                                <i
+        class=\"fa-solid fa-arrow-up-right-from-square\"></i></span><div class=\"summary\"><p>Sign
+        up for updates to committees, schedules, and other information or to access
+        your subscriber preferences.</p></div></div></div></a></li><li role=\"listitem\"><a
+        href=\"https://fiscal.wa.gov/statebudgets/operatingbudgetmain\" class=\"nav-card\"
+        target=\"_blank\"><div><div class=\"nav-card-text\"><span class=\"title\">Operating
+        budget and proposals<span>&nbsp;</span>\r\n                                <i
+        class=\"fa-solid fa-arrow-up-right-from-square\"></i></span><div class=\"summary\"><p>Current
+        and prior operating budget information.</p></div></div></div></a></li><li
+        role=\"listitem\"><a href=\"https://fiscal.wa.gov/statebudgets/capitalbudgetmain\"
+        class=\"nav-card\" target=\"_blank\"><div><div class=\"nav-card-text\"><span
+        class=\"title\">Capital budget and proposals<span>&nbsp;</span>\r\n                                <i
+        class=\"fa-solid fa-arrow-up-right-from-square\"></i></span><div class=\"summary\"><p>Current
+        and prior capital budget information.</p></div></div></div></a></li></ul></div></div></div></div></div></div><anchorbaritem
+        title=\"Get Involved\"></anchorbaritem><div class=\"block-transparent content-background\"><div
+        class=\"content-container\"><div class=\"block block-cta block-cta-withsecondarylinks\"><div
+        class=\"block-container-inner\"><div class=\"left-column\"><h2>Get involved</h2>\r\n
+        \                   <p>Committee meetings are open to the public. Find out
+        how to participate in this important step of the lawmaking process.</p></div><div
+        class=\"right-column\"><ul role=\"list\" class=\"card-list-3\"><li role=\"listitem\"><a
+        href=\"/bills-meetings-and-session/session/how-to-testify-at-a-committee-meeting/\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">How
+        to testify at a committee meeting</span></div></div></a></li><li role=\"listitem\"><a
+        href=\"https://app.leg.wa.gov/csi\" class=\"nav-card\" target=\"\"><div><div
+        class=\"nav-card-text\"><span class=\"title\">Sign in to testify</span></div></div></a></li><li
+        role=\"listitem\"><a href=\"/learn-and-participate/how-to-participate-in-the-lawmaking-process/\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">How
+        to participate in the lawmaking process</span></div></div></a></li></ul></div></div></div></div></div><div
+        class=\"content-background block-green navigation-card-background\"><div class=\"content-container\"><div
+        class=\"block\"><div class=\"block-container-inner\"><div class=\"single-column\"><h2>Committee
+        resources</h2><div><ul role=\"list\" class=\"card-list-2\"><li role=\"listitem\"><a
+        href=\"/about-the-legislature/senate/senate-committee-services/staff-issue-areas#WM\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">Staff
+        issue areas</span><div class=\"summary\"><p>Contact information for WM staff
+        organized by issue area.</p></div></div></div></a></li><li role=\"listitem\"><a
+        href=\"/about-the-legislature/senate/senate-committee-services/archived-summaries/\"
+        class=\"nav-card\" target=\"\"><div><div class=\"nav-card-text\"><span class=\"title\">Archived
+        summaries</span><div class=\"summary\"><p>View archived Senate Committee Services
+        (SCS) summaries of legislation and interim plans.</p></div></div></div></a></li></ul></div></div></div></div></div></div><anchorbaritem
+        title=\"Related Committees\"></anchorbaritem>\r\n            <div class=\"content-background
+        block-dark-green\"><div class=\"content-container\"><div class=\"block block-related-links\"><div
+        class=\"block-container-inner\"><div><h2>Related committees</h2></div>\r\n
+        \                   <div class=\"related-link-items row\"><div class=\"related-link-item
+        col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/house-of-representatives/app/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>House Appropriations
+        Committee</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/house-of-representatives/cb/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>House Capital Budget
+        Committee</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/house-of-representatives/fin/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>House Finance Committee</span><span><i
+        class=\"fa-solid fa-arrow-right\"></i></span></a></div><div class=\"related-link-item
+        col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/joint/jcer/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Joint Committee
+        on Employment Relations</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/joint/pfc/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Pension Funding
+        Council</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div></div></div></div></div></div><anchorbaritem
+        title=\"Related Links\"></anchorbaritem>\r\n        <div class=\"content-background
+        block-gray-gradient\"><div class=\"content-container\"><div class=\"block
+        block-related-links\"><div class=\"block-container-inner\"><div><h2>Related
+        links</h2></div>\r\n                    <div class=\"related-link-items row\"><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"https://erfc.wa.gov/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Economic Revenue
+        and Forecast Council</span><span><i class=\"fa-solid fa-arrow-up-right-from-square\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"https://cfc.wa.gov/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Caseload Forecast
+        Council</span><span><i class=\"fa-solid fa-arrow-up-right-from-square\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/committees/joint/scpp/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Select Committee
+        on Pension Policy</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"https://fiscal.wa.gov/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Washington State
+        fiscal information</span><span><i class=\"fa-solid fa-arrow-up-right-from-square\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"/about-the-legislature/senate/senate-committee-services/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Senate Committee
+        Services</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div><div
+        class=\"related-link-item col-sm-12 col-md-6\"><a href=\"https://app.leg.wa.gov/reportstothelegislature/\"
+        role=\"link\" class=\"link-button\" target=\"_self\"><span>Search for reports
+        to the Legislature</span><span><i class=\"fa-solid fa-arrow-right\"></i></span></a></div></div></div></div></div></div><div
+        class=\"content-background session-status-background\"><div class=\"content-container\"><div
+        class=\"block block-session-status block-dark-green rounded-4\"><div class=\"block-container-inner\"><div
+        class=\"left-column col-12 col-md-6\"><div class=\"day\">The 2027 Regular
+        Session convenes on January 11</div><div class=\"days-left h4\">There are
+        42 day(s) left this interim</div></div><div class=\"right-column col-12 col-md-6\"><a
+        href=\"/bills-meetings-and-session/session/\" class=\"btn btn-outline\" target=\"_self\">Important
+        legislative session dates <i class='fa-solid fa-calendar-days'></i></a></div></div></div></div></div></div>\r\n
+        \           <div id=\"blazor-error-ui\" class=\"d-none\">\r\n                An
+        unhandled error has occurred.\r\n                <a href class=\"reload\">Reload</a>\r\n
+        \               <a class=\"dismiss\">\U0001F5D9</a></div></main></div>\r\n
+        \   <div class=\"pw-footer-component\" b-299ysbr2ti><footer b-299ysbr2ti><div
+        class=\"main-footer row g-0\" b-299ysbr2ti><div class=\"left-column col-12
+        col-lg-6\" b-299ysbr2ti><h2 class=\"text-warning\" b-299ysbr2ti>Legislative
+        questions or comments</h2>\r\n                <p b-299ysbr2ti>\r\n                    Call
+        the Legislative Hotline<br b-299ysbr2ti>\r\n                    <a href=\"tel:18005626000\"
+        class=\"text-lg\" b-299ysbr2ti>1-800-562-6000</a><br b-299ysbr2ti>\r\n                    <span
+        class=\"text-sm\" b-299ysbr2ti>TTY for deaf/hard of hearing: <a href=\"tel:18008336388\"
+        b-299ysbr2ti>1-800-833-6388</a></span></p>\r\n                <p b-299ysbr2ti><a
+        href=\"https://leg.wa.gov/help\" b-299ysbr2ti>Learn more about the Legislative
+        Hotline</a></p></div>\r\n            <div class=\"right-column col-12 col-lg-6\"
+        b-299ysbr2ti><div class=\"row\" b-299ysbr2ti><div class=\"first-links-column
+        col-12 col-lg-6\" b-299ysbr2ti><ul role=\"list\" b-299ysbr2ti><li role=\"listitem\"
+        b-299ysbr2ti><a class=\"footer-link\" href=\"/studies-audits-and-reports/\"
+        aria-label=\"Studies, audits, and reports\" b-299ysbr2ti>Studies, audits,
+        and reports</a><ul role=\"list\" b-299ysbr2ti><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/performance-audits/\"
+        aria-label=\"Performance audits\" b-299ysbr2ti>Performance audits</a></li><li
+        role=\"listitem\" class=\"footer-sublink-item\" b-299ysbr2ti><a class=\"link\"
+        href=\"/studies-audits-and-reports/actuarial-reporting/\" aria-label=\"Actuarial
+        reporting\" b-299ysbr2ti>Actuarial reporting</a></li><li role=\"listitem\"
+        class=\"footer-sublink-item\" b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/transportation-studies-and-reports/\"
+        aria-label=\"Transportation studies and reports\" b-299ysbr2ti>Transportation
+        studies and reports</a></li><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"https://app.leg.wa.gov/reportstothelegislature\"
+        aria-label=\"Reports from outside organizations\" b-299ysbr2ti>Reports from
+        outside organizations</a></li><li role=\"listitem\" class=\"footer-sublink-item\"
+        b-299ysbr2ti><a class=\"link\" href=\"/studies-audits-and-reports/investigation-reports/\"
+        aria-label=\"Investigation reports\" b-299ysbr2ti>Investigation reports</a></li></ul></li></ul></div>\r\n
+        \                   <div class=\"second-links-column col-12 col-lg-6\" b-299ysbr2ti><ul
+        role=\"list\" b-299ysbr2ti><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\"
+        href=\"/accessibility/\" aria-label=\"Accessibility\" b-299ysbr2ti>Accessibility</a></li><li
+        role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\" href=\"/jobs/\" aria-label=\"Jobs\"
+        b-299ysbr2ti>Jobs</a></li><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\"
+        href=\"/public-records-requests/\" aria-label=\"Public records requests\"
+        b-299ysbr2ti>Public records requests</a></li><li role=\"listitem\" b-299ysbr2ti><a
+        class=\"footer-link\" href=\"/help/\" aria-label=\"Site help\" b-299ysbr2ti>Site
+        help</a></li><li role=\"listitem\" b-299ysbr2ti><a class=\"footer-link\" href=\"/help/contact-us/\"
+        aria-label=\"Contact us\" b-299ysbr2ti>Contact us</a></li><li role=\"listitem\"
+        b-299ysbr2ti><a class=\"footer-link\" href=\"https://public.govdelivery.com/accounts/WALEG/subscriber/new\"
+        aria-label=\"Email updates (GovDelivery)\" b-299ysbr2ti>Email updates (GovDelivery)</a></li></ul></div></div></div></div>\r\n\r\n
+        \       <div class=\"bg-light-green\" b-299ysbr2ti><div class=\"bottom-strip
+        row g-0\" b-299ysbr2ti><div class=\"left-column col-12 col-lg-6\" b-299ysbr2ti><ul
+        role=\"list\" b-299ysbr2ti><li role=\"listitem\" b-299ysbr2ti><a href=\"https://leg.wa.gov\"
+        b-299ysbr2ti><img src=\"_content/PublicWebsite.Shared.Components/images/logo.svg\"
+        alt=\"Washington State Legistlature logo of a ring surrounding the capital
+        building dome and oculus\" b-299ysbr2ti></a></li>\r\n                        <li
+        role=\"listitem\" b-299ysbr2ti><a href=\"/disclaimer/\" b-299ysbr2ti>Disclaimer</a></li>\r\n
+        \                       <li role=\"listitem\" b-299ysbr2ti><a href=\"/privacy-notice/\"
+        b-299ysbr2ti>Privacy Notice</a></li></ul></div>\r\n                <div class=\"right-column
+        col-12 col-lg-6\" b-299ysbr2ti><p b-299ysbr2ti>&#xA9; Copyright 2026. All
+        Rights Reserved.</p></div></div></div></footer></div>\r\n    </div>\r\n        <blazor-focus-on-navigate
+        selector=\"h1\"></blazor-focus-on-navigate></body></html>"
+    headers:
+      blazor-enhanced-nav:
+      - allow
+      content-type:
+      - text/html; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 01:18:16 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="f1c4f68b1ca70afdf5946b50dc42d1db", dtSInfo;desc="0", dtRpid;desc="1883868934"
+      strict-transport-security:
+      - max-age=2592000
+      transfer-encoding:
+      - chunked
+      x-oneagent-js-injection:
+      - 'true'
+      x-powered-by:
+      - ASP.NET
+      x-ruxit-js-agent:
+      - 'true'
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,1654 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,statuscode,mimetype&collapse=urlkey&url=housedemocrats.wa.gov/tmp/&matchType=prefix&filter=mimetype:application/pdf&limit=5000
+  response:
+    body:
+      string: '[["timestamp","original","statuscode","mimetype"],
+
+        ["20161228062535","http://housedemocrats.wa.gov/tmp/2010/09/Green-2014-eos-news-to-print.pdf","200","application/pdf"],
+
+        ["20141121143733","http://housedemocrats.wa.gov/tmp/2010/12/Dunshee-EOS-News-FINAL.pdf","200","application/pdf"],
+
+        ["20150326233734","http://housedemocrats.wa.gov/tmp/2010/12/Ryu-2014-EOS-V2.pdf","200","application/pdf"],
+
+        ["20161228062428","http://housedemocrats.wa.gov/tmp/2011/11/Jinkins-Food-Allergy-letter.pdf","200","application/pdf"],
+
+        ["20161227134021","http://www.housedemocrats.wa.gov/tmp/2011/11/State-Bank-Task-Force-Presentation-Aug22withvideolink.pdf","200","application/pdf"],
+
+        ["20161224165130","http://housedemocrats.wa.gov/tmp/2011/12/1LD-June-2011-Newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20161228063059","http://housedemocrats.wa.gov/tmp/2011/12/BlakeTakkoHatfield_EOS_2011_Web.pdf","200","application/pdf"],
+
+        ["20170130231103","http://www.housedemocrats.wa.gov/tmp/2011/12/Carlyle_2011_Session_Review.pdf","200","application/pdf"],
+
+        ["20161228061406","http://housedemocrats.wa.gov/tmp/2011/12/Dickerson_July_2011.pdf","200","application/pdf"],
+
+        ["20161228064425","http://housedemocrats.wa.gov/tmp/2011/12/FitzgibbonCodyNelson_2011_EOS_Newsletter.pdf","200","application/pdf"],
+
+        ["20161228062607","http://housedemocrats.wa.gov/tmp/2011/12/Hudgin_2011_Budget_Oversight.pdf","200","application/pdf"],
+
+        ["20161227230841","http://housedemocrats.wa.gov/tmp/2011/12/Hudgins_2011BudgetGovCard.pdf","200","application/pdf"],
+
+        ["20161228062227","http://housedemocrats.wa.gov/tmp/2011/12/HudginsMailer_CreatingJobs.pdf","200","application/pdf"],
+
+        ["20161227231808","http://housedemocrats.wa.gov/tmp/2011/12/Jinkins_TownHallPostcard_2011.pdf","200","application/pdf"],
+
+        ["20161228062445","http://housedemocrats.wa.gov/tmp/2011/12/KagiRyu_EOS_Newsletter_2011.pdf","200","application/pdf"],
+
+        ["20161227230519","http://housedemocrats.wa.gov/tmp/2011/12/Ladenburg_Summer2011NL.pdf","200","application/pdf"],
+
+        ["20161227233528","http://housedemocrats.wa.gov/tmp/2011/12/Maxwell_ClibbornTownHallPostcard_2011.pdf","200","application/pdf"],
+
+        ["20161224170032","http://housedemocrats.wa.gov/tmp/2011/12/Moeller-Jacks_2011_Working-Together.pdf","200","application/pdf"],
+
+        ["20161224170150","http://housedemocrats.wa.gov/tmp/2011/12/Morris_EOS_Newsletter2011_SJWhatcom.pdf","200","application/pdf"],
+
+        ["20161227232658","http://housedemocrats.wa.gov/tmp/2011/12/Morris_EOS_Newsletter2011_Skagit.pdf","200","application/pdf"],
+
+        ["20161227225317","http://housedemocrats.wa.gov/tmp/2011/12/NSCC-Campus-Map1.pdf","200","application/pdf"],
+
+        ["20161224161055","http://housedemocrats.wa.gov/tmp/2011/12/OrwallE-flyer.pdf","200","application/pdf"],
+
+        ["20161224164151","http://housedemocrats.wa.gov/tmp/2011/12/OrwallEOS2011Handout_links.pdf","200","application/pdf"],
+
+        ["20161228062253","http://housedemocrats.wa.gov/tmp/2011/12/Probst_2011_EOS_Newsletter.pdf","200","application/pdf"],
+
+        ["20161228063241","http://housedemocrats.wa.gov/tmp/2011/12/RepPhyllisKenney_ENewsletter2011.pdf","200","application/pdf"],
+
+        ["20161224160953","http://housedemocrats.wa.gov/tmp/2011/12/WylieEOS6_11.pdf","200","application/pdf"],
+
+        ["20161227233135","http://housedemocrats.wa.gov/tmp/2012/01/2011-House-Caucus-Staff-Democrats.pdf","200","application/pdf"],
+
+        ["20150402075727","http://www.housedemocrats.wa.gov/tmp/2012/01/Higher-Opportunity-Promise-for-Education-HOPE-ActFinal-Outline.pdf","200","application/pdf"],
+
+        ["20161227231041","http://housedemocrats.wa.gov/tmp/2012/01/HOPE-Act-Cover-Letter-Final.pdf","200","application/pdf"],
+
+        ["20170130231051","http://www.housedemocrats.wa.gov/tmp/2012/01/HOPE-Act-Cover-Letter.pdf","200","application/pdf"],
+
+        ["20161227225056","http://housedemocrats.wa.gov/tmp/2012/01/HOPE-Act.pdf","200","application/pdf"],
+
+        ["20161228065006","http://housedemocrats.wa.gov/tmp/2012/01/Jobs-Package-Project-List-Dunshee-DRAFT-1-24-12.pdf","200","application/pdf"],
+
+        ["20161224171421","http://housedemocrats.wa.gov/tmp/2012/01/Jobs-Package-Project-List-Dunshee-DRAFT-1-24-121.pdf","200","application/pdf"],
+
+        ["20161229112451","http://www.housedemocrats.wa.gov/tmp/2012/01/SHB1217FactSheet3.pdf","200","application/pdf"],
+
+        ["20161224170315","http://housedemocrats.wa.gov/tmp/2012/01/StateLegislaturesmag_BringingUpBaby.pdf","200","application/pdf"],
+
+        ["20161228063451","http://housedemocrats.wa.gov/tmp/2012/01/Whats-Hot-in-the-House-week-2-2012.pdf","200","application/pdf"],
+
+        ["20161227133916","http://www.housedemocrats.wa.gov/tmp/2012/01/Whats-Hot-int-he-House-Week-4-2012.pdf","200","application/pdf"],
+
+        ["20161228061418","http://housedemocrats.wa.gov/tmp/2012/02/2012-HDC-Town-Halls.pdf","200","application/pdf"],
+
+        ["20170130231114","http://www.housedemocrats.wa.gov/tmp/2012/02/2012-Supplementalrolloutfinal.pdf","200","application/pdf"],
+
+        ["20161229112609","http://www.housedemocrats.wa.gov/tmp/2012/02/Hunter-Summary-Document.pdf","200","application/pdf"],
+
+        ["20161229112509","http://www.housedemocrats.wa.gov/tmp/2012/02/transpo-handout-lpn.pdf","200","application/pdf"],
+
+        ["20161227233304","http://housedemocrats.wa.gov/tmp/2012/02/Whats-Hot-in-the-House-week-7-2012.pdf","200","application/pdf"],
+
+        ["20161227133855","http://www.housedemocrats.wa.gov/tmp/2012/03/conference-one-pager-newspending.pdf","200","application/pdf"],
+
+        ["20161224162100","http://housedemocrats.wa.gov/tmp/2012/03/Final-Op-Ed-Reykdal.pdf","200","application/pdf"],
+
+        ["20161228061623","http://housedemocrats.wa.gov/tmp/2012/03/HouseTransSupplemental.pdf","200","application/pdf"],
+
+        ["20161227233554","http://housedemocrats.wa.gov/tmp/2012/03/transportation-conference-newspending.pdf","200","application/pdf"],
+
+        ["20161228061540","http://housedemocrats.wa.gov/tmp/2012/04/24thLD_2012newsletter.pdf","200","application/pdf"],
+
+        ["20161227234047","http://housedemocrats.wa.gov/tmp/2012/04/Comparisons-of-budget-items-during-the-2012-legislative-session.pdf","200","application/pdf"],
+
+        ["20140110152658","http://housedemocrats.wa.gov/tmp/2012/05/BilligOrmsbyBrown_2012.pdf","200","application/pdf"],
+
+        ["20161228064636","http://housedemocrats.wa.gov/tmp/2012/05/BLAKE-TAKKO-HATFIELD-2012-Newsletter-final.pdf","200","application/pdf"],
+
+        ["20150402093243","http://housedemocrats.wa.gov/tmp/2012/05/Carlyle_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20130930214230","http://housedemocrats.wa.gov/tmp/2012/05/Chopp_Pedersen_EOS_Newsletter_2012_DOP.pdf","200","application/pdf"],
+
+        ["20150326232115","http://housedemocrats.wa.gov/tmp/2012/05/ClibbornMaxwell_2012-2of2.pdf","200","application/pdf"],
+
+        ["20161227230603","http://housedemocrats.wa.gov/tmp/2012/05/Cody_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20150321104442","http://housedemocrats.wa.gov/tmp/2012/05/Darneille_Jinkins_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227231908","http://housedemocrats.wa.gov/tmp/2012/05/Dickerson_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20131231035312","http://housedemocrats.wa.gov/tmp/2012/05/Dunshee_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161224164949","http://housedemocrats.wa.gov/tmp/2012/05/Fitzgibbon_EOS_Newsletter2012.pdf","200","application/pdf"],
+
+        ["20161228062740","http://housedemocrats.wa.gov/tmp/2012/05/Freshman-Revenue-Handout-final.pdf","200","application/pdf"],
+
+        ["20150330100234","http://housedemocrats.wa.gov/tmp/2012/05/Goodman_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161228062023","http://housedemocrats.wa.gov/tmp/2012/05/Green_EOS_Newsletter2012.pdf","200","application/pdf"],
+
+        ["20161227230040","http://housedemocrats.wa.gov/tmp/2012/05/HaighFinn_2012-2of2.pdf","200","application/pdf"],
+
+        ["20161227232218","http://housedemocrats.wa.gov/tmp/2012/05/HASEGAWA-2012-Newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20160108214402","http://www.housedemocrats.wa.gov:80/tmp/2012/05/HB-2366-FAQ.pdf","200","application/pdf"],
+
+        ["20161224163047","http://housedemocrats.wa.gov/tmp/2012/05/Hunter_2012EOSnewsletter.pdf","200","application/pdf"],
+
+        ["20131229035805","http://housedemocrats.wa.gov/tmp/2012/05/Hurst_EOSnewsletter2012.pdf","200","application/pdf"],
+
+        ["20150321105041","http://housedemocrats.wa.gov/tmp/2012/05/Kagi_Ryu_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161228061425","http://housedemocrats.wa.gov/tmp/2012/05/Kirby_2012EOSLetter.pdf","200","application/pdf"],
+
+        ["20161227230133","http://housedemocrats.wa.gov/tmp/2012/05/Ladenburg-2012-2of2.pdf","200","application/pdf"],
+
+        ["20150402151016","http://housedemocrats.wa.gov/tmp/2012/05/Liias_EOSnewsletter2012.pdf","200","application/pdf"],
+
+        ["20150321091433","http://housedemocrats.wa.gov/tmp/2012/05/McCoy-Sells-Harper-2012-Newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20161228062636","http://housedemocrats.wa.gov/tmp/2012/05/Miloscia_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227231952","http://housedemocrats.wa.gov/tmp/2012/05/Moeller-Wylie-2012-2of2-4pg-2.pdf","200","application/pdf"],
+
+        ["20161228063605","http://housedemocrats.wa.gov/tmp/2012/05/Moeller-Wylie-2012-EOS-Report-FINAL.pdf","200","application/pdf"],
+
+        ["20140816014306","http://housedemocrats.wa.gov/tmp/2012/05/Morris_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227231926","http://housedemocrats.wa.gov/tmp/2012/05/MOSCOSO-2012-Newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20161224165149","http://housedemocrats.wa.gov/tmp/2012/05/MOSCOSO-2012-Newsletter-FINAL1.pdf","200","application/pdf"],
+
+        ["20161227133801","http://www.housedemocrats.wa.gov/tmp/2012/05/ORWALL-2012-Newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20150325075026","http://housedemocrats.wa.gov/tmp/2012/05/Pettigrew_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20150321110632","http://housedemocrats.wa.gov/tmp/2012/05/Pollet_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161227230910","http://housedemocrats.wa.gov/tmp/2012/05/Probst_2012_EOSNewsletter.pdf","200","application/pdf"],
+
+        ["20140723193046","http://housedemocrats.wa.gov/tmp/2012/05/Reykdal-Hunt_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20161228062410","http://housedemocrats.wa.gov/tmp/2012/05/Santos_EOS_Newsletter_2012.pdf","200","application/pdf"],
+
+        ["20141121180239","http://housedemocrats.wa.gov/tmp/2012/05/Seaquist-2012-2of2.pdf","200","application/pdf"],
+
+        ["20161227225922","http://housedemocrats.wa.gov/tmp/2012/05/Stanford_2012-2of2.pdf","200","application/pdf"],
+
+        ["20161224171140","http://housedemocrats.wa.gov/tmp/2012/06/2012-Miloscia-letter-to-Gregoire-re-OFM-memo.pdf","200","application/pdf"],
+
+        ["20161229112601","http://www.housedemocrats.wa.gov/tmp/2012/06/Hasegawa-Budgets-chart.pdf","200","application/pdf"],
+
+        ["20170130231215","http://www.housedemocrats.wa.gov/tmp/2012/06/Mike-Sells-April-16-ememo-budget-chart.pdf","200","application/pdf"],
+
+        ["20161227133930","http://www.housedemocrats.wa.gov/tmp/2012/06/OFM-Memo-on-Quality-Management-Activities-5.pdf","200","application/pdf"],
+
+        ["20161228062042","http://housedemocrats.wa.gov/tmp/2012/12/21-Ed-funding-chessboard.pdf","200","application/pdf"],
+
+        ["20140305154132","http://housedemocrats.wa.gov/tmp/2012/12/CommitteeAssignmentsUpdated.pdf","200","application/pdf"],
+
+        ["20161224170709","http://housedemocrats.wa.gov/tmp/2013/02/One-decade-of-bils-Human-Trafficking.pdf","200","application/pdf"],
+
+        ["20161227232739","http://housedemocrats.wa.gov/tmp/2013/02/Transportation-Letter-02.14.2013.pdf","200","application/pdf"],
+
+        ["20131023091928","http://housedemocrats.wa.gov/tmp/2013/02/Transportation-Package-Fact-Sheet.pdf","200","application/pdf"],
+
+        ["20161227232456","http://housedemocrats.wa.gov/tmp/2013/02/Transportation-Package-Overview.pdf","200","application/pdf"],
+
+        ["20140107080906","http://housedemocrats.wa.gov/tmp/2013/02/Transportation-Package-Projects-Revised-Breakdown.pdf","200","application/pdf"],
+
+        ["20161229112436","http://www.housedemocrats.wa.gov/tmp/2013/03/33ldttheflyer.pdf","200","application/pdf"],
+
+        ["20161224161018","http://housedemocrats.wa.gov/tmp/2013/03/ac-crc-index.pdf","200","application/pdf"],
+
+        ["20161224161554","http://housedemocrats.wa.gov/tmp/2013/03/Blakebillsmarch5.pdf","200","application/pdf"],
+
+        ["20161227230616","http://housedemocrats.wa.gov/tmp/2013/03/CRC-Handout-Why-the-need.pdf","200","application/pdf"],
+
+        ["20161228063908","http://housedemocrats.wa.gov/tmp/2013/03/CRC-petition-responses-mythbuster-TH.pdf","200","application/pdf"],
+
+        ["20161224161202","http://housedemocrats.wa.gov/tmp/2013/03/PARKS-1913-LAW.pdf","200","application/pdf"],
+
+        ["20161228061449","http://housedemocrats.wa.gov/tmp/2013/03/ParksResolution4630.pdf","200","application/pdf"],
+
+        ["20161224163252","http://housedemocrats.wa.gov/tmp/2013/03/Services-vs-revenue-chart.pdf","200","application/pdf"],
+
+        ["20161227230307","http://housedemocrats.wa.gov/tmp/2013/03/Town-Halls-2013-3-18.pdf","200","application/pdf"],
+
+        ["20161224164507","http://housedemocrats.wa.gov/tmp/2013/03/Town-Halls-2013-3-8-updated.pdf","200","application/pdf"],
+
+        ["20161224162211","http://housedemocrats.wa.gov/tmp/2013/03/Town-Halls-2013-3-8.pdf","200","application/pdf"],
+
+        ["20161228061211","http://housedemocrats.wa.gov/tmp/2013/03/Town-Halls-2013-3.pdf","200","application/pdf"],
+
+        ["20161224162347","http://housedemocrats.wa.gov/tmp/2013/03/Town-Halls-2013_3-4.pdf","200","application/pdf"],
+
+        ["20161224161131","http://housedemocrats.wa.gov/tmp/2013/04/2012-Jobs-Now.pdf","200","application/pdf"],
+
+        ["20161228062712","http://housedemocrats.wa.gov/tmp/2013/04/2013-rollout-powerpoint-final.pdf","200","application/pdf"],
+
+        ["20161227225208","http://housedemocrats.wa.gov/tmp/2013/04/2013BudgetFolio.pdf","200","application/pdf"],
+
+        ["20161228061456","http://housedemocrats.wa.gov/tmp/2013/04/A-responsible-budget.pdf","200","application/pdf"],
+
+        ["20161227225158","http://housedemocrats.wa.gov/tmp/2013/04/EOS13-mccleary.pdf","200","application/pdf"],
+
+        ["20161224161803","http://housedemocrats.wa.gov/tmp/2013/04/GF-S-Revenue-chart.pdf","200","application/pdf"],
+
+        ["20161228065024","http://housedemocrats.wa.gov/tmp/2013/04/House-Chair-2013-2015-Transportation-Budget-Summary.pdf","200","application/pdf"],
+
+        ["20151230134710","http://housedemocrats.wa.gov/tmp/2013/04/House-Chair-2013-2015-Transportation-Budget-Summary1.pdf","200","application/pdf"],
+
+        ["20161228062752","http://housedemocrats.wa.gov/tmp/2013/04/House-Senate-Budget-Comparison.pdf","200","application/pdf"],
+
+        ["20161224164234","http://housedemocrats.wa.gov/tmp/2013/04/HTC-chair-transpo-pkg-4_12.pdf","200","application/pdf"],
+
+        ["20150422211824","http://housedemocrats.wa.gov/tmp/2013/04/HTC-chair-transpo-pkg-as-released-4_16.pdf","200","application/pdf"],
+
+        ["20161227233629","http://housedemocrats.wa.gov/tmp/2013/04/North-Puget-Sound-Manufacturing-Corridor-2.pdf","200","application/pdf"],
+
+        ["20130523120048","http://housedemocrats.wa.gov/tmp/2013/04/RevenuePackageDescriptions-vs4-4-9-13-Press.pdf","200","application/pdf"],
+
+        ["20161227233318","http://housedemocrats.wa.gov/tmp/2013/04/RevenueProposalAsPassedHouse042413.pdf","200","application/pdf"],
+
+        ["20161228061300","http://housedemocrats.wa.gov/tmp/2013/04/Town-Hall-Hudgins.pdf","200","application/pdf"],
+
+        ["20161228062822","http://housedemocrats.wa.gov/tmp/2013/04/Working-Families-Handout-final.pdf","200","application/pdf"],
+
+        ["20161224161713","http://housedemocrats.wa.gov/tmp/2013/05/BT-Lab-Factsheet.pdf","200","application/pdf"],
+
+        ["20161227232013","http://housedemocrats.wa.gov/tmp/2013/05/Letter-to-Secretary-of-Health.pdf","200","application/pdf"],
+
+        ["20161227230357","http://housedemocrats.wa.gov/tmp/2013/05/NWHW-Infographic-508.pdf","200","application/pdf"],
+
+        ["20161227233142","http://housedemocrats.wa.gov/tmp/2013/05/SRHD-Bioterrorism-Response-Letter.pdf","200","application/pdf"],
+
+        ["20161227225135","http://housedemocrats.wa.gov/tmp/2013/05/womens-health.pdf","200","application/pdf"],
+
+        ["20150630234950","http://housedemocrats.wa.gov/tmp/2013/06/2034-Handout-6-4-13-vs3.pdf","200","application/pdf"],
+
+        ["20150701042434","http://housedemocrats.wa.gov/tmp/2013/06/BudgetHandoutFINAL.pdf","200","application/pdf"],
+
+        ["20161227232240","http://housedemocrats.wa.gov/tmp/2013/06/EducationInvestmentVisualFINAL.pdf","200","application/pdf"],
+
+        ["20161227225909","http://housedemocrats.wa.gov/tmp/2013/08/13-WSLC-LegReport.pdf","200","application/pdf"],
+
+        ["20161228062422","http://housedemocrats.wa.gov/tmp/2013/08/Kirby_2013EOSLetter_TO-PRT.pdf","200","application/pdf"],
+
+        ["20161224164537","http://housedemocrats.wa.gov/tmp/2013/08/Kirby_2013EOSLetter_TO-PRT1.pdf","200","application/pdf"],
+
+        ["20161228064233","http://housedemocrats.wa.gov/tmp/2013/08/SR522-Realignment-Release-8-12-13_1_1.pdf","200","application/pdf"],
+
+        ["20161228062655","http://housedemocrats.wa.gov/tmp/2013/08/Tarleton-EOS-Newsletter-2013.pdf","200","application/pdf"],
+
+        ["20141121155831","http://housedemocrats.wa.gov/tmp/2013/09/3rdLDNewsletter2013.pdf","200","application/pdf"],
+
+        ["20161227233638","http://housedemocrats.wa.gov/tmp/2013/09/Hatfield-Blake-Takko-3way-newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20161224170734","http://housedemocrats.wa.gov/tmp/2013/09/Moscoso-eNewsletter-PDF-version-2013.pdf","200","application/pdf"],
+
+        ["20161228064257","http://housedemocrats.wa.gov/tmp/2013/09/Moscoso-eNewsletter-PDF-version-20131.pdf","200","application/pdf"],
+
+        ["20161227225021","http://housedemocrats.wa.gov/tmp/2013/10/BB13-13.pdf","200","application/pdf"],
+
+        ["20131109092525","http://housedemocrats.wa.gov/tmp/2013/10/Liias-Roberts-Healthcare-eNewsletter-PDF-2013.pdf","200","application/pdf"],
+
+        ["20161227233343","http://housedemocrats.wa.gov/tmp/2013/10/Orwall-eNewsletter-PDF-October-2013.pdf","200","application/pdf"],
+
+        ["20150327112015","http://housedemocrats.wa.gov/tmp/2013/10/Regence-Chiropractic-Insurance-Email.pdf","200","application/pdf"],
+
+        ["20161228062717","http://housedemocrats.wa.gov/tmp/2014/01/2013_24th-District-Newsletter.pdf","200","application/pdf"],
+
+        ["20141121142458","http://housedemocrats.wa.gov/tmp/2014/01/2014-3-way-newsletter-with-links.pdf","200","application/pdf"],
+
+        ["20140529142437","http://housedemocrats.wa.gov/tmp/2014/01/EarlyStartAct2014.pdf","200","application/pdf"],
+
+        ["20161228061903","http://housedemocrats.wa.gov/tmp/2014/01/EarlyStartAct2014Slides.pdf","200","application/pdf"],
+
+        ["20150321110731","http://housedemocrats.wa.gov/tmp/2014/01/Hatfield-Blake-Takko-3way-newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20161224164313","http://housedemocrats.wa.gov/tmp/2014/01/Minimum-Wage-Bill-Language.pdf","200","application/pdf"],
+
+        ["20140210235955","http://housedemocrats.wa.gov/tmp/2014/01/Minimum-Wage-FAQs.pdf","200","application/pdf"],
+
+        ["20161228061528","http://housedemocrats.wa.gov/tmp/2014/01/Minimum-Wage-Handout.pdf","200","application/pdf"],
+
+        ["20161227230228","http://housedemocrats.wa.gov/tmp/2014/01/MinimumWageOnePager.pdf","200","application/pdf"],
+
+        ["20150322020224","http://housedemocrats.wa.gov/tmp/2014/01/Moscoso-eNewsletter-PDF-version-2013.pdf","200","application/pdf"],
+
+        ["20150324185133","http://housedemocrats.wa.gov/tmp/2014/01/Orwall-eNewsletter-PDF-October-2013.pdf","200","application/pdf"],
+
+        ["20140207162343","http://housedemocrats.wa.gov:80/tmp/2014/01/Paid-Vacation-Summary-H-2965-1-7-14.pdf","200","application/pdf"],
+
+        ["20161224165827","http://housedemocrats.wa.gov/tmp/2014/01/TarletonTransportationSurveyData-2.pdf","200","application/pdf"],
+
+        ["20161224165611","http://housedemocrats.wa.gov/tmp/2014/01/TarletonTransportationSurveyData.pdf","200","application/pdf"],
+
+        ["20161228065018","http://housedemocrats.wa.gov/tmp/2014/02/02-04-2014-K-12-Update-Additional-Info-for-Ch-2.pdf","200","application/pdf"],
+
+        ["20161224171252","http://housedemocrats.wa.gov/tmp/2014/02/02-04-2014-McCleary-K-12-Funding-Litigation-F-2.pdf","200","application/pdf"],
+
+        ["20161228062134","http://housedemocrats.wa.gov/tmp/2014/02/2014-Capital-supplemental.pdf","200","application/pdf"],
+
+        ["20150630230230","http://housedemocrats.wa.gov/tmp/2014/02/2014-supplemental-mental-health-2.pdf","200","application/pdf"],
+
+        ["20150630132813","http://housedemocrats.wa.gov/tmp/2014/02/2014-supplemental-summary-2.pdf","200","application/pdf"],
+
+        ["20161227233614","http://housedemocrats.wa.gov/tmp/2014/02/Bipartisan-School-Const-Plan-2014-final-2.pdf","200","application/pdf"],
+
+        ["20150630132820","http://housedemocrats.wa.gov/tmp/2014/02/Early-Start-Act-handout.pdf","200","application/pdf"],
+
+        ["20161227231348","http://housedemocrats.wa.gov/tmp/2014/02/Education-Investment-Package.pdf","200","application/pdf"],
+
+        ["20150321115119","http://housedemocrats.wa.gov/tmp/2014/02/Feb-2014-Ortiz-Self-Enews-Final-PDF.pdf","200","application/pdf"],
+
+        ["20161227230950","http://housedemocrats.wa.gov/tmp/2014/02/HDC-2014-Town-Hall-List-1.pdf","200","application/pdf"],
+
+        ["20161228062151","http://housedemocrats.wa.gov/tmp/2014/02/HDC-2014-Town-Hall-List-2.pdf","200","application/pdf"],
+
+        ["20161224163410","http://housedemocrats.wa.gov/tmp/2014/02/HDC-2014-Town-Hall-List-3.pdf","200","application/pdf"],
+
+        ["20161227230955","http://housedemocrats.wa.gov/tmp/2014/02/HDC-2014-Town-Hall-List-4.pdf","200","application/pdf"],
+
+        ["20161228062157","http://housedemocrats.wa.gov/tmp/2014/02/HDC-2014-Town-Hall-List-5.pdf","200","application/pdf"],
+
+        ["20161224163523","http://housedemocrats.wa.gov/tmp/2014/02/HDC-2014-Town-Hall-List-6.pdf","200","application/pdf"],
+
+        ["20161227231035","http://housedemocrats.wa.gov/tmp/2014/02/HDC-2014-Town-Hall-List-7.pdf","200","application/pdf"],
+
+        ["20161228064529","http://housedemocrats.wa.gov/tmp/2014/02/Human-Trafficking-laws-from-2002-to-2013.pdf","200","application/pdf"],
+
+        ["20161224162430","http://housedemocrats.wa.gov/tmp/2014/02/minimum-wage-FAQs-3.pdf","200","application/pdf"],
+
+        ["20161227225855","http://housedemocrats.wa.gov/tmp/2014/02/Town-Hall-Notice.pdf","200","application/pdf"],
+
+        ["20161224170759","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-1a-Edu-C-to-C-early-learning.pdf","200","application/pdf"],
+
+        ["20161228062509","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-1b-Edu-C-to-C-K-12.pdf","200","application/pdf"],
+
+        ["20161227232803","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-1c-Edu-C-to-C-Higher-Ed.pdf","200","application/pdf"],
+
+        ["20161227232259","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-1d-Edu-C-to-C-Funding.pdf","200","application/pdf"],
+
+        ["20161228065043","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-2a-Healthy-Fam-Healthy-Comm-Health-Care-Nutrition.pdf","200","application/pdf"],
+
+        ["20161224171454","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-2b-Healthy-Fam-Healthy-Comm-At-risk-kids.pdf","200","application/pdf"],
+
+        ["20161228064910","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-2c-Healthy-Fam-Healthy-Comm-Veterans.pdf","200","application/pdf"],
+
+        ["20161224170955","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-2d-Healthy-Fam-Healthy-Comm-Enviro.pdf","200","application/pdf"],
+
+        ["20161227233802","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-3a-Safe-Comm-Cons-Prot-Public-Safety.pdf","200","application/pdf"],
+
+        ["20161228064648","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-3b-Safe-Comm-Cons-Prot-Alcohol-MJ.pdf","200","application/pdf"],
+
+        ["20161227233817","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-3c-Safe-Comm-Cons-Prot-Consumer-Prot.pdf","200","application/pdf"],
+
+        ["20161224165159","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-4a-Econ-Security-Jobs.pdf","200","application/pdf"],
+
+        ["20161228063417","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-4b-Econ-Security-Workers.pdf","200","application/pdf"],
+
+        ["20161224165856","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-4c-Econ-Security-Business.pdf","200","application/pdf"],
+
+        ["20161227231201","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-5a-Open-Dem-Voting.pdf","200","application/pdf"],
+
+        ["20161228063421","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-5b-Open-Dem-Transparency.pdf","200","application/pdf"],
+
+        ["20161228062730","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-6a-Budgets-Operating.pdf","200","application/pdf"],
+
+        ["20161224164616","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-6b-Budgets-Capital.pdf","200","application/pdf"],
+
+        ["20161228063507","http://housedemocrats.wa.gov/tmp/2014/03/2014-EOS-6c-Budgets-Transportation.pdf","200","application/pdf"],
+
+        ["20161227233839","http://housedemocrats.wa.gov/tmp/2014/03/House-Senate-joint-statement-March-7-2014-FINAL.pdf","200","application/pdf"],
+
+        ["20151222071508","http://housedemocrats.wa.gov/tmp/2014/04/19th-district-3-way-EOS-newsletter-FINAL.pdf","200","application/pdf"],
+
+        ["20141121171426","http://housedemocrats.wa.gov/tmp/2014/04/2014-2-way-newsletter_WEB-FINAL.pdf","200","application/pdf"],
+
+        ["20161228064604","http://housedemocrats.wa.gov/tmp/2014/04/2014-Spring-Wylie-Moeller-newsletter_WEB.pdf","200","application/pdf"],
+
+        ["20150321104703","http://housedemocrats.wa.gov/tmp/2014/04/McCoySellsRobinson-EOS-Newsletter-2014_Web.pdf","200","application/pdf"],
+
+        ["20161224165012","http://housedemocrats.wa.gov/tmp/2014/04/Orwall_2014_EOSNewsLegalLinks.pdf","200","application/pdf"],
+
+        ["20161224165645","http://housedemocrats.wa.gov/tmp/2014/04/Spring-2014-Ortiz-Self-EOS-FINAL.pdf","200","application/pdf"],
+
+        ["20140723220008","http://housedemocrats.wa.gov/tmp/2014/05/2014-Hunt-Reykal-2014-news-4.pdf","200","application/pdf"],
+
+        ["20150321214051","http://housedemocrats.wa.gov/tmp/2014/05/2014-Ortiz-Self-EOS-NL_Print-FINAL.pdf","200","application/pdf"],
+
+        ["20150630230250","http://housedemocrats.wa.gov/tmp/2014/05/Bergquist-2014-eos-news6.pdf","200","application/pdf"],
+
+        ["20161227230655","http://housedemocrats.wa.gov/tmp/2014/05/BilligOrmsbyRiccelli_WEB.pdf","200","application/pdf"],
+
+        ["20150402001927","http://housedemocrats.wa.gov/tmp/2014/05/Gregerson-EOS2014Links.pdf","200","application/pdf"],
+
+        ["20150321111535","http://housedemocrats.wa.gov/tmp/2014/05/Kagi-2014-Newsletter.pdf","200","application/pdf"],
+
+        ["20150403042426","http://housedemocrats.wa.gov/tmp/2014/05/Orwall_2014_EOSNewsLegal.pdf","200","application/pdf"],
+
+        ["20150321065902","http://housedemocrats.wa.gov/tmp/2014/05/PROOF-2-27th-Dist-Newsletter-2.pdf","200","application/pdf"],
+
+        ["20141121170921","http://housedemocrats.wa.gov/tmp/2014/05/PROOF-7-2014-Freeman-EOS-news-2.pdf","200","application/pdf"],
+
+        ["20150401232235","http://housedemocrats.wa.gov/tmp/2014/05/Santos-2014-EOS-News.pdf","200","application/pdf"],
+
+        ["20150321101718","http://housedemocrats.wa.gov/tmp/2014/05/Springer-Goodman-2014-eos-spread-to-print.pdf","200","application/pdf"],
+
+        ["20150602155256","http://housedemocrats.wa.gov/tmp/2014/05/Stonier-2014-EOS-News-to-print.pdf","200","application/pdf"],
+
+        ["20161227233622","http://housedemocrats.wa.gov/tmp/2014/06/2014-36th-District-EOS-News-revised-panel.pdf","200","application/pdf"],
+
+        ["20150326233307","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-1a-Edu-C-to-C-early-learning.pdf","200","application/pdf"],
+
+        ["20150402160518","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-1b-Edu-C-to-C-K-12.pdf","200","application/pdf"],
+
+        ["20141121142722","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-1c-Edu-C-to-C-Higher-Ed.pdf","200","application/pdf"],
+
+        ["20150326234204","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-1d-Edu-C-to-C-Funding.pdf","200","application/pdf"],
+
+        ["20150402160412","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-2a-Healthy-Fam-Healthy-Comm-Health-Care-Nutrition.pdf","200","application/pdf"],
+
+        ["20150324174602","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-2b-Healthy-Fam-Healthy-Comm-At-risk-kids.pdf","200","application/pdf"],
+
+        ["20150402154848","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-2c-Healthy-Fam-Healthy-Comm-Veterans.pdf","200","application/pdf"],
+
+        ["20150330101610","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-2d-Healthy-Fam-Healthy-Comm-Enviro.pdf","200","application/pdf"],
+
+        ["20150325071029","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-3a-Safe-Comm-Cons-Prot-Public-Safety.pdf","200","application/pdf"],
+
+        ["20150402160325","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-3b-Safe-Comm-Cons-Prot-Alcohol-MJ.pdf","200","application/pdf"],
+
+        ["20150326233553","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-3c-Safe-Comm-Cons-Prot-Consumer-Prot.pdf","200","application/pdf"],
+
+        ["20150330100357","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-4a-Econ-Security-Jobs.pdf","200","application/pdf"],
+
+        ["20150402160352","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-4b-Econ-Security-Workers.pdf","200","application/pdf"],
+
+        ["20141121180501","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-4c-Econ-Security-Business.pdf","200","application/pdf"],
+
+        ["20150402001915","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-5a-Open-Dem-Voting.pdf","200","application/pdf"],
+
+        ["20150325071726","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-5b-Open-Dem-Transparency.pdf","200","application/pdf"],
+
+        ["20150325071142","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-6a-Budgets-Operating.pdf","200","application/pdf"],
+
+        ["20150324174348","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-6b-Budgets-Capital.pdf","200","application/pdf"],
+
+        ["20150324181003","http://housedemocrats.wa.gov/tmp/2014/06/2014-EOS-6c-Budgets-Transportation.pdf","200","application/pdf"],
+
+        ["20150322012512","http://housedemocrats.wa.gov/tmp/2014/06/3-way-EOS-News-PROOF-3.pdf","200","application/pdf"],
+
+        ["20150403044516","http://housedemocrats.wa.gov/tmp/2014/06/Fitzgibbon-eos-news-2014-8.5x11-proof-4.pdf","200","application/pdf"],
+
+        ["20150122093847","http://housedemocrats.wa.gov:80/tmp/2014/06/Frockt-Pollett-Farrell-News.pdf","200","application/pdf"],
+
+        ["20150321214339","http://housedemocrats.wa.gov/tmp/2014/06/Hargrove_DeWege_Tharinger_2014_EOS.pdf","200","application/pdf"],
+
+        ["20161227233402","http://housedemocrats.wa.gov/tmp/2014/06/Hargrove_DeWege_Tharinger_2014_EOS1.pdf","200","application/pdf"],
+
+        ["20141121162043","http://housedemocrats.wa.gov/tmp/2014/06/Hunter_2014EOSnewsletter.pdf","200","application/pdf"],
+
+        ["20161224170928","http://housedemocrats.wa.gov/tmp/2014/06/Oil-train-letter-to-the-White-House-Final.pdf","200","application/pdf"],
+
+        ["20161228064736","http://housedemocrats.wa.gov/tmp/2014/06/Oil-train-letter-to-the-White-House-Final1.pdf","200","application/pdf"],
+
+        ["20161228061045","http://housedemocrats.wa.gov/tmp/2014/06/Senn-2014-EOS.pdf","200","application/pdf"],
+
+        ["20161228061728","http://housedemocrats.wa.gov/tmp/2014/08/HDC-Comm-Director-2014.pdf","200","application/pdf"],
+
+        ["20161224163124","http://housedemocrats.wa.gov/tmp/2014/08/HDC-Policy-Director-2014.pdf","200","application/pdf"],
+
+        ["20151223114521","http://housedemocrats.wa.gov/tmp/2014/09/HDC-Comm-Specialist-2014.pdf","200","application/pdf"],
+
+        ["20151226112644","http://housedemocrats.wa.gov/tmp/2014/09/LA-Job-description-2.pdf","200","application/pdf"],
+
+        ["20161227234031","http://housedemocrats.wa.gov/tmp/2014/12/Complete-List-of-House-Democratic-Caucus-Committee-Members.pdf","200","application/pdf"],
+
+        ["20161224163130","http://housedemocrats.wa.gov/tmp/2014/12/Med-School-Press-Release.pdf","200","application/pdf"],
+
+        ["20161227231256","http://housedemocrats.wa.gov/tmp/2014/12/OSPI-School-nutrition-grant.pdf","200","application/pdf"],
+
+        ["20161228061546","http://housedemocrats.wa.gov/tmp/2014/12/WSU-Infographic-FINAL.pdf","200","application/pdf"],
+
+        ["20161224163810","http://housedemocrats.wa.gov/tmp/2015/01/Kilduff-2015-EOS-postcard.pdf","200","application/pdf"],
+
+        ["20161228061118","http://housedemocrats.wa.gov/tmp/2015/02/2015-Town-Halls1.pdf","200","application/pdf"],
+
+        ["20161224170856","http://housedemocrats.wa.gov/tmp/2015/02/Human-Trafficking-laws-from-2002-to-2014.pdf","200","application/pdf"],
+
+        ["20161228062119","http://housedemocrats.wa.gov/tmp/2015/02/MOC-Statement-Feb-19-PDF.pdf","200","application/pdf"],
+
+        ["20150404161640","http://housedemocrats.wa.gov/tmp/2015/02/Surplus-or-Deficit-FINAL.pdf","200","application/pdf"],
+
+        ["20150526131655","http://housedemocrats.wa.gov/tmp/2015/02/WA-ECE-Quality.pdf","200","application/pdf"],
+
+        ["20161228061336","http://housedemocrats.wa.gov/tmp/2015/03/2015-Town-Halls-1.pdf","200","application/pdf"],
+
+        ["20161228061340","http://housedemocrats.wa.gov/tmp/2015/03/2015-Town-Halls-v3.pdf","200","application/pdf"],
+
+        ["20150315010425","http://housedemocrats.wa.gov/tmp/2015/03/2015-Town-Halls-v4.pdf","200","application/pdf"],
+
+        ["20161227225230","http://housedemocrats.wa.gov/tmp/2015/03/2015-Town-Halls.pdf","200","application/pdf"],
+
+        ["20150505085817","http://housedemocrats.wa.gov:80/tmp/2015/03/Back-to-Business-Plan-FINAL.pdf","200","application/pdf"],
+
+        ["20161224165756","http://housedemocrats.wa.gov/tmp/2015/03/Budget-Power-Point-Town-Hall-2015.pdf","200","application/pdf"],
+
+        ["20151230134306","http://housedemocrats.wa.gov/tmp/2015/03/Close-Costly-Tax-Breaks-FINAL.pdf","200","application/pdf"],
+
+        ["20151222175539","http://housedemocrats.wa.gov/tmp/2015/03/EL-and-Higher-Ed-FINAL.pdf","200","application/pdf"],
+
+        ["20161224165341","http://housedemocrats.wa.gov/tmp/2015/03/HDC-Leadership-Letter-to-Senate.pdf","200","application/pdf"],
+
+        ["20160101084737","http://housedemocrats.wa.gov/tmp/2015/03/K12-and-teachers-FINAL.pdf","200","application/pdf"],
+
+        ["20151229142055","http://housedemocrats.wa.gov/tmp/2015/03/The-Fair-Share-Tax-FINAL.pdf","200","application/pdf"],
+
+        ["20150325212925","http://housedemocrats.wa.gov/tmp/2015/03/Town-Hall-Flyer_2015.pdf","200","application/pdf"],
+
+        ["20161224171309","http://housedemocrats.wa.gov/tmp/2015/04/041015_SOM-Faculty-Staff-Students-WWAMI-Spokane.pdf","200","application/pdf"],
+
+        ["20161224170410","http://housedemocrats.wa.gov/tmp/2015/04/Bridge-Landing-Illustration-Updated.pdf","200","application/pdf"],
+
+        ["20161224161959","http://housedemocrats.wa.gov/tmp/2015/04/Chief-Clerk-Letter.pdf","200","application/pdf"],
+
+        ["20161224163007","http://housedemocrats.wa.gov/tmp/2015/04/Colon-Cancer-Resolution.pdf","200","application/pdf"],
+
+        ["20161227233843","http://housedemocrats.wa.gov/tmp/2015/04/Garfield-High-School-Basketball-Team-Resolution.pdf","200","application/pdf"],
+
+        ["20150423192738","http://housedemocrats.wa.gov/tmp/2015/04/House-v-Senate-Transportation-Comparison-Chart.pdf","200","application/pdf"],
+
+        ["20161224165115","http://housedemocrats.wa.gov/tmp/2015/04/ICW-College-Presidents-letter.pdf","200","application/pdf"],
+
+        ["20161227231352","http://housedemocrats.wa.gov/tmp/2015/04/LEAP-Document-2015-2-49th-LD.pdf","200","application/pdf"],
+
+        ["20160104122956","http://housedemocrats.wa.gov/tmp/2015/04/MH-SN-FINAL.pdf","200","application/pdf"],
+
+        ["20161228063218","http://housedemocrats.wa.gov/tmp/2015/04/Tiger-Grant-Brochure-11-03-14-2.pdf","200","application/pdf"],
+
+        ["20161224171558","http://housedemocrats.wa.gov/tmp/2015/05/COVER-PAGE-for-Proposed-Second-Substitute-House-Bill-1314.pdf","200","application/pdf"],
+
+        ["20161227233708","http://housedemocrats.wa.gov/tmp/2015/05/Proposed-Second-Substitute-House-Bill-13141.pdf","200","application/pdf"],
+
+        ["20160102124932","http://housedemocrats.wa.gov/tmp/2015/06/Auditor-Kelley-resignation-request-from-legislators-final-06-26-15.pdf","200","application/pdf"],
+
+        ["20160102093022","http://housedemocrats.wa.gov/tmp/2015/06/House-Democrats-Budget-Proposal-Handout-FINAL.pdf","200","application/pdf"],
+
+        ["20161224171605","http://housedemocrats.wa.gov/tmp/2015/07/Gerry-Pollet-Post-Session-Newsletter-Text-FINAL-7-21-15-00000002.pdf","200","application/pdf"],
+
+        ["20161228064348","http://housedemocrats.wa.gov/tmp/2015/09/2015-3-way-EOS-news-24th-dist-to-print.pdf","200","application/pdf"],
+
+        ["20161227231323","http://housedemocrats.wa.gov/tmp/2015/09/3rd-District-EOS-newsletter.pdf","200","application/pdf"],
+
+        ["20161224164724","http://housedemocrats.wa.gov/tmp/2015/10/3rd-District-EOS-Newsletter1.pdf","200","application/pdf"],
+
+        ["20161227230551","http://housedemocrats.wa.gov/tmp/2015/11/2015-19th-Survey-FINAL.pdf","200","application/pdf"],
+
+        ["20161227230558","http://housedemocrats.wa.gov/tmp/2015/11/2015-19th-Survey-FINAL1.pdf","200","application/pdf"],
+
+        ["20161224165422","http://housedemocrats.wa.gov/tmp/2015/11/2015-Survey-38th-District-FINAL.pdf","200","application/pdf"],
+
+        ["20161224164334","http://housedemocrats.wa.gov/tmp/2015/11/Appleton_2015SessionUpdate.pdf","200","application/pdf"],
+
+        ["20161224165217","http://housedemocrats.wa.gov/tmp/2015/11/Refugee-Letter-to-the-Governor.pdf","200","application/pdf"],
+
+        ["20161227230258","http://housedemocrats.wa.gov/tmp/2016/01/2015-transportation.pdf","200","application/pdf"],
+
+        ["20161227231337","http://housedemocrats.wa.gov/tmp/2016/01/3.3.16-Comm-staff-by-member.pdf","200","application/pdf"],
+
+        ["20161228061559","http://housedemocrats.wa.gov/tmp/2016/01/Chopp_2016News_Proof3.pdf","200","application/pdf"],
+
+        ["20161227231358","http://housedemocrats.wa.gov/tmp/2016/01/Kuderer_2015Newsletter_PRINT.pdf","200","application/pdf"],
+
+        ["20161227233902","http://housedemocrats.wa.gov/tmp/2016/01/Letter-from-Reps-to-Planned-Parenthood-Teen-Advocates.pdf","200","application/pdf"],
+
+        ["20161224134805","http://housedemocrats.wa.gov/tmp/2016/02/2016-HDC-Town-Hall.pdf","200","application/pdf"],
+
+        ["20161224162442","http://housedemocrats.wa.gov/tmp/2016/02/2016-HDC-Town-Halls.pdf","200","application/pdf"],
+
+        ["20161224171233","http://housedemocrats.wa.gov/tmp/2016/02/27th-Letter-on-the-proposed-methanol-plant-002.pdf","200","application/pdf"],
+
+        ["20161224170939","http://housedemocrats.wa.gov/tmp/2016/02/27th-Letter-on-the-proposed-methanol-plant.pdf","200","application/pdf"],
+
+        ["20161227233950","http://housedemocrats.wa.gov/tmp/2016/02/Economic-Impact-of-Proposed-Solar-Incentives-Final-Report.pdf","200","application/pdf"],
+
+        ["20161021015757","http://housedemocrats.wa.gov:80/tmp/2016/02/Ensuring-Safe-Communities.pdf","200","application/pdf"],
+
+        ["20161228061957","http://housedemocrats.wa.gov/tmp/2016/02/FINAL-Budget-Cover-Page.pdf","200","application/pdf"],
+
+        ["20161228063547","http://housedemocrats.wa.gov/tmp/2016/02/FINAL-Budget-Foster-Kids-One-Pager.pdf","200","application/pdf"],
+
+        ["20161228063234","http://housedemocrats.wa.gov/tmp/2016/02/FINAL-Budget-Homeless-One-Pager.pdf","200","application/pdf"],
+
+        ["20161228064121","http://housedemocrats.wa.gov/tmp/2016/02/FINAL-Budget-Mental-Health-One-Pager.pdf","200","application/pdf"],
+
+        ["20161227230824","http://housedemocrats.wa.gov/tmp/2016/02/FINAL-Education-McCleary.pdf","200","application/pdf"],
+
+        ["20161224171336","http://housedemocrats.wa.gov/tmp/2016/02/FINAL-Recruiting-and-Retaining-Quality-Teachers.pdf","200","application/pdf"],
+
+        ["20161228062943","http://housedemocrats.wa.gov/tmp/2016/02/Fully-Funding-Public-Education.pdf","200","application/pdf"],
+
+        ["20161227233256","http://housedemocrats.wa.gov/tmp/2016/02/HDC-Comm-staff-contacts-by-member.pdf","200","application/pdf"],
+
+        ["20160208023634","http://housedemocrats.wa.gov:80/tmp/2016/02/I-405-Letter-to-Secretary-Peterson-Commissioner-Haley.pdf","200","application/pdf"],
+
+        ["20161224165737","http://housedemocrats.wa.gov/tmp/2016/02/January-19-Farm-to-School-Letter.pdf","200","application/pdf"],
+
+        ["20161224161734","http://housedemocrats.wa.gov/tmp/2016/02/Jobs-and-Economy.pdf","200","application/pdf"],
+
+        ["20161224164109","http://housedemocrats.wa.gov/tmp/2016/02/Making-College-Accessible.pdf","200","application/pdf"],
+
+        ["20161228062014","http://housedemocrats.wa.gov/tmp/2016/02/Promoting-Mental-Health.pdf","200","application/pdf"],
+
+        ["20161228061346","http://housedemocrats.wa.gov/tmp/2016/02/Women-and-Families.pdf","200","application/pdf"],
+
+        ["20161219172321","http://housedemocrats.wa.gov/tmp/2016/03/3.28.16-Comm-staff-by-member.pdf","200","application/pdf"],
+
+        ["20161224162747","http://housedemocrats.wa.gov/tmp/2016/03/UTC-Release_03102016.pdf","200","application/pdf"],
+
+        ["20161227234101","http://housedemocrats.wa.gov/tmp/2016/03/Why-we-need-conditional-loans-enrollment-increases-and-mentoring-for-teacher-shortage-in-WA-as-passed-002.pdf","200","application/pdf"],
+
+        ["20161228064408","http://housedemocrats.wa.gov/tmp/2016/04/City-of-Medina-Ltr-re-520-Bridge-48th-.pdf","200","application/pdf"],
+
+        ["20161224165813","http://housedemocrats.wa.gov/tmp/2016/04/Kuderer-EOS-Newsletter-2016-FINAL.pdf","200","application/pdf"],
+
+        ["20161228063426","http://housedemocrats.wa.gov/tmp/2016/04/Kuderer-EOS-Newsletter-2016_PRINT.pdf","200","application/pdf"],
+
+        ["20161224164807","http://housedemocrats.wa.gov/tmp/2016/04/Kuderer_2015Newsletter_PRINT.pdf","200","application/pdf"],
+
+        ["20161224170422","http://housedemocrats.wa.gov/tmp/2016/05/19th-District-2016-News-3-way_WEB-1.pdf","200","application/pdf"],
+
+        ["20161228063431","http://housedemocrats.wa.gov/tmp/2016/05/19th-District-2016-News-3-way_WEB.pdf","200","application/pdf"],
+
+        ["20161227232325","http://housedemocrats.wa.gov/tmp/2016/05/2016-Ortiz-Self-EOS-News-WEB-1.pdf","200","application/pdf"],
+
+        ["20161227231558","http://housedemocrats.wa.gov/tmp/2016/05/2016-Ortiz-Self-EOS-News-WEB.pdf","200","application/pdf"],
+
+        ["20170210205024","http://housedemocrats.wa.gov/tmp/2016/05/2016billig-riccelli-ormsby-3rdLD.pdf","200","application/pdf"],
+
+        ["20161228062737","http://housedemocrats.wa.gov/tmp/2016/05/Kirby_2016-EOS-Newsletter_WEB.pdf","200","application/pdf"],
+
+        ["20161228064821","http://housedemocrats.wa.gov/tmp/2016/05/McCoySellsRobinson-EOS-Newsletter-2016_WEB.pdf","200","application/pdf"],
+
+        ["20161224163024","http://housedemocrats.wa.gov/tmp/2016/05/Orwall_2016_EOSNews_Web.pdf","200","application/pdf"],
+
+        ["20161228063021","http://housedemocrats.wa.gov/tmp/2016/05/TharingerDeWege-2016-EOS_PRINT.pdf","200","application/pdf"],
+
+        ["20161227232135","http://housedemocrats.wa.gov/tmp/2016/05/Wylie-2016-EOS-Newsletter_WEB.pdf","200","application/pdf"],
+
+        ["20161228064846","http://housedemocrats.wa.gov/tmp/2016/06/2016-Billig-Ricelli-Ormsby-EOS-3-way-Mailer.pdf","200","application/pdf"],
+
+        ["20161227232149","http://housedemocrats.wa.gov/tmp/2016/06/2016-Kilduff-EOS-Mailer-PRINT.pdf","200","application/pdf"],
+
+        ["20161228062520","http://housedemocrats.wa.gov/tmp/2016/06/27th-EOS-newsletter_reduced.pdf","200","application/pdf"],
+
+        ["20161228063756","http://housedemocrats.wa.gov/tmp/2016/06/Bergquist-2016-EOS-Newsletter_PRINT.pdf","200","application/pdf"],
+
+        ["20161224170805","http://housedemocrats.wa.gov/tmp/2016/06/Cody_EOS_Newsletter_2016_8.5x11_PRINT.pdf","200","application/pdf"],
+
+        ["20161224171522","http://housedemocrats.wa.gov/tmp/2016/06/Financial-Reporting-Summary-SY-14-15-OSPI-2016-Apr.pdf","200","application/pdf"],
+
+        ["20161224162917","http://housedemocrats.wa.gov/tmp/2016/06/Hudgins-2016-EOS-PRINT.pdf","200","application/pdf"],
+
+        ["20161228064619","http://housedemocrats.wa.gov/tmp/2016/06/K-12-Education-Leg-Handbook-OPR-2015-Jan.pdf","200","application/pdf"],
+
+        ["20161224165944","http://housedemocrats.wa.gov/tmp/2016/06/K-12-Finance-Overview-OPR-2015-Jan.pdf","200","application/pdf"],
+
+        ["20161228063442","http://housedemocrats.wa.gov/tmp/2016/06/Kuderer-EOS-Newsletter-2016_PRINT.pdf","200","application/pdf"],
+
+        ["20161228065030","http://housedemocrats.wa.gov/tmp/2016/06/Overview-of-K-12-Public-School-Staffing-OPR-2016-Jun.pdf","200","application/pdf"],
+
+        ["20161228063256","http://housedemocrats.wa.gov/tmp/2016/06/Santos-2016-EOS-Newsletter-PRINT.pdf","200","application/pdf"],
+
+        ["20161227231651","http://housedemocrats.wa.gov/tmp/2016/06/Senn-2016-EOS-Postcard_PRINT.pdf","200","application/pdf"],
+
+        ["20161228063555","http://housedemocrats.wa.gov/tmp/2016/06/Springer-Goodman-2016_8.5x14_PRINT.pdf","200","application/pdf"],
+
+        ["20161224164859","http://housedemocrats.wa.gov/tmp/2016/06/TharingerDeWege2016EOS-PRINT.pdf","200","application/pdf"],
+
+        ["20240619131240","http://housedemocrats.wa.gov/tmp/2016/12/2017-HDC-Committee-Assignments.pdf","200","application/pdf"],
+
+        ["20221109001408","https://housedemocrats.wa.gov/tmp/2016/12/HDC-Committees-2017-2.pdf","200","application/pdf"],
+
+        ["20210423043310","https://housedemocrats.wa.gov/tmp/2017/01/Democrats-Education-Funding-Recommendations.pdf","200","application/pdf"],
+
+        ["20170225011819","http://housedemocrats.wa.gov/tmp/2017/01/Estimated-Impact-of-Levy-Cliff-Delay-By-District.pdf","200","application/pdf"],
+
+        ["20210917160136","http://housedemocrats.wa.gov/tmp/2017/01/Letter-Regarding-Executive-Order-Protecting-the-Nation-from-Foreign-Terrorist-Entry-into-the-United-States.pdf","200","application/pdf"],
+
+        ["20210917223253","http://housedemocrats.wa.gov/tmp/2017/01/SCQISH-Preliminary-Recommendations.pdf","200","application/pdf"],
+
+        ["20240610090605","https://housedemocrats.wa.gov/tmp/2017/02/Bergquist-Edu-Survey-Comments.pdf","200","application/pdf"],
+
+        ["20240610051235","https://housedemocrats.wa.gov/tmp/2017/02/Bergquist-Education-Survey-Pie.pdf","200","application/pdf"],
+
+        ["20240615231506","https://housedemocrats.wa.gov/tmp/2017/02/Edu-Fun-Results-Q1-6.pdf","200","application/pdf"],
+
+        ["20261118090432","https://housedemocrats.wa.gov/tmp/2017/02/Edu-Fund-Results-Q7.pdf","200","application/pdf"],
+
+        ["20261118090432","https://housedemocrats.wa.gov/tmp/2017/02/HOT-Lanes-Results-Q1-4.pdf","200","application/pdf"],
+
+        ["20261118090430","https://housedemocrats.wa.gov/tmp/2017/02/HOT-Lanes-Results-Q5.pdf","200","application/pdf"],
+
+        ["20211127103631","https://housedemocrats.wa.gov/tmp/2017/02/House-Education-Funding-Solutions.pdf","200","application/pdf"],
+
+        ["20240512233311","https://housedemocrats.wa.gov/tmp/2017/02/Reimagining-Foster-Care-Budget-Plan.pdf","200","application/pdf"],
+
+        ["20240612205007","https://housedemocrats.wa.gov/tmp/2017/03/2017-Budget-Policy-Highlights.pdf","200","application/pdf"],
+
+        ["20240615233917","https://housedemocrats.wa.gov/tmp/2017/03/Controversial-Bills-Survey-3.14-Q1-8.pdf","200","application/pdf"],
+
+        ["20240615192203","https://housedemocrats.wa.gov/tmp/2017/03/Controversial-Bills-Survey-3.14-Q9.pdf","200","application/pdf"],
+
+        ["20240615220427","https://housedemocrats.wa.gov/tmp/2017/03/Education-Fundign-Survey-Results-2.23-Q7.pdf","200","application/pdf"],
+
+        ["20190608003054","http://housedemocrats.wa.gov/tmp/2017/03/FINAL-2017-Budget-Rollout-Media-Documents-_handout-version.pdf","200","application/pdf"],
+
+        ["20171020141437","http://housedemocrats.wa.gov/tmp/2017/03/FINAL-Media-Handout-2017-Revenue-Package.pdf","200","application/pdf"],
+
+        ["20251126235505","https://housedemocrats.wa.gov/tmp/2017/03/Frame_3-2017_Town_Hall_Flyer.pdf","200","application/pdf"],
+
+        ["20240615210338","https://housedemocrats.wa.gov/tmp/2017/03/Hot-Lanes-Survey-3.14-Q1-4.pdf","200","application/pdf"],
+
+        ["20240615213027","https://housedemocrats.wa.gov/tmp/2017/03/Hot-Lanes-Survey-3.14-Q5.pdf","200","application/pdf"],
+
+        ["20261118060335","https://housedemocrats.wa.gov/tmp/2017/04/4.20-Comm-Survey-Q1-5.pdf","200","application/pdf"],
+
+        ["20261118060335","https://housedemocrats.wa.gov/tmp/2017/04/4.20-Comm-Survey-Q6.pdf","200","application/pdf"],
+
+        ["20261118060333","https://housedemocrats.wa.gov/tmp/2017/04/Budget-Comparison-Survey-4.20-Q1-2.pdf","200","application/pdf"],
+
+        ["20261118060338","https://housedemocrats.wa.gov/tmp/2017/04/Budget-Comparison-Survey-4.20-Q3.pdf","200","application/pdf"],
+
+        ["20250516023710","https://housedemocrats.wa.gov/tmp/2017/04/Communication-Survey-4.4-Q1-5.pdf","200","application/pdf"],
+
+        ["20250516035459","https://housedemocrats.wa.gov/tmp/2017/04/Communication-Survey-4.4-Q6.pdf","200","application/pdf"],
+
+        ["20250516034323","https://housedemocrats.wa.gov/tmp/2017/04/Controversial-Bills-Survey-4.4-Q1-8.pdf","200","application/pdf"],
+
+        ["20250516032031","https://housedemocrats.wa.gov/tmp/2017/04/Controversial-Bills-Survey-4.4-Q9.pdf","200","application/pdf"],
+
+        ["20240701011634","https://housedemocrats.wa.gov/tmp/2017/04/H-2560.2.pdf","200","application/pdf"],
+
+        ["20211209104130","https://housedemocrats.wa.gov/tmp/2017/04/House-Senate-Budgets.pdf","200","application/pdf"],
+
+        ["20190323012813","http://housedemocrats.wa.gov/tmp/2017/04/Member-Resolution-in-Support-of-Science-1.pdf","200","application/pdf"],
+
+        ["20240702004632","https://housedemocrats.wa.gov/tmp/2017/04/Rep-Hansen-bill-summary.pdf","200","application/pdf"],
+
+        ["20240623045851","http://housedemocrats.wa.gov/tmp/2017/06/Top-5-Senate-Republican-Budget-Myths.pdf","200","application/pdf"],
+
+        ["20240523133635","http://housedemocrats.wa.gov/tmp/2017/09/Airplane-Noise-Letter-to-Port-of-Seattle.pdf","200","application/pdf"],
+
+        ["20240701075029","http://housedemocrats.wa.gov/tmp/2017/09/DACA-letter-9.21.pdf","200","application/pdf"],
+
+        ["20170923024425","http://housedemocrats.wa.gov/tmp/2017/09/Letter-to-President-Schulz-September-2017-003.pdf","200","application/pdf"],
+
+        ["20240803222207","https://housedemocrats.wa.gov/tmp/2017/09/Representative-Beth-Doglio_Outstanding-Legislator-2017.pdf","200","application/pdf"],
+
+        ["20251127021228","https://housedemocrats.wa.gov/tmp/2017/10/McCoySellsRobinson-EOS-Newsletter-2017-Final-1.pdf","200","application/pdf"],
+
+        ["20230530080544","https://housedemocrats.wa.gov/tmp/2018/01/CapitalBudgetHighlights.pdf","200","application/pdf"],
+
+        ["20240610233655","https://housedemocrats.wa.gov/tmp/2018/01/EQUAL-PAY-Debunking-the-Claims-sheet.pdf","200","application/pdf"],
+
+        ["20250418000430","https://housedemocrats.wa.gov/tmp/2018/01/QA_-State-House-speaker-on-taxes-death-penalty-harassment-_-HeraldNet.pdf","200","application/pdf"],
+
+        ["20240705113923","https://housedemocrats.wa.gov/tmp/2018/02/Bergquist-Gov-Budget-Prop-Survey.pdf","200","application/pdf"],
+
+        ["20240803204640","https://housedemocrats.wa.gov/tmp/2018/02/Capital-Gains-Clark-County-2018.pdf","200","application/pdf"],
+
+        ["20220124235955","https://housedemocrats.wa.gov/tmp/2018/02/MASTER-2018-Op-Budget-Highlights-reduced.pdf","200","application/pdf"],
+
+        ["20250508195654","https://housedemocrats.wa.gov/tmp/2018/03/Bergquist-Immigration-3-1.pdf","200","application/pdf"],
+
+        ["20240803144040","https://housedemocrats.wa.gov/tmp/2018/03/March-for-our-Lives-letter-FINAL.pdf","200","application/pdf"],
+
+        ["20191014080629","https://housedemocrats.wa.gov/tmp/2018/03/SB-6617-HDC-veto-request-letter.pdf","200","application/pdf"],
+
+        ["20230206160044","https://housedemocrats.wa.gov/tmp/2018/04/2018-Washington-Womens-Commission.pdf","200","application/pdf"],
+
+        ["20210917173223","https://housedemocrats.wa.gov/tmp/2018/04/Jan-30-Feb-28.pdf","200","application/pdf"],
+
+        ["20210917170821","https://housedemocrats.wa.gov/tmp/2018/04/Jan-8-Jan-29.pdf","200","application/pdf"],
+
+        ["20210917162448","https://housedemocrats.wa.gov/tmp/2018/04/March-1-March-8.pdf","200","application/pdf"],
+
+        ["20240616135820","https://housedemocrats.wa.gov/tmp/2018/05/2018-Kilduff-EOS-Newsletter_27331_PRINT.pdf","200","application/pdf"],
+
+        ["20261118222022","https://housedemocrats.wa.gov/tmp/2018/05/2018-Ortiz-Self-EOS-Newsletter_WEB.pdf","200","application/pdf"],
+
+        ["20261118182230","https://housedemocrats.wa.gov/tmp/2018/05/2018-Pettigrew-EOS-news.pdf","200","application/pdf"],
+
+        ["20211209064105","https://housedemocrats.wa.gov/tmp/2018/05/22nd-district-2018-EOS-News-COLOR.pdf","200","application/pdf"],
+
+        ["20260207223142","https://housedemocrats.wa.gov/tmp/2018/05/27288_36th-EOS_print.pdf","200","application/pdf"],
+
+        ["20260207111210","https://housedemocrats.wa.gov/tmp/2018/05/27355_Frame-EOS_print-002.pdf","200","application/pdf"],
+
+        ["20211024102212","https://housedemocrats.wa.gov/tmp/2018/05/27359_Valdex-EOS_print.pdf","200","application/pdf"],
+
+        ["20261119064420","https://housedemocrats.wa.gov/tmp/2018/05/27368_McBride-EOS_print.pdf","200","application/pdf"],
+
+        ["20190919191633","https://housedemocrats.wa.gov/tmp/2018/05/43rd-district-legislative-report-2018.pdf","200","application/pdf"],
+
+        ["20210917155319","https://housedemocrats.wa.gov/tmp/2018/05/April-1-April-28.pdf","200","application/pdf"],
+
+        ["20210917163927","https://housedemocrats.wa.gov/tmp/2018/05/April-29-May-5-2018.pdf","200","application/pdf"],
+
+        ["20240616110751","https://housedemocrats.wa.gov/tmp/2018/05/Billig-Ricelli-Ormsby-EOS-2018-3-way.pdf","200","application/pdf"],
+
+        ["20211209092926","https://housedemocrats.wa.gov/tmp/2018/05/Billig-Ricelli-Ormsby-EOS-2018-3-way_PRINT.pdf","200","application/pdf"],
+
+        ["20211128085719","https://housedemocrats.wa.gov/tmp/2018/05/Blake-EOSNewsletter2018-Web.pdf","200","application/pdf"],
+
+        ["20240610161153","https://housedemocrats.wa.gov/tmp/2018/05/Gregerson_EOS_Newsletter_2018.pdf","200","application/pdf"],
+
+        ["20211209074750","https://housedemocrats.wa.gov/tmp/2018/05/Hudgin_EOS_2018_Postcard-1_PRINT.pdf","200","application/pdf"],
+
+        ["20211209063948","https://housedemocrats.wa.gov/tmp/2018/05/Hudgin_EOS_2018_Postcard-2_PRINT.pdf","200","application/pdf"],
+
+        ["20211209082132","https://housedemocrats.wa.gov/tmp/2018/05/Kagi-2018-EOS.pdf","200","application/pdf"],
+
+        ["20210917160051","https://housedemocrats.wa.gov/tmp/2018/05/March-11-March-31.pdf","200","application/pdf"],
+
+        ["20210917171351","https://housedemocrats.wa.gov/tmp/2018/05/May-6-May-12-2018.pdf","200","application/pdf"],
+
+        ["20261119061631","https://housedemocrats.wa.gov/tmp/2018/05/Orwall-2018EOSNewsletter-Web.pdf","200","application/pdf"],
+
+        ["20211209072511","https://housedemocrats.wa.gov/tmp/2018/05/Palumbo-Kloba-Stanford-2018-EOS-Newsletter-27335-PRINT.pdf","200","application/pdf"],
+
+        ["20240723205437","https://housedemocrats.wa.gov/tmp/2018/05/Peterson-2018-EOS-Postcard_PRINT.pdf","200","application/pdf"],
+
+        ["20211016141721","https://housedemocrats.wa.gov/tmp/2018/05/Pollet_EOS_Newsletter_2018_PRINT.pdf","200","application/pdf"],
+
+        ["20211209073514","https://housedemocrats.wa.gov/tmp/2018/05/Reeves-2018-EOS-Newsletter_PRINT.pdf","200","application/pdf"],
+
+        ["20190919024032","https://housedemocrats.wa.gov/tmp/2018/05/Reeves-Kristine-2018.pdf","200","application/pdf"],
+
+        ["20260207064008","https://housedemocrats.wa.gov/tmp/2018/05/Rep.-Frank-Chopp43rd-Session-News.pdf","200","application/pdf"],
+
+        ["20200430203650","https://housedemocrats.wa.gov/tmp/2018/05/Springer-Goodman-2018-EOS-Newsletter-PRINT.pdf","200","application/pdf"],
+
+        ["20261119062255","https://housedemocrats.wa.gov/tmp/2018/05/TO-PRINT-Kirby_2018-EOS-Newsletter.pdf","200","application/pdf"],
+
+        ["20211209072644","https://housedemocrats.wa.gov/tmp/2018/05/TO-PRINTSenn_EOS_Newsletter_2018.pdf","200","application/pdf"],
+
+        ["20260207080458","https://housedemocrats.wa.gov/tmp/2018/05/TO-PRINTSlatter_2018-EOS-News.pdf","200","application/pdf"],
+
+        ["20211209103011","https://housedemocrats.wa.gov/tmp/2018/05/WEB-2018-Bergquist-EOS-News-003.pdf","200","application/pdf"],
+
+        ["20240703125932","https://housedemocrats.wa.gov/tmp/2018/05/WEB_McCoySellsRobinson-EOS_links.pdf","200","application/pdf"],
+
+        ["20211209083150","https://housedemocrats.wa.gov/tmp/2018/05/Wylie-2018-EOS-Newsletter_WEB.pdf","200","application/pdf"],
+
+        ["20251006141155","https://housedemocrats.wa.gov/tmp/2019/01/HDC-SDC-School-Safety-Summary.pdf","200","application/pdf"],
+
+        ["20201017112314","https://housedemocrats.wa.gov/tmp/2019/02/HDC-Daily-Eclips-policy-FINAL.pdf","200","application/pdf"],
+
+        ["20201125023554","https://housedemocrats.wa.gov/tmp/2019/02/PSHB-1515.pdf","200","application/pdf"],
+
+        ["20201125031735","https://housedemocrats.wa.gov/tmp/2019/03/FINAL-2019-Media-Revenue-Handout.pdf","200","application/pdf"],
+
+        ["20250925060627","https://housedemocrats.wa.gov/tmp/2019/03/FINAL-2019-Media-Revenue-Handout.pdf?ref=cascadepbs.org","200","application/pdf"],
+
+        ["20200506025431","https://housedemocrats.wa.gov/tmp/2019/03/FINAL-2019-Operating-Budget-Overview.pdf","200","application/pdf"],
+
+        ["20210515232813","https://housedemocrats.wa.gov/tmp/2019/03/Final-Chair-Budget-Chart-Why-Did-Budget-Grow-Printable-OPR.pdf","200","application/pdf"],
+
+        ["20220220194036","https://housedemocrats.wa.gov/tmp/2019/03/WarmingCenterLettertoMayorCondon.pdf","200","application/pdf"],
+
+        ["20200924232930","https://housedemocrats.wa.gov/tmp/2019/03/WarmingCenterLettertoMayorCondon.pdf?fbclid=IwAR3","200","application/pdf"],
+
+        ["20220220193849","https://housedemocrats.wa.gov/tmp/2019/03/WarmingCenterLettertoMayorCondon.pdf?fbclid=IwAR3p5zO7H6duVz60C9Pc9gjWCF0A4DYW5wiagNPOkiWX3ngmUpYJis9I6N0","200","application/pdf"],
+
+        ["20211128091603","https://housedemocrats.wa.gov/tmp/2019/04/Workforce-Education-Investment-FINAL-TO-PRINTER.pdf","200","application/pdf"],
+
+        ["20191021101100","https://housedemocrats.wa.gov/tmp/2019/05/Shea-Letter-FINAL.05.03.19.pdf","200","application/pdf"],
+
+        ["20190919190724","https://housedemocrats.wa.gov/tmp/2019/07/Comm-staff-by-member-Updated-July-2019-2.pdf","200","application/pdf"],
+
+        ["20261122073159","https://housedemocrats.wa.gov/tmp/2019/09/Spotting-a-census-scam.pdf","200","application/pdf"],
+
+        ["20240705130407","https://housedemocrats.wa.gov/tmp/2019/10/Final-2019-43rd-LD-EOS-mailer.pdf","200","application/pdf"],
+
+        ["20201125032005","https://housedemocrats.wa.gov/tmp/2019/10/Net-Neutrality-Video-Transcript.pdf","200","application/pdf"],
+
+        ["20261119154237","https://housedemocrats.wa.gov/tmp/2020/01/Tom-Lux-Chair-002.pdf","200","application/pdf"],
+
+        ["20261119052143","https://housedemocrats.wa.gov/tmp/2020/02/0908_001.pdf","200","application/pdf"],
+
+        ["20201017010539","https://housedemocrats.wa.gov/tmp/2020/02/2020-Session-HDC-Communications-Assignments.pdf","200","application/pdf"],
+
+        ["20200924234726","https://housedemocrats.wa.gov/tmp/2020/03/covid-19-scenarios-and-benefits.pdf","200","application/pdf"],
+
+        ["20261118091650","https://housedemocrats.wa.gov/tmp/2020/03/CSHE-Infographic.pdf","200","application/pdf"],
+
+        ["20230531132954","https://housedemocrats.wa.gov/tmp/2020/04/thestand.org-Pandemics-hidden-heroes-face-constant-risk.pdf","200","application/pdf"],
+
+        ["20201215004203","https://housedemocrats.wa.gov/tmp/2020/12/21-22-HDC-committee-assignments-by-committee.pdf","200","application/pdf"],
+
+        ["20201215004155","https://housedemocrats.wa.gov/tmp/2020/12/21-22-HDC-committee-assignments-by-member.pdf","200","application/pdf"],
+
+        ["20210117063343","https://housedemocrats.wa.gov/tmp/2021/01/HDC-Staff-Assignments-Session-2021.pdf","200","application/pdf"],
+
+        ["20261121192001","https://housedemocrats.wa.gov/tmp/2021/02/whopays-ITEP-2018_Washington.pdf","200","application/pdf"],
+
+        ["20210513060220","https://housedemocrats.wa.gov/tmp/2021/03/HDC-Staff-Assignments-Session-2021.pdf","200","application/pdf"],
+
+        ["20250508141310","https://housedemocrats.wa.gov/tmp/2021/06/35471-Liias_Ortiz-Self_Peterson-2021-EOS-Newsletter_web-small.pdf","200","application/pdf"],
+
+        ["20250508152736","https://housedemocrats.wa.gov/tmp/2021/07/Bills-effective-July-25b.pdf","200","application/pdf"],
+
+        ["20210801012532","https://housedemocrats.wa.gov/tmp/2021/07/HDC-Staff-Assignments-Session-2021.pdf","200","application/pdf"],
+
+        ["20220812215827","https://housedemocrats.wa.gov/tmp/2021/08/2021-Mailer.pdf","200","application/pdf"],
+
+        ["20210805175357","https://housedemocrats.wa.gov/tmp/2021/08/Attorney-Client-Privilege-Bill-1310-002.pdf","200","application/pdf"],
+
+        ["20230330203910","https://housedemocrats.wa.gov/tmp/2021/08/Goodman-Johnson-1310-statement-ENGLISH_KOR.pdf","200","application/pdf"],
+
+        ["20230330221051","https://housedemocrats.wa.gov/tmp/2021/08/Goodman-Johnson-1310-statement-ENGLISH_PAN.pdf","200","application/pdf"],
+
+        ["20230330200943","https://housedemocrats.wa.gov/tmp/2021/08/Goodman-Johnson-1310-statement-ENGLISH_SCH.pdf","200","application/pdf"],
+
+        ["20230330214134","https://housedemocrats.wa.gov/tmp/2021/08/Goodman-Johnson-1310-statement-ENGLISH_VIE.pdf","200","application/pdf"],
+
+        ["20230330203542","https://housedemocrats.wa.gov/tmp/2021/08/Goodman-Johnson-1310-statement-Spanish.pdf","200","application/pdf"],
+
+        ["20211208042652","https://housedemocrats.wa.gov/tmp/2021/11/HDC-Staff-Assignments-Session-2022.pdf","200","application/pdf"],
+
+        ["20220120044800","https://housedemocrats.wa.gov/tmp/2021/12/HDC-Staff-Assignments-Session-2022.pdf","200","application/pdf"],
+
+        ["20220813005822","https://housedemocrats.wa.gov/tmp/2022/01/HDC-Staff-Assignments-Session-2022.pdf","200","application/pdf"],
+
+        ["20220126090951","https://housedemocrats.wa.gov/tmp/2022/01/LBC-Newsletter-January-2.pdf","200","application/pdf"],
+
+        ["20220125192826","https://housedemocrats.wa.gov/tmp/2022/01/LBC-Newsletter-January-2.pdf?utm_campaign=Missives&utm_medium=email&utm_source=Revue%20newsletter","200","application/pdf"],
+
+        ["20250508204608","https://housedemocrats.wa.gov/tmp/2022/01/Priorities-Results-Final.pdf","200","application/pdf"],
+
+        ["20250508220505","https://housedemocrats.wa.gov/tmp/2022/02/Bill-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250509005507","https://housedemocrats.wa.gov/tmp/2022/02/COVID-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250508163158","https://housedemocrats.wa.gov/tmp/2022/03/Budget-Proposal-Survey-Results.pdf","200","application/pdf"],
+
+        ["20220816040646","https://housedemocrats.wa.gov/tmp/2022/05/21st-LD-2022-mailer-web.pdf","200","application/pdf"],
+
+        ["20221006192203","https://housedemocrats.wa.gov/tmp/2022/05/5th-LD-2022-mailer-web.pdf","200","application/pdf"],
+
+        ["20220813015112","https://housedemocrats.wa.gov/tmp/2022/05/Bergquist-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20240616005258","https://housedemocrats.wa.gov/tmp/2022/05/Johnson-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20230330215503","https://housedemocrats.wa.gov/tmp/2022/05/Orwall-2022-mailer-web.pdf","200","application/pdf"],
+
+        ["20221006183810","https://housedemocrats.wa.gov/tmp/2022/05/Ramos-2022-postcard-web.pdf","200","application/pdf"],
+
+        ["20240615193428","https://housedemocrats.wa.gov/tmp/2022/05/Sells-2022-mailer-web.pdf","200","application/pdf"],
+
+        ["20221107171631","https://housedemocrats.wa.gov/tmp/2022/05/Senn-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20221107171848","https://housedemocrats.wa.gov/tmp/2022/05/Taylor-2022-Mailer.pdf","200","application/pdf"],
+
+        ["20220708052824","https://housedemocrats.wa.gov/tmp/2022/05/Wicks-sine-die-mailer-2022-compressed.pdf","200","application/pdf"],
+
+        ["20221107171925","https://housedemocrats.wa.gov/tmp/2022/05/Wylie-2022-mailer-web.pdf","200","application/pdf"],
+
+        ["20221202172846","https://housedemocrats.wa.gov/tmp/2022/10/HDC-Staff-Assignments-Interim-2022.pdf","200","application/pdf"],
+
+        ["20230208202355","https://housedemocrats.wa.gov/tmp/2023/01/HDC-Staff-Assignments-Session-2023.pdf","200","application/pdf"],
+
+        ["20230329025244","https://housedemocrats.wa.gov/tmp/2023/02/HDC-Staff-Assignments-Session-2023.pdf","200","application/pdf"],
+
+        ["20240628104259","https://housedemocrats.wa.gov/tmp/2023/06/24LD-2023-session-report-WEB.pdf","200","application/pdf"],
+
+        ["20240207040858","https://housedemocrats.wa.gov/tmp/2023/06/46%20ld%20mailer%20final.pdf","200","application/pdf"],
+
+        ["20240715021014","https://housedemocrats.wa.gov/tmp/2023/06/5th-LD-BLAKE-Special-Session-May-30.pdf","200","application/pdf"],
+
+        ["20240715034356","https://housedemocrats.wa.gov/tmp/2023/06/5th-LD-BUDGETS-REPORT-May2023.pdf","200","application/pdf"],
+
+        ["20240207043910","https://housedemocrats.wa.gov/tmp/2023/07/38th_EOS_mailer_2023.pdf","200","application/pdf"],
+
+        ["20240807174240","https://housedemocrats.wa.gov/tmp/2023/07/3rd_district_EOS_mailer_2023.pdf","200","application/pdf"],
+
+        ["20240207040839","https://housedemocrats.wa.gov/tmp/2023/07/40921_Lovelett_Lekanoff_Ramel_40th_District_EOS_Newsletter_8.5x14_2023.pdf","200","application/pdf"],
+
+        ["20230803042604","https://housedemocrats.wa.gov/tmp/2023/07/HDC-Staff-Assignments-Interim-2023.pdf","200","application/pdf"],
+
+        ["20240413115735","https://housedemocrats.wa.gov/tmp/2023/09/40945_Bronoske-Leavitt_28th-District_EOS-Mailer_2023_almostFINAL.pdf","200","application/pdf"],
+
+        ["20240805201822","https://housedemocrats.wa.gov/tmp/2023/09/HDC-Staff-Assignments-Interim-2023.pdf","200","application/pdf"],
+
+        ["20231021031713","https://housedemocrats.wa.gov/tmp/2023/10/HDC-Staff-Assignments-Interim-2023.pdf","200","application/pdf"],
+
+        ["20231201223052","https://housedemocrats.wa.gov/tmp/2023/11/HDC-Staff-Assignments-Interim-2023-1.pdf","200","application/pdf"],
+
+        ["20231128085929","https://housedemocrats.wa.gov/tmp/2023/11/HDC-Staff-Assignments-Interim-2023.pdf","200","application/pdf"],
+
+        ["20240620034239","https://housedemocrats.wa.gov/tmp/2024/01/41278_Pedersen,Chopp,Marci_Pre-Session-mailer_2023.pdf","200","application/pdf"],
+
+        ["20240221074953","https://housedemocrats.wa.gov/tmp/2024/01/HDC-Staff-Assignments-Session-2024-1.pdf","200","application/pdf"],
+
+        ["20240103003741","https://housedemocrats.wa.gov/tmp/2024/01/HDC-Staff-Assignments-Session-2024.pdf","200","application/pdf"],
+
+        ["20240725154207","https://housedemocrats.wa.gov/tmp/2024/01/Spanish-WEB-Speaker-Jinkins-opening-day-remarks.pdf","200","application/pdf"],
+
+        ["20240407211033","https://housedemocrats.wa.gov/tmp/2024/03/HDC-Staff-Assignments-Interim-2024.pdf","200","application/pdf"],
+
+        ["20240725163445","https://housedemocrats.wa.gov/tmp/2024/04/21LD-2024-Mailer-web.pdf","200","application/pdf"],
+
+        ["20240610191302","https://housedemocrats.wa.gov/tmp/2024/04/42334_EOS%20District%20Mailer_2024.pdf","200","application/pdf"],
+
+        ["20240620031022","https://housedemocrats.wa.gov/tmp/2024/04/42344_43rd%20District_Pedersen,Chopp,Marci_EOS%20Newsletter_2024_11x25_PRINT.pdf","200","application/pdf"],
+
+        ["20240628103734","https://housedemocrats.wa.gov/tmp/2024/04/42356_Chapman_Tharinger-EOS-Newsletter.pdf","200","application/pdf"],
+
+        ["20240614214438","https://housedemocrats.wa.gov/tmp/2024/04/42382_3rd%20LD%20EOS%20Newsletter_2024.pdf","200","application/pdf"],
+
+        ["20240619002847","https://housedemocrats.wa.gov/tmp/2024/04/42392_5th_District_EOS_2024_WEB.pdf","200","application/pdf"],
+
+        ["20240615025216","https://housedemocrats.wa.gov/tmp/2024/04/42393_Orwall_Session-Report_2024_WEB.pdf","200","application/pdf"],
+
+        ["20241015230543","https://housedemocrats.wa.gov/tmp/2024/04/Opioid-Other-SUD-Grouper-with-Comments.pdf","200","application/pdf"],
+
+        ["20250124094128","https://housedemocrats.wa.gov/tmp/2025/01/HDC-Staff-Assignments-Session-2025.pdf","200","application/pdf"],
+
+        ["20250207184608","https://housedemocrats.wa.gov/tmp/2025/01/HDC-Staff-Assignments.pdf","200","application/pdf"],
+
+        ["20250221225130","https://housedemocrats.wa.gov/tmp/2025/02/25-27-GovCL-v-GovNL-Item-Differences-Only.pdf","200","application/pdf"],
+
+        ["20250221225119","https://housedemocrats.wa.gov/tmp/2025/02/WABudgetCuts_BehavioralHealth.pdf","200","application/pdf"],
+
+        ["20250221225210","https://housedemocrats.wa.gov/tmp/2025/02/WABudgetCuts_Corrections.pdf","200","application/pdf"],
+
+        ["20250221225018","https://housedemocrats.wa.gov/tmp/2025/02/WABudgetCuts_Healthcare.pdf","200","application/pdf"],
+
+        ["20250221225047","https://housedemocrats.wa.gov/tmp/2025/02/WABudgetCuts_HigherEducation.pdf","200","application/pdf"],
+
+        ["20250221225041","https://housedemocrats.wa.gov/tmp/2025/02/WABudgetCuts_HumanServicesandEarlyLearning.pdf","200","application/pdf"],
+
+        ["20250221225115","https://housedemocrats.wa.gov/tmp/2025/02/WABudgetCuts_LTCandDD.pdf","200","application/pdf"],
+
+        ["20250321232141","https://housedemocrats.wa.gov/tmp/2025/03/Financial-Intangible-Assets-Tax.pdf","200","application/pdf"],
+
+        ["20250321234301","https://housedemocrats.wa.gov/tmp/2025/03/Increasing-State-and-Local-Flexibility-to-Fund-Schools-and-Public-Safety.pdf","200","application/pdf"],
+
+        ["20250321221151","https://housedemocrats.wa.gov/tmp/2025/03/Surcharge-on-High-Grossing-Corporations-and-Financial-Institutions.pdf","200","application/pdf"],
+
+        ["20251028173554","https://housedemocrats.wa.gov/tmp/2025/08/21st-LD-EOS-Newsletter_2025_web.pdf","200","application/pdf"],
+
+        ["20260315232438","https://housedemocrats.wa.gov/tmp/2025/08/38ld-EOS-Mailer-2025-WEB.pdf","200","application/pdf"],
+
+        ["20250903025258","https://housedemocrats.wa.gov/tmp/2025/08/HDC-Staff-Assignments.pdf","200","application/pdf"],
+
+        ["20251126201741","https://housedemocrats.wa.gov/tmp/2025/11/Well-Washington-Fund-1-pager.pdf","200","application/pdf"],
+
+        ["20260713155240","https://housedemocrats.wa.gov/tmp/2026/04/10th-District-Rep-Dave-Paul-2026-EOS-Mailer-3mb.pdf","200","application/pdf"],
+
+        ["20260911213335","https://housedemocrats.wa.gov/tmp/2026/09/HDC-Staff-Assignments-Interim-2026.pdf","200","application/pdf"],
+
+        ["20230321132550","https://housedemocrats.wa.gov/tmp/sites/10/2022/05/27th-LD-Mailer-2022-1.pdf","200","application/pdf"],
+
+        ["20250403062839","https://housedemocrats.wa.gov/tmp/sites/10/2023/07/40779_Trudeau_Fey-Jinkins_27th-District-EOS-Newsletter_2023-compressed.pdf","200","application/pdf"],
+
+        ["20250418003220","https://housedemocrats.wa.gov/tmp/sites/10/2023/12/Fey_2024_Presession_Postcard-min.pdf","200","application/pdf"],
+
+        ["20240529093625","https://housedemocrats.wa.gov/tmp/sites/10/2024/05/CapBudget-Grant-Programs-2019-Interim-Matrix-1-1.pdf","200","application/pdf"],
+
+        ["20260425040418","https://housedemocrats.wa.gov/tmp/sites/10/2026/04/47058_27th-LD-2026-session-wrap-newsletter_2026.pdf","200","application/pdf"],
+
+        ["20260425040327","https://housedemocrats.wa.gov/tmp/sites/10/2026/04/Final-2026-Rep-Fey-Neighborhood-Council-PP-1-1.pptx.pdf","200","application/pdf"],
+
+        ["20220812174844","https://housedemocrats.wa.gov/tmp/sites/11/2022/05/Fitzgibbon-2022-Session-Newsletter.pdf","200","application/pdf"],
+
+        ["20240611133710","https://housedemocrats.wa.gov/tmp/sites/11/2024/04/42290_Fitzgibbon-End-of-Session-Newsletter_2024_8.5x14.pdf","200","application/pdf"],
+
+        ["20260119021907","https://housedemocrats.wa.gov/tmp/sites/11/2025/07/45648_Fitzgibbon-EOS-Newsletter_2025.pdf","200","application/pdf"],
+
+        ["20260613090807","https://housedemocrats.wa.gov/tmp/sites/11/2026/04/47091_34th-Distict_Alvardo-Fitzgibbon-Thomas_EOS-Mailer_2026_8.5x11.pdf","200","application/pdf"],
+
+        ["20221107171657","https://housedemocrats.wa.gov/tmp/sites/12/2022/05/Rep.-Frames-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20261117065447","https://housedemocrats.wa.gov/tmp/sites/13/2026/04/47118_45th-District_Goodman-Springer_2026_11x25_SPREAD.pdf","200","application/pdf"],
+
+        ["20240612090738","https://housedemocrats.wa.gov/tmp/sites/14/2020/04/33235_Gregerson-PC.pdf","200","application/pdf"],
+
+        ["20220816050729","https://housedemocrats.wa.gov/tmp/sites/14/2022/05/GregersonPostcard2022.pdf","200","application/pdf"],
+
+        ["20240614035255","https://housedemocrats.wa.gov/tmp/sites/14/2024/04/Final-Gregerson-42305_EOS-mailer_2024-SPREAD.pdf","200","application/pdf"],
+
+        ["20250401015620","https://housedemocrats.wa.gov/tmp/sites/14/2025/03/Gregerson-French-Immigrant-Resources-HandOut-1.pdf","200","application/pdf"],
+
+        ["20250326133949","https://housedemocrats.wa.gov/tmp/sites/14/2025/03/Highline-College-Campus-Maps.pdf","200","application/pdf"],
+
+        ["20250330134132","https://housedemocrats.wa.gov/tmp/sites/14/2025/03/Immigrant-Resources-HandOut-13.pdf","200","application/pdf"],
+
+        ["20250326095854","https://housedemocrats.wa.gov/tmp/sites/14/2025/03/lesiglative-town-hall-2025-parkingpass.pdf","200","application/pdf"],
+
+        ["20250330134137","https://housedemocrats.wa.gov/tmp/sites/14/2025/03/Spanish-Immigrant-Resources-Hand-Out-2.pdf","200","application/pdf"],
+
+        ["20260519005012","https://housedemocrats.wa.gov/tmp/sites/14/2026/05/47010_Gregerson-2026-EOS-newsletter-WEB.pdf","200","application/pdf"],
+
+        ["20201028001118","https://housedemocrats.wa.gov/tmp/sites/15/2020/05/33251-Hansen-2020-EOS-Postcard.pdf","200","application/pdf"],
+
+        ["20221107171651","https://housedemocrats.wa.gov/tmp/sites/15/2022/05/Rolfes-Hansen-Simmons-EOS-Newsletter-2022_sm.pdf","200","application/pdf"],
+
+        ["20250420094442","https://housedemocrats.wa.gov/tmp/sites/17/2021/08/35440-27th-District-EOS-newsletter_web.pdf","200","application/pdf"],
+
+        ["20220116225752","https://housedemocrats.wa.gov/tmp/sites/17/2022/01/2022-Jinkins-Opening-Day-remarks-as-prepared.pdf","200","application/pdf"],
+
+        ["20230609004800","https://housedemocrats.wa.gov/tmp/sites/17/2023/01/Jinkins-2023-opening-day-remarks-as-prepared.pdf","200","application/pdf"],
+
+        ["20240114140912","https://housedemocrats.wa.gov/tmp/sites/17/2024/01/WEB-Speaker-Jinkins-Opening-Day-Remarks.pdf","200","application/pdf"],
+
+        ["20240613051849","https://housedemocrats.wa.gov/tmp/sites/17/2024/04/42298_Trudeau_Jinkins-Fey_27th-District-EOS-Newsletter_2024_web.pdf","200","application/pdf"],
+
+        ["20250225222136","https://housedemocrats.wa.gov/tmp/sites/17/2025/01/Jinkins-27LD-Translation-2025-Opening-Remarks-Discurso-Inaugural.pdf","200","application/pdf"],
+
+        ["20250309121620","https://housedemocrats.wa.gov/tmp/sites/17/2025/01/WEB-Speaker-Jinkins-Opening-Day-Remarks-2025.pdf","200","application/pdf"],
+
+        ["20260314192946","https://housedemocrats.wa.gov/tmp/sites/17/2025/07/45714_27th-LD-Session-Wrap-Up_2025.pdf","200","application/pdf"],
+
+        ["20260113134222","https://housedemocrats.wa.gov/tmp/sites/17/2026/01/Jinkins-27LD-Opening-Day-remarks-2026-WEB.pdf","200","application/pdf"],
+
+        ["20261117065817","https://housedemocrats.wa.gov/tmp/sites/17/2026/04/47058_27th-LD-2026-session-wrap-newsletter_2026.pdf","200","application/pdf"],
+
+        ["20261117102143","https://housedemocrats.wa.gov/tmp/sites/17/2026/04/Jinkins-27LD-Post-Session-Presentation-2026-ELLISON-FINAL.pdf","200","application/pdf"],
+
+        ["20190919190716","https://housedemocrats.wa.gov/tmp/sites/18/2019/06/2019-Kilduff-Leavitt-EOS-mailer-1.pdf","200","application/pdf"],
+
+        ["20201020070100","https://housedemocrats.wa.gov/tmp/sites/18/2020/05/33262_Kilduff_EOS_Newsletter_2020_11x17_PRINT.pdf","200","application/pdf"],
+
+        ["20240616031040","https://housedemocrats.wa.gov/tmp/sites/20/2024/05/42376_Stanford-Kloba-Duerr_2024-EOS-MailerPRINT-compressed.pdf","200","application/pdf"],
+
+        ["20261117071726","https://housedemocrats.wa.gov/tmp/sites/20/2026/05/1st-LD-mailer.pdf","200","application/pdf"],
+
+        ["20240615033935","https://housedemocrats.wa.gov/tmp/sites/22/2019/02/Eviction-Reform-Open-Letter.pdf","200","application/pdf"],
+
+        ["20261119151240","https://housedemocrats.wa.gov/tmp/sites/22/2026/01/46312_43rd-EOY-Newsletter-11x25.5_2025.pdf","200","application/pdf"],
+
+        ["20261119151212","https://housedemocrats.wa.gov/tmp/sites/22/2026/04/47057_43rd-District_Pederson-Macri-Scott_EOS-Newsletter_11x25_2026.pdf","200","application/pdf"],
+
+        ["20220808231133","https://housedemocrats.wa.gov/tmp/sites/24/2022/05/Billig-Riccelli-Ormsby-2022-EOS-Newsletter-sm.pdf","200","application/pdf"],
+
+        ["20251006022414","https://housedemocrats.wa.gov/tmp/sites/24/2025/07/45675_EOS-3rd-LD_2025.pdf","200","application/pdf"],
+
+        ["20261119162856","https://housedemocrats.wa.gov/tmp/sites/24/2026/01/45675_EOS-3rd-LD_2025.pdf","200","application/pdf"],
+
+        ["20261117065550","https://housedemocrats.wa.gov/tmp/sites/24/2026/04/47078_3rd-District_Riccelli-Hill-Ormsby_EOS-Mailer_2026_8.5x14.pdf","200","application/pdf"],
+
+        ["20201023032122","https://housedemocrats.wa.gov/tmp/sites/25/2020/05/21st-LD-2020-EOS-COVID-Resource-Guide-PRINT.pdf","200","application/pdf"],
+
+        ["20201020035016","https://housedemocrats.wa.gov/tmp/sites/25/2020/05/Ortiz-Self-2020-LEG-REPORT-5-2-20.pdf","200","application/pdf"],
+
+        ["20250404072417","https://housedemocrats.wa.gov/tmp/sites/25/2025/03/LOS-Immigrant-Resources-HandOut-2.pdf","200","application/pdf"],
+
+        ["20250404065659","https://housedemocrats.wa.gov/tmp/sites/25/2025/03/LOS-Spanish-Immigrant-Resources-Hand-Out-4.pdf","200","application/pdf"],
+
+        ["20261117070114","https://housedemocrats.wa.gov/tmp/sites/25/2026/05/FINAL_47099_21st-LD-EOS-2026-1.pdf","200","application/pdf"],
+
+        ["20200512222249","https://housedemocrats.wa.gov/tmp/sites/26/2020/04/33280_Orwall-NL.pdf","200","application/pdf"],
+
+        ["20261117071454","https://housedemocrats.wa.gov/tmp/sites/28/2026/04/FINAL_47099_21st-LD-EOS-2026-1.pdf","200","application/pdf"],
+
+        ["20240616101303","https://housedemocrats.wa.gov/tmp/sites/3/2018/12/Bergquist-Asphalt-Survey-Results.pdf","200","application/pdf"],
+
+        ["20261119171639","https://housedemocrats.wa.gov/tmp/sites/3/2019/02/Controversial-Bill-Survey-Results.pdf","200","application/pdf"],
+
+        ["20261119171246","https://housedemocrats.wa.gov/tmp/sites/3/2019/02/Priorities-Survey-Results.pdf","200","application/pdf"],
+
+        ["20261119171135","https://housedemocrats.wa.gov/tmp/sites/3/2019/02/Revenue-Survey-Results.pdf","200","application/pdf"],
+
+        ["20261119171359","https://housedemocrats.wa.gov/tmp/sites/3/2020/01/11th-LD-2020-Session-Priorities-Survey-Results.pdf","200","application/pdf"],
+
+        ["20261119171549","https://housedemocrats.wa.gov/tmp/sites/3/2020/02/2020Bergquist_Controversial-Bills-Survey-Results.pdf","200","application/pdf"],
+
+        ["20261119171059","https://housedemocrats.wa.gov/tmp/sites/3/2020/02/2020Bergquist_Housing-Homelessness-Survey-Results.pdf","200","application/pdf"],
+
+        ["20261119171142","https://housedemocrats.wa.gov/tmp/sites/3/2020/03/2020-Bergquist_Healthcare-Survey-Results.pdf","200","application/pdf"],
+
+        ["20241123125607","https://housedemocrats.wa.gov/tmp/sites/3/2021/01/11th-LD-2021-Priorities-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250508201003","https://housedemocrats.wa.gov/tmp/sites/3/2021/02/11th-LD-2021-Bills-of-Public-Discussion-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250508131740","https://housedemocrats.wa.gov/tmp/sites/3/2021/02/11th-LD-2021-COVID-19-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250508134357","https://housedemocrats.wa.gov/tmp/sites/3/2021/03/11th-LD-2021-Education-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250508140043","https://housedemocrats.wa.gov/tmp/sites/3/2021/03/11th-LD-2021-Transportation-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250508152029","https://housedemocrats.wa.gov/tmp/sites/3/2021/10/11th-LD-2021-Voting-Rights-Survey-Results.pdf","200","application/pdf"],
+
+        ["20250508131656","https://housedemocrats.wa.gov/tmp/sites/3/2022/01/11th-LD-Credit-Score-Survey-Results.pdf","200","application/pdf"],
+
+        ["20240616102005","https://housedemocrats.wa.gov/tmp/sites/3/2023/01/Bergquist-2023_Page-Program-flyer-002.pdf","200","application/pdf"],
+
+        ["20260521013939","https://housedemocrats.wa.gov/tmp/sites/3/2026/05/Berquist-2026-Mailer.pdf","200","application/pdf"],
+
+        ["20260521023727","https://housedemocrats.wa.gov/tmp/sites/3/2026/05/Berquist-Hackney-2026-Mailer.pdf","200","application/pdf"],
+
+        ["20210917164346","https://housedemocrats.wa.gov/tmp/sites/30/2019/06/Pollet-Calendar-2019-Session.pdf","200","application/pdf"],
+
+        ["20210917172727","https://housedemocrats.wa.gov/tmp/sites/30/2020/04/Pollet-2020-Session-Calendar.pdf","200","application/pdf"],
+
+        ["20250403043646","https://housedemocrats.wa.gov/tmp/sites/30/2021/10/Pollet-2021-Session-Calendar.pdf","200","application/pdf"],
+
+        ["20250403032043","https://housedemocrats.wa.gov/tmp/sites/30/2022/05/2022-Legislative-Calendar.pdf","200","application/pdf"],
+
+        ["20220812204218","https://housedemocrats.wa.gov/tmp/sites/30/2022/05/38338_Pollet-Valdez_46-EOS-Newsletter_2022-final.pdf","200","application/pdf"],
+
+        ["20250403042803","https://housedemocrats.wa.gov/tmp/sites/30/2023/03/2023-Pollet-Legislative-Calendar-Appts.pdf","200","application/pdf"],
+
+        ["20250403100223","https://housedemocrats.wa.gov/tmp/sites/30/2024/05/Pollet-Calendar-2024.pdf","200","application/pdf"],
+
+        ["20251006131029","https://housedemocrats.wa.gov/tmp/sites/30/2025/06/Pollet-2025-Session-Calendar.pdf","200","application/pdf"],
+
+        ["20261117093550","https://housedemocrats.wa.gov/tmp/sites/30/2026/02/45593_Valdez-Farivar-Pollet-EOS-Newsletter-2025PRINT.pdf","200","application/pdf"],
+
+        ["20261023032055","https://housedemocrats.wa.gov/tmp/sites/30/2026/04/46966_46th-District_Valdez-Farivar-Pollet_EOS-Newsletter-2026-1.pdf","200","application/pdf"],
+
+        ["20260713162801","https://housedemocrats.wa.gov/tmp/sites/30/2026/04/Pollet-Calendar-2026.pdf","200","application/pdf"],
+
+        ["20250508165139","https://housedemocrats.wa.gov/tmp/sites/31/2024/05/41589-Reeves-EOS-Newsletter_2024_spread.pdf","200","application/pdf"],
+
+        ["20261117065119","https://housedemocrats.wa.gov/tmp/sites/31/2026/05/Reeves-Mailer.pdf","200","application/pdf"],
+
+        ["20190919190806","https://housedemocrats.wa.gov/tmp/sites/32/2019/08/SKM_C45819081615280.pdf","200","application/pdf"],
+
+        ["20201019003936","https://housedemocrats.wa.gov/tmp/sites/32/2020/04/Billig-Ricelli-Ormsby-2020-EOS-Newsletter_for_web.pdf","200","application/pdf"],
+
+        ["20200510114412","https://housedemocrats.wa.gov/tmp/sites/32/2020/04/Guard-deployment-letter-Governor-Inslee-Major-General-Daughertyfinal.pdf","200","application/pdf"],
+
+        ["20201125030549","https://housedemocrats.wa.gov/tmp/sites/32/2020/04/Guard-deployment-letter-Governor-Inslee-Major-General-Daughertyfinal.pdf?fbclid=IwAR2e8hoe-Re1DLQBVHZCj3JNaQKsUGbdZMg-Hn6uCnm00BIQoPZ-xILdT3c","200","application/pdf"],
+
+        ["20250504024453","https://housedemocrats.wa.gov/tmp/sites/32/2021/06/Mailer_2021.pdf","200","application/pdf"],
+
+        ["20261117065937","https://housedemocrats.wa.gov/tmp/sites/34/2026/04/47112_Ryu_EOS_2026.pdf","200","application/pdf"],
+
+        ["20221107171740","https://housedemocrats.wa.gov/tmp/sites/35/2022/05/Santos-Newsletter-2022.pdf","200","application/pdf"],
+
+        ["20240208192116","https://housedemocrats.wa.gov/tmp/sites/35/2023/02/39579_Newletter.pdf","200","application/pdf"],
+
+        ["20240208150723","https://housedemocrats.wa.gov/tmp/sites/35/2024/01/40934-Santos-2023-Pre-session-postcard-00AFINAL.pdf","200","application/pdf"],
+
+        ["20240620022028","https://housedemocrats.wa.gov/tmp/sites/35/2024/04/42313_EOS-Santos-Street-mailer_2024-006-final.pdf","200","application/pdf"],
+
+        ["20250424170312","https://housedemocrats.wa.gov/tmp/sites/35/2025/04/Santos-Immigrant-Resources-HandOut-1.pdf","200","application/pdf"],
+
+        ["20250424171758","https://housedemocrats.wa.gov/tmp/sites/35/2025/04/Santos-Spanish-Immigrant-Resources-Hand-Out-1.pdf","200","application/pdf"],
+
+        ["20261117071752","https://housedemocrats.wa.gov/tmp/sites/35/2026/05/45319_37th-LD-Session-Review_2026-web.pdf","200","application/pdf"],
+
+        ["20190919024756","https://housedemocrats.wa.gov/tmp/sites/36/2019/07/29603-McCoyRobinsonSells-EOS-Newsletter-2019-PMS-3005_PRINT.pdf","200","application/pdf"],
+
+        ["20201024004319","https://housedemocrats.wa.gov/tmp/sites/36/2020/05/38th-LD-EOS-Newsletter-2020-8.5x14.pdf","200","application/pdf"],
+
+        ["20211024095701","https://housedemocrats.wa.gov/tmp/sites/36/2021/06/38th-District-2021-Report-WEB-Final.pdf","200","application/pdf"],
+
+        ["20210121180915","https://housedemocrats.wa.gov/tmp/sites/37/2021/01/Fair-Start-for-Kids-One-Pager_Final.pdf","200","application/pdf"],
+
+        ["20210917164632","https://housedemocrats.wa.gov/tmp/sites/37/2021/01/Fair-Start-for-Kids-Stories-page_Final.pdf","200","application/pdf"],
+
+        ["20210917161411","https://housedemocrats.wa.gov/tmp/sites/37/2021/02/Fair-Start-for-Kids-Handout-en-Espanol.pdf","200","application/pdf"],
+
+        ["20221109001424","https://housedemocrats.wa.gov/tmp/sites/37/2021/04/4627-Holocaust-Remembrance-Day.pdf","200","application/pdf"],
+
+        ["20210408171209","https://housedemocrats.wa.gov/tmp/sites/37/2021/04/Holocaust-Remembrance-Day-Proclamation.pdf","200","application/pdf"],
+
+        ["20210408171153","https://housedemocrats.wa.gov/tmp/sites/37/2021/04/Holocaust-Remembrance-Day-Proclamation.pdf?fbclid=IwAR3H_urig0IBY9cAKfV8DUY6p-GoqIXy75F3ZwBTluziX1CYZdQQmrb-K6c","200","application/pdf"],
+
+        ["20240804043328","https://housedemocrats.wa.gov/tmp/sites/37/2023/08/40781_Senn_EOS-Newsletter_2023.pdf","200","application/pdf"],
+
+        ["20240611164528","https://housedemocrats.wa.gov/tmp/sites/37/2024/05/42428_Senn-EOS-Newsletter-2024_8.5x11_PRINT.pdf","200","application/pdf"],
+
+        ["20201019215915","https://housedemocrats.wa.gov/tmp/sites/38/2020/04/Slatter-2020-postcard-4-28.pdf","200","application/pdf"],
+
+        ["20201019210518","https://housedemocrats.wa.gov/tmp/sites/38/2020/05/Slatter-2020-Session-Report-lpn-FINAL.pdf","200","application/pdf"],
+
+        ["20211209102150","https://housedemocrats.wa.gov/tmp/sites/38/2021/06/35464_48th-EOS-2021_web-small.pdf","200","application/pdf"],
+
+        ["20221107171915","https://housedemocrats.wa.gov/tmp/sites/38/2022/05/48thDistrictNewsletter_2022.pdf","200","application/pdf"],
+
+        ["20221003081111","https://housedemocrats.wa.gov/tmp/sites/38/2022/06/48thDistrictNewsletter_2022.pdf","200","application/pdf"],
+
+        ["20240620014450","https://housedemocrats.wa.gov/tmp/sites/38/2024/04/48th-mailer-2024.pdf","200","application/pdf"],
+
+        ["20221109151832","https://housedemocrats.wa.gov/tmp/sites/39/2022/05/45th-District-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20240714150535","https://housedemocrats.wa.gov/tmp/sites/39/2023/09/40916_45th-Post-Session-mailer_2023-compressed.pdf","200","application/pdf"],
+
+        ["20261117071812","https://housedemocrats.wa.gov/tmp/sites/39/2026/05/47118_45th-District_Goodman-Springer_2026_11x25_SPREAD.pdf","200","application/pdf"],
+
+        ["20201023092104","https://housedemocrats.wa.gov/tmp/sites/4/2020/05/BLAKE-2020-Comprehensive-Report.pdf","200","application/pdf"],
+
+        ["20201024062911","https://housedemocrats.wa.gov/tmp/sites/4/2020/05/Blake-2020-mailer-4-28.pdf","200","application/pdf"],
+
+        ["20221109151843","https://housedemocrats.wa.gov/tmp/sites/41/2022/05/Stonier-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20240724022420","https://housedemocrats.wa.gov/tmp/sites/41/2024/05/Stonier-2024-EOS-Compressed.pdf","200","application/pdf"],
+
+        ["20260315233651","https://housedemocrats.wa.gov/tmp/sites/44/2025/08/2025-session-report-from-your-24th-District-lawmakers.pdf","200","application/pdf"],
+
+        ["20261117103709","https://housedemocrats.wa.gov/tmp/sites/44/2026/04/2026-session-report-24th-District.pdf","200","application/pdf"],
+
+        ["20201019222515","https://housedemocrats.wa.gov/tmp/sites/46/2020/05/WYLIE-2020-EOS-REPORT.pdf","200","application/pdf"],
+
+        ["20201020061835","https://housedemocrats.wa.gov/tmp/sites/46/2020/05/Wylie-2020-mailer-4-28.pdf","200","application/pdf"],
+
+        ["20250215192634","https://housedemocrats.wa.gov/tmp/sites/46/2024/12/42429_Wylie_EOS_2024.pdf","200","application/pdf"],
+
+        ["20261117071522","https://housedemocrats.wa.gov/tmp/sites/46/2026/05/47144_Wylie-2026-Session-Report-WEB-version.pdf","200","application/pdf"],
+
+        ["20201023103839","https://housedemocrats.wa.gov/tmp/sites/47/2020/05/5th-Newsletter_2020_PRINTb-compressed.pdf","200","application/pdf"],
+
+        ["20201024131948","https://housedemocrats.wa.gov/tmp/sites/47/2020/05/RAMOS-2020-EOS-REPORT.pdf","200","application/pdf"],
+
+        ["20221129170948","https://housedemocrats.wa.gov/tmp/sites/47/2021/08/2021-Session-Report-to-the-5th-District-SM.pdf","200","application/pdf"],
+
+        ["20240714235627","https://housedemocrats.wa.gov/tmp/sites/47/2023/08/5th-District-EOS-2023_e-Newsletter.pdf","200","application/pdf"],
+
+        ["20240808233111","https://housedemocrats.wa.gov/tmp/sites/48/2022/05/Paul-ends-of-session-update-2022.pdf","200","application/pdf"],
+
+        ["20240621003611","https://housedemocrats.wa.gov/tmp/sites/48/2024/04/42319_Paul_Newsletter_2024.pdf","200","application/pdf"],
+
+        ["20260315233729","https://housedemocrats.wa.gov/tmp/sites/48/2025/06/Paul-2025-Review.pdf","200","application/pdf"],
+
+        ["20230208212601","https://housedemocrats.wa.gov/tmp/sites/5/2022/05/24thDistrictNewsletter2022.pdf","200","application/pdf"],
+
+        ["20221006192408","https://housedemocrats.wa.gov/tmp/sites/50/2022/05/Callan-2022-Session-Postcard-compressed.pdf","200","application/pdf"],
+
+        ["20250419040443","https://housedemocrats.wa.gov/tmp/sites/50/2025/04/5th-LD-2024-end-of-session-mailer.pdf","200","application/pdf"],
+
+        ["20250418004407","https://housedemocrats.wa.gov/tmp/sites/50/2025/04/Callan-2024.pdf","200","application/pdf"],
+
+        ["20261119155101","https://housedemocrats.wa.gov/tmp/sites/50/2025/10/ELF-Outreach-Doc-Somali.pdf","200","application/pdf"],
+
+        ["20261119155101","https://housedemocrats.wa.gov/tmp/sites/50/2025/10/ELF-Outreach-Spanish.pdf","200","application/pdf"],
+
+        ["20221012180342","https://housedemocrats.wa.gov/tmp/sites/51/2022/05/38261-Morgan-EOS-2022_sm.pdf","200","application/pdf"],
+
+        ["20260713161652","https://housedemocrats.wa.gov/tmp/sites/52/2026/04/2026-session-report-Davis-Salomon.pdf","200","application/pdf"],
+
+        ["20261122070705","https://housedemocrats.wa.gov/tmp/sites/53/2020/02/Invite-POL-State-2020_.pdf","200","application/pdf"],
+
+        ["20261122070714","https://housedemocrats.wa.gov/tmp/sites/53/2020/03/Eviction-Moratorium.pdf","200","application/pdf"],
+
+        ["20201019022109","https://housedemocrats.wa.gov/tmp/sites/53/2020/05/Lekanoff-2020-EOS-Newsletter-PRINT.pdf","200","application/pdf"],
+
+        ["20250502104246","https://housedemocrats.wa.gov/tmp/sites/53/2021/03/40th-LD-Letter-on-Vaccine-Distribution.pdf","200","application/pdf"],
+
+        ["20250420163114","https://housedemocrats.wa.gov/tmp/sites/53/2021/03/PremierHorganBCMiningMarch2021.pdf","200","application/pdf"],
+
+        ["20250502094650","https://housedemocrats.wa.gov/tmp/sites/53/2021/06/2021-WA-Cares-Fund-Legislative-Session-Impacts.pdf","200","application/pdf"],
+
+        ["20220812175142","https://housedemocrats.wa.gov/tmp/sites/53/2022/05/Rep.-Lekanoffs-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20240620030450","https://housedemocrats.wa.gov/tmp/sites/53/2024/05/40th-mailer-2024.pdf","200","application/pdf"],
+
+        ["20260502092733","https://housedemocrats.wa.gov/tmp/sites/53/2026/04/47064_40th-EOS-2026-PRINT-2.pdf","200","application/pdf"],
+
+        ["20261117065744","https://housedemocrats.wa.gov/tmp/sites/53/2026/05/40th-Mailer.pdf","200","application/pdf"],
+
+        ["20190919023800","https://housedemocrats.wa.gov/tmp/sites/54/2019/08/WellmanSennThai_EOS_Newsletter_2019PRINT.pdf","200","application/pdf"],
+
+        ["20240207174136","https://housedemocrats.wa.gov/tmp/sites/54/2023/08/41001_Thai_Legislative-Review-Newsletter_11x17_2023-compressed-1.pdf","200","application/pdf"],
+
+        ["20240523132416","https://housedemocrats.wa.gov/tmp/sites/54/2024/04/42391_Thai_2024-EOS-NewsletterPRINT.pdf","200","application/pdf"],
+
+        ["20251224085832","https://housedemocrats.wa.gov/tmp/sites/54/2025/01/LNY-2025-EN-Chinese.pdf","200","application/pdf"],
+
+        ["20251223023754","https://housedemocrats.wa.gov/tmp/sites/54/2025/01/LNY-2025-EN-Hindi.pdf","200","application/pdf"],
+
+        ["20251223022139","https://housedemocrats.wa.gov/tmp/sites/54/2025/01/LNY-2025-EN-Vietnamese.pdf","200","application/pdf"],
+
+        ["20250402205000","https://housedemocrats.wa.gov/tmp/sites/54/2025/03/ImmigrantResourcesHandOut8-compressed-compressed.pdf","200","application/pdf"],
+
+        ["20260721212742","https://housedemocrats.wa.gov/tmp/sites/54/2026/05/46990_Thai_EOS_2026.pdf","200","application/pdf"],
+
+        ["20260927053441","https://housedemocrats.wa.gov/tmp/sites/54/2026/05/46990_Thai_EOS_2026.pdf?ref=theurbanist.org","200","application/pdf"],
+
+        ["20261119180017","https://housedemocrats.wa.gov/tmp/sites/56/2020/02/0908_001.pdf","200","application/pdf"],
+
+        ["20260207055649","https://housedemocrats.wa.gov/tmp/sites/56/2022/04/38325-Entenman-EOS-Newsletter-2022_FINAL-compressed.pdf","200","application/pdf"],
+
+        ["20240804042021","https://housedemocrats.wa.gov/tmp/sites/56/2023/01/2023-LCP-form-questions_.pdf","200","application/pdf"],
+
+        ["20260606173705","https://housedemocrats.wa.gov/tmp/sites/56/2026/05/47105_Biennium-Review_2025-2026.pdf","200","application/pdf"],
+
+        ["20201204120217","https://housedemocrats.wa.gov/tmp/sites/57/2020/04/33236_Walen-NL.pdf","200","application/pdf"],
+
+        ["20231102195215","https://housedemocrats.wa.gov/tmp/sites/57/2023/08/compressed-48th-LD-mailer.pdf","200","application/pdf"],
+
+        ["20250317174451","https://housedemocrats.wa.gov/tmp/sites/57/2025/02/42359_Kuderer-Slatter-Walen_48th-District-EOS-Newsletter-2024_B.pdf","200","application/pdf"],
+
+        ["20250608171345","https://housedemocrats.wa.gov/tmp/sites/57/2025/05/45400_Walen-EOS-Newsletter-2025_8.5x11.pdf","200","application/pdf"],
+
+        ["20261117065613","https://housedemocrats.wa.gov/tmp/sites/57/2026/05/47070_Session-Review-2026-V2.pdf","200","application/pdf"],
+
+        ["20201022220310","https://housedemocrats.wa.gov/tmp/sites/58/2020/05/33304_Leavitt-2020-NL.pdf","200","application/pdf"],
+
+        ["20250517025127","https://housedemocrats.wa.gov/tmp/sites/58/2021/11/35436_Bronoske-Leavitt_EOS-Mailer_2021_MASTER.pdf","200","application/pdf"],
+
+        ["20261117104323","https://housedemocrats.wa.gov/tmp/sites/58/2026/04/47122_Leavitt-2026-EOS-newsletter.pdf","200","application/pdf"],
+
+        ["20260606165115","https://housedemocrats.wa.gov/tmp/sites/59/2026/04/2026-session-report-1st-District.pdf","200","application/pdf"],
+
+        ["20221006192253","https://housedemocrats.wa.gov/tmp/sites/60/2022/05/Ramel-2022-Session-Postcard.pdf","200","application/pdf"],
+
+        ["20240709082131","https://housedemocrats.wa.gov/tmp/sites/60/2024/04/40th-mailer-2024.pdf","200","application/pdf"],
+
+        ["20250419233342","https://housedemocrats.wa.gov/tmp/sites/60/2025/03/Ramel-Immigrant-Resources-HandOut-1.pdf","200","application/pdf"],
+
+        ["20250419230122","https://housedemocrats.wa.gov/tmp/sites/60/2025/03/Ramel-Spanish-Immigrant-Resources-Hand-Out-1.pdf","200","application/pdf"],
+
+        ["20261117071706","https://housedemocrats.wa.gov/tmp/sites/60/2026/05/Ramel-2026-mailer.pdf","200","application/pdf"],
+
+        ["20201019212543","https://housedemocrats.wa.gov/tmp/sites/61/2020/05/Proof4_33256_2020-Rep.-Johnson-EOS-Newsletter.pdf","200","application/pdf"],
+
+        ["20210806205509","https://housedemocrats.wa.gov/tmp/sites/61/2021/06/2021-Mailer-Proof.pdf","200","application/pdf"],
+
+        ["20211209075435","https://housedemocrats.wa.gov/tmp/sites/64/2021/07/35506_Carlyle-Berry-Frame-EOS-Newsletter-2021-PRINT-compressed.pdf?fbclid=IwAR2orlaNzZ8XoTaBO4heE0uK1uUqQ5hu9GZlmUmZuYPggJAn-5hl5XybkZk","200","application/pdf"],
+
+        ["20221107171843","https://housedemocrats.wa.gov/tmp/sites/64/2022/05/36th-LD-2022-Session-Newsletter-compressed.pdf","200","application/pdf"],
+
+        ["20240615042317","https://housedemocrats.wa.gov/tmp/sites/64/2022/05/Berry-2022-Session-Postcard.pdf","200","application/pdf"],
+
+        ["20240705191058","https://housedemocrats.wa.gov/tmp/sites/64/2024/05/42423_Berry-2024-EOS-Newsletter_WEB.pdf","200","application/pdf"],
+
+        ["20250208130037","https://housedemocrats.wa.gov/tmp/sites/64/2025/01/Non-Compete-Fact-Sheet.pdf","200","application/pdf"],
+
+        ["20261119171811","https://housedemocrats.wa.gov/tmp/sites/64/2025/07/45591-36th-District-Joint-EOS-Newsletter_2025_Print.pdf","200","application/pdf"],
+
+        ["20261119172247","https://housedemocrats.wa.gov/tmp/sites/64/2026/04/47045_36th_District_EOS_2026.pdf","200","application/pdf"],
+
+        ["20240804050955","https://housedemocrats.wa.gov/tmp/sites/65/2021/01/DOH-Vaccine-Letter.pdf","200","application/pdf"],
+
+        ["20250207175811","https://housedemocrats.wa.gov/tmp/sites/65/2023/01/WA-State-Legislature-Letter-Regarding-Canadian-Border.pdf","200","application/pdf"],
+
+        ["20260521022434","https://housedemocrats.wa.gov/tmp/sites/65/2026/05/47134__Rule-2026-EOS-mailer-PRINT.pdf","200","application/pdf"],
+
+        ["20210623165523","https://housedemocrats.wa.gov/tmp/sites/66/2021/06/BMC-letter-re-Eviction-Moratorium-06-17-21.pdf","200","application/pdf"],
+
+        ["20240705185631","https://housedemocrats.wa.gov/tmp/sites/66/2024/04/Taylor_EOS_2024S.pdf","200","application/pdf"],
+
+        ["20261117070125","https://housedemocrats.wa.gov/tmp/sites/67/2026/04/47025_23rd-District-Nance-Simmons-2026-EOS-Newsletter-11x25.5-PRINT.pdf","200","application/pdf"],
+
+        ["20250508121957","https://housedemocrats.wa.gov/tmp/sites/68/2021/12/35436_Bronoske-Leavitt_EOS-Mailer_2021_MASTER.pdf","200","application/pdf"],
+
+        ["20220812182538","https://housedemocrats.wa.gov/tmp/sites/68/2022/05/28th-district-sine-die-report-2022.pdf","200","application/pdf"],
+
+        ["20220808215815","https://housedemocrats.wa.gov/tmp/sites/69/2022/05/11th-District-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20220808215032","https://housedemocrats.wa.gov/tmp/sites/69/2022/05/Rep.-Hackneys-2022-Newsletter.pdf","200","application/pdf"],
+
+        ["20240616094412","https://housedemocrats.wa.gov/tmp/sites/69/2024/05/42407_EOS_11th-LD-mailer_2024.pdf","200","application/pdf"],
+
+        ["20261117070214","https://housedemocrats.wa.gov/tmp/sites/69/2026/05/46983_Bergquist-Hackney_EOS-Mailer_2026_8.5x11.pdf","200","application/pdf"],
+
+        ["20221006181727","https://housedemocrats.wa.gov/tmp/sites/71/2022/05/38425_Bateman_2022_Newsletter-FINAL-compressed.pdf","200","application/pdf"],
+
+        ["20240611205716","https://housedemocrats.wa.gov/tmp/sites/71/2024/05/42338_Bateman_2024_EOS_NewsletterPRINTSmall.pdf","200","application/pdf"],
+
+        ["20221006192748","https://housedemocrats.wa.gov/tmp/sites/72/2022/05/38423-44th-District-EOS-mailer_2022-FINAL-compressed.pdf","200","application/pdf"],
+
+        ["20240802085053","https://housedemocrats.wa.gov/tmp/sites/72/2023/09/Berg_EOS-Newsletter_2023.pdf","200","application/pdf"],
+
+        ["20240715142425","https://housedemocrats.wa.gov/tmp/sites/72/2024/05/44th-EOS-Newsletter_page-2-compressed.pdf","200","application/pdf"],
+
+        ["20240715142422","https://housedemocrats.wa.gov/tmp/sites/72/2024/05/44th-EOS-Newsletter_page1-compressed.pdf","200","application/pdf"],
+
+        ["20261117070044","https://housedemocrats.wa.gov/tmp/sites/72/2026/04/44th-LD-Mailer.pdf","200","application/pdf"],
+
+        ["20221006194256","https://housedemocrats.wa.gov/tmp/sites/73/2022/05/38423-44th-District-EOS-mailer_2022-FINAL-compressed.pdf","200","application/pdf"],
+
+        ["20250326083614","https://housedemocrats.wa.gov/tmp/sites/73/2023/10/Donaghy-2023-mailer.pdf","200","application/pdf"],
+
+        ["20261117065506","https://housedemocrats.wa.gov/tmp/sites/73/2026/04/47139_44th-District_Lovick-Berg-Donaghy_EOS-Mailer-2026.pdf","200","application/pdf"],
+
+        ["20240609105849","https://housedemocrats.wa.gov/tmp/sites/74/2024/05/42408_Stearns_2024-EOS-Mailer.pdf","200","application/pdf"],
+
+        ["20261119170805","https://housedemocrats.wa.gov/tmp/sites/75/2023/01/WA-State-Legislature-Letter-Regarding-Canadian-Border.pdf","200","application/pdf"],
+
+        ["20250421151533","https://housedemocrats.wa.gov/tmp/sites/75/2023/06/40839_Timmons_EOS_2023-card.pdf","200","application/pdf"],
+
+        ["20260510110307","https://housedemocrats.wa.gov/tmp/sites/75/2026/04/47140_42nd-LD-EOS-Mailer_2026.pdf","200","application/pdf"],
+
+        ["20240614214143","https://housedemocrats.wa.gov/tmp/sites/77/2024/04/42436_38th-District_Robinson-Cortes-Fosse_EOS-mailer_2024_8.5x14-2-compressed.pdf","200","application/pdf"],
+
+        ["20250714220010","https://housedemocrats.wa.gov/tmp/sites/77/2025/03/Cortes-Immigrant-Resources-HandOut-1.pdf","200","application/pdf"],
+
+        ["20250714220017","https://housedemocrats.wa.gov/tmp/sites/77/2025/03/Cortes-Spanish-Immigrant-Resources-Hand-Out-2.pdf","200","application/pdf"],
+
+        ["20261117065323","https://housedemocrats.wa.gov/tmp/sites/77/2026/05/47142_38LD-Session-Report_20216-WEB-Version.pdf","200","application/pdf"],
+
+        ["20250216222956","https://housedemocrats.wa.gov/tmp/sites/78/2024/04/42360-Mena-EOS-Mailer_2024.pdf","200","application/pdf"],
+
+        ["20260109214506","https://housedemocrats.wa.gov/tmp/sites/78/2025/03/Mena-Immigrant-Resources-HandOut-1.pdf","200","application/pdf"],
+
+        ["20260109223146","https://housedemocrats.wa.gov/tmp/sites/78/2025/03/Mena-Spanish-Immigrant-Resources-Hand-Out-1.pdf","200","application/pdf"],
+
+        ["20260713160536","https://housedemocrats.wa.gov/tmp/sites/78/2026/05/47143_Mena-EOS-2026-WEB-version.pdf","200","application/pdf"],
+
+        ["20240714184905","https://housedemocrats.wa.gov/tmp/sites/79/2023/10/Shavers-2023-mailer.pdf","200","application/pdf"],
+
+        ["20261119152937","https://housedemocrats.wa.gov/tmp/sites/8/2026/04/47106_22nd-District_Doglio-Parshley_EOS-Mailer_2026_11x17.pdf","200","application/pdf"],
+
+        ["20261011193553","https://housedemocrats.wa.gov/tmp/sites/80/2026/04/45319_37th-LD-Session-Review_2026-SPREAD.pdf","200","application/pdf"],
+
+        ["20261117065318","https://housedemocrats.wa.gov/tmp/sites/82/2026/05/final-4.21.26-FINAL-final-updated-BLUE-Fosse-handout-2026-resources-federal-response-compressed.pdf","200","application/pdf"],
+
+        ["20241222171302","https://housedemocrats.wa.gov/tmp/sites/83/2024/04/42339_46th_D_EOS_Newsletter_2024_B-compressed.pdf","200","application/pdf"],
+
+        ["20250315223920","https://housedemocrats.wa.gov/tmp/sites/83/2024/12/MENA-Population-Inequities-Report_Final_12-27-2024.pdf","200","application/pdf"],
+
+        ["20260109023718","https://housedemocrats.wa.gov/tmp/sites/83/2024/12/MENA-Population-Inequities-Report_Final_12-27-2024.pdf?fbclid=IwY2xjawIF8eJleHRuA2FlbQIxMAABHX9l1gPy27AdrClvb0AM3eBVP7xR3sn96iibcHWWp3bnSaQrksuwoB7t1A_aem_kyEYloxt37vKtFpd11hmQQ","200","application/pdf"],
+
+        ["20250914084214","https://housedemocrats.wa.gov/tmp/sites/83/2025/03/Farivar-Immigrant-Resources-HandOut-3.pdf","200","application/pdf"],
+
+        ["20250914083343","https://housedemocrats.wa.gov/tmp/sites/83/2025/03/Farivar-Spanish-Immigrant-Resources-Hand-Out-3.pdf","200","application/pdf"],
+
+        ["20250914081708","https://housedemocrats.wa.gov/tmp/sites/83/2025/05/45593_Valdez-Farivar-Pollet-EOS-Newsletter-2025PRINT.pdf","200","application/pdf"],
+
+        ["20261117065206","https://housedemocrats.wa.gov/tmp/sites/83/2026/04/46966_46th-District_Valdez-Farivar-Pollet_EOS-Newsletter-2026.pdf","200","application/pdf"],
+
+        ["20261117065254","https://housedemocrats.wa.gov/tmp/sites/84/2026/04/2026-session-report-Nance-Simmons.pdf","200","application/pdf"],
+
+        ["20261117070154","https://housedemocrats.wa.gov/tmp/sites/85/2026/04/2026-session-report-24th-District.pdf","200","application/pdf"],
+
+        ["20261117065948","https://housedemocrats.wa.gov/tmp/sites/86/2026/04/47027_33rd-District_Gregerson-Obras_EOS-Mailer_2026_6.5x10.pdf","200","application/pdf"],
+
+        ["20250404053834","https://housedemocrats.wa.gov/tmp/sites/87/2025/03/Salahuddin-Immigrant-Resources-HandOut-1.pdf","200","application/pdf"],
+
+        ["20250404061741","https://housedemocrats.wa.gov/tmp/sites/87/2025/03/Salahuddin-Spanish-Immigrant-Resources-Hand-Out-1.pdf","200","application/pdf"],
+
+        ["20250723212331","https://housedemocrats.wa.gov/tmp/sites/87/2025/05/45476_EOS_Mailer_2025_COLOR.pdf","200","application/pdf"],
+
+        ["20261114180646","https://housedemocrats.wa.gov/tmp/sites/87/2026/05/46930_Salahuddin_EOS_Mailer_2026_5.5x8.5.pdf","200","application/pdf"],
+
+        ["20261117071614","https://housedemocrats.wa.gov/tmp/sites/89/2026/04/2026-session-report-by-Rep.-Adison-Richards-1.pdf","200","application/pdf"],
+
+        ["20240512233010","https://housedemocrats.wa.gov/tmp/sites/9/2022/05/38422_Dolan_Newsletter_2022-FINAL-compressed.pdf","200","application/pdf"],
+
+        ["20261119163445","https://housedemocrats.wa.gov/tmp/sites/91/2026/05/43rd-LD-Mailer.pdf","200","application/pdf"],
+
+        ["20260109003953","https://housedemocrats.wa.gov/tmp/sites/92/2025/02/LBC_word-search_printable_blue.pdf","200","application/pdf"],
+
+        ["20261117065127","https://housedemocrats.wa.gov/tmp/sites/93/2026/05/47091_34th-Distict_Alvardo-Fitzgibbon-Thomas_EOS-Mailer_2026_8.5x11.pdf","200","application/pdf"],
+
+        ["20260118175810","https://housedemocrats.wa.gov/tmp/sites/94/2025/05/45489_EOS_Newsletter_2025.pdf","200","application/pdf"],
+
+        ["20260119192045","https://housedemocrats.wa.gov/tmp/sites/94/2025/05/Zahn-Immigrant-Resources-HandOut-1.pdf","200","application/pdf"],
+
+        ["20260109194240","https://housedemocrats.wa.gov/tmp/sites/94/2025/05/Zahn-Spanish-Immigrant-Resources-Hand-Out-1.pdf","200","application/pdf"],
+
+        ["20261119164622","https://housedemocrats.wa.gov/tmp/sites/94/2026/04/47115_Zahn-PC.pdf","200","application/pdf"],
+
+        ["20261117065900","https://housedemocrats.wa.gov/tmp/sites/94/2026/04/Zahn-Mailer-2026.pdf","200","application/pdf"],
+
+        ["20261117065907","https://housedemocrats.wa.gov/tmp/sites/95/2026/04/47077_5th-LD-EOS-2026.pdf","200","application/pdf"]]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '102239'
+      content-type:
+      - application/json
+      date:
+      - Tue, 01 Dec 2026 01:14:36 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.099292, exclusion.robots.policy;dur=0.084901, esindex;dur=0.008916
+      - TR;dur=0,Tw;dur=4447,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app251-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - AWS
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '16145'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,46 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - houserepublicans.wa.gov
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: GET
+    uri: https://houserepublicans.wa.gov/
+  response:
+    body:
+      string: '403 - Forbidden | Access to this page is forbidden.
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '52'
+      content-type:
+      - text/html
+      date:
+      - Tue, 01 Dec 2026 01:05:45 GMT
+      etag:
+      - W/"6af55ed9-34"
+      host-header:
+      - 8441280b0c35cbc1147f8ba998a563a7
+      server:
+      - nginx
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      x-proxy-cache-info:
+      - DT:1
+    status:
+      code: 403
+      message: Forbidden
+version: 1

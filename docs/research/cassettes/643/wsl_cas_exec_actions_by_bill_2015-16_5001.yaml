@@ -1,0 +1,58 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetCommitteeExecutiveActionsByBill
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2015-16</biennium><billNumber>5001</billNumber></GetCommitteeExecutiveActionsByBill></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '319'
+      content-type:
+      - text/xml; charset=utf-8
+      host:
+      - wslwebservices.leg.wa.gov
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeExecutiveActionsByBill"'
+      user-agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/643)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeActionService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeExecutiveActionsByBillResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeExecutiveActionsByBillResult><CommitteeAction><AgendaId>16658</AgendaId><HearingDate>2015-02-04T13:30:00</HearingDate><LegislationInfo><Biennium>2015-16</Biennium><BillId>SB
+        5001</BillId><BillNumber>5001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>true</Active><DisplayNumber>5001</DisplayNumber></LegislationInfo><Committee><Id>17544</Id><Name>Commerce
+        and Labor</Name><LongName>Senate Commerce and Labor</LongName><Agency>Senate</Agency><Acronym>CL</Acronym><Phone
+        /></Committee><ReferredToCommittee><Id>209</Id><Name>Rules</Name><LongName>Senate
+        Rules</LongName><Agency>Senate</Agency><Acronym>RULE</Acronym><Phone /></ReferredToCommittee><CommitteeRecommendations><CommitteeRecommendation><Recommendation>DP</Recommendation><LongRecommendation>Do
+        pass</LongRecommendation><RecommendationType>Majority</RecommendationType><MembersSigned>Signed
+        by Senators Baumgartner, Chair; Braun, Vice Chair; Hasegawa, Ranking Minority
+        Member; Conway, Keiser, King, and Warnick.</MembersSigned><Signatures><Signature><MemberId>15780</MemberId><Name>Baumgartner</Name><Position>Chair</Position><PositionSort>1500</PositionSort></Signature><Signature><MemberId>17289</MemberId><Name>Braun</Name><Position>Vice
+        Chair</Position><PositionSort>1490</PositionSort></Signature><Signature><MemberId>10030</MemberId><Name>Hasegawa</Name><Position>Ranking
+        Minority Member</Position><PositionSort>500</PositionSort></Signature><Signature><MemberId>972</MemberId><Name>Conway</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>1950</MemberId><Name>Keiser</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>13199</MemberId><Name>King</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature><Signature><MemberId>12084</MemberId><Name>Warnick</Name><Position>Member</Position><PositionSort>16</PositionSort></Signature></Signatures></CommitteeRecommendation></CommitteeRecommendations></CommitteeAction></GetCommitteeExecutiveActionsByBillResult></GetCommitteeExecutiveActionsByBillResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '2652'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Tue, 01 Dec 2026 00:55:27 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="daa18279904a96a678efa77e3f706a4a", dtSInfo;desc="0", dtRpid;desc="80057030"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
