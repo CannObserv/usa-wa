@@ -81,13 +81,16 @@ RESULT_MEANINGS = {
 """systemd ``Result=`` values that say more than the exit code does."""
 
 PRE_START_MEANING = (
-    "the main process never ran: an ExecStartPre= check failed "
+    "the main process never ran: an ExecStartPre= check failed{status} "
     "(an off-main checkout, #87, or venv integrity, #279)"
 )
+"""Every unit's pre-start checks are the #87 branch guard and the #279 venv guard."""
 
 LEVEL_RANK = {"CRITICAL": 0, "ERROR": 1, "WARNING": 2}
 """Record levels the summary shows, most severe first."""
 
+_CONTROL_EXIT = re.compile(r": Control process exited, code=\w+, (status=\S+)")
+_MAIN_EXIT = re.compile(r": Main process exited, ")
 _FAILED_STAGE = re.compile(r"^[\w-]+: failed stage: (.+? \(exit \d+\))")
 _HIDDEN = {"level", "logger", "message", "timestamp", "exc_info", "stack_info"}
 """Record fields the summary leaves out: the #133 reserved four, and tracebacks
@@ -255,15 +258,31 @@ def unit_keys(unit_text: str) -> UnitKeys:
     return UnitKeys(exit_meanings=meanings, runbooks=runbooks, docs=docs)
 
 
-def exit_meaning(exit_code: str, result: str, meanings: dict[int, str]) -> str:
-    """What this exit means for this unit: systemd's result first, then the code."""
+def pre_start_failure(messages: list[str]) -> str:
+    """``status=N/NAME`` of a failed ExecStartPre= check, or empty if the main process ran.
+
+    systemd logs ``Control process exited`` for it, and no ``Main process exited`` line,
+    because the main process never started; ``ExecMainStatus`` is then 0, not evidence.
+    """
+    if any(_MAIN_EXIT.search(message) for message in messages):
+        return ""
+    for message in messages:
+        if match := _CONTROL_EXIT.search(message):
+            return match.group(1)
+    return ""
+
+
+def exit_meaning(exit_code: str, result: str, meanings: dict[int, str], pre_start: str = "") -> str:
+    """What this exit means: systemd's result, then a failed pre-start check, then the code."""
     if result in RESULT_MEANINGS:
         return RESULT_MEANINGS[result]
+    if pre_start:
+        return PRE_START_MEANING.format(status=f" with {pre_start}")
     if not exit_code.isdigit():
         return "no exit code recorded"
     code = int(exit_code)
     if code == 0 and result == "exit-code":
-        return PRE_START_MEANING
+        return PRE_START_MEANING.format(status="")
     if code in meanings:
         return meanings[code]
     if code in GENERIC_EXIT_MEANINGS:
@@ -413,7 +432,12 @@ def _context_lines(facts: Facts) -> list[str]:
 
 def render(facts: Facts) -> tuple[str, str]:
     """(subject headline, summary body) for one failed run. Every body line is bounded."""
-    meaning = exit_meaning(facts.exit_code, facts.result, unit_keys(facts.unit_text).exit_meanings)
+    meaning = exit_meaning(
+        facts.exit_code,
+        facts.result,
+        unit_keys(facts.unit_text).exit_meanings,
+        pre_start_failure(facts.messages),
+    )
     lines = [f"Exit {facts.exit_code or '?'}: {meaning}"]
     lines += _stage_lines(facts) + _problem_lines(facts) + _context_lines(facts)
     return headline(facts), "\n".join(_clip(line, LINE_WIDTH) if line else line for line in lines)

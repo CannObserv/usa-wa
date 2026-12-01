@@ -166,6 +166,24 @@ def test_exit_meaning_of_a_failed_pre_start_check():
     assert "ExecStartPre=" in ns.exit_meaning("0", "exit-code", {})
 
 
+PRE_START_LINE = "usa-wa-backup.service: Control process exited, code=exited, status=1/FAILURE"
+"""systemd's line when an ExecStartPre= check fails (probed on a transient unit)."""
+
+
+def test_pre_start_failure_reads_the_control_process_status():
+    assert ns.pre_start_failure(["Starting x...", PRE_START_LINE]) == "status=1/FAILURE"
+    assert ns.pre_start_failure(["Main process exited, code=exited, status=4/NOPERMISSION"]) == ""
+
+
+def test_a_pre_start_failure_is_named_whatever_the_main_status_says():
+    """The journal states it; the main process's status is not evidence either way."""
+    _subject, body = _render([PRE_START_LINE], unit="usa-wa-backup.service", code="4")
+    assert body.splitlines()[0] == (
+        "Exit 4: the main process never ran: an ExecStartPre= check failed with "
+        "status=1/FAILURE (an off-main checkout, #87, or venv integrity, #279)"
+    )
+
+
 def test_main_refuses_the_wrong_argument_count(capsys):
     assert ns.main(["usa-wa-backup.service"]) == 2
     assert "usage:" in capsys.readouterr().err
