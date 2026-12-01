@@ -35,6 +35,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
@@ -48,8 +49,10 @@ LINE_WIDTH = 200
 FIELD_WIDTH = 60
 """Longest single field value shown in the headline."""
 
-JOURNAL_TIMEOUT_S = 5
-"""Per-command bound; the handler unit's ``TimeoutStartSec=30`` covers the whole send."""
+GATHER_BUDGET_S = 6.0
+"""One deadline for every journalctl/systemctl call, inside notify-failure.sh's ``timeout 8``.
+Shared rather than per-command, so a slow call costs only its own context: the calls
+after it get what remains, or nothing, and the summary still renders."""
 
 SUCCESS_ID = "7ad2d189f7e94e70a38c781354912448"
 """journald MESSAGE_ID of systemd's "Deactivated successfully" for a unit."""
@@ -446,15 +449,19 @@ def render(facts: Facts) -> tuple[str, str]:
 # --- gathering ---------------------------------------------------------------
 
 
-def _run(*command: str) -> str:
-    """A command's stdout, or empty if it fails or overruns: missing context is not fatal."""
+def _run(*command: str, deadline: float) -> str:
+    """A command's stdout, or empty if it fails, overruns or the deadline has passed:
+    missing context is not fatal."""
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        return ""
     try:
         done = subprocess.run(  # noqa: S603 — fixed argv, no shell, no user input
             command,
             capture_output=True,
             text=True,
             errors="replace",
-            timeout=JOURNAL_TIMEOUT_S,
+            timeout=remaining,
             check=False,
         )
     except (OSError, subprocess.SubprocessError):
@@ -463,17 +470,17 @@ def _run(*command: str) -> str:
 
 
 def gather(unit: str, exit_code: str, result: str, invocation: str) -> Facts:
-    """Read the run, the unit file, its history and its timer from journald and systemd."""
+    """Read the run, the unit file, its history and its timer from journald and systemd.
+
+    Most valuable first, since the calls share one deadline: the run's own records,
+    then the unit file (its exit meanings), then the history, then the timer.
+    """
+    deadline = time.monotonic() + GATHER_BUDGET_S
     run_query = (
         [f"_SYSTEMD_INVOCATION_ID={invocation}"] if invocation else ["-u", unit, "-n", "500"]
     )
-    triggers = _run("systemctl", "show", unit, "-p", "TriggeredBy", "--value").split()
-    timer = next((name for name in triggers if name.endswith(".timer")), "")
-    next_run = (
-        _run("systemctl", "show", timer, "-p", "NextElapseUSecRealtime", "--value").strip()
-        if timer
-        else ""
-    )
+    run = _run("journalctl", *run_query, "-o", "json", "--no-pager", deadline=deadline)
+    unit_text = _run("systemctl", "cat", unit, deadline=deadline)
     history = _run(
         "journalctl",
         f"UNIT={unit}",
@@ -486,16 +493,22 @@ def gather(unit: str, exit_code: str, result: str, invocation: str) -> Facts:
         "-n",
         str(HISTORY_DEPTH),
         "--no-pager",
+        deadline=deadline,
     )
+    triggers = _run("systemctl", "show", unit, "-p", "TriggeredBy", "--value", deadline=deadline)
+    timer = next((name for name in triggers.split() if name.endswith(".timer")), "")
+    next_run = ""
+    if timer:
+        next_run = _run(
+            "systemctl", "show", timer, "-p", "NextElapseUSecRealtime", "--value", deadline=deadline
+        ).strip()
     return Facts(
         unit=unit,
         exit_code=exit_code,
         result=result,
         invocation=invocation,
-        messages=journal_messages(
-            _run("journalctl", *run_query, "-o", "json", "--no-pager").splitlines()
-        ),
-        unit_text=_run("systemctl", "cat", unit),
+        messages=journal_messages(run.splitlines()),
+        unit_text=unit_text,
         history=history.splitlines(),
         timer=timer,
         next_run=next_run,

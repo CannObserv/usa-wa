@@ -8,6 +8,7 @@ module reads, and the pipeline run has its dbt output removed.
 
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -306,3 +307,24 @@ def test_a_run_with_nothing_parseable_still_renders():
 def test_subject_carries_a_non_exit_code_result():
     subject, _body = _render([], unit="usa-wa-backup.service", code="15", result="timeout")
     assert subject == "backup: failed (exit 15, timeout)"
+
+
+# --- gathering ---------------------------------------------------------------
+
+
+def test_gather_shares_one_deadline_so_a_slow_command_costs_only_its_own_context(monkeypatch):
+    """The shell kills the summary at 8 s; per-command timeouts must not add up past that."""
+    clock = {"now": 0.0}
+    timeouts: list[float] = []
+
+    def slow_run(command, *, timeout, **_kwargs):
+        timeouts.append(timeout)
+        clock["now"] += 4.0
+        return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(ns.time, "monotonic", lambda: clock["now"])
+    monkeypatch.setattr(ns.subprocess, "run", slow_run)
+    facts = ns.gather("usa-wa-backup.service", "1", "exit-code", CURRENT)
+    assert timeouts == [ns.GATHER_BUDGET_S, ns.GATHER_BUDGET_S - 4.0]
+    assert ns.GATHER_BUDGET_S < 8, "must finish inside notify-failure.sh's `timeout 8`"
+    assert ns.render(facts)[0] == "backup: failed (exit 1)"
