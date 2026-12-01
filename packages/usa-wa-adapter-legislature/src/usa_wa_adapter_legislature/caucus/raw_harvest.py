@@ -279,21 +279,28 @@ async def _wp_feed(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) ->
 async def _internet_archive(
     client: CaucusClient, caucus: Caucus, cycle: CaptureCycle
 ) -> list[_Candidate]:
-    """SRC, HRC: the committee-shaped uploads of the window the Archive has captured."""
-    fetched = await client.get(
-        CDX_URL,
-        params=[
-            # Both sites are WordPress, whose uploads all sit under this folder.
-            ("url", f"{caucus.host}/wp-content/uploads/"),
-            ("matchType", "prefix"),
-            ("from", cycle.opens.strftime("%Y%m%d")),
-            ("filter", "mimetype:application/pdf"),
-            ("filter", "statuscode:200"),
-            ("output", "json"),
-            ("fl", "timestamp,original,statuscode,mimetype,digest"),
-            ("limit", "5000"),
-        ],
-    )
+    """SRC, HRC: the committee-shaped uploads of the window the Archive has captured.
+
+    One CDX query per upload month of the cycle. Both sites are WordPress, which files
+    every upload under ``wp-content/uploads/<yyyy>/<mm>/``. The host-wide prefix outran the
+    Archive's 60 s gateway three times running on HRC's first prod run (2026-12-01), while a
+    single month's folder answered in 10-50 s.
+    """
+    copies = []
+    for year, month in cycle.months():
+        fetched = await client.get(
+            CDX_URL,
+            params=[
+                ("url", f"{caucus.host}/wp-content/uploads/{year}/{month:02d}/"),
+                ("matchType", "prefix"),
+                ("filter", "mimetype:application/pdf"),
+                ("filter", "statuscode:200"),
+                ("output", "json"),
+                ("fl", "timestamp,original,statuscode,mimetype,digest"),
+                ("limit", "5000"),
+            ],
+        )
+        copies += cdx_documents(_json(fetched, "the CDX listing"), cycle)
     return [
         _Candidate(
             fetch_url=ia_snapshot_url(copy),
@@ -307,7 +314,7 @@ async def _internet_archive(
             },
             ia_digest=copy.ia_digest,
         )
-        for copy in cdx_documents(_json(fetched, "the CDX listing"), cycle)
+        for copy in copies
     ]
 
 

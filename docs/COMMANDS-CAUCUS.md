@@ -20,7 +20,7 @@ shape, never by a filename, because the filenames change every cycle:
 |---|---|---|
 | SDC | on-site WordPress media library (`/wp-json/wp/v2/media`) | a PDF uploaded in the window whose filename or title has `committee`, `cmte` or `COC` |
 | HDC | on-site RSS feed (`/feed/?paged=N`), walked back to the window's start. The REST API answers 403 | a post whose title has `chair` and either `elect` or `committee` |
-| SRC, HRC | **Internet Archive only** (CDX over `<host>/wp-content/uploads/`, then the `id_` copy). The sites refuse automated clients, and we never impersonate a browser | an upload in the window's months with a committee token |
+| SRC, HRC | **Internet Archive only** (CDX over `<host>/wp-content/uploads/<yyyy>/<mm>/`, one query per month of the window, then the `id_` copy). The sites refuse automated clients, and we never impersonate a browser | an upload in the window's months with a committee token |
 
 The window is 2026-11-01 through day one, 2027-01-11 (`CURRENT_CYCLE` in
 `caucus/resources.py`). Requests send a generic `User-Agent` and wait 1.5 s between two calls to
