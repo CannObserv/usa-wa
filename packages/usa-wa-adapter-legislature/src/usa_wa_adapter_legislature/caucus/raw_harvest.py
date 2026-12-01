@@ -369,7 +369,9 @@ async def _harvest_one(
             try:
                 fetched = await client.get(candidate.fetch_url)
             except httpx.HTTPError as exc:
-                outcome["unreadable"] = f"{candidate.fetch_url}: {type(exc).__name__}: {exc}"
+                reason = f"{candidate.fetch_url}: {type(exc).__name__}: {exc}"
+                # Every failure named, not only the last (CR 8).
+                outcome["unreadable"] = "; ".join(filter(None, (outcome["unreadable"], reason)))
                 logger.warning(
                     "caucus_coc_unreadable",
                     extra={"caucus": caucus.code, "url": candidate.fetch_url, "detail": str(exc)},

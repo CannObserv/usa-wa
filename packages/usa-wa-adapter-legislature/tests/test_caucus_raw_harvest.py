@@ -426,6 +426,18 @@ class TestOperatorConditions:
         assert summary.caucuses["sdc"]["unreadable"]
         assert summary.degraded
 
+    async def test_every_failed_document_is_named(self, tmp_path, sites) -> None:
+        """CR 8: the alert email names each failure, not only the last."""
+        second = f"{UPLOADS}/2026/12/Committee-update.pdf"
+        sites.media = [_media_entry(SDC_2027), _media_entry(second, "2026-12-01T00:00:00")]
+        sites.document_route.side_effect = lambda request: httpx.Response(503)
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,))
+
+        reason = summary.caucuses["sdc"]["unreadable"]
+        assert "StandingCommitteeMembership2027" in reason
+        assert "Committee-update" in reason
+
     async def test_discovery_finding_nothing_after_something_has_vanished(
         self, tmp_path, sites
     ) -> None:
