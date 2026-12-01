@@ -8,6 +8,7 @@ Grouped references split out so each stays loadable on its own:
 - [COMMANDS-SUCCESSION.md](COMMANDS-SUCCESSION.md) — operator succession events, committee-succession links
 - [COMMANDS-BACKFILL.md](COMMANDS-BACKFILL.md) — the write-free discovery probes
 - [COMMANDS-ROSTER.md](COMMANDS-ROSTER.md) — the roster PDF: raw harvest + monthly edition re-check (#421/#237)
+- [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.md) — the caucus Committee-on-Committees proposals: capture, daily re-check to day one, operator-supplied files (#647)
 - [DEPLOYMENT-HOST.md](DEPLOYMENT-HOST.md) § Host maintenance — the canonical disk GC (#394, #508); plain bash, not job-harness CLIs
 
 ## Command index
@@ -56,6 +57,14 @@ Full options, exit codes and rationale: [COMMANDS-ROSTER.md](COMMANDS-ROSTER.md)
 | Command | Purpose |
 |---|---|
 | `python -m usa_wa_adapter_legislature.roster_pdf.raw_harvest` | Archive the WA Legislature roster PDF (1889–2025, `usa_wa_legislature_roster`) into the raw store the #302 pipeline stages from — Phase A (#421); on demand, one edition, not a sweep; exit 4 = document unlocatable or a newer edition published. Run `--dry-run --force` monthly by `usa-wa-roster-pdf-recheck.timer` as the edition check (#237) |
+
+### Caucus proposals
+
+Full options, exit codes and the runbook: [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.md).
+
+| Command | Purpose |
+|---|---|
+| `python -m usa_wa_adapter_legislature.caucus.raw_harvest` | Archive each caucus's 2027-28 Committee-on-Committees proposal, and every revision, into `raw/usa_wa_caucus_*` (#647, Phase A); writes only on a new digest; exit 4 = a caucus unreadable or vanished, or the cycle closed. Run bare daily by `usa-wa-caucus-coc-recheck.timer` through day one; `--from-file` archives an operator-supplied file |
 
 ### Succession and committee lineage
 

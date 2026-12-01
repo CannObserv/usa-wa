@@ -42,6 +42,13 @@ _DEFAULT_ROOT = "raw"
 #: every harvest before #647 wrote, which were all fetched by our own client.
 PROVENANCE_KEY = "provenance"
 
+#: Our client fetched the bytes from the publisher, at the entry's ``url``.
+PROVENANCE_FETCHED = "fetched"
+
+#: Our client fetched the bytes from the Internet Archive's copy of the publisher's document:
+#: the entry's ``url`` is the Archive's, and the adapter records the original beside it.
+PROVENANCE_INTERNET_ARCHIVE = "internet-archive"
+
 #: The bytes were handed over by an operator, not fetched by any client of ours: the entry's
 #: ``url`` is where the operator *says* they came from, which nothing here verified.
 PROVENANCE_OPERATOR_SUPPLIED = "operator-supplied"

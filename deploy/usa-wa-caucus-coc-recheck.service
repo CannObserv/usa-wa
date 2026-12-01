@@ -1,0 +1,53 @@
+[Unit]
+Description=usa-wa — caucus Committee-on-Committees proposal capture (#647: archive each new revision until day one) one-shot
+Documentation=https://github.com/CannObserv/usa-wa/issues/647
+# Each caucus publishes its proposed committee officers between the November election and the
+# session's first day, and revises them up to the week before (#643). Past proposals survive
+# only a few bienniums upstream, so this unit archives every revision the day it appears.
+# Raw store only: no parse, no staging, nothing downstream reads it yet (the role build does,
+# later). A quiet day writes nothing.
+# usa-wa-migrate.service: schema at head before the job ledger's writes (#178). Ordering only.
+# Egress to senatedemocrats.wa.gov, housedemocrats.wa.gov and web.archive.org, so network-online.
+After=network-online.target postgresql.service usa-wa-migrate.service
+Wants=network-online.target
+# Exit 0 includes a NEW REVISION: expected news, logged as caucus_coc_new_revision, never an
+# alert. Exit 4 (EXIT_DEGRADED) is an operator condition: a caucus whose discovery found
+# nothing after it had found something (vanished), an index or document we can no longer read,
+# or the cycle closed (past day one, 2027-01-11: retire this timer or roll CURRENT_CYCLE).
+# Exit 1: a bug. Runbook: docs/COMMANDS-CAUCUS.md. %n → this unit's full name.
+OnFailure=usa-wa-notify-failure@%n.service
+
+[Service]
+Type=oneshot
+User=exedev
+WorkingDirectory=/home/exedev/usa-wa
+
+# Refuse to start off a non-main checkout (#87): the enforcement behind the
+# "main is the deployed code" convention, which #84 showed is not self-enforcing.
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-main-checkout.sh
+
+# Refuse to start against a venv whose editable installs resolve outside
+# /home/exedev/usa-wa/packages/ (#279). A `uv run` in a worktree that shares this
+# venv restamps them at .worktrees/<slug>/packages/…; the checkout stays on main,
+# so the guard above passes and every import here fails once that worktree is
+# gone — days later, reported as `Unable to configure formatter 'json'`.
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-venv-integrity.sh
+
+# Pin PATH so `uv` resolves regardless of the inherited systemd default.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# App role only: the one DB write is the job ledger's run row. USA_WA_RAW_ROOT names the
+# store; USA_WA_CAUCUS_MIN_REQUEST_INTERVAL (optional, default 1.5s) spaces each host.
+EnvironmentFile=/etc/usa-wa/.env
+
+# --frozen --no-sync: run against the installed venv as-is (AGENTS.md § Server Lifecycle, #30).
+# No arguments, deliberately (pinned by scripts/tests/test_caucus_recheck_unit.py): all four
+# caucuses, a real run (not --dry-run: this IS the capture), and the end date in code.
+ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.caucus.raw_harvest
+
+# A run is ~15 GETs spaced 1.5s per host (≤40 on a long feed walk), each bounded by the
+# client's 60s timeout per connect/read. This is the run's real bound; a hang past it fails
+# into OnFailure=.
+TimeoutStartSec=900
+
+# This unit is started by usa-wa-caucus-coc-recheck.timer; no [Install] WantedBy.

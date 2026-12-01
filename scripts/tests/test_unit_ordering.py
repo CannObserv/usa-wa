@@ -114,6 +114,15 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
         "Before": set(),
         "OnFailure": NOTIFY,
     },
+    # Daily caucus proposal capture until day one (#647): the caucus raw harvest, bare. Egress
+    # to two caucus sites and the Internet Archive, so network-online; the job ledger's row,
+    # so Postgres + migrate. Exit 4 on vanished/unreadable/cycle-closed → notify handler; a
+    # new revision exits 0.
+    "usa-wa-caucus-coc-recheck.service": {
+        "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
+        "Before": set(),
+        "OnFailure": NOTIFY,
+    },
     # The notify handler is itself a oneshot; it carries no ordering and must NOT
     # set OnFailure on itself (a failed alert send must not recurse).
     "usa-wa-notify-failure@.service": {"After": set(), "Before": set(), "OnFailure": set()},
@@ -122,6 +131,7 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
     "usa-wa-backup.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-integrity-sweep.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-roster-pdf-recheck.timer": {"After": set(), "Before": set(), "OnFailure": set()},
+    "usa-wa-caucus-coc-recheck.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-wsl-availability-probe.timer": {"After": set(), "Before": set(), "OnFailure": set()},
 }
 

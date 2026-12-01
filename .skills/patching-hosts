@@ -25,7 +25,7 @@ window Wed 16:00-23:30
 # unit files. The headroom sensor (every 10 min, seconds long) needs none.
 quiet 05:10-06:15                  # cannobserv-disk-gc, 05:15 + 30 min + 1800 s
 quiet 07:55-08:40                  # usa-wa-pipeline, 08:00; usa-wa-integrity-sweep, Sun 08:00
-quiet 08:55-09:45                  # usa-wa-roster-pdf-recheck, the 1st 09:00; usa-wa-wsl-availability-probe, 09:20; power-map's 09:00 pull
+quiet 08:55-10:00                  # usa-wa-roster-pdf-recheck, the 1st 09:00; usa-wa-wsl-availability-probe, 09:20; power-map's 09:00 pull; usa-wa-caucus-coc-recheck, 09:40 + 300 s + 900 s (#647)
 quiet 10:12-11:30                  # usa-wa-backup, 10:17
 # logrotate.timer, 00:00 (not this repo's): step 0 kept Postgres and usa-wa
 # restarts clear of it (#430).
@@ -91,6 +91,7 @@ exception database:usa_wa_4_test 2027-04-14 pytest xdist worker database, rebuil
 # restarts a unit (read 2026-10-14): no systemctl in any, and the backup runs
 # with an empty capability set, shelling out only to pg_dump, psql and git.
 exception not-restarter:usa-wa-backup.service 2027-04-14 pg_dump to GCS (#434); starts and restarts no unit
+exception not-restarter:usa-wa-caucus-coc-recheck.service 2027-04-14 raw harvest of the caucus proposals (#647); starts and restarts no unit
 exception not-restarter:usa-wa-integrity-sweep.service 2027-04-14 raw-store hash sweep; starts and restarts no unit
 exception not-restarter:usa-wa-roster-pdf-recheck.service 2027-04-14 dry-run harvest of the roster PDF; starts and restarts no unit
 exception not-restarter:usa-wa-wsl-availability-probe.service 2027-04-14 WSL availability probe writing a JSONL log; starts and restarts no unit

@@ -1,0 +1,634 @@
+"""Caucus Committee-on-Committees raw harvest (#647): every proposal and revision into raw/.
+
+    python -m usa_wa_adapter_legislature.caucus.raw_harvest [--caucus CODE ...]
+        [--root PATH] [--pause-seconds S]
+    python -m usa_wa_adapter_legislature.caucus.raw_harvest --caucus src \\
+        --from-file PATH --source-url URL [--sha256 HEX] [--seen-on YYYY-MM-DD] [--root PATH]
+
+Phase A only. It writes no parse, no staging and no published change: the proposed
+(``-elect``) roles are a later child's build. Each caucus is its own source
+(:mod:`~usa_wa_adapter_legislature.caucus.coverage`), discovered by shape
+(:mod:`~usa_wa_adapter_legislature.caucus.discovery`) and read through one transport:
+
+- **SDC:** its media library. The PDF is re-fetched each run, so a revision made in place is
+  seen.
+- **HDC:** its RSS feed, walked back to the window. Each chair announcement is fetched once.
+- **SRC, HRC:** the Internet Archive's CDX listing. Each capture digest is fetched once, and
+  their own sites are never requested.
+
+**Every revision is its own dated resource.** A document's digest that the store already
+holds, by any route, writes nothing. New bytes mint a new
+:func:`~usa_wa_adapter_legislature.caucus.resources.coc_resource_id`, so a revision can
+never overwrite what it revises. A run with nothing new opens no run manifest at all: the
+re-check is silent in ``raw/`` and in ``stg_raw_fetches`` unless something changed.
+
+**The daily re-check** (``usa-wa-caucus-coc-recheck.timer``) is this module with no
+arguments. Three outcomes:
+
+- **Exit 0:** a new revision. That's expected news, so it's logged
+  (``caucus_coc_new_revision``) and counted, never alerted.
+- **Exit 4:** an operator condition. Either a caucus whose discovery finds nothing although
+  the store already holds what discovery found before (``vanished``), or an index or
+  document that can't be read (``unreadable``). Each caucus is contained, so the others still
+  run.
+- **Exit 4 past day one:** the cycle is closed. The timer is then retired, or
+  :data:`~usa_wa_adapter_legislature.caucus.resources.CURRENT_CYCLE` rolled, by a person.
+  This end date is deliberate.
+
+**The operator-supplied path** (``--from-file``) is for a document whose site refuses us.
+The bytes go in under the id an HTTP fetch of ``--source-url`` would have produced, through
+:func:`clearinghouse_core.rawstore.ingest_operator_file`, which records
+``provenance: operator-supplied``. ``--seen-on`` dates the revision (default today), and
+``--sha256``, when the file came with one, is checked first.
+
+**Why not** :func:`~clearinghouse_core.rawstore.record_fetch`: it opens no run lazily, it
+can't dedupe by digest across routes, and it flattens every failure into one ``err`` entry,
+where this job tells "unreadable" apart from "vanished".
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from collections.abc import Awaitable, Callable, Iterable
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import httpx
+
+from clearinghouse_core.job import EXIT_CONFIG, JobContext, JobResult, run_job
+from clearinghouse_core.logging import get_logger
+from clearinghouse_core.rawstore import (
+    PROVENANCE_FETCHED,
+    PROVENANCE_INTERNET_ARCHIVE,
+    PROVENANCE_KEY,
+    PROVENANCE_OPERATOR_SUPPLIED,
+    RawStore,
+    get_raw_root,
+    ingest_operator_file,
+)
+from usa_wa_adapter_legislature.caucus.coverage import (
+    CAUCUS_BY_CODE,
+    CAUCUSES,
+    ROUTE_INTERNET_ARCHIVE,
+    ROUTE_WP_FEED,
+    ROUTE_WP_MEDIA,
+    Caucus,
+)
+from usa_wa_adapter_legislature.caucus.discovery import (
+    UnreadableIndex,
+    cdx_documents,
+    feed_items,
+    hdc_posts,
+    ia_snapshot_url,
+    media_documents,
+)
+from usa_wa_adapter_legislature.caucus.resources import (
+    COC_RESOURCE_PREFIX,
+    CURRENT_CYCLE,
+    CaptureCycle,
+    coc_resource_id,
+    document_path,
+)
+from usa_wa_adapter_legislature.caucus.transport import (
+    DEFAULT_CAUCUS_MIN_REQUEST_INTERVAL,
+    CaucusClient,
+    Fetched,
+    configure_caucus_rate_limit,
+)
+
+logger = get_logger(__name__)
+
+#: Stable ledger identity (#178).
+JOB_SLUG = "caucus-coc-raw-harvest"
+
+#: The feed walk's bound. ~10 items a page and about one e-clip per weekday put the window's
+#: start ~10 pages back by day one, so 40 pages not reaching it means the feed changed shape.
+MAX_FEED_PAGES = 40
+
+#: The media listing's bound, at 100 uploads a page inside a ten-week window.
+MAX_MEDIA_PAGES = 10
+
+#: The Internet Archive's capture index.
+CDX_URL = "https://web.archive.org/cdx/search/cdx"
+
+_IA_ORIGINAL = re.compile(r"^/web/\d{1,14}(?:[a-z]{2}_)?/(?P<original>.+)$")
+
+
+def _today() -> date:
+    """Today in UTC: the default first-seen date, and the cycle's clock."""
+    return datetime.now(UTC).date()
+
+
+@dataclass(frozen=True)
+class _Candidate:
+    """One document revision discovery points at, before it is fetched."""
+
+    fetch_url: str
+    document: str
+    provenance: str
+    #: The first-seen date when discovery knows it (an Archive capture); else the fetch date.
+    seen_on: date | None = None
+    extra: dict = field(default_factory=dict)
+    #: A press release is fetched once: its HTML carries per-request noise.
+    fetch_once: bool = False
+    #: An Archive capture's own digest, so a known capture is never fetched again.
+    ia_digest: str | None = None
+
+
+@dataclass
+class _Known:
+    """What the store already holds for one caucus and cycle."""
+
+    digests: dict[str, set[str]] = field(default_factory=dict)
+    resource_ids: dict[tuple[str, str], str] = field(default_factory=dict)
+    ia_digests: set[str] = field(default_factory=set)
+    #: Revisions that discovery (not an operator) put there: the "vanished" baseline.
+    discovered: int = 0
+
+    @classmethod
+    def load(cls, store: RawStore, biennium: str) -> _Known:
+        prefix = f"{COC_RESOURCE_PREFIX}{biennium}:"
+        known = cls()
+        for path in store.manifest_paths():
+            for entry in json.loads(path.read_text())["entries"]:
+                rid = entry["resource_id"]
+                if entry["status"] != "ok" or not rid.startswith(prefix):
+                    continue
+                document = rid[len(prefix) :].split(":", 2)[2]
+                known.add(document, entry["sha256"], entry.get("ia_digest"), rid)
+                if entry.get(PROVENANCE_KEY) != PROVENANCE_OPERATOR_SUPPLIED:
+                    known.discovered += 1
+        return known
+
+    def add(self, document: str, sha256: str, ia_digest: str | None, resource_id: str) -> None:
+        self.digests.setdefault(document, set()).add(sha256)
+        self.resource_ids[(document, sha256)] = resource_id
+        if ia_digest:
+            self.ia_digests.add(ia_digest)
+
+    @property
+    def held(self) -> int:
+        return sum(len(shas) for shas in self.digests.values())
+
+
+@dataclass
+class CaucusHarvestSummary:
+    """One run, per caucus, in the sibling harvests' counter vocabulary.
+
+    ``caucuses[code]`` carries ``discovered`` (documents discovery pointed at),
+    ``new_revisions`` (archived this run, or would have been on a dry run), ``unchanged``,
+    ``held`` (revisions the store holds for the cycle), ``unreadable`` (why, or ``None``)
+    and ``vanished``.
+    """
+
+    biennium: str
+    today: str
+    dry_run: bool = False
+    cycle_closed: bool = False
+    caucuses: dict[str, dict] = field(default_factory=dict)
+    new_revisions: list[str] = field(default_factory=list)
+
+    @property
+    def degraded(self) -> bool:
+        """An operator condition: a closed cycle, or a caucus unreadable or vanished."""
+        return self.cycle_closed or any(
+            outcome["unreadable"] or outcome["vanished"] for outcome in self.caucuses.values()
+        )
+
+
+def _json(fetched: Fetched, what: str) -> object:
+    try:
+        return json.loads(fetched.wire)
+    except ValueError as exc:
+        raise UnreadableIndex(f"{what} is not JSON") from exc
+
+
+async def _wp_media(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -> list[_Candidate]:
+    """SDC: the committee-shaped PDFs uploaded in the window, from the media library."""
+    documents = []
+    for page in range(1, MAX_MEDIA_PAGES + 1):
+        fetched = await client.get(
+            f"{caucus.site}/wp-json/wp/v2/media",
+            params={
+                "mime_type": "application/pdf",
+                "after": f"{cycle.opens.isoformat()}T00:00:00",
+                "per_page": 100,
+                "page": page,
+                "orderby": "date",
+                "order": "desc",
+                "_fields": "id,date,date_gmt,title,source_url,mime_type",
+            },
+        )
+        documents += media_documents(_json(fetched, "the media listing"), cycle)
+        try:
+            total = int(fetched.headers.get("x-wp-totalpages", "1"))
+        except ValueError as exc:
+            raise UnreadableIndex("the media listing's page count is not a number") from exc
+        if page >= total:
+            break
+    else:
+        raise UnreadableIndex(f"the media listing runs past {MAX_MEDIA_PAGES} pages")
+    return [
+        _Candidate(
+            fetch_url=doc.url,
+            document=document_path(doc.url),
+            provenance=PROVENANCE_FETCHED,
+            extra={"published": doc.published.isoformat()},
+        )
+        for doc in documents
+    ]
+
+
+async def _wp_feed(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -> list[_Candidate]:
+    """HDC: the chair announcements in the window, walking the feed back to its start."""
+    found: dict[str, _Candidate] = {}
+    for page in range(1, MAX_FEED_PAGES + 1):
+        fetched = await client.get(
+            f"{caucus.site}/feed/",
+            params={"paged": page} if page > 1 else None,
+            missing_ok=page > 1,
+        )
+        if fetched is None:
+            break  # past the feed's last page
+        matches, reached_start = hdc_posts(feed_items(fetched.text), cycle)
+        for post in matches:
+            found.setdefault(
+                post.url,
+                _Candidate(
+                    fetch_url=post.url,
+                    document=document_path(post.url),
+                    provenance=PROVENANCE_FETCHED,
+                    extra={"published": post.published.isoformat()},
+                    fetch_once=True,
+                ),
+            )
+        if reached_start:
+            break
+    else:
+        raise UnreadableIndex(
+            f"the feed did not reach {cycle.opens.isoformat()} in {MAX_FEED_PAGES} pages"
+        )
+    return list(found.values())
+
+
+async def _internet_archive(
+    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle
+) -> list[_Candidate]:
+    """SRC, HRC: the committee-shaped uploads of the window the Archive has captured."""
+    fetched = await client.get(
+        CDX_URL,
+        params=[
+            # Both sites are WordPress, whose uploads all sit under this folder.
+            ("url", f"{caucus.host}/wp-content/uploads/"),
+            ("matchType", "prefix"),
+            ("from", cycle.opens.strftime("%Y%m%d")),
+            ("filter", "mimetype:application/pdf"),
+            ("filter", "statuscode:200"),
+            ("output", "json"),
+            ("fl", "timestamp,original,statuscode,mimetype,digest"),
+            ("limit", "5000"),
+        ],
+    )
+    return [
+        _Candidate(
+            fetch_url=ia_snapshot_url(copy),
+            document=document_path(copy.original),
+            provenance=PROVENANCE_INTERNET_ARCHIVE,
+            seen_on=copy.captured_on,
+            extra={
+                "original_url": copy.original,
+                "ia_timestamp": copy.timestamp,
+                "ia_digest": copy.ia_digest,
+            },
+            ia_digest=copy.ia_digest,
+        )
+        for copy in cdx_documents(_json(fetched, "the CDX listing"), cycle)
+    ]
+
+
+_Discover = Callable[[CaucusClient, Caucus, CaptureCycle], Awaitable[list[_Candidate]]]
+
+_DISCOVERY: dict[str, _Discover] = {
+    ROUTE_WP_MEDIA: _wp_media,
+    ROUTE_WP_FEED: _wp_feed,
+    ROUTE_INTERNET_ARCHIVE: _internet_archive,
+}
+
+
+def _outcome(known: _Known) -> dict:
+    return {
+        "discovered": 0,
+        "new_revisions": 0,
+        "unchanged": 0,
+        "held": known.held,
+        "unreadable": None,
+        "vanished": False,
+    }
+
+
+async def _harvest_one(
+    root: Path,
+    caucus: Caucus,
+    cycle: CaptureCycle,
+    today: date,
+    client: CaucusClient,
+    summary: CaucusHarvestSummary,
+) -> None:
+    """Discover, fetch and archive one caucus's new revisions. Never raises for weather."""
+    store = RawStore(root, caucus.slug)
+    known = _Known.load(store, cycle.biennium)
+    outcome = summary.caucuses[caucus.code] = _outcome(known)
+    try:
+        candidates = await _DISCOVERY[caucus.route](client, caucus, cycle)
+    except (UnreadableIndex, httpx.HTTPError) as exc:
+        outcome["unreadable"] = f"{type(exc).__name__}: {exc}"
+        logger.warning("caucus_coc_unreadable", extra={"caucus": caucus.code, "detail": str(exc)})
+        return
+    outcome["discovered"] = len(candidates)
+    if not candidates and known.discovered:
+        outcome["vanished"] = True
+        logger.warning(
+            "caucus_coc_vanished",
+            extra={"caucus": caucus.code, "held": known.held, "biennium": cycle.biennium},
+        )
+    run = None
+    try:
+        for candidate in candidates:
+            if (candidate.fetch_once and candidate.document in known.digests) or (
+                candidate.ia_digest and candidate.ia_digest in known.ia_digests
+            ):
+                outcome["unchanged"] += 1
+                continue
+            try:
+                fetched = await client.get(candidate.fetch_url)
+            except httpx.HTTPError as exc:
+                outcome["unreadable"] = f"{candidate.fetch_url}: {type(exc).__name__}: {exc}"
+                logger.warning(
+                    "caucus_coc_unreadable",
+                    extra={"caucus": caucus.code, "url": candidate.fetch_url, "detail": str(exc)},
+                )
+                continue
+            if fetched.sha256 in known.digests.get(candidate.document, ()):
+                outcome["unchanged"] += 1
+                continue
+            resource_id = coc_resource_id(
+                cycle.biennium, candidate.seen_on or today, fetched.sha256, candidate.document
+            )
+            if not summary.dry_run:
+                if run is None:
+                    run = store.open_run()
+                extra = {PROVENANCE_KEY: candidate.provenance, **candidate.extra}
+                if fetched.headers.get("last-modified"):
+                    extra["last_modified"] = fetched.headers["last-modified"]
+                run.record(
+                    resource_id,
+                    fetched.wire,
+                    url=fetched.url,
+                    content_type=fetched.content_type,
+                    extra=extra,
+                )
+            known.add(candidate.document, fetched.sha256, candidate.ia_digest, resource_id)
+            outcome["new_revisions"] += 1
+            summary.new_revisions.append(resource_id)
+            logger.info(
+                "caucus_coc_new_revision",
+                extra={
+                    "caucus": caucus.code,
+                    "resource_id": resource_id,
+                    "url": fetched.url,
+                    "sha256": fetched.sha256,
+                    "dry_run": summary.dry_run,
+                },
+            )
+    finally:
+        if run is not None:
+            run.close()
+    outcome["held"] = known.held
+
+
+async def harvest_caucus_raw(
+    root: Path | str,
+    *,
+    caucuses: Iterable[Caucus] = CAUCUSES,
+    cycle: CaptureCycle = CURRENT_CYCLE,
+    today: date | None = None,
+    dry_run: bool = False,
+    client: CaucusClient | None = None,
+) -> CaucusHarvestSummary:
+    """Archive every new revision of each caucus's proposal for ``cycle``. Idempotent."""
+    root = Path(root)
+    today = today or _today()
+    summary = CaucusHarvestSummary(
+        biennium=cycle.biennium, today=today.isoformat(), dry_run=dry_run
+    )
+    if not cycle.recheck_open(today):
+        summary.cycle_closed = True
+        logger.warning(
+            "caucus_coc_cycle_closed",
+            extra={"biennium": cycle.biennium, "day_one": cycle.day_one.isoformat()},
+        )
+        return summary
+    async with client or CaucusClient() as session:
+        for caucus in caucuses:
+            await _harvest_one(root, caucus, cycle, today, session, summary)
+    logger.info(
+        "caucus_coc_harvest_complete",
+        extra={
+            "biennium": cycle.biennium,
+            "new_revisions": len(summary.new_revisions),
+            "dry_run": dry_run,
+            # Absolute: the default root is cwd-relative (the roster harvest's CR 1).
+            "store": str(root.resolve()),
+        },
+    )
+    return summary
+
+
+@dataclass(frozen=True)
+class CaucusFileResult:
+    """What one operator-supplied file did."""
+
+    caucus: str
+    resource_id: str
+    sha256: str
+    unchanged: bool
+    dry_run: bool
+
+
+def _stated_host(source_url: str) -> str:
+    parts = urlsplit(source_url.strip())
+    host = parts.hostname or ""
+    if host in {"web.archive.org", "web-beta.archive.org"}:
+        snapshot = _IA_ORIGINAL.match(parts.path)
+        if snapshot:
+            host = urlsplit(snapshot["original"]).hostname or ""
+    return host.removeprefix("www.")
+
+
+def _sniff(body: bytes) -> str | None:
+    if body.startswith(b"%PDF-"):
+        return "application/pdf"
+    if body.lstrip()[:1] == b"<":
+        return "text/html"
+    return None
+
+
+def ingest_caucus_file(
+    root: Path | str,
+    *,
+    caucus: Caucus,
+    path: Path | str,
+    source_url: str,
+    seen_on: date | None = None,
+    expected_sha256: str | None = None,
+    today: date | None = None,
+    dry_run: bool = False,
+    cycle: CaptureCycle = CURRENT_CYCLE,
+) -> CaucusFileResult:
+    """Archive a caucus document an operator handed over, under the id a fetch would use.
+
+    ``source_url`` must be on the caucus's own site, or an Archive copy of a URL there: a
+    file stated against another caucus's site is refused before anything is read into the
+    store. Bytes the store already holds for that document write nothing. Raises
+    ``ValueError`` (nothing written) on a host mismatch, an empty file or a digest mismatch.
+    """
+    host = _stated_host(source_url)
+    if host != caucus.host:
+        raise ValueError(f"{source_url!r} is not on {caucus.host} ({caucus.code})")
+    body = Path(path).read_bytes()
+    if not body:
+        raise ValueError(f"{path}: the file is empty")
+    sha = hashlib.sha256(body).hexdigest()
+    if expected_sha256 is not None and expected_sha256.strip().lower() != sha:
+        raise ValueError(f"the file's sha256 is {sha}, not the stated {expected_sha256}")
+    document = document_path(source_url)
+    store = RawStore(root, caucus.slug)
+    known = _Known.load(store, cycle.biennium)
+    if sha in known.digests.get(document, ()):
+        return CaucusFileResult(
+            caucus.code, known.resource_ids[(document, sha)], sha, unchanged=True, dry_run=dry_run
+        )
+    resource_id = coc_resource_id(cycle.biennium, seen_on or today or _today(), sha, document)
+    if not dry_run:
+        ingest_operator_file(
+            store,
+            resource_id,
+            path,
+            stated_url=source_url,
+            content_type=_sniff(body),
+            expected_sha256=sha,
+        )
+    logger.info(
+        "caucus_coc_operator_file",
+        extra={
+            "caucus": caucus.code,
+            "resource_id": resource_id,
+            "sha256": sha,
+            "dry_run": dry_run,
+        },
+    )
+    return CaucusFileResult(caucus.code, resource_id, sha, unchanged=False, dry_run=dry_run)
+
+
+def _add_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--caucus",
+        action="append",
+        choices=sorted(CAUCUS_BY_CODE),
+        help="A caucus to visit (repeatable; default all four). Exactly one with --from-file.",
+    )
+    parser.add_argument("--root", default=None, help="Raw store root (default USA_WA_RAW_ROOT).")
+    parser.add_argument(
+        "--pause-seconds",
+        type=float,
+        default=None,
+        help=(
+            "min interval between two requests to one host (sets the per-host limiters); unset "
+            "leaves the value seeded from USA_WA_CAUCUS_MIN_REQUEST_INTERVAL "
+            f"(default {DEFAULT_CAUCUS_MIN_REQUEST_INTERVAL})"
+        ),
+    )
+    handover = parser.add_argument_group("operator-supplied file")
+    handover.add_argument("--from-file", default=None, help="A document handed over by hand.")
+    handover.add_argument(
+        "--source-url", default=None, help="Where the file came from: the caucus site's URL."
+    )
+    handover.add_argument("--sha256", default=None, help="The digest it came with, if any.")
+    handover.add_argument(
+        "--seen-on",
+        type=date.fromisoformat,
+        default=None,
+        help="When the document was first seen published, YYYY-MM-DD (default today).",
+    )
+
+
+def _config_error(message: str) -> JobResult:
+    logger.error("caucus_coc_config_error", extra={"detail": message})
+    return JobResult.failed({"error": message}, exit_code=EXIT_CONFIG)
+
+
+def _file_job(ctx: JobContext, root: Path) -> JobResult:
+    args = ctx.args
+    if not args.from_file or not args.source_url or len(args.caucus or ()) != 1:
+        return _config_error(
+            "--from-file needs --source-url and exactly one --caucus; --source-url, --sha256 "
+            "and --seen-on mean nothing without --from-file"
+        )
+    try:
+        result = ingest_caucus_file(
+            root,
+            caucus=CAUCUS_BY_CODE[args.caucus[0]],
+            path=Path(args.from_file),
+            source_url=args.source_url,
+            seen_on=args.seen_on,
+            expected_sha256=args.sha256,
+            today=_today(),
+            dry_run=ctx.dry_run,
+        )
+    except (ValueError, OSError) as exc:
+        return _config_error(str(exc))
+    return JobResult.ok(result)
+
+
+async def _harvest_job(ctx: JobContext) -> JobResult:
+    """The re-check, or one operator-supplied file. Degraded on an operator condition only."""
+    args = ctx.args
+    if args.pause_seconds is not None:
+        configure_caucus_rate_limit(args.pause_seconds)
+    root = Path(args.root) if args.root else get_raw_root()
+    if args.from_file or args.source_url or args.sha256 or args.seen_on:
+        return _file_job(ctx, root)
+    caucuses = tuple(CAUCUS_BY_CODE[code] for code in args.caucus) if args.caucus else CAUCUSES
+    summary = await harvest_caucus_raw(root, caucuses=caucuses, today=_today(), dry_run=ctx.dry_run)
+    return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Archive the caucus proposals into the raw store.
+
+    Exit ``0`` clean, new revisions included · ``1`` failed · ``2`` config (an incomplete or
+    refused ``--from-file``) · ``4``
+    (:data:`~clearinghouse_core.job.EXIT_DEGRADED`) a caucus unreadable or vanished, or the
+    cycle closed.
+    """
+    return run_job(
+        JOB_SLUG,
+        _harvest_job,
+        argv=argv,
+        prog="python -m usa_wa_adapter_legislature.caucus.raw_harvest",
+        description=(
+            "Archive each caucus's Committee-on-Committees proposal, and every revision, into "
+            "the raw file store (#647)."
+        ),
+        extra_args=_add_args,
+        dry_run_help="discover and fetch, write nothing",
+    )
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

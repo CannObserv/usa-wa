@@ -13,6 +13,7 @@ from sqlalchemy import select
 
 from clearinghouse_core.source_coverage import SourceCoverage
 from clearinghouse_core.sources import Source
+from usa_wa_adapter_legislature.caucus.coverage import CAUCUS_COVERAGE
 from usa_wa_adapter_legislature.coverage import WSL_COVERAGE, WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_COVERAGE, ROSTER_SOURCE_SLUG
 from usa_wa_adapter_pdc.coverage import PDC_COVERAGE, PDC_SOURCE_SLUG
@@ -30,6 +31,7 @@ DECLARED = {
     PDC_SOURCE_SLUG: PDC_COVERAGE,
     SOS_FILINGS_SOURCE_SLUG: SOS_FILINGS_COVERAGE,
     SOS_RESULTS_SOURCE_SLUG: SOS_RESULTS_COVERAGE,
+    **CAUCUS_COVERAGE,
 }
 
 

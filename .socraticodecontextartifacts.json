@@ -96,6 +96,11 @@
       "description": "The write-free WSL probes (committee/meeting extent, member-Id stability). The roster PDF is in COMMANDS-ROSTER.md."
     },
     {
+      "name": "commands-caucus",
+      "path": "./docs/COMMANDS-CAUCUS.md",
+      "description": "Caucus Committee-on-Committees proposal capture (#647): the raw harvest, its daily re-check until day one with the alert runbook, and the operator-supplied-file path."
+    },
+    {
       "name": "commands-roster",
       "path": "./docs/COMMANDS-ROSTER.md",
       "description": "Roster PDF commands \u2014 the raw harvest of an edition and its monthly dry-run edition re-check (#225/#237/#421) with the alert runbook."
