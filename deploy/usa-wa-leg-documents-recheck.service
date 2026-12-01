@@ -16,6 +16,10 @@ Wants=network-online.target
 # or a feed whose discovery finds nothing although the store holds what it found before
 # (vanished). Exit 1: a bug. Runbook: docs/COMMANDS-LEG-DOCUMENTS.md. %n → this unit's name.
 OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=4 an operator condition: an index page or a document can't be fetched or read, or a feed finds nothing although the store holds what it found before (vanished)
+X-ExitMeaning=1 a bug
+X-Runbook=docs/COMMANDS-LEG-DOCUMENTS.md
 
 [Service]
 Type=oneshot
