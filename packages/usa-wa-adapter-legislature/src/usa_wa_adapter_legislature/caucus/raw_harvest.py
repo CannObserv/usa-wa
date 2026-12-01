@@ -497,7 +497,8 @@ def ingest_caucus_file(
     ``source_url`` must be on the caucus's own site, or an Archive copy of a URL there: a
     file stated against another caucus's site is refused before anything is read into the
     store. Bytes the store already holds for that document write nothing. Raises
-    ``ValueError`` (nothing written) on a host mismatch, an empty file or a digest mismatch.
+    ``ValueError`` (nothing written) on a host mismatch, an empty file, a digest mismatch or
+    a ``seen_on`` after today.
     """
     host = _stated_host(source_url)
     if host != caucus.host:
@@ -515,7 +516,11 @@ def ingest_caucus_file(
         return CaucusFileResult(
             caucus.code, known.resource_ids[(document, sha)], sha, unchanged=True, dry_run=dry_run
         )
-    resource_id = coc_resource_id(cycle.biennium, seen_on or today or _today(), sha, document)
+    today = today or _today()
+    if seen_on is not None and seen_on > today:
+        # CR 3: the role build reads this date as when the proposal stood.
+        raise ValueError(f"seen_on {seen_on} is after today, {today}")
+    resource_id = coc_resource_id(cycle.biennium, seen_on or today, sha, document)
     if not dry_run:
         ingest_operator_file(
             store,

@@ -504,10 +504,16 @@ class TestOperatorFile:
             caucus=SRC,
             path=self._file(tmp_path),
             source_url=SRC_DOC,
-            seen_on=date(2026, 12, 12),
+            seen_on=date(2026, 11, 28),
             today=TODAY,
         )
-        assert parse_coc_resource_id(result.resource_id).seen_on == date(2026, 12, 12)
+        assert parse_coc_resource_id(result.resource_id).seen_on == date(2026, 11, 28)
+
+    def test_a_future_seen_on_date_is_refused(self, tmp_path) -> None:
+        """CR 3: a revision can't be first seen after the day it is archived."""
+        with pytest.raises(ValueError, match="seen_on"):
+            self._ingest(tmp_path / "raw", tmp_path, seen_on=date(2026, 12, 2))
+        assert not (tmp_path / "raw").exists()
 
     def test_the_same_bytes_twice_write_once(self, tmp_path) -> None:
         root = tmp_path / "raw"
@@ -569,6 +575,7 @@ class TestOperatorFile:
 
     def test_through_the_cli_with_the_integrity_sweep_green(self, tmp_path, monkeypatch) -> None:
         patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
         root = tmp_path / "raw"
         path = self._file(tmp_path)
         digest = hashlib.sha256(NOVEMBER).hexdigest()
@@ -586,14 +593,14 @@ class TestOperatorFile:
                 "--sha256",
                 digest,
                 "--seen-on",
-                "2026-12-12",
+                "2026-11-28",
                 "--json",
             ]
         )
 
         assert code == EXIT_OK
         [rid] = _store(root, SRC).latest()
-        assert parse_coc_resource_id(rid).seen_on == date(2026, 12, 12)
+        assert parse_coc_resource_id(rid).seen_on == date(2026, 11, 28)
         assert raw_integrity.main(["--root", str(root), "--expect-objects", "--json"]) == EXIT_OK
 
     def test_the_cli_refuses_a_digest_mismatch(self, tmp_path, monkeypatch) -> None:
