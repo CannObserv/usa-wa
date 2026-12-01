@@ -73,6 +73,13 @@ def _env_min_interval() -> float:
 _LEG_LIMITER = RateLimiter(_env_min_interval())
 
 
+def leg_limiter() -> RateLimiter:
+    """The ``leg.wa.gov`` limiter, for every other client on this host (the directories and
+    journals, #648): one limiter per host, so two feeds in one process never double the rate.
+    Read at call time, so a test that swaps :data:`_LEG_LIMITER` swaps it for them too."""
+    return _LEG_LIMITER
+
+
 def configure_leg_rate_limit(min_interval: float) -> None:
     """Set the ``leg.wa.gov`` min-interval (seconds). Maps a harvest's ``--pause-seconds`` onto
     the host limiter; the test suite zeroes it via an autouse fixture."""
