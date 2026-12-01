@@ -46,7 +46,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -203,31 +203,59 @@ def _note_unreadable(outcome: dict, feed: Feed, reason: str) -> None:
     logger.warning("leg_documents_unreadable", extra={"feed": feed.code, "detail": reason})
 
 
-async def _directories(client: LegDocumentsClient, feed: Feed) -> list[_Candidate]:
+#: Records one unreadable page against the feed and returns nothing.
+_Note = Callable[[str], None]
+
+
+async def _page(client: LegDocumentsClient, url: str, note: _Note) -> str | None:
+    """One index page's text, or ``None`` after noting why it couldn't be fetched."""
+    try:
+        return (await client.get(url)).text
+    except httpx.HTTPError as exc:
+        note(f"{url}: {type(exc).__name__}: {exc}")
+        return None
+
+
+async def _directories(client: LegDocumentsClient, feed: Feed, note: _Note) -> list[_Candidate]:
     candidates = []
     for index_url in feed.index_urls:
-        page = await client.get(index_url)
-        for doc in directory_documents(page.text, index_url):
-            candidates.append(
-                _Candidate(
-                    doc.url, doc.stem, ROUTE_INDEX, {"index_url": index_url, "label": doc.label}
-                )
-            )
+        text = await _page(client, index_url, note)
+        try:
+            docs = directory_documents(text, index_url) if text is not None else []
+        except ValueError as exc:  # UnreadableIndex: the page's shape is gone
+            note(f"{index_url}: {type(exc).__name__}: {exc}")
+            continue
+        candidates += [
+            _Candidate(d.url, d.stem, ROUTE_INDEX, {"index_url": index_url, "label": d.label})
+            for d in docs
+        ]
     return candidates
 
 
 async def _journals(
-    client: LegDocumentsClient, feed: Feed, years: Sequence[int], pending: list[str]
+    client: LegDocumentsClient, feed: Feed, years: Sequence[int], note: _Note, pending: list[str]
 ) -> list[_Candidate]:
+    """Each chamber page, then each requested year's page. A page that fails is noted and
+    skipped; the rest still count (CR 3)."""
     candidates = []
     for chamber_url in feed.index_urls:
         chamber = urlsplit(chamber_url).path.rstrip("/").rsplit("/", 1)[-1]
-        pages = journal_year_pages((await client.get(chamber_url)).text, chamber_url)
+        text = await _page(client, chamber_url, note)
+        if text is None:
+            continue
+        try:
+            pages = journal_year_pages(text, chamber_url)
+        except ValueError as exc:  # UnreadableIndex
+            note(f"{chamber_url}: {type(exc).__name__}: {exc}")
+            continue
         for year in years:
             year_url = pages.get(year)
             docs = []
             if year_url is not None:
-                docs = day_one_journals((await client.get(year_url)).text, year_url, year)
+                year_text = await _page(client, year_url, note)
+                if year_text is None:
+                    continue
+                docs = day_one_journals(year_text, year_url, year)
             if not docs:
                 pending.append(f"{year}:{chamber}")
             candidates += [
@@ -249,20 +277,18 @@ async def _harvest_feed(
     store = RawStore(root, feed.slug)
     known = _Known.load(store, feed)
     outcome = summary.feeds[feed.code] = _outcome(known)
-    candidates: list[_Candidate] = []
-    try:
-        if feed is DIRECTORY:
-            candidates = await _directories(client, feed)
-        else:
-            candidates = await _journals(client, feed, years, outcome["pending"])
-    except (ValueError, httpx.HTTPError) as exc:
-        # ValueError covers UnreadableIndex: the index can't be read, and the other feed and
-        # this feed's stated URLs must still run.
-        _note_unreadable(outcome, feed, f"{type(exc).__name__}: {exc}")
+
+    def note(reason: str) -> None:
+        _note_unreadable(outcome, feed, reason)
+
+    if feed.code == DIRECTORY.code:
+        candidates = await _directories(client, feed, note)
     else:
-        if not candidates and _expected(feed, known.indexed, years):
-            outcome["vanished"] = True
-            logger.warning("leg_documents_vanished", extra={"feed": feed.code, "held": known.held})
+        candidates = await _journals(client, feed, years, note, outcome["pending"])
+    # A page we couldn't read already alerts; vanished is "every page read, nothing found".
+    if not candidates and not outcome["unreadable"] and _expected(feed, known.indexed, years):
+        outcome["vanished"] = True
+        logger.warning("leg_documents_vanished", extra={"feed": feed.code, "held": known.held})
     outcome["discovered"] = len(candidates)
     candidates += [_Candidate(url, document_stem(url), ROUTE_STATED_URL) for url in stated]
     run: RawRun | None = None

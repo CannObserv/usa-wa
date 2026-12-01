@@ -295,6 +295,26 @@ class TestOperatorConditions:
         assert "503" in summary.feeds["journal"]["unreadable"]
 
     @respx.mock
+    async def test_one_chamber_page_failing_keeps_the_other_chambers_issue(self, tmp_path) -> None:
+        """CR 3: a failure is contained per page, not per feed."""
+        _site()
+        respx.get(HOUSE_INDEX).mock(return_value=httpx.Response(503))
+        summary = await harvest_leg_documents_raw(tmp_path, today=TODAY)
+        assert summary.degraded
+        assert HOUSE_INDEX in summary.feeds["journal"]["unreadable"]
+        assert summary.new_resources[-1].startswith("legjournal:sj_25_001:")
+        assert summary.feeds["journal"]["new"] == 1
+
+    @respx.mock
+    async def test_a_failed_year_page_is_contained(self, tmp_path) -> None:
+        _site()
+        respx.get(f"{SENATE_INDEX}2025/").mock(return_value=httpx.Response(500))
+        summary = await harvest_leg_documents_raw(tmp_path, today=TODAY)
+        assert f"{SENATE_INDEX}2025/" in summary.feeds["journal"]["unreadable"]
+        assert summary.feeds["journal"]["new"] == 1
+        assert summary.feeds["journal"]["vanished"] is False
+
+    @respx.mock
     async def test_a_failed_document_is_contained_and_fetched_next_run(self, tmp_path) -> None:
         routes = _site()
         routes[D1937].mock(return_value=httpx.Response(500))
