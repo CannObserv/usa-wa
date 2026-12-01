@@ -14,7 +14,14 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from clearinghouse_core.rawstore import RawStore, record_fetch, verify_store
+from clearinghouse_core.rawstore import (
+    PROVENANCE_KEY,
+    PROVENANCE_OPERATOR_SUPPLIED,
+    RawStore,
+    ingest_operator_file,
+    record_fetch,
+    verify_store,
+)
 
 BODY = b"<wire>hello</wire>"
 SHA = hashlib.sha256(BODY).hexdigest()
@@ -341,3 +348,131 @@ async def test_record_fetch_refuses_a_none_wire(store: RawStore) -> None:
         await record_fetch(
             run, store, "r1", "u", fetcher, counters, 0.0, log_event="test_fetch_failed"
         )
+
+
+class TestIngestOperatorFile:
+    """The operator-supplied-file path (#647): a document a person fetched by hand, because the
+    publisher refuses automated clients, enters the store exactly as a fetch would — bytes
+    first, then a manifest that says where the bytes claim to come from and that no client of
+    ours fetched them."""
+
+    def _file(self, tmp_path, body: bytes = BODY):
+        path = tmp_path / "handed-over.pdf"
+        path.write_bytes(body)
+        return path
+
+    def test_bytes_land_under_their_digest(self, store: RawStore, tmp_path) -> None:
+        fetch = ingest_operator_file(
+            store, "doc:1", self._file(tmp_path), stated_url="https://example.org/a.pdf"
+        )
+
+        assert fetch.sha256 == SHA
+        assert fetch.newly_stored
+        assert store.object_path(SHA).read_bytes() == BODY
+
+    def test_the_manifest_records_digest_provenance_and_stated_url(
+        self, store: RawStore, tmp_path
+    ) -> None:
+        ingest_operator_file(
+            store,
+            "doc:1",
+            self._file(tmp_path),
+            stated_url="https://example.org/a.pdf",
+            content_type="application/pdf",
+        )
+
+        [manifest] = store.manifest_paths()
+        [entry] = json.loads(manifest.read_text())["entries"]
+        assert entry["resource_id"] == "doc:1"
+        assert entry["sha256"] == SHA
+        assert entry["bytes"] == len(BODY)
+        assert entry["status"] == "ok"
+        assert entry["url"] == "https://example.org/a.pdf"
+        assert entry["content_type"] == "application/pdf"
+        assert entry[PROVENANCE_KEY] == PROVENANCE_OPERATOR_SUPPLIED
+        assert store.latest()["doc:1"]["sha256"] == SHA
+
+    def test_no_local_path_reaches_the_manifest(self, store: RawStore, tmp_path) -> None:
+        """Where the operator kept the file is theirs, not provenance: a home directory in a
+        manifest would publish through ``stg_raw_fetches``."""
+        path = self._file(tmp_path)
+        ingest_operator_file(store, "doc:1", path, stated_url="https://example.org/a.pdf")
+
+        [manifest] = store.manifest_paths()
+        assert str(path.parent) not in manifest.read_text()
+        assert path.name not in manifest.read_text()
+
+    def test_a_stated_digest_must_match(self, store: RawStore, tmp_path) -> None:
+        """A handed-over file with its digest is checked before anything is written."""
+        with pytest.raises(ValueError, match="sha256"):
+            ingest_operator_file(
+                store,
+                "doc:1",
+                self._file(tmp_path),
+                stated_url="https://example.org/a.pdf",
+                expected_sha256="0" * 64,
+            )
+        assert store.manifest_paths() == []
+        assert not store.object_path(SHA).exists()
+
+    def test_a_matching_stated_digest_is_accepted(self, store: RawStore, tmp_path) -> None:
+        fetch = ingest_operator_file(
+            store,
+            "doc:1",
+            self._file(tmp_path),
+            stated_url="https://example.org/a.pdf",
+            expected_sha256=SHA.upper(),
+        )
+        assert fetch.sha256 == SHA
+
+    @pytest.mark.parametrize("stated_url", ["", "   ", "a.pdf", "file:///home/x/a.pdf"])
+    def test_the_stated_url_must_be_a_web_address(self, store, tmp_path, stated_url) -> None:
+        with pytest.raises(ValueError, match="stated_url"):
+            ingest_operator_file(store, "doc:1", self._file(tmp_path), stated_url=stated_url)
+        assert store.manifest_paths() == []
+
+    def test_an_empty_file_is_refused(self, store: RawStore, tmp_path) -> None:
+        with pytest.raises(ValueError, match="empty"):
+            ingest_operator_file(
+                store, "doc:1", self._file(tmp_path, b""), stated_url="https://example.org/a"
+            )
+        assert store.manifest_paths() == []
+
+    def test_extra_keys_merge_but_cannot_relabel_provenance(
+        self, store: RawStore, tmp_path
+    ) -> None:
+        ingest_operator_file(
+            store,
+            "doc:1",
+            self._file(tmp_path),
+            stated_url="https://example.org/a.pdf",
+            extra={"seen_on": "2026-12-01", PROVENANCE_KEY: "fetched"},
+        )
+        [manifest] = store.manifest_paths()
+        [entry] = json.loads(manifest.read_text())["entries"]
+        assert entry["seen_on"] == "2026-12-01"
+        assert entry[PROVENANCE_KEY] == PROVENANCE_OPERATOR_SUPPLIED
+
+    @pytest.mark.parametrize(
+        "key", ["sha256", "url", "status", "bytes", "resource_id", "fetched_at", "content_type"]
+    )
+    def test_extra_cannot_overwrite_an_entry_field(self, store, tmp_path, key) -> None:
+        """CR 2: a forged ``sha256`` would point the integrity sweep and ``stg_raw_fetches``
+        at bytes that were never stored."""
+        with pytest.raises(ValueError, match=key):
+            ingest_operator_file(
+                store,
+                "doc:1",
+                self._file(tmp_path),
+                stated_url="https://example.org/a.pdf",
+                extra={key: "forged"},
+            )
+        assert store.manifest_paths() == []
+
+    def test_the_integrity_sweep_verifies_it(self, store: RawStore, tmp_path) -> None:
+        ingest_operator_file(
+            store, "doc:1", self._file(tmp_path), stated_url="https://example.org/a.pdf"
+        )
+        result = verify_store(store.root, store.source)
+        assert result.clean
+        assert result.objects_verified == 1

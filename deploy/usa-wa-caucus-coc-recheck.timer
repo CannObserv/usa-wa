@@ -1,0 +1,18 @@
+[Unit]
+Description=usa-wa — daily caucus Committee-on-Committees proposal capture, until day one
+Documentation=https://github.com/CannObserv/usa-wa/issues/647
+
+[Timer]
+# Daily at 09:40 UTC: after the 08:00 pipeline and the 09:20 WSL probe, before the 10:17
+# backup, so a revision archived today is mirrored today. Daily, not weekly: SDC's 2025
+# revision landed 2025-01-08, three days before day one.
+# DATED END: the 2027-28 cycle closes after 2027-01-11. From 2027-01-12 every run exits 4
+# ("cycle closed") until this timer is disabled or CURRENT_CYCLE is rolled to 2029-30.
+OnCalendar=*-*-* 09:40:00 UTC
+# Run on next boot if the box was down at the scheduled time: a missed day can miss a revision.
+Persistent=true
+# Jitter to avoid firing on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

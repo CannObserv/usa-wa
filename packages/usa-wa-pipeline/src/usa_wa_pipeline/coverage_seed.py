@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
+from usa_wa_adapter_legislature.caucus.provisioning import CAUCUS_PROVISIONERS
 from usa_wa_adapter_legislature.provisioning import get_or_create_source as wsl_source
 from usa_wa_adapter_legislature.roster_pdf.provisioning import get_or_create_roster_source
 from usa_wa_adapter_pdc.provisioning import get_or_create_source as pdc_source
@@ -40,6 +41,8 @@ PROVISIONERS = (
     pdc_source,
     sos_filings_source,
     get_or_create_results_source,
+    # The four caucus sources (#647): proposed committee officers, forward capture.
+    *CAUCUS_PROVISIONERS,
 )
 
 

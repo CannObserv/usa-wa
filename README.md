@@ -98,7 +98,7 @@ environment) are indexed under **Detail Docs** in [`AGENTS.md`](AGENTS.md).
 ## Deploy
 
 The systemd units live under [`deploy/`](deploy/) — the live API, a migrate
-oneshot, and five timer-driven oneshots. (The PM sync sidecar and its three weekly
+oneshot, and six timer-driven oneshots. (The PM sync sidecar and its three weekly
 committee reconcilers were four more until usa-wa#314 retired the PM sync stack, and
 the Postgres canonical tier's refreshes and invariant gates nine more until #412.)
 
@@ -153,6 +153,10 @@ sudo systemctl enable --now usa-wa-pipeline.timer                           # da
 
 # Rollover measurement (daily, through 2027-02-28) — write-free; exit 4 = a WSL 2027-28 roster changed state
 sudo systemctl enable --now usa-wa-wsl-availability-probe.timer             # daily 09:20 UTC (#135)
+
+# Caucus proposal capture (daily, through 2027-01-11) — archives each new revision; exit 4 =
+# vanished, unreadable, or the cycle closed (then disable it, or roll the cycle)
+sudo systemctl enable --now usa-wa-caucus-coc-recheck.timer                 # daily 09:40 UTC (#647)
 
 # Backup (daily) — the database dump + the raw store to GCS, create-only; needs the bucket,
 # the key and the role first (docs/RECOVERY.md § Install and first run)

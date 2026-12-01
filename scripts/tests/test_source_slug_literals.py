@@ -15,7 +15,8 @@ it: :data:`usa_wa_adapter_legislature.coverage.WSL_SOURCE_SLUG` and its roster-P
 :data:`~usa_wa_adapter_sos.coverage.SOS_RESULTS_SOURCE_SLUG` (#482). The PDC person's registry
 namespace, ``wa_pdc``, is the same bug class under a different spelling — the left-hand key
 of the PDC↔WSL rule and the namespace two conformed builders filter on — so it is held to the
-same rule: :data:`usa_wa_adapter_pdc.coverage.PDC_KEY_NAMESPACE`.
+same rule: :data:`usa_wa_adapter_pdc.coverage.PDC_KEY_NAMESPACE`. The four caucus sources
+(#647) are declared together in :mod:`usa_wa_adapter_legislature.caucus.coverage`.
 
 This guard keeps it that way: a quoted slug literal anywhere in tracked package source is a
 failure unless it sits at one of the :data:`ALLOWED` sites below, each of which says why it
@@ -34,6 +35,12 @@ from pathlib import Path
 
 import yaml
 
+from usa_wa_adapter_legislature.caucus.coverage import (
+    HDC_SOURCE_SLUG,
+    HRC_SOURCE_SLUG,
+    SDC_SOURCE_SLUG,
+    SRC_SOURCE_SLUG,
+)
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
 from usa_wa_adapter_pdc.coverage import PDC_KEY_NAMESPACE, PDC_SOURCE_SLUG
@@ -45,7 +52,8 @@ REPO = Path(__file__).parent.parent.parent  # scripts/tests/ → repo
 #: Docstring mentions (````usa_wa_legislature````, ````raw/usa_wa_legislature/````) are prose
 #: and do not match — which is why a leading ``/`` is not accepted.
 SLUG_LITERAL = re.compile(
-    r"""["'](usa_wa_legislature(?:_roster)?|usa_wa_pdc|usa_wa_sos(?:_results)?|wa_pdc)(?=["':/])"""
+    r"""["'](usa_wa_legislature(?:_roster)?|usa_wa_pdc|usa_wa_sos(?:_results)?|wa_pdc"""
+    r"""|usa_wa_caucus_(?:sdc|src|hdc|hrc))(?=["':/])"""
 )
 
 _SCANNED_SUFFIXES = {".py", ".sql", ".yml", ".yaml"}
@@ -61,6 +69,10 @@ ALLOWED: dict[str, Counter[str]] = {
     ),
     "packages/usa-wa-adapter-legislature/src/usa_wa_adapter_legislature/roster_pdf/coverage.py": (
         Counter({ROSTER_SOURCE_SLUG: 1})
+    ),
+    # The four caucus sources (#647), declared together in one coverage module.
+    "packages/usa-wa-adapter-legislature/src/usa_wa_adapter_legislature/caucus/coverage.py": (
+        Counter({SDC_SOURCE_SLUG: 1, SRC_SOURCE_SLUG: 1, HDC_SOURCE_SLUG: 1, HRC_SOURCE_SLUG: 1})
     ),
     "packages/usa-wa-adapter-pdc/src/usa_wa_adapter_pdc/coverage.py": Counter(
         {PDC_SOURCE_SLUG: 1, PDC_KEY_NAMESPACE: 1}
@@ -114,6 +126,8 @@ def test_the_pattern_matches_every_copy_shape():
         "'wa_pdc:' || p.person_id",
         'f"wa_pdc:{person_id}"',
         'key["key_namespace"] == "wa_pdc"',
+        'RawStore(root, "usa_wa_caucus_hdc")',
+        "'usa_wa_caucus_src:' || resource_id",
     ]
     assert [SLUG_LITERAL.findall(shape) for shape in shapes] == [
         ["usa_wa_legislature"],
@@ -128,6 +142,8 @@ def test_the_pattern_matches_every_copy_shape():
         ["wa_pdc"],
         ["wa_pdc"],
         ["wa_pdc"],
+        ["usa_wa_caucus_hdc"],
+        ["usa_wa_caucus_src"],
     ]
     assert SLUG_LITERAL.findall("the ``usa_wa_legislature`` source") == []
     # A different identifier that merely contains a slug is not a copy of it.

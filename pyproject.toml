@@ -274,6 +274,7 @@ allow_indirect_imports = true
 source_modules = ["usa_wa_api"]
 forbidden_modules = [
     "usa_wa_adapter_legislature.transport",
+    "usa_wa_adapter_legislature.caucus.transport",
     "usa_wa_adapter_legislature.roster_pdf.transport",
     "usa_wa_adapter_pdc.transport",
     "usa_wa_adapter_sos.filings.transport",
@@ -296,6 +297,7 @@ allow_indirect_imports = true  # as above: an adapter legitimately owns its tran
 source_modules = ["usa_wa_facts_seats", "usa_wa_pipeline"]
 forbidden_modules = [
     "usa_wa_adapter_legislature.transport",
+    "usa_wa_adapter_legislature.caucus.transport",
     "usa_wa_adapter_legislature.roster_pdf.transport",
     "usa_wa_adapter_pdc.transport",
     "usa_wa_adapter_sos.filings.transport",

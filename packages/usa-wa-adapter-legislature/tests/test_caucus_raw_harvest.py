@@ -1,0 +1,687 @@
+"""The caucus Committee-on-Committees raw harvest and its daily re-check (#647)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+from datetime import date
+from pathlib import Path
+
+import httpx
+import pytest
+import respx
+import yaml
+
+from clearinghouse_core import raw_integrity
+from clearinghouse_core.job import EXIT_CONFIG, EXIT_DEGRADED, EXIT_OK
+from clearinghouse_core.rawstore import (
+    PROVENANCE_FETCHED,
+    PROVENANCE_INTERNET_ARCHIVE,
+    PROVENANCE_KEY,
+    PROVENANCE_OPERATOR_SUPPLIED,
+    RAW_ROOT_ENV,
+    RawStore,
+)
+from clearinghouse_core.testing import patch_job_runtime
+from usa_wa_adapter_legislature.caucus import raw_harvest as raw_harvest_module
+from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES, HDC, HRC, SDC, SRC
+from usa_wa_adapter_legislature.caucus.raw_harvest import (
+    JOB_SLUG,
+    harvest_caucus_raw,
+    ingest_caucus_file,
+)
+from usa_wa_adapter_legislature.caucus.resources import parse_coc_resource_id
+
+REPO = Path(__file__).resolve().parents[3]
+CASSETTE = REPO / "docs/research/cassettes/643/sdc_committee_membership_2027_pdf.yaml"
+#: The 2027 proposal's digest as #643 recorded it on 2026-12-01.
+SDC_2027_SHA = "39866ab3cefc5684c59f81c7d4a36157a0108e77e59e746d6a04853c726f5aa2"
+
+TODAY = date(2026, 12, 1)
+UPLOADS = f"{SDC.site}/wp-content/uploads"
+SDC_2027 = f"{UPLOADS}/2026/11/StandingCommitteeMembership2027.pdf"
+SRC_DOC = f"{SRC.site}/wp-content/uploads/2026/12/Final-List-Committee-on-Committee.pdf"
+NOVEMBER = b"%PDF-1.7 november proposal"
+JANUARY = b"%PDF-1.7 january changes"
+
+
+@pytest.fixture(scope="module")
+def sdc_2027_bytes() -> bytes:
+    """The 2027 proposal's bytes, from the #643 cassette."""
+    cassette = yaml.safe_load(CASSETTE.read_text())
+    return cassette["interactions"][0]["response"]["body"]["string"]
+
+
+def _media_entry(url: str, when: str = "2026-11-24T21:10:16") -> dict:
+    return {
+        "id": 1,
+        "date": when,
+        "date_gmt": when,
+        "title": {"rendered": ""},
+        "source_url": url,
+        "mime_type": "application/pdf",
+    }
+
+
+def _rss(*items: tuple[str, str, str]) -> str:
+    body = "".join(
+        f"<item><title>{t}</title><link>{link}</link><pubDate>{d}</pubDate></item>"
+        for t, link, d in items
+    )
+    return f'<?xml version="1.0"?><rss version="2.0"><channel>{body}</channel></rss>'
+
+
+OLD_CLIP = (
+    "Friday, October 30",
+    f"{HDC.site}/blog/2026/10/30/friday/",
+    "Fri, 30 Oct 2026 18:00:00 +0000",
+)
+CDX_HEADER = ["timestamp", "original", "statuscode", "mimetype", "digest"]
+
+
+class Sites:
+    """respx routes for every index the harvest reads, each quiet until a test fills it."""
+
+    def __init__(self, router: respx.Router) -> None:
+        self.media: list[dict] = []
+        self.feed_pages: list[str] = [_rss(OLD_CLIP)]
+        self.cdx: dict[str, list[list[str]]] = {SRC.host: [], HRC.host: []}
+        self.documents: dict[str, bytes] = {}
+        self.media_route = router.get(host=SDC.host, path="/wp-json/wp/v2/media").mock(
+            side_effect=lambda request: httpx.Response(
+                200, json=self.media, headers={"x-wp-totalpages": "1"}
+            )
+        )
+        self.feed_route = router.get(host=HDC.host, path="/feed/").mock(side_effect=self._feed)
+        self.cdx_route = router.get(host="web.archive.org", path="/cdx/search/cdx").mock(
+            side_effect=self._cdx
+        )
+        self.document_route = router.route(method="GET").mock(side_effect=self._document)
+
+    def _feed(self, request: httpx.Request) -> httpx.Response:
+        page = int(request.url.params.get("paged", "1"))
+        if page > len(self.feed_pages):
+            return httpx.Response(404)
+        return httpx.Response(200, text=self.feed_pages[page - 1])
+
+    def _cdx(self, request: httpx.Request) -> httpx.Response:
+        host = request.url.params["url"].split("/", 1)[0]
+        rows = self.cdx[host]
+        return httpx.Response(200, json=[CDX_HEADER, *rows] if rows else [])
+
+    def _document(self, request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url not in self.documents:
+            raise AssertionError(f"unexpected request: {url}")
+        return httpx.Response(
+            200,
+            content=self.documents[url],
+            headers={"content-type": "application/pdf", "last-modified": "Tue, 24 Nov 2026"},
+        )
+
+    def requested_hosts(self, router: respx.Router) -> set[str]:
+        return {call.request.url.host for call in router.calls}
+
+
+@pytest.fixture
+def sites():
+    with respx.mock(assert_all_called=False) as router:
+        sites = Sites(router)
+        sites.router = router
+        yield sites
+
+
+def _store(root, caucus=SDC) -> RawStore:
+    return RawStore(root, caucus.slug)
+
+
+def _manifest_entries(store: RawStore) -> list[dict]:
+    return [
+        entry
+        for path in store.manifest_paths()
+        for entry in json.loads(path.read_text())["entries"]
+    ]
+
+
+async def _harvest(root, **kwargs):
+    kwargs.setdefault("today", TODAY)
+    return await harvest_caucus_raw(root, **kwargs)
+
+
+class TestSdc:
+    async def test_the_2027_proposal_lands_with_the_643_digest(
+        self, tmp_path, sites, sdc_2027_bytes
+    ) -> None:
+        """The acceptance: SDC's 2027 proposal in raw/, its digest the #643 cassette's."""
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = sdc_2027_bytes
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,))
+
+        store = _store(tmp_path)
+        [(rid, entry)] = store.latest().items()
+        assert entry["sha256"] == SDC_2027_SHA
+        assert rid == (
+            "coc:2027-28:2026-12-01:39866ab3cefc:"
+            "wp-content/uploads/2026/11/StandingCommitteeMembership2027.pdf"
+        )
+        assert store.object_path(SDC_2027_SHA).read_bytes() == sdc_2027_bytes
+        [manifest_entry] = _manifest_entries(store)
+        assert manifest_entry["url"] == SDC_2027
+        assert manifest_entry[PROVENANCE_KEY] == PROVENANCE_FETCHED
+        assert manifest_entry["published"] == "2026-11-24"
+        assert manifest_entry["last_modified"] == "Tue, 24 Nov 2026"
+        assert summary.caucuses["sdc"]["new_revisions"] == 1
+        assert summary.new_revisions == [rid]
+
+    async def test_an_unchanged_document_writes_nothing(self, tmp_path, sites) -> None:
+        """The daily re-check is quiet: same digest, no run, no manifest."""
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+        await _harvest(tmp_path, caucuses=(SDC,))
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,), today=date(2026, 12, 2))
+
+        assert len(_store(tmp_path).manifest_paths()) == 1
+        assert summary.caucuses["sdc"]["new_revisions"] == 0
+        assert summary.caucuses["sdc"]["unchanged"] == 1
+
+    @pytest.mark.parametrize("revised_on", [date(2027, 1, 8), date(2026, 11, 24)])
+    async def test_a_revision_in_place_is_a_new_resource_not_an_overwrite(
+        self, tmp_path, sites, revised_on
+    ) -> None:
+        """The pinned acceptance: the January revision does not overwrite November, and
+        both stay readable, even when both are seen on the same day."""
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+        await _harvest(tmp_path, caucuses=(SDC,), today=date(2026, 11, 24))
+        sites.documents[SDC_2027] = JANUARY
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,), today=revised_on)
+
+        store = _store(tmp_path)
+        latest = store.latest()
+        assert len(latest) == 2
+        by_sha = {
+            parse_coc_resource_id(rid).sha12: store.object_path(entry["sha256"]).read_bytes()
+            for rid, entry in latest.items()
+        }
+        assert by_sha == {
+            hashlib.sha256(NOVEMBER).hexdigest()[:12]: NOVEMBER,
+            hashlib.sha256(JANUARY).hexdigest()[:12]: JANUARY,
+        }
+        assert {parse_coc_resource_id(rid).document for rid in latest} == {
+            "wp-content/uploads/2026/11/StandingCommitteeMembership2027.pdf"
+        }
+        assert summary.caucuses["sdc"]["new_revisions"] == 1
+
+    async def test_a_revision_under_a_new_filename_keeps_both(self, tmp_path, sites) -> None:
+        """SDC's 2025 pattern: the January changes went up as a second PDF."""
+        january_url = f"{UPLOADS}/2027/01/2027-Cmtes_By-Cmte_January-Proposal.pdf"
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+        await _harvest(tmp_path, caucuses=(SDC,))
+        sites.media = [_media_entry(january_url, "2027-01-08T03:10:12"), _media_entry(SDC_2027)]
+        sites.documents[january_url] = JANUARY
+
+        await _harvest(tmp_path, caucuses=(SDC,), today=date(2027, 1, 8))
+
+        documents = {parse_coc_resource_id(rid).document for rid in _store(tmp_path).latest()}
+        assert len(documents) == 2
+
+    async def test_a_new_revision_is_news_not_an_alert(self, tmp_path, sites, caplog) -> None:
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+        with caplog.at_level(logging.INFO):
+            await _harvest(tmp_path, caucuses=(SDC,))
+        [record] = [r for r in caplog.records if r.message == "caucus_coc_new_revision"]
+        assert record.levelno == logging.INFO
+
+    async def test_a_dry_run_writes_nothing(self, tmp_path, sites) -> None:
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,), dry_run=True)
+
+        assert not (tmp_path / SDC.slug).exists()
+        assert summary.caucuses["sdc"]["new_revisions"] == 1
+        assert summary.dry_run
+
+
+class TestHdc:
+    def _post(self, slug: str, day: str) -> tuple[str, str, str]:
+        return (
+            "Rep. A elected chair of the B Committee",
+            f"{HDC.site}/blog/2026/12/{day}/{slug}/",
+            f"Thu, {day} Dec 2026 18:00:00 +0000",
+        )
+
+    async def test_the_feed_is_walked_back_to_the_window(self, tmp_path, sites) -> None:
+        post = self._post("rep-a-elected-chair", "10")
+        clip = ("Thursday, December 10", f"{HDC.site}/blog/2026/12/10/thursday/", post[2])
+        sites.feed_pages = [_rss(clip, clip), _rss(post, clip), _rss(clip, OLD_CLIP)]
+        sites.documents[post[1]] = b"<html>chair</html>"
+
+        summary = await _harvest(tmp_path, caucuses=(HDC,))
+
+        [entry] = _manifest_entries(_store(tmp_path, HDC))
+        assert entry["url"] == post[1]
+        assert entry["published"] == "2026-12-10"
+        assert summary.caucuses["hdc"]["discovered"] == 1
+        assert sites.feed_route.call_count == 3
+
+    async def test_a_post_is_fetched_once(self, tmp_path, sites) -> None:
+        """A post's HTML carries per-request noise, so a re-fetch would mint fake
+        revisions: a known post is never fetched again."""
+        post = self._post("rep-a-elected-chair", "10")
+        sites.feed_pages = [_rss(post, OLD_CLIP)]
+        sites.documents[post[1]] = b"<html>chair</html>"
+        await _harvest(tmp_path, caucuses=(HDC,))
+        sites.documents[post[1]] = b"<html>chair, with a new nonce</html>"
+
+        summary = await _harvest(tmp_path, caucuses=(HDC,), today=date(2026, 12, 11))
+
+        assert len(_store(tmp_path, HDC).latest()) == 1
+        assert summary.caucuses["hdc"]["unchanged"] == 1
+        posts = [c for c in sites.router.calls if c.request.url.path.startswith("/blog/")]
+        assert len(posts) == 1
+
+    async def test_no_announcements_yet_is_a_quiet_answer(self, tmp_path, sites) -> None:
+        """The acceptance's other branch: the enumeration ran, found none, and says so."""
+        summary = await _harvest(tmp_path, caucuses=(HDC,))
+
+        assert summary.caucuses["hdc"]["discovered"] == 0
+        assert summary.caucuses["hdc"]["unreadable"] is None
+        assert summary.caucuses["hdc"]["vanished"] is False
+        assert not (tmp_path / HDC.slug).exists()
+
+    async def test_a_feed_that_never_reaches_the_window_is_unreadable(
+        self, tmp_path, sites, monkeypatch
+    ) -> None:
+        monkeypatch.setattr(raw_harvest_module, "MAX_FEED_PAGES", 2)
+        clip = ("Thursday", f"{HDC.site}/blog/2026/12/10/t/", "Thu, 10 Dec 2026 18:00:00 +0000")
+        sites.feed_pages = [_rss(clip)] * 3
+
+        summary = await _harvest(tmp_path, caucuses=(HDC,))
+
+        assert "2 pages" in summary.caucuses["hdc"]["unreadable"]
+
+    async def test_an_html_error_page_is_unreadable(self, tmp_path, sites) -> None:
+        sites.feed_pages = ["<!DOCTYPE html><html><title>403 Access Forbidden</title></html>"]
+
+        summary = await _harvest(tmp_path, caucuses=(HDC,))
+
+        assert summary.caucuses["hdc"]["unreadable"]
+
+
+class TestInternetArchive:
+    def _capture(self, ts: str, digest: str, original: str = SRC_DOC) -> list[str]:
+        return [ts, original, "200", "application/pdf", digest]
+
+    async def test_a_capture_is_archived_from_its_original_bytes(self, tmp_path, sites) -> None:
+        sites.cdx[SRC.host] = [self._capture("20261212000000", "AAAA")]
+        snapshot = f"https://web.archive.org/web/20261212000000id_/{SRC_DOC}"
+        sites.documents[snapshot] = NOVEMBER
+
+        await _harvest(tmp_path, caucuses=(SRC,))
+
+        store = _store(tmp_path, SRC)
+        [rid] = store.latest()
+        parsed = parse_coc_resource_id(rid)
+        assert parsed.seen_on == date(2026, 12, 12)  # the capture's date, not today's
+        assert parsed.document == "wp-content/uploads/2026/12/Final-List-Committee-on-Committee.pdf"
+        [entry] = _manifest_entries(store)
+        assert entry["url"] == snapshot
+        assert entry[PROVENANCE_KEY] == PROVENANCE_INTERNET_ARCHIVE
+        assert entry["original_url"] == SRC_DOC
+        assert entry["ia_digest"] == "AAAA"
+
+    async def test_the_blocked_sites_are_never_requested(self, tmp_path, sites) -> None:
+        """Never past a block: SRC and HRC are read only through the Archive."""
+        sites.cdx[SRC.host] = [self._capture("20261212000000", "AAAA")]
+        sites.documents[f"https://web.archive.org/web/20261212000000id_/{SRC_DOC}"] = NOVEMBER
+
+        await _harvest(tmp_path, caucuses=(SRC, HRC))
+
+        assert sites.requested_hosts(sites.router) == {"web.archive.org"}
+
+    async def test_a_known_capture_is_not_fetched_again(self, tmp_path, sites) -> None:
+        sites.cdx[SRC.host] = [self._capture("20261212000000", "AAAA")]
+        snapshot = f"https://web.archive.org/web/20261212000000id_/{SRC_DOC}"
+        sites.documents[snapshot] = NOVEMBER
+        await _harvest(tmp_path, caucuses=(SRC,))
+
+        summary = await _harvest(tmp_path, caucuses=(SRC,), today=date(2026, 12, 13))
+
+        fetched = [c for c in sites.router.calls if c.request.url.path.startswith("/web/")]
+        assert len(fetched) == 1
+        assert summary.caucuses["src"]["unchanged"] == 1
+
+    async def test_a_second_capture_digest_is_a_revision(self, tmp_path, sites) -> None:
+        sites.cdx[SRC.host] = [
+            self._capture("20261212000000", "AAAA"),
+            self._capture("20270106000000", "BBBB"),
+        ]
+        sites.documents[f"https://web.archive.org/web/20261212000000id_/{SRC_DOC}"] = NOVEMBER
+        sites.documents[f"https://web.archive.org/web/20270106000000id_/{SRC_DOC}"] = JANUARY
+
+        await _harvest(tmp_path, caucuses=(SRC,), today=date(2027, 1, 7))
+
+        days = {parse_coc_resource_id(rid).seen_on for rid in _store(tmp_path, SRC).latest()}
+        assert days == {date(2026, 12, 12), date(2027, 1, 6)}
+
+    async def test_nothing_in_the_archive_yet_is_waiting(self, tmp_path, sites) -> None:
+        summary = await _harvest(tmp_path, caucuses=(SRC, HRC))
+
+        for code in ("src", "hrc"):
+            assert summary.caucuses[code]["discovered"] == 0
+            assert summary.caucuses[code]["unreadable"] is None
+        assert not summary.degraded
+
+
+class TestOperatorConditions:
+    async def test_an_unreadable_index_degrades_but_the_others_still_run(
+        self, tmp_path, sites
+    ) -> None:
+        sites.media_route.side_effect = lambda request: httpx.Response(500)
+        post = (
+            "Rep. A elected chair",
+            f"{HDC.site}/blog/2026/12/10/a/",
+            "Thu, 10 Dec 2026 18:00:00 +0000",
+        )
+        sites.feed_pages = [_rss(post, OLD_CLIP)]
+        sites.documents[post[1]] = b"<html/>"
+
+        summary = await _harvest(tmp_path, caucuses=CAUCUSES)
+
+        assert "500" in summary.caucuses["sdc"]["unreadable"]
+        assert summary.caucuses["hdc"]["new_revisions"] == 1
+        assert summary.degraded
+
+    async def test_a_malformed_index_entry_is_unreadable_not_a_crash(self, tmp_path, sites) -> None:
+        """CR 1: one entry naming no document (a bare host) must not fail the run and skip
+        the caucuses after it."""
+        sites.media = [_media_entry(f"{SDC.site}/?", "2026-11-24T21:10:16")]
+        sites.media[0]["title"]["rendered"] = "Committee list"
+        post = (
+            "Rep. A elected chair",
+            f"{HDC.site}/blog/2026/12/10/a/",
+            "Thu, 10 Dec 2026 18:00:00 +0000",
+        )
+        sites.feed_pages = [_rss(post, OLD_CLIP)]
+        sites.documents[post[1]] = b"<html/>"
+
+        summary = await _harvest(tmp_path, caucuses=(SDC, HDC))
+
+        assert "names no document" in summary.caucuses["sdc"]["unreadable"]
+        assert summary.caucuses["hdc"]["new_revisions"] == 1
+
+    async def test_a_document_that_fails_to_fetch_is_unreadable(self, tmp_path, sites) -> None:
+        sites.media = [_media_entry(SDC_2027)]
+        sites.document_route.side_effect = lambda request: httpx.Response(503)
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,))
+
+        assert summary.caucuses["sdc"]["unreadable"]
+        assert summary.degraded
+
+    async def test_every_failed_document_is_named(self, tmp_path, sites) -> None:
+        """CR 8: the alert email names each failure, not only the last."""
+        second = f"{UPLOADS}/2026/12/Committee-update.pdf"
+        sites.media = [_media_entry(SDC_2027), _media_entry(second, "2026-12-01T00:00:00")]
+        sites.document_route.side_effect = lambda request: httpx.Response(503)
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,))
+
+        reason = summary.caucuses["sdc"]["unreadable"]
+        assert "StandingCommitteeMembership2027" in reason
+        assert "Committee-update" in reason
+
+    async def test_discovery_finding_nothing_after_something_has_vanished(
+        self, tmp_path, sites
+    ) -> None:
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+        await _harvest(tmp_path, caucuses=(SDC,))
+        sites.media = []
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,), today=date(2026, 12, 2))
+
+        assert summary.caucuses["sdc"]["vanished"] is True
+        assert summary.degraded
+
+    async def test_an_operator_file_alone_is_not_something_discovery_lost(
+        self, tmp_path, sites
+    ) -> None:
+        """SRC's proposal handed over by hand, while the Archive still has nothing: waiting,
+        not vanished."""
+        path = tmp_path / "src.pdf"
+        path.write_bytes(NOVEMBER)
+        ingest_caucus_file(tmp_path / "raw", caucus=SRC, path=path, source_url=SRC_DOC, today=TODAY)
+
+        summary = await _harvest(tmp_path / "raw", caucuses=(SRC,))
+
+        assert summary.caucuses["src"]["vanished"] is False
+        assert not summary.degraded
+
+    async def test_past_day_one_the_cycle_is_closed(self, tmp_path, sites) -> None:
+        summary = await _harvest(tmp_path, today=date(2027, 1, 12))
+
+        assert summary.cycle_closed
+        assert summary.degraded
+        assert len(sites.router.calls) == 0
+
+    async def test_day_one_itself_still_runs(self, tmp_path, sites) -> None:
+        summary = await _harvest(tmp_path, today=date(2027, 1, 11))
+        assert not summary.cycle_closed
+
+
+class TestOperatorFile:
+    """The operator-supplied path, end to end (#647 acceptance)."""
+
+    def _ingest(self, root, tmp_path, **kwargs):
+        kwargs.setdefault("today", TODAY)
+        return ingest_caucus_file(
+            root, caucus=SRC, path=self._file(tmp_path), source_url=SRC_DOC, **kwargs
+        )
+
+    def _file(self, tmp_path, body: bytes = NOVEMBER) -> Path:
+        path = tmp_path / "handed-over" / "proposal.pdf"
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(body)
+        return path
+
+    def test_it_lands_under_the_id_a_fetch_would_use(self, tmp_path) -> None:
+        root = tmp_path / "raw"
+        result = ingest_caucus_file(
+            root, caucus=SRC, path=self._file(tmp_path), source_url=SRC_DOC, today=TODAY
+        )
+
+        store = _store(root, SRC)
+        [rid] = store.latest()
+        assert rid == result.resource_id
+        parsed = parse_coc_resource_id(rid)
+        assert parsed.document == "wp-content/uploads/2026/12/Final-List-Committee-on-Committee.pdf"
+        assert parsed.seen_on == TODAY
+        [entry] = _manifest_entries(store)
+        assert entry[PROVENANCE_KEY] == PROVENANCE_OPERATOR_SUPPLIED
+        assert entry["url"] == SRC_DOC
+        assert entry["sha256"] == hashlib.sha256(NOVEMBER).hexdigest()
+        assert entry["content_type"] == "application/pdf"
+
+    def test_a_stated_seen_on_date_is_kept(self, tmp_path) -> None:
+        result = ingest_caucus_file(
+            tmp_path / "raw",
+            caucus=SRC,
+            path=self._file(tmp_path),
+            source_url=SRC_DOC,
+            seen_on=date(2026, 11, 28),
+            today=TODAY,
+        )
+        assert parse_coc_resource_id(result.resource_id).seen_on == date(2026, 11, 28)
+
+    def test_a_future_seen_on_date_is_refused(self, tmp_path) -> None:
+        """CR 3: a revision can't be first seen after the day it is archived."""
+        with pytest.raises(ValueError, match="seen_on"):
+            self._ingest(tmp_path / "raw", tmp_path, seen_on=date(2026, 12, 2))
+        assert not (tmp_path / "raw").exists()
+
+    def test_the_same_bytes_twice_write_once(self, tmp_path) -> None:
+        root = tmp_path / "raw"
+        self._ingest(root, tmp_path)
+        again = self._ingest(root, tmp_path, today=date(2026, 12, 5))
+        assert again.unchanged
+        assert len(_store(root, SRC).manifest_paths()) == 1
+
+    async def test_the_archive_later_finding_the_same_bytes_adds_nothing(
+        self, tmp_path, sites
+    ) -> None:
+        root = tmp_path / "raw"
+        self._ingest(root, tmp_path)
+        sites.cdx[SRC.host] = [["20261212000000", SRC_DOC, "200", "application/pdf", "AAAA"]]
+        sites.documents[f"https://web.archive.org/web/20261212000000id_/{SRC_DOC}"] = NOVEMBER
+
+        summary = await _harvest(root, caucuses=(SRC,), today=date(2026, 12, 13))
+
+        assert summary.caucuses["src"]["unchanged"] == 1
+        assert len(_store(root, SRC).latest()) == 1
+
+    def test_an_archive_url_can_be_stated(self, tmp_path) -> None:
+        stated = f"https://web.archive.org/web/20261212000000/{SRC_DOC}"
+        result = ingest_caucus_file(
+            tmp_path / "raw", caucus=SRC, path=self._file(tmp_path), source_url=stated, today=TODAY
+        )
+        assert parse_coc_resource_id(result.resource_id).document.endswith("Committee.pdf")
+
+    @pytest.mark.parametrize(
+        "stated",
+        [
+            f"{HRC.site}/wp-content/uploads/2026/12/HRC-committees.pdf",
+            f"https://web.archive.org/web/20261212000000id_/{HRC.site}/wp-content/x.pdf",
+            "https://src.wastateleg.org.evil.example/wp-content/x.pdf",
+        ],
+    )
+    def test_a_url_on_another_caucus_site_is_refused(self, tmp_path, stated) -> None:
+        with pytest.raises(ValueError, match="src.wastateleg.org"):
+            ingest_caucus_file(
+                tmp_path / "raw",
+                caucus=SRC,
+                path=self._file(tmp_path),
+                source_url=stated,
+                today=TODAY,
+            )
+        assert not (tmp_path / "raw").exists()
+
+    def test_a_dry_run_validates_and_writes_nothing(self, tmp_path) -> None:
+        result = ingest_caucus_file(
+            tmp_path / "raw",
+            caucus=SRC,
+            path=self._file(tmp_path),
+            source_url=SRC_DOC,
+            today=TODAY,
+            dry_run=True,
+        )
+        assert result.resource_id.startswith("coc:2027-28:")
+        assert not (tmp_path / "raw").exists()
+
+    def test_through_the_cli_with_the_integrity_sweep_green(self, tmp_path, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        root = tmp_path / "raw"
+        path = self._file(tmp_path)
+        digest = hashlib.sha256(NOVEMBER).hexdigest()
+
+        code = raw_harvest_module.main(
+            [
+                "--root",
+                str(root),
+                "--caucus",
+                "src",
+                "--from-file",
+                str(path),
+                "--source-url",
+                SRC_DOC,
+                "--sha256",
+                digest,
+                "--seen-on",
+                "2026-11-28",
+                "--json",
+            ]
+        )
+
+        assert code == EXIT_OK
+        [rid] = _store(root, SRC).latest()
+        assert parse_coc_resource_id(rid).seen_on == date(2026, 11, 28)
+        assert raw_integrity.main(["--root", str(root), "--expect-objects", "--json"]) == EXIT_OK
+
+    def test_the_cli_refuses_a_digest_mismatch(self, tmp_path, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        code = raw_harvest_module.main(
+            [
+                "--root",
+                str(tmp_path / "raw"),
+                "--caucus",
+                "src",
+                "--from-file",
+                str(self._file(tmp_path)),
+                "--source-url",
+                SRC_DOC,
+                "--sha256",
+                "0" * 64,
+            ]
+        )
+        assert code == EXIT_CONFIG
+        assert not (tmp_path / "raw").exists()
+
+    @pytest.mark.parametrize(
+        "argv",
+        [
+            ["--from-file", "x.pdf", "--caucus", "src"],
+            ["--from-file", "x.pdf", "--source-url", SRC_DOC],
+            ["--from-file", "x.pdf", "--source-url", SRC_DOC, "--caucus", "src", "--caucus", "hrc"],
+            ["--source-url", SRC_DOC],
+            ["--seen-on", "2026-12-12"],
+        ],
+    )
+    def test_the_cli_refuses_an_incomplete_handover(self, tmp_path, monkeypatch, argv) -> None:
+        patch_job_runtime(monkeypatch)
+        assert raw_harvest_module.main(["--root", str(tmp_path), *argv]) == EXIT_CONFIG
+
+
+class TestCli:
+    def test_slug_is_stable(self) -> None:
+        assert JOB_SLUG == "caucus-coc-raw-harvest"
+
+    def test_a_new_revision_exits_zero(self, tmp_path, sites, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+        assert raw_harvest_module.main(["--root", str(tmp_path), "--json"]) == EXIT_OK
+
+    def test_an_operator_condition_exits_four(self, tmp_path, sites, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        sites.cdx_route.side_effect = lambda request: httpx.Response(503)
+        assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
+
+    def test_a_closed_cycle_exits_four(self, tmp_path, sites, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: date(2027, 1, 12))
+        assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
+
+    def test_one_caucus_can_be_asked_for(self, tmp_path, sites, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        assert raw_harvest_module.main(["--root", str(tmp_path), "--caucus", "hdc"]) == EXIT_OK
+        assert sites.requested_hosts(sites.router) == {HDC.host}
+
+    def test_the_root_defaults_to_the_env(self, tmp_path, sites, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        monkeypatch.setenv(RAW_ROOT_ENV, str(tmp_path))
+        sites.media = [_media_entry(SDC_2027)]
+        sites.documents[SDC_2027] = NOVEMBER
+        assert raw_harvest_module.main(["--caucus", "sdc"]) == EXIT_OK
+        assert _store(tmp_path).latest()
