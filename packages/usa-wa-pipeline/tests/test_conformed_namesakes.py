@@ -502,6 +502,7 @@ def test_a_corrected_name_takes_its_entity_off_the_fold() -> None:
 
 
 def test_more_than_two_live_entities_still_share_the_fold() -> None:
+    """Not stale: a third entity is the collision gate's to report, at error (CR 1)."""
     folds = _stale_folds(_mccaslins("Bob McCaslin", "Bob McCaslin", "Bob McCaslin"))
     assert "bobmccaslin" not in folds
 

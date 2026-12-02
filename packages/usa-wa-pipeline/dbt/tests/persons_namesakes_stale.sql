@@ -5,7 +5,9 @@
 -- entry goes stale when a later `adjudicate merge` or a corrected name leaves its
 -- fold with one live entity or none (`live_entities` says which). Kept, it would
 -- excuse a future genuine twin of the name from `persons_distinct_identities`
--- without anyone checking. Remove it.
+-- without anyone checking. Remove it. A THIRD entity on the fold is not this
+-- test's: the entry stops excusing the fold and `persons_distinct_identities`
+-- errors on it (#637 CR 1).
 --
 -- WARN, not error, as `assignments_seat_occupancy_stale`: a stale entry is
 -- housekeeping, not a defect in what publishes, so it must not abort the

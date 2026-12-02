@@ -34,7 +34,9 @@ the next split added there would break the nightly until someone found the
 second file. What is left is :data:`DISTINCT_NAMESAKES`, whose entries carry
 their evidence because allowlisting a fold tells the build to stop looking at it
 forever, and an unexplained entry is indistinguishable from a duplicate someone
-waved through.
+waved through. An entry adjudicates **two** people, so it excuses its fold only
+while exactly two live entities share it (#637 CR 1): a third is a duplicate
+nobody checked, and the fold collides again.
 
 **The blind spot, probed separately (#383).** :func:`initial_variant_rows` pairs
 what the fold cannot group: a roster-only entity against a WSL/PDC-keyed one,
@@ -94,6 +96,12 @@ DISTINCT_NAMESAKES: dict[str, str] = {
 }
 
 
+#: How many live entities one namesake entry adjudicates: the two people its evidence
+#: names. Fewer is a stale entry (:func:`stale_namesake_entries`, warn), more an
+#: unchecked duplicate (:func:`collision_rows`, error).
+NAMESAKE_PEOPLE = 2
+
+
 def allowed_folds() -> frozenset[str]:
     """Every fold two live entities may share: the adjudicated splits plus the namesakes."""
     return frozenset(DISTINCT_NAMESAKES) | split_folds()
@@ -137,18 +145,27 @@ def _fold_groups(persons: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]
 def collision_rows(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Every row of every un-allowlisted fold shared by two or more live entities.
 
+    A split fold is excused whatever it holds; a namesake fold only while it holds
+    exactly :data:`NAMESAKE_PEOPLE`, since a third entity is not one its evidence
+    settled (#637 CR 1).
+
     Both sides are emitted, not just a presumed loser: which id survives a merge
     is an adjudication (the 17 went roster → member-id because power-map had
     already resolved that side), and a gate that named one side would be
     presuming the answer it exists to ask for.
     """
-    allowed = allowed_folds()
+    splits = split_folds()
     return [
         row
         for fold, rows in sorted(_fold_groups(persons).items())
-        if len(rows) > 1 and fold not in allowed
+        if len(rows) > 1 and not _excused(fold, len(rows), splits)
         for row in rows
     ]
+
+
+def _excused(fold: str, live: int, splits: frozenset[str]) -> bool:
+    """Whether an adjudication covers ``live`` entities sharing ``fold``."""
+    return fold in splits or (fold in DISTINCT_NAMESAKES and live == NAMESAKE_PEOPLE)
 
 
 #: #637: one row per :data:`DISTINCT_NAMESAKES` entry whose fold fewer than two live
@@ -175,7 +192,7 @@ def stale_namesake_entries(persons: list[dict[str, Any]]) -> list[dict[str, Any]
     return [
         {"name_fold": fold, "live_entities": len(groups.get(fold, [])), "evidence": evidence}
         for fold, evidence in sorted(DISTINCT_NAMESAKES.items())
-        if len(groups.get(fold, [])) < 2
+        if len(groups.get(fold, [])) < NAMESAKE_PEOPLE
     ]
 
 
