@@ -190,10 +190,8 @@ registry's row counts.
 over every staged committee id (`stg_wsl_committees` ∪ `stg_wsl_meetings`) plus
 `STRUCTURAL_ORGS`. **Roles too** (`registrar.load_role_keys`, #655): one per
 slot any span names, rebuilt from staging the way `registry-coverage` rebuilds
-it, so a new member's only seat registers in the member's run. The registrar
-runs between the nightly's two builds (#661): after `--selector registrar_inputs`
-(seeds, staging, matching — everything it reads) and before `--selector
-conformed` (every model that reads the registry), so the conformed tier joins a
+it, so a new member's only seat registers in the member's run. It runs between
+the nightly's two builds (#661, `selectors.yml`), so the conformed tier joins a
 registry that already holds that night's first-seen identities.
 
 **Persons: every WSL sponsor, not only the matched ones (#403).** `proposed_links`
