@@ -5,6 +5,7 @@ from collections.abc import Sequence
 
 import duckdb
 import pytest
+from staging_fakes import ballot_row, roster_row, sponsor_row, write_staging_db
 
 from clearinghouse_core.job import OUTCOME_DEGRADED, OUTCOME_OK, JobContext
 from clearinghouse_core.registry import (
@@ -16,6 +17,17 @@ from clearinghouse_core.registry import (
     registered_view,
 )
 from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_pipeline.conformed.roles import SOURCE as ROLE_SOURCE
+from usa_wa_pipeline.conformed.roles import role_for_span, role_rows
+from usa_wa_pipeline.conformed.spans import (
+    ROSTER_SOURCE,
+    SOURCE,
+    SpanInputs,
+    as_of_date,
+    assignment_rows,
+    build_families,
+    current_biennium,
+)
 from usa_wa_pipeline.registrar import (
     _registrar_job,
     cluster_pairs,
@@ -28,6 +40,7 @@ from usa_wa_pipeline.registrar import (
     singleton_pairs,
     unprocessed_kinds,
 )
+from usa_wa_pipeline.registry_coverage import GATED_COUNTERS, _coverage_job
 
 
 def test_cluster_pairs_connected_components() -> None:
@@ -136,22 +149,18 @@ def test_unprocessed_kinds_tolerates_a_null_kind(tmp_path) -> None:
     assert unprocessed_kinds(db_path) == ["<null>", "org"]
 
 
-def test_role_natural_keys_are_read_from_the_conformed_dimension(tmp_path) -> None:
-    """#313: roles register from the conformed `roles` model, not from
-    `proposed_links` — there is no matching to propose. The natural key is
-    `<source>:<role_key>`, the same shape persons and orgs use, so the seed's
-    ULID-preserving pass and this ongoing pass address the same rows."""
-    db_path = str(tmp_path / "r.duckdb")
-    con = duckdb.connect(db_path)
-    con.execute(
-        "create table roles as select * from (values "
-        "('seat:senate:ld-14'), ('party-role:democratic')) t(role_key)"
-    )
-    con.close()
-    assert load_role_keys(db_path) == [
-        "usa_wa_legislature:party-role:democratic",
-        "usa_wa_legislature:seat:senate:ld-14",
-    ]
+def test_role_natural_keys_are_every_span_s_slot_not_the_built_dimension(tmp_path) -> None:
+    """#655: roles register from every span the build derives, rebuilt from the
+    built duckdb's staging (the probe's derivation, CR 86) — not from the `roles`
+    model, which holds only roles a published assignment names. Here nobody is
+    registered, so the built dimension is empty and every span is headless; the
+    slots are all still keys, in the `<source>:<role_key>` shape the seed used."""
+    db_path = _pipeline_db(tmp_path, sponsors=["100"], roles=[])
+    keys = load_role_keys(db_path, events=[])
+    assert "usa_wa_legislature:seat:senate:ld-14" in keys  # sponsor 100's seat
+    assert "usa_wa_legislature:party-role:democratic" in keys
+    assert "usa_wa_legislature:party-role:republican" in keys  # the roster stranger's
+    assert keys == sorted(set(keys))
 
 
 async def test_the_registrar_mints_one_entity_per_role_key(db_session) -> None:
@@ -180,10 +189,27 @@ def _pipeline_db(
     links: Sequence[tuple[str, str]] = (),
     roster: Sequence[tuple[int, str]] = (),
     pdc: Sequence[str] = (),
+    roles: Sequence[str] = (),
 ) -> str:
     """A built-pipeline stand-in: the tables the registrar job reads, plus the
-    roster and PDC staging it deliberately does not (#403)."""
-    db_path = str(tmp_path / "pipeline.duckdb")
+    PDC staging it deliberately does not (#403).
+
+    The six span-build staging tables hold their real staged shape, because the
+    job rebuilds the span families from them (#655). Under sponsors neither the
+    roster tier nor the ballot archive is ever empty — the builder refuses both,
+    and so would the nightly's `dbt build` before the registrar ran — so a fixture
+    naming no roster row gets one pre-1991 stranger, and every sponsored one a
+    ballot row. ``roles`` is the built role dimension as `dbt build` left it."""
+    db_path = write_staging_db(
+        str(tmp_path / "pipeline.duckdb"),
+        sponsors=[sponsor_row(member_id) for member_id in sponsors],
+        roster=[
+            roster_row(name, year=year, order=order)
+            for order, (year, name) in enumerate(roster, start=1)
+        ]
+        or ([roster_row()] if sponsors else []),
+        sos=[ballot_row()] if sponsors else [],
+    )
     tables = (
         (
             "proposed_links (kind varchar, left_key varchar, right_key varchar, "
@@ -191,7 +217,7 @@ def _pipeline_db(
             "insert into proposed_links values ('person', ?, ?, 'test', 1.0)",
             [list(link) for link in links],
         ),
-        ("roles (role_key varchar)", None, []),
+        ("roles (role_key varchar)", "insert into roles values (?)", [[r] for r in roles]),
         (
             "stg_wsl_committees (biennium varchar, committee_id varchar)",
             "insert into stg_wsl_committees values ('2025-26', ?)",
@@ -201,16 +227,6 @@ def _pipeline_db(
             "stg_wsl_meetings (meeting_window varchar, committee_id varchar)",
             "insert into stg_wsl_meetings values ('2025-01-01:2026-12-31', ?)",
             [[m] for m in meetings],
-        ),
-        (
-            "stg_wsl_sponsors (biennium varchar, member_id varchar, agency varchar)",
-            "insert into stg_wsl_sponsors values ('2025-26', ?, 'House')",
-            [[s] for s in sponsors],
-        ),
-        (
-            "stg_roster_members (year integer, district varchar, chamber varchar, name varchar)",
-            "insert into stg_roster_members values (?, '14', 'House', ?)",
-            [list(r) for r in roster],
         ),
         (
             "stg_pdc_winners (person_id varchar, chamber varchar, election_year varchar)",
@@ -398,3 +414,74 @@ async def test_a_roster_key_no_rule_pairs_is_never_minted(db_session, tmp_path) 
         "usa_wa_legislature:1",
         "usa_wa_legislature_roster:janedoe:2021",
     ]
+
+
+@pytest.mark.db
+async def test_a_new_person_alone_in_a_new_seat_registers_person_and_role_in_one_run(
+    db_session, tmp_path
+) -> None:
+    """#655 (2026-12-01 nightly): WSL listed two first-time member-elects, each the
+    only holder of a seat-elect role nobody had held. The registrar minted both
+    persons, but took role keys from the built `roles` model — derived from the
+    published assignments, and a span whose person is not yet registered publishes
+    none — so the two roles waited a night, and `registry_coverage`, which derives
+    roles from every span (CR 86), failed the nightly on `unregistered_roles=2`.
+
+    The registrar now derives role keys the probe's way, from every span: the
+    person and the role register in the same run, and the probe reads zero."""
+    sponsors, roster, sos = (
+        [sponsor_row("100")],
+        [roster_row()],
+        [ballot_row()],
+    )  # as `_pipeline_db`
+    families = build_families(
+        SpanInputs(
+            sponsors=sponsors,
+            committee_members=[],
+            roster=roster,
+            sos_results=sos,
+            first_seen=[],
+            elections=[],
+            events=[],
+        ),
+        current_biennium=current_biennium(),
+        as_of=as_of_date(),
+    )
+    # Yesterday's registry: the roster stranger (an adjudicated `register`, #514)
+    # and every role his spans name. Sponsor 100 is new tonight.
+    stranger = f"{ROSTER_SOURCE}:{families[ROSTER_SOURCE][0].member_id}"
+    await run_registrar(db_session, KIND_PERSON, pairs=singleton_pairs([stranger]))
+    # The `roles` model as `dbt build` left it: only roles a published assignment names.
+    published, _join = assignment_rows(families, {stranger: "01STRANGER"})
+    built_roles = [row["role_key"] for row in role_rows(published, {}, {})[0]]
+    await run_registrar(
+        db_session,
+        KIND_ROLE,
+        pairs=singleton_pairs(f"{ROLE_SOURCE}:{key}" for key in built_roles),
+    )
+    new_roles = {
+        f"{ROLE_SOURCE}:{role_for_span(span.kind, span.discriminator).role_key}"
+        for span in families[SOURCE]
+        if span.member_id == "100"
+    } - {f"{ROLE_SOURCE}:{key}" for key in built_roles}
+    assert new_roles  # the sole holder's seat is one nobody held
+
+    db_path = _pipeline_db(tmp_path, sponsors=["100"], roles=built_roles)
+    result = await _registrar_job(_job_context(db_session, db_path))
+    assert result.counters["minted"] == 1
+    assert result.counters["role_minted"] == len(new_roles)
+    assert new_roles <= set(await registered_view(db_session, KIND_ROLE))
+
+    coverage = await _coverage_job(
+        JobContext(
+            name="registry-coverage",
+            args=Namespace(db=db_path),
+            session=db_session,
+            session_factory=None,
+            dry_run=False,
+        )
+    )
+    assert coverage.outcome == OUTCOME_OK, coverage.counters
+    assert {name: coverage.counters[name] for name in GATED_COUNTERS} == dict.fromkeys(
+        GATED_COUNTERS, 0
+    )

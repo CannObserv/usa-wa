@@ -25,6 +25,7 @@ Postgres write path this package may not import (deleted in PR F).
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -36,6 +37,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_SENATE,
     KIND_SENATE_ELECT,
 )
+from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.role_keys import (
     committee_member_role_source_id,
@@ -170,6 +172,39 @@ def role_for_span(span_kind: str, span_discriminator: str) -> Role:
     raise ValueError(
         f"no role mapping for span kind {span_kind!r} — a new kind must be given one "
         "deliberately, not defaulted"
+    )
+
+
+def span_slots(families: Mapping[str, Sequence[TenureSpan]]) -> list[dict[str, str]]:
+    """Every span of every family → the ``(span_kind, span_discriminator)`` rows
+    :func:`role_rows` reads, whether or not the span's person is registered.
+
+    A slot exists whether or not its holder is (CR 86): read off the
+    crosswalk-joined assignments instead, a person gap hides the roles only that
+    person's spans name. ``registry_coverage`` derives the roles it gates from
+    these, and the registrar the roles it registers (#655), so the two agree.
+    """
+    return [
+        {"span_kind": span.kind, "span_discriminator": span.discriminator}
+        for family in families.values()
+        for span in family
+    ]
+
+
+def role_natural_keys(families: Mapping[str, Sequence[TenureSpan]]) -> list[str]:
+    """The registry natural key, ``<source>:<role_key>``, of every slot a span names.
+
+    What the registrar registers roles from (#655). Before, it read the built
+    ``roles`` model, which holds only roles a *published* assignment names — so a
+    first-seen person who is the only holder of a first-seen role had no
+    assignment, the role no row, and the role waited a night behind its person
+    while ``registry_coverage`` failed the nightly over it (2026-12-01).
+    """
+    return sorted(
+        {
+            f"{SOURCE}:{role_for_span(slot['span_kind'], slot['span_discriminator']).role_key}"
+            for slot in span_slots(families)
+        }
     )
 
 

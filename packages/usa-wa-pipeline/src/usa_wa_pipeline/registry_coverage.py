@@ -44,8 +44,6 @@ from collections import Counter
 from datetime import date
 from typing import Any
 
-import duckdb
-
 from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.registry import KIND_ORG, KIND_PERSON, KIND_ROLE
@@ -53,7 +51,7 @@ from clearinghouse_domain_legislative.seat_clipping import Capacity
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed.capacity import seat_capacity
 from usa_wa_pipeline.conformed.roles import SOURCE as ROLE_SOURCE
-from usa_wa_pipeline.conformed.roles import role_rows
+from usa_wa_pipeline.conformed.roles import role_rows, span_slots
 from usa_wa_pipeline.conformed.spans import (
     SpanInputs,
     as_of_date,
@@ -64,6 +62,7 @@ from usa_wa_pipeline.conformed.spans import (
 )
 from usa_wa_pipeline.operator_read import operator_event_rows
 from usa_wa_pipeline.registry_read import crosswalk_rows
+from usa_wa_pipeline.staging_read import load_staging
 
 logger = get_logger(__name__)
 
@@ -76,36 +75,8 @@ _DEFAULT_DB = "data/pipeline.duckdb"
 #: only reaches journald tells nobody.
 GATED_COUNTERS = ("unregistered_spans", "unregistered_orgs", "unregistered_roles")
 
-#: ``SpanInputs`` field → the staging model it is read from: the same tables the
-#: ``assignments`` model refs, so the probe rebuilds what the build built.
-STAGING_INPUTS = {
-    "sponsors": "stg_wsl_sponsors",
-    "committee_members": "stg_wsl_committee_members",
-    "roster": "stg_roster_members",
-    "sos_results": "stg_sos_results",
-    "first_seen": "stg_wsl_first_seen",
-    "elections": "stg_sos_election",
-}
-
 #: How many unbound keys of each kind a report names.
 _SAMPLE = 20
-
-
-def load_staging(db_path: str) -> dict[str, list[dict[str, Any]]]:
-    """The span build's staging inputs, read back from the built duckdb.
-
-    Converted exactly as the ``assignments`` model converts them
-    (``.df().to_dict("records")``), so a null reaches the builders in the shape
-    it reached them during the build.
-    """
-    con = duckdb.connect(db_path, read_only=True)
-    try:
-        return {
-            field: con.table(model).df().to_dict("records")
-            for field, model in STAGING_INPUTS.items()
-        }
-    finally:
-        con.close()
 
 
 def coverage_counters(
@@ -124,15 +95,7 @@ def coverage_counters(
     the roles only that person's spans name.
     """
     _rows, join = assignment_rows(families, persons, capacity=capacity)
-    derived_roles, role_join = role_rows(
-        [
-            {"span_kind": span.kind, "span_discriminator": span.discriminator}
-            for family in families.values()
-            for span in family
-        ],
-        orgs,
-        roles,
-    )
+    derived_roles, role_join = role_rows(span_slots(families), orgs, roles)
     return {
         "spans": join["spans"],
         "registered_spans": join["published"],

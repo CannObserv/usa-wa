@@ -1,0 +1,107 @@
+"""A built-looking pipeline duckdb for the jobs that rebuild spans from staging.
+
+The registrar (#655) and ``registry_coverage`` both read the six staging tables the
+``assignments`` model refs and rebuild both span families from them, so a fixture
+must hold them in their real staged shape: a bare ``member_id`` column no longer
+stands in for ``stg_wsl_sponsors``.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from typing import Any
+
+import duckdb
+import pandas as pd
+
+from usa_wa_pipeline.staging.roster import ROSTER_SCHEMA
+from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
+from usa_wa_pipeline.staging.wsl import COMMITTEE_MEMBER_SCHEMA, FIRST_SEEN_SCHEMA, SPONSOR_SCHEMA
+
+#: The biennium every fake row sits in: the current one on the suite's dates.
+CURRENT = "2025-26"
+
+
+def sponsor_row(member_id: str = "100", **over: Any) -> dict[str, Any]:
+    """One staged WSL sponsor: a 2025-26 Democratic senator for LD 14."""
+    row = {
+        "biennium": CURRENT,
+        "member_id": member_id,
+        "agency": "Senate",
+        "name": "Dana Whitfield",
+        "long_name": "Senator Whitfield",
+        "first_name": "Dana",
+        "last_name": "Whitfield",
+        "party": "D",
+        "district": "14",
+    }
+    row.update(over)
+    return row
+
+
+def roster_row(name: str = "Wilbur Cranston", *, order: int = 1, **over: Any) -> dict[str, Any]:
+    """A pre-1991 stranger to the sponsor corpus: keeps the roster tier present
+    (the builder refuses an empty one under sponsors) and mints one roster identity."""
+    row = {
+        "district": 30,
+        "chamber": "house",
+        "year": 1925,
+        "order": order,
+        "name": name,
+        "party_token": "R",
+        "annotation": None,
+    }
+    row.update(over)
+    return row
+
+
+def ballot_row() -> dict[str, Any]:
+    """One staged SOS result row, from a general no fake sponsor ran in."""
+    return {
+        "election_date": "20081104",
+        "race": "Legislative District 41 - State Representative Pos. 1",
+        "candidate": "Chris Vance",
+        "party": "(Prefers Republican Party)",
+        "votes": "30000",
+    }
+
+
+def _create(
+    con: duckdb.DuckDBPyConnection,
+    table: str,
+    schema: Mapping[str, str],
+    rows: Iterable[Mapping[str, Any]],
+) -> None:
+    columns = ", ".join(f'"{name}" {type_}' for name, type_ in schema.items())
+    con.execute(f"create table {table} ({columns})")
+    rows = list(rows)
+    if rows:
+        con.register(
+            "frame", pd.DataFrame([{name: row.get(name) for name in schema} for row in rows])
+        )
+        con.execute(f"insert into {table} select * from frame")
+        con.unregister("frame")
+
+
+def write_staging_db(
+    db_path: str,
+    *,
+    sponsors: Iterable[Mapping[str, Any]] = (),
+    roster: Iterable[Mapping[str, Any]] = (),
+    sos: Iterable[Mapping[str, Any]] = (),
+) -> str:
+    """Write the six staging tables the span build reads into ``db_path``."""
+    con = duckdb.connect(db_path)
+    try:
+        for table, schema, rows in (
+            ("stg_wsl_sponsors", SPONSOR_SCHEMA, sponsors),
+            ("stg_wsl_committee_members", COMMITTEE_MEMBER_SCHEMA, ()),
+            ("stg_roster_members", ROSTER_SCHEMA, roster),
+            ("stg_sos_results", RESULT_SCHEMA, sos),
+            ("stg_wsl_first_seen", FIRST_SEEN_SCHEMA, ()),
+            ("stg_sos_election", ELECTION_SCHEMA, ()),
+        ):
+            _create(con, table, schema, rows)
+    finally:
+        con.close()
+    return db_path
