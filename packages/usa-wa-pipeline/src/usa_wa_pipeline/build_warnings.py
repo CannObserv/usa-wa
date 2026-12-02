@@ -37,7 +37,8 @@ does not fail the stage. Any other status on it still does.
 
 Exit ``0`` every node passed (or warned under an acceptance, or informationally) · ``1`` a
 node warned (or any other non-clean status) · ``4`` degraded — no results file, no nodes
-in it, a run that was not a ``build``, or a stale acceptance.
+in it, a run that was not a ``build``, a ``--tier`` its results were not built under, or a
+stale acceptance.
 """
 
 from __future__ import annotations
@@ -116,18 +117,30 @@ def summarize(
     accepted: tuple[AcceptedWarning, ...] = ACCEPTED_WARNINGS,
     biennium: str | None = None,
     staged_sponsors: int | None = None,
+    tier: str | None = None,
 ) -> JobResult:
     """Gate one ``dbt build``'s ``run_results.json``.
 
     ``biennium`` is the build's current biennium and ``staged_sponsors`` how many sponsors
     it staged for it (``None`` unknown): together they decide which acceptances apply
-    (#452). An unknown count applies none and stales none."""
-    which = run_results.get("args", {}).get("which")
+    (#452). An unknown count applies none and stales none. ``tier`` is the nightly build
+    the caller means to gate (#661): results built under any other selector are degraded."""
+    args = run_results.get("args", {})
+    which = args.get("which")
     results = run_results.get("results", [])
     if which != "build" or not results:
         # Zero nodes, or a `dbt test` / `dbt run` left in the target dir, reads the
         # build only partly: never report that as zero warnings.
         return JobResult.degraded({"nodes": len(results), "which": which})
+    if tier is not None and args.get("selector") != tier:
+        # The other build's results (a target-path slip) gate the wrong nodes: the
+        # conformed gate would read clean and never see #637's warns (CR 1).
+        logger.warning(
+            "dbt_build_tier_mismatch", extra={"tier": tier, "selector": args.get("selector")}
+        )
+        return JobResult.degraded(
+            {"nodes": len(results), "tier": tier, "selector": args.get("selector")}
+        )
     live = [a for a in accepted if a.biennium == biennium and staged_sponsors is not None]
     stale = [a for a in live if staged_sponsors]
     accepting = {a.node: a for a in live if not staged_sponsors}
@@ -256,7 +269,11 @@ async def _warnings_job(ctx: JobContext) -> JobResult:
         db = ctx.args.db or os.environ.get("USA_WA_PIPELINE_DB", DEFAULT_DB)
         staged = staged_sponsors(Path(db), biennium)
     return summarize(
-        run_results, accepted=ACCEPTED_WARNINGS, biennium=biennium, staged_sponsors=staged
+        run_results,
+        accepted=ACCEPTED_WARNINGS,
+        biennium=biennium,
+        staged_sponsors=staged,
+        tier=ctx.args.tier,
     )
 
 
