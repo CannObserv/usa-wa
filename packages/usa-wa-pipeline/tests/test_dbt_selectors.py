@@ -13,13 +13,14 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
 from dbt.cli.main import dbtRunner
 
 import usa_wa_pipeline
-from usa_wa_pipeline import registrar, staging_read
+from usa_wa_pipeline import registrar
 from usa_wa_pipeline.staging_read import STAGING_INPUTS
 
 #: dbt warns deprecations in-process, as ``test_dbt_project`` already allows.
@@ -111,6 +112,20 @@ def test_every_registry_reader_builds_after_the_registrar(listing) -> None:
     assert readers <= set(listing["conformed"])
 
 
+def _duckdb_readers_behind_the_registrar() -> str:
+    """Source of every ``usa_wa_pipeline`` module the registrar's namespace draws on that
+    opens the built duckdb (CR 8): a read added to any of them is scanned too."""
+    modules = {registrar.__name__} | {
+        getattr(value, "__module__", None) or "" for value in vars(registrar).values()
+    }
+    texts = (
+        Path(sys.modules[name].__file__).read_text()
+        for name in sorted(modules)
+        if name.startswith("usa_wa_pipeline")
+    )
+    return "".join(text for text in texts if "duckdb.connect" in text)
+
+
 def test_everything_the_registrar_reads_is_built_before_it(listing) -> None:
     """The registrar reads the built duckdb: each table it names must come from the first
     build, or it would mint from yesterday's (or no) table."""
@@ -119,7 +134,8 @@ def test_everything_the_registrar_reads_is_built_before_it(listing) -> None:
         for uid, node in listing["all"].items()
         if node["resource_type"] == "model"
     }
-    sources = Path(registrar.__file__).read_text() + Path(staging_read.__file__).read_text()
+    sources = _duckdb_readers_behind_the_registrar()
+    assert "def load_staging" in sources  # the span inputs' reader is among them
     named = {m for m in re.findall(r"\b(?:from|join)\s+(\w+)", sources) if m in models}
     read = named | set(STAGING_INPUTS.values())
     assert {"proposed_links", "stg_wsl_sponsors", "stg_wsl_committees"} <= read
