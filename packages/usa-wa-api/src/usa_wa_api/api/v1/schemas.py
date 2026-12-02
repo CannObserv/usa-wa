@@ -394,7 +394,7 @@ class RoleOut(ApiModel):
     role_key: str
     entity_id: ULIDStr | None = Field(
         default=None,
-        description="Null for one build only — the nightly registers after the build.",
+        description="Null only for a seat the nightly's registrar did not bind (an alerted gap).",
     )
     role_type: str | None = None
     name: str | None = None

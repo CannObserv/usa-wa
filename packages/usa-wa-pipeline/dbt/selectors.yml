@@ -1,0 +1,26 @@
+# The nightly's two builds (#661). `pipeline-nightly.sh` runs
+#   dbt build --selector registrar_inputs → build_warnings → registrar →
+#   dbt build --selector conformed        → build_warnings → publish
+# so a first-seen identity is minted before the models that read the registry
+# build, and publishes the night it first appears.
+#
+# Together they partition a plain `dbt build` (tests/test_dbt_selectors.py pins
+# that, and that nothing the registrar reads is conformed). Tests follow their
+# parents by dbt's eager indirect selection: a test with a parent in each tier
+# runs in `conformed`. No `default:` — the commit gate and the suite still build
+# the whole project.
+selectors:
+  - name: registrar_inputs
+    description: "Seeds, staging and matching: everything the registrar reads. Reads no registry."
+    definition:
+      union:
+        - method: fqn
+          value: "*"
+        - exclude:
+            - method: path
+              value: models/conformed
+  - name: conformed
+    description: "The registry-joined models, built after the registrar has minted."
+    definition:
+      method: path
+      value: models/conformed

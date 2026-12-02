@@ -78,14 +78,13 @@ async def health_serving(session: AsyncSession = Depends(get_db_session)) -> dic
                 else loaded.version == entry["latest_version"]
             ),
         }
-        # Rows the API cannot address: a registry key the registrar had not yet
+        # Rows the API cannot address: a registry key the registrar had not
         # bound when the model that published this row read the crosswalk
-        # (CR 95). Transient by construction — the next build closes it — and
-        # the PERSISTENT case is already gated by `registry_coverage`, which re-reads
-        # the registry. What was missing is any view of what actually shipped,
-        # which only the loaded rows can show. Reported, not gated: a new seat
-        # legitimately arrives this way, so a zero floor would fail the nightly
-        # every time a committee is created.
+        # (CR 95). Since #661 the registrar runs before the conformed build, so
+        # that is a key it did not bind, and the nightly gates it upstream
+        # (`parity_citations.unregistered_roles`, `registry_coverage`). What was
+        # missing is any view of what actually shipped, which only the loaded
+        # rows can show. Reported here, not gated: this route describes a load.
         entity_id = table.columns.get("entity_id")
         if entity_id is not None and entity_id.nullable:
             row["unaddressable_rows"] = await session.scalar(

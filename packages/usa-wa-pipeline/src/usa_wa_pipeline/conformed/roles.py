@@ -222,10 +222,10 @@ def role_rows(
     :func:`~usa_wa_pipeline.conformed.spans.assignment_rows` is deliberate: an
     assignment with no person is headless and must drop, but a seat exists
     whether or not the registry has reached it, and dropping it would delete the
-    dimension row a published assignment already names. The nightly runs
-    ``dbt build → registrar → publish``, so a brand-new seat is unregistered in
-    the build that first sees it and bound by the next; the counters are what
-    make that one-run latency visible rather than silent.
+    dimension row a published assignment already names. The registrar runs
+    before the conformed build (#661), so a brand-new seat is bound in the build
+    that first sees it; a null ``entity_id`` is a seat it did not bind, and the
+    counters are what make that visible rather than silent.
 
     ``role_key`` stays first-class beside ``entity_id``: it is what a subscriber
     matches a seat on, and mediating it away is exactly what #309 refused.
