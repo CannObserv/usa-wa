@@ -12,11 +12,9 @@ from argparse import Namespace
 from dataclasses import replace
 from datetime import date
 
-import duckdb
-import pandas as pd
 import pytest
+from staging_fakes import CURRENT, ballot_row, roster_row, sponsor_row, write_staging_db
 
-import usa_wa_pipeline
 from clearinghouse_core.job import OUTCOME_DEGRADED, OUTCOME_FAILED, OUTCOME_OK, JobContext
 from clearinghouse_domain_legislative.seat_clipping import CapacityPeriod
 from clearinghouse_domain_legislative.span_kinds import KIND_PARTY, KIND_SENATE
@@ -24,17 +22,11 @@ from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed.spans import ROSTER_SOURCE, SOURCE
 from usa_wa_pipeline.registry_coverage import (
     GATED_COUNTERS,
-    STAGING_INPUTS,
     _coverage_job,
     coverage_counters,
-    load_staging,
     run_coverage,
 )
-from usa_wa_pipeline.staging.roster import ROSTER_SCHEMA
-from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
-from usa_wa_pipeline.staging.wsl import COMMITTEE_MEMBER_SCHEMA, FIRST_SEEN_SCHEMA, SPONSOR_SCHEMA
 
-CURRENT = "2025-26"
 #: Every operator event due (usa-wa#617); the #617 cases below pass their own day.
 ALL_DUE = date.max
 
@@ -136,96 +128,15 @@ def test_the_gated_counters_are_the_three_split_out_of_parity_spans():
     assert GATED_COUNTERS == ("unregistered_spans", "unregistered_orgs", "unregistered_roles")
 
 
-# --- the build's own inputs, read back from the duckdb ------------------------
-
-
-def _sponsor(member_id: str = "100") -> dict:
-    return {
-        "biennium": CURRENT,
-        "member_id": member_id,
-        "agency": "Senate",
-        "name": "Dana Whitfield",
-        "long_name": "Senator Whitfield",
-        "first_name": "Dana",
-        "last_name": "Whitfield",
-        "party": "D",
-        "district": "14",
-    }
-
-
-def _roster_row() -> dict:
-    """A pre-1991 stranger to the sponsor corpus: keeps the roster tier present
-    (the builder refuses an empty one) and mints one roster identity."""
-    return {
-        "district": 30,
-        "chamber": "house",
-        "year": 1925,
-        "order": 1,
-        "name": "Wilbur Cranston",
-        "party_token": "R",
-        "annotation": None,
-    }
-
-
-def _ballot_row() -> dict:
-    return {
-        "election_date": "20081104",
-        "race": "Legislative District 41 - State Representative Pos. 1",
-        "candidate": "Chris Vance",
-        "party": "(Prefers Republican Party)",
-        "votes": "30000",
-    }
-
-
-def _pipeline_db(tmp_path, *, sponsors=(), roster=(), sos=()) -> str:
-    """A built-looking duckdb holding only the six staging tables the span build reads."""
-    db_path = str(tmp_path / "pipeline.duckdb")
-    con = duckdb.connect(db_path)
-    for table, schema, rows in (
-        ("stg_wsl_sponsors", SPONSOR_SCHEMA, sponsors),
-        ("stg_wsl_committee_members", COMMITTEE_MEMBER_SCHEMA, ()),
-        ("stg_roster_members", ROSTER_SCHEMA, roster),
-        ("stg_sos_results", RESULT_SCHEMA, sos),
-        ("stg_wsl_first_seen", FIRST_SEEN_SCHEMA, ()),
-        ("stg_sos_election", ELECTION_SCHEMA, ()),
-    ):
-        columns = ", ".join(f'"{name}" {type_}' for name, type_ in schema.items())
-        con.execute(f"create table {table} ({columns})")
-        if rows:
-            con.register(
-                "frame", pd.DataFrame([{name: row.get(name) for name in schema} for row in rows])
-            )
-            con.execute(f"insert into {table} select * from frame")
-            con.unregister("frame")
-    con.close()
-    return db_path
-
-
-def test_load_staging_reads_the_tables_the_assignments_model_reads(tmp_path):
-    db_path = _pipeline_db(tmp_path, sponsors=[_sponsor()], roster=[_roster_row()])
-    staging = load_staging(db_path)
-    assert set(staging) == set(STAGING_INPUTS)
-    assert [row["member_id"] for row in staging["sponsors"]] == ["100"]
-    assert [row["name"] for row in staging["roster"]] == ["Wilbur Cranston"]
-    assert staging["committee_members"] == []
-
-
-def test_the_staging_inputs_are_the_models_the_assignments_model_refs():
-    """Same tables as the model, so the probe rebuilds what the build built."""
-    model = (usa_wa_pipeline.PROJECT_DIR / "models" / "conformed" / "assignments.py").read_text()
-    for table in STAGING_INPUTS.values():
-        assert f'dbt.ref("{table}")' in model
-
-
 # --- the gate ------------------------------------------------------------------
 
 
 def _staging(**over) -> dict:
     staging = {
-        "sponsors": [_sponsor()],
+        "sponsors": [sponsor_row()],
         "committee_members": [],
-        "roster": [_roster_row()],
-        "sos_results": [_ballot_row()],
+        "roster": [roster_row()],
+        "sos_results": [ballot_row()],
     }
     staging.update(over)
     return staging
@@ -288,8 +199,11 @@ def test_a_build_missing_an_input_degrades_rather_than_passing(over, reason):
 
 @pytest.mark.db
 async def test_the_job_reads_the_build_and_the_registry(db_session, tmp_path):
-    db_path = _pipeline_db(
-        tmp_path, sponsors=[_sponsor()], roster=[_roster_row()], sos=[_ballot_row()]
+    db_path = write_staging_db(
+        str(tmp_path / "pipeline.duckdb"),
+        sponsors=[sponsor_row()],
+        roster=[roster_row()],
+        sos=[ballot_row()],
     )
     ctx = JobContext(
         name="registry-coverage",

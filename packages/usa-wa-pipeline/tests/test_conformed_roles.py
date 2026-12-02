@@ -10,9 +10,31 @@ Every key function is imported unchanged from the adapter and the vocabulary
 package; what is tested here is the mapping and its refusals.
 """
 
+from datetime import date
+
 import pytest
 
-from usa_wa_pipeline.conformed.roles import ROLE_COLUMNS, role_for_span, role_rows
+from clearinghouse_domain_legislative.tenure_spans import TenureSpan
+from usa_wa_pipeline.conformed.roles import (
+    ROLE_COLUMNS,
+    role_for_span,
+    role_natural_keys,
+    role_rows,
+    span_slots,
+)
+
+
+def _span(member_id: str, kind: str, discriminator: str) -> TenureSpan:
+    return TenureSpan(
+        member_id=member_id,
+        kind=kind,
+        discriminator=discriminator,
+        start_biennium="2025-26",
+        end_biennium="2025-26",
+        valid_from=date(2025, 1, 13),
+        valid_to=None,
+        is_active=True,
+    )
 
 
 def test_a_party_span_names_its_party_member_role() -> None:
@@ -153,3 +175,30 @@ def test_a_role_whose_org_is_unregistered_is_counted_not_dropped() -> None:
     [row] = rows
     assert row["org_entity_id"] is None
     assert counters["unregistered_orgs"] == 1
+
+
+def test_span_slots_name_every_span_of_both_families() -> None:
+    """CR 86, #655: a slot exists whether or not its holder is registered, so the
+    slots are read off the spans themselves, never off the crosswalk-joined rows."""
+    families = {
+        "wsl": [_span("100", "party", "democratic"), _span("100", "chamber-senate", "14")],
+        "roster": [_span("wilbur", "party", "republican")],
+    }
+    assert span_slots(families) == [
+        {"span_kind": "party", "span_discriminator": "democratic"},
+        {"span_kind": "chamber-senate", "span_discriminator": "14"},
+        {"span_kind": "party", "span_discriminator": "republican"},
+    ]
+
+
+def test_role_natural_keys_are_one_per_slot_under_the_role_source() -> None:
+    """#655: the registrar's role keys — `<source>:<role_key>`, the shape the seed
+    and the probe address — one per slot however many tenures fill it."""
+    families = {
+        "wsl": [_span("100", "chamber-senate", "14"), _span("200", "chamber-senate", "14")],
+        "roster": [_span("wilbur", "party", "republican")],
+    }
+    assert role_natural_keys(families) == [
+        "usa_wa_legislature:party-role:republican",
+        "usa_wa_legislature:seat:senate:ld-14",
+    ]

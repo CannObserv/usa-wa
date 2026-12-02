@@ -185,7 +185,9 @@ registry's row counts.
 
 **Orgs register nightly too** (`registrar.load_org_keys`): singleton clusters
 over every staged committee id (`stg_wsl_committees` ∪ `stg_wsl_meetings`) plus
-`STRUCTURAL_ORGS`.
+`STRUCTURAL_ORGS`. **Roles too** (`registrar.load_role_keys`, #655): one per
+slot any span names, rebuilt from staging the way `registry-coverage` rebuilds
+it, so a new member's only seat registers in the member's run.
 
 **Persons: every WSL sponsor, not only the matched ones (#403).** `proposed_links`
 holds only matched pairs, so a legislator no rule pairs — an appointee with no

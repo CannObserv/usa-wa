@@ -15,8 +15,11 @@ through the registry decision table
   publish gate (#311). The registry is sticky: a matching-rule change can
   re-propose the world and move nothing.
 
-Orgs and roles have no matching problem, so they register from the built
-models as singleton clusters instead — mint once, no-op every run after.
+Orgs and roles have no matching problem, so they register as singleton
+clusters instead — mint once, no-op every run after. Orgs come from the staged
+committees; roles from every span the build derives, rebuilt from its staging
+the way ``registry_coverage`` rebuilds them (#655), so a first-seen person's
+first-seen seat registers in the same run as the person.
 
 Runs after ``dbt build`` in the nightly chain; idempotent (a re-run of the
 same proposals no-ops through the decision table).
@@ -26,7 +29,7 @@ from __future__ import annotations
 
 import argparse
 import os
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 
 import duckdb
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -43,7 +46,15 @@ from clearinghouse_core.registry import (
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_common.orgs import STRUCTURAL_ORGS
-from usa_wa_pipeline.conformed.roles import SOURCE as ROLE_SOURCE
+from usa_wa_pipeline.conformed.roles import role_natural_keys
+from usa_wa_pipeline.conformed.spans import (
+    SpanInputs,
+    as_of_date,
+    build_families,
+    current_biennium,
+)
+from usa_wa_pipeline.operator_read import EventRow, operator_event_rows
+from usa_wa_pipeline.staging_read import load_staging
 
 logger = get_logger(__name__)
 
@@ -228,21 +239,30 @@ def load_org_keys(db_path: str) -> list[str]:
     return [f"{ORG_SOURCE}:{source_id}" for source_id in sorted(source_ids)]
 
 
-def load_role_keys(db_path: str) -> list[str]:
-    """Role natural keys from the built pipeline database's role dimension.
+def load_role_keys(db_path: str, events: Sequence[EventRow]) -> list[str]:
+    """Role natural keys for every slot a span names, rebuilt from the build's staging.
 
     Roles do not come from ``proposed_links``: nothing proposes them, because
-    ``role_for_span`` is a pure function of the seat. The conformed ``roles``
-    model IS the set of slots that exist, and the natural key is
+    ``role_for_span`` is a pure function of the seat. The natural key is
     ``<source>:<role_key>`` — the same shape persons and orgs use, so the
     ULID-preserving seed and this ongoing pass address identical rows.
+
+    **Every span, not the built ``roles`` model (#655).** That model holds only
+    roles a *published* assignment names, and a span whose person is not yet
+    registered publishes none — so a first-seen person who is the only holder of
+    a first-seen role (two 2027 member-elects, 2026-12-01) left the role a night
+    behind its person, and ``registry_coverage``, which derives roles from every
+    span (CR 86), failed the nightly over it. This rebuilds the families from the
+    same staging tables and operator events the probe reads, with the same
+    biennium and day, so the registrar registers exactly the roles the probe
+    gates — person and role in the same run.
     """
-    con = duckdb.connect(db_path, read_only=True)
-    try:
-        rows = con.execute("select distinct role_key from roles order by 1").fetchall()
-    finally:
-        con.close()
-    return [f"{ROLE_SOURCE}:{row[0]}" for row in rows]
+    families = build_families(
+        SpanInputs(**load_staging(db_path), events=list(events)),
+        current_biennium=current_biennium(),
+        as_of=as_of_date(),
+    )
+    return role_natural_keys(families)
 
 
 def unprocessed_kinds(db_path: str) -> list[str]:
@@ -275,18 +295,22 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
 async def _registrar_job(ctx: JobContext) -> JobResult:
     db_path = ctx.args.db or os.environ.get("USA_WA_PIPELINE_DB", _DEFAULT_DB)
     session = ctx.require_session()
+    # Rebuilt before any write (#655): the span build refuses what `dbt build`
+    # would have refused first, and a refusal here must leave the registry as it was.
+    role_keys = load_role_keys(db_path, await operator_event_rows(session))
     # Every staged WSL sponsor rides in as a singleton beside the matched pairs
     # (#403): a legislator no rule pairs still registers, and a paired one's
     # singleton joins its component — the clusters are otherwise unchanged.
     pairs = load_pairs(db_path) + singleton_pairs(load_sponsor_keys(db_path))
     summary = await run_registrar(session, KIND_PERSON, pairs=pairs)
-    # Orgs and roles (#313) register from the built models rather than
-    # proposed_links — see `load_org_keys` / `load_role_keys`. Counters are
+    # Orgs and roles (#313) register as singletons rather than from
+    # proposed_links — orgs from the built staging, roles from every span (#655);
+    # see `load_org_keys` / `load_role_keys`. Counters are
     # namespaced so an org or role mint is never read as a person mint;
     # conflicts fold into the one triage signal.
     for prefix, kind, keys in (
         ("org", KIND_ORG, load_org_keys(db_path)),
-        ("role", KIND_ROLE, load_role_keys(db_path)),
+        ("role", KIND_ROLE, role_keys),
     ):
         kind_summary = await run_registrar(session, kind, pairs=singleton_pairs(keys))
         summary.update({f"{prefix}_{name}": value for name, value in kind_summary.items()})
