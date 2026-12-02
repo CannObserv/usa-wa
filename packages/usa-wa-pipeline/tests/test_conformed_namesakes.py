@@ -118,6 +118,16 @@ def test_an_allowlisted_fold_is_not_reported(fold: str, name: str) -> None:
     assert collision_rows([_person("A", name), _person("B", name)]) == []
 
 
+def test_a_third_entity_on_a_namesake_fold_is_a_collision() -> None:
+    """CR 1: an entry adjudicates two people. A third live entity on the fold is a
+    duplicate nobody checked, so the entry stops excusing it and every row is reported."""
+    rows = collision_rows(
+        [_person("A", "Bob McCaslin"), _person("B", "Bob McCaslin"), _person("C", "Bob McCaslin")]
+    )
+    assert [r["entity_id"] for r in rows] == ["A", "B", "C"]
+    assert {r["name_fold"] for r in rows} == {"bobmccaslin"}
+
+
 def test_the_roster_splits_are_allowed_by_derivation_not_by_copy() -> None:
     """A roster split IS a published collision, by construction.
 
