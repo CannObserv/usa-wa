@@ -143,6 +143,19 @@ def test_the_roster_splits_are_allowed_by_derivation_not_by_copy() -> None:
     assert rows == []
 
 
+def test_a_third_entity_on_a_split_fold_is_a_collision() -> None:
+    """CR 4: a split adjudicates two people too, one per side. A third live `Tom Brown`
+    (a later WSL member, say) is a duplicate the split never settled."""
+    rows = collision_rows(
+        [
+            _person("A", "Tom Brown", "roster"),
+            _person("B", "Tom Brown", "roster"),
+            _person("C", "Tom Brown", "wsl"),
+        ]
+    )
+    assert [r["entity_id"] for r in rows] == ["A", "B", "C"]
+
+
 def test_a_widow_split_is_allowed_by_the_same_derivation() -> None:
     """#525: his `Jurie B. Smith` and her `Mrs. Jurie B.(Nettie Luella) Smith` fold alike,
     and the widow table mints them apart on purpose."""
