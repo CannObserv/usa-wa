@@ -67,7 +67,7 @@ TIER_SLUGS = {
     "conformed": "dbt-build-warnings-conformed",
 }
 
-#: The nightly's target path (``pipeline-nightly.sh`` passes it to ``dbt build``).
+#: The conformed build's results (#661); the first build writes ``data/target-registrar-inputs``.
 DEFAULT_RUN_RESULTS = "data/target/run_results.json"
 
 #: The built duckdb the staged sponsors are read from (the registrar's default).
