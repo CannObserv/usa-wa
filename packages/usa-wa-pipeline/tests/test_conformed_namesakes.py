@@ -503,9 +503,11 @@ def test_an_unnamed_entity_never_counts_toward_a_fold() -> None:
 
 
 def test_the_split_folds_are_not_judged_here() -> None:
-    """#637 Q1: a split's fold lives beside the resolver it re-keys, not in this list."""
-    assert {r["name_fold"] for r in stale_namesake_entries([])} == set(DISTINCT_NAMESAKES)
-    assert not split_folds() & set(_stale_folds([]))
+    """#637 Q1: a split's fold lives beside the resolver it re-keys, not in this list.
+
+    `tombrown` down to one live entity is a degraded split, and still no row here."""
+    assert "tombrown" in split_folds()
+    assert "tombrown" not in _stale_folds([_person("R", "Tom Brown", "roster")])
 
 
 def test_on_an_empty_corpus_every_namesake_is_stale_sorted_with_its_evidence() -> None:
