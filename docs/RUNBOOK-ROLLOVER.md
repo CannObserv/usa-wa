@@ -112,8 +112,9 @@ night until it is removed. The log line's `follow_up` names the cleanup.
   warning, with smaller deficits.
 - **Committees land.** The WSL harvest stops degrading, committee spans reopen, and
   committees read `active` again.
-- If `registry_coverage` reports `unregistered_spans` **two** nights running, the
-  registrar did not close the one-night lag. That is real.
+- If a nightly's `registry_coverage` reports `unregistered_spans`, it is real: the
+  registrar runs before the conformed build (#661), so there is no one-night lag left
+  to wait out.
 
 ## What to watch
 
