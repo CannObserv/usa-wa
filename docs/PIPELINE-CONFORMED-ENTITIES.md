@@ -168,9 +168,9 @@ adjudicated split's fold **by derivation** (`split_folds`: the `elmerejohnston` 
 from one fold on purpose and restating them here would break the nightly the next
 time one is added; plus `bobmccaslin` and `briansullivan`, each carrying the
 evidence that settled it — an allowlist entry tells the build to stop looking
-forever, so an unexplained one is a duplicate someone waved through. Each names two
-people, so it excuses its fold only while exactly two live entities share it: a third
-fails the gate like any other collision (#637).
+forever, so an unexplained one is a duplicate someone waved through. A split or a
+namesake entry adjudicates two people, so each fold is excused only while exactly two
+live entities share it: a third fails the gate like any other collision (#637).
 
 This does not fix the cause: the namespaces still mint independently, so an
 18th duplicate can still be *minted*. The gate catches it at build time, and an
