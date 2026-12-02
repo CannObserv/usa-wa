@@ -159,11 +159,19 @@ to address, minted through the registry's third kind
 ([`PIPELINE.md` § Identity registry](PIPELINE.md#identity-registry-308)),
 seeded once from the retired tier's role ULIDs so each role kept the id it was
 already published under. Neither crosswalk may drop a role: a seat exists
-whether or not the registry has reached it, and the nightly runs `dbt build →
-registrar → publish`, so a brand-new seat is unregistered in the build that
-first sees it and bound by the next. `registry_coverage` gates
-`unregistered_roles` and `unregistered_orgs` *after* the registrar, so that
-one-run latency reads as zero and only a gap it left open alarms. A
+whether or not the registry has reached it. The nightly runs `dbt build →
+registrar → publish`, and the registrar registers a role for **every slot a span
+names**, rebuilt from the build's staging exactly as `registry_coverage` rebuilds
+it (`staging_read`), not read off the built `roles` (#655). So a brand-new seat is
+registered in the run that first sees it, and what that run's build published
+depends on its holder: a registered holder's seat publishes with a null
+`entity_id`, bound by the next build; a first-seen holder's span is headless, so
+neither the assignment nor the role publishes until the next build, which binds
+both. `registry_coverage` gates `unregistered_roles` and `unregistered_orgs`
+*after* the registrar, so neither shape trips it and only a gap the registrar left
+open alarms. Reading the built `roles`, the registrar left the second shape's role
+a night behind its person: the probe failed on 2026-12-01, when two first-time
+member-elects were each the only holder of a new seat-elect role. A
 brand-new org has the same latency without a counter: `organizations` is one
 row per registered entity, so the committee is absent from the build that
 first sees it and published by the next (Joint committee 36500: first seen
@@ -327,13 +335,17 @@ fine. Gated at zero — `orphan_citations` (a citation naming a resource
 `uncited_organizations`.
 
 `uncited_roles` counts **registered** roles only. `roles.entity_id` is null for
-exactly one build — the nightly runs `dbt build → registrar → publish`, so a
-brand-new seat is unregistered in the build that first sees it — and a role with
-no ULID has nothing to be cited *by*. Gating that at zero would have failed the
-nightly and emailed the operator every time a committee was created. Those roles
-are counted apart as `unregistered_roles` and reported, not gated; the
-**persistent** case is caught by `registry_coverage`, which re-reads the registry
-after the registrar rather than the artifact built before it. Ratcheted — `uncited_persons`, baseline **0** since #525. It was 2, the two
+at most one build — the nightly runs `dbt build → registrar → publish`, so a
+brand-new seat with a registered holder publishes unbound in the build that first
+sees it, and one whose holder is first-seen too publishes no row until both are
+bound ("Roles and seats", [§ tenure spans](#conformed-tenure-spans-309-part-2)) —
+and a role with no ULID has nothing to be cited *by*. Gating that at zero would
+have failed the nightly and emailed the operator every time a committee was
+created. Those roles are counted apart as `unregistered_roles` and reported, not
+gated; the **persistent** case is caught by `registry_coverage`, which re-reads
+the registry after the registrar rather than the artifact built before it. A role
+registered before any assignment names it (#655) has no row here, so it never
+reads as uncited. Ratcheted — `uncited_persons`, baseline **0** since #525. It was 2, the two
 Elmer E. Johnstons sharing the fold `elmerejohnston`, which the citer refuses to
 guess between; a fold an adjudicated split shares (`identity.split_folds`) now
 cites each row through its own key instead, so they and the `juriebsmith` widow
