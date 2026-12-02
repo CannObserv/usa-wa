@@ -194,7 +194,11 @@ by `person_initial_variant_stale_entries` and warned on by
 `tests/persons_initial_variants_stale.sql`, following the #360 stale-acceptance
 rule: the nightly goes red through `build_warnings` until the entry is removed,
 but publish still runs. It is not judged in the hermetic build, where every entry
-reads stale.
+reads stale. `DISTINCT_NAMESAKES` gets the same check (#637): an entry whose fold fewer
+than two live entities still share (a later merge, a corrected name) is listed by
+`person_namesake_stale_entries` and warned on by `tests/persons_namesakes_stale.sql`. The
+split folds are not judged there: each drives what the resolver mints, so removing one
+re-keys an identity rather than cleaning up a list.
 
 ## Conformed: committee lineage (#447)
 

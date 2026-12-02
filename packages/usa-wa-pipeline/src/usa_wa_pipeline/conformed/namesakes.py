@@ -47,6 +47,10 @@ allowlist cannot be a fold, since every pair it reports has two, so
 pairs on the live corpus, all adjudicated distinct on tenure-lineage dossiers
 and signed off by the owner 2026-11-30. An entry the rule stops pairing is stale
 (:func:`stale_initial_variant_entries`) and fails the nightly until removed.
+
+**Both tables report their own rot.** A :data:`DISTINCT_NAMESAKES` entry whose fold
+fewer than two live entities share is stale too (#637,
+:func:`stale_namesake_entries`), and likewise fails the nightly until removed.
 """
 
 from __future__ import annotations
@@ -107,13 +111,12 @@ def _fold(name: Any) -> str:
     return identity_fold(name)
 
 
-def collision_rows(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Every row of every un-allowlisted fold shared by two or more live entities.
+def _fold_groups(persons: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Every named live entity, as a collision row, under its fold; unnamed ones drop.
 
-    Both sides are emitted, not just a presumed loser: which id survives a merge
-    is an adjudication (the 17 went roster → member-id because power-map had
-    already resolved that side), and a gate that named one side would be
-    presuming the answer it exists to ask for.
+    The one grouping both readers share: :func:`collision_rows` reports a group of two
+    or more the allowlist does not excuse, and :func:`stale_namesake_entries` an
+    allowlisted fold whose group has shrunk below two.
     """
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for person in persons:
@@ -128,12 +131,51 @@ def collision_rows(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "name_source": person.get("name_source"),
             }
         )
+    return grouped
+
+
+def collision_rows(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every row of every un-allowlisted fold shared by two or more live entities.
+
+    Both sides are emitted, not just a presumed loser: which id survives a merge
+    is an adjudication (the 17 went roster → member-id because power-map had
+    already resolved that side), and a gate that named one side would be
+    presuming the answer it exists to ask for.
+    """
     allowed = allowed_folds()
     return [
         row
-        for fold, rows in sorted(grouped.items())
+        for fold, rows in sorted(_fold_groups(persons).items())
         if len(rows) > 1 and fold not in allowed
         for row in rows
+    ]
+
+
+#: #637: one row per :data:`DISTINCT_NAMESAKES` entry whose fold fewer than two live
+#: entities share, with how many still do (1 after a merge or a rename, 0 if both went).
+STALE_NAMESAKE_SCHEMA = {
+    "name_fold": "VARCHAR",
+    "live_entities": "BIGINT",
+    "evidence": "VARCHAR",
+}
+STALE_NAMESAKE_COLUMNS = list(STALE_NAMESAKE_SCHEMA)
+
+
+def stale_namesake_entries(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every namesake entry whose fold two live entities no longer share.
+
+    An entry is an adjudication that two people publish one fold. Once a later
+    ``adjudicate merge`` or a corrected name leaves one entity there (or none), it
+    excuses nothing today, and kept, it would wave through a future genuine twin of
+    the name that nobody checked: the #360 stale-acceptance rot. The split folds are
+    not judged here (#637 Q1): each lives in ``roster_pdf/identity.py`` and drives
+    what the resolver mints, so removing one is a re-keying, not a cleanup.
+    """
+    groups = _fold_groups(persons)
+    return [
+        {"name_fold": fold, "live_entities": len(groups.get(fold, [])), "evidence": evidence}
+        for fold, evidence in sorted(DISTINCT_NAMESAKES.items())
+        if len(groups.get(fold, [])) < 2
     ]
 
 
