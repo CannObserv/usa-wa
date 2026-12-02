@@ -168,7 +168,9 @@ adjudicated split's fold **by derivation** (`split_folds`: the `elmerejohnston` 
 from one fold on purpose and restating them here would break the nightly the next
 time one is added; plus `bobmccaslin` and `briansullivan`, each carrying the
 evidence that settled it — an allowlist entry tells the build to stop looking
-forever, so an unexplained one is a duplicate someone waved through.
+forever, so an unexplained one is a duplicate someone waved through. A split or a
+namesake entry adjudicates two people, so each fold is excused only while exactly two
+live entities share it: a third fails the gate like any other collision (#637).
 
 This does not fix the cause: the namespaces still mint independently, so an
 18th duplicate can still be *minted*. The gate catches it at build time, and an
@@ -194,7 +196,11 @@ by `person_initial_variant_stale_entries` and warned on by
 `tests/persons_initial_variants_stale.sql`, following the #360 stale-acceptance
 rule: the nightly goes red through `build_warnings` until the entry is removed,
 but publish still runs. It is not judged in the hermetic build, where every entry
-reads stale.
+reads stale. `DISTINCT_NAMESAKES` gets the same check (#637): an entry whose fold fewer
+than two live entities still share (a later merge, a corrected name) is listed by
+`person_namesake_stale_entries` and warned on by `tests/persons_namesakes_stale.sql`. The
+split folds are not judged there: each drives what the resolver mints, so removing one
+re-keys an identity rather than cleaning up a list.
 
 ## Conformed: committee lineage (#447)
 

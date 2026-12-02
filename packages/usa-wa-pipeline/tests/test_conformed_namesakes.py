@@ -23,10 +23,12 @@ from usa_wa_pipeline.conformed.namesakes import (
     DISTINCT_NAMESAKES,
     INITIAL_VARIANT_COLUMNS,
     STALE_ENTRY_COLUMNS,
+    STALE_NAMESAKE_COLUMNS,
     allowed_folds,
     collision_rows,
     initial_variant_rows,
     stale_initial_variant_entries,
+    stale_namesake_entries,
 )
 
 
@@ -116,6 +118,16 @@ def test_an_allowlisted_fold_is_not_reported(fold: str, name: str) -> None:
     assert collision_rows([_person("A", name), _person("B", name)]) == []
 
 
+def test_a_third_entity_on_a_namesake_fold_is_a_collision() -> None:
+    """CR 1: an entry adjudicates two people. A third live entity on the fold is a
+    duplicate nobody checked, so the entry stops excusing it and every row is reported."""
+    rows = collision_rows(
+        [_person("A", "Bob McCaslin"), _person("B", "Bob McCaslin"), _person("C", "Bob McCaslin")]
+    )
+    assert [r["entity_id"] for r in rows] == ["A", "B", "C"]
+    assert {r["name_fold"] for r in rows} == {"bobmccaslin"}
+
+
 def test_the_roster_splits_are_allowed_by_derivation_not_by_copy() -> None:
     """A roster split IS a published collision, by construction.
 
@@ -129,6 +141,19 @@ def test_the_roster_splits_are_allowed_by_derivation_not_by_copy() -> None:
         [_person("A", "Elmer E. Johnston", "roster"), _person("B", "Elmer E. Johnston", "roster")]
     )
     assert rows == []
+
+
+def test_a_third_entity_on_a_split_fold_is_a_collision() -> None:
+    """CR 4: a split adjudicates two people too, one per side. A third live `Tom Brown`
+    (a later WSL member, say) is a duplicate the split never settled."""
+    rows = collision_rows(
+        [
+            _person("A", "Tom Brown", "roster"),
+            _person("B", "Tom Brown", "roster"),
+            _person("C", "Tom Brown", "wsl"),
+        ]
+    )
+    assert [r["entity_id"] for r in rows] == ["A", "B", "C"]
 
 
 def test_a_widow_split_is_allowed_by_the_same_derivation() -> None:
@@ -459,3 +484,67 @@ def test_a_crosswalk_row_missing_merged_into_fails_loudly() -> None:
     del row["merged_into"]
     with pytest.raises(KeyError):
         initial_variant_rows([_person("W", "Ann Anderson")], [row])
+
+
+# --- #637: a namesake entry whose fold stops being shared is stale -----------
+
+
+def _mccaslins(*names: str) -> list[dict]:
+    return [_person(f"E{i}", name) for i, name in enumerate(names)]
+
+
+def _stale_folds(persons: list[dict]) -> dict[str, int]:
+    return {r["name_fold"]: r["live_entities"] for r in stale_namesake_entries(persons)}
+
+
+def test_a_namesake_fold_two_live_entities_share_is_not_stale() -> None:
+    """Today's shape: father and son, two live entities, one fold."""
+    assert "bobmccaslin" not in _stale_folds(_mccaslins("Bob McCaslin", "Bob McCaslin"))
+
+
+def test_a_namesake_fold_one_live_entity_holds_is_stale() -> None:
+    """A later merge leaves one entity on the fold: the entry now excuses only a
+    future twin nobody checked, which is the rot the entry must report."""
+    assert _stale_folds(_mccaslins("Bob McCaslin"))["bobmccaslin"] == 1
+
+
+def test_a_corrected_name_takes_its_entity_off_the_fold() -> None:
+    """Shared is by `identity_fold`, as the collision gate groups: a renamed side counts
+    toward its new fold, not the entry's."""
+    assert _stale_folds(_mccaslins("Bob McCaslin", "Robert McCaslin"))["bobmccaslin"] == 1
+
+
+def test_more_than_two_live_entities_still_share_the_fold() -> None:
+    """Not stale: a third entity is the collision gate's to report, at error (CR 1)."""
+    folds = _stale_folds(_mccaslins("Bob McCaslin", "Bob McCaslin", "Bob McCaslin"))
+    assert "bobmccaslin" not in folds
+
+
+def test_an_unnamed_entity_never_counts_toward_a_fold() -> None:
+    assert (
+        _stale_folds([_person("A", "Bob McCaslin"), _person("B", None, None)])["bobmccaslin"] == 1
+    )
+
+
+def test_the_split_folds_are_not_judged_here() -> None:
+    """#637 Q1: a split's fold lives beside the resolver it re-keys, not in this list.
+
+    `tombrown` down to one live entity is a degraded split, and still no row here."""
+    assert "tombrown" in split_folds()
+    assert "tombrown" not in _stale_folds([_person("R", "Tom Brown", "roster")])
+
+
+def test_on_an_empty_corpus_every_namesake_is_stale_sorted_with_its_evidence() -> None:
+    """Why the dbt test is not judged in the hermetic build: both would read stale."""
+    stale = stale_namesake_entries([])
+    assert list(stale[0]) == STALE_NAMESAKE_COLUMNS
+    assert [r["name_fold"] for r in stale] == sorted(DISTINCT_NAMESAKES)
+    assert all(r["live_entities"] == 0 for r in stale)
+    assert [r["evidence"] for r in stale] == [
+        DISTINCT_NAMESAKES[f] for f in sorted(DISTINCT_NAMESAKES)
+    ]
+
+
+def test_a_person_missing_its_name_fails_the_stale_check_loudly() -> None:
+    with pytest.raises(KeyError):
+        stale_namesake_entries([{"entity_id": "A"}])

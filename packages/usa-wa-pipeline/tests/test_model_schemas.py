@@ -20,6 +20,7 @@ from usa_wa_pipeline.conformed.namesakes import (
     COLLISION_SCHEMA,
     INITIAL_VARIANT_SCHEMA,
     STALE_ENTRY_SCHEMA,
+    STALE_NAMESAKE_SCHEMA,
 )
 from usa_wa_pipeline.conformed.roles import ROLE_SCHEMA
 from usa_wa_pipeline.conformed.spans import ASSIGNMENT_SCHEMA
@@ -61,6 +62,7 @@ MODEL_SCHEMAS = {
     "person_initial_variant_stale_entries": STALE_ENTRY_SCHEMA,
     "person_initial_variants": INITIAL_VARIANT_SCHEMA,
     "person_name_collisions": COLLISION_SCHEMA,
+    "person_namesake_stale_entries": STALE_NAMESAKE_SCHEMA,
     "persons": PERSON_SCHEMA,
     "roles": ROLE_SCHEMA,
     "role_periods": ROLE_PERIOD_SCHEMA,

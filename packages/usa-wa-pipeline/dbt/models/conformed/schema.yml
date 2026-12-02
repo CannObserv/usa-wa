@@ -37,7 +37,7 @@ models:
               arguments:
                 values: ["roster", "wsl", "pdc"]
   - name: person_name_collisions
-    description: "Live entities sharing one identity_fold, minus the adjudicated allowlist — empty on a clean build, the hand-review work order otherwise (#378). Not published; tests/persons_distinct_identities.sql gates it at zero. Both sides of every pair are emitted: which id survives a merge is an adjudication, not a thing a gate may presume."
+    description: "Live entities sharing one identity_fold, minus the adjudicated allowlist (an allowed fold only while exactly two live entities share it, #637) — empty on a clean build, the hand-review work order otherwise (#378). Not published; tests/persons_distinct_identities.sql gates it at zero. Both sides of every pair are emitted: which id survives a merge is an adjudication, not a thing a gate may presume."
     columns:
       - name: name_fold
         data_tests: [not_null]
@@ -49,6 +49,13 @@ models:
       - name: keyed_key
         data_tests: [not_null]
       - name: roster_key
+        data_tests: [not_null]
+  - name: person_namesake_stale_entries
+    description: "DISTINCT_NAMESAKES entries whose identity_fold fewer than two live entities still share — a later merge or a corrected name (#637); live_entities says whether one is left or none. The cleanup list; tests/persons_namesakes_stale.sql warns on it outside the hermetic build, and build_warnings fails the nightly on that warn. Not published."
+    columns:
+      - name: name_fold
+        data_tests: [not_null]
+      - name: live_entities
         data_tests: [not_null]
   - name: person_initial_variants
     description: "Roster-only × WSL/PDC-keyed live entity pairs on one surname with a compatible first given name and different identity_folds, minus the pair-keyed DISTINCT_INITIAL_VARIANTS — the collision gate's middle-initial blind spot (#383). Empty on a clean build, the hand-review work order otherwise. Not published; tests/persons_initial_variants_adjudicated.sql gates it at zero."
