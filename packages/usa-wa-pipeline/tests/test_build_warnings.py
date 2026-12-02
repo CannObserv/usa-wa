@@ -79,6 +79,40 @@ def test_slug_is_stable() -> None:
     assert JOB_SLUG == "dbt-build-warnings"
 
 
+@pytest.mark.parametrize(
+    ("argv", "slug"),
+    [
+        (["--tier", "registrar_inputs"], "dbt-build-warnings-registrar-inputs"),
+        (["--tier", "conformed"], "dbt-build-warnings-conformed"),
+        ([], "dbt-build-warnings"),
+    ],
+)
+def test_each_tier_records_under_its_own_slug(monkeypatch, argv, slug) -> None:
+    """#661: the nightly gates two builds. ``/health/jobs`` serves the latest run per
+    slug, so under one slug a clean conformed gate would hide a warned first one. A
+    by-hand run with no tier keeps the original slug."""
+    seen = []
+    monkeypatch.setattr(build_warnings, "run_job", lambda name, *_a, **_k: seen.append(name) or 0)
+    assert main(["--run-results", "x.json", *argv]) == 0
+    assert seen == [slug]
+
+
+def test_an_unknown_tier_is_refused(monkeypatch) -> None:
+    monkeypatch.setattr(build_warnings, "run_job", lambda *_a, **_k: pytest.fail("ran"))
+    with pytest.raises(SystemExit) as exc:
+        main(["--tier", "staging"])
+    assert exc.value.code == 2
+
+
+def test_main_accepts_the_tier_it_was_named_by(tmp_path, monkeypatch) -> None:
+    """The tier picks the slug; the job's own parser must accept it too."""
+    patch_job_runtime(monkeypatch)
+    monkeypatch.setenv("USA_WA_BIENNIUM", "2025-26")
+    path = tmp_path / "run_results.json"
+    path.write_text(json.dumps(CLEAN))
+    assert main(["--run-results", str(path), "--tier", "conformed"]) == 0
+
+
 def test_a_clean_build_is_ok() -> None:
     result = summarize(CLEAN)
     assert result.outcome == OUTCOME_OK

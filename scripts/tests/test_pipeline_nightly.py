@@ -14,6 +14,7 @@ harvests, build and publish.
 
 from __future__ import annotations
 
+import importlib.util
 import os
 import socket
 import subprocess
@@ -26,6 +27,15 @@ SCRIPT = Path(__file__).parent.parent / "pipeline-nightly.sh"  # scripts/tests/ 
 ALERT_TAIL = 25
 """Lines of journal ``scripts/notify-failure.sh`` puts in the email."""
 
+#: The #661 split, as the stub names each stage: the build the registrar reads, its gate,
+#: then the conformed build that reads the registry, and its gate.
+DBT_INPUTS = "dbt:registrar_inputs"
+GATE_INPUTS = "usa_wa_pipeline.build_warnings:registrar_inputs"
+DBT_CONFORMED = "dbt:conformed"
+GATE_CONFORMED = "usa_wa_pipeline.build_warnings:conformed"
+
+NOTIFY_SUMMARY = Path(__file__).parent.parent / "notify_summary.py"
+
 STUB_UV = r"""#!/usr/bin/env bash
 # Stub `uv`: names the stage from its argv, logs, then succeeds or fails on cue.
 stage=""
@@ -33,6 +43,10 @@ args=("$@")
 for i in "${!args[@]}"; do
   if [ "${args[$i]}" = "-m" ]; then stage="${args[$((i + 1))]}"; break; fi
   if [ "${args[$i]}" = "dbt" ]; then stage="dbt"; break; fi
+done
+# #661: two dbt builds and two gates a night — name each by its selector or tier.
+for i in "${!args[@]}"; do
+  case "${args[$i]}" in --selector|--tier) stage="$stage:${args[$((i + 1))]}"; break ;; esac
 done
 case " ${STUB_SILENT:-} " in *" $stage "*) exit 1 ;; esac
 echo "stub-argv $stage $*"
@@ -154,13 +168,15 @@ def test_each_failed_stage_is_restated_with_its_own_exit_code(run_nightly):
 def test_a_build_abort_still_restates_the_failures_before_it(run_nightly):
     """A failed build aborts the chain — the harvest failures that preceded it
     (and likely caused it) must not be dropped by the early exit."""
-    code, lines = run_nightly(STUB_FAIL="usa_wa_adapter_sos.raw_harvest dbt", STUB_NOISE="200")
+    code, lines = run_nightly(
+        STUB_FAIL=f"usa_wa_adapter_sos.raw_harvest {DBT_INPUTS}", STUB_NOISE="200"
+    )
 
     assert code == 1
     assert "stub-log usa_wa_pipeline.registrar" not in lines
     tail = "\n".join(lines[-ALERT_TAIL:])
     assert "usa_wa_adapter_sos.raw_harvest (exit 1): job=usa_wa_adapter_sos" in tail
-    assert "dbt build (exit 1): job=dbt outcome=failed" in tail
+    assert f"dbt build registrar_inputs (exit 1): job={DBT_INPUTS} outcome=failed" in tail
 
 
 def test_a_stage_with_no_stdout_is_still_named(run_nightly):
@@ -212,11 +228,12 @@ def test_a_colored_summary_is_restated_as_plain_text(run_nightly):
     """CR 9: dbt colors its output off a TTY too — its real last line is
     ``ESC[0m08:06:34  Done. PASS=…`` — and journalctl hands the escapes to the
     email raw. The restatement strips them; the stage's own lines are untouched."""
-    code, lines = run_nightly(STUB_COLOR="dbt")
+    code, lines = run_nightly(STUB_COLOR=DBT_INPUTS)
 
     assert code == 1
     assert lines[-1] == (
-        "pipeline-nightly: failed stage: dbt build (exit 1): 08:06:34  Done. PASS=110 ERROR=1"
+        "pipeline-nightly: failed stage: dbt build registrar_inputs (exit 1): "
+        "08:06:34  Done. PASS=110 ERROR=1"
     )
     assert "\x1b[31mDone." in "\n".join(lines[:-1])
 
@@ -276,19 +293,114 @@ def test_the_multi_person_folds_probe_runs_after_publish_and_is_counted(run_nigh
     )
 
 
-def test_a_dbt_warning_is_counted_after_the_build_and_publish_still_runs(run_nightly):
+@pytest.mark.parametrize(
+    ("build", "gate", "label"),
+    [
+        (DBT_INPUTS, GATE_INPUTS, "usa_wa_pipeline.build_warnings registrar_inputs"),
+        (DBT_CONFORMED, GATE_CONFORMED, "usa_wa_pipeline.build_warnings conformed"),
+    ],
+)
+def test_a_dbt_warning_is_counted_after_its_build_and_publish_still_runs(
+    run_nightly, build, gate, label
+):
     """#412 PR E: a dbt ``warn`` never changes ``dbt build``'s exit code, so the chain
-    gates it as its own stage. Right after the build, counted and never an abort: a
-    vacancy is news, not a defect, so the registrar and publish still run."""
-    code, lines = run_nightly(STUB_FAIL="usa_wa_pipeline.build_warnings")
+    gates it as its own stage. Right after each build (#661: #637's stale-entry warns
+    run in the conformed one), counted and never an abort: a vacancy is news, not a
+    defect, so the registrar and publish still run."""
+    code, lines = run_nightly(STUB_FAIL=gate)
 
     assert code == 1
-    stages = [line.removeprefix("stub-log ") for line in lines if line.startswith("stub-log ")]
-    assert stages.index("dbt") + 1 == stages.index("usa_wa_pipeline.build_warnings")
-    gate = stages.index("usa_wa_pipeline.build_warnings")
-    assert gate < stages.index("usa_wa_pipeline.registrar")
-    assert "usa_wa_pipeline.publish" in stages
-    assert any("failed stage: usa_wa_pipeline.build_warnings (exit 1)" in line for line in lines)
+    stages = _stages(lines)
+    assert stages.index(build) + 1 == stages.index(gate)
+    assert {"usa_wa_pipeline.registrar", "usa_wa_pipeline.publish"} <= set(stages)
+    assert any(f"failed stage: {label} (exit 1)" in line for line in lines)
+
+
+def test_the_registrar_runs_between_the_two_builds(run_nightly):
+    """#661: the conformed models read the registry live, so a registrar after the whole
+    build left a first-seen identity headless for one night. It now runs after the build
+    it reads (staging and matching) and before the build that reads the registry."""
+    code, lines = run_nightly()
+
+    assert code == 0
+    stages = _stages(lines)
+    chain = [
+        DBT_INPUTS,
+        GATE_INPUTS,
+        "usa_wa_pipeline.registrar",
+        DBT_CONFORMED,
+        GATE_CONFORMED,
+        "usa_wa_pipeline.publish",
+    ]
+    assert [stage for stage in stages if stage in chain] == chain
+    assert "dbt" not in stages  # no unselected build left over
+
+
+def test_a_failed_registrar_inputs_build_never_reaches_the_registrar(run_nightly):
+    """The header's invariant, narrowed by #661: a failed staging/matching build never
+    reaches the registrar, so nothing is minted from a half-built input."""
+    code, lines = run_nightly(STUB_FAIL=DBT_INPUTS)
+
+    assert code == 1
+    stages = _stages(lines)
+    for later in ("usa_wa_pipeline.registrar", DBT_CONFORMED, "usa_wa_pipeline.publish"):
+        assert later not in stages
+    assert (
+        "pipeline-nightly: dbt build registrar_inputs failed — aborting before registrar/publish"
+        in lines
+    )
+
+
+def test_a_failed_conformed_build_aborts_before_publish(run_nightly):
+    """Owner, 2026-12-02: a failed conformed build aborts before publish, as a failed
+    build did before #661. The registrar has already run — its mints stand, unpublished
+    until the next good night — and its own failure is restated beside the build's."""
+    code, lines = run_nightly(
+        STUB_FAIL=f"usa_wa_pipeline.registrar {DBT_CONFORMED}", STUB_RC="4", STUB_NOISE="200"
+    )
+
+    assert code == 1
+    stages = _stages(lines)
+    assert "usa_wa_pipeline.registrar" in stages
+    for later in (GATE_CONFORMED, "usa_wa_pipeline.publish", "usa_wa_api.serving.load"):
+        assert later not in stages
+    assert "usa_wa_pipeline.registry_coverage" not in stages
+    tail = "\n".join(lines[-ALERT_TAIL:])
+    assert "pipeline-nightly: dbt build conformed failed — aborting before publish" in tail
+    assert "failed stage: usa_wa_pipeline.registrar (exit 4)" in tail
+    assert f"failed stage: dbt build conformed (exit 4): job={DBT_CONFORMED} outcome=failed" in tail
+
+
+def test_each_build_is_gated_against_its_own_run_results(run_nightly):
+    """#661 pre-flight 3: both builds once wrote one ``run_results.json``, so the second
+    would have hidden the first. The first build writes its own target dir; the conformed
+    one keeps ``data/target``, whose full-project manifest publish reads lineage from."""
+    _code, lines = run_nightly()
+
+    data = "/home/exedev/usa-wa/data"
+    inputs = _argv(lines, DBT_INPUTS)
+    assert f"--target-path {data}/target-registrar-inputs " in inputs
+    assert "--selector registrar_inputs" in inputs
+    gate = _argv(lines, GATE_INPUTS)
+    assert f"--run-results {data}/target-registrar-inputs/run_results.json" in gate
+    conformed = _argv(lines, DBT_CONFORMED)
+    assert f"--target-path {data}/target " in conformed
+    assert "--selector conformed" in conformed
+    assert f"--run-results {data}/target/run_results.json" in _argv(lines, GATE_CONFORMED)
+    assert f"--manifest {data}/target/manifest.json" in _argv(lines, "usa_wa_pipeline.publish")
+
+
+def test_two_failed_gates_read_as_two_stages_in_the_email(run_nightly):
+    """#656's headline names a stage by the text after its last dot: one shared label
+    would have read ``2 stages failed: build_warnings, build_warnings``."""
+    spec = importlib.util.spec_from_file_location("notify_summary", NOTIFY_SUMMARY)
+    notify = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notify)
+    code, lines = run_nightly(STUB_FAIL=f"{GATE_INPUTS} {GATE_CONFORMED}")
+
+    assert code == 1
+    names = [notify._stage_name(stage) for stage in notify.failed_stages(lines)]
+    assert names == ["build_warnings registrar_inputs", "build_warnings conformed"]
 
 
 def test_the_oracle_backed_probes_are_retired(run_nightly):
@@ -362,9 +474,8 @@ def test_a_rehearsal_skips_the_shared_state_writers(run_nightly, scratch):
     assert code == 0
     stages = _stages(lines)
     assert not set(SHARED_STATE_WRITERS) & set(stages)
-    assert {*HARVESTS, "dbt", "usa_wa_pipeline.build_warnings", "usa_wa_pipeline.publish"} <= set(
-        stages
-    )
+    assert {*HARVESTS, DBT_INPUTS, GATE_INPUTS, DBT_CONFORMED, GATE_CONFORMED} <= set(stages)
+    assert "usa_wa_pipeline.publish" in stages
     assert {"usa_wa_pipeline.registry_coverage", "usa_wa_pipeline.parity_citations"} <= set(stages)
     for writer in SHARED_STATE_WRITERS:
         assert f"pipeline-nightly: rehearsal skipped {writer} (writes shared state)" in lines
@@ -376,12 +487,14 @@ def test_a_rehearsal_writes_only_under_its_scratch_dir(run_nightly, scratch):
     root, env = scratch
     _code, lines = run_nightly(**env)
 
-    dbt = _argv(lines, "dbt")
-    assert f"--target-path {root}/target" in dbt
-    assert f"--log-path {root}/dbt-logs" in dbt
-    gate = _argv(lines, "usa_wa_pipeline.build_warnings")
-    assert f"--run-results {root}/target/run_results.json" in gate
-    assert f"--db {root}/pipeline.duckdb" in gate  # #452: its staged sponsors
+    for build, target in ((DBT_INPUTS, "target-registrar-inputs"), (DBT_CONFORMED, "target")):
+        dbt = _argv(lines, build)
+        assert f"--target-path {root}/{target} " in dbt
+        assert f"--log-path {root}/dbt-logs" in dbt
+    for gate, target in ((GATE_INPUTS, "target-registrar-inputs"), (GATE_CONFORMED, "target")):
+        argv = _argv(lines, gate)
+        assert f"--run-results {root}/{target}/run_results.json" in argv
+        assert f"--db {root}/pipeline.duckdb" in argv  # #452: its staged sponsors
     publish = _argv(lines, "usa_wa_pipeline.publish")
     assert f"--db {root}/pipeline.duckdb" in publish
     assert f"--manifest {root}/target/manifest.json" in publish
@@ -399,8 +512,8 @@ def test_production_paths_are_unchanged(run_nightly):
     """Unset, every stage gets exactly the paths it got before the rehearsal mode."""
     _code, lines = run_nightly()
 
-    dbt = _argv(lines, "dbt")
-    assert "--target-path /home/exedev/usa-wa/data/target" in dbt
+    dbt = _argv(lines, DBT_CONFORMED)
+    assert "--target-path /home/exedev/usa-wa/data/target " in dbt
     assert "--log-path /home/exedev/usa-wa/data/dbt-logs" in dbt
     assert "--db data/pipeline.duckdb" in _argv(lines, "usa_wa_pipeline.registrar")
     assert "--db data/pipeline.duckdb" in _argv(lines, "usa_wa_pipeline.publish")
@@ -450,7 +563,7 @@ def test_a_rehearsal_can_skip_the_harvests(run_nightly, scratch):
 
     assert code == 0
     assert not set(HARVESTS) & set(_stages(lines))
-    assert "dbt" in _stages(lines)
+    assert DBT_INPUTS in _stages(lines)
 
 
 def test_the_skip_list_is_ignored_outside_a_rehearsal(run_nightly):
