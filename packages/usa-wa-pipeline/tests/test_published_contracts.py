@@ -35,6 +35,7 @@ from clearinghouse_domain_legislative.span_kinds import (
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
 from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
 from usa_wa_pipeline.publish import PUBLISHED_DATASETS
+from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 
 
 @pytest.fixture(scope="module")
@@ -227,15 +228,27 @@ def test_the_release_versions() -> None:
     The 2027 rollover release (#598, owner Q2: a minor) moved assignments and role_periods
     on semantics alone: observed edges are statutory term days. The member-elects (#600)
     are minors too: new kinds, role types and seat-elect periods, no field moved. So are
-    the committee officers (#650): four kinds, four role types, their uncapped periods."""
+    the committee officers (#650): four kinds, four role types, their uncapped periods. The
+    day-one Journals (#675) date an officer's start: assignments alone moves, on semantics."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.1.0",
-        "1.11.0",
+        "1.12.0",
         "1.3.0",
     )
     assert versions["roles"] == "1.5.0"
     assert versions["stg_wsl_committee_officers"] == "1.0.0"
+    assert versions["stg_journal_committee_officers"] == "1.0.0"
+
+
+def test_the_journal_staging_release_is_the_models_columns() -> None:
+    """#675: the published field list is the staging schema, in its order."""
+    assert _dataset("stg_journal_committee_officers").columns == tuple(JOURNAL_OFFICER_SCHEMA)
+
+
+def test_a_dated_officer_start_is_described() -> None:
+    """#675: start_basis says where an officer's dated start comes from."""
+    assert "Journal" in _dataset("assignments").fields["start_basis"].description
 
 
 @pytest.mark.parametrize("name", ["assignments", "role_periods", "roles"])

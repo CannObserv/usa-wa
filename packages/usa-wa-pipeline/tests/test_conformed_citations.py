@@ -630,3 +630,91 @@ def test_an_officer_span_no_staged_row_names_is_uncited() -> None:
 def test_an_officer_row_with_no_wire_is_refused_loudly() -> None:
     with pytest.raises(ValueError, match="resource_id"):
         citation_rows(_inputs(committee_officers=[_officer_row(resource_id=None)]))
+
+
+# ---- adopted officers (#675): the Journal is cited where it dated the start --------------
+
+JOURNAL = "usa_wa_legislature_journal"
+ISSUE = "legjournal:hj_23_001:8c6b86077669"
+
+
+def _adoption_row(**over) -> dict:
+    """A joined adoption (``conformed.adopted``)."""
+    row = {
+        "biennium": "2023-24",
+        "committee_id": "902",
+        "member_id": "100",
+        "officer_kind": "committee-chair",
+        "qualifier_slug": None,
+        "adopted_on": "2023-01-09",
+        "journal": "hj_23_001",
+        "source": JOURNAL,
+        "resource_id": ISSUE,
+    }
+    row.update(over)
+    return row
+
+
+def test_an_officer_span_the_adoption_dated_cites_the_journal_beside_its_sightings() -> None:
+    rows, counters = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment(start_basis="dated")],
+            committee_officers=[_officer_row()],
+            adopted_officers=[_adoption_row()],
+            roles=[{"entity_id": ROLE_A, "role_key": "committee-chair-role:902"}],
+        )
+    )
+    expected = {(JOURNAL, ISSUE), (WSL, FIRST), (WSL, LAST)}
+    assert _cited(rows, "assignment", "100:committee-chair:902:2023-24") == expected
+    assert _cited(rows, "role", ROLE_A) == expected
+    assert counters["uncited_assignments"] == 0
+
+
+def test_an_officer_span_only_the_journal_attests_cites_the_journal() -> None:
+    rows, counters = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment(start_basis="dated")],
+            adopted_officers=[_adoption_row()],
+        )
+    )
+    assert _cited(rows, "assignment", "100:committee-chair:902:2023-24") == {(JOURNAL, ISSUE)}
+    assert counters["uncited_assignments"] == 0
+
+
+@pytest.mark.parametrize(
+    "assignment",
+    [
+        {"start_basis": "observed"},  # a sighting preceded the adoption
+        {"start_basis": "derived", "valid_from": "2023-01-20"},  # the adoption was refused
+        {"start_basis": "dated", "valid_from": "2023-01-20"},  # dated by something else
+    ],
+)
+def test_an_adoption_that_dated_nothing_is_never_cited(assignment) -> None:
+    """A citation says how we know: a Journal the published row does not rest on is none."""
+    rows, _ = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment(**assignment)],
+            committee_officers=[_officer_row()],
+            adopted_officers=[_adoption_row()],
+        )
+    )
+    assert _cited(rows, "assignment", "100:committee-chair:902:2023-24") == {
+        (WSL, FIRST),
+        (WSL, LAST),
+    }
+
+
+def test_an_adoption_cites_its_own_title_only() -> None:
+    rows, _ = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment(start_basis="dated")],
+            committee_officers=[_officer_row()],
+            adopted_officers=[_adoption_row(qualifier_slug="capital")],
+        )
+    )
+    assert (JOURNAL, ISSUE) not in _cited(rows, "assignment", "100:committee-chair:902:2023-24")
+
+
+def test_an_adoption_with_no_wire_is_refused_loudly() -> None:
+    with pytest.raises(ValueError, match="resource_id"):
+        citation_rows(_inputs(adopted_officers=[_adoption_row(resource_id=None)]))

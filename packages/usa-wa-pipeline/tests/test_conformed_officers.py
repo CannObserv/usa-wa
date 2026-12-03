@@ -15,6 +15,7 @@ from clearinghouse_domain_legislative.span_kinds import (
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_pipeline.conformed.officers import (
+    REFUSAL_ADOPTION_OUTSIDE_TENURE,
     REFUSAL_COMMITTEE_NOT_LISTED,
     REFUSAL_MEMBER_NOT_LISTED,
     REFUSAL_NOT_A_MEMBER,
@@ -77,19 +78,21 @@ def _membership(
     )
 
 
-def _build(rows, memberships, *, current=CURRENT, sponsors=None, committees=None):
+def _build(rows, memberships, *, current=CURRENT, sponsors=None, committees=None, adopted=()):
     report = OfficerReport()
-    bienniums = {r["biennium"] for r in rows}
+    named = [*rows, *adopted]
+    bienniums = {r["biennium"] for r in named}
     spans = build_officer_spans(
         rows,
         sponsors=sponsors
         if sponsors is not None
-        else [{"biennium": b, "member_id": r["member_id"]} for r in rows for b in bienniums],
+        else [{"biennium": b, "member_id": r["member_id"]} for r in named for b in bienniums],
         committees=committees
         if committees is not None
-        else [{"biennium": b, "committee_id": r["committee_id"]} for r in rows for b in bienniums],
+        else [{"biennium": b, "committee_id": r["committee_id"]} for r in named for b in bienniums],
         memberships=memberships,
         current_biennium=current,
+        adopted=adopted,
         report=report,
     )
     return spans, report
@@ -307,3 +310,225 @@ def test_a_title_that_is_no_officer_is_excluded_not_refused() -> None:
     assert counters["bienniums"][PAST] == {"staged": 1, "built": 1, "refused": {}}
     assert counters["excluded"] == {PAST: {"not_an_officer": 1}}
     assert counters["join_rate"][PAST] == 1.0
+
+
+# ---- adopted officers (#675): a day-one Journal's adoption and the CAS sightings of one
+# role, holder and biennium are ONE tenure -------------------------------------------------
+
+DAY_ONE = WA_TERMS.start(CURRENT)
+JOURNAL = "hj_25_001"
+
+
+def _adoption(**over: Any) -> dict[str, Any]:
+    """A joined adoption (``conformed.adopted``): the Journal's row with its WSL ids."""
+    row = {
+        "biennium": CURRENT,
+        "committee_id": "902",
+        "committee_agency": "House",
+        "committee_name": "Judiciary",
+        "member_id": "100",
+        "name": "Lantz",
+        "position": "Chair",
+        "officer_kind": KIND_COMMITTEE_CHAIR,
+        "qualifier": None,
+        "qualifier_slug": None,
+        "membership_type": "principal",
+        "adopted_on": DAY_ONE,
+        "journal": JOURNAL,
+        "source": "usa_wa_legislature_journal",
+        "resource_id": "legjournal:hj_25_001:8c6b86077669",
+    }
+    row.update(over)
+    return row
+
+
+def _sighted(**over: Any) -> dict[str, Any]:
+    """A CAS officer row in the current biennium, on the adoption's key."""
+    return _officer(
+        **{
+            "biennium": CURRENT,
+            "first_sighted": date(2025, 1, 22),
+            "last_sighted": date(2026, 2, 25),
+            **over,
+        }
+    )
+
+
+def _open(member: str = "100", **over: Any) -> TenureSpan:
+    return _membership(member, start=CURRENT, end=CURRENT, valid_to=None, **over)
+
+
+def _adopted_counts(report: OfficerReport) -> dict[str, Any]:
+    return report.counters()["adopted"]["journals"][JOURNAL]
+
+
+def test_an_adoption_and_its_sightings_are_one_tenure_dated_from_the_adoption() -> None:
+    """Case 1, both sources: one span, never two (`assignments_key`). The Journal dates the
+    start; the sightings keep narrowing the end."""
+    [span], report = _build([_sighted()], [_open()], adopted=[_adoption()])
+    assert (span.valid_from, span.start_basis) == (DAY_ONE, "dated")
+    assert span.valid_from_latest == DAY_ONE
+    assert (span.valid_to, span.end_basis, span.is_active) == (None, "open", True)
+    assert (span.first_sighted, span.last_sighted) == (date(2025, 1, 22), date(2026, 2, 25))
+    assert report.counters()["bienniums"][CURRENT] == {"staged": 1, "built": 1, "refused": {}}
+    counts = _adopted_counts(report)
+    assert (counts["dated"], counts["journal_only"], counts["kept_observed"]) == (1, 0, 0)
+
+
+def test_a_closed_adopted_tenure_keeps_its_last_sighting() -> None:
+    """Once the biennium is past, the end is the term's, no earlier than the last report."""
+    [span], _ = _build([_sighted()], [_open()], adopted=[_adoption()], current="2027-28")
+    assert (span.valid_from, span.start_basis) == (DAY_ONE, "dated")
+    assert (span.valid_to, span.end_basis) == (WA_TERMS.end(CURRENT), "observed")
+    assert span.valid_to_earliest == date(2026, 2, 25)
+
+
+def test_an_officer_only_the_journal_names_is_a_dated_tenure() -> None:
+    """Case 2, Journal only: Rules reports no bills, so CAS never sees its officers."""
+    [span], report = _build([], [_open()], adopted=[_adoption()])
+    assert (span.member_id, span.kind, span.discriminator) == ("100", KIND_COMMITTEE_CHAIR, "902")
+    assert (span.start_biennium, span.end_biennium) == (CURRENT, CURRENT)
+    assert (span.valid_from, span.start_basis, span.valid_from_latest) == (
+        DAY_ONE,
+        "dated",
+        DAY_ONE,
+    )
+    assert (span.valid_to, span.end_basis, span.is_active) == (None, "open", True)
+    assert (span.first_sighted, span.last_sighted) == (None, None)
+    # not a CAS officer-biennium: 650a's join rate keeps its meaning
+    assert report.counters()["staged"] == 0
+    counts = _adopted_counts(report)
+    assert (counts["dated"], counts["journal_only"]) == (1, 1)
+
+
+def test_a_journal_only_tenure_ends_with_the_membership() -> None:
+    """Alvarado, House Capital Budget vice chair: adopted on day one, then left for the
+    Senate. The title ends when the House membership does, derived."""
+    left = date(2025, 1, 21)
+    membership = _membership(start=PAST, end=CURRENT, valid_to=left, end_basis="derived")
+    [span], _ = _build([], [membership], adopted=[_adoption()])
+    assert (span.valid_from, span.start_basis) == (DAY_ONE, "dated")
+    assert (span.valid_to, span.end_basis, span.is_active) == (left, "derived", False)
+    assert span.valid_to_earliest == DAY_ONE
+
+
+def test_an_officer_only_cas_sees_stays_observed() -> None:
+    """Case 3, CAS only (Stanford's Vice Chair, Operating; the 2026 appointments): the
+    Journal names someone else, and this tenure is what it was."""
+    other = _adoption(member_id="200", name="Moeller")
+    spans, report = _build([_sighted()], [_open(), _open("200")], adopted=[other])
+    by_member = {s.member_id: s for s in spans}
+    assert (by_member["100"].valid_from, by_member["100"].start_basis) == (DAY_ONE, "observed")
+    assert by_member["100"].valid_from_latest == date(2025, 1, 22)
+    assert by_member["200"].start_basis == "dated"
+
+
+def test_a_mid_session_change_is_two_tenures_on_one_role() -> None:
+    """Case 4: the Journal adopts one holder, and CAS later sees another under the title
+    (Volz, then Barnard). Two holders of one role overlap; neither is moved or closed."""
+    successor = _sighted(
+        member_id="200", name="Barnard", first_sighted=date(2025, 1, 28), signatures=39
+    )
+    adopted = _sighted(first_sighted=date(2025, 1, 21), last_sighted=date(2025, 1, 21))
+    spans, _ = _build(
+        [adopted, successor], [_open(), _open("200")], adopted=[_adoption(name="Volz")]
+    )
+    assert [(s.member_id, s.kind, s.discriminator, s.start_basis) for s in spans] == [
+        ("100", KIND_COMMITTEE_CHAIR, "902", "dated"),
+        ("200", KIND_COMMITTEE_CHAIR, "902", "observed"),
+    ]
+    assert all(s.is_active for s in spans)
+    assert len({s.source_id for s in spans}) == 2
+
+
+def test_a_qualified_adoption_meets_cas_on_the_folded_qualifier() -> None:
+    over = {
+        "officer_kind": KIND_COMMITTEE_VICE_CHAIR,
+        "qualifier_slug": "k-12",
+        "committee_id": "4024",
+    }
+    [span], _ = _build(
+        [_sighted(position="Vice Chair, K-12", qualifier="K-12", **over)],
+        [_open(committee="4024")],
+        adopted=[_adoption(position="Vice Chair, K-12", qualifier="K-12", **over)],
+    )
+    assert (span.discriminator, span.start_basis) == ("4024-k-12", "dated")
+
+
+def test_a_sighting_before_the_adoption_keeps_the_start_observed() -> None:
+    """The holder signed under the title before the list that adopts them (a later issue's
+    list): the adoption was not the start, so it dates nothing. Counted, never moved."""
+    later = date(2025, 2, 3)
+    [span], report = _build([_sighted()], [_open()], adopted=[_adoption(adopted_on=later)])
+    assert (span.valid_from, span.start_basis) == (DAY_ONE, "observed")
+    assert span.valid_from_latest == date(2025, 1, 22)
+    counts = _adopted_counts(report)
+    assert (counts["dated"], counts["kept_observed"], counts["refused"]) == (0, 1, {})
+
+
+def test_an_adoption_outside_the_membership_is_refused_and_the_sightings_still_build() -> None:
+    joined = date(2025, 1, 20)
+    membership = _open(valid_from=joined, start_basis="dated")
+    [span], report = _build([_sighted()], [membership], adopted=[_adoption()])
+    assert (span.valid_from, span.start_basis) == (joined, "derived")
+    assert _adopted_counts(report)["refused"] == {REFUSAL_ADOPTION_OUTSIDE_TENURE: 1}
+    [refusal] = report.adoption.refusals
+    assert (refusal["journal"], refusal["printed_name"], refusal["reason"]) == (
+        JOURNAL,
+        "Lantz",
+        REFUSAL_ADOPTION_OUTSIDE_TENURE,
+    )
+
+
+def test_a_journal_only_adoption_outside_the_membership_builds_nothing() -> None:
+    membership = _open(valid_from=date(2025, 1, 20), start_basis="dated")
+    spans, report = _build([], [membership], adopted=[_adoption()])
+    assert spans == []
+    assert _adopted_counts(report)["refused"] == {REFUSAL_ADOPTION_OUTSIDE_TENURE: 1}
+
+
+def test_a_journal_only_officer_with_no_membership_is_refused_by_name() -> None:
+    spans, report = _build([], [_open(committee="903")], adopted=[_adoption()])
+    assert spans == [] and report.refusals == []
+    assert _adopted_counts(report)["refused"] == {REFUSAL_NOT_A_MEMBER: 1}
+
+
+def test_an_adoption_whose_sightings_are_refused_is_refused_with_them() -> None:
+    """One claim, one outcome: the adoption never builds a second span beside a refusal."""
+    spans, report = _build([_sighted()], [_open(committee="903")], adopted=[_adoption()])
+    assert spans == []
+    assert [r["reason"] for r in report.refusals] == [REFUSAL_NOT_A_MEMBER]
+    assert _adopted_counts(report)["refused"] == {REFUSAL_NOT_A_MEMBER: 1}
+
+
+def test_an_adoption_after_the_current_biennium_builds_nothing() -> None:
+    future = _adoption(biennium="2027-28", adopted_on=WA_TERMS.start("2027-28"))
+    spans, report = _build([], [_open()], adopted=[future])
+    assert spans == [] and report.adoption.refusals == []
+
+
+def test_two_adoptions_of_one_tenure_date_it_from_the_earlier() -> None:
+    """A later issue reprinting the list adopts no one twice."""
+    later = _adoption(adopted_on=date(2025, 2, 3), journal="hj_25_020")
+    [span], report = _build([], [_open()], adopted=[later, _adoption()])
+    assert span.valid_from == DAY_ONE
+    assert report.counters()["adopted"]["dated"] == 1
+
+
+def test_an_adopted_principal_who_signed_acting_holds_the_title() -> None:
+    """650a's rule: acting only where every source says so."""
+    [span], _ = _build([_sighted(membership_type="acting")], [_open()], adopted=[_adoption()])
+    assert span.membership_type == "principal"
+    [span], _ = _build(
+        [_sighted(membership_type="acting")],
+        [_open()],
+        adopted=[_adoption(membership_type="acting")],
+    )
+    assert span.membership_type == "acting"
+
+
+def test_the_officer_report_carries_the_adoptions() -> None:
+    _, report = _build([_sighted()], [_open()], adopted=[_adoption()])
+    counters = report.counters(sample=5)
+    assert counters["adopted"]["dated"] == 1
+    assert counters["adopted"]["refusals"] == []

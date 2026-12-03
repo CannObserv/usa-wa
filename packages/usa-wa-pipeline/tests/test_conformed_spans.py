@@ -23,8 +23,9 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_SENATE,
 )
 from clearinghouse_domain_legislative.tenure_spans import Observation, TenureSpan
-from usa_wa_common.legislative_calendar import term_biennium_on
+from usa_wa_common.legislative_calendar import WA_TERMS, term_biennium_on
 from usa_wa_pipeline.conformed import spans as spans_module
+from usa_wa_pipeline.conformed.adopted import REFUSAL_PRESIDING_OFFICER
 from usa_wa_pipeline.conformed.officers import REFUSAL_MEMBER_NOT_LISTED, OfficerReport
 from usa_wa_pipeline.conformed.span_key import span_key
 from usa_wa_pipeline.conformed.spans import (
@@ -1582,3 +1583,109 @@ def test_the_officer_report_names_each_refusal() -> None:
 def test_no_officer_rows_build_no_officers() -> None:
     families = build_families(_inputs(BIENNIUM, CURRENT), current_biennium=CURRENT, as_of=ALL_DUE)
     assert not [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR]
+
+
+# ---- adopted officers (#675) ---------------------------------------------------------
+
+
+def _adoption(**over) -> dict:
+    """A staged day-one adoption (``stg_journal_committee_officers``): names, never ids."""
+    row = {
+        "journal": "sj_25_001",
+        "chamber": "Senate",
+        "biennium": CURRENT,
+        "adopted_on": WA_TERMS.start(CURRENT),
+        "committee_name": "Ways & Means",
+        "committee_size": 23,
+        "printed_name": "Whitfield",
+        "surname": "Whitfield",
+        "initials": None,
+        "position": "Chair",
+        "officer_kind": KIND_COMMITTEE_CHAIR,
+        "qualifier": None,
+        "qualifier_slug": None,
+        "refusal": None,
+        "membership_type": "principal",
+        "revisions": 1,
+        "revisions_agree": True,
+        "source": "usa_wa_legislature_journal",
+        "resource_id": "legjournal:sj_25_001:d7e025565c75",
+    }
+    row.update(over)
+    return row
+
+
+def _adopted_inputs(*adopted: dict, officers=(), committee_name="Ways & Means") -> SpanInputs:
+    return replace(
+        _inputs(BIENNIUM, CURRENT),
+        committee_officers=list(officers),
+        journal_officers=list(adopted),
+        committees=[
+            {"biennium": b, "committee_id": "500", "agency": "Senate", "name": committee_name}
+            for b in (BIENNIUM, CURRENT)
+        ],
+    )
+
+
+def _chairs(families) -> list[TenureSpan]:
+    return [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR]
+
+
+def test_an_adoption_and_its_sightings_are_one_span_never_two() -> None:
+    """The Journal's name and the CAS signature's id reach one tenure, dated from the
+    adoption: ``assignments_key`` never sees two rows."""
+    sighted = _chair("1", CURRENT, first_sighted=date(2025, 1, 22), last_sighted=date(2025, 3, 1))
+    report = OfficerReport()
+    families = build_families(
+        _adopted_inputs(_adoption(), officers=[sighted]),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    [chair] = _chairs(families)
+    assert (chair.member_id, chair.discriminator, chair.start_biennium) == ("1", "500", CURRENT)
+    assert (chair.valid_from, chair.start_basis) == (WA_TERMS.start(CURRENT), "dated")
+    assert chair.first_sighted == date(2025, 1, 22)
+    # the published key (`assignments_key`): one row per tenure
+    keys = [s.source_id for s in families[SOURCE]]
+    assert len(keys) == len(set(keys))
+    adopted = report.counters()["adopted"]["journals"]["sj_25_001"]
+    assert (adopted["staged"], adopted["joined"], adopted["dated"]) == (1, 1, 1)
+    assert adopted["journal_only"] == 0
+
+
+def test_an_officer_only_the_journal_names_joins_the_wsl_family() -> None:
+    families = build_families(_adopted_inputs(_adoption()), current_biennium=CURRENT, as_of=ALL_DUE)
+    [chair] = _chairs(families)
+    assert (chair.member_id, chair.start_basis, chair.is_active) == ("1", "dated", True)
+    assert (chair.first_sighted, chair.last_sighted) == (None, None)
+
+
+def test_the_presiding_officer_is_never_a_senator() -> None:
+    """The Lt. Governor chairs Senate Rules and is no senator (#479, #644). The Journal
+    prints the surname alone, so a senator of that name must never take the chair."""
+    report = OfficerReport()
+    families = build_families(
+        _adopted_inputs(_adoption(committee_name="Rules"), committee_name="Rules"),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    assert _chairs(families) == []
+    assert [(r["printed_name"], r["reason"]) for r in report.adoption.refusals] == [
+        ("Whitfield", REFUSAL_PRESIDING_OFFICER)
+    ]
+
+
+def test_an_adoption_from_after_the_current_biennium_builds_nothing() -> None:
+    """#135's guard: 2027's Journals, archived before the flip, wait for it."""
+    report = OfficerReport()
+    future = _adoption(biennium="2027-28", adopted_on=WA_TERMS.start("2027-28"))
+    families = build_families(
+        _adopted_inputs(future),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    assert _chairs(families) == []
+    assert not report.adoption.staged and report.adoption.refusals == []

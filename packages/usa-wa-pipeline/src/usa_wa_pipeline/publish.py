@@ -302,7 +302,8 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "The row's name: entity_id|role_key|span_kind|span_discriminator|span_start_biennium."
     ),
     "start_basis": FieldDoc(
-        "Where valid_from came from. dated: a source states it (an operator event, a day); "
+        "Where valid_from came from. dated: a source states it (an operator event, a day; "
+        "for a committee officer, #675, the day-one Journal that adopts them); "
         "derived: a rule moved it onto another tenure's boundary — an inference, not "
         "evidence; observed: the first day of the first TERM the tenure is attested in (#598: "
         "from 1981 the second Monday in January, RCW 44.04.021; Jan 1 before). "
@@ -545,6 +546,41 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
             ),
         ),
         min_rows=1740,  # ~95% of the first full build's 1,835 (2026-12-03), the #472 rule
+    ),
+    PublishedDataset(
+        "stg_journal_committee_officers",
+        "staging",
+        (
+            ContractRelease(
+                "1.0.0",
+                (
+                    "journal",
+                    "chamber",
+                    "biennium",
+                    "adopted_on",
+                    "committee_name",
+                    "committee_size",
+                    "printed_name",
+                    "surname",
+                    "initials",
+                    "position",
+                    "officer_kind",
+                    "qualifier",
+                    "qualifier_slug",
+                    "refusal",
+                    "membership_type",
+                    "revisions",
+                    "revisions_agree",
+                    "source",
+                    "resource_id",
+                ),
+                "#675: first release — one row per committee officer a day-one Journal adopts "
+                "(2025 on), from each Journal's standing issue: names as printed, the day, how "
+                "many issues are archived and whether they agree; a row that dates nothing "
+                "stages with refusal set",
+            ),
+        ),
+        min_rows=131,  # ~95% of the first build's 138 (2026-12-03), the #472 rule
     ),
     PublishedDataset(
         "stg_wsl_meetings",
@@ -980,6 +1016,33 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "derived where the membership ends sooner; the sightings narrow "
                 "valid_from_latest and valid_to_earliest; an Acting Chair is the first "
                 "membership_type acting. No field moved, so contract_hash holds",
+            ),
+            ContractRelease(
+                "1.12.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#675: a committee officer a day-one Journal adopts starts dated, on the "
+                "adoption day (start_basis dated, valid_from_latest = valid_from), from "
+                "2025-26; still one row per role, holder and biennium, the CAS sightings "
+                "narrowing its end. An officer only the Journal names (Rules, which reports "
+                "no bills) appears. No field moved, so contract_hash holds",
             ),
         ),
         min_rows=7950,

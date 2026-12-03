@@ -5,10 +5,12 @@ documents, found on different pages, attesting different stages (#643): a direct
 *published* list, one snapshot per edition; a day-one journal records the *adoption* itself.
 
 **The claims are #643's table, as edition presence.** #643 fetched every edition and searched
-each for the officer keywords; it parsed no rows. So every officer claim is ``assumed`` and says
-so, until #650's parse turns presence into counts and promotes it. Edition presence itself was
-measured edition by edition, so ``directory_edition`` is ``verified``, with the years that have
-no edition as ``absent`` claims.
+each for the officer keywords; it parsed no rows. So every directory officer claim is ``assumed``
+and says so, until #650's parse turns presence into counts and promotes it. Edition presence
+itself was measured edition by edition, so ``directory_edition`` is ``verified``, with the years
+that have no edition as ``absent`` claims. The 2025 day-one Journals are parsed (#675), so that
+biennium's claim is ``verified`` with its counts; a later Journal is read by the same parser and
+stays ``assumed`` until its own parse is measured.
 
 **The ceiling is the audited edition, 2025-26** (CR 12). The monthly re-check archives a later
 edition on its own and exits 0, but archiving is not auditing: a claim's range is raised by a
@@ -166,20 +168,39 @@ DIRECTORY_COVERAGE: tuple[CoverageClaim, ...] = (
     ),
 )
 
+#: The day #675 parsed and reconciled the 2025 day-one Journals.
+_JOURNALS_PARSED = date(2026, 12, 3)
+
 JOURNAL_COVERAGE: tuple[CoverageClaim, ...] = (
     CoverageClaim(
         source_slug=JOURNAL_SOURCE_SLUG,
         dimension=DAY_ONE_COMMITTEE_OFFICERS,
         range_start="2025-26",
+        range_end="2025-26",
+        status=CoverageStatus.verified,
+        audited_at=_JOURNALS_PARSED,
+        notes=(
+            "Parsed by #675 (journal_officers): 138 adopted officers, House 87 in 19 "
+            "committees and Senate 51 in 15, every block read to its printed size. Against "
+            "CommitteeActionService: 133 sign reports under the adopted title, 4 never do "
+            "(House and Senate Rules, which report no bills, and a vice chair who left the "
+            "House eight days in), 1 is the Lt. Governor, who chairs Senate Rules and is no "
+            "member. Every archived issue of a Journal (hj_25_001 two, sj_25_001 three) "
+            "prints the same list. 2005-2023 daily journals exist on-site and are not archived."
+        ),
+    ),
+    CoverageClaim(
+        source_slug=JOURNAL_SOURCE_SLUG,
+        dimension=DAY_ONE_COMMITTEE_OFFICERS,
+        range_start="2027-28",
         range_end=None,
         status=CoverageStatus.assumed,
-        audited_at=_AUDITED,
+        audited_at=_JOURNALS_PARSED,
         notes=(
-            "The 2025 day-one journals print the full adopted officer list (#643: House "
-            "284/286 and Senate 139/141 names joined). Archived by #648 with every issue: "
-            "sj_25_001 three, hj_25_001 two. Each later biennium's day one is reached by the "
-            "monthly re-check. Not parsed: #650 promotes this. 2005-2023 daily journals exist "
-            "on-site and are not archived."
+            "Each later biennium's day one is reached by the monthly re-check and read by "
+            "the 2025 parser with no code change (#675); its refusals are named nightly. "
+            "Assumed until that Journal's parse is measured against its printed sizes and "
+            "CommitteeActionService, as 2025's was."
         ),
     ),
 )
