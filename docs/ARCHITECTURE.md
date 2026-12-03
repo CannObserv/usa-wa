@@ -97,8 +97,9 @@ The split is physical: each job runs as a different process, owned by a differen
   binds identity; conformed models build the products (spans through the Layer-2 engine); the
   publisher writes versioned datasets, which the API loads into Postgres `serving`.
 
-`scripts/pipeline-nightly.sh` runs both in order: the three nightly harvests, `dbt build`,
-`build_warnings`, registrar, publish, serving load, `coverage_seed`, probes. A harvest failure is contained there —
+`scripts/pipeline-nightly.sh` runs both in order: the three nightly harvests, `dbt build` of the
+registrar's inputs, registrar, `dbt build` of the conformed tier (#661), each build gated by
+`build_warnings`, then publish, serving load, `coverage_seed`, probes. A harvest failure is contained there —
 the raw store keeps the last good wires — while a build failure aborts before anything publishes.
 
 **One input has no wire.** Operator attestations (mid-biennium successions, committee lineage)

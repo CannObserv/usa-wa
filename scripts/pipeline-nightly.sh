@@ -1,10 +1,20 @@
 #!/usr/bin/env bash
-# Nightly #302 pipeline chain (#311): raw harvests → dbt build → build warnings →
-# registrar → publish → serving load → coverage seed → probes.
+# Nightly #302 pipeline chain (#311): raw harvests → dbt build registrar_inputs →
+# build warnings → registrar → dbt build conformed → build warnings → publish →
+# serving load → coverage seed → probes.
 # ExecStart of usa-wa-pipeline.service.
 #
 # The PM anchor export sat between registrar and publish until #314 retired it
 # along with the `pm_anchors` dataset it fed.
+#
+# Two builds around the registrar (#661). The conformed models read the registry
+# live, so a registrar after one whole build left a first-seen identity headless
+# for a night. The registrar reads only seeds, staging and matching; those build
+# first (`--selector registrar_inputs`), the registry-joined tier after it
+# (`--selector conformed`). dbt/selectors.yml holds both; together they are one
+# plain build. Each writes its own target dir, so each gate reads its own
+# run_results.json, and the conformed build keeps $DATA/target, whose manifest
+# publish reads lineage from.
 #
 # Failure policy, stage by stage:
 # - a HARVEST failure is contained (counted, chain continues): the raw store
@@ -14,10 +24,14 @@
 #   ACCEPTED_ROSTER_FAULTS, #452) — that is deliberate: a nightly email
 #   nobody can act on is how alerting stops being read. The outage is still in
 #   the journal, and the acceptance fails the run once upstream recovers;
-# - a BUILD failure aborts (nothing downstream can run without the duckdb);
+# - a BUILD failure aborts. A failed registrar_inputs build never reaches the
+#   registrar: nothing is minted from a half-built input. A failed conformed
+#   build aborts before publish (owner, 2026-12-02), after the registrar has
+#   run: its mints stand, registered but unpublished until the next good night
+#   (a mint happens once per identity and repeats as a no-op);
 # - a BUILD WARNING is counted, not fatal (#412 PR E): `dbt build` exits 0 on a
-#   `warn` test, so build_warnings reads run_results.json and fails on it. A
-#   vacancy is news, not a defect, so the registrar and publish still run. The
+#   `warn` test, so build_warnings reads each build's run_results.json and fails
+#   on it. A vacancy is news, not a defect, so the registrar and publish still run. The
 #   rollover's all-closed vacancy is accepted while the new biennium stages no
 #   sponsors (ACCEPTED_WARNINGS, #452), read from --db;
 # - REGISTRAR conflicts (exit 4) are counted, not fatal: the pipeline stays
@@ -31,9 +45,10 @@
 #   seed reconciles each adapter's declared coverage (#180), which the canonical
 #   refreshes did until #412 PR E disabled them;
 # - a PROBE failure is counted — observational, runs after publish.
-#   registry_coverage (#412 PR B) gates the registry's coverage of the build, and
-#   must run AFTER the registrar: a first-seen identity is unregistered until it
-#   does. parity_citations gates that every published entity stays citable.
+#   registry_coverage (#412 PR B) re-reads the registry against every span the
+#   build derives: a gap the registrar did not close. parity_citations gates
+#   that every published entity stays citable and, since #661, that every role
+#   carries its registry id — the guard for the order above.
 #   multi_person_folds (#548) flags a roster identity holding two people: rows
 #   after its own death, or a widow's `Mrs.` rows beside others.
 #   chamber_move_departures (#518) flags a member-wide `departed` dated at a
@@ -183,28 +198,47 @@ for job in usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_pdc.raw_harvest
   fi
 done
 
-if ! run_stage "dbt build" $UV dbt build \
+# dbt_build SELECTOR TARGET — one of the two builds (#661), into its own target dir.
+dbt_build() {
+  run_stage "dbt build $1" $UV dbt build \
+    --selector "$1" \
     --project-dir packages/usa-wa-pipeline/dbt \
     --profiles-dir packages/usa-wa-pipeline/dbt \
-    --target-path "$DATA/target" \
-    --log-path "$DATA/dbt-logs"; then
-  echo "pipeline-nightly: dbt build failed — aborting before registrar/publish" >&2
+    --target-path "$2" \
+    --log-path "$DATA/dbt-logs"
+}
+
+# gate_build SELECTOR TARGET — build_warnings over that build's own run_results.json,
+# recorded under the tier's own ledger slug. Counted, never an abort.
+gate_build() {
+  if ! run_stage "usa_wa_pipeline.build_warnings $1" $UV python -m usa_wa_pipeline.build_warnings \
+      --tier "$1" \
+      --db "$DB" \
+      --run-results "$2/run_results.json"; then
+    echo "pipeline-nightly: dbt build $1 warned (publish continues)" >&2
+    failures=$((failures + 1))
+  fi
+}
+
+if ! dbt_build registrar_inputs "$DATA/target-registrar-inputs"; then
+  echo "pipeline-nightly: dbt build registrar_inputs failed — aborting before registrar/publish" >&2
   report_failures
   exit 1
 fi
-
-if ! run_stage usa_wa_pipeline.build_warnings $UV python -m usa_wa_pipeline.build_warnings \
-    --db "$DB" \
-    --run-results "$DATA/target/run_results.json"; then
-  echo "pipeline-nightly: dbt build warned (publish continues)" >&2
-  failures=$((failures + 1))
-fi
+gate_build registrar_inputs "$DATA/target-registrar-inputs"
 
 if ! skipped usa_wa_pipeline.registrar \
     && ! run_stage usa_wa_pipeline.registrar $UV python -m usa_wa_pipeline.registrar --db "$DB"; then
   echo "pipeline-nightly: registrar reported conflicts/failure (triage; publish continues)" >&2
   failures=$((failures + 1))
 fi
+
+if ! dbt_build conformed "$DATA/target"; then
+  echo "pipeline-nightly: dbt build conformed failed — aborting before publish" >&2
+  report_failures
+  exit 1
+fi
+gate_build conformed "$DATA/target"
 
 if ! run_stage usa_wa_pipeline.publish $UV python -m usa_wa_pipeline.publish \
     --db "$DB" \

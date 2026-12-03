@@ -117,11 +117,11 @@ def test_a_role_carries_its_own_registry_ulid() -> None:
 
 
 def test_a_role_the_registry_has_not_reached_is_counted_not_dropped() -> None:
-    """Same asymmetry as the org join, for the same reason: the nightly runs
-    `dbt build -> registrar -> publish`, so a brand-new seat is unregistered in
-    the build that first sees it and bound by the next one. Dropping it would
-    delete the dimension row a published assignment already names; the counter
-    is what makes the one-run latency visible instead of silent."""
+    """Same asymmetry as the org join, for the same reason: a seat exists whether
+    or not the registry has reached it (since #661 the registrar runs before the
+    conformed build, so an unbound seat is one it did not bind). Dropping it would
+    delete the dimension row a published assignment already names; the counter is
+    what makes the gap visible instead of silent."""
     rows, counters = role_rows(
         [{"span_kind": "committee", "span_discriminator": "999"}],
         {"usa_wa_legislature:999": "01ORG"},

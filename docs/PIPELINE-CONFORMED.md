@@ -159,23 +159,18 @@ to address, minted through the registry's third kind
 ([`PIPELINE.md` § Identity registry](PIPELINE.md#identity-registry-308)),
 seeded once from the retired tier's role ULIDs so each role kept the id it was
 already published under. Neither crosswalk may drop a role: a seat exists
-whether or not the registry has reached it. The nightly runs `dbt build →
-registrar → publish`, and the registrar registers a role for **every slot a span
-names**, rebuilt from the build's staging exactly as `registry_coverage` rebuilds
-it (`staging_read`), not read off the built `roles` (#655). So a brand-new seat is
-registered in the run that first sees it, and what that run's build published
-depends on its holder: a registered holder's seat publishes with a null
-`entity_id`, bound by the next build; a first-seen holder's span is headless, so
-neither the assignment nor the role publishes until the next build, which binds
-both. `registry_coverage` gates `unregistered_roles` and `unregistered_orgs`
-*after* the registrar, so neither shape trips it and only a gap the registrar left
-open alarms. Reading the built `roles`, the registrar left the second shape's role
-a night behind its person: the probe failed on 2026-12-01, when two first-time
-member-elects were each the only holder of a new seat-elect role. A
-brand-new org has the same latency without a counter: `organizations` is one
-row per registered entity, so the committee is absent from the build that
-first sees it and published by the next (Joint committee 36500: first seen
-2026-09-22).
+whether or not the registry has reached it. The registrar registers a role for
+**every slot a span names**, rebuilt from the build's staging exactly as
+`registry_coverage` rebuilds it (`staging_read`), not read off the built `roles`
+(#655), and it runs between the nightly's two builds (#661): after the staging and
+matching tiers it reads, before the conformed tier that reads the registry. So a
+brand-new seat, its first-seen holder and a brand-new org (`organizations` is one
+row per registered entity) all publish the night they first appear. Until #661 the
+nightly ran one `dbt build → registrar → publish`, and each published a night late:
+a first-seen holder's span was headless, a registered holder's new seat published
+with a null `entity_id`, and a new committee was absent (Joint committee 36500,
+first seen 2026-09-22). A null `entity_id` now means the registrar did not bind
+the seat, and `parity_citations` gates it at zero.
 
 **An assignment names itself with `span_key`** (usa-wa#370): the five
 structural fields — `entity_id | role_key | span_kind | span_discriminator |
@@ -268,9 +263,9 @@ crosswalk-joined rows: a slot exists whether or not the person filling it is
 registered, so reading the joined rows would let a person gap hide the roles
 only that person's spans name (CR 86).
 
-The probe's crosswalk read is **not** the read the model made: the nightly runs
-`dbt build → registrar → publish → probes`, so the registrar may have bound
-keys in between. Its staging read **is** the model's: `registry_coverage`
+The probe's crosswalk read is the registry as it stands after the registrar, the
+one the conformed build joined (#661); a by-hand rebuild since may differ. Its
+staging read **is** the model's: `registry_coverage`
 rebuilds the families from the built duckdb's own staging tables, not the raw
 store. `registered_spans` therefore describes the registry as it
 stands *now* — the state tomorrow's build publishes from, which is the gap
@@ -332,18 +327,16 @@ The probe asks the **built artifact**, not a recomputation: that is the only
 check that catches a binder which dropped an input the pure function handles
 fine. Gated at zero — `orphan_citations` (a citation naming a resource
 `stg_raw_fetches` does not carry), `uncited_assignments`, `uncited_roles` and
-`uncited_organizations`.
+`uncited_organizations`, and `unregistered_roles` (#661).
 
-`uncited_roles` counts **registered** roles only. `roles.entity_id` is null for
-at most one build — the nightly runs `dbt build → registrar → publish`, so a
-brand-new seat with a registered holder publishes unbound in the build that first
-sees it, and one whose holder is first-seen too publishes no row until both are
-bound ("Roles and seats", [§ tenure spans](#conformed-tenure-spans-309-part-2)) —
-and a role with no ULID has nothing to be cited *by*. Gating that at zero would
-have failed the nightly and emailed the operator every time a committee was
-created. Those roles are counted apart as `unregistered_roles` and reported, not
-gated; the **persistent** case is caught by `registry_coverage`, which re-reads
-the registry after the registrar rather than the artifact built before it. A role
+`uncited_roles` counts **registered** roles only: a role with no ULID has nothing
+to be cited *by*, so it is counted apart as `unregistered_roles`. CR 98 left that
+counter ungated while the nightly ran one `dbt build → registrar → publish` and
+every new seat published unbound for a night. Since #661 the registrar runs
+before the conformed build, so a null `entity_id` is a seat the registrar did not
+bind ("Roles and seats", [§ tenure spans](#conformed-tenure-spans-309-part-2)),
+and the zero gate is the guard for that order. `registry_coverage` still catches
+the persistent case from the registry's side. A role
 registered before any assignment names it (#655) has no row here, so it never
 reads as uncited. Ratcheted — `uncited_persons`, baseline **0** since #525. It was 2, the two
 Elmer E. Johnstons sharing the fold `elmerejohnston`, which the citer refuses to

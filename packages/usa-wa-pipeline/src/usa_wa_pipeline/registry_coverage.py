@@ -18,13 +18,13 @@ it**, and gates three counters at zero:
 and retired with it in PR E. These three never needed that oracle, and they are
 the only nightly alarm for data silently falling out of the published tables.
 
-**Post-registrar, never in-build.** The nightly runs ``dbt build → registrar →
-publish``: a new legislator, seat or committee is unregistered in the first
-build that sees it, by design, and bound by the registrar straight after. As a
-dbt test this would fail that build, the registrar would never run, and every
-night after would fail the same way. Here it runs where the parity probes ran,
-after the registrar, so that one-run lag reads as zero and only a gap the registrar did NOT close
-alarms — which is the state tomorrow's build publishes from.
+**Post-registrar, never in-build.** The registrar runs between the nightly's two
+builds (#661): after the staging and matching tiers it reads, before the conformed
+tier that reads the registry, so a new legislator, seat or committee is bound in
+the build that first sees it. Only a gap the registrar did NOT close (a refusal
+left for triage) alarms. As a dbt test that gap would abort the night before
+publish, where a registrar refusal is counted, never fatal; here it runs where the
+parity probes ran, after publish, and is counted like them.
 
 ``seat_overlaps_unclipped`` (#360) rides along, reported and not gated: the
 ``assignments`` model computes it on every build and a dbt model cannot report.

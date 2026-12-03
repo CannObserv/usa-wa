@@ -330,7 +330,9 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
 }
 
 ROLE_FIELDS: dict[str, FieldDoc] = {
-    "entity_id": FieldDoc("The role's registry ULID; null for one build after a new role."),
+    "entity_id": FieldDoc(
+        "The role's registry ULID; null only for a seat the registrar did not bind."
+    ),
     "role_key": FieldDoc(
         "The deterministic structural key a subscriber matches a slot on: a pure function "
         "of the seat."

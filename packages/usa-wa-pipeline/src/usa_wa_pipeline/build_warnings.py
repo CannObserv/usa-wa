@@ -1,6 +1,6 @@
 """Fail the nightly on any dbt warning (#412 PR E).
 
-    python -m usa_wa_pipeline.build_warnings [--run-results PATH]
+    python -m usa_wa_pipeline.build_warnings [--run-results PATH] [--tier TIER]
 
 A dbt test at ``severity: warn`` never changes ``dbt build``'s exit code, so a warning
 reached only the journal. Four warnings carry real news: ``assignments_chamber_vacancy``
@@ -12,9 +12,13 @@ a listed fold two live entities no longer share, likewise). This stage reads the
 build's ``run_results.json`` and fails on any node whose status is not ``pass`` or
 ``success``.
 
-The nightly runs it right after ``dbt build`` and **counts** it rather than aborting:
-a warning is news, not a defect, so the registrar and publish still run and the run
-exits 1 at the end, which is what emails the operator.
+The nightly runs it right after each of its two builds (#661: ``--selector
+registrar_inputs``, then ``conformed``) and **counts** it rather than aborting: a warning
+is news, not a defect, so the registrar and publish still run and the run exits 1 at the
+end, which is what emails the operator. Each build has its own target dir, so each call
+gates one build's results. ``--tier`` names the build and picks the ledger slug
+(:data:`TIER_SLUGS`): ``/health/jobs`` serves the latest run per slug, and under one slug
+a clean conformed gate would hide a warned first one.
 
 **The rollover window (#452).** From the day a biennium becomes current until WSL publishes
 its sponsors, every outgoing span has closed and nothing is open, so
@@ -33,7 +37,8 @@ does not fail the stage. Any other status on it still does.
 
 Exit ``0`` every node passed (or warned under an acceptance, or informationally) · ``1`` a
 node warned (or any other non-clean status) · ``4`` degraded — no results file, no nodes
-in it, a run that was not a ``build``, or a stale acceptance.
+in it, a run that was not a ``build``, a ``--tier`` its results were not built under, or a
+stale acceptance.
 """
 
 from __future__ import annotations
@@ -53,10 +58,16 @@ from usa_wa_pipeline.conformed.spans import current_biennium
 
 logger = get_logger(__name__)
 
-#: Stable ledger identity (#178).
+#: Stable ledger identity (#178) of a run with no ``--tier``: a by-hand gate of one build.
 JOB_SLUG = "dbt-build-warnings"
 
-#: The nightly's target path (``pipeline-nightly.sh`` passes it to ``dbt build``).
+#: The nightly's two builds (#661, ``dbt/selectors.yml``) → each gate's ledger slug.
+TIER_SLUGS = {
+    "registrar_inputs": "dbt-build-warnings-registrar-inputs",
+    "conformed": "dbt-build-warnings-conformed",
+}
+
+#: The conformed build's results (#661); the first build writes ``data/target-registrar-inputs``.
 DEFAULT_RUN_RESULTS = "data/target/run_results.json"
 
 #: The built duckdb the staged sponsors are read from (the registrar's default).
@@ -106,18 +117,30 @@ def summarize(
     accepted: tuple[AcceptedWarning, ...] = ACCEPTED_WARNINGS,
     biennium: str | None = None,
     staged_sponsors: int | None = None,
+    tier: str | None = None,
 ) -> JobResult:
     """Gate one ``dbt build``'s ``run_results.json``.
 
     ``biennium`` is the build's current biennium and ``staged_sponsors`` how many sponsors
     it staged for it (``None`` unknown): together they decide which acceptances apply
-    (#452). An unknown count applies none and stales none."""
-    which = run_results.get("args", {}).get("which")
+    (#452). An unknown count applies none and stales none. ``tier`` is the nightly build
+    the caller means to gate (#661): results built under any other selector are degraded."""
+    args = run_results.get("args", {})
+    which = args.get("which")
     results = run_results.get("results", [])
     if which != "build" or not results:
         # Zero nodes, or a `dbt test` / `dbt run` left in the target dir, reads the
         # build only partly: never report that as zero warnings.
         return JobResult.degraded({"nodes": len(results), "which": which})
+    if tier is not None and args.get("selector") != tier:
+        # The other build's results (a target-path slip) gate the wrong nodes: the
+        # conformed gate would read clean and never see #637's warns (CR 1).
+        logger.warning(
+            "dbt_build_tier_mismatch", extra={"tier": tier, "selector": args.get("selector")}
+        )
+        return JobResult.degraded(
+            {"nodes": len(results), "tier": tier, "selector": args.get("selector")}
+        )
     live = [a for a in accepted if a.biennium == biennium and staged_sponsors is not None]
     stale = [a for a in live if staged_sponsors]
     accepting = {a.node: a for a in live if not staged_sponsors}
@@ -202,6 +225,29 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
         default=None,
         help=f"Built pipeline duckdb (default: USA_WA_PIPELINE_DB, else {DEFAULT_DB}).",
     )
+    _add_tier(parser)
+
+
+def _add_tier(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--tier",
+        choices=TIER_SLUGS,
+        default=None,
+        help="The nightly build gated (its dbt selector); records under its own slug.",
+    )
+
+
+def job_slug(argv: list[str] | None) -> str:
+    """The ledger slug a run records under: its ``--tier``'s, else :data:`JOB_SLUG`.
+
+    Read before the job's own parser, which runs inside ``run_job`` once the slug is
+    fixed; an unknown tier exits 2 here, as that parser would."""
+    parser = argparse.ArgumentParser(
+        prog="python -m usa_wa_pipeline.build_warnings", add_help=False
+    )
+    _add_tier(parser)
+    tier = parser.parse_known_args(argv)[0].tier
+    return TIER_SLUGS[tier] if tier else JOB_SLUG
 
 
 def load_run_results(path: Path) -> dict[str, Any] | None:
@@ -223,14 +269,18 @@ async def _warnings_job(ctx: JobContext) -> JobResult:
         db = ctx.args.db or os.environ.get("USA_WA_PIPELINE_DB", DEFAULT_DB)
         staged = staged_sponsors(Path(db), biennium)
     return summarize(
-        run_results, accepted=ACCEPTED_WARNINGS, biennium=biennium, staged_sponsors=staged
+        run_results,
+        accepted=ACCEPTED_WARNINGS,
+        biennium=biennium,
+        staged_sponsors=staged,
+        tier=ctx.args.tier,
     )
 
 
 def main(argv: list[str] | None = None) -> int:
     """Gate the nightly build's run results. Exit ``0`` clean · ``1`` warned · ``4`` unread."""
     return run_job(
-        JOB_SLUG,
+        job_slug(argv),
         _warnings_job,
         argv=argv,
         prog="python -m usa_wa_pipeline.build_warnings",

@@ -16,6 +16,8 @@ packages/usa-wa-pipeline/
     profiles.yml         — duckdb target; USA_WA_PIPELINE_DB names the db file
                            (default data/pipeline.duckdb relative to the repo root;
                            gate + tests always override with a throwaway path)
+    selectors.yml        — the nightly's two builds around the registrar (#661):
+                           registrar_inputs (seeds, staging, matching), conformed
     models/staging/      — one cleaning regime per source, NATURAL KEYS ONLY
     models/matching/     — cross-source link proposals feeding the registrar (#308)
     models/conformed/    — registry-joined products with stable ULIDs, plus the
@@ -31,7 +33,8 @@ and `usa-wa-wsl-availability-probe` writes the fourth; tests write theirs to
 rebuilds it.
 
 - `pipeline.duckdb` (18 M) is rebuilt by every `dbt build`.
-- `target/` (4 M) is overwritten each run and bounded by the model count.
+- `target/` and `target-registrar-inputs/` (4 M each: one per nightly build, #661)
+  are overwritten each run and bounded by the model count.
 - `dbt-logs/` is rotated by dbt itself (`RotatingFileHandler`: `dbt.log` and 5
   backups of 10 MiB each), so it never passes about 60 M.
 - `research/wsl-availability.jsonl`, the #135 probe's log, stops growing at the
@@ -187,7 +190,9 @@ registry's row counts.
 over every staged committee id (`stg_wsl_committees` ∪ `stg_wsl_meetings`) plus
 `STRUCTURAL_ORGS`. **Roles too** (`registrar.load_role_keys`, #655): one per
 slot any span names, rebuilt from staging the way `registry-coverage` rebuilds
-it, so a new member's only seat registers in the member's run.
+it, so a new member's only seat registers in the member's run. It runs between
+the nightly's two builds (#661, `selectors.yml`), so the conformed tier joins a
+registry that already holds that night's first-seen identities.
 
 **Persons: every WSL sponsor, not only the matched ones (#403).** `proposed_links`
 holds only matched pairs, so a legislator no rule pairs — an appointee with no
@@ -204,10 +209,9 @@ is built by us from a name, so a parser or fold change would mint a published
 duplicate — it stays pair-only, and drift surfaces as an unregistered span in
 `registry-coverage`, for adjudication: `move` onto the existing person, or
 `register` a genuinely new one (#514). A PDC id is a crosswalk key on a WSL person, never a standalone
-one. Like a new seat or committee, a new legislator publishes one build after
-the one that first stages them (`dbt build → registrar → publish`);
-`registry-coverage` re-reads the registry after the registrar, so that lag never
-trips it.
+one. Like a new seat or committee, a new legislator publishes the night they
+first stage (#661); `registry-coverage` re-reads the registry after the
+registrar, so only a gap it left open trips it.
 
 ```bash
 # Nightly: cluster proposed_links and apply the decision table (dry-run first)
@@ -322,9 +326,9 @@ waiting for the rollover. The dbt test guards the hand-off between the two model
 cycles): [`PIPELINE-CONFORMED-ENTITIES.md`](PIPELINE-CONFORMED-ENTITIES.md).
 
 The three `unregistered_*` counters are **not** dbt tests, and must not become
-them: a new identity is unregistered in the first build that sees it, and a
-failed build never reaches the registrar. They moved to a post-registrar
-probe:
+them: an error there aborts the night before publish, where a registrar refusal
+is counted, never fatal, and the hermetic build has no registry. They live in a
+post-registrar probe:
 
 ```bash
 # Write-free: the registry binds every person, org and role the build derives

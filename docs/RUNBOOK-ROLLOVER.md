@@ -68,6 +68,8 @@ From the same night, the published `stg_sos_results` carries the 2026 election's
   Not while the 08:00 nightly runs (the wrapper refuses: it would copy a half-written run).
   Each prints its scratch dir under `~/rehearsal/`; record the outcome lines in the
   research doc beside the October run. Delete the scratch dirs afterwards (~135 MB each).
+  A rehearsal skips the registrar, so a first-seen identity fails `registry_coverage` and
+  `parity_citations.unregistered_roles` there (#661): expected in a rehearsal, real in a nightly.
 - **Appointments dated in December** still need their operator `seated` event (#107).
   #282 tracks why an even-year November/December seating can be inert.
 
@@ -112,8 +114,9 @@ night until it is removed. The log line's `follow_up` names the cleanup.
   warning, with smaller deficits.
 - **Committees land.** The WSL harvest stops degrading, committee spans reopen, and
   committees read `active` again.
-- If `registry_coverage` reports `unregistered_spans` **two** nights running, the
-  registrar did not close the one-night lag. That is real.
+- If a nightly's `registry_coverage` reports `unregistered_spans`, it is real: the
+  registrar runs before the conformed build (#661), so there is no one-night lag left
+  to wait out.
 
 ## What to watch
 

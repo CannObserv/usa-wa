@@ -152,20 +152,17 @@ def test_a_missing_artifact_is_a_failure_not_an_empty_pass(tmp_path) -> None:
         parity_citations.audit(path)
 
 
-def test_an_unregistered_role_is_not_a_coverage_gap(tmp_path) -> None:
-    """CR 98: `roles.entity_id` is null for exactly ONE build — the nightly runs
-    `dbt build -> registrar -> publish`, so a brand-new seat is unregistered in
-    the build that first sees it and bound by the next (conformed/schema.yml
-    says so, which is why that column carries only a `unique` test).
-
-    Counting it as uncited put a zero gate under a documented, self-healing
-    state: creating a committee would fail the nightly and email the operator.
-    """
+def test_an_unregistered_role_fails_the_gate(tmp_path) -> None:
+    """#661: the registrar runs before the conformed build, so a role is registered in
+    the build that first sees it. A null ``entity_id`` is no longer a one-night lag
+    (CR 98 exempted it while it was) but a seat the registrar did not bind: the
+    regression guard for the order. Still not an uncited role — a null has nothing
+    to cite by."""
     path = _db(tmp_path, citations=[], fetches=[], roles=[None])
     counters, failures = parity_citations.audit(path)
     assert counters["unregistered_roles"] == 1
     assert counters["uncited_roles"] == 0
-    assert failures == []
+    assert failures == ["unregistered_roles"]
 
 
 def test_a_registered_role_with_no_citation_still_fails(tmp_path) -> None:

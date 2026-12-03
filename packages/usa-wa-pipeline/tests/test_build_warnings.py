@@ -79,6 +79,40 @@ def test_slug_is_stable() -> None:
     assert JOB_SLUG == "dbt-build-warnings"
 
 
+@pytest.mark.parametrize(
+    ("argv", "slug"),
+    [
+        (["--tier", "registrar_inputs"], "dbt-build-warnings-registrar-inputs"),
+        (["--tier", "conformed"], "dbt-build-warnings-conformed"),
+        ([], "dbt-build-warnings"),
+    ],
+)
+def test_each_tier_records_under_its_own_slug(monkeypatch, argv, slug) -> None:
+    """#661: the nightly gates two builds. ``/health/jobs`` serves the latest run per
+    slug, so under one slug a clean conformed gate would hide a warned first one. A
+    by-hand run with no tier keeps the original slug."""
+    seen = []
+    monkeypatch.setattr(build_warnings, "run_job", lambda name, *_a, **_k: seen.append(name) or 0)
+    assert main(["--run-results", "x.json", *argv]) == 0
+    assert seen == [slug]
+
+
+def test_an_unknown_tier_is_refused(monkeypatch) -> None:
+    monkeypatch.setattr(build_warnings, "run_job", lambda *_a, **_k: pytest.fail("ran"))
+    with pytest.raises(SystemExit) as exc:
+        main(["--tier", "staging"])
+    assert exc.value.code == 2
+
+
+def test_main_accepts_the_tier_it_was_named_by(tmp_path, monkeypatch) -> None:
+    """The tier picks the slug; the job's own parser must accept it too."""
+    patch_job_runtime(monkeypatch)
+    monkeypatch.setenv("USA_WA_BIENNIUM", "2025-26")
+    path = tmp_path / "run_results.json"
+    path.write_text(json.dumps({**CLEAN, "args": {"which": "build", "selector": "conformed"}}))
+    assert main(["--run-results", str(path), "--tier", "conformed"]) == 0
+
+
 def test_a_clean_build_is_ok() -> None:
     result = summarize(CLEAN)
     assert result.outcome == OUTCOME_OK
@@ -280,3 +314,36 @@ def test_main_reads_the_db_from_the_environment_by_default(tmp_path, monkeypatch
     path = tmp_path / "run_results.json"
     path.write_text(json.dumps(ROLLOVER))
     assert main(["--run-results", str(path)]) == 0
+
+
+class TestTierMatchesTheBuild:
+    """CR 1 (#661): a gate named for one build must be reading that build's results.
+    ``run_results.json`` records the selector it ran under; a target-path slip that
+    handed the conformed gate the first build's results would otherwise gate the wrong
+    76 nodes and read clean while #637's warns went unread."""
+
+    @staticmethod
+    def _built(selector: str | None) -> dict:
+        run = _results(("model.usa_wa_pipeline.assignments", "success"))
+        run["args"]["selector"] = selector
+        return run
+
+    def test_the_build_named_by_the_tier_is_gated(self) -> None:
+        assert summarize(self._built("conformed"), tier="conformed").outcome == OUTCOME_OK
+
+    @pytest.mark.parametrize("selector", ["registrar_inputs", None])
+    def test_another_builds_results_are_degraded_not_clean(self, selector) -> None:
+        result = summarize(self._built(selector), tier="conformed")
+        assert result.outcome == OUTCOME_DEGRADED
+        assert result.counters["tier"] == "conformed"
+        assert result.counters["selector"] == selector
+
+    def test_an_untiered_gate_reads_any_build(self) -> None:
+        assert summarize(self._built(None)).outcome == OUTCOME_OK
+
+    def test_main_passes_its_tier_to_the_gate(self, tmp_path, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setenv("USA_WA_BIENNIUM", "2025-26")
+        path = tmp_path / "run_results.json"
+        path.write_text(json.dumps(self._built("registrar_inputs")))
+        assert main(["--run-results", str(path), "--tier", "conformed"]) == EXIT_DEGRADED

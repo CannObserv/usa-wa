@@ -15,11 +15,11 @@ one has to earn — that following a citation lands on bytes, and that nothing
 published is unreachable from a citation.
 
 **Gated at zero** (:data:`INTEGRITY_COUNTERS`): a citation naming a resource
-``stg_raw_fetches`` does not carry, and any uncited assignment, *registered*
-role or sourced organization. **Ratcheted** against a documented baseline:
-uncited persons — see :data:`BASELINE_UNCITED_PERSONS` (zero since #525). **Counted only**:
-structural organizations, which are definitional and uncitable by construction,
-and unregistered roles, which are one build behind the registrar by design.
+``stg_raw_fetches`` does not carry, any uncited assignment, *registered* role or
+sourced organization, and any unregistered role (#661). **Ratcheted** against a
+documented baseline: uncited persons — see :data:`BASELINE_UNCITED_PERSONS` (zero since
+#525). **Counted only**: structural organizations, which are definitional and uncitable
+by construction.
 
 Exit ``0`` clean · ``1`` a gate fired or the ratchet moved.
 """
@@ -56,21 +56,26 @@ REQUIRED_TABLES = (
 )
 
 #: Counters that must be zero. Each is an integrity break, not a coverage
-#: shortfall: a dangling citation, or a published row nothing attests.
+#: shortfall: a dangling citation, a published row nothing attests, or a role
+#: published with no registry id.
 #:
-#: ``unregistered_roles`` is deliberately NOT here (CR 98). ``roles.entity_id``
-#: is null for exactly one build — the nightly runs ``dbt build → registrar →
-#: publish``, so a brand-new seat is unregistered in the build that first sees
-#: it and bound by the next, which is why ``conformed/schema.yml`` gives that
-#: column only a ``unique`` test. Gating it at zero would fail the nightly and
-#: email the operator every time a committee is created. The PERSISTENT case —
-#: a role the registrar never binds — is already caught by ``registry_coverage``,
-#: which re-reads the registry rather than the build.
+#: ``unregistered_roles`` joined them in #661. CR 98 had left it out while the
+#: nightly ran ``dbt build → registrar → publish``: a brand-new seat was then
+#: unregistered in the build that first saw it and bound by the next, so a zero
+#: gate would have emailed the operator every time a committee was created. The
+#: registrar now runs between the staging/matching build and the conformed one,
+#: so a seat is bound in the build that first sees it. A null ``entity_id`` is a
+#: seat the registrar did not bind (it failed or refused that night, or the
+#: order regressed), and this gate is the guard for that order. It stays out of
+#: ``uncited_roles``: a null has nothing to cite by. And it stays a counted probe
+#: rather than a ``not_null`` dbt test on ``roles.entity_id``: an error there would
+#: abort the night before publish, where a registrar conflict is counted, never fatal.
 INTEGRITY_COUNTERS = (
     "orphan_citations",
     "uncited_assignments",
     "uncited_roles",
     "uncited_organizations",
+    "unregistered_roles",
 )
 
 #: Persons no staging row names. **Zero since #525** (2026-10-27): the two
@@ -118,8 +123,8 @@ def audit(db_path: str) -> tuple[dict[str, int], list[str]]:
                 "(select 1 from citations c where c.entity_type = 'person' "
                 "and c.entity_id = p.entity_id)"
             ).fetchone()[0],
-            # Registered roles only: a null `entity_id` has nothing to cite BY,
-            # so it is a registration gap rather than a coverage one (CR 98).
+            # A null `entity_id` has nothing to cite BY, so it is a registration gap
+            # rather than a coverage one (CR 98): gated on its own (#661).
             "unregistered_roles": con.execute(
                 "select count(*) from roles where entity_id is null"
             ).fetchone()[0],
