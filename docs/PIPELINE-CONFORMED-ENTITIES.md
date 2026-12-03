@@ -176,7 +176,8 @@ since #663: a split counts only its roster-named entities, so a stranger on a me
 split's fold still reads one, and its `kind` row asks to re-adjudicate `IDENTITY_SPLITS`
 or `IDENTITY_WIDOW_SPLITS`, never to remove the entry. The resolver guards the roster
 side: a year split with pre-1991 rows on one side of its boundary raises, as the widow
-split always has, and fails the registrar and the conformed build before any write.
+split always has: the registrar fails before its first registry write, the conformed
+build before publish.
 
 This does not fix the cause: the namespaces still mint independently, so an
 18th duplicate can still be *minted*. The gate catches it at build time, and an
