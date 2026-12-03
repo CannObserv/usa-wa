@@ -237,7 +237,7 @@ class TestRunRoller:
         assert len(resumed.bills_asked()) == 3
         assert counters["complete"] is True
 
-    async def test_a_fast_chunk_asks_the_guard_only_at_its_edge(self, tmp_path) -> None:
+    async def test_a_fast_chunk_never_asks_the_guard_between_edges(self, tmp_path) -> None:
         store = seeded_store(tmp_path)
         asked = []
         await _backfill(
