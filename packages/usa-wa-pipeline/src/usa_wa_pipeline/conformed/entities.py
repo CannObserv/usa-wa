@@ -54,6 +54,7 @@ PERSON_COLUMNS = list(PERSON_SCHEMA)
 #: ``name_source`` when a roster key's name wins survivorship. Both sides of a roster split
 #: publish it, which is how the split stale check tells them from a stranger (#663).
 NAME_SOURCE_ROSTER = "roster"
+
 ORG_SCHEMA = {
     "entity_id": "VARCHAR",
     "name": "VARCHAR",
