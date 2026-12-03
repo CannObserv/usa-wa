@@ -68,9 +68,10 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
-from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE
+from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE, OFFICER_KINDS
 from clearinghouse_domain_legislative.terms import bienniums_in_range
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+from usa_wa_adapter_legislature.role_keys import committee_officer_span_discriminator
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.identity import (
     identity_fold,
@@ -106,7 +107,7 @@ _ROSTER_NAMESPACE = ROSTER_SOURCE
 
 @dataclass(frozen=True)
 class CitationInputs:
-    """Everything the join reads: two crosswalks, two dimensions, six staging sets."""
+    """Everything the join reads: two crosswalks, two dimensions, seven staging sets."""
 
     person_crosswalk: list[dict[str, Any]] = field(default_factory=list)
     org_crosswalk: list[dict[str, Any]] = field(default_factory=list)
@@ -118,6 +119,8 @@ class CitationInputs:
     meetings: list[dict[str, Any]] = field(default_factory=list)
     pdc: list[dict[str, Any]] = field(default_factory=list)
     roster: list[dict[str, Any]] = field(default_factory=list)
+    #: #650: ``stg_wsl_committee_officers``, the officer spans' only evidence.
+    committee_officers: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _text(value: Any) -> str | None:
@@ -299,6 +302,26 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
         if member and committee and biennium:
             membership_wires.setdefault((member, committee, biennium), set()).add(wire)
 
+    # #650: an officer span is one staged row (one title, one biennium), cited by the wires
+    # that date its published interval — the first sighting's always, the last sighting's
+    # once the span is closed (an open span publishes no valid_to_earliest). Citing every
+    # sighting would re-mint this dataset each session night a report is signed.
+    officer_wires: dict[tuple[str, str, str, str], tuple[tuple[str, str], tuple[str, str]]] = {}
+    for row in inputs.committee_officers:
+        first = _wire(row, what="committee officer")
+        last = (first[0], _text(row.get("last_resource_id")) or first[1])
+        kind, member = _text(row.get("officer_kind")), _text(row.get("member_id"))
+        biennium = _text(row.get("biennium"))
+        if not (kind and member and biennium):
+            continue  # a refused title builds no span, so nothing cites it
+        try:
+            discriminator = committee_officer_span_discriminator(
+                _text(row.get("committee_id")) or "", _text(row.get("qualifier_slug"))
+            )
+        except ValueError:
+            continue  # a malformed committee id is refused by the span build too
+        officer_wires[(member, kind, discriminator, biennium)] = (first, last)
+
     roster_wires: dict[str, set[tuple[str, str]]] = {}
     for row in inputs.roster:
         wire = _wire(row, what="roster")
@@ -330,6 +353,17 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
             # A roster identity is `<fold>:<first-session-year>`; the fold half
             # is the join. No year filter — see the module docstring.
             wires = set(roster_wires.get((member or "").rsplit(":", 1)[0], set()))
+        elif _text(assignment.get("span_kind")) in OFFICER_KINDS:
+            key = (
+                member or "",
+                _text(assignment.get("span_kind")) or "",
+                _text(assignment.get("span_discriminator")) or "",
+                _text(assignment.get("span_start_biennium")) or "",
+            )
+            if key in officer_wires:
+                first, last = officer_wires[key]
+                closed = _text(assignment.get("valid_to")) not in (None, "NaT")
+                wires = {first, last} if closed else {first}
         elif member:
             for biennium in _covered_bienniums(assignment, newest=newest_biennium):
                 if _text(assignment.get("span_kind")) == KIND_COMMITTEE:

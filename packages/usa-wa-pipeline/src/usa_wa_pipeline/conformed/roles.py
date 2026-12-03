@@ -25,12 +25,16 @@ Postgres write path this package may not import (deleted in PR F).
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from typing import Any
 
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
+    KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
+    KIND_COMMITTEE_CHAIR,
+    KIND_COMMITTEE_RANKING_MEMBER,
+    KIND_COMMITTEE_VICE_CHAIR,
     KIND_HOUSE,
     KIND_HOUSE_ELECT,
     KIND_PARTY,
@@ -41,6 +45,9 @@ from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.role_keys import (
     committee_member_role_source_id,
+    committee_officer_role_source_id,
+    committee_officer_span_discriminator,
+    parse_committee_officer_span_discriminator,
     party_role_source_id,
 )
 from usa_wa_common.seats import (
@@ -72,6 +79,18 @@ ROLE_SCHEMA = {
     "qualifier": "VARCHAR",
 }
 ROLE_COLUMNS = list(ROLE_SCHEMA)
+
+#: #650: each committee officer kind's ``role_type`` and display name. ``Ranking Member``
+#: stands for the House's ``Ranking Minority Member`` too: one title, two spellings.
+OFFICER_ROLES = {
+    KIND_COMMITTEE_CHAIR: ("committee_chair", "Chair"),
+    KIND_COMMITTEE_VICE_CHAIR: ("committee_vice_chair", "Vice Chair"),
+    KIND_COMMITTEE_RANKING_MEMBER: ("committee_ranking_member", "Ranking Member"),
+    KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER: (
+        "committee_assistant_ranking_member",
+        "Assistant Ranking Member",
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -116,6 +135,19 @@ def role_for_span(span_kind: str, span_discriminator: str) -> Role:
                 span_discriminator=span_discriminator,
                 # the committee is its own org — not a structural one
                 org_source_id=span_discriminator,
+            )
+        if span_kind in OFFICER_ROLES:
+            role_type, name = OFFICER_ROLES[span_kind]
+            committee_source_id, _ = parse_committee_officer_span_discriminator(span_discriminator)
+            return Role(
+                role_key=committee_officer_role_source_id(span_kind, span_discriminator),
+                role_type=role_type,
+                name=name,
+                span_kind=span_kind,
+                span_discriminator=span_discriminator,
+                # the committee is the org, as for its members; the qualifier the source
+                # prints is the build's to supply (`officer_qualifiers`), never invented here
+                org_source_id=committee_source_id,
             )
         if span_kind == KIND_SENATE:
             ld = int(span_discriminator)
@@ -208,10 +240,36 @@ def role_natural_keys(families: Mapping[str, Sequence[TenureSpan]]) -> list[str]
     )
 
 
+def officer_qualifiers(officers: Iterable[Mapping[str, Any]]) -> dict[str, str]:
+    """Each qualified officer role's key → its qualifier as WSL prints it (#650).
+
+    The key carries the qualifier folded (case, spacing, punctuation), so it is one role
+    however the source respells it; the published ``qualifier`` is the source's own text,
+    from the latest biennium staging holds for the role (ties: the greater text, so the
+    choice is deterministic). Read from ``stg_wsl_committee_officers``."""
+    latest: dict[str, tuple[str, str]] = {}
+    for row in officers:
+        kind, qualifier, slug = (
+            row.get("officer_kind"),
+            row.get("qualifier"),
+            row.get("qualifier_slug"),
+        )
+        if not isinstance(kind, str) or not isinstance(qualifier, str) or not isinstance(slug, str):
+            continue
+        discriminator = committee_officer_span_discriminator(str(row["committee_id"]), slug)
+        key = committee_officer_role_source_id(kind, discriminator)
+        candidate = (str(row["biennium"]), qualifier)
+        if key not in latest or candidate > latest[key]:
+            latest[key] = candidate
+    return {key: qualifier for key, (_, qualifier) in sorted(latest.items())}
+
+
 def role_rows(
     assignments: list[dict[str, Any]],
     org_by_key: dict[str, str],
     role_by_key: dict[str, str],
+    *,
+    qualifiers: Mapping[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Published assignments → the role dimension they point at, deduplicated.
 
@@ -229,6 +287,9 @@ def role_rows(
 
     ``role_key`` stays first-class beside ``entity_id``: it is what a subscriber
     matches a seat on, and mediating it away is exactly what #309 refused.
+
+    ``qualifiers`` (:func:`officer_qualifiers`, #650) gives a qualified committee officer
+    role the qualifier WSL prints, in ``qualifier`` and after its title in ``name``.
     """
     seen: dict[str, Role] = {}
     for row in assignments:
@@ -244,6 +305,9 @@ def role_rows(
         role_entity_id = role_by_key.get(f"{SOURCE}:{role.role_key}")
         if role_entity_id is None:
             counters["unregistered_roles"] += 1
+        qualifier = (qualifiers or {}).get(role.role_key)
+        if qualifier is not None:
+            role = replace(role, name=f"{role.name}, {qualifier}", qualifier=qualifier)
         rows.append(
             {
                 "entity_id": role_entity_id,

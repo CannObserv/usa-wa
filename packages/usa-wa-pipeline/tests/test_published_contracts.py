@@ -30,8 +30,10 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_HOUSE,
     KIND_PARTY,
     KIND_SENATE,
+    OFFICER_KINDS,
 )
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
+from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
 from usa_wa_pipeline.publish import PUBLISHED_DATASETS
 
 
@@ -224,14 +226,16 @@ def test_the_release_versions() -> None:
     """The 2.1.0 release (#501 Q2) moved persons and assignments and added role_periods.
     The 2027 rollover release (#598, owner Q2: a minor) moved assignments and role_periods
     on semantics alone: observed edges are statutory term days. The member-elects (#600)
-    are minors too: new kinds, role types and seat-elect periods, no field moved."""
+    are minors too: new kinds, role types and seat-elect periods, no field moved. So are
+    the committee officers (#650): four kinds, four role types, their uncapped periods."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.1.0",
-        "1.10.0",
-        "1.2.0",
+        "1.11.0",
+        "1.3.0",
     )
-    assert versions["roles"] == "1.4.0"
+    assert versions["roles"] == "1.5.0"
+    assert versions["stg_wsl_committee_officers"] == "1.0.0"
 
 
 @pytest.mark.parametrize("name", ["assignments", "role_periods", "roles"])
@@ -250,7 +254,18 @@ def test_the_member_elect_vocabularies_are_accepted() -> None:
         KIND_COMMITTEE,
         KIND_HOUSE,
         *ELECT_KINDS,
+        *OFFICER_KINDS,
     }
     assert {"state_senator_elect", "state_representative_elect"} <= set(
         _accepted_values("roles", "role_type")
     )
+
+
+def test_the_committee_officer_vocabularies_are_accepted() -> None:
+    """#650: the four officer kinds and their role types, accepted by dbt and named by the
+    roles' field doc; not datapackage enums, so no contract hash moves."""
+    assert set(OFFICER_KINDS) <= set(_accepted_values("assignments", "span_kind"))
+    role_types = {role_type for role_type, _ in OFFICER_ROLES.values()}
+    assert role_types <= set(_accepted_values("roles", "role_type"))
+    described = _dataset("roles").fields["role_type"].description
+    assert all(role_type in described for role_type in role_types)

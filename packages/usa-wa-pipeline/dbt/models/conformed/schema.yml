@@ -122,7 +122,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["party", "chamber-senate", "committee", "chamber-house", "chamber-senate-elect", "chamber-house-elect"]
+                values: ["party", "chamber-senate", "committee", "chamber-house", "chamber-senate-elect", "chamber-house-elect", "committee-chair", "committee-vice-chair", "committee-ranking-member", "committee-assistant-ranking-member"]
       - name: span_discriminator
         data_tests: [not_null]
       - name: span_start_biennium
@@ -184,7 +184,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["party_member", "committee_member", "state_senator", "state_representative", "state_senator_elect", "state_representative_elect"]
+                values: ["party_member", "committee_member", "state_senator", "state_representative", "state_senator_elect", "state_representative_elect", "committee_chair", "committee_vice_chair", "committee_ranking_member", "committee_assistant_ranking_member"]
       - name: org_source_id
         data_tests: [not_null]
   - name: seat_winners

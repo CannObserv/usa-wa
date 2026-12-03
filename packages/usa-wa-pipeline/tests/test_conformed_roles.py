@@ -17,6 +17,7 @@ import pytest
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed.roles import (
     ROLE_COLUMNS,
+    officer_qualifiers,
     role_for_span,
     role_natural_keys,
     role_rows,
@@ -202,3 +203,83 @@ def test_role_natural_keys_are_one_per_slot_under_the_role_source() -> None:
         "usa_wa_legislature:party-role:republican",
         "usa_wa_legislature:seat:senate:ld-14",
     ]
+
+
+# ---- committee officers (#650) -------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("kind", "role_type", "name"),
+    [
+        ("committee-chair", "committee_chair", "Chair"),
+        ("committee-vice-chair", "committee_vice_chair", "Vice Chair"),
+        ("committee-ranking-member", "committee_ranking_member", "Ranking Member"),
+        (
+            "committee-assistant-ranking-member",
+            "committee_assistant_ranking_member",
+            "Assistant Ranking Member",
+        ),
+    ],
+)
+def test_an_officer_span_names_its_title_on_the_committee(kind, role_type, name) -> None:
+    role = role_for_span(kind, "902")
+    assert role.role_key == f"{kind}-role:902"
+    assert (role.role_type, role.name) == (role_type, name)
+    # the committee IS the org, as for its members
+    assert role.org_source_id == "902"
+    assert role.district is None and role.qualifier is None
+
+
+def test_a_qualified_officer_role_keys_its_qualifier_and_sits_on_the_committee() -> None:
+    role = role_for_span("committee-vice-chair", "4024-operating")
+    assert role.role_key == "committee-vice-chair-role:4024:operating"
+    assert role.org_source_id == "4024"
+
+
+def test_an_officer_role_shows_the_source_s_qualifier() -> None:
+    """The key folds the qualifier; the row shows it as WSL prints it, never invented."""
+    qualifiers = officer_qualifiers(
+        [
+            {
+                "biennium": "2023-24",
+                "committee_id": "4024",
+                "officer_kind": "committee-vice-chair",
+                "qualifier": "operating",
+                "qualifier_slug": "operating",
+            },
+            {
+                "biennium": "2025-26",
+                "committee_id": "4024",
+                "officer_kind": "committee-vice-chair",
+                "qualifier": "Operating",
+                "qualifier_slug": "operating",
+            },
+            {
+                "biennium": "2025-26",
+                "committee_id": "902",
+                "officer_kind": "committee-chair",
+                "qualifier": None,
+                "qualifier_slug": None,
+            },
+            {
+                "biennium": "2025-26",
+                "committee_id": "902",
+                "officer_kind": None,
+                "qualifier": None,
+                "qualifier_slug": None,
+            },
+        ]
+    )
+    assert qualifiers == {"committee-vice-chair-role:4024:operating": "Operating"}
+    rows, _ = role_rows(
+        [{"span_kind": "committee-vice-chair", "span_discriminator": "4024-operating"}],
+        {},
+        {},
+        qualifiers=qualifiers,
+    )
+    [row] = rows
+    assert (row["role_type"], row["name"], row["qualifier"]) == (
+        "committee_vice_chair",
+        "Vice Chair, Operating",
+        "Operating",
+    )

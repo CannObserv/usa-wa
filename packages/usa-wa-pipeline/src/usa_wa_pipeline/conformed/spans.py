@@ -105,6 +105,7 @@ from usa_wa_pipeline.conformed.movers import (
     committee_agencies,
     date_mover_committees,
 )
+from usa_wa_pipeline.conformed.officers import OfficerReport, build_officer_spans
 from usa_wa_pipeline.conformed.roles import role_for_span
 from usa_wa_pipeline.conformed.span_key import span_key
 from usa_wa_pipeline.conformed.windows import apply_windows, edge_windows
@@ -177,6 +178,11 @@ class SpanInputs:
     #: Empty builds no member-elect, never a guessed window.
     first_seen: list[dict[str, Any]] = field(default_factory=list)
     elections: list[dict[str, Any]] = field(default_factory=list)
+    #: #650's committee officers (``stg_wsl_committee_officers``), and the committee roster
+    #: (``stg_wsl_committees``) they are refused against when it omits their committee.
+    #: Empty builds no officer.
+    committee_officers: list[dict[str, Any]] = field(default_factory=list)
+    committees: list[dict[str, Any]] = field(default_factory=list)
 
 
 def seatings_from_sponsors(rows: list[dict[str, Any]]) -> list[Seating]:
@@ -661,6 +667,7 @@ def without_future_bienniums(inputs: SpanInputs, *, current_biennium: str) -> Sp
         inputs,
         sponsors=[r for r in inputs.sponsors if _current_or_past(r)],
         committee_members=[r for r in inputs.committee_members if _current_or_past(r)],
+        committee_officers=[r for r in inputs.committee_officers if _current_or_past(r)],
     )
     if future:
         logger.info(
@@ -727,6 +734,7 @@ def build_families(
     window_counts: Counter | None = None,
     never_seated_stale: list[SuccessionEvent] | None = None,
     elect_counts: Counter | None = None,
+    officer_report: OfficerReport | None = None,
 ) -> dict[str, list[TenureSpan]]:
     """Both span families, keyed by source — the one sequence every caller runs.
 
@@ -754,6 +762,11 @@ def build_families(
     from the inputs BEFORE the future-biennium guard, because the listing that names a
     member-elect is the next biennium's; they are dated, so no window or membership moves
     them, and outside ``SINGLE_HOLDER_KINDS``, so the clip never reads one.
+
+    The committee officers (``conformed.officers``, #650) join the WSL family after the
+    memberships are final: each officer span is clamped to its holder's ``committee`` span on
+    the same committee, so a departure or a chamber move that ends the membership ends the
+    title. A caller that reports passes ``officer_report`` for the refusals.
 
     ``as_of`` (:func:`as_of_date`, usa-wa#617) reaches both families, each of which drops
     the events not yet due on it; those are logged here, once. The member-elects read every
@@ -822,7 +835,15 @@ def build_families(
         )
     if never_seated_stale is not None:
         never_seated_stale.extend(stale)
-    families[SOURCE] = [*families[SOURCE], *elect]
+    officers = build_officer_spans(
+        inputs.committee_officers,
+        sponsors=inputs.sponsors,
+        committees=inputs.committees,
+        memberships=families[SOURCE],
+        current_biennium=current_biennium,
+        report=officer_report,
+    )
+    families[SOURCE] = [*families[SOURCE], *elect, *officers]
     return families
 
 

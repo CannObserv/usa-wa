@@ -29,7 +29,9 @@ parity probes ran, after publish, and is counted like them.
 ``seat_overlaps_unclipped`` (#360) rides along, reported and not gated: the
 ``assignments`` model computes it on every build and a dbt model cannot report.
 So do the roster annotation windows' counts (``annotation_windows``, #501 D6a):
-``contradicted`` names an operator event its own roster clause disagrees with.
+``contradicted`` names an operator event its own roster clause disagrees with. And the
+committee officers (``committee_officers``, #650): staged, built and refused per biennium,
+the join rate, and every refusal by name.
 
 Exit ``0`` clean · ``1`` any gated counter nonzero · ``4`` degraded — the build
 holds no sponsors, no roster rows, or sponsors with no ballot rows. Each would
@@ -50,6 +52,7 @@ from clearinghouse_core.registry import KIND_ORG, KIND_PERSON, KIND_ROLE
 from clearinghouse_domain_legislative.seat_clipping import Capacity
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed.capacity import seat_capacity
+from usa_wa_pipeline.conformed.officers import OfficerReport
 from usa_wa_pipeline.conformed.roles import SOURCE as ROLE_SOURCE
 from usa_wa_pipeline.conformed.roles import role_rows, span_slots
 from usa_wa_pipeline.conformed.spans import (
@@ -155,12 +158,14 @@ def run_coverage(
 
     window_counts: Counter = Counter()
     elect_counts: Counter = Counter()
+    officer_report = OfficerReport()
     families = build_families(
         SpanInputs(**staging, events=events),
         current_biennium=current_biennium,
         as_of=as_of,
         window_counts=window_counts,
         elect_counts=elect_counts,
+        officer_report=officer_report,
     )
     counters = coverage_counters(
         families,
@@ -176,6 +181,9 @@ def run_coverage(
     # #600: WSL lists winners for weeks after the general, so an unlisted one is a count
     # here, never a gate; `ambiguous` and `no_evidence` are the never-guessed seats
     counters["member_elects"] = dict(elect_counts)
+    # #650: the committee officers' per-biennium join rate and every refusal by name —
+    # reported, never gated: a title the build can't place is a finding, not a failed night
+    counters["committee_officers"] = officer_report.counters()
     counters["integrity_failures"] = [name for name in GATED_COUNTERS if counters[name]]
     clean = not counters["integrity_failures"]
     (logger.info if clean else logger.error)(

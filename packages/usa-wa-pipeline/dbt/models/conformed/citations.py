@@ -28,6 +28,7 @@ def model(dbt, session):
             meetings=dbt.ref("stg_wsl_meetings").df().to_dict("records"),
             pdc=dbt.ref("stg_pdc_winners").df().to_dict("records"),
             roster=dbt.ref("stg_roster_members").df().to_dict("records"),
+            committee_officers=dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
         )
     )
     return typed_relation(session, rows, CITATION_SCHEMA)
