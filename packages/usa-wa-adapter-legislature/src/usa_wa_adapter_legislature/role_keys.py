@@ -1,13 +1,17 @@
 """Deterministic ``source_id`` keys for the WSL-derived Roles (#412).
 
-A party's Member Role and a committee's Member Role. Pure strings, read by the #302
-pipeline's ``roles`` model; the Postgres member normalizer minted identical keys until
-#412 PR F. They moved out of ``usa_wa_adapter_legislature.normalize.members`` because that
-module was the Postgres write path, which PR F deleted. The seat keys live in
-:mod:`usa_wa_common.seats`.
+A party's Member Role, a committee's Member Role, and a committee's officer Roles (#650).
+Pure strings, read by the #302 pipeline's ``roles`` model; the Postgres member normalizer
+minted identical keys until #412 PR F. They moved out of
+``usa_wa_adapter_legislature.normalize.members`` because that module was the Postgres write
+path, which PR F deleted. The seat keys live in :mod:`usa_wa_common.seats`.
 """
 
 from __future__ import annotations
+
+import re
+
+from clearinghouse_domain_legislative.span_kinds import OFFICER_KINDS
 
 
 def party_role_source_id(slug: str) -> str:
@@ -18,3 +22,42 @@ def party_role_source_id(slug: str) -> str:
 def committee_member_role_source_id(committee_source_id: str) -> str:
     """Deterministic ``source_id`` for a committee's ``Member`` Role (one per committee)."""
     return f"committee-member-role:{committee_source_id}"
+
+
+def qualifier_slug(qualifier: str) -> str:
+    """An officer title's qualifier (``Operating``, ``Early Learning & K-12``) → its key form.
+
+    Folds case, spacing and punctuation only (``&`` reads as ``and``), never a word: a
+    respelling keys the same role, and a different word (``Capital`` against ``Capital
+    Budget``) is a different title, so a different role (#650)."""
+    if not re.search(r"[A-Za-z0-9]", qualifier):
+        raise ValueError(f"qualifier {qualifier!r} has no letters or digits to key on")
+    return re.sub(r"[^a-z0-9]+", "-", qualifier.lower().replace("&", " and ")).strip("-")
+
+
+def committee_officer_span_discriminator(committee_source_id: str, slug: str | None) -> str:
+    """An officer span's discriminator: the committee's WSL ``Id``, then ``-<qualifier slug>``
+    when the title has one (``4024-operating``). The id is numeric, so the parse splits at
+    its first hyphen; any other id is refused rather than made ambiguous."""
+    if not committee_source_id.isdigit():
+        raise ValueError(f"committee id {committee_source_id!r} is not numeric")
+    return committee_source_id if slug is None else f"{committee_source_id}-{slug}"
+
+
+def parse_committee_officer_span_discriminator(discriminator: str) -> tuple[str, str | None]:
+    """``4024-operating`` → ``("4024", "operating")``; ``902`` → ``("902", None)``."""
+    committee_source_id, _, slug = discriminator.partition("-")
+    if not committee_source_id.isdigit():
+        raise ValueError(f"committee id {committee_source_id!r} is not numeric")
+    return committee_source_id, slug or None
+
+
+def committee_officer_role_source_id(kind: str, discriminator: str) -> str:
+    """Deterministic ``source_id`` for a committee officer Role (#650): the span kind names the
+    title, the discriminator the committee and qualifier — ``committee-chair-role:902``,
+    ``committee-vice-chair-role:4024:operating``."""
+    if kind not in OFFICER_KINDS:
+        raise ValueError(f"{kind!r} is not a committee officer kind {OFFICER_KINDS}")
+    committee_source_id, slug = parse_committee_officer_span_discriminator(discriminator)
+    key = f"{kind}-role:{committee_source_id}"
+    return key if slug is None else f"{key}:{slug}"
