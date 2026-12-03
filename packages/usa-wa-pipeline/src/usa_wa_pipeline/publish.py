@@ -542,7 +542,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "nothing recognizes stages with refusal set",
             ),
         ),
-        min_rows=0,  # set from the first full build
+        min_rows=1740,  # ~95% of the first full build's 1,835 (2026-12-03), the #472 rule
     ),
     PublishedDataset(
         "stg_wsl_meetings",
