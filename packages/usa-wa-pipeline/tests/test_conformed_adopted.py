@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+import pandas as pd
 import pytest
 
 from clearinghouse_domain_legislative.span_kinds import (
@@ -322,6 +323,8 @@ def test_a_journal_read_from_an_earlier_issue_is_named():
 def test_a_dbt_frames_nulls_read_as_absent():
     """A dbt frame hands NaN for a null VARCHAR and a Timestamp for a DATE."""
     nan = float("nan")
-    row = _staged(initials=nan, qualifier=nan, qualifier_slug=nan, refusal=nan)
+    row = _staged(
+        initials=nan, qualifier=nan, qualifier_slug=nan, refusal=nan, adopted_on=pd.Timestamp(_DAY)
+    )
     [joined], _ = _adopt([row])
     assert joined["qualifier_slug"] is None and joined["adopted_on"] == _DAY
