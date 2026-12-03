@@ -17,9 +17,12 @@ a backfill running with ``usa-wa-pipeline.service`` would double the request rat
 the first request, at every chunk edge, and once a minute between edges (a slow WSL stretches a
 chunk; #649 CR 9) the guard (:func:`pipeline_conflict`) asks systemd whether the nightly is
 running or due within ``--margin-minutes``; if so the run closes its chunk and stops ``ok`` with
-``paused`` set. It fails closed: a schedule it cannot read is a
-reason to stop. ``--no-nightly-guard`` is for a host without the units. One backfill at a time:
-a second is refused by an exclusive lock beside the store's ``latest.json``.
+``paused`` set. It fails closed: a schedule it cannot read is a reason to stop.
+``--no-nightly-guard`` is for a host without the units. One backfill at a time: a second is
+refused by an exclusive lock beside the store's ``latest.json``. The guard watches only the
+nightly (#649 CR 13): ``usa-wa-wsl-availability-probe`` (09:20Z daily until 2027-02-28) asks WSL
+three questions from its own process, an overlap accepted — pausing for it would stop the
+backfill every morning for a few seconds' calls.
 
 Outcome: ``ok`` when complete or paused, ``degraded`` when a biennium ends with a missing
 roster or a failed fetch (rerun to retry them), ``failed`` when another backfill holds the lock.
