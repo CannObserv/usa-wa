@@ -15,9 +15,11 @@ import yaml
 
 from usa_wa_adapter_legislature import parsing
 from usa_wa_adapter_legislature.parsing import (
+    parse_committee_executive_actions,
     parse_committee_meetings,
     parse_committee_members,
     parse_committees,
+    parse_legislation_reported_out_of_committee,
     parse_sponsors,
 )
 from usa_wa_adapter_legislature.transport import WSLClient
@@ -57,6 +59,19 @@ PARSE_CASES = [
         "CommitteeMeetingService",
         "committee_meeting_service_get_committee_meetings_2024-01-16.yaml",
     ),
+    (
+        parse_committee_executive_actions,
+        WSLClient._parse_committee_executive_actions_sync,
+        "CommitteeActionService",
+        "committee_action_service_get_committee_executive_actions_by_bill_2025-26_5167.yaml",
+    ),
+    (
+        parse_legislation_reported_out_of_committee,
+        WSLClient._parse_legislation_reported_out_of_committee_sync,
+        "CommitteeActionService",
+        "committee_action_service_get_legislation_reported_out_of_committee_"
+        "senate_ways_and_means_2025-03-24.yaml",
+    ),
 ]
 
 
@@ -71,7 +86,12 @@ def _stored_envelope(cassette: str) -> bytes:
 def cold_parse_clients(monkeypatch: pytest.MonkeyPatch) -> None:
     """Unload the seam's module-level clients, so the parse under test builds its binding
     from scratch — a binding an earlier test loaded must not mask a live WSDL GET."""
-    for client in (parsing._committee_client, parsing._meeting_client, parsing._sponsor_client):
+    for client in (
+        parsing._committee_client,
+        parsing._meeting_client,
+        parsing._sponsor_client,
+        parsing._action_client,
+    ):
         monkeypatch.setattr(client, "_client", None)
 
 
@@ -80,6 +100,8 @@ def test_empty_wire_parses_to_empty_list_offline() -> None:
     assert parse_committee_members(b"") == []
     assert parse_sponsors(b"") == []
     assert parse_committee_meetings(b"") == []
+    assert parse_committee_executive_actions(b"") == []
+    assert parse_legislation_reported_out_of_committee(b"") == []
 
 
 @pytest.mark.parametrize(("parse", "live_parse", "service", "cassette"), PARSE_CASES)

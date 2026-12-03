@@ -36,7 +36,8 @@ logger = get_logger(__name__)
 
 WSL_BASE_URL = "https://wslwebservices.leg.wa.gov"
 
-#: The three services' WSDLs, vendored verbatim as package data (#563): what the offline
+#: The services' WSDLs, vendored verbatim as package data (#563; ``CommitteeActionService``
+#: since #649): what the offline
 #: parse binds to, so a Phase-B parse never GETs ``?wsdl``. Each is self-contained — inline
 #: schema, no ``import``/``schemaLocation`` — so the file is the whole binding.
 WSDL_DIR = Path(__file__).parent / "wsdl"
@@ -619,6 +620,92 @@ class WSLClient:
                 f"got {self.service!r}"
             )
         return await asyncio.to_thread(self._parse_committee_meetings_sync, wire)
+
+    def _require_committee_actions(self, method: str) -> None:
+        if self.service != "CommitteeActionService":
+            raise ValueError(
+                f"{method} requires service='CommitteeActionService', got {self.service!r}"
+            )
+
+    def _fetch_committee_executive_actions_sync(self, biennium: str, bill_number: int) -> WireFetch:
+        result = self._ensure_client().service.GetCommitteeExecutiveActionsByBill(
+            biennium=biennium, billNumber=bill_number
+        )
+        serialized = serialize_object(result, dict)
+        return WireFetch(
+            records=list(serialized) if serialized is not None else [],
+            wire=self._transport.last_wire or b"",
+            content_type=self._transport.last_content_type or "text/xml",
+        )
+
+    def _fetch_legislation_reported_out_of_committee_sync(
+        self, committee_name: str, agency: str, begin: datetime, end: datetime
+    ) -> WireFetch:
+        result = self._ensure_client().service.GetLegislationReportedOutOfCommittee(
+            committeeName=committee_name, agency=agency, beginDate=begin, endDate=end
+        )
+        serialized = serialize_object(result, dict)
+        return WireFetch(
+            records=list(serialized) if serialized is not None else [],
+            wire=self._transport.last_wire or b"",
+            content_type=self._transport.last_content_type or "text/xml",
+        )
+
+    def _parse_committee_executive_actions_sync(self, wire: bytes) -> list[dict[str, Any]]:
+        return self._replay("GetCommitteeExecutiveActionsByBill", wire)
+
+    def _parse_legislation_reported_out_of_committee_sync(
+        self, wire: bytes
+    ) -> list[dict[str, Any]]:
+        return self._replay("GetLegislationReportedOutOfCommittee", wire)
+
+    async def fetch_committee_executive_actions(self, biennium: str, bill_number: int) -> WireFetch:
+        """Archival pull of one bill's committee executive actions (#649).
+
+        ``CommitteeActionService.GetCommitteeExecutiveActionsByBill(biennium, billNumber)``:
+        each ``CommitteeAction`` carries its ``HearingDate``, ``Committee`` and
+        ``CommitteeRecommendations`` → ``Signatures[]`` (``MemberId, Name, Position,
+        PositionSort``) — the dated sightings of committee officers (#643). A bill with no
+        recorded action, every bill below the 2003-04 floor included, answers an **empty**
+        result rather than a fault: ``records`` is ``[]`` and the wire is kept. Returns a
+        :class:`WireFetch`; same ``asyncio.to_thread`` dispatch as the sibling pulls."""
+        self._require_committee_actions("fetch_committee_executive_actions")
+        return await asyncio.to_thread(
+            self._fetch_committee_executive_actions_sync, biennium, bill_number
+        )
+
+    async def parse_committee_executive_actions(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an **archived** ``GetCommitteeExecutiveActionsByBill`` envelope
+        through the same binding :meth:`fetch_committee_executive_actions` uses (#649)."""
+        self._require_committee_actions("parse_committee_executive_actions")
+        return await asyncio.to_thread(self._parse_committee_executive_actions_sync, wire)
+
+    async def fetch_legislation_reported_out_of_committee(
+        self, committee_name: str, agency: str, begin: datetime, end: datetime
+    ) -> WireFetch:
+        """Archival pull of the bills one committee reported out in ``[begin, end]`` (#649).
+
+        ``GetLegislationReportedOutOfCommittee(committeeName, agency, beginDate, endDate)``
+        returns ``LegislationInfo`` rows, one per report (a bill reported twice appears
+        twice) — the bill list the executive-action pulls fan out over. WSL refuses a null
+        committee or agency, and a window that crosses its biennium edge; ``begin``/``end``
+        are naive ``datetime``s like :meth:`fetch_committee_meetings`'."""
+        self._require_committee_actions("fetch_legislation_reported_out_of_committee")
+        return await asyncio.to_thread(
+            self._fetch_legislation_reported_out_of_committee_sync,
+            committee_name,
+            agency,
+            begin,
+            end,
+        )
+
+    async def parse_legislation_reported_out_of_committee(
+        self, wire: bytes
+    ) -> list[dict[str, Any]]:
+        """Re-deserialize an **archived** ``GetLegislationReportedOutOfCommittee`` envelope
+        through the same binding the fetch uses (#649)."""
+        self._require_committee_actions("parse_legislation_reported_out_of_committee")
+        return await asyncio.to_thread(self._parse_legislation_reported_out_of_committee_sync, wire)
 
     async def parse_committees(self, wire: bytes) -> list[dict[str, Any]]:
         """Re-deserialize an **archived** ``GetCommittees`` envelope offline (sub-project 3).

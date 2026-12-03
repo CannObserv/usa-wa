@@ -6,9 +6,10 @@ when a recording broke any of them, so the next audit could commit a 1 MB PDF or
 origin's session cookie and stay green.
 
 Scope: the ceiling binds every cassette, the package test cassettes and the research
-recordings alike. One-interaction and no-credential-header bind the research recordings
-only. The seven WSL test cassettes still carry a ``Set-Cookie`` (session cookies,
-harmless) and are cleaned at their next re-record, not here.
+recordings alike. One-interaction binds the research recordings only. No-credential-header
+binds both, except the seven WSL test cassettes recorded before #643 (``LEGACY_COOKIE``):
+they still carry a ``Set-Cookie`` (session cookies, harmless) and are cleaned at their next
+re-record, not here. A test cassette added since (#649 onward) is held to the rule.
 
 Pure file parse: no network, no DB.
 """
@@ -23,6 +24,18 @@ TEST_CASSETTES = sorted(REPO.glob("packages/*/tests/cassettes/*.yaml"))
 RESEARCH_CASSETTES = sorted(REPO.glob("docs/research/cassettes/*/*.yaml"))
 #: A header whose name contains one of these carries a credential.
 CREDENTIAL_HEADER_PARTS = ("cookie", "authorization")
+#: The test cassettes recorded before #643's rule; each leaves this list at its re-record.
+LEGACY_COOKIE = frozenset(
+    {
+        "committee_meeting_service_get_committee_meetings_2024-01-16.yaml",
+        "committee_service_get_active_committees_2025-26.yaml",
+        "committee_service_get_committee_members_house_appropriations_2013-14.yaml",
+        "committee_service_get_committee_members_missing.yaml",
+        "committee_service_get_committee_members_senate_ways_and_means_2013-14.yaml",
+        "committee_service_get_committees_2023-24.yaml",
+        "sponsor_service_get_sponsors_2025-26.yaml",
+    }
+)
 
 
 def oversize(path: Path) -> bool:
@@ -85,6 +98,22 @@ def test_every_research_recording_is_one_request() -> None:
 def test_no_research_recording_keeps_a_credential_header() -> None:
     kept = {p.name: h for p in RESEARCH_CASSETTES if (h := credential_headers(p))}
     assert kept == {}
+
+
+def test_no_new_test_cassette_keeps_a_credential_header() -> None:
+    kept = {
+        p.name: h
+        for p in TEST_CASSETTES
+        if p.name not in LEGACY_COOKIE and (h := credential_headers(p))
+    }
+    assert kept == {}
+
+
+def test_the_legacy_list_names_only_cassettes_that_still_need_it() -> None:
+    """A re-recorded legacy cassette drops off the list, so the list only ever shrinks."""
+    names = {p.name: p for p in TEST_CASSETTES}
+    stale = sorted(n for n in LEGACY_COOKIE if n not in names or not credential_headers(names[n]))
+    assert stale == []
 
 
 def test_the_ceiling_check_has_teeth(tmp_path: Path) -> None:
