@@ -68,6 +68,10 @@ LOCK_NAME = ".cas-backfill.lock"
 PIPELINE_SERVICE = "usa-wa-pipeline.service"
 PIPELINE_TIMER = "usa-wa-pipeline.timer"
 
+#: The nightly is running in any of these. Not ``systemctl is-active``: a ``Type=oneshot`` unit
+#: is ``activating`` for its whole run, which ``is-active`` answers with exit 3 (#649 CR 1).
+RUNNING_STATES = frozenset({"active", "activating", "reloading", "deactivating"})
+
 #: How long before the nightly the guard stops: well over a chunk's paced calls.
 DEFAULT_MARGIN_MINUTES = 20
 
@@ -81,9 +85,14 @@ def pipeline_conflict(
     """Why the backfill must not ask WSL now, or ``None``: the nightly is running, or its timer
     elapses within ``margin``. Fails closed — a schedule it cannot read is a reason too."""
     try:
-        active = run(["systemctl", "is-active", "--quiet", PIPELINE_SERVICE], check=False)
-        if active.returncode == 0:
-            return f"{PIPELINE_SERVICE} is running"
+        state = run(
+            ["systemctl", "show", PIPELINE_SERVICE, "-P", "ActiveState"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        if state in RUNNING_STATES:
+            return f"{PIPELINE_SERVICE} is {state}"
         listed = run(
             ["systemctl", "list-timers", PIPELINE_TIMER, "--all", "--output=json"],
             capture_output=True,
@@ -92,7 +101,14 @@ def pipeline_conflict(
         )
         timers = json.loads(listed.stdout or "[]")
         next_us = next(t["next"] for t in timers if t.get("unit") == PIPELINE_TIMER)
-    except (OSError, ValueError, StopIteration, KeyError, TypeError) as exc:
+    except (
+        OSError,
+        ValueError,
+        StopIteration,
+        KeyError,
+        TypeError,
+        subprocess.CalledProcessError,
+    ) as exc:
         return f"cannot read {PIPELINE_TIMER}'s schedule ({type(exc).__name__})"
     due = datetime.fromtimestamp(next_us / 1_000_000, UTC)
     if due - now <= margin:

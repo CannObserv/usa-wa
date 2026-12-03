@@ -24,7 +24,7 @@ from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 NOW = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
 
 
-def _systemctl(*, active: bool = False, next_at: datetime | None = None, fail: bool = False):
+def _systemctl(*, state: str = "inactive", next_at: datetime | None = None, fail: bool = False):
     """A stand-in for ``subprocess.run`` answering the two ``systemctl`` questions."""
     calls: list[list[str]] = []
 
@@ -32,8 +32,8 @@ def _systemctl(*, active: bool = False, next_at: datetime | None = None, fail: b
         calls.append(argv)
         if fail:
             raise FileNotFoundError("systemctl")
-        if "is-active" in argv:
-            return subprocess.CompletedProcess(argv, 0 if active else 3, "", "")
+        if "ActiveState" in argv:
+            return subprocess.CompletedProcess(argv, 0, f"{state}\n", "")
         timers = (
             [{"next": int(next_at.timestamp() * 1_000_000), "unit": "usa-wa-pipeline.timer"}]
             if next_at
@@ -52,9 +52,12 @@ class TestPipelineConflict:
         run = _systemctl(next_at=NOW + timedelta(hours=3))
         assert pipeline_conflict(NOW, margin=self.MARGIN, run=run) is None
 
-    def test_a_running_nightly_is_a_conflict(self) -> None:
-        run = _systemctl(active=True, next_at=NOW + timedelta(hours=20))
-        assert "running" in pipeline_conflict(NOW, margin=self.MARGIN, run=run)
+    @pytest.mark.parametrize("state", ["activating", "active", "reloading", "deactivating"])
+    def test_a_running_nightly_is_a_conflict(self, state) -> None:
+        """A ``Type=oneshot`` unit is ``activating`` for its whole run, which
+        ``systemctl is-active`` answers with exit 3 (CR 1): the state is read instead."""
+        run = _systemctl(state=state, next_at=NOW + timedelta(hours=20))
+        assert state in pipeline_conflict(NOW, margin=self.MARGIN, run=run)
 
     def test_a_nightly_due_within_the_margin_is_a_conflict(self) -> None:
         run = _systemctl(next_at=NOW + timedelta(minutes=10))
