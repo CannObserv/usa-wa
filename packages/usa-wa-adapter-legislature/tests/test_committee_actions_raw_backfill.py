@@ -171,6 +171,14 @@ class TestJob:
         assert result.outcome == "failed"
         assert result.counters["refused"] == "another backfill holds the lock"
 
+    async def test_a_first_after_the_last_is_refused_not_raised(self, tmp_path) -> None:
+        # #649 CR 17: an operator's reversed range reads as a refusal, not a traceback.
+        result = await raw_backfill._backfill_job(
+            self._ctx(tmp_path, first="2025-26", last="2023-24")
+        )
+        assert result.outcome == "failed"
+        assert result.counters["refused"] == "--first 2025-26 is after --last 2023-24"
+
     async def test_outcomes(self, tmp_path, monkeypatch) -> None:
         async def fake(store, client, bienniums, *, guard, every):
             return {"complete": complete, "paused": paused, "bienniums": bienniums}

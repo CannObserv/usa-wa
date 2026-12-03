@@ -25,7 +25,8 @@ three questions from its own process, an overlap accepted — pausing for it wou
 backfill every morning for a few seconds' calls.
 
 Outcome: ``ok`` when complete or paused, ``degraded`` when a biennium ends with a missing
-roster or a failed fetch (rerun to retry them), ``failed`` when another backfill holds the lock.
+roster or a failed fetch (rerun to retry them), ``failed`` when another backfill holds the lock
+or ``--first`` is after ``--last``.
 """
 
 from __future__ import annotations
@@ -45,6 +46,7 @@ from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import RawStore, get_raw_root
 from clearinghouse_domain_legislative.terms import (
+    biennium_start_year,
     bienniums_in_range,
     parse_biennium,
     previous_biennium,
@@ -211,6 +213,9 @@ async def _backfill_job(ctx: JobContext) -> JobResult:
     store.source_dir.mkdir(parents=True, exist_ok=True)
     first = ctx.args.first
     last = ctx.args.last or default_last(datetime.now(SITE_TZ).date())
+    if biennium_start_year(first) > biennium_start_year(last):
+        # An operator's input, refused before the lock (#649 CR 17), not a traceback.
+        return JobResult.failed({"refused": f"--first {first} is after --last {last}"})
     with exclusive_lock(store.source_dir / LOCK_NAME) as held:
         if not held:
             return JobResult.failed({"refused": "another backfill holds the lock"})
