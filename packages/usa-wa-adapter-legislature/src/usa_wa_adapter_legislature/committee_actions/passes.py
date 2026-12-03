@@ -1,12 +1,12 @@
 """``CommitteeActionService`` passes (#649): reported-out lists → per-bill executive actions.
 
 **The bill list** is each rostered committee's ``GetLegislationReportedOutOfCommittee``. Measured
-on 2003-04 (2026-12-03, #649): its 37 committees' lists name every bill
-``GetCommitteeExecutiveActionsByBill`` answers with an action — the coverage figure is on the
-issue — for 40 list calls against 4,730 bills in ``GetLegislationByYear``. WSL requires a
-committee and an agency and refuses a window that crosses its biennium edge, so the lists are
-per committee, and the committees are the ``committees-roster:<biennium>`` wire the WSL harvest
-already landed, parsed offline (no request).
+2026-12-03 (#649) by asking ``GetCommitteeExecutiveActionsByBill`` about every bill
+``GetLegislationByYear`` lists: in 2003-04, 1,737 of 4,730 bills have an action and all 1,737 are
+on one of the 37 committees' lists (2,354 bills); in 2001-02, 28 of 4,654, all listed. WSL
+requires a committee and an agency and refuses a window that crosses its biennium edge, so the
+lists are per committee, and the committees are the ``committees-roster:<biennium>`` wire the WSL
+harvest already landed, parsed offline (no request).
 
 **Two passes share it.** The backfill (:func:`backfill_biennium`) reads each biennium's whole
 window and skips any resource already landed, so a rerun resumes; :class:`RunRoller` closes a
@@ -42,13 +42,15 @@ from usa_wa_common.legislative_calendar import filing_biennium_on, term_start
 
 logger = get_logger(__name__)
 
-#: The first biennium with executive actions: #643 sampled it, and #649 confirmed it over two
-#: whole bienniums — 2001-02 answers no action for any bill, 2003-04 answers them.
+#: The first biennium whose executive actions carry officer titles, confirmed over two whole
+#: bienniums (#649, 2026-12-03): 2003-04's 2,203 actions carry 18,953 signers, 7,073 titled,
+#: Jan 2003 → Mar 2004; 2001-02's 36 actions (28 bills, 2001 only) carry 12 signers, none titled.
 CAS_FLOOR = "2003-04"
 
 #: The nightly window's trailing days before today (#649). Today alone would lose a night's
-#: actions to one missed run; three days cover a missed night or two at three times the per-bill
-#: calls of a one-day window (measured on a replayed 2025 session week, on the issue).
+#: actions to one missed run; three cover a missed night or two. Its cost, replayed over
+#: 2025-02-17 → 02-21 (#649, 2026-12-03): 132 → 320 calls a night, 66 → 160 s added, peaking on
+#: the policy cutoff; the re-asks (225 of that night's 286 bills, unchanged) are the price.
 WINDOW_DAYS = 3
 
 #: Records per manifest in the backfill: about two minutes of paced calls.
