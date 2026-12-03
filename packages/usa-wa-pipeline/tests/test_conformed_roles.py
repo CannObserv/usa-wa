@@ -334,3 +334,32 @@ def test_the_printed_title_does_not_depend_on_row_order() -> None:
         for position in ("Vice Chair, Operating", "Vice-Chair, Operating")
     ]
     assert officer_qualifiers(rows) == officer_qualifiers(rows[::-1])
+
+
+def test_an_acting_holder_never_names_the_slot() -> None:
+    """CR 8: ``acting`` is how a holder holds the title, not what the slot is called."""
+    base = {
+        "committee_id": "4024",
+        "officer_kind": "committee-vice-chair",
+        "qualifier": "Operating",
+        "qualifier_slug": "operating",
+    }
+    principal = {
+        **base,
+        "biennium": "2023-24",
+        "position": "Vice Chair, Operating",
+        "membership_type": "principal",
+    }
+    acting = {
+        **base,
+        "biennium": "2025-26",
+        "position": "Acting Vice Chair, Operating",
+        "membership_type": "acting",
+    }
+    assert officer_qualifiers([principal, acting]) == {
+        "committee-vice-chair-role:4024:operating": ("Operating", "Vice Chair, Operating")
+    }
+    # with only an acting holder, the slot is named from its title and qualifier
+    assert officer_qualifiers([acting]) == {
+        "committee-vice-chair-role:4024:operating": ("Operating", None)
+    }

@@ -30,6 +30,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
 
+from clearinghouse_domain_legislative.membership_types import MEMBERSHIP_ACTING
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
@@ -241,9 +242,9 @@ def role_natural_keys(families: Mapping[str, Sequence[TenureSpan]]) -> list[str]
     )
 
 
-def _order(candidate: tuple[str, str, str | None]) -> tuple[str, str, str]:
-    biennium, qualifier, title = candidate
-    return biennium, qualifier, title or ""
+def _order(candidate: tuple[bool, str, str, str | None]) -> tuple[bool, str, str, str]:
+    principal, biennium, qualifier, title = candidate
+    return principal, biennium, qualifier, title or ""
 
 
 def officer_qualifiers(
@@ -256,8 +257,11 @@ def officer_qualifiers(
     the role's ``name`` the title it printed around it (``Co-Chair``, ``2nd Vice Chair``,
     ``Vice Chair, Operating``), spacing collapsed — ``None`` where staging has no ``position``.
     Both come from the latest biennium staging holds for the role (ties: the greater text, so
-    the choice is deterministic). Read from ``stg_wsl_committee_officers``."""
-    latest: dict[str, tuple[str, str, str | None]] = {}
+    the choice is deterministic), a principal's printing before an acting one's: ``acting`` is
+    how a holder holds the title, not what the slot is called (CR 8), so an acting holder's
+    printing never names it, and a role only acting holders signed is named from its title
+    and qualifier. Read from ``stg_wsl_committee_officers``."""
+    latest: dict[str, tuple[bool, str, str, str | None]] = {}
     for row in officers:
         kind, qualifier, slug = (
             row.get("officer_kind"),
@@ -268,13 +272,14 @@ def officer_qualifiers(
             continue
         discriminator = committee_officer_span_discriminator(str(row["committee_id"]), slug)
         key = committee_officer_role_source_id(kind, discriminator)
+        principal = row.get("membership_type") != MEMBERSHIP_ACTING
         position = row.get("position")
-        title = " ".join(position.split()) if isinstance(position, str) else None
-        candidate = (str(row["biennium"]), qualifier, title)
+        title = " ".join(position.split()) if principal and isinstance(position, str) else None
+        candidate = (principal, str(row["biennium"]), qualifier, title)
         # ordered on all three, so the frame's row order can never pick between spellings
         if key not in latest or _order(candidate) > _order(latest[key]):
             latest[key] = candidate
-    return {key: (qualifier, title) for key, (_, qualifier, title) in sorted(latest.items())}
+    return {key: (qualifier, title) for key, (_, _, qualifier, title) in sorted(latest.items())}
 
 
 def role_rows(
