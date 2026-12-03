@@ -444,8 +444,14 @@ def resolve_identities(
     evidence for their fold group and are never carried in an identity.
 
     Raises ``ValueError`` for a widow split whose rows no longer hold the adjudicated
-    shape (:func:`_widow_shape_holds`), and for any split whose two sides share a first
-    year — both would mint as one ``<fold>:<year>`` key.
+    shape (:func:`_widow_shape_holds`), for a year split whose pre-``floor`` rows fall on
+    only one side of its boundary (#663: the same both-sides rule), and for any split whose
+    two sides share a first year — both would mint as one ``<fold>:<year>`` key. A listed
+    fold with no pre-``floor`` rows at all raises nothing: ``records`` may be any slice.
+
+    The raise reaches two nightly stages, both before anything is written: the registrar
+    rebuilds the span families before its first registry write (#655), and the conformed
+    ``dbt build`` aborts before publish (``conformed/spans.py``).
     """
     groups: dict[str, list[RosterRecord]] = defaultdict(list)
     for record in records:
@@ -490,6 +496,17 @@ def resolve_identities(
                     f"{sorted(r.year for r in sides[False])} and her 'Mrs.' rows "
                     f"{sorted(r.year for r in sides[True])} — the edition no longer prints "
                     "the adjudicated shape; re-adjudicate IDENTITY_WIDOW_SPLITS"
+                )
+            if not (sides[False] and sides[True]):
+                # #663: the widow guard's both-sides rule, for a year split. One side left
+                # would mint ONE person here while `split_folds()` still tells the collision
+                # gate, the roster↔WSL join and the citer that the fold holds two.
+                present = "at or after" if sides[True] else "before"
+                years = sorted(r.year for part in sides.values() for r in part)
+                raise ValueError(
+                    f"year split {fold!r} finds pre-floor rows only {present} its "
+                    f"{splits[fold]} boundary {years} — the edition prints one person where "
+                    "the table adjudicates two; re-adjudicate IDENTITY_SPLITS"
                 )
             firsts = [min(r.year for r in part) for part in sides.values() if part]
             if len(firsts) != len(set(firsts)):
