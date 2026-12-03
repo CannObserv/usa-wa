@@ -229,9 +229,9 @@ async def _land_lists(
 
 
 async def _land_actions(
+    store: RawStore,
     run: Callable[[], RawRun],
     tick: Callable[[], None],
-    store: RawStore,
     client: Any,
     biennium: str,
     bills: set[int],
@@ -295,7 +295,7 @@ async def backfill_biennium(
         )
         counters["bills"] = len(bills)
         await _land_actions(
-            lambda: roller.run, roller.tick, store, client, biennium, bills, counters, landed=landed
+            store, lambda: roller.run, roller.tick, client, biennium, bills, counters, landed=landed
         )
     except Paused as paused:
         paused.counters = counters
@@ -341,7 +341,7 @@ async def harvest_window(
             )
             counters["bills"] = len(bills)
             await _land_actions(
-                lambda: run, lambda: None, store, client, biennium, bills, counters, landed=None
+                store, lambda: run, lambda: None, client, biennium, bills, counters, landed=None
             )
         finally:
             run.close()
