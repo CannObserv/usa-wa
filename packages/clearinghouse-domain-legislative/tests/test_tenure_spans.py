@@ -11,6 +11,8 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date, timedelta
 
+import pytest
+
 from clearinghouse_domain_legislative.tenure_spans import (
     Observation,
     TenureSpan,
@@ -242,3 +244,88 @@ def test_the_default_calendar_is_the_calendar_year():
     (span,) = _spans(_obs("100", "chamber-senate", "5", "2021-22"))
     assert span.terms is CALENDAR_YEAR
     assert (span.valid_from, span.valid_to) == (date(2021, 1, 1), date(2022, 12, 31))
+
+
+# ---- sightings (usa-wa#650) ---------------------------------------------------------
+# A dated sighting inside a span — a committee report its holder signed — narrows the
+# interval without moving an edge: the true start is no later than the first sighting,
+# the true end no earlier than the last.
+
+
+def _officer(**kw):
+    base = dict(
+        member_id="100",
+        kind="committee-chair",
+        discriminator="902",
+        start_biennium="2003-04",
+        end_biennium="2003-04",
+        valid_from=date(2003, 1, 1),
+        valid_to=date(2004, 12, 31),
+        is_active=False,
+    )
+    return TenureSpan(**{**base, **kw})
+
+
+def test_a_first_sighting_bounds_an_observed_start_from_above():
+    span = _officer(first_sighted=date(2003, 1, 17))
+    assert span.start_basis == "observed"
+    assert span.valid_from == date(2003, 1, 1)
+    assert span.valid_from_latest == date(2003, 1, 17)
+
+
+def test_a_last_sighting_bounds_an_observed_end_from_below():
+    span = _officer(last_sighted=date(2004, 3, 2))
+    assert span.end_basis == "observed"
+    assert span.valid_to_earliest == date(2004, 3, 2)
+
+
+def test_a_sighting_never_widens_the_interval():
+    """The biennium rule already bounds a start in its first biennium; a sighting later
+    than that bound tells us nothing narrower, so the rule's bound stands."""
+    late = _officer(
+        end_biennium="2005-06", valid_to=date(2006, 12, 31), first_sighted=date(2005, 3, 1)
+    )
+    assert late.valid_from_latest == date(2004, 12, 31)
+    early = _officer(
+        end_biennium="2005-06", valid_to=date(2006, 12, 31), last_sighted=date(2003, 6, 1)
+    )
+    assert early.valid_to_earliest == date(2005, 1, 1)
+
+
+def test_a_sighting_narrows_a_derived_edge_too():
+    span = _officer(
+        valid_from=date(2003, 5, 1),
+        start_basis="derived",
+        valid_to=date(2004, 2, 1),
+        end_basis="derived",
+        first_sighted=date(2003, 5, 9),
+        last_sighted=date(2004, 1, 20),
+    )
+    assert span.valid_from_latest == date(2003, 5, 9)
+    assert span.valid_to_earliest == date(2004, 1, 20)
+
+
+def test_an_open_span_keeps_its_first_sighting_and_reports_no_end():
+    span = _officer(valid_to=None, is_active=True, first_sighted=date(2003, 2, 1))
+    assert span.valid_from_latest == date(2003, 2, 1)
+    assert span.valid_to_earliest is None
+
+
+def test_a_sighting_outside_the_span_is_refused():
+    with pytest.raises(ValueError, match="sighting"):
+        _officer(first_sighted=date(2002, 12, 31))
+    with pytest.raises(ValueError, match="sighting"):
+        _officer(last_sighted=date(2005, 1, 1))
+    with pytest.raises(ValueError, match="sighting"):
+        _officer(first_sighted=date(2004, 6, 1), last_sighted=date(2004, 5, 1))
+
+
+def test_an_edge_moved_past_a_sighting_is_refused():
+    """A writer that moves an edge past a sighting must restate it, or the write fails."""
+    span = _officer(first_sighted=date(2003, 1, 17))
+    with pytest.raises(ValueError, match="sighting"):
+        replace(span, valid_from=date(2003, 2, 1), start_basis="derived")
+
+
+def test_sightings_leave_the_identity_alone():
+    assert _officer(first_sighted=date(2003, 1, 17)).source_id == _officer().source_id

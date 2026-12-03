@@ -67,3 +67,27 @@ def test_the_elect_kinds_are_neither_single_holder_nor_seat_kinds():
     assert (KIND_SENATE_ELECT, KIND_HOUSE_ELECT) == ("chamber-senate-elect", "chamber-house-elect")
     assert not set(ELECT_KINDS) & set(SINGLE_HOLDER_KINDS)
     assert not set(ELECT_KINDS) & set(SEAT_KINDS)
+
+
+def test_the_officer_kinds_are_neither_single_holder_nor_seat_kinds():
+    """#650: a committee officer is observed, not seated — two holders of one title overlap
+    across a mid-session change, so the clip must never read them, and no operator
+    seated/vacated names an officer title as a seat."""
+    from clearinghouse_domain_legislative.span_kinds import (
+        KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
+        KIND_COMMITTEE_CHAIR,
+        KIND_COMMITTEE_RANKING_MEMBER,
+        KIND_COMMITTEE_VICE_CHAIR,
+        OFFICER_KINDS,
+        SINGLE_HOLDER_KINDS,
+    )
+
+    assert OFFICER_KINDS == (
+        KIND_COMMITTEE_CHAIR,
+        KIND_COMMITTEE_VICE_CHAIR,
+        KIND_COMMITTEE_RANKING_MEMBER,
+        KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
+    )
+    assert not set(OFFICER_KINDS) & set(SINGLE_HOLDER_KINDS)
+    assert not set(OFFICER_KINDS) & set(SEAT_KINDS)
+    assert KIND_COMMITTEE not in OFFICER_KINDS

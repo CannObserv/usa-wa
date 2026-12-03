@@ -51,3 +51,22 @@ SEAT_KINDS = (KIND_SENATE, KIND_HOUSE, KIND_COMMITTEE)
 KIND_SENATE_ELECT = "chamber-senate-elect"
 KIND_HOUSE_ELECT = "chamber-house-elect"
 ELECT_KINDS = (KIND_SENATE_ELECT, KIND_HOUSE_ELECT)
+
+#: Committee officer spans (usa-wa#650): a member holding a committee title — chair, vice
+#: chair, ranking (minority) member, assistant ranking member — on the committee org, one span
+#: per biennium, never merged across bienniums (officers are re-adopted each term). OBSERVED,
+#: not seated: two holders of one title overlap across a mid-session change, so neither
+#: ``SINGLE_HOLDER_KINDS`` (the clip would read the pair as a succession) nor ``SEAT_KINDS``
+#: (no operator ``seated``/``vacated`` names an officer title). The discriminator is the
+#: committee's WSL ``Id``, with the title's folded qualifier after a hyphen where it has one
+#: (``4024-operating``): a qualified title is its own role.
+KIND_COMMITTEE_CHAIR = "committee-chair"
+KIND_COMMITTEE_VICE_CHAIR = "committee-vice-chair"
+KIND_COMMITTEE_RANKING_MEMBER = "committee-ranking-member"
+KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER = "committee-assistant-ranking-member"
+OFFICER_KINDS = (
+    KIND_COMMITTEE_CHAIR,
+    KIND_COMMITTEE_VICE_CHAIR,
+    KIND_COMMITTEE_RANKING_MEMBER,
+    KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
+)
