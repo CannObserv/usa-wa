@@ -24,7 +24,8 @@ qualified title keys as CAS keys it.
 **A row that dates nothing is staged with its refusal, never dropped:**
 
 - ``title_unrecognized`` / ``not_an_officer`` — the title, as for a CAS signer;
-- ``size_mismatch`` / ``entry_unreadable`` — a block the parser refused, one row for it;
+- ``size_mismatch`` / ``entry_unreadable`` / ``line_unplaced`` — a block the parser
+  refused, one row for it;
 - ``chamber_unread`` / ``day_unread`` — the document states neither readably;
 - ``date_conflict`` — the list prints a date for itself other than the Journal's day, so it
   is not that day's adoption;
@@ -51,6 +52,7 @@ from usa_wa_adapter_legislature.committee_actions.officers import (
 )
 from usa_wa_adapter_legislature.leg_documents.journal_officers import (
     PROBLEM_ENTRY_UNREADABLE,
+    PROBLEM_LINE_UNPLACED,
     PROBLEM_SIZE_MISMATCH,
     AdoptedCommittee,
     AdoptedEntry,
@@ -115,6 +117,7 @@ REFUSALS = (
     REFUSAL_NOT_AN_OFFICER,
     PROBLEM_SIZE_MISMATCH,
     PROBLEM_ENTRY_UNREADABLE,
+    PROBLEM_LINE_UNPLACED,
     REFUSAL_CHAMBER_UNREAD,
     REFUSAL_DAY_UNREAD,
     REFUSAL_DATE_CONFLICT,

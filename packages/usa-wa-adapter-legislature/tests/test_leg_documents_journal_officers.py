@@ -6,6 +6,7 @@ from datetime import UTC, date, datetime
 
 from usa_wa_adapter_legislature.leg_documents.journal_officers import (
     PROBLEM_ENTRY_UNREADABLE,
+    PROBLEM_LINE_UNPLACED,
     PROBLEM_SIZE_MISMATCH,
     AdoptedEntry,
     column_lines,
@@ -315,3 +316,64 @@ def test_a_document_nothing_can_open_reads_as_none_never_a_raise():
 def test_a_readable_document_with_no_list_reads_empty():
     adopted = read_journal_list(_pdf("/Producer (nobody)"))
     assert adopted is not None and adopted.committees == ()
+
+
+def test_the_list_is_one_run_of_blocks_and_a_later_head_shape_is_none_of_it():
+    """A line shaped like a block after the list (a bill, a vote) is not a committee, and
+    the legend is still the one under the list (#675 CR 5)."""
+    lines = (*_SENATE_LIST, "Senate Bill No. 5001 (1) -- by Senator Liias")
+    adopted = read_adopted_list(_senate(lines))
+    assert [c.name for c in adopted.committees] == [
+        "Early Learning & K-12 Education",
+        "Rules",
+        "Transportation",
+    ]
+    assert adopted.committees[2].entries[2].position == "Asst. Ranking Member"
+
+
+def test_a_head_shape_after_prose_past_the_list_is_none_of_it():
+    lines = (
+        "Housing (2) -- Bateman, Chair; *Gildon",
+        "* Ranking Member",
+        "The Senate advanced to the fourth order of business.",
+        "On motion, the Senate adjourned.",
+        "Roll Call (2) -- Yeas; Nays",
+    )
+    (committee,) = read_adopted_list(_senate(lines)).committees
+    assert committee.name == "Housing"
+
+
+def test_a_line_in_no_block_refuses_both_blocks_beside_it():
+    """A wrapped committee name, or a wrapped last title: which block owns the line is never
+    guessed, so neither publishes, and the list reads on past it (#675 CR 6)."""
+    lines = (
+        "Rules (2) -- Heck, Chair; *Braun",
+        "Housing (2) -- Bateman, Chair; Cole, Vice Chair, Capital",
+        "Budget",
+        "Infrastructure (2) -- Liias, Chair; King",
+        "Transportation (2) -- King, Chair; *Hawkins",
+        "* Ranking Member",
+    )
+    adopted = read_adopted_list(_senate(lines))
+    assert [(c.name, c.problem) for c in adopted.committees] == [
+        ("Rules", None),
+        ("Housing", PROBLEM_LINE_UNPLACED),
+        ("Infrastructure", PROBLEM_LINE_UNPLACED),
+        ("Transportation", None),
+    ]
+    assert adopted.committees[3].entries[1].position == "Ranking Member"
+
+
+def test_a_line_between_the_last_block_and_the_legend_refuses_the_block():
+    lines = (
+        "Rules (2) -- Heck, Chair; *Braun",
+        "Housing (2) -- Bateman, Chair; Cole, Vice Chair, Capital",
+        "Budget",
+        "* Ranking Member",
+    )
+    adopted = read_adopted_list(_senate(lines))
+    assert [(c.name, c.problem) for c in adopted.committees] == [
+        ("Rules", None),
+        ("Housing", PROBLEM_LINE_UNPLACED),
+    ]
+    assert adopted.committees[0].entries[1].position == "Ranking Member"

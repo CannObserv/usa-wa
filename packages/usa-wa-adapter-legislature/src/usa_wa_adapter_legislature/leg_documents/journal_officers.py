@@ -11,7 +11,9 @@ the list (House under an announcement, Senate under a motion), one block a commi
 
 - a **block** opens at ``<name> (<size>) --`` and holds ``;``-separated entries. The printed
   size is the block's own checksum: a block that misses it, or holds an entry that is no name,
-  is refused whole (:data:`PROBLEM_SIZE_MISMATCH`, :data:`PROBLEM_ENTRY_UNREADABLE`);
+  is refused whole (:data:`PROBLEM_SIZE_MISMATCH`, :data:`PROBLEM_ENTRY_UNREADABLE`). The
+  **list** is one run of blocks, its legend directly under it; a line inside it that belongs
+  to no block refuses both blocks beside it (:data:`PROBLEM_LINE_UNPLACED`);
 - an **entry** is a surname, the initials the chamber prints to tell two members apart
   (``Wilson, C.``; ``Hunt, V``), and a title: inline after the name, or the **legend's** for a
   starred entry. A star the legend does not explain keeps its stars as its title, for the
@@ -49,6 +51,9 @@ from usa_wa_adapter_legislature.roster_pdf.normalize import PageWords, Word
 PROBLEM_SIZE_MISMATCH = "size_mismatch"
 #: An entry is no name (a digit, a star beside an inline title): the block is not a list.
 PROBLEM_ENTRY_UNREADABLE = "entry_unreadable"
+#: A line inside the list belongs to no block: a wrapped committee name, or the tail of the
+#: block before. Which, is never guessed: both blocks beside it are refused.
+PROBLEM_LINE_UNPLACED = "line_unplaced"
 
 #: What a document that is no readable PDF raises. pdfplumber wraps every pdfminer error, on
 #: opening the file, iterating its pages and laying one out, in ``PdfminerException``. Read
@@ -233,42 +238,79 @@ def _entry(raw: str, legend: dict[int, str]) -> AdoptedEntry | None:
     )
 
 
-def _committee(name: str, size: int, text: str, legend: dict[int, str]) -> AdoptedCommittee:
-    raw = _entries(text)
-    if len(raw) != size:
-        return AdoptedCommittee(name, size, (), PROBLEM_SIZE_MISMATCH)
+@dataclass
+class _Block:
+    """One block as read: its head's name and size, its text, and why it is refused."""
+
+    name: str
+    size: int
+    text: str
+    problem: str | None = None
+
+
+def _committee(block: _Block, legend: dict[int, str]) -> AdoptedCommittee:
+    if block.problem is not None:
+        return AdoptedCommittee(block.name, block.size, (), block.problem)
+    raw = _entries(block.text)
+    if len(raw) != block.size:
+        return AdoptedCommittee(block.name, block.size, (), PROBLEM_SIZE_MISMATCH)
     entries = [_entry(part, legend) for part in raw]
     if any(entry is None for entry in entries):
-        return AdoptedCommittee(name, size, (), PROBLEM_ENTRY_UNREADABLE)
-    return AdoptedCommittee(name, size, tuple(e for e in entries if e is not None))
+        return AdoptedCommittee(block.name, block.size, (), PROBLEM_ENTRY_UNREADABLE)
+    return AdoptedCommittee(block.name, block.size, tuple(e for e in entries if e is not None))
 
 
-def _blocks(lines: Sequence[str]) -> tuple[list[tuple[str, int, str]], int | None, int]:
-    """``(blocks, first head's line, the line after the last block)``. A block runs from its
-    head to its printed size, and never past the next head or a legend line."""
-    blocks: list[tuple[str, int, str]] = []
-    first: int | None = None
-    index = end = 0
-    while index < len(lines):
-        head = _BLOCK_HEAD.match(lines[index])
-        if head is None:
-            index += 1
-            continue
-        first = index if first is None else first
-        size, text = int(head["size"]), head["rest"]
+def _block_at(lines: Sequence[str], index: int) -> tuple[_Block, int] | None:
+    """The block whose head is ``lines[index]`` and the line after it, or ``None``. A block
+    runs from its head to its printed size, and never past the next head or a legend line."""
+    head = _BLOCK_HEAD.match(lines[index])
+    if head is None:
+        return None
+    size, text = int(head["size"]), head["rest"]
+    index += 1
+    while (
+        index < len(lines)
+        and not _complete(text, size)
+        and len(_entries(text)) <= size
+        and not _BLOCK_HEAD.match(lines[index])
+        and not _LEGEND.match(lines[index])
+    ):
+        text = f"{text} {lines[index]}".strip()
         index += 1
-        while (
-            index < len(lines)
-            and not _complete(text, size)
-            and len(_entries(text)) <= size
-            and not _BLOCK_HEAD.match(lines[index])
-            and not _LEGEND.match(lines[index])
-        ):
-            text = f"{text} {lines[index]}".strip()
-            index += 1
-        blocks.append((head["name"], size, text))
-        end = index
-    return blocks, first, end
+    return _Block(head["name"], size, text), index
+
+
+def _blocks(lines: Sequence[str]) -> tuple[list[_Block], int | None, int]:
+    """``(blocks, first head's line, the line after the list)``.
+
+    **The list is one run of blocks** from the first head (#675 CR 5): it ends at a legend
+    line, or at a line in no block that no head or legend follows. A block-shaped line past
+    it (a bill, a roll call) is none of it. A line in no block *inside* the run, one a head or
+    the legend follows, is a wrapped name or the tail of the block before: both blocks beside
+    it are refused, :data:`PROBLEM_LINE_UNPLACED`, and the list reads on (CR 6)."""
+    first = next((i for i, line in enumerate(lines) if _BLOCK_HEAD.match(line)), None)
+    if first is None:
+        return [], None, 0
+    blocks: list[_Block] = []
+    unplaced = False
+    index = first
+    while index < len(lines):
+        found = _block_at(lines, index)
+        if found is not None:
+            block, index = found
+            block.problem = PROBLEM_LINE_UNPLACED if unplaced else None
+            blocks.append(block)
+            unplaced = False
+            continue
+        if _LEGEND.match(lines[index]):
+            break
+        after = lines[index + 1] if index + 1 < len(lines) else ""
+        if not (_BLOCK_HEAD.match(after) or _LEGEND.match(after)):
+            break
+        blocks[-1].problem = PROBLEM_LINE_UNPLACED
+        unplaced = bool(_BLOCK_HEAD.match(after))
+        index += 1
+    return blocks, first, index
 
 
 def _legend(lines: Sequence[str], start: int) -> dict[int, str]:
@@ -293,7 +335,7 @@ def read_adopted_list(pages: Sequence[PageWords]) -> AdoptedList:
         chamber=_chamber(pages),
         day=_day(pages),
         list_as_of=_numeric_date(preamble),
-        committees=tuple(_committee(name, size, text, legend) for name, size, text in blocks),
+        committees=tuple(_committee(block, legend) for block in blocks),
     )
 
 

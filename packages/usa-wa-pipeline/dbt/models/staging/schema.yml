@@ -84,7 +84,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ["title_unrecognized", "not_an_officer", "size_mismatch", "entry_unreadable", "chamber_unread", "day_unread", "date_conflict", "listed_twice", "list_unread"]
+                values: ["title_unrecognized", "not_an_officer", "size_mismatch", "entry_unreadable", "line_unplaced", "chamber_unread", "day_unread", "date_conflict", "listed_twice", "list_unread"]
       - name: membership_type
         data_tests:
           - accepted_values:
