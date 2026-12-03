@@ -143,6 +143,23 @@ under his old senator record — which published a 1999–2012 "Member" span for
 non-legislator. A biennium with no sponsor rows is not judged. Spans only, like
 #135's guard; modelling the office itself is #479.
 
+**Committee officers are observed, one biennium at a time** (#650, `conformed/officers.py`).
+`stg_wsl_committee_officers` folds every `CommitteeActionService` signature under a title into
+one row per (biennium, committee, member, title); each builds one span in the WSL family, after
+the memberships are final, joined by `MemberId` and committee `Id` (never a name). The edges are
+the term's (`observed`), clamped to the holder's `committee` span on the same committee
+(`derived` where it starts or ends inside the term), so a departure or a chamber move that ends
+the membership ends the title; the first and last sighting narrow the interval
+(`TenureSpan.first_sighted`/`last_sighted`) and never move an edge. Never merged across
+bienniums, never stitched across a gap. Every row that builds nothing is refused and named:
+`title_unrecognized` (staged with its refusal), `member_not_listed` (no sponsor row that
+biennium, #469's rule), `committee_not_listed` (no committee-roster row that biennium; its org
+would be unregistered), `not_a_member`, `sighting_outside_tenure`. `registry_coverage` reports
+them under `committee_officers` with each biennium's join rate — counted, never gated. Outside
+`SINGLE_HOLDER_KINDS`, so the clip never reads an officer; `role_periods` gives each officer
+role one open period with no stated limit; `assignments_boundary_intervals` holds an officer's
+interval inside the D6 rule (`sighted`) rather than to it.
+
 **Roles and seats are structural, not registered** (`conformed/roles.py`). A
 Role is a named slot in an Organization; an Assignment binds one in time
 (ONTOLOGY.md § 2). The span already carries the slot's identity as
@@ -299,7 +316,10 @@ Per kind: a person is cited by every staging row carrying one of its natural
 keys (merge tombstones followed — a citation into a retired entity is a dangling
 one); an organization by the committee-roster, membership and meeting wires
 naming it; an assignment **once per biennium it covers**, the rule the Postgres
-emitter applied, moved from emit time to build time; a
+emitter applied, moved from emit time to build time — except a committee officer (#650), cited
+by the wires that date its published interval: the first sighting's always, the last sighting's
+once the span has closed, so an open span's citations hold still through a session instead of
+re-minting this dataset each night a report is signed; a
 role by the union of its assignments' citations, since `role_for_span` is a pure
 function of the seat and there is no staging row to cite.
 

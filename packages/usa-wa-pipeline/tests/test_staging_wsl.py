@@ -332,3 +332,19 @@ def test_officer_rows_read_only_exec_action_wires(tmp_path) -> None:
     seen = []
     wsl.committee_officer_rows(store, parse=lambda wire: seen.append(wire) or [])
     assert seen == [b""]
+
+
+def test_wsl_s_null_hearing_date_is_no_date(tmp_path) -> None:
+    """WSL renders a missing ``HearingDate`` as 0001-01-01 (Senate Ways & Means, 2009-10):
+    no evidence of when, so it narrows nothing — never a sighting in year 1."""
+    rows = _officer_rows(
+        tmp_path,
+        {
+            f"{BIENNIUM}:1": [_action(456, datetime(1, 1, 1), (337, "Prentice", "Chair"))],
+            f"{BIENNIUM}:2": [_action(456, datetime(2025, 2, 3), (337, "Prentice", "Chair"))],
+        },
+    )
+    [row] = rows
+    assert row["signatures"] == 2
+    assert row["first_sighted"].isoformat() == "2025-02-03"
+    assert row["resource_id"] == f"committee-exec-actions:{BIENNIUM}:2"

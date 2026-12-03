@@ -129,6 +129,7 @@ live, MODULES-LEGISLATURE.md § Vendored WSDLs):
 | `stg_wsl_sponsors` | (biennium, member_id, agency) | a chamber move lists both agencies |
 | `stg_wsl_first_seen` | (biennium, member_id) | #600; the EARLIEST archived ok `sponsors:*` wire listing each member, across every run manifest (staging is otherwise newest-wire only): a member-elect's first evidence. When the archive first held it, not when WSL published it — evidence only for a biennium captured ahead of its term (2027-28 on, #599); before that it is the archive's start |
 | `stg_wsl_committee_members` | (biennium, committee_id, member_id, long_name) | chamber movers list twice; committee key rides the resource id (#82) |
+| `stg_wsl_committee_officers` | (biennium, committee_id, member_id, officer_kind, qualifier_slug) | #650; every `committee-exec-actions:*` officer signature, one row per officer-biennium: first/last sighting, signature count, the first sighting's wire (`resource_id`) and the last's (`last_resource_id`). An unreadable title stages with `refusal` set. Floor 2003-04 |
 | `stg_wsl_meetings` | none (raw refs) | all agencies kept; Joint/`Other` filter is downstream policy |
 | `stg_roster_members` | (year, chamber, district, order, name) | order is seat-lineage order (#229): a successor inherits it |
 | `stg_pdc_winners` | (chamber, election_year, filer_id) | #307; `person_id` is the `wa_pdc` link value |

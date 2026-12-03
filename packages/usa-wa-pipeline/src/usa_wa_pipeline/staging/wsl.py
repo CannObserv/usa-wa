@@ -294,15 +294,23 @@ class _Sighting:
     committee: dict[str, Any]
 
 
+#: WSL renders a missing ``DateTime`` as ``0001-01-01`` (#650: Senate Ways & Means, 2009-10);
+#: any day before this is that null, not a date.
+_HEARING_FLOOR = date(1900, 1, 1)
+
+
 def _hearing_day(value: Any) -> date | None:
-    """A ``HearingDate`` as a day: zeep hands a ``datetime``, a fixture may hand text."""
+    """A ``HearingDate`` as a day: zeep hands a ``datetime``, a fixture may hand text. WSL's
+    null sentinel (year 1) is no date."""
     if value is None:
         return None
     if isinstance(value, datetime):
-        return value.date()
-    if isinstance(value, date):
-        return value
-    return datetime.fromisoformat(str(value)).date()
+        day = value.date()
+    elif isinstance(value, date):
+        day = value
+    else:
+        day = datetime.fromisoformat(str(value)).date()
+    return day if day >= _HEARING_FLOOR else None
 
 
 def _title_key(position: str | None) -> tuple[str | None, str | None, str | None]:

@@ -433,7 +433,10 @@ class AssignmentSummary(ApiModel):
         description=(
             "`chamber-senate` | `chamber-house` | `committee` | `party`, or a member-elect's "
             "`chamber-senate-elect` | `chamber-house-elect` (#600): elected, not yet seated, "
-            "never `is_active` — ask who is elected on a day with `as_of`."
+            "never `is_active` — ask who is elected on a day with `as_of`; or a committee "
+            "officer's `committee-chair` | `committee-vice-chair` | `committee-ranking-member` "
+            "| `committee-assistant-ranking-member` (#650): a title seen signed on a committee "
+            "report, one span per biennium."
         )
     )
     span_discriminator: str = Field(

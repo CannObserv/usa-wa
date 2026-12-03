@@ -14,8 +14,9 @@ reading the CSV, with no ULID mediation (the first subscriber matches seats on
 it — an alignment, not a constraint). Only the *organization* the slot belongs to is registered, and
 that comes in from the crosswalk.
 
-Every key function is imported UNCHANGED — ``party_role_source_id`` and
-``committee_member_role_source_id`` from the adapter's ``role_keys``, and
+Every key function is imported UNCHANGED — ``party_role_source_id``,
+``committee_member_role_source_id`` and the committee officer keys (#650) from the adapter's
+``role_keys``, and
 ``senate_seat_role_source_id``, ``house_seat_role_source_id`` and
 ``parse_house_span_discriminator`` from the WA vocabulary. Re-deriving any of
 them here would fork the seat identity from the one already published.

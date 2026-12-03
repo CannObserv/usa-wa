@@ -164,6 +164,14 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   general election (`dated`; `valid_from_latest` is the first evidence) to the day before the
   term opens (`dated`). Never `is_active`, because a member-elect isn't serving: ask who is
   elected on a day with `as_of`, and `span_kind=chamber-house-elect` narrows to them.
+- **Committee officers (#650)** — `span_kind` `committee-chair | committee-vice-chair |
+  committee-ranking-member | committee-assistant-ranking-member` on a role of the committee org
+  (`role_type` `committee_chair` …, `role_key` `committee-chair-role:<committee id>`, with the
+  folded qualifier after another colon where the title has one: `…vice-chair-role:4024:operating`).
+  From 2003-04, one span per biennium, seen on the committee reports the holder signed: the
+  edges are the term's (`observed`), or the membership's where it ends sooner (`derived`), and
+  `valid_from_latest` / `valid_to_earliest` are the first and last sighting. An officer who
+  signs nothing is not seen, and a mid-session successor overlaps the predecessor.
 
 `valid_to` is a handoff date — a successor may open on the same day — and the filters are
 unchanged: `as_of` still reads the outer bounds, `valid_to` included, so on a handoff day it

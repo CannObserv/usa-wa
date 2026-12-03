@@ -145,6 +145,7 @@ a cross-layer test in `usa-wa-facts-seats/tests/test_span_kinds_guard.py`.
 | `KIND_HOUSE` | `chamber-house` | `ld-{n}-position-{p}` | the House family (`conformed.house`, WSL × SOS) |
 | `KIND_COMMITTEE` | `committee` | the committee's stable WSL `Id` | the WSL committee-membership family |
 | `KIND_SENATE_ELECT` / `KIND_HOUSE_ELECT` | `chamber-senate-elect` / `chamber-house-elect` | the seat's own | the member-elects (`conformed.elect`, #600), in the WSL family |
+| `OFFICER_KINDS` | `committee-chair` / `committee-vice-chair` / `committee-ranking-member` / `committee-assistant-ranking-member` | the committee's WSL `Id`, then `-<qualifier slug>` for a qualified title (`4024-operating`) | the committee officers (`conformed.officers`, #650), in the WSL family |
 
 **Member-elects (#600)** are elected and not yet seated: from the seating general's election day
 (`dated`, with `valid_from_latest` = the first evidence, WSL's first archived listing or SOS
@@ -154,6 +155,15 @@ once, so `ELECT_KINDS` is outside both `SINGLE_HOLDER_KINDS` and `SEAT_KINDS`; t
 `assignments_elect_one_per_seat` and `assignments_elect_not_holdover` gates and a
 `role_periods` capacity of one stand in for the clip. From the 2026 general forward; specials
 wait for #605.
+
+**Committee officers (#650)** are titles seen signed on committee reports
+(`CommitteeActionService`, 2003-04 on): roles of the committee org (`committee-chair-role:<id>`,
+a qualified title its own role), one span per biennium and never merged across one, since
+officers are re-adopted each term. The edges are the term's (`observed`), or the holder's
+membership of the committee where it starts or ends inside the term (`derived`: a departure or a
+chamber move ends the title with the seat). The sightings never date an edge; they narrow the
+interval (below). Outside both sets: a mid-session successor overlaps the predecessor, and no
+operator event names a title. An officer who signs nothing is unseen; a gap is never stitched.
 
 `SEAT_KINDS = (chamber-senate, chamber-house, committee)` — the seat-scoped subset. `party` is an
 affiliation, not a seat. A seat-scoped operator event MUST name a `SEAT_KINDS` value; a typo would
@@ -211,7 +221,10 @@ can land exactly on a biennium edge):
 The **interval** says how precisely the edge is known: `[valid_from, valid_from_latest]` holds the
 true start, `[valid_to_earliest, valid_to]` the true end. Exact for a dated day; the attested
 biennium, clamped by the other edge, otherwise. The occupancy gate has two tiers on it: inner
-bounds that overlap are a *certain* overlap; outer bounds alone, a *may*. The intervals are
+bounds that overlap are a *certain* overlap; outer bounds alone, a *may*. A **sighting** narrows it further (#650): a dated report the holder signed
+bounds the true start from above and the true end from below, so a committee officer's
+`valid_from_latest` is its first sighting and `valid_to_earliest` its last, never moving an edge.
+The intervals are
 relative to what is attested, not guaranteed: an undated successor keyed to a term-start listing
 (Kennett, 1963-64) can start after its observed interval.
 

@@ -264,7 +264,10 @@ async def list_roles(
     role_type: str | None = Query(
         default=None,
         description=(
-            "`party_member` | `committee_member` | `state_senator` | `state_representative`."
+            "`party_member` | `committee_member` | `state_senator` | `state_representative`; "
+            "`state_senator_elect` | `state_representative_elect` (#600); `committee_chair` | "
+            "`committee_vice_chair` | `committee_ranking_member` | "
+            "`committee_assistant_ranking_member` (#650)."
         ),
     ),
     district: int | None = Query(default=None, description="LD number. Seat roles only."),
@@ -324,8 +327,10 @@ async def list_assignments(
     span_kind: str | None = Query(
         default=None,
         description=(
-            "`chamber-senate` | `chamber-house` | `committee` | `party`, or a member-elect's "
-            "`chamber-senate-elect` | `chamber-house-elect` (#600). A real column "
+            "`chamber-senate` | `chamber-house` | `committee` | `party`, a member-elect's "
+            "`chamber-senate-elect` | `chamber-house-elect` (#600), or a committee officer's "
+            "`committee-chair` | `committee-vice-chair` | `committee-ranking-member` | "
+            "`committee-assistant-ranking-member` (#650). A real column "
             "since #313 — the string-splitting under-report (#335) is gone with it."
         ),
     ),
