@@ -51,9 +51,11 @@ models:
       - name: roster_key
         data_tests: [not_null]
   - name: person_namesake_stale_entries
-    description: "DISTINCT_NAMESAKES entries whose identity_fold fewer than two live entities still share — a later merge or a corrected name (#637); live_entities says whether one is left or none. The cleanup list; tests/persons_namesakes_stale.sql warns on it outside the hermetic build, and build_warnings fails the nightly on that warn. Not published."
+    description: "Allowed folds whose adjudicated people fewer than two live entities still are — DISTINCT_NAMESAKES entries (#637) and the roster splits (#663) — after a later merge or a corrected name; live_entities says whether one is left or none. A split counts only roster-named entities, so a stranger on a merged split's fold does not stand in for its second person. kind (namesake | year_split | widow_split) says the fix: remove a namesake entry, re-adjudicate a split. The cleanup list; tests/persons_namesakes_stale.sql warns on it outside the hermetic build, and build_warnings fails the nightly on that warn. Not published."
     columns:
       - name: name_fold
+        data_tests: [not_null]
+      - name: kind
         data_tests: [not_null]
       - name: live_entities
         data_tests: [not_null]

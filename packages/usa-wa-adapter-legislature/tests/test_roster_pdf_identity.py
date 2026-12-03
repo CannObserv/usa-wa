@@ -175,6 +175,73 @@ def test_the_shipped_tables_split_the_two_tom_browns() -> None:
     assert [r.district for r in by_key["tombrown:1937"].records] == [25]
 
 
+def _brown_rows() -> list[RosterRecord]:
+    """``tombrown`` as edition 2025-06-05 prints it: his LD-53 terms, then the LD-25 Democrat."""
+    return [
+        *(_rec("Tom Brown", year, district=53, party="R") for year in (1915, 1917, 1919, 1921)),
+        _rec("Tom Brown", 1937, district=25, party="D"),
+    ]
+
+
+def _johnston_rows() -> list[RosterRecord]:
+    """``elmerejohnston``: the 1899 Populist, then the 1947-65 Republican."""
+    return [
+        _rec("Elmer E. Johnston", 1899, district=44, party="P.P."),
+        *(_rec("Elmer E. Johnston", year, district=6, party="R") for year in range(1947, 1967, 2)),
+    ]
+
+
+def test_both_shipped_year_splits_mint_two_identities_each() -> None:
+    """#663: the shipped tables, not a test's own, still mint each fold as two people."""
+    report = resolve_identities([*_brown_rows(), *_johnston_rows()], seatings=())
+    assert sorted(i.key for i in report.identities) == [
+        "elmerejohnston:1899",
+        "elmerejohnston:1947",
+        "tombrown:1915",
+        "tombrown:1937",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("rows", "fold"),
+    [
+        pytest.param(lambda: [r for r in _brown_rows() if r.year < 1937], "tombrown", id="later"),
+        pytest.param(
+            lambda: [r for r in _brown_rows() if r.year >= 1937], "tombrown", id="earlier"
+        ),
+        pytest.param(
+            lambda: [r for r in _johnston_rows() if r.year >= 1947], "elmerejohnston", id="1899"
+        ),
+    ],
+)
+def test_a_year_split_with_rows_on_one_side_refuses_to_resolve(rows, fold: str) -> None:
+    """#663: an edition that drops, re-dates or re-folds every row on one side would mint
+    the fold as ONE person while `split_folds()` still told the collision gate, the
+    roster↔WSL join and the citer it holds two. The widow guard's both-sides rule, raised
+    the same way: the build fails before publish and names the table to re-adjudicate."""
+    with pytest.raises(ValueError, match=rf"{fold}.*re-adjudicate IDENTITY_SPLITS"):
+        resolve_identities(rows(), seatings=())
+
+
+def test_a_year_split_side_above_the_floor_does_not_count_as_present() -> None:
+    """The rule reads pre-floor rows, the ones the split mints: a later side seen only at or
+    above the floor mints nothing, so it cannot stand in for the missing person."""
+    rows = [
+        _rec("Elmer E. Johnston", 1899, district=44, party="P.P."),
+        _rec("Elmer E. Johnston", 1995, district=6, party="R"),
+    ]
+    with pytest.raises(ValueError, match="elmerejohnston"):
+        resolve_identities(rows, seatings=(), splits={"elmerejohnston": 1947}, floor=1991)
+
+
+def test_a_year_split_fold_absent_from_the_records_resolves_nothing() -> None:
+    """Known limit (#663): no rows at all is not one side. A caller may hand the resolver
+    any slice of the parse, so an absent fold cannot be told from an out-of-scope one; the
+    published side's stale check catches a split whose people lose their roster rows."""
+    report = resolve_identities([_rec("Ann Example", 1901)], seatings=())
+    assert [i.key for i in report.identities] == ["annexample:1901"]
+
+
 def _smith_rows() -> list[RosterRecord]:
     """LD-32 House as edition 2025-06-05 prints it: his five terms, his 1943 row closed by
     his death, and his widow's two rows under his name with a leading ``Mrs.`` (#525)."""

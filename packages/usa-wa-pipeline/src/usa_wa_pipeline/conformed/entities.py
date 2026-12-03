@@ -50,6 +50,11 @@ PERSON_SCHEMA = {
     "name_own": "VARCHAR",
 }
 PERSON_COLUMNS = list(PERSON_SCHEMA)
+
+#: ``name_source`` when a roster key's name wins survivorship. Both sides of a roster split
+#: publish it, which is how the split stale check tells them from a stranger (#663).
+NAME_SOURCE_ROSTER = "roster"
+
 ORG_SCHEMA = {
     "entity_id": "VARCHAR",
     "name": "VARCHAR",
@@ -260,7 +265,7 @@ def person_rows(
                 fold = key["key_value"].rsplit(":", 1)[0]
                 hit = roster_latest.get((fold, split_side.get(key["key_value"])))
                 if hit:
-                    name_full, name_source = hit[1], "roster"
+                    name_full, name_source = hit[1], NAME_SOURCE_ROSTER
                     break
         if name_full is None:
             for key in keys:

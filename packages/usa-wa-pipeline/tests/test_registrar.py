@@ -485,3 +485,36 @@ async def test_a_new_person_alone_in_a_new_seat_registers_person_and_role_in_one
     assert {name: coverage.counters[name] for name in GATED_COUNTERS} == dict.fromkeys(
         GATED_COUNTERS, 0
     )
+
+
+# --- #663: a degraded year split fails the registrar before any write ---------
+
+
+def _degraded_split_db(tmp_path) -> str:
+    """`tombrown` with only his LD-53 side left: a year split one-sided (#663)."""
+    return _pipeline_db(
+        tmp_path,
+        committees=["28240"],
+        sponsors=["1"],
+        links=[("usa_wa_legislature_roster:wilburcranston:1925", "usa_wa_legislature:1")],
+        roster=[(1915, "Tom Brown"), (1917, "Tom Brown"), (1925, "Wilbur Cranston")],
+    )
+
+
+def test_a_degraded_year_split_refuses_the_role_key_rebuild(tmp_path) -> None:
+    """The registrar rebuilds the span families (#655), so the resolver's split guard is
+    the registrar's too: the stage fails that night, as the conformed `dbt build` does."""
+    with pytest.raises(ValueError, match="tombrown.*re-adjudicate IDENTITY_SPLITS"):
+        load_role_keys(_degraded_split_db(tmp_path), [])
+
+
+@pytest.mark.db
+async def test_a_degraded_year_split_fails_the_registrar_before_any_write(
+    db_session, tmp_path
+) -> None:
+    """The rebuild runs before the first registry write, so the refusal leaves the registry
+    as it was: no person, org or role is minted on a night the split is in question."""
+    with pytest.raises(ValueError, match="tombrown"):
+        await _registrar_job(_job_context(db_session, _degraded_split_db(tmp_path)))
+    for kind in (KIND_PERSON, KIND_ORG, KIND_ROLE):
+        assert await registered_view(db_session, kind) == {}

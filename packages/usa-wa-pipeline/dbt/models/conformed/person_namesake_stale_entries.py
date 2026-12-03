@@ -1,8 +1,10 @@
-"""person_namesake_stale_entries (#637): namesake folds two live entities no longer share.
+"""person_namesake_stale_entries (#637, #663): allowed folds two live entities no longer share.
 
 Thin adapter over usa_wa_pipeline.conformed.namesakes.stale_namesake_entries. An
-entry in `DISTINCT_NAMESAKES` whose fold now holds one live entity or none (a later
-merge, a corrected name) excuses nothing and is to be removed.
+allowed fold (a `DISTINCT_NAMESAKES` entry, or since #663 a roster split) whose
+adjudicated people one live entity or none now are (a later merge, a corrected name,
+a stranger standing in for a split's merged side) excuses nothing. `kind` says the
+fix: remove a namesake entry; re-adjudicate a split, whose removal is a re-keying.
 
 NOT published, but materialized as the cleanup list. The hermetic build reads empty
 sources, so every entry lands here; `tests/persons_namesakes_stale.sql` judges it

@@ -52,7 +52,9 @@ and signed off by the owner 2026-11-30. An entry the rule stops pairing is stale
 
 **Both tables report their own rot.** A :data:`DISTINCT_NAMESAKES` entry whose fold
 fewer than two live entities share is stale too (#637,
-:func:`stale_namesake_entries`), and likewise fails the nightly until removed.
+:func:`stale_namesake_entries`), and likewise fails the nightly until removed. Since
+#663 a split fold is judged there as well, on its roster-named entities, and its row
+asks for a re-adjudication rather than a removal.
 """
 
 from __future__ import annotations
@@ -63,11 +65,14 @@ from typing import Any, NamedTuple
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.identity import (
+    IDENTITY_SPLITS,
+    IDENTITY_WIDOW_SPLITS,
     clean_name,
     identity_fold,
     split_folds,
 )
 from usa_wa_common.names import folded_tokens
+from usa_wa_pipeline.conformed.entities import NAME_SOURCE_ROSTER
 
 #: The work order's shape: the grouping key first, then the row it names, so the
 #: table sorts into the pairs a reviewer adjudicates.
@@ -163,32 +168,78 @@ def collision_rows(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
-#: #637: one row per :data:`DISTINCT_NAMESAKES` entry whose fold fewer than two live
-#: entities share, with how many still do (1 after a merge or a rename, 0 if both went).
+#: The three adjudications an allowed fold can carry (#663), a stale row's ``kind``.
+KIND_NAMESAKE = "namesake"
+KIND_YEAR_SPLIT = "year_split"
+KIND_WIDOW_SPLIT = "widow_split"
+
+#: #637, widened in #663: one row per allowed fold whose adjudicated people fewer than
+#: two live entities still are, with how many are (1 after a merge or a rename, 0 if both
+#: went). On a split fold only roster-named entities count (:func:`stale_namesake_entries`).
 STALE_NAMESAKE_SCHEMA = {
     "name_fold": "VARCHAR",
+    "kind": "VARCHAR",
     "live_entities": "BIGINT",
     "evidence": "VARCHAR",
 }
 STALE_NAMESAKE_COLUMNS = list(STALE_NAMESAKE_SCHEMA)
 
+_REKEY = "removing the entry re-keys its people, so re-adjudicate"
+
+
+def _allowed_entries() -> list[tuple[str, str, str]]:
+    """Every allowed fold as ``(fold, kind, evidence)``; a split's evidence says what to do."""
+    return [
+        *((fold, KIND_NAMESAKE, evidence) for fold, evidence in DISTINCT_NAMESAKES.items()),
+        *(
+            (fold, KIND_YEAR_SPLIT, f"boundary {year}; {_REKEY} IDENTITY_SPLITS")
+            for fold, year in IDENTITY_SPLITS.items()
+        ),
+        *(
+            (fold, KIND_WIDOW_SPLIT, f"{evidence}; {_REKEY} IDENTITY_WIDOW_SPLITS")
+            for fold, evidence in IDENTITY_WIDOW_SPLITS.items()
+        ),
+    ]
+
+
+def _adjudicated(kind: str, rows: list[dict[str, Any]]) -> int:
+    """How many of a fold's live entities are the people its entry adjudicated.
+
+    A namesake's are any two: its evidence names two WSL-keyed people, one of whom may
+    publish the roster's name (``bobmccaslin``). A split's are roster-named only: both
+    sides publish the roster's name (`persons` survivorship), and the roster↔WSL join
+    withholds a split fold, so a WSL or PDC stranger on it never holds that name. A merged
+    split plus a stranger is then one, not two (#663).
+    """
+    if kind == KIND_NAMESAKE:
+        return len(rows)
+    return sum(1 for row in rows if row["name_source"] == NAME_SOURCE_ROSTER)
+
 
 def stale_namesake_entries(persons: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Every namesake entry whose fold two live entities no longer share.
+    """Every allowed fold whose adjudicated people two live entities no longer are.
 
     An entry is an adjudication that two people publish one fold. Once a later
     ``adjudicate merge`` or a corrected name leaves one entity there (or none), it
     excuses nothing today, and kept, it would wave through a future genuine twin of
-    the name that nobody checked: the #360 stale-acceptance rot. The split folds are
-    not judged here (#637 Q1): each lives in ``roster_pdf/identity.py`` and drives
-    what the resolver mints, so removing one is a re-keying, not a cleanup.
+    the name that nobody checked: the #360 stale-acceptance rot.
+
+    The split folds are judged here too (#663), reversing #637 Q1's exclusion, because
+    the collision gate excuses a split fold on the same count of two. Q1's reason still
+    decides the fix: a split entry drives what the resolver mints, so removing it is a
+    re-keying, not a cleanup, and its row says re-adjudicate. The resolver guards the
+    roster side (a year split with rows on one side raises); this catches what it cannot
+    see, a later merge of the two people, or a stranger standing in for one of them.
     """
     groups = _fold_groups(persons)
-    return [
-        {"name_fold": fold, "live_entities": len(groups.get(fold, [])), "evidence": evidence}
-        for fold, evidence in sorted(DISTINCT_NAMESAKES.items())
-        if len(groups.get(fold, [])) < ADJUDICATED_PEOPLE
-    ]
+    rows = []
+    for fold, kind, evidence in sorted(_allowed_entries()):
+        live = _adjudicated(kind, groups.get(fold, []))
+        if live < ADJUDICATED_PEOPLE:
+            rows.append(
+                {"name_fold": fold, "kind": kind, "live_entities": live, "evidence": evidence}
+            )
+    return rows
 
 
 #: The #383 work order: one row per pair, the keyed (WSL/PDC) side then the
