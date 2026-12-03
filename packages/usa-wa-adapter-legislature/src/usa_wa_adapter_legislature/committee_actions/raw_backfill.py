@@ -3,11 +3,11 @@
     python -m usa_wa_adapter_legislature.committee_actions.raw_backfill \\
         [--first 2003-04] [--last 2025-26] [--root PATH] [--no-nightly-guard]
 
-Walks ``--first`` → ``--last`` (default: :data:`~.harvest.CAS_FLOOR` → the last biennium
+Walks ``--first`` → ``--last`` (default: :data:`~.passes.CAS_FLOOR` → the last biennium
 before the filing one), landing each biennium's reported-out lists and every listed bill's
-executive actions (:func:`~.harvest.backfill_biennium`). **Resumable:** a resource already in
+executive actions (:func:`~.passes.backfill_biennium`). **Resumable:** a resource already in
 the store is never asked for again, and manifests close every
-:data:`~.harvest.CHUNK` records, so a rerun after a crash, a pause or an error picks up where
+:data:`~.passes.CHUNK` records, so a rerun after a crash, a pause or an error picks up where
 the store stops. The flip side (#649 CR 6): a list, once landed, is never refreshed, so backfill
 only bienniums whose committees have stopped reporting — the default ``--last`` does; an
 explicit one is the operator's call (2025-26 before the 2026-12-07 flip, its sessions over).
