@@ -34,7 +34,8 @@ re-parses through the live WSDL, ``WSLClient.offline``), and ``OnFailure=`` mail
 ``CommitteeActionService`` pass (``committee_actions.passes.harvest_window``): the filing
 biennium's reported-out lists over a few trailing days, and every bill they name.
 It reads the roster this run just landed, runs on its own client (whose binding joins the drift
-check), keeps its counters under ``committee_actions``, and degrades the run on any loss. A run
+check), keeps its counters under ``committee_actions``, and degrades the run on any loss but
+one: a missing roster on a night the rollover acceptance already reports (#649 CR 3). A run
 pinned to another biennium asks no window.
 """
 
