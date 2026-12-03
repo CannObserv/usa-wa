@@ -35,6 +35,13 @@ from usa_wa_adapter_legislature.committee_actions.officers import (
         ("Vice Chair, Early Learning & K-12", KIND_COMMITTEE_VICE_CHAIR, "Early Learning & K-12"),
         ("vice chair,  operating   budget ", KIND_COMMITTEE_VICE_CHAIR, "operating budget"),
         ("CHAIR", KIND_COMMITTEE_CHAIR, None),
+        # the day-one Journals abbreviate it (#675): the same title, never a new one
+        ("Asst. Ranking Minority Member", KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER, None),
+        (
+            "Asst. Ranking Member, Operating",
+            KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
+            "Operating",
+        ),
     ],
 )
 def test_a_title_is_its_kind_and_its_qualifier(position, kind, qualifier):
