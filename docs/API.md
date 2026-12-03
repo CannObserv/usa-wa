@@ -167,7 +167,7 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
 - **Committee officers (#650)** — `span_kind` `committee-chair | committee-vice-chair |
   committee-ranking-member | committee-assistant-ranking-member` on a role of the committee org
   (`role_type` `committee_chair` …, `role_key` `committee-chair-role:<committee id>`, with the
-  folded qualifier after another colon where the title has one: `…vice-chair-role:4024:operating`).
+  folded qualifier after another colon where the title has one: `…vice-chair-role:4024:operating`, `committee-chair-role:438:co` for a co-chair; `name` is the title WSL prints). An Acting Chair's `membership_type` is `acting`.
   From 2003-04, one span per biennium, seen on the committee reports the holder signed: the
   edges are the term's (`observed`), or the membership's where it ends sooner (`derived`), and
   `valid_from_latest` / `valid_to_earliest` are the first and last sighting. An officer who

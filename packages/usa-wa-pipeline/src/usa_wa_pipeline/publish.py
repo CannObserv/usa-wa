@@ -330,7 +330,8 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
     "membership_type": FieldDoc(
         "How the tenure holds its role. principal: in its own right — the only kind that "
         "counts toward role_periods.max_holders; substitute: serving while the principal is "
-        "on leave; ex_officio and acting are declared and not yet populated.",
+        "on leave; acting: holding the title for now (#650: an Acting Chair); ex_officio is "
+        "declared and not yet populated.",
         enum=("principal", "substitute", "ex_officio", "acting"),
     ),
 }
@@ -351,8 +352,8 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
         "committee_assistant_ranking_member, a committee officer role on the committee org."
     ),
     "name": FieldDoc(
-        "A display name for the slot; a qualified committee officer role carries its "
-        "qualifier after the title (Vice Chair, Operating)."
+        "A display name for the slot; a qualified committee officer role is named by the "
+        "title WSL prints (Vice Chair, Operating; Co-Chair; 2nd Vice Chair)."
     ),
     "span_kind": FieldDoc("The span_kind of the tenures that fill it."),
     "span_discriminator": FieldDoc("The span_discriminator of the tenures that fill it."),
@@ -362,7 +363,7 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
     "qualifier": FieldDoc(
         "The seat label, where the source has one: Position 1 or 2 for a House seat; null "
         "for a Senate seat, which has none; for a committee officer role (#650), the "
-        "qualifier WSL prints after the title (Operating, Capital), a role of its own. "
+        "qualifier WSL prints with the title (Operating, Capital; Co, 2nd), a role of its own. "
         "Never invented."
     ),
 }
@@ -530,6 +531,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                     "qualifier",
                     "qualifier_slug",
                     "refusal",
+                    "membership_type",
                     "first_sighted",
                     "last_sighted",
                     "signatures",
@@ -538,8 +540,8 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                     "resource_id",
                 ),
                 "#650: first release — one row per officer-biennium from CommitteeActionService "
-                "signatures (2003-04 on): first and last sighting, the wire of each; a title "
-                "nothing recognizes stages with refusal set",
+                "signatures (2003-04 on): first and last sighting, the wire of each, how the "
+                "title is held; a title nothing recognizes stages with refusal set",
             ),
         ),
         min_rows=1740,  # ~95% of the first full build's 1,835 (2026-12-03), the #472 rule
@@ -976,7 +978,8 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "/ committee-vice-chair / committee-ranking-member / "
                 "committee-assistant-ranking-member, one per biennium, observed on the term and "
                 "derived where the membership ends sooner; the sightings narrow "
-                "valid_from_latest and valid_to_earliest. No field moved, so contract_hash holds",
+                "valid_from_latest and valid_to_earliest; an Acting Chair is the first "
+                "membership_type acting. No field moved, so contract_hash holds",
             ),
         ),
         min_rows=7950,

@@ -270,7 +270,7 @@ def test_an_officer_role_shows_the_source_s_qualifier() -> None:
             },
         ]
     )
-    assert qualifiers == {"committee-vice-chair-role:4024:operating": "Operating"}
+    assert qualifiers == {"committee-vice-chair-role:4024:operating": ("Operating", None)}
     rows, _ = role_rows(
         [{"span_kind": "committee-vice-chair", "span_discriminator": "4024-operating"}],
         {},
@@ -283,3 +283,54 @@ def test_an_officer_role_shows_the_source_s_qualifier() -> None:
         "Vice Chair, Operating",
         "Operating",
     )
+
+
+def test_a_prefix_qualified_role_is_named_as_the_source_prints_its_title() -> None:
+    """A co-chair is a "Co-Chair", never "Chair, Co": a qualified officer role's name is the
+    title WSL prints, from the same latest sighting as its qualifier."""
+    officers = [
+        {
+            "biennium": "2013-14",
+            "committee_id": "438",
+            "officer_kind": "committee-chair",
+            "position": "Co-Chair",
+            "qualifier": "Co",
+            "qualifier_slug": "co",
+        },
+        {
+            "biennium": "2019-20",
+            "committee_id": "3532",
+            "officer_kind": "committee-vice-chair",
+            "position": "2nd Vice Chair",
+            "qualifier": "2nd",
+            "qualifier_slug": "2nd",
+        },
+    ]
+    rows, _ = role_rows(
+        [
+            {"span_kind": "committee-chair", "span_discriminator": "438-co"},
+            {"span_kind": "committee-vice-chair", "span_discriminator": "3532-2nd"},
+        ],
+        {},
+        {},
+        qualifiers=officer_qualifiers(officers),
+    )
+    assert {(r["role_key"], r["name"], r["qualifier"]) for r in rows} == {
+        ("committee-chair-role:438:co", "Co-Chair", "Co"),
+        ("committee-vice-chair-role:3532:2nd", "2nd Vice Chair", "2nd"),
+    }
+
+
+def test_the_printed_title_does_not_depend_on_row_order() -> None:
+    rows = [
+        {
+            "biennium": "2025-26",
+            "committee_id": "4024",
+            "officer_kind": "committee-vice-chair",
+            "position": position,
+            "qualifier": "Operating",
+            "qualifier_slug": "operating",
+        }
+        for position in ("Vice Chair, Operating", "Vice-Chair, Operating")
+    ]
+    assert officer_qualifiers(rows) == officer_qualifiers(rows[::-1])

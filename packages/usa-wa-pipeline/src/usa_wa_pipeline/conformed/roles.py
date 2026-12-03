@@ -241,14 +241,23 @@ def role_natural_keys(families: Mapping[str, Sequence[TenureSpan]]) -> list[str]
     )
 
 
-def officer_qualifiers(officers: Iterable[Mapping[str, Any]]) -> dict[str, str]:
-    """Each qualified officer role's key → its qualifier as WSL prints it (#650).
+def _order(candidate: tuple[str, str, str | None]) -> tuple[str, str, str]:
+    biennium, qualifier, title = candidate
+    return biennium, qualifier, title or ""
+
+
+def officer_qualifiers(
+    officers: Iterable[Mapping[str, Any]],
+) -> dict[str, tuple[str, str | None]]:
+    """Each qualified officer role's key → ``(qualifier, title)`` as WSL prints them (#650).
 
     The key carries the qualifier folded (case, spacing, punctuation), so it is one role
-    however the source respells it; the published ``qualifier`` is the source's own text,
-    from the latest biennium staging holds for the role (ties: the greater text, so the
-    choice is deterministic). Read from ``stg_wsl_committee_officers``."""
-    latest: dict[str, tuple[str, str]] = {}
+    however the source respells it; the published ``qualifier`` is the source's own text, and
+    the role's ``name`` the title it printed around it (``Co-Chair``, ``2nd Vice Chair``,
+    ``Vice Chair, Operating``), spacing collapsed — ``None`` where staging has no ``position``.
+    Both come from the latest biennium staging holds for the role (ties: the greater text, so
+    the choice is deterministic). Read from ``stg_wsl_committee_officers``."""
+    latest: dict[str, tuple[str, str, str | None]] = {}
     for row in officers:
         kind, qualifier, slug = (
             row.get("officer_kind"),
@@ -259,10 +268,13 @@ def officer_qualifiers(officers: Iterable[Mapping[str, Any]]) -> dict[str, str]:
             continue
         discriminator = committee_officer_span_discriminator(str(row["committee_id"]), slug)
         key = committee_officer_role_source_id(kind, discriminator)
-        candidate = (str(row["biennium"]), qualifier)
-        if key not in latest or candidate > latest[key]:
+        position = row.get("position")
+        title = " ".join(position.split()) if isinstance(position, str) else None
+        candidate = (str(row["biennium"]), qualifier, title)
+        # ordered on all three, so the frame's row order can never pick between spellings
+        if key not in latest or _order(candidate) > _order(latest[key]):
             latest[key] = candidate
-    return {key: qualifier for key, (_, qualifier) in sorted(latest.items())}
+    return {key: (qualifier, title) for key, (_, qualifier, title) in sorted(latest.items())}
 
 
 def role_rows(
@@ -270,7 +282,7 @@ def role_rows(
     org_by_key: dict[str, str],
     role_by_key: dict[str, str],
     *,
-    qualifiers: Mapping[str, str] | None = None,
+    qualifiers: Mapping[str, tuple[str, str | None]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Published assignments → the role dimension they point at, deduplicated.
 
@@ -290,7 +302,7 @@ def role_rows(
     matches a seat on, and mediating it away is exactly what #309 refused.
 
     ``qualifiers`` (:func:`officer_qualifiers`, #650) gives a qualified committee officer
-    role the qualifier WSL prints, in ``qualifier`` and after its title in ``name``.
+    role the qualifier WSL prints, in ``qualifier``, and the title it printed, as ``name``.
     """
     seen: dict[str, Role] = {}
     for row in assignments:
@@ -306,9 +318,10 @@ def role_rows(
         role_entity_id = role_by_key.get(f"{SOURCE}:{role.role_key}")
         if role_entity_id is None:
             counters["unregistered_roles"] += 1
-        qualifier = (qualifiers or {}).get(role.role_key)
-        if qualifier is not None:
-            role = replace(role, name=f"{role.name}, {qualifier}", qualifier=qualifier)
+        printed = (qualifiers or {}).get(role.role_key)
+        if printed is not None:
+            qualifier, title = printed
+            role = replace(role, name=title or f"{role.name}, {qualifier}", qualifier=qualifier)
         rows.append(
             {
                 "entity_id": role_entity_id,

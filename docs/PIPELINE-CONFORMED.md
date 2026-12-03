@@ -151,8 +151,8 @@ the term's (`observed`), clamped to the holder's `committee` span on the same co
 (`derived` where it starts or ends inside the term), so a departure or a chamber move that ends
 the membership ends the title; the first and last sighting narrow the interval
 (`TenureSpan.first_sighted`/`last_sighted`) and never move an edge. Never merged across
-bienniums, never stitched across a gap. Every row that builds nothing is refused and named:
-`title_unrecognized` (staged with its refusal), `member_not_listed` (no sponsor row that
+bienniums, never stitched across a gap. An Acting Chair holds the chair `acting`. Every row that builds nothing is refused and named:
+`title_unrecognized` (staged with its refusal; a budget cabinet is staged `not_an_officer` and counted apart, under `excluded`), `member_not_listed` (no sponsor row that
 biennium, #469's rule), `committee_not_listed` (no committee-roster row that biennium; its org
 would be unregistered), `not_a_member`, `sighting_outside_tenure`. `registry_coverage` reports
 them under `committee_officers` with each biennium's join rate — counted, never gated. Outside

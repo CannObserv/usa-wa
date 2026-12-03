@@ -277,3 +277,33 @@ def test_a_sighting_before_the_term_inside_a_pre_term_membership_is_refused() ->
         [_membership(valid_from=early, start_basis="dated")],
     )
     assert refusal["reason"] == REFUSAL_SIGHTING_OUTSIDE_TENURE
+
+
+def test_an_acting_chair_holds_the_chair_acting() -> None:
+    [span], _ = _build([_officer(membership_type="acting")], [_membership()])
+    assert (span.kind, span.membership_type) == (KIND_COMMITTEE_CHAIR, "acting")
+
+
+def test_a_row_without_a_membership_type_is_a_principal() -> None:
+    [span], _ = _build([_officer(membership_type=None)], [_membership()])
+    assert span.membership_type == "principal"
+
+
+def test_a_title_that_is_no_officer_is_excluded_not_refused() -> None:
+    """A budget cabinet is no officer by decision: counted apart, so the refusals and the
+    join rate keep meaning 'a title the build could not place'."""
+    spans, report = _build(
+        [
+            _officer(
+                officer_kind=None, position="Capital Budget Cabinet", refusal="not_an_officer"
+            ),
+            _officer(member_id="200"),
+        ],
+        [_membership(), _membership(member="200")],
+    )
+    assert [s.member_id for s in spans] == ["200"]
+    counters = report.counters()
+    assert report.refusals == []
+    assert counters["bienniums"][PAST] == {"staged": 1, "built": 1, "refused": {}}
+    assert counters["excluded"] == {PAST: {"not_an_officer": 1}}
+    assert counters["join_rate"][PAST] == 1.0

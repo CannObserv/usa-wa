@@ -39,7 +39,7 @@ models:
       - name: member_id
         data_tests: [not_null]
   - name: stg_wsl_committee_officers
-    description: "One row per officer-biennium (#650): every CommitteeActionService signature under one title, by one member, on one committee, in one biennium, folded to its first and last sighting. A title nothing recognizes stages with `refusal` set, never guessed or dropped. Key and floor in tests/."
+    description: "One row per officer-biennium (#650): every CommitteeActionService signature under one title, by one member, on one committee, in one biennium, folded to its first and last sighting. A title nothing recognizes stages with `refusal` `title_unrecognized`, never guessed or dropped; a budget cabinet with `not_an_officer`. Key and floor in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]
@@ -60,7 +60,12 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ["title_unrecognized"]
+                values: ["title_unrecognized", "not_an_officer"]
+      - name: membership_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["principal", "acting"]
   - name: stg_wsl_meetings
     description: One row per (window, meeting, committee ref) — duplicates across meetings are the source's truth; dedup is downstream policy.
     columns:

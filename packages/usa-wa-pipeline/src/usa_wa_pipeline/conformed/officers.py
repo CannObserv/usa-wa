@@ -31,7 +31,10 @@ chair who died in office would publish active to the term's end.
 - ``sighting_outside_tenure`` — a sighting outside every such membership span: moving it
   would invent a date, so the row is refused.
 
-A biennium after the current one builds nothing and is not a refusal (#135's guard).
+A biennium after the current one builds nothing and is not a refusal (#135's guard), and
+neither is a title staged as deliberately no officer (``not_an_officer``, a budget cabinet):
+it is counted apart, under ``excluded``. An ``Acting Chair`` holds the chair with
+``membership_type`` ``acting``.
 """
 
 from __future__ import annotations
@@ -43,6 +46,7 @@ from datetime import date, datetime
 from typing import Any
 
 from clearinghouse_domain_legislative.boundary_basis import BASIS_DERIVED, BASIS_OBSERVED
+from clearinghouse_domain_legislative.membership_types import MEMBERSHIP_PRINCIPAL
 from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE, OFFICER_KINDS
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from clearinghouse_domain_legislative.terms import parse_biennium
@@ -54,6 +58,9 @@ REFUSAL_MEMBER_NOT_LISTED = "member_not_listed"
 REFUSAL_COMMITTEE_NOT_LISTED = "committee_not_listed"
 REFUSAL_NOT_A_MEMBER = "not_a_member"
 REFUSAL_SIGHTING_OUTSIDE_TENURE = "sighting_outside_tenure"
+#: Not a refusal: a title staged as deliberately no officer (a budget cabinet; owner,
+#: 2026-12-03). Counted apart, so refusals and the join rate keep their meaning.
+EXCLUDED_NOT_AN_OFFICER = "not_an_officer"
 
 
 @dataclass
@@ -65,6 +72,7 @@ class OfficerReport:
     built: Counter = field(default_factory=Counter)
     refused: dict[str, Counter] = field(default_factory=lambda: defaultdict(Counter))
     refusals: list[dict[str, Any]] = field(default_factory=list)
+    excluded: dict[str, Counter] = field(default_factory=lambda: defaultdict(Counter))
 
     def refuse(self, row: dict[str, Any], reason: str) -> None:
         biennium = str(row["biennium"])
@@ -98,6 +106,7 @@ class OfficerReport:
                 for b in bienniums
             },
             "join_rate": {b: round(self.built[b] / self.staged[b], 4) for b in bienniums},
+            "excluded": {b: dict(sorted(c.items())) for b, c in sorted(self.excluded.items())},
             "refusals": self.refusals if sample is None else self.refusals[:sample],
         }
 
@@ -186,6 +195,8 @@ def _officer_span(
         terms=WA_TERMS,
         first_sighted=_day(row.get("first_sighted")),
         last_sighted=_day(row.get("last_sighted")),
+        # an Acting Chair holds the chair acting (#650); every other title as a principal
+        membership_type=_text(row.get("membership_type")) or MEMBERSHIP_PRINCIPAL,
     )
 
 
@@ -218,6 +229,9 @@ def build_officer_spans(
         biennium = str(row["biennium"])
         start = _start_year(biennium)
         if start is None or ceiling is None or start > ceiling:
+            continue
+        if _text(row.get("refusal")) == EXCLUDED_NOT_AN_OFFICER:
+            report.excluded[biennium][EXCLUDED_NOT_AN_OFFICER] += 1
             continue
         report.staged[biennium] += 1
         member, committee = _text(row.get("member_id")), _text(row.get("committee_id"))

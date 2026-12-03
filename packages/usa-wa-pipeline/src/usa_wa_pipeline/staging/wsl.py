@@ -17,8 +17,13 @@ from datetime import date, datetime
 from typing import Any
 
 from clearinghouse_core.rawstore import RawStore
+from clearinghouse_domain_legislative.membership_types import (
+    MEMBERSHIP_ACTING,
+    MEMBERSHIP_PRINCIPAL,
+)
 from usa_wa_adapter_legislature import parsing
 from usa_wa_adapter_legislature.committee_actions.officers import (
+    Title,
     UnrecognizedTitle,
     classify_position,
     signatures,
@@ -111,8 +116,9 @@ FIRST_SEEN_COLUMNS = list(FIRST_SEEN_SCHEMA)
 #: #650: one row per officer-biennium — every sighting of one (committee, member, title) in
 #: a biennium's ``committee-exec-actions:`` wires, folded. ``officer_kind`` is the title's
 #: span kind, null with ``refusal`` set when no title is recognized (never guessed, never
-#: dropped). ``position``/``qualifier``/``name`` are the latest sighting's spelling;
-#: ``resource_id`` is the first sighting's wire, ``last_resource_id`` the last's.
+#: dropped) or the title is deliberately no officer; ``membership_type`` how it is held.
+#: ``position``/``qualifier``/``name`` are the latest sighting's spelling; ``resource_id`` is
+#: the first sighting's wire, ``last_resource_id`` the last's.
 COMMITTEE_OFFICER_SCHEMA = {
     "biennium": "VARCHAR",
     "committee_id": "VARCHAR",
@@ -125,6 +131,7 @@ COMMITTEE_OFFICER_SCHEMA = {
     "qualifier": "VARCHAR",
     "qualifier_slug": "VARCHAR",
     "refusal": "VARCHAR",
+    "membership_type": "VARCHAR",
     "first_sighted": "DATE",
     "last_sighted": "DATE",
     "signatures": "BIGINT",
@@ -133,8 +140,11 @@ COMMITTEE_OFFICER_SCHEMA = {
 }
 COMMITTEE_OFFICER_COLUMNS = list(COMMITTEE_OFFICER_SCHEMA)
 
-#: The one refusal staging can name; the cross-source ones are the conformed tier's.
+#: Why a staged row builds no officer: a title nothing recognizes (a refusal), or one
+#: deliberately no officer (a budget cabinet: excluded by decision, counted apart). The
+#: cross-source refusals are the conformed tier's.
 REFUSAL_TITLE_UNRECOGNIZED = "title_unrecognized"
+REFUSAL_NOT_AN_OFFICER = "not_an_officer"
 
 
 def committee_rows(
@@ -292,6 +302,7 @@ class _Sighting:
     resource_id: str
     signature: dict[str, Any]
     committee: dict[str, Any]
+    title: Title | None = None
 
 
 #: WSL renders a missing ``DateTime`` as ``0001-01-01`` (#650: Senate Ways & Means, 2009-10);
@@ -313,16 +324,19 @@ def _hearing_day(value: Any) -> date | None:
     return day if day >= _HEARING_FLOOR else None
 
 
-def _title_key(position: str | None) -> tuple[str | None, str | None, str | None]:
-    """``(officer_kind, qualifier_slug, refusal)`` — ``None`` kind and refusal for a plain
-    member, who is no officer and stages nothing."""
+def _title_key(position: str | None) -> tuple[Title | None, str | None, str | None]:
+    """``(title, qualifier_slug, refusal)`` — the title ``None`` with a refusal for a row that
+    builds no officer, and all ``None`` for a plain member, who stages nothing. A refused or
+    excluded row keys on its own text, spacing collapsed, in the slug's place."""
     try:
         title = classify_position(position)
     except UnrecognizedTitle:
         return None, " ".join((position or "").split()), REFUSAL_TITLE_UNRECOGNIZED
+    if title.excluded:
+        return None, " ".join((position or "").split()), REFUSAL_NOT_AN_OFFICER
     if title.kind is None:
         return None, None, None
-    return title.kind, (qualifier_slug(title.qualifier) if title.qualifier else None), None
+    return title, (qualifier_slug(title.qualifier) if title.qualifier else None), None
 
 
 def committee_officer_rows(
@@ -333,30 +347,35 @@ def committee_officer_rows(
     Each action's ``Committee`` names the committee and each signature its member (by WSL
     ``MemberId``), so no name is matched. A title is read by its words
     (:func:`~usa_wa_adapter_legislature.committee_actions.officers.classify_position`); one
-    nothing recognizes stages with ``refusal`` set. Sightings are observations: a row says
-    the title was signed under between ``first_sighted`` and ``last_sighted``, never when it
-    was conferred. The biennium is the request's, from the resource id."""
+    nothing recognizes stages with ``refusal`` ``title_unrecognized``, one deliberately no
+    officer (a budget cabinet) with ``not_an_officer``. ``membership_type`` is ``acting`` only
+    where every sighting says so: a member who signed as Acting Chair and as Chair held the
+    chair. Sightings are observations: a row says the title was signed under between
+    ``first_sighted`` and ``last_sighted``, never when it was conferred. The biennium is the
+    request's, from the resource id."""
     groups: dict[tuple[str, str, str, str | None, str | None], list[_Sighting]] = {}
-    refused: set[tuple[str, str, str, str | None, str | None]] = set()
+    reasons: dict[tuple[str, str, str, str | None, str | None], str] = {}
     for resource_id, wire in _latest_wires(store, COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX):
         biennium, _ = parse_committee_exec_actions_resource_id(resource_id)
         for action in parse(wire):
             committee = action.get("Committee") or {}
             day = _hearing_day(action.get("HearingDate"))
             for signature in signatures(action):
-                kind, slug, refusal = _title_key(signature.get("Position"))
-                if kind is None and refusal is None:
+                title, slug, refusal = _title_key(signature.get("Position"))
+                if title is None and refusal is None:
                     continue
                 key = (
                     biennium,
                     _text(committee.get("Id")) or "",
                     _text(signature.get("MemberId")) or "",
-                    kind,
+                    title.kind if title else None,
                     slug,
                 )
                 if refusal:
-                    refused.add(key)
-                groups.setdefault(key, []).append(_Sighting(day, resource_id, signature, committee))
+                    reasons[key] = refusal
+                groups.setdefault(key, []).append(
+                    _Sighting(day, resource_id, signature, committee, title)
+                )
     rows = []
     for key in sorted(groups, key=lambda k: tuple(part or "" for part in k)):
         biennium, committee_id, member_id, kind, slug = key
@@ -364,7 +383,9 @@ def committee_officer_rows(
         dated = [s for s in seen if s.day is not None]
         first = min(seen, key=lambda s: (s.day or date.max, s.resource_id))
         last = seen[-1]
-        title = None if key in refused else classify_position(last.signature.get("Position"))
+        acting = all(
+            s.title is not None and s.title.membership_type == MEMBERSHIP_ACTING for s in seen
+        )
         rows.append(
             {
                 "biennium": biennium,
@@ -375,9 +396,12 @@ def committee_officer_rows(
                 "name": last.signature.get("Name"),
                 "position": last.signature.get("Position"),
                 "officer_kind": kind,
-                "qualifier": title.qualifier if title else None,
-                "qualifier_slug": None if key in refused else slug,
-                "refusal": REFUSAL_TITLE_UNRECOGNIZED if key in refused else None,
+                "qualifier": last.title.qualifier if last.title else None,
+                "qualifier_slug": None if key in reasons else slug,
+                "refusal": reasons.get(key),
+                "membership_type": None
+                if key in reasons
+                else (MEMBERSHIP_ACTING if acting else MEMBERSHIP_PRINCIPAL),
                 "first_sighted": dated[0].day if dated else None,
                 "last_sighted": dated[-1].day if dated else None,
                 "signatures": len(seen),

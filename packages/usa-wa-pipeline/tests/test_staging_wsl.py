@@ -300,12 +300,12 @@ def test_an_unrecognized_title_is_staged_with_its_refusal(tmp_path) -> None:
     """Refused, never guessed — and never dropped silently: the row stays, named."""
     rows = _officer_rows(
         tmp_path,
-        {f"{BIENNIUM}:9": [_action(902, datetime(2025, 2, 1), (5, "Doe", "Co-Chair"))]},
+        {f"{BIENNIUM}:9": [_action(902, datetime(2025, 2, 1), (5, "Doe", "Co-Secretary"))]},
     )
     [row] = rows
     assert row["officer_kind"] is None
     assert row["refusal"] == "title_unrecognized"
-    assert row["position"] == "Co-Chair"
+    assert row["position"] == "Co-Secretary"
 
 
 def test_an_undated_sighting_still_attests_the_title(tmp_path) -> None:
@@ -348,3 +348,58 @@ def test_wsl_s_null_hearing_date_is_no_date(tmp_path) -> None:
     assert row["signatures"] == 2
     assert row["first_sighted"].isoformat() == "2025-02-03"
     assert row["resource_id"] == f"committee-exec-actions:{BIENNIUM}:2"
+
+
+def test_a_co_chair_stages_qualified_by_its_prefix(tmp_path) -> None:
+    rows = _officer_rows(
+        tmp_path,
+        {f"{BIENNIUM}:1": [_action(438, datetime(2025, 1, 21), (13199, "King", "Co-Chair"))]},
+    )
+    [row] = rows
+    assert (row["officer_kind"], row["qualifier"], row["qualifier_slug"]) == (
+        "committee-chair",
+        "Co",
+        "co",
+    )
+    assert row["membership_type"] == "principal" and row["refusal"] is None
+
+
+def test_an_acting_chair_stages_acting_unless_it_also_signed_as_chair(tmp_path) -> None:
+    """A member who signed both as Acting Chair and as Chair held the chair: one row, the
+    principal holding — the acting one only where every sighting says acting."""
+    acting = _officer_rows(
+        tmp_path / "a",
+        {
+            f"{BIENNIUM}:1": [
+                _action(27462, datetime(2025, 1, 26), (14208, "Angel", "Acting Chair"))
+            ]
+        },
+    )
+    assert [(r["officer_kind"], r["membership_type"]) for r in acting] == [
+        ("committee-chair", "acting")
+    ]
+    both = _officer_rows(
+        tmp_path / "b",
+        {
+            f"{BIENNIUM}:1": [
+                _action(27462, datetime(2025, 1, 26), (14208, "Angel", "Acting Chair"))
+            ],
+            f"{BIENNIUM}:2": [_action(27462, datetime(2025, 2, 9), (14208, "Angel", "Chair"))],
+        },
+    )
+    [row] = both
+    assert (row["membership_type"], row["signatures"]) == ("principal", 2)
+
+
+def test_a_cabinet_stages_as_no_officer_not_a_refusal(tmp_path) -> None:
+    rows = _officer_rows(
+        tmp_path,
+        {
+            f"{BIENNIUM}:1": [
+                _action(456, datetime(2025, 2, 1), (17226, "Mullet", "Capital Budget Cabinet"))
+            ]
+        },
+    )
+    [row] = rows
+    assert row["officer_kind"] is None
+    assert row["refusal"] == "not_an_officer"
