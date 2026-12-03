@@ -118,6 +118,9 @@ IDENTITY_ALIASES: dict[str, str] = {
 
 #: Adjudicated splits: fold → boundary session year. Records before the boundary form one
 #: identity, records at or after it another — each keyed by its *own* earliest year.
+#: A listed fold raises unless its pre-floor rows sit on both sides of the boundary (#663):
+#: an edition that drops or re-dates one side must not mint the fold as one person while
+#: :func:`split_folds` still says two.
 IDENTITY_SPLITS: dict[str, int] = {
     # An 1899 Populist in LD44 and a 1947-65 Republican in LD6: a 48-year gap, fully
     # disjoint seat lineage, and a party era apart. Near-certainly two people.
