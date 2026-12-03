@@ -31,7 +31,8 @@ parity probes ran, after publish, and is counted like them.
 So do the roster annotation windows' counts (``annotation_windows``, #501 D6a):
 ``contradicted`` names an operator event its own roster clause disagrees with. And the
 committee officers (``committee_officers``, #650): staged, built and refused per biennium,
-the join rate, and every refusal by name.
+the join rate, a sample of the refusals by name, and the titles excluded by decision (a
+budget cabinet), counted apart under ``excluded``.
 
 Exit ``0`` clean · ``1`` any gated counter nonzero · ``4`` degraded — the build
 holds no sponsors, no roster rows, or sponsors with no ballot rows. Each would
