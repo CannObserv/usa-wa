@@ -96,6 +96,7 @@ from usa_wa_adapter_legislature.sponsors.roster_hygiene import (
 )
 from usa_wa_common.legislative_calendar import WA_TERMS, term_biennium_on
 from usa_wa_common.seats import district_number
+from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.crosswalk import merge_map, resolve_merged
 from usa_wa_pipeline.conformed.elect import build_elect_spans
 from usa_wa_pipeline.conformed.house import build_house_spans
@@ -183,6 +184,10 @@ class SpanInputs:
     #: Empty builds no officer.
     committee_officers: list[dict[str, Any]] = field(default_factory=list)
     committees: list[dict[str, Any]] = field(default_factory=list)
+    #: #675's adopted officers (``stg_journal_committee_officers``): what each day-one
+    #: Journal prints, names only. Joined to ids against ``sponsors`` and ``committees``
+    #: inside the build, so every job that rebuilds the spans joins them alike.
+    journal_officers: list[dict[str, Any]] = field(default_factory=list)
 
 
 def seatings_from_sponsors(rows: list[dict[str, Any]]) -> list[Seating]:
@@ -668,6 +673,7 @@ def without_future_bienniums(inputs: SpanInputs, *, current_biennium: str) -> Sp
         sponsors=[r for r in inputs.sponsors if _current_or_past(r)],
         committee_members=[r for r in inputs.committee_members if _current_or_past(r)],
         committee_officers=[r for r in inputs.committee_officers if _current_or_past(r)],
+        journal_officers=[r for r in inputs.journal_officers if _current_or_past(r)],
     )
     if future:
         logger.info(
@@ -766,7 +772,9 @@ def build_families(
     The committee officers (``conformed.officers``, #650) join the WSL family after the
     memberships are final: each officer span is clamped to its holder's ``committee`` span on
     the same committee, so a departure or a chamber move that ends the membership ends the
-    title. A caller that reports passes ``officer_report`` for the refusals.
+    title. A caller that reports passes ``officer_report`` for the refusals. The day-one
+    Journals' adoptions (``conformed.adopted``, #675) are joined to ids here and folded into
+    the same build, so an adoption and the sightings of one tenure are one span.
 
     ``as_of`` (:func:`as_of_date`, usa-wa#617) reaches both families, each of which drops
     the events not yet due on it; those are logged here, once. The member-elects read every
@@ -835,12 +843,19 @@ def build_families(
         )
     if never_seated_stale is not None:
         never_seated_stale.extend(stale)
+    officer_report = officer_report if officer_report is not None else OfficerReport()
     officers = build_officer_spans(
         inputs.committee_officers,
         sponsors=inputs.sponsors,
         committees=inputs.committees,
         memberships=families[SOURCE],
         current_biennium=current_biennium,
+        adopted=adopt_officers(
+            inputs.journal_officers,
+            sponsors=inputs.sponsors,
+            committees=inputs.committees,
+            report=officer_report.adoption,
+        ),
         report=officer_report,
     )
     families[SOURCE] = [*families[SOURCE], *elect, *officers]

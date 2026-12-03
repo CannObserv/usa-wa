@@ -160,6 +160,34 @@ them under `committee_officers` with each biennium's join rate — counted, neve
 role one open period with no stated limit; `assignments_boundary_intervals` holds an officer's
 interval inside the D6 rule (`sighted`) rather than to it.
 
+**An adoption and its sightings are one tenure** (#675, `conformed/adopted.py`). Each chamber
+adopts its committees on a session's first day; `stg_journal_committee_officers` stages what
+the Journal prints, names only. `adopt_officers` joins each row inside its chamber and
+biennium, **exact or refused, never fuzzy**: the committee by its name folded for case,
+spacing and punctuation, the member by surname plus the first printed initial. Three curated
+tables carry what a name cannot: `DAY_ONE_COMMITTEES` (a committee WSL renamed since day
+one), `PRINTED_NAME_ALIASES` (a member renamed since) and `PRESIDING_OFFICER_CHAIRS` (the Lt.
+Governor chairs Senate Rules and is no senator: refused `presiding_officer`, whoever shares
+the surname; #479, #644). The officer build then folds an adoption with the CAS row on the
+key the span is published under (biennium, committee, member, kind, qualifier), so
+`assignments_key` never sees two rows:
+
+| Evidence | Span |
+|---|---|
+| both | one; start `dated` on the adoption day, the sightings still narrow the end |
+| Journal only (Rules reports no bills) | one; `dated` start, ending as a sighted span ends, no sighting |
+| CAS only (named after day one) | unchanged, `observed` |
+| a mid-session change | two holders of one role, overlapping: nothing dates the handover |
+
+An adoption never moves evidence: one a sighting precedes dates nothing (`kept_observed`);
+one outside the tenure is refused (`adoption_outside_tenure`) and the sighted span builds as
+before; one whose CAS row is refused is refused with it. `registry_coverage` reports all of
+it under `committee_officers.adopted`, per Journal, with `not_latest` — counted,
+never gated. The join runs inside `build_families`, from staging, so the registrar and the
+coverage probe rebuild the same spans. A qualified role only a Journal names takes the
+Journal's printing; CAS names any role both print. **A new biennium's Journals plug in with
+no code change**; a renamed committee or member is refused by name until curated.
+
 **Roles and seats are structural, not registered** (`conformed/roles.py`). A
 Role is a named slot in an Organization; an Assignment binds one in time
 (ONTOLOGY.md § 2). The span already carries the slot's identity as
@@ -319,7 +347,9 @@ naming it; an assignment **once per biennium it covers**, the rule the Postgres
 emitter applied, moved from emit time to build time — except a committee officer (#650), cited
 by the wires that date its published interval: the first sighting's always, the last sighting's
 once the span has closed, so an open span's citations hold still through a session instead of
-re-minting this dataset each night a report is signed; a
+re-minting this dataset each night a report is signed, plus the Journal that adopted them where
+it dated the published start (#675: `start_basis` `dated` on the adoption's own day; an adoption
+that dated nothing is never cited); a
 role by the union of its assignments' citations, since `role_for_span` is a pure
 function of the seat and there is no staging row to cite.
 

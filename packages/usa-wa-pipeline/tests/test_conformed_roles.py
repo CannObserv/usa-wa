@@ -363,3 +363,38 @@ def test_an_acting_holder_never_names_the_slot() -> None:
     assert officer_qualifiers([acting]) == {
         "committee-vice-chair-role:4024:operating": ("Operating", None)
     }
+
+
+def _titled(**over) -> dict:
+    row = {
+        "biennium": "2025-26",
+        "committee_id": "4024",
+        "officer_kind": "committee-vice-chair",
+        "position": "Vice Chair, Operating",
+        "qualifier": "Operating",
+        "qualifier_slug": "operating",
+    }
+    row.update(over)
+    return row
+
+
+def test_a_role_only_a_journal_names_shows_the_journal_s_qualifier() -> None:
+    """#675: a qualified role no CAS signer ever held under is named as its Journal prints
+    it — the source's own text, never invented."""
+    adopted = _titled(
+        position="Asst. Ranking Member, Capital", qualifier="Capital", qualifier_slug="capital"
+    )
+    qualifiers = officer_qualifiers([_titled()], adopted=[adopted])
+    assert qualifiers == {
+        "committee-vice-chair-role:4024:capital": ("Capital", "Asst. Ranking Member, Capital"),
+        "committee-vice-chair-role:4024:operating": ("Operating", "Vice Chair, Operating"),
+    }
+
+
+def test_cas_names_a_role_both_sources_print() -> None:
+    """A role CAS names keeps its name: the Journal abbreviates (``Asst.``), and a role's
+    published name must not flip with the source that happened to print it last."""
+    adopted = _titled(biennium="2027-28", position="V. Chair, Operating", qualifier="OPERATING")
+    assert officer_qualifiers([_titled()], adopted=[adopted]) == {
+        "committee-vice-chair-role:4024:operating": ("Operating", "Vice Chair, Operating")
+    }

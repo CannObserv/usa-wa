@@ -321,6 +321,21 @@ def test_an_officer_interval_wider_than_the_rule_fails(over: dict) -> None:
     assert ("k", "sighted") in _failures([_officer_row(**over)])
 
 
+def test_an_adopted_officer_s_dated_start_is_exact() -> None:
+    """#675: a day-one Journal dates the start, so its interval is the day (rule 4); the
+    sightings still narrow the end."""
+    adopted = _officer_row(start_basis="dated", valid_from_latest="2023-01-09")
+    assert _failures([adopted]) == []
+    # an officer only the Journal names: nothing sights it, so the end is the rule's
+    assert _failures([{**adopted, "valid_to_earliest": "2023-01-09"}]) == []
+
+
+def test_an_adopted_officer_s_start_bound_past_its_adoption_fails() -> None:
+    """A dated start whose interval still ends at the first sighting was not dated."""
+    row = _officer_row(start_basis="dated")
+    assert ("k", "inexact_dated") in _failures([row])
+
+
 def test_only_an_officer_may_narrow_an_observed_interval() -> None:
     """A seat's observed interval is still exactly the rule: no sighting narrows it."""
     assert ("k", "interval") in _failures([_term_row(valid_from_latest="2021-03-01")])

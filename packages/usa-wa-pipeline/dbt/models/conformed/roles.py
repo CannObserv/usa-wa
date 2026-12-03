@@ -7,6 +7,7 @@ registry; only the organization it belongs to is registry-joined.
 """
 
 from clearinghouse_core.registry import KIND_ORG, KIND_ROLE
+from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.roles import ROLE_SCHEMA, officer_qualifiers, role_rows
 from usa_wa_pipeline.conformed.spans import entity_index
 from usa_wa_pipeline.frames import typed_relation
@@ -22,9 +23,15 @@ def model(dbt, session):
         dbt.ref("assignments").df().to_dict("records"),
         entity_index(crosswalk_frame(KIND_ORG)),
         entity_index(crosswalk_frame(KIND_ROLE)),
-        # #650: a qualified officer role shows the qualifier as WSL prints it
+        # #650: a qualified officer role shows the qualifier as WSL prints it; #675: one
+        # only a day-one Journal names, as the Journal prints it
         qualifiers=officer_qualifiers(
-            dbt.ref("stg_wsl_committee_officers").df().to_dict("records")
+            dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
+            adopted=adopt_officers(
+                dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
+                sponsors=dbt.ref("stg_wsl_sponsors").df().to_dict("records"),
+                committees=dbt.ref("stg_wsl_committees").df().to_dict("records"),
+            ),
         ),
     )
     # `district` is null for party/committee roles, and a plain int64 column

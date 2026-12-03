@@ -222,6 +222,33 @@ def test_the_committee_officers_are_reported_by_biennium_with_each_refusal_named
     assert "committee_officers" not in result.counters["integrity_failures"]
 
 
+def test_the_adopted_officers_are_reported_by_journal_with_each_refusal_named():
+    """#675: an adoption that joins nothing is counted and named, never gated."""
+    adoption = {
+        "journal": "sj_25_001",
+        "chamber": "Senate",
+        "biennium": CURRENT,
+        "adopted_on": "2025-01-13",
+        "committee_name": "Rules",
+        "printed_name": "Heck",
+        "surname": "Heck",
+        "position": "Chair",
+        "officer_kind": "committee-chair",
+        "refusal": None,
+        "latest_issue": True,
+        "source": "usa_wa_legislature_journal",
+        "resource_id": "legjournal:sj_25_001:d7e025565c75",
+    }
+    result = _run(_staging(journal_officers=[adoption]))
+    report = result.counters["committee_officers"]["adopted"]
+    assert report["journals"]["sj_25_001"]["staged"] == 1
+    assert report["journals"]["sj_25_001"]["refused"] == {"committee_not_listed": 1}
+    assert [(r["printed_name"], r["reason"]) for r in report["refusals"]] == [
+        ("Heck", "committee_not_listed")
+    ]
+    assert "committee_officers" not in result.counters["integrity_failures"]
+
+
 # --- the job, against the test database's (empty) registry --------------------
 
 

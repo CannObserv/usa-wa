@@ -22,6 +22,8 @@ def test_load_staging_reads_the_tables_the_assignments_model_reads(tmp_path):
     assert staging["committee_members"] == []
     # #650: the officer family's two inputs, empty in a build with no CAS wires
     assert staging["committee_officers"] == [] and staging["committees"] == []
+    # #675: the day-one Journals' adoptions, empty with no Journal archived
+    assert staging["journal_officers"] == []
 
 
 def test_the_staging_inputs_are_the_models_the_assignments_model_refs():

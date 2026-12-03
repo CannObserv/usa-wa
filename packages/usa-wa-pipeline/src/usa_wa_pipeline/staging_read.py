@@ -25,6 +25,7 @@ STAGING_INPUTS = {
     "elections": "stg_sos_election",
     "committee_officers": "stg_wsl_committee_officers",
     "committees": "stg_wsl_committees",
+    "journal_officers": "stg_journal_committee_officers",
 }
 
 

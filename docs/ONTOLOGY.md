@@ -164,6 +164,8 @@ membership of the committee where it starts or ends inside the term (`derived`: 
 chamber move ends the title with the seat). The sightings never date an edge; they narrow the
 interval (below). Outside both sets: a mid-session successor overlaps the predecessor, and no
 operator event names a title. An officer who signs nothing is unseen; a gap is never stitched.
+From 2025-26 a day-one Journal's adoption dates the start (`dated`, #675): one span with the
+sightings, never a second, and the only evidence of an officer who signs nothing.
 
 `SEAT_KINDS = (chamber-senate, chamber-house, committee)` — the seat-scoped subset. `party` is an
 affiliation, not a seat. A seat-scoped operator event MUST name a `SEAT_KINDS` value; a typo would

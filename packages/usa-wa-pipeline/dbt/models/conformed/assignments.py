@@ -41,6 +41,8 @@ def model(dbt, session):
             # #650: the committee officers, clamped to the memberships built beside them
             committee_officers=dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
             committees=dbt.ref("stg_wsl_committees").df().to_dict("records"),
+            # #675: the day-one Journals' adoptions, folded with the sightings of one tenure
+            journal_officers=dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
             events=operator_events(),
         ),
         # USA_WA_BIENNIUM pins a scoped rebuild; shared with both probes
