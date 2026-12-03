@@ -29,6 +29,13 @@ the binding its live clients loaded for the night's pulls with the vendored one
 any harvest failure: the chain still builds and publishes (a wire the vendored binding rejects
 re-parses through the live WSDL, ``WSLClient.offline``), and ``OnFailure=`` mails the operator
 (MODULES-LEGISLATURE.md § Vendored WSDLs).
+
+**The committee-actions window (#649).** After the daily set, the job runs the nightly
+``CommitteeActionService`` pass (``committee_actions.passes.harvest_window``): the filing
+biennium's reported-out lists over a few trailing days, and every bill they name.
+It reads the roster this run just landed, runs on its own client (whose binding joins the drift
+check), keeps its counters under ``committee_actions``, and degrades the run on any loss. A run
+pinned to another biennium asks no window.
 """
 
 from __future__ import annotations
@@ -55,6 +62,10 @@ from clearinghouse_domain_legislative.terms import (
     biennium_start_year,
     next_biennium,
     previous_biennium,
+)
+from usa_wa_adapter_legislature.committee_actions.passes import (
+    harvest_window,
+    window_degraded,
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.meetings.windows import biennium_window, meetings_resource_id
@@ -566,6 +577,12 @@ def job_outcome(
             },
         )
     passes_degraded = False
+    if window_degraded(counters.get("committee_actions")):
+        passes_degraded = True
+        logger.warning(
+            "wsl_raw_harvest_committee_actions_degraded",
+            extra={"committee_actions": counters["committee_actions"], "issue": "#649"},
+        )
     for key, issue in (("next_biennium", "#599"), ("outgoing_biennium", "#597")):
         if _pass_degraded(counters.get(key)):
             passes_degraded = True
@@ -583,11 +600,27 @@ def job_outcome(
     return JobResult.ok(reported)
 
 
+def _site_today() -> date:
+    """Today on the site's (Pacific) calendar — the day the filing rule reads (#597)."""
+    return datetime.now(SITE_TZ).date()
+
+
+async def _committee_actions(root: Path, client: WSLClient, biennium: str) -> dict[str, Any]:
+    """The nightly ``CommitteeActionService`` window (#649), for the run's own biennium only:
+    a run pinned elsewhere (a rehearsal) refreshes nothing else, as the roster passes don't."""
+    today = _site_today()
+    current = filing_biennium_on(today)
+    if biennium != current:
+        return {"biennium": current, "window": None, "pinned": biennium}
+    return await harvest_window(RawStore(root, SOURCE_SLUG), client, today=today)
+
+
 async def _harvest_job(ctx: JobContext) -> JobResult:
     root = Path(ctx.args.root) if ctx.args.root else get_raw_root()
     committees = WSLClient("CommitteeService")
     meetings = WSLClient("CommitteeMeetingService")
     sponsors = WSLClient("SponsorService")
+    actions = WSLClient("CommitteeActionService")
     counters = await harvest_raw(
         root,
         ttl_days=ctx.args.ttl_days,
@@ -595,9 +628,11 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
         meeting_client=meetings,
         sponsor_client=sponsors,
     )
+    # After the roster landed: the window reads it from the store (#649).
+    counters["committee_actions"] = await _committee_actions(root, actions, counters["biennium"])
     # After the pulls, on the bindings they loaded: the check costs WSL no request (#563).
     try:
-        counters.update(binding_drift((committees, meetings, sponsors)))
+        counters.update(binding_drift((committees, meetings, sponsors, actions)))
     except Exception:
         # The wires already landed: a crashing check degrades the run, counters intact.
         logger.exception("wsl_raw_harvest_wsdl_check_failed", extra={"issue": "#563"})

@@ -1,0 +1,245 @@
+"""The ``CommitteeActionService`` backfill one-shot (#649): every closed biennium from the floor.
+
+    python -m usa_wa_adapter_legislature.committee_actions.raw_backfill \\
+        [--first 2003-04] [--last 2025-26] [--root PATH] [--no-nightly-guard]
+
+Walks ``--first`` → ``--last`` (default: :data:`~.harvest.CAS_FLOOR` → the last biennium
+before the filing one), landing each biennium's reported-out lists and every listed bill's
+executive actions (:func:`~.harvest.backfill_biennium`). **Resumable:** a resource already in
+the store is never asked for again, and manifests close every
+:data:`~.harvest.CHUNK` records, so a rerun after a crash, a pause or an error picks up where
+the store stops.
+
+**Never beside the nightly.** The WSL limiter is per process (``transport._WSL_LIMITER``), so
+a backfill running with ``usa-wa-pipeline.service`` would double the request rate on WSL. Before
+the first request and at every chunk edge the guard (:func:`pipeline_conflict`) asks systemd
+whether the nightly is running or due within ``--margin-minutes``; if so the run closes its
+chunk and stops ``ok`` with ``paused`` set. It fails closed: a schedule it cannot read is a
+reason to stop. ``--no-nightly-guard`` is for a host without the units. One backfill at a time:
+a second is refused by an exclusive lock beside the store's ``latest.json``.
+
+Outcome: ``ok`` when complete or paused, ``degraded`` when a biennium ends with a missing
+roster or a failed fetch (rerun to retry them), ``failed`` when another backfill holds the lock.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import fcntl
+import json
+import subprocess
+import time
+from collections.abc import Callable, Iterator
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+from clearinghouse_core.job import JobContext, JobResult, run_job
+from clearinghouse_core.logging import get_logger
+from clearinghouse_core.rawstore import RawStore, get_raw_root
+from clearinghouse_domain_legislative.terms import (
+    biennium_start_year,
+    next_biennium,
+    previous_biennium,
+)
+from usa_wa_adapter_legislature.committee_actions.passes import (
+    CAS_FLOOR,
+    CHUNK,
+    Paused,
+    RunRoller,
+    backfill_biennium,
+)
+from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+from usa_wa_adapter_legislature.parsing import (
+    parse_committees,
+    parse_legislation_reported_out_of_committee,
+)
+from usa_wa_adapter_legislature.transport import WSLClient
+from usa_wa_common.legislative_calendar import SITE_TZ, filing_biennium_on
+
+logger = get_logger(__name__)
+
+JOB_SLUG = "wsl-cas-backfill"
+
+#: Beside ``latest.json``; held for the whole run.
+LOCK_NAME = ".cas-backfill.lock"
+
+PIPELINE_SERVICE = "usa-wa-pipeline.service"
+PIPELINE_TIMER = "usa-wa-pipeline.timer"
+
+#: How long before the nightly the guard stops: well over a chunk's paced calls.
+DEFAULT_MARGIN_MINUTES = 20
+
+
+def pipeline_conflict(
+    now: datetime,
+    *,
+    margin: timedelta,
+    run: Callable[..., subprocess.CompletedProcess] = subprocess.run,
+) -> str | None:
+    """Why the backfill must not ask WSL now, or ``None``: the nightly is running, or its timer
+    elapses within ``margin``. Fails closed — a schedule it cannot read is a reason too."""
+    try:
+        active = run(["systemctl", "is-active", "--quiet", PIPELINE_SERVICE], check=False)
+        if active.returncode == 0:
+            return f"{PIPELINE_SERVICE} is running"
+        listed = run(
+            ["systemctl", "list-timers", PIPELINE_TIMER, "--all", "--output=json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        timers = json.loads(listed.stdout or "[]")
+        next_us = next(t["next"] for t in timers if t.get("unit") == PIPELINE_TIMER)
+    except (OSError, ValueError, StopIteration, KeyError, TypeError) as exc:
+        return f"cannot read {PIPELINE_TIMER}'s schedule ({type(exc).__name__})"
+    due = datetime.fromtimestamp(next_us / 1_000_000, UTC)
+    if due - now <= margin:
+        return f"the nightly starts at {due:%H:%MZ}"
+    return None
+
+
+@contextlib.contextmanager
+def exclusive_lock(path: Path) -> Iterator[bool]:
+    """Hold ``path``'s exclusive ``flock`` for the block; yields whether it was free."""
+    with open(path, "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        yield True
+
+
+def bienniums_between(first: str, last: str) -> list[str]:
+    """Every biennium from ``first`` to ``last``, inclusive."""
+    if biennium_start_year(first) > biennium_start_year(last):
+        raise ValueError(f"--first {first} is after --last {last}")
+    walk = [first]
+    while walk[-1] != last:
+        walk.append(next_biennium(walk[-1]))
+    return walk
+
+
+def default_last(today: date) -> str:
+    """The last biennium the nightly window no longer covers: the one before the filing
+    biennium (#597). 2025-26 from the 2026-12-07 flip."""
+    return previous_biennium(filing_biennium_on(today))
+
+
+async def run_backfill(
+    store: RawStore,
+    client: Any,
+    bienniums: list[str],
+    *,
+    guard: Callable[[], str | None] | None,
+    every: int = CHUNK,
+    parse_roster: Callable[[bytes], list[dict]] = parse_committees,
+    parse_reported: Callable[[bytes], list[dict]] = parse_legislation_reported_out_of_committee,
+) -> dict[str, Any]:
+    """Backfill ``bienniums`` in order. ``calls`` counts the requests made (landed or failed),
+    ``seconds`` the wall time; ``paused`` names the guard's reason when it stopped the run."""
+    started = time.monotonic()
+    counters: dict[str, Any] = {"bienniums": [], "paused": None, "complete": False}
+    reason = guard() if guard else None
+    if reason:
+        counters["paused"] = reason
+    else:
+        roller = RunRoller(store, every=every, guard=guard)
+        try:
+            for biennium in bienniums:
+                done = await backfill_biennium(
+                    store,
+                    roller,
+                    client,
+                    biennium,
+                    parse_roster=parse_roster,
+                    parse_reported=parse_reported,
+                )
+                counters["bienniums"].append(done)
+                logger.info("wsl_cas_backfill_biennium", extra={"counters": done})
+        except Paused as paused:
+            counters["paused"] = str(paused)
+            if paused.counters is not None:
+                counters["bienniums"].append(paused.counters)
+        finally:
+            roller.close()
+    passes = counters["bienniums"]
+    counters["calls"] = sum(
+        p[kind]["fetched"] + p[kind]["errors"] for p in passes for kind in ("lists", "actions")
+    )
+    counters["seconds"] = round(time.monotonic() - started, 1)
+    counters["complete"] = (
+        counters["paused"] is None
+        and len(passes) == len(bienniums)
+        and all(p["complete"] for p in passes)
+    )
+    return counters
+
+
+async def _backfill_job(ctx: JobContext) -> JobResult:
+    root = Path(ctx.args.root) if ctx.args.root else get_raw_root()
+    store = RawStore(root, WSL_SOURCE_SLUG)
+    store.source_dir.mkdir(parents=True, exist_ok=True)
+    first = ctx.args.first
+    last = ctx.args.last or default_last(datetime.now(SITE_TZ).date())
+    with exclusive_lock(store.source_dir / LOCK_NAME) as held:
+        if not held:
+            return JobResult.failed({"refused": "another backfill holds the lock"})
+        margin = timedelta(minutes=ctx.args.margin_minutes)
+        guard = (
+            None
+            if ctx.args.no_nightly_guard
+            else lambda: pipeline_conflict(datetime.now(UTC), margin=margin)
+        )
+        counters = await run_backfill(
+            store,
+            WSLClient("CommitteeActionService"),
+            bienniums_between(first, last),
+            guard=guard,
+            every=CHUNK,
+        )
+    if counters["complete"] or counters["paused"]:
+        return JobResult.ok(counters)
+    return JobResult.degraded(counters)
+
+
+def _add_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--root", default=None, help="Raw store root (default USA_WA_RAW_ROOT).")
+    parser.add_argument(
+        "--first", default=CAS_FLOOR, help=f"First biennium (default the floor, {CAS_FLOOR})."
+    )
+    parser.add_argument(
+        "--last",
+        default=None,
+        help="Last biennium, inclusive (default the one before the filing biennium).",
+    )
+    parser.add_argument(
+        "--margin-minutes",
+        type=float,
+        default=DEFAULT_MARGIN_MINUTES,
+        help="Stop when the nightly is due within this many minutes.",
+    )
+    parser.add_argument(
+        "--no-nightly-guard",
+        action="store_true",
+        help="Skip the systemd check: only on a host without usa-wa-pipeline's units.",
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Backfill ``CommitteeActionService`` executive actions into the raw store."""
+    return run_job(
+        JOB_SLUG,
+        _backfill_job,
+        argv=argv,
+        prog="python -m usa_wa_adapter_legislature.committee_actions.raw_backfill",
+        description="Backfill WSL committee executive actions into the raw store (#649).",
+        extra_args=_add_args,
+        dry_run=False,
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -573,15 +573,22 @@ class TestWsdlDrift:
             checked.extend(clients)
             return {"wsdl_drift": ["SponsorService"], "wsdl_unchecked": []}
 
+        async def fake_window(store, client, *, today):
+            harvested["actions"] = client
+            return {"window": None}
+
         monkeypatch.setattr(raw_harvest, "harvest_raw", fake_harvest)
+        monkeypatch.setattr(raw_harvest, "harvest_window", fake_window)
         monkeypatch.setattr(raw_harvest, "binding_drift", fake_drift)
         ctx = self._ctx(tmp_path)
         result = await raw_harvest._harvest_job(ctx)
 
+        # The CAS window's client is checked too (#649): its WSDL is vendored beside the three.
         assert {c.service for c in harvested.values()} == {
             "CommitteeService",
             "CommitteeMeetingService",
             "SponsorService",
+            "CommitteeActionService",
         }
         assert sorted(map(id, checked)) == sorted(map(id, harvested.values()))
         assert result.counters["wsdl_drift"] == ["SponsorService"]
@@ -600,6 +607,10 @@ class TestWsdlDrift:
         def crashing_drift(clients):
             raise AttributeError("zeep moved an internal")
 
+        async def no_window(store, client, *, today):
+            return {"window": None}
+
+        monkeypatch.setattr(raw_harvest, "harvest_window", no_window)
         monkeypatch.setattr(raw_harvest, "harvest_raw", fake_harvest)
         monkeypatch.setattr(raw_harvest, "binding_drift", crashing_drift)
         ctx = self._ctx(tmp_path)
@@ -613,6 +624,73 @@ class TestWsdlDrift:
 
     def test_a_failed_drift_check_degrades(self) -> None:
         assert job_outcome({**self.OK_RUN, "wsdl_check_failed": 1}).outcome == "degraded"
+
+
+class TestCommitteeActionsWindow:
+    """The nightly ``CommitteeActionService`` window (#649) runs inside this job: after the
+    roster it reads has landed, before ``dbt build``, on its own client."""
+
+    OK_RUN = {"biennium": "2027-28", "fetched": 6, "unchanged": 0, "skipped_fresh": 0, "errors": 0}
+    QUIET = {
+        "biennium": "2027-28",
+        "window": ["2027-02-17", "2027-02-20"],
+        "roster_missing": 0,
+        "lists": {"errors": 0},
+        "actions": {"errors": 0},
+    }
+
+    async def _job(self, tmp_path, monkeypatch, window, *, today=date(2027, 2, 20), run=None):
+        seen: dict[str, object] = {}
+
+        async def fake_harvest(root, *, ttl_days, **clients):
+            return dict(run or self.OK_RUN)
+
+        async def fake_window(store, client, *, today):
+            seen.update(store=store, client=client, today=today)
+            return window
+
+        monkeypatch.setattr(raw_harvest, "harvest_raw", fake_harvest)
+        monkeypatch.setattr(raw_harvest, "harvest_window", fake_window)
+        monkeypatch.setattr(
+            raw_harvest, "binding_drift", lambda c: {"wsdl_drift": [], "wsdl_unchecked": []}
+        )
+        monkeypatch.setattr(raw_harvest, "_site_today", lambda: today)
+        result = await raw_harvest._harvest_job(TestWsdlDrift._ctx(tmp_path))
+        return result, seen
+
+    async def test_the_window_runs_on_the_store_with_the_cas_client(
+        self, tmp_path, monkeypatch
+    ) -> None:
+        result, seen = await self._job(tmp_path, monkeypatch, self.QUIET)
+        assert seen["client"].service == "CommitteeActionService"
+        assert seen["store"].root == tmp_path
+        assert seen["store"].source == SOURCE_SLUG
+        assert seen["today"] == date(2027, 2, 20)
+        assert result.counters["committee_actions"] == self.QUIET
+        assert result.outcome == "ok"
+
+    async def test_a_lossy_window_degrades_the_job(self, tmp_path, monkeypatch, caplog) -> None:
+        lossy = {**self.QUIET, "actions": {"errors": 2}}
+        with caplog.at_level(logging.WARNING):
+            result, _ = await self._job(tmp_path, monkeypatch, lossy)
+        assert result.outcome == "degraded"
+        assert result.counters["fetched"] == self.OK_RUN["fetched"]
+        assert any(
+            r.message == "wsl_raw_harvest_committee_actions_degraded" for r in caplog.records
+        )
+
+    async def test_a_pinned_run_asks_no_window(self, tmp_path, monkeypatch) -> None:
+        """A run pinned to another biennium (a rehearsal) refreshes nothing else (#597)."""
+        result, seen = await self._job(
+            tmp_path, monkeypatch, self.QUIET, run={**self.OK_RUN, "biennium": "2023-24"}
+        )
+        assert seen == {}
+        assert result.counters["committee_actions"] == {
+            "biennium": "2027-28",
+            "window": None,
+            "pinned": "2023-24",
+        }
+        assert result.outcome == "ok"
 
 
 NEXT = "2027-28"
