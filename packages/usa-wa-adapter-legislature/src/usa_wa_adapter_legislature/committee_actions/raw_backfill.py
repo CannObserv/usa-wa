@@ -42,8 +42,8 @@ from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import RawStore, get_raw_root
 from clearinghouse_domain_legislative.terms import (
-    biennium_start_year,
-    next_biennium,
+    bienniums_in_range,
+    parse_biennium,
     previous_biennium,
 )
 from usa_wa_adapter_legislature.committee_actions.passes import (
@@ -132,14 +132,18 @@ def exclusive_lock(path: Path) -> Iterator[bool]:
         yield True
 
 
-def bienniums_between(first: str, last: str) -> list[str]:
-    """Every biennium from ``first`` to ``last``, inclusive."""
-    if biennium_start_year(first) > biennium_start_year(last):
-        raise ValueError(f"--first {first} is after --last {last}")
-    walk = [first]
-    while walk[-1] != last:
-        walk.append(next_biennium(walk[-1]))
-    return walk
+def biennium_label(value: str) -> str:
+    """``--first``/``--last``: a ``YYYY-YY`` biennium, odd start, consecutive years. Refused at
+    parse time (#649 CR 10) — a walk toward a label no biennium has never arrives."""
+    try:
+        start, end = parse_biennium(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from exc
+    if start % 2 == 0 or end != start + 1:
+        raise argparse.ArgumentTypeError(
+            f"{value!r} is not a biennium (an odd year and the next, e.g. 2025-26)"
+        )
+    return value
 
 
 def default_last(today: date) -> str:
@@ -216,7 +220,7 @@ async def _backfill_job(ctx: JobContext) -> JobResult:
         counters = await run_backfill(
             store,
             WSLClient("CommitteeActionService"),
-            bienniums_between(first, last),
+            bienniums_in_range(first, last),
             guard=guard,
             every=CHUNK,
         )
@@ -228,10 +232,14 @@ async def _backfill_job(ctx: JobContext) -> JobResult:
 def _add_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--root", default=None, help="Raw store root (default USA_WA_RAW_ROOT).")
     parser.add_argument(
-        "--first", default=CAS_FLOOR, help=f"First biennium (default the floor, {CAS_FLOOR})."
+        "--first",
+        type=biennium_label,
+        default=CAS_FLOOR,
+        help=f"First biennium (default the floor, {CAS_FLOOR}).",
     )
     parser.add_argument(
         "--last",
+        type=biennium_label,
         default=None,
         help="Last biennium, inclusive (default the one before the filing biennium).",
     )

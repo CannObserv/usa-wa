@@ -14,7 +14,7 @@ from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.committee_actions import raw_backfill
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import (
     LOCK_NAME,
-    bienniums_between,
+    biennium_label,
     exclusive_lock,
     pipeline_conflict,
     run_backfill,
@@ -75,17 +75,21 @@ class TestPipelineConflict:
 
 
 class TestBienniums:
-    def test_inclusive_by_two_years(self) -> None:
-        assert bienniums_between("2003-04", "2009-10") == [
-            "2003-04",
-            "2005-06",
-            "2007-08",
-            "2009-10",
-        ]
+    def test_a_canonical_label_passes(self) -> None:
+        assert biennium_label("2025-26") == "2025-26"
+        assert biennium_label("1999-00") == "1999-00"
 
-    def test_a_reversed_range_is_refused(self) -> None:
-        with pytest.raises(ValueError):
-            bienniums_between("2009-10", "2003-04")
+    @pytest.mark.parametrize("label", ["2025-2026", "2024-25", "2025-27", "25-26", "2025_26"])
+    def test_a_label_that_is_no_biennium_is_refused(self, label) -> None:
+        # #649 CR 10: the walk to --last never met a non-canonical label and looped forever.
+        with pytest.raises(argparse.ArgumentTypeError):
+            biennium_label(label)
+
+    def test_the_cli_refuses_a_bad_last_before_running(self, capsys) -> None:
+        with pytest.raises(SystemExit) as exit_:
+            raw_backfill.main(["--last", "2025-2026", "--no-nightly-guard"])
+        assert exit_.value.code == 2
+        assert "2025-2026" in capsys.readouterr().err
 
     def test_the_default_end_is_the_last_biennium_before_the_filing_one(self) -> None:
         assert raw_backfill.default_last(date(2026, 12, 3)) == "2023-24"
