@@ -42,8 +42,12 @@ class TestProvisioning:
     async def test_the_journal_source(self, db_session, usa_wa) -> None:
         journal = await get_or_create_leg_document_source(db_session, usa_wa, JOURNAL)
         assert journal.slug == "usa_wa_legislature_journal"
-        [claim] = await _claims(db_session, journal.id)
-        assert (claim.range_start, claim.range_end) == ("2025-26", None)
+        claims = await _claims(db_session, journal.id)
+        # #675: 2025-26 parsed and verified; every later Journal assumed until measured
+        assert sorted((c.range_start, c.range_end, c.status) for c in claims) == [
+            ("2025-26", "2025-26", "verified"),
+            ("2027-28", None, "assumed"),
+        ]
 
     async def test_one_provisioner_per_feed(self, db_session, usa_wa) -> None:
         slugs = [
