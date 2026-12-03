@@ -63,22 +63,29 @@ def test_the_named_gaps_are_absent_claims() -> None:
     assert (COMMITTEE_RANKING_MEMBER, "1979") in gaps
 
 
-def test_officer_claims_are_presence_until_parsed() -> None:
-    """Keyword presence per edition, not parsed rows: assumed, and they say so, until #650."""
+def test_directory_officer_claims_are_presence_until_parsed() -> None:
+    """Keyword presence per edition, not parsed rows: assumed, and they say so, until the
+    directories are parsed (650b-2)."""
     officers = {COMMITTEE_CHAIR, COMMITTEE_VICE_CHAIR, COMMITTEE_RANKING_MEMBER}
     for slug, claims in LEG_DOCUMENTS_COVERAGE.items():
         for claim in claims:
             assert claim.source_slug == slug
-            if claim.dimension in officers | {DAY_ONE_COMMITTEE_OFFICERS}:
-                if claim.status != CoverageStatus.absent:
-                    assert claim.status == CoverageStatus.assumed
-                    assert "#650" in claim.notes
+            if claim.dimension in officers and claim.status != CoverageStatus.absent:
+                assert claim.status == CoverageStatus.assumed
+                assert "#650" in claim.notes
 
 
-def test_the_journal_claim_is_open_ended_from_2025() -> None:
-    [claim] = LEG_DOCUMENTS_COVERAGE[JOURNAL.slug]
-    assert claim.dimension == DAY_ONE_COMMITTEE_OFFICERS
-    assert (claim.range_start, claim.range_end) == ("2025-26", None)
+def test_the_2025_journals_are_parsed_and_every_later_one_awaits_its_audit() -> None:
+    """#675 parsed the 2025 day-one Journals, so that biennium is verified, with its counts.
+    A later one is read by the same code and is assumed until its own parse is measured:
+    archiving, or parsing unwatched, is not auditing (CR 12)."""
+    parsed, later = LEG_DOCUMENTS_COVERAGE[JOURNAL.slug]
+    assert {parsed.dimension, later.dimension} == {DAY_ONE_COMMITTEE_OFFICERS}
+    assert (parsed.range_start, parsed.range_end) == ("2025-26", "2025-26")
+    assert parsed.status == CoverageStatus.verified
+    assert "138" in parsed.notes and "#675" in parsed.notes
+    assert (later.range_start, later.range_end) == ("2027-28", None)
+    assert later.status == CoverageStatus.assumed
 
 
 def test_no_two_claims_share_a_key() -> None:

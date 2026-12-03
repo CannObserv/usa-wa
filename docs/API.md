@@ -171,7 +171,9 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   From 2003-04, one span per biennium, seen on the committee reports the holder signed: the
   edges are the term's (`observed`), or the membership's where it ends sooner (`derived`), and
   `valid_from_latest` / `valid_to_earliest` are the first and last sighting. An officer who
-  signs nothing is not seen, and a mid-session successor overlaps the predecessor.
+  signs nothing is not seen, and a mid-session successor overlaps the predecessor. From 2025-26
+  the day-one Journal that adopted an officer dates the start (`start_basis` `dated`, #675),
+  the same span as the sightings, and names the officers who sign nothing (Rules).
 
 `valid_to` is a handoff date — a successor may open on the same day — and the filters are
 unchanged: `as_of` still reads the outer bounds, `valid_to` included, so on a handoff day it

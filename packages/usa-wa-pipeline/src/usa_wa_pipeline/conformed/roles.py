@@ -249,6 +249,8 @@ def _order(candidate: tuple[bool, str, str, str | None]) -> tuple[bool, str, str
 
 def officer_qualifiers(
     officers: Iterable[Mapping[str, Any]],
+    *,
+    adopted: Iterable[Mapping[str, Any]] = (),
 ) -> dict[str, tuple[str, str | None]]:
     """Each qualified officer role's key → ``(qualifier, title)`` as WSL prints them (#650).
 
@@ -260,7 +262,18 @@ def officer_qualifiers(
     the choice is deterministic), a principal's printing before an acting one's: ``acting`` is
     how a holder holds the title, not what the slot is called (CR 8), so an acting holder's
     printing never names it, and a role only acting holders signed is named from its title
-    and qualifier. Read from ``stg_wsl_committee_officers``."""
+    and qualifier. Read from ``stg_wsl_committee_officers``.
+
+    ``adopted`` (the day-one Journals' adoptions, joined to ids, #675) names only a role no
+    CAS row does: a Journal abbreviates (``Asst.``), and a role's published name must not
+    turn on which source printed it last."""
+    return {**_printed_qualifiers(adopted), **_printed_qualifiers(officers)}
+
+
+def _printed_qualifiers(
+    officers: Iterable[Mapping[str, Any]],
+) -> dict[str, tuple[str, str | None]]:
+    """One source's qualified officer roles: key → ``(qualifier, title)`` as it prints them."""
     latest: dict[str, tuple[bool, str, str, str | None]] = {}
     for row in officers:
         kind, qualifier, slug = (

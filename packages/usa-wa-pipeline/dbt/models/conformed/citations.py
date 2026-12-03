@@ -10,25 +10,35 @@ Counters were reported by `usa_wa_pipeline.parity_spans` (retired, #412 PR E), n
 emits nothing (the round-4 lesson recorded in `conformed/assignments.py`).
 """
 
+from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA, CitationInputs, citation_rows
 from usa_wa_pipeline.frames import typed_relation
 
 
 def model(dbt, session):
     dbt.config(materialized="table")
+    sponsors = dbt.ref("stg_wsl_sponsors").df().to_dict("records")
+    committees = dbt.ref("stg_wsl_committees").df().to_dict("records")
     rows, _counters = citation_rows(
         CitationInputs(
             person_crosswalk=dbt.ref("person_crosswalk").df().to_dict("records"),
             org_crosswalk=dbt.ref("org_crosswalk").df().to_dict("records"),
             roles=dbt.ref("roles").df().to_dict("records"),
             assignments=dbt.ref("assignments").df().to_dict("records"),
-            sponsors=dbt.ref("stg_wsl_sponsors").df().to_dict("records"),
+            sponsors=sponsors,
             committee_members=dbt.ref("stg_wsl_committee_members").df().to_dict("records"),
-            committees=dbt.ref("stg_wsl_committees").df().to_dict("records"),
+            committees=committees,
             meetings=dbt.ref("stg_wsl_meetings").df().to_dict("records"),
             pdc=dbt.ref("stg_pdc_winners").df().to_dict("records"),
             roster=dbt.ref("stg_roster_members").df().to_dict("records"),
             committee_officers=dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
+            # #675: the Journal that dated an adopted officer's start, joined as the span
+            # build joins it
+            adopted_officers=adopt_officers(
+                dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
+                sponsors=sponsors,
+                committees=committees,
+            ),
         )
     )
     return typed_relation(session, rows, CITATION_SCHEMA)

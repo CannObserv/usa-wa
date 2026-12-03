@@ -66,6 +66,30 @@ models:
           - accepted_values:
               arguments:
                 values: ["principal", "acting"]
+  - name: stg_journal_committee_officers
+    description: "One row per adopted committee officer (#675): each day-one Journal's standing issue (the latest by the document's own modification date, never fetch order), names as printed, the title read as a CAS signer's is. Only the standing issue is parsed; one that reads no list gives way to the next (`latest_issue` false). A row that dates nothing stages with `refusal` set, never dropped; a Journal no issue reads is one `list_unread` row with no committee. Key and floor in tests/."
+    columns:
+      - name: journal
+        data_tests: [not_null]
+      - name: revisions
+        data_tests: [not_null]
+      - name: latest_issue
+        data_tests: [not_null]
+      - name: officer_kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["committee-chair", "committee-vice-chair", "committee-ranking-member", "committee-assistant-ranking-member"]
+      - name: refusal
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["title_unrecognized", "not_an_officer", "size_mismatch", "entry_unreadable", "line_unplaced", "chamber_unread", "day_unread", "date_conflict", "listed_twice", "list_unread"]
+      - name: membership_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["principal", "acting"]
   - name: stg_wsl_meetings
     description: One row per (window, meeting, committee ref) — duplicates across meetings are the source's truth; dedup is downstream policy.
     columns:

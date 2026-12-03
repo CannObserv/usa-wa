@@ -66,8 +66,10 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Any
 
+from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED
 from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE, OFFICER_KINDS
 from clearinghouse_domain_legislative.terms import bienniums_in_range
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
@@ -80,6 +82,7 @@ from usa_wa_adapter_legislature.roster_pdf.identity import (
 )
 from usa_wa_adapter_pdc.coverage import PDC_KEY_NAMESPACE
 from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_pipeline.conformed.cells import day as cell_day
 from usa_wa_pipeline.conformed.crosswalk import merge_map, resolve_merged
 
 #: The published shape. ``entity_id`` is a registry ULID for person/organization
@@ -107,7 +110,8 @@ _ROSTER_NAMESPACE = ROSTER_SOURCE
 
 @dataclass(frozen=True)
 class CitationInputs:
-    """Everything the join reads: two crosswalks, two dimensions, seven staging sets."""
+    """Everything the join reads: two crosswalks, two dimensions, seven staging sets, and
+    the adoptions joined from an eighth."""
 
     person_crosswalk: list[dict[str, Any]] = field(default_factory=list)
     org_crosswalk: list[dict[str, Any]] = field(default_factory=list)
@@ -121,6 +125,9 @@ class CitationInputs:
     roster: list[dict[str, Any]] = field(default_factory=list)
     #: #650: ``stg_wsl_committee_officers``, the officer spans' only evidence.
     committee_officers: list[dict[str, Any]] = field(default_factory=list)
+    #: #675: the day-one Journals' adoptions, joined to ids (``conformed.adopted``): what
+    #: dates an adopted officer's start.
+    adopted_officers: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _text(value: Any) -> str | None:
@@ -322,6 +329,24 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
             continue  # a malformed committee id is refused by the span build too
         officer_wires[(member, kind, discriminator, biennium)] = (first, last)
 
+    # #675: the Journal that adopted an officer is cited where it dated the published start
+    # (`start_basis` dated, on the adoption's own day) and nowhere else: a citation says how
+    # we know, and an adoption a sighting preceded, or the build refused, dated nothing.
+    adoption_wires: dict[tuple[str, str, str, str], dict[date, tuple[str, str]]] = {}
+    for row in inputs.adopted_officers:
+        wire = _wire(row, what="adopted officer")
+        kind, member = _text(row.get("officer_kind")), _text(row.get("member_id"))
+        biennium, adopted_on = _text(row.get("biennium")), cell_day(row.get("adopted_on"))
+        if not (kind and member and biennium and adopted_on):
+            continue
+        try:
+            discriminator = committee_officer_span_discriminator(
+                _text(row.get("committee_id")) or "", _text(row.get("qualifier_slug"))
+            )
+        except ValueError:
+            continue  # refused by the span build too
+        adoption_wires.setdefault((member, kind, discriminator, biennium), {})[adopted_on] = wire
+
     roster_wires: dict[str, set[tuple[str, str]]] = {}
     for row in inputs.roster:
         wire = _wire(row, what="roster")
@@ -364,6 +389,10 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
                 first, last = officer_wires[key]
                 closed = _text(assignment.get("valid_to")) not in (None, "NaT")
                 wires = {first, last} if closed else {first}
+            if _text(assignment.get("start_basis")) == BASIS_DATED:
+                adopted = adoption_wires.get(key, {}).get(cell_day(assignment.get("valid_from")))
+                if adopted is not None:
+                    wires.add(adopted)
         elif member:
             for biennium in _covered_bienniums(assignment, newest=newest_biennium):
                 if _text(assignment.get("span_kind")) == KIND_COMMITTEE:

@@ -8,7 +8,8 @@ comma (``Vice Chair, Operating``; #643 § CAS).
 **Never an exact upstream string** (ARCHITECTURE.md). The House prints ``Ranking Minority
 Member`` and the later Senate ``Ranking Member``; a title is read by its words, case, spacing
 and punctuation ignored. **Never a guess either:** a title with a word outside the four's
-vocabulary raises :class:`UnrecognizedTitle`, for the caller to refuse and name.
+vocabulary raises :class:`UnrecognizedTitle`, for the caller to refuse and name. The day-one
+Journals (#675) are read by the same reader; they abbreviate ``Asst.``, which it expands.
 
 **The titles the first full build refused** (23 of 1,835 officer-bienniums; owner,
 2026-12-03): a numbered vice chair and a co-chair are qualified titles (``1st``, ``Co``), each
@@ -46,6 +47,9 @@ PREFIX_QUALIFIERS = frozenset({("capital", "budget")})
 #: Words that name a caucus body rather than a committee title (``Budget Leadership
 #: Cabinet``, ``Capital Budget Cabinet``): excluded by decision, never an officer.
 _NON_OFFICER_WORDS = frozenset({"cabinet"})
+#: Abbreviations a source prints for a title word (``Asst. Ranking Member``, the day-one
+#: Journals, #675). Curated: an abbreviation nobody has seen is a word nobody recognizes.
+_ABBREVIATIONS = {"asst": "assistant"}
 
 
 class UnrecognizedTitle(ValueError):
@@ -112,7 +116,7 @@ def classify_position(position: str | None) -> Title:
     membership = MEMBERSHIP_PRINCIPAL
     if tokens and tokens[0].lower() == "acting":
         tokens, membership = tokens[1:], MEMBERSHIP_ACTING
-    words = [t.lower() for t in tokens]
+    words = [_ABBREVIATIONS.get(t.lower(), t.lower()) for t in tokens]
     suffix = " ".join(rest.split()) or None
     if set(words) & _NON_OFFICER_WORDS and not set(words) & (_CHAIR_WORDS | {"ranking"}):
         if membership == MEMBERSHIP_PRINCIPAL:

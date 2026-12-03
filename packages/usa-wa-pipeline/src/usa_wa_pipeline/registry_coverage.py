@@ -32,7 +32,10 @@ So do the roster annotation windows' counts (``annotation_windows``, #501 D6a):
 ``contradicted`` names an operator event its own roster clause disagrees with. And the
 committee officers (``committee_officers``, #650): staged, built and refused per biennium,
 the join rate, a sample of the refusals by name, and the titles excluded by decision (a
-budget cabinet), counted apart under ``excluded``.
+budget cabinet), counted apart under ``excluded``. Under its ``adopted`` (#675), the day-one
+Journals' adoptions: per Journal, how many were staged, joined to ids, dated a start (and how
+many of those no CAS signer evidences), kept ``observed`` or refused, each refusal by name, and
+any Journal read from an issue other than its latest, which read no list (``not_latest``).
 
 Exit ``0`` clean · ``1`` any gated counter nonzero · ``4`` degraded — the build
 holds no sponsors, no roster rows, or sponsors with no ballot rows. Each would
