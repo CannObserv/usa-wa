@@ -8,8 +8,11 @@ the list. The Legislature re-issues a Journal under a new media key, so one Jour
 (:func:`~usa_wa_adapter_legislature.leg_documents.journal_officers.document_modified_at`),
 never by fetch order, which says nothing: #648 fetched the newest issue first. An issue that
 dates nothing never outranks one that does; issues modified together stand by digest, so the
-choice is stable. Every issue is parsed, and ``revisions_agree`` says whether they all print
-the same list: when they do the choice is moot, and when they don't the row says so.
+choice is stable. The ranking reads each issue's metadata only, and **only the standing issue
+is parsed** (~40 s an issue, #675 CR 4): #675 diffed every 2025 issue's officer section once,
+and they agree. An issue that reads no list (no block found, or no readable PDF) gives way to
+the next by rank, and ``latest_issue`` is false on every row it stages, so a re-issue the
+reader cannot read is never a Journal silently lost (CR 3).
 
 **Names only, never an id.** The Journal prints a committee's name and a member's surname
 with the initials that tell two members apart. Staging never joins across sources
@@ -25,10 +28,12 @@ qualified title keys as CAS keys it.
 - ``chamber_unread`` / ``day_unread`` — the document states neither readably;
 - ``date_conflict`` — the list prints a date for itself other than the Journal's day, so it
   is not that day's adoption;
+- ``list_unread`` — no archived issue reads a list: one row for the Journal, at its latest
+  issue, with no committee;
 - ``listed_twice`` — one name under one title twice, in one block or in a block printed
   twice, one row for both.
 
-A plain member stages nothing, and neither does a Journal with no list.
+A plain member stages nothing.
 """
 
 from __future__ import annotations
@@ -50,7 +55,8 @@ from usa_wa_adapter_legislature.leg_documents.journal_officers import (
     AdoptedCommittee,
     AdoptedEntry,
     AdoptedList,
-    read_journal,
+    document_modified_at,
+    read_journal_list,
 )
 from usa_wa_adapter_legislature.leg_documents.resources import (
     JOURNAL_RESOURCE_PREFIX,
@@ -61,14 +67,18 @@ from usa_wa_common.legislative_calendar import term_biennium_on
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA
 from usa_wa_pipeline.staging.common import provenance as _provenance
 
-Parser = Callable[[bytes], tuple[AdoptedList, datetime | None]]
+#: An issue's bytes → the list it adopts, ``None`` where it is no readable PDF.
+Reader = Callable[[bytes], AdoptedList | None]
+#: An issue's bytes → when the document says it was last modified.
+Dater = Callable[[bytes], datetime | None]
 
 #: One row per adopted officer of each Journal's standing issue. ``journal`` is the issue's
 #: stem (the archive's own label); ``chamber``, ``adopted_on`` and ``biennium`` are read from
 #: the document. ``printed_name`` is the name as printed (``Wilson, C.``), ``position`` the
 #: title as printed (a starred entry's is its legend's). ``officer_kind`` is null with
 #: ``refusal`` set for a row that dates nothing. ``revisions`` counts the Journal's archived
-#: issues; ``resource_id`` is the standing one's.
+#: issues; ``resource_id`` is the standing one's, and ``latest_issue`` says whether that is the
+#: latest (false where a later issue read no list).
 JOURNAL_OFFICER_SCHEMA = {
     "journal": "VARCHAR",
     "chamber": "VARCHAR",
@@ -86,7 +96,7 @@ JOURNAL_OFFICER_SCHEMA = {
     "refusal": "VARCHAR",
     "membership_type": "VARCHAR",
     "revisions": "BIGINT",
-    "revisions_agree": "BOOLEAN",
+    "latest_issue": "BOOLEAN",
     **PROVENANCE_SCHEMA,
 }
 JOURNAL_OFFICER_COLUMNS = list(JOURNAL_OFFICER_SCHEMA)
@@ -97,6 +107,7 @@ REFUSAL_CHAMBER_UNREAD = "chamber_unread"
 REFUSAL_DAY_UNREAD = "day_unread"
 REFUSAL_DATE_CONFLICT = "date_conflict"
 REFUSAL_LISTED_TWICE = "listed_twice"
+REFUSAL_LIST_UNREAD = "list_unread"
 #: Every refusal a staged row can carry: the title's, the parser's for a block, the
 #: Journal's own, and a doubled entry's. dbt accepts exactly these.
 REFUSALS = (
@@ -108,6 +119,7 @@ REFUSALS = (
     REFUSAL_DAY_UNREAD,
     REFUSAL_DATE_CONFLICT,
     REFUSAL_LISTED_TWICE,
+    REFUSAL_LIST_UNREAD,
 )
 
 _UNDATED = datetime.min.replace(tzinfo=UTC)
@@ -115,11 +127,11 @@ _UNDATED = datetime.min.replace(tzinfo=UTC)
 
 @dataclass(frozen=True)
 class _Issue:
-    """One archived issue of a Journal, read."""
+    """One archived issue of a Journal, ranked and not yet read."""
 
     resource_id: str
     sha12: str
-    adopted: AdoptedList
+    sha256: str
     modified_at: datetime | None
 
     @property
@@ -219,34 +231,68 @@ def _named(entry: AdoptedEntry) -> dict[str, Any]:
     }
 
 
-def _issues(store: RawStore, parse: Parser) -> dict[str, list[_Issue]]:
-    """Every archived issue, read once, grouped by its Journal's stem."""
+def _issues(store: RawStore, modified: Dater) -> dict[str, list[_Issue]]:
+    """Every archived issue, grouped by its Journal's stem, latest first."""
     by_journal: dict[str, list[_Issue]] = {}
     for resource_id, entry in sorted(store.latest().items()):
         if not resource_id.startswith(JOURNAL_RESOURCE_PREFIX):
             continue
         resource = parse_resource_id(resource_id)
-        adopted, modified_at = parse(store.object_path(entry["sha256"]).read_bytes())
+        stamp = modified(store.object_path(entry["sha256"]).read_bytes())
         by_journal.setdefault(resource.stem, []).append(
-            _Issue(resource_id, resource.sha12, adopted, modified_at)
+            _Issue(resource_id, resource.sha12, entry["sha256"], stamp)
         )
-    return by_journal
+    return {
+        stem: sorted(issues, key=lambda issue: issue.rank, reverse=True)
+        for stem, issues in by_journal.items()
+    }
 
 
-def journal_officer_rows(store: RawStore, *, parse: Parser = read_journal) -> list[dict[str, Any]]:
+def _standing(
+    store: RawStore, issues: list[_Issue], read: Reader
+) -> tuple[_Issue, AdoptedList] | None:
+    """The first issue, by rank, that reads a list; ``None`` if none does."""
+    for issue in issues:
+        adopted = read(store.object_path(issue.sha256).read_bytes())
+        if adopted is not None and adopted.committees:
+            return issue, adopted
+    return None
+
+
+def _unread_row(stem: str, issues: list[_Issue]) -> dict[str, Any]:
+    """The one row naming a Journal no issue reads a list from."""
+    row = {column: None for column in JOURNAL_OFFICER_COLUMNS}
+    return {
+        **row,
+        "journal": stem,
+        "refusal": REFUSAL_LIST_UNREAD,
+        "revisions": len(issues),
+        "latest_issue": True,
+    }
+
+
+def journal_officer_rows(
+    store: RawStore,
+    *,
+    read: Reader = read_journal_list,
+    modified: Dater = document_modified_at,
+) -> list[dict[str, Any]]:
     """``legjournal:<stem>:<sha12>`` wires → one row per adopted officer, from each Journal's
     standing issue (#675). Journal-sorted, then in printed order."""
     rows: list[dict[str, Any]] = []
-    for stem, issues in sorted(_issues(store, parse).items()):
-        standing = max(issues, key=lambda issue: issue.rank)
-        adopted = standing.adopted
+    for stem, issues in sorted(_issues(store, modified).items()):
+        found = _standing(store, issues, read)
+        if found is None:
+            rows.append({**_unread_row(stem, issues), **_provenance(store, issues[0].resource_id)})
+            continue
+        standing, adopted = found
         base = {
             "journal": stem,
             "chamber": adopted.chamber,
             "biennium": term_biennium_on(adopted.day) if adopted.day else None,
             "adopted_on": adopted.day,
             "revisions": len(issues),
-            "revisions_agree": all(issue.adopted == adopted for issue in issues),
+            "latest_issue": standing is issues[0],
         }
         refusal = _journal_refusal(adopted)
         listed = [

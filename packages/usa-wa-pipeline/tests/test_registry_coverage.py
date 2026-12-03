@@ -235,7 +235,7 @@ def test_the_adopted_officers_are_reported_by_journal_with_each_refusal_named():
         "position": "Chair",
         "officer_kind": "committee-chair",
         "refusal": None,
-        "revisions_agree": True,
+        "latest_issue": True,
         "source": "usa_wa_legislature_journal",
         "resource_id": "legjournal:sj_25_001:d7e025565c75",
     }

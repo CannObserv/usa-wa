@@ -1607,7 +1607,7 @@ def _adoption(**over) -> dict:
         "refusal": None,
         "membership_type": "principal",
         "revisions": 1,
-        "revisions_agree": True,
+        "latest_issue": True,
         "source": "usa_wa_legislature_journal",
         "resource_id": "legjournal:sj_25_001:d7e025565c75",
     }

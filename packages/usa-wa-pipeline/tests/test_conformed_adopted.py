@@ -37,7 +37,7 @@ def _staged(**over: Any) -> dict[str, Any]:
         "refusal": None,
         "membership_type": "principal",
         "revisions": 3,
-        "revisions_agree": True,
+        "latest_issue": True,
         "source": "usa_wa_legislature_journal",
         "resource_id": _WIRE,
     }
@@ -313,10 +313,10 @@ def test_the_report_names_at_most_a_sample_and_counts_every_refusal():
     assert counters["refused"] == 30 and len(counters["refusals"]) == 20
 
 
-def test_a_journal_whose_issues_disagree_is_named():
-    rows = [_staged(revisions_agree=False), _house(printed_name="Jinkins", committee_name="Rules")]
+def test_a_journal_read_from_an_earlier_issue_is_named():
+    rows = [_staged(latest_issue=False), _house(printed_name="Jinkins", committee_name="Rules")]
     _, report = _adopt(rows)
-    assert report.counters()["revisions_disagree"] == ["sj_25_001"]
+    assert report.counters()["not_latest"] == ["sj_25_001"]
 
 
 def test_a_dbt_frames_nulls_read_as_absent():

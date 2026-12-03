@@ -40,6 +40,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta, timezone
 
 import pdfplumber
+from pdfplumber.utils.exceptions import MalformedPDFException, PdfminerException
 
 from usa_wa_adapter_legislature.roster_pdf.extraction import extract_pages
 from usa_wa_adapter_legislature.roster_pdf.normalize import PageWords, Word
@@ -48,6 +49,11 @@ from usa_wa_adapter_legislature.roster_pdf.normalize import PageWords, Word
 PROBLEM_SIZE_MISMATCH = "size_mismatch"
 #: An entry is no name (a digit, a star beside an inline title): the block is not a list.
 PROBLEM_ENTRY_UNREADABLE = "entry_unreadable"
+
+#: What a document that is no readable PDF raises. pdfplumber wraps every pdfminer error, on
+#: opening the file, iterating its pages and laying one out, in ``PdfminerException``. Read
+#: as unreadable, never raised: one bad issue must not fail the night (#675 CR 2).
+UNREADABLE_PDF = (PdfminerException, MalformedPDFException)
 
 CHAMBER_HOUSE = "House"
 CHAMBER_SENATE = "Senate"
@@ -303,20 +309,25 @@ def parse_pdf_date(value: str | None) -> datetime | None:
             int(year), int(month or 1), int(day or 1),
             int(hour or 0), int(minute or 0), int(second or 0),
         )  # fmt: skip
-    except ValueError:
+        offset = timedelta()
+        if not zulu and sign:
+            offset = timedelta(hours=int(off_hours), minutes=int(off_minutes or 0))
+            offset = -offset if sign == "-" else offset
+        # an offset past a day, or an instant before year 1 in UTC, is no date
+        return stamp.replace(tzinfo=timezone(offset)).astimezone(UTC)
+    except (ValueError, OverflowError):
         return None
-    offset = timedelta()
-    if not zulu and sign:
-        offset = timedelta(hours=int(off_hours), minutes=int(off_minutes or 0))
-        offset = -offset if sign == "-" else offset
-    return stamp.replace(tzinfo=timezone(offset)).astimezone(UTC)
 
 
 def document_modified_at(wire: bytes) -> datetime | None:
     """When the document says it was last modified (its ``ModDate``, else its
-    ``CreationDate``): what orders a Journal's issues. ``None`` where it dates nothing."""
-    with pdfplumber.open(io.BytesIO(wire)) as pdf:
-        metadata = pdf.metadata or {}
+    ``CreationDate``): what orders a Journal's issues. ``None`` where it dates nothing, or
+    is no readable PDF. Reads the metadata only, so it costs nothing beside a parse."""
+    try:
+        with pdfplumber.open(io.BytesIO(wire)) as pdf:
+            metadata = pdf.metadata or {}
+    except UNREADABLE_PDF:
+        return None
     for field in ("ModDate", "CreationDate"):
         value = metadata.get(field)
         if (stamp := parse_pdf_date(value if isinstance(value, str) else None)) is not None:
@@ -324,6 +335,10 @@ def document_modified_at(wire: bytes) -> datetime | None:
     return None
 
 
-def read_journal(wire: bytes) -> tuple[AdoptedList, datetime | None]:
-    """An archived Journal issue's bytes → its adopted list and its own modification date."""
-    return read_adopted_list(extract_pages(wire)), document_modified_at(wire)
+def read_journal_list(wire: bytes) -> AdoptedList | None:
+    """An archived Journal issue's bytes → the list it adopts; ``None`` where the document is
+    no readable PDF (:data:`UNREADABLE_PDF`), for the caller to name."""
+    try:
+        return read_adopted_list(extract_pages(wire))
+    except UNREADABLE_PDF:
+        return None

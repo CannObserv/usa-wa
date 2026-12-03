@@ -12,6 +12,7 @@ from usa_wa_adapter_legislature.leg_documents.journal_officers import (
     document_modified_at,
     parse_pdf_date,
     read_adopted_list,
+    read_journal_list,
     without_running_heads,
 )
 from usa_wa_adapter_legislature.roster_pdf.normalize import PageWords, Word
@@ -259,6 +260,13 @@ def test_a_pdf_date_is_read_with_its_offset():
     assert parse_pdf_date(None) is None
 
 
+def test_a_pdf_date_out_of_range_dates_nothing():
+    """A document we did not write may say anything: never a raise in the nightly."""
+    assert parse_pdf_date("D:20250113101059+99'00'") is None
+    assert parse_pdf_date("D:00010101000000+05'00'") is None
+    assert parse_pdf_date("D:20251399") is None
+
+
 def _pdf(info: str) -> bytes:
     """A one-page PDF with the given Info dictionary body."""
     objects = [
@@ -291,3 +299,19 @@ def test_a_document_with_no_modification_date_falls_back_to_its_creation():
 
 def test_a_document_that_dates_nothing_says_so():
     assert document_modified_at(_pdf("/Producer (nobody)")) is None
+
+
+_BROKEN = b"%PDF-1.4\ngarbage"
+
+
+def test_a_document_nothing_can_open_dates_nothing():
+    assert document_modified_at(_BROKEN) is None
+
+
+def test_a_document_nothing_can_open_reads_as_none_never_a_raise():
+    assert read_journal_list(_BROKEN) is None
+
+
+def test_a_readable_document_with_no_list_reads_empty():
+    adopted = read_journal_list(_pdf("/Producer (nobody)"))
+    assert adopted is not None and adopted.committees == ()

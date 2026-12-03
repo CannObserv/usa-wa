@@ -94,7 +94,8 @@ class AdoptionReport:
     excluded: Counter = field(default_factory=Counter)
     refused: dict[str, Counter] = field(default_factory=lambda: defaultdict(Counter))
     refusals: list[dict[str, Any]] = field(default_factory=list)
-    revisions_disagree: set[str] = field(default_factory=set)
+    #: Journals read from an issue other than their latest, which read no list.
+    not_latest: set[str] = field(default_factory=set)
 
     def refuse(self, row: dict[str, Any], reason: str) -> None:
         """Count and name one adoption that dates nothing. ``row`` is staged or joined."""
@@ -141,7 +142,7 @@ class AdoptionReport:
                 }
                 for j in journals
             },
-            "revisions_disagree": sorted(self.revisions_disagree),
+            "not_latest": sorted(self.not_latest),
             "refusals": self.refusals if sample is None else self.refusals[:sample],
         }
 
@@ -267,8 +268,8 @@ def adopt_officers(
     joined: list[dict[str, Any]] = []
     for row in rows:
         journal = str(row["journal"])
-        if row.get("revisions_agree") is False:
-            report.revisions_disagree.add(journal)
+        if row.get("latest_issue") is False:
+            report.not_latest.add(journal)
         staged_refusal = _text(row.get("refusal"))
         if staged_refusal == EXCLUDED_NOT_AN_OFFICER:
             report.excluded[journal] += 1

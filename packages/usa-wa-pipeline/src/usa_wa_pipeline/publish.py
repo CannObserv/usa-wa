@@ -570,14 +570,14 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                     "refusal",
                     "membership_type",
                     "revisions",
-                    "revisions_agree",
+                    "latest_issue",
                     "source",
                     "resource_id",
                 ),
                 "#675: first release — one row per committee officer a day-one Journal adopts "
                 "(2025 on), from each Journal's standing issue: names as printed, the day, how "
-                "many issues are archived and whether they agree; a row that dates nothing "
-                "stages with refusal set",
+                "many issues are archived and whether the one read is the latest; a row that "
+                "dates nothing stages with refusal set",
             ),
         ),
         min_rows=131,  # ~95% of the first build's 138 (2026-12-03), the #472 rule
