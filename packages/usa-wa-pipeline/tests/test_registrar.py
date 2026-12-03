@@ -209,6 +209,7 @@ def _pipeline_db(
         ]
         or ([roster_row()] if sponsors else []),
         sos=[ballot_row()] if sponsors else [],
+        committees=[{"biennium": "2025-26", "committee_id": c} for c in committees],
     )
     tables = (
         (
@@ -218,11 +219,6 @@ def _pipeline_db(
             [list(link) for link in links],
         ),
         ("roles (role_key varchar)", "insert into roles values (?)", [[r] for r in roles]),
-        (
-            "stg_wsl_committees (biennium varchar, committee_id varchar)",
-            "insert into stg_wsl_committees values ('2025-26', ?)",
-            [[c] for c in committees],
-        ),
         (
             "stg_wsl_meetings (meeting_window varchar, committee_id varchar)",
             "insert into stg_wsl_meetings values ('2025-01-01:2026-12-31', ?)",

@@ -23,6 +23,8 @@ STAGING_INPUTS = {
     "sos_results": "stg_sos_results",
     "first_seen": "stg_wsl_first_seen",
     "elections": "stg_sos_election",
+    "committee_officers": "stg_wsl_committee_officers",
+    "committees": "stg_wsl_committees",
 }
 
 

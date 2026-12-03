@@ -6,6 +6,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
+from clearinghouse_domain_legislative.span_kinds import OFFICER_KINDS
 from usa_wa_common.legislative_calendar import STATUTORY_TERM_FLOOR
 
 TEST_SQL = (
@@ -266,3 +267,68 @@ def test_the_gates_term_floor_is_the_calendars():
     """The SQL restates the statute's floor; #604 lowering it must move both."""
     floors = set(re.findall(r"< (\d{4}) then make_date", TEST_SQL.read_text()))
     assert floors == {str(STATUTORY_TERM_FLOOR)}
+
+
+# ---- sightings (#650) ----------------------------------------------------------------
+# A committee officer's interval is narrowed by the reports the holder signed: never past
+# the biennium rule, and never off the span.
+
+
+def _officer_row(**over) -> dict:
+    """An observed 2023-24 chair, first seen signing 2023-01-20, last 2024-02-10."""
+    row = _row(
+        role_key="committee-chair-role:902",
+        span_kind="committee-chair",
+        span_start_biennium="2023-24",
+        span_end_biennium="2023-24",
+        valid_from="2023-01-09",
+        valid_to="2025-01-12",
+        valid_from_latest="2023-01-20",
+        valid_to_earliest="2024-02-10",
+    )
+    row.update(over)
+    return row
+
+
+def test_a_sighting_narrowed_officer_interval_passes() -> None:
+    assert _failures([_officer_row()]) == []
+
+
+def test_an_unsighted_officer_interval_is_the_rule_s() -> None:
+    assert (
+        _failures([_officer_row(valid_from_latest="2025-01-12", valid_to_earliest="2023-01-09")])
+        == []
+    )
+
+
+@pytest.mark.parametrize(
+    "over",
+    [
+        # wider than the rule: a start bound past the start term's last day
+        {
+            "span_end_biennium": "2025-26",
+            "valid_to": None,
+            "is_active": True,
+            "end_basis": "open",
+            "valid_to_earliest": None,
+            "valid_from_latest": "2025-02-01",
+        },
+        # an end bound before the end term's first day
+        {"valid_to_earliest": "2022-12-01"},
+    ],
+)
+def test_an_officer_interval_wider_than_the_rule_fails(over: dict) -> None:
+    assert ("k", "sighted") in _failures([_officer_row(**over)])
+
+
+def test_only_an_officer_may_narrow_an_observed_interval() -> None:
+    """A seat's observed interval is still exactly the rule: no sighting narrows it."""
+    assert ("k", "interval") in _failures([_term_row(valid_from_latest="2021-03-01")])
+
+
+def test_the_gates_officer_kinds_are_the_domain_s() -> None:
+    """The SQL restates OFFICER_KINDS twice (6 excludes them, 7 takes them); a fifth title
+    must move both, or it would be held to neither rule."""
+    lists = re.findall(r"span_kind (?:not )?in \(([^)]*)\)", TEST_SQL.read_text())
+    officer_lists = [set(re.findall(r"'([^']+)'", body)) for body in lists if "committee-" in body]
+    assert officer_lists == [set(OFFICER_KINDS), set(OFFICER_KINDS)]

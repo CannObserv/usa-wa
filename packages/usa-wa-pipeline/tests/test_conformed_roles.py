@@ -17,6 +17,7 @@ import pytest
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed.roles import (
     ROLE_COLUMNS,
+    officer_qualifiers,
     role_for_span,
     role_natural_keys,
     role_rows,
@@ -202,3 +203,163 @@ def test_role_natural_keys_are_one_per_slot_under_the_role_source() -> None:
         "usa_wa_legislature:party-role:republican",
         "usa_wa_legislature:seat:senate:ld-14",
     ]
+
+
+# ---- committee officers (#650) -------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("kind", "role_type", "name"),
+    [
+        ("committee-chair", "committee_chair", "Chair"),
+        ("committee-vice-chair", "committee_vice_chair", "Vice Chair"),
+        ("committee-ranking-member", "committee_ranking_member", "Ranking Member"),
+        (
+            "committee-assistant-ranking-member",
+            "committee_assistant_ranking_member",
+            "Assistant Ranking Member",
+        ),
+    ],
+)
+def test_an_officer_span_names_its_title_on_the_committee(kind, role_type, name) -> None:
+    role = role_for_span(kind, "902")
+    assert role.role_key == f"{kind}-role:902"
+    assert (role.role_type, role.name) == (role_type, name)
+    # the committee IS the org, as for its members
+    assert role.org_source_id == "902"
+    assert role.district is None and role.qualifier is None
+
+
+def test_a_qualified_officer_role_keys_its_qualifier_and_sits_on_the_committee() -> None:
+    role = role_for_span("committee-vice-chair", "4024-operating")
+    assert role.role_key == "committee-vice-chair-role:4024:operating"
+    assert role.org_source_id == "4024"
+
+
+def test_an_officer_role_shows_the_source_s_qualifier() -> None:
+    """The key folds the qualifier; the row shows it as WSL prints it, never invented."""
+    qualifiers = officer_qualifiers(
+        [
+            {
+                "biennium": "2023-24",
+                "committee_id": "4024",
+                "officer_kind": "committee-vice-chair",
+                "qualifier": "operating",
+                "qualifier_slug": "operating",
+            },
+            {
+                "biennium": "2025-26",
+                "committee_id": "4024",
+                "officer_kind": "committee-vice-chair",
+                "qualifier": "Operating",
+                "qualifier_slug": "operating",
+            },
+            {
+                "biennium": "2025-26",
+                "committee_id": "902",
+                "officer_kind": "committee-chair",
+                "qualifier": None,
+                "qualifier_slug": None,
+            },
+            {
+                "biennium": "2025-26",
+                "committee_id": "902",
+                "officer_kind": None,
+                "qualifier": None,
+                "qualifier_slug": None,
+            },
+        ]
+    )
+    assert qualifiers == {"committee-vice-chair-role:4024:operating": ("Operating", None)}
+    rows, _ = role_rows(
+        [{"span_kind": "committee-vice-chair", "span_discriminator": "4024-operating"}],
+        {},
+        {},
+        qualifiers=qualifiers,
+    )
+    [row] = rows
+    assert (row["role_type"], row["name"], row["qualifier"]) == (
+        "committee_vice_chair",
+        "Vice Chair, Operating",
+        "Operating",
+    )
+
+
+def test_a_prefix_qualified_role_is_named_as_the_source_prints_its_title() -> None:
+    """A co-chair is a "Co-Chair", never "Chair, Co": a qualified officer role's name is the
+    title WSL prints, from the same latest sighting as its qualifier."""
+    officers = [
+        {
+            "biennium": "2013-14",
+            "committee_id": "438",
+            "officer_kind": "committee-chair",
+            "position": "Co-Chair",
+            "qualifier": "Co",
+            "qualifier_slug": "co",
+        },
+        {
+            "biennium": "2019-20",
+            "committee_id": "3532",
+            "officer_kind": "committee-vice-chair",
+            "position": "2nd Vice Chair",
+            "qualifier": "2nd",
+            "qualifier_slug": "2nd",
+        },
+    ]
+    rows, _ = role_rows(
+        [
+            {"span_kind": "committee-chair", "span_discriminator": "438-co"},
+            {"span_kind": "committee-vice-chair", "span_discriminator": "3532-2nd"},
+        ],
+        {},
+        {},
+        qualifiers=officer_qualifiers(officers),
+    )
+    assert {(r["role_key"], r["name"], r["qualifier"]) for r in rows} == {
+        ("committee-chair-role:438:co", "Co-Chair", "Co"),
+        ("committee-vice-chair-role:3532:2nd", "2nd Vice Chair", "2nd"),
+    }
+
+
+def test_the_printed_title_does_not_depend_on_row_order() -> None:
+    rows = [
+        {
+            "biennium": "2025-26",
+            "committee_id": "4024",
+            "officer_kind": "committee-vice-chair",
+            "position": position,
+            "qualifier": "Operating",
+            "qualifier_slug": "operating",
+        }
+        for position in ("Vice Chair, Operating", "Vice-Chair, Operating")
+    ]
+    assert officer_qualifiers(rows) == officer_qualifiers(rows[::-1])
+
+
+def test_an_acting_holder_never_names_the_slot() -> None:
+    """CR 8: ``acting`` is how a holder holds the title, not what the slot is called."""
+    base = {
+        "committee_id": "4024",
+        "officer_kind": "committee-vice-chair",
+        "qualifier": "Operating",
+        "qualifier_slug": "operating",
+    }
+    principal = {
+        **base,
+        "biennium": "2023-24",
+        "position": "Vice Chair, Operating",
+        "membership_type": "principal",
+    }
+    acting = {
+        **base,
+        "biennium": "2025-26",
+        "position": "Acting Vice Chair, Operating",
+        "membership_type": "acting",
+    }
+    assert officer_qualifiers([principal, acting]) == {
+        "committee-vice-chair-role:4024:operating": ("Operating", "Vice Chair, Operating")
+    }
+    # with only an acting holder, the slot is named from its title and qualifier
+    assert officer_qualifiers([acting]) == {
+        "committee-vice-chair-role:4024:operating": ("Operating", None)
+    }

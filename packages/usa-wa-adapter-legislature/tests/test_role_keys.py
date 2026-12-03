@@ -1,0 +1,88 @@
+"""Committee officer role keys (#650): structural, one per (title, committee, qualifier)."""
+
+from __future__ import annotations
+
+import pytest
+
+from clearinghouse_domain_legislative.span_kinds import (
+    KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
+    KIND_COMMITTEE_CHAIR,
+    KIND_COMMITTEE_VICE_CHAIR,
+)
+from usa_wa_adapter_legislature.role_keys import (
+    committee_member_role_source_id,
+    committee_officer_role_source_id,
+    committee_officer_span_discriminator,
+    parse_committee_officer_span_discriminator,
+    qualifier_slug,
+)
+
+
+def test_the_member_role_key_is_unchanged():
+    assert committee_member_role_source_id("28240") == "committee-member-role:28240"
+
+
+def test_an_unqualified_title_keys_on_its_committee():
+    assert committee_officer_span_discriminator("902", None) == "902"
+    assert (
+        committee_officer_role_source_id(KIND_COMMITTEE_CHAIR, "902") == "committee-chair-role:902"
+    )
+
+
+def test_a_qualified_title_is_its_own_role():
+    disc = committee_officer_span_discriminator("4024", "operating")
+    assert disc == "4024-operating"
+    assert (
+        committee_officer_role_source_id(KIND_COMMITTEE_VICE_CHAIR, disc)
+        == "committee-vice-chair-role:4024:operating"
+    )
+    assert committee_officer_role_source_id(
+        KIND_COMMITTEE_VICE_CHAIR, "4024-capital"
+    ) != committee_officer_role_source_id(KIND_COMMITTEE_VICE_CHAIR, disc)
+
+
+def test_the_discriminator_round_trips():
+    assert parse_committee_officer_span_discriminator("4024-early-learning-and-k-12") == (
+        "4024",
+        "early-learning-and-k-12",
+    )
+    assert parse_committee_officer_span_discriminator("902") == ("902", None)
+
+
+@pytest.mark.parametrize(
+    ("text", "slug"),
+    [
+        ("Operating", "operating"),
+        ("  Capital   Budget ", "capital-budget"),
+        ("Early Learning & K-12", "early-learning-and-k-12"),
+        ("operating & revenue", "operating-and-revenue"),
+        ("OPERATING", "operating"),
+    ],
+)
+def test_the_qualifier_folds_case_spacing_and_punctuation_only(text, slug):
+    """Never an exact upstream string: a respelling that changes only case, spacing or
+    punctuation keys the same role; a different word is a different title."""
+    assert qualifier_slug(text) == slug
+
+
+def test_a_qualifier_with_no_letters_or_digits_is_refused():
+    with pytest.raises(ValueError, match="qualifier"):
+        qualifier_slug(" , & ")
+
+
+def test_a_non_numeric_committee_id_is_refused():
+    """The parse splits at the first hyphen, so the id must not carry one."""
+    with pytest.raises(ValueError, match="committee id"):
+        committee_officer_span_discriminator("90-2", None)
+
+
+def test_a_non_officer_kind_is_refused():
+    with pytest.raises(ValueError, match="officer"):
+        committee_officer_role_source_id("committee", "902")
+
+
+def test_the_assistant_ranking_member_key():
+    assert (
+        committee_officer_role_source_id(KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER, "3518-capital")
+        == "committee-assistant-ranking-member-role:3518:capital"
+    )

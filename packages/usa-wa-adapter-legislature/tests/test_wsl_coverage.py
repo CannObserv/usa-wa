@@ -8,6 +8,8 @@ from clearinghouse_core.source_coverage import CoverageStatus, SourceCoverage
 from usa_wa_adapter_legislature.coverage import (
     COMMITTEE_MEMBERSHIP,
     COMMITTEE_MEMBERSHIP_COVERAGE,
+    COMMITTEE_OFFICERS,
+    COMMITTEE_OFFICERS_COVERAGE,
     SPONSOR_ROSTER,
     SPONSOR_ROSTER_COVERAGE,
     WSL_COVERAGE,
@@ -21,7 +23,19 @@ def test_one_wsl_source_publishes_two_dimensions_with_different_floors():
     separately answerable instead of separately hardcoded."""
     assert SPONSOR_ROSTER_COVERAGE.range_start == "1991-92"
     assert COMMITTEE_MEMBERSHIP_COVERAGE.range_start == "1999-00"
-    assert {c.dimension for c in WSL_COVERAGE} == {SPONSOR_ROSTER, COMMITTEE_MEMBERSHIP}
+    assert {c.dimension for c in WSL_COVERAGE} == {
+        SPONSOR_ROSTER,
+        COMMITTEE_MEMBERSHIP,
+        COMMITTEE_OFFICERS,
+    }
+
+
+def test_committee_officers_are_titled_from_2003_04():
+    """#650: CommitteeActionService signers carry titles from 2003-04 (#643, #649's backfill);
+    2001-02's 36 actions are untitled. Verified over every landed biennium by the build."""
+    assert COMMITTEE_OFFICERS_COVERAGE.range_start == "2003-04"
+    assert COMMITTEE_OFFICERS_COVERAGE.range_end is None
+    assert COMMITTEE_OFFICERS_COVERAGE.status == CoverageStatus.verified
 
 
 def test_the_membership_floor_is_declared_assumed_not_verified():

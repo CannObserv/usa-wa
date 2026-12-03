@@ -110,6 +110,11 @@ every daily `stg_raw_fetches` version, ~15 M/day after it, so late January 2027)
 when the #394 headroom sensor alerts and this tree is among the causes. The sensor
 alerts at 85% of `/` used, about 3.75 G free of 25 G (`alert_at_percent` in
 `/etc/cannobserv/disk-gc/disk-gc.conf`). Nothing watches the 1 G figure.
+#650's committee officers add ~1.8 M to a night that re-mints them all (assignments +0.55 M,
+citations +0.7 M, roles and role_periods +0.1 M, `stg_wsl_committee_officers` 0.4 M). In
+session only the staging dataset re-mints nightly, since an open officer span cites its
+first sighting and publishes no last one; the conformed ones move when an officer first
+appears.
 
 ## Schema versions are per-dataset (#385)
 

@@ -9,7 +9,7 @@ independently in ``operators.invariants`` **and** in
 recorded as a comment, so nothing could answer "which years rest on this archive, and when
 was that last checked?"
 
-**One source, two dimensions.** WSL serves ``GetSponsors`` back to 1991-92 but
+**One source, several dimensions.** WSL serves ``GetSponsors`` back to 1991-92 but
 ``GetCommitteeMembers`` only to ~1999-00. A per-*source* floor cannot express that, which is
 why :class:`~clearinghouse_core.source_coverage.CoverageClaim` keys on a ``dimension``.
 
@@ -34,6 +34,10 @@ SPONSOR_ROSTER = "sponsor_roster"
 #: ``CommitteeService.GetCommitteeMembers(biennium, agency, name)`` — the committee roster
 #: archive (#82). A *different* floor from the sponsor roster, on the same source.
 COMMITTEE_MEMBERSHIP = "committee_membership"
+
+#: ``CommitteeActionService.GetCommitteeExecutiveActionsByBill`` signers' titles — the dated
+#: committee-officer sightings (#649 archives them, #650 builds officer roles from them).
+COMMITTEE_OFFICERS = "committee_officers"
 
 WSL_COVERAGE: tuple[CoverageClaim, ...] = (
     CoverageClaim(
@@ -65,6 +69,22 @@ WSL_COVERAGE: tuple[CoverageClaim, ...] = (
             "date the claim was written down, not a probe date."
         ),
     ),
+    CoverageClaim(
+        source_slug=WSL_SOURCE_SLUG,
+        dimension=COMMITTEE_OFFICERS,
+        range_start="2003-04",
+        range_end=None,
+        status=CoverageStatus.verified,
+        audited_at=date(2026, 12, 3),
+        notes=(
+            "Verified 2026-12-03 over #649's whole backfill (26,436 wires, 0 errors): every "
+            "biennium from 2003-04 to 2025-26 stages officers in both chambers (2003-04: 83 "
+            "House, 58 Senate officer-bienniums; #643's sample had found Senate titles only "
+            "from 2005-06). 2001-02 answers 36 actions, all untitled. Observations only: an "
+            "officer who signs no report is unseen, and a committee that reports no bills "
+            "(Senate and House Rules) has none."
+        ),
+    ),
 )
 """Every coverage claim the WSL source makes. Seeded by ``provisioning.get_or_create_source``."""
 
@@ -75,3 +95,6 @@ SPONSOR_ROSTER_COVERAGE = claim_for(WSL_COVERAGE, SPONSOR_ROSTER)
 
 #: The committee-membership claim — the floor for the #82 harvest.
 COMMITTEE_MEMBERSHIP_COVERAGE = claim_for(WSL_COVERAGE, COMMITTEE_MEMBERSHIP)
+
+#: The committee-officer claim — the floor ``stg_wsl_committee_officers`` is tested against.
+COMMITTEE_OFFICERS_COVERAGE = claim_for(WSL_COVERAGE, COMMITTEE_OFFICERS)

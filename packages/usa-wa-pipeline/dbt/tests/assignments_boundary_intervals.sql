@@ -21,6 +21,10 @@
 --                     than its biennium's last day, an end no earlier than its
 --                     first, each clamped by the other edge — so an inference
 --                     (`derived`) never poses as exact
+--   sighted        7. a committee officer (#650) replaces 6: the reports its holder signed
+--                     narrow the interval (`TenureSpan.first_sighted`/`last_sighted`), so
+--                     each bound may sit INSIDE the D6 table's, never outside it. 6 still
+--                     holds every other kind to the exact rule
 --
 -- The reverse of 4 is not asserted: a dated edge may land on a biennium edge
 -- (Woodall's 1957-01-01 seating), which is why the basis is carried, not read.
@@ -111,7 +115,12 @@ where (
 union all
 select span_key, 'interval'
 from a
-where (
+where span_kind not in (
+        'committee-chair', 'committee-vice-chair', 'committee-ranking-member',
+        'committee-assistant-ranking-member'
+    )
+  and (
+    (
         start_basis <> 'dated'
         and valid_from_latest
             <> greatest(valid_from, least(start_ceiling, coalesce(valid_to, start_ceiling)))
@@ -120,3 +129,22 @@ where (
         end_basis not in ('dated', 'open')
         and valid_to_earliest <> least(valid_to, greatest(end_floor, valid_from))
     )
+  )
+union all
+select span_key, 'sighted'
+from a
+where span_kind in (
+        'committee-chair', 'committee-vice-chair', 'committee-ranking-member',
+        'committee-assistant-ranking-member'
+    )
+  and (
+    (
+        start_basis <> 'dated'
+        and valid_from_latest
+            > greatest(valid_from, least(start_ceiling, coalesce(valid_to, start_ceiling)))
+    )
+   or (
+        end_basis not in ('dated', 'open')
+        and valid_to_earliest < least(valid_to, greatest(end_floor, valid_from))
+    )
+  )

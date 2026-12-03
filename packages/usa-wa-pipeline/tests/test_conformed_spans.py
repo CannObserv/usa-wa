@@ -18,12 +18,14 @@ from clearinghouse_domain_legislative.operator_overlay import SuccessionEvent
 from clearinghouse_domain_legislative.seat_clipping import CapacityPeriod
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
+    KIND_COMMITTEE_CHAIR,
     KIND_PARTY,
     KIND_SENATE,
 )
 from clearinghouse_domain_legislative.tenure_spans import Observation, TenureSpan
 from usa_wa_common.legislative_calendar import term_biennium_on
 from usa_wa_pipeline.conformed import spans as spans_module
+from usa_wa_pipeline.conformed.officers import REFUSAL_MEMBER_NOT_LISTED, OfficerReport
 from usa_wa_pipeline.conformed.span_key import span_key
 from usa_wa_pipeline.conformed.spans import (
     ROSTER_SOURCE,
@@ -1502,3 +1504,81 @@ def test_a_pre_wsl_senate_seating_is_attested_by_the_deepened_party_span(caplog)
     )
     assert "100:chamber-senate:15:1987-88" in {s.source_id for s in spans}
     assert _refusals(caplog) == []
+
+
+# ---- committee officers (#650) -------------------------------------------------------
+
+
+def _chair(member_id: str, biennium: str, committee_id: str = "500", **over) -> dict:
+    row = {
+        "biennium": biennium,
+        "committee_id": committee_id,
+        "member_id": member_id,
+        "name": "Whitfield",
+        "position": "Chair",
+        "officer_kind": KIND_COMMITTEE_CHAIR,
+        "qualifier": None,
+        "qualifier_slug": None,
+        "refusal": None,
+        "first_sighted": None,
+        "last_sighted": None,
+        "signatures": 1,
+        "source": SOURCE,
+        "resource_id": f"committee-exec-actions:{biennium}:1",
+        "last_resource_id": f"committee-exec-actions:{biennium}:1",
+    }
+    row.update(over)
+    return row
+
+
+def _officer_inputs(*officers: dict, committees_in=(BIENNIUM, CURRENT)) -> SpanInputs:
+    return replace(
+        _inputs(BIENNIUM, CURRENT),
+        committee_officers=list(officers),
+        committees=[{"biennium": b, "committee_id": "500"} for b in committees_in],
+    )
+
+
+def test_the_officer_family_joins_the_wsl_family() -> None:
+    families = build_families(
+        _officer_inputs(_chair("1", BIENNIUM), _chair("1", CURRENT)),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    chairs = [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR]
+    assert [(s.member_id, s.discriminator, s.start_biennium) for s in chairs] == [
+        ("1", "500", BIENNIUM),
+        ("1", "500", CURRENT),
+    ]
+    assert [s.is_active for s in chairs] == [False, True]
+
+
+def test_an_officer_row_from_after_the_current_biennium_builds_nothing() -> None:
+    report = OfficerReport()
+    families = build_families(
+        _officer_inputs(_chair("1", "2027-28")),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    assert not [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR]
+    assert report.refusals == [] and not report.staged
+
+
+def test_the_officer_report_names_each_refusal() -> None:
+    report = OfficerReport()
+    build_families(
+        _officer_inputs(_chair("1", CURRENT), _chair("9", CURRENT)),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    assert [(r["member_id"], r["reason"]) for r in report.refusals] == [
+        ("9", REFUSAL_MEMBER_NOT_LISTED)
+    ]
+    assert report.counters()["join_rate"][CURRENT] == 0.5
+
+
+def test_no_officer_rows_build_no_officers() -> None:
+    families = build_families(_inputs(BIENNIUM, CURRENT), current_biennium=CURRENT, as_of=ALL_DUE)
+    assert not [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR]

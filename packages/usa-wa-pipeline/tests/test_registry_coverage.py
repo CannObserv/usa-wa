@@ -194,6 +194,34 @@ def test_a_build_missing_an_input_degrades_rather_than_passing(over, reason):
     assert result.counters[reason] is True
 
 
+def test_the_committee_officers_are_reported_by_biennium_with_each_refusal_named():
+    """#650: refusals are counted and named, never gated — a CAS title the build can't
+    place costs the night nothing, and the operator reads which one and why."""
+    officer = {
+        "biennium": CURRENT,
+        "committee_id": "902",
+        "member_id": "9",
+        "name": "Owen",
+        "position": "Chair",
+        "officer_kind": "committee-chair",
+        "refusal": None,
+        "source": "usa_wa_legislature",
+        "resource_id": f"committee-exec-actions:{CURRENT}:1",
+    }
+    result = _run(_staging(committee_officers=[officer]))
+    report = result.counters["committee_officers"]
+    assert report["bienniums"][CURRENT] == {
+        "staged": 1,
+        "built": 0,
+        "refused": {"member_not_listed": 1},
+    }
+    assert report["join_rate"][CURRENT] == 0.0
+    assert [(r["member_id"], r["reason"]) for r in report["refusals"]] == [
+        ("9", "member_not_listed")
+    ]
+    assert "committee_officers" not in result.counters["integrity_failures"]
+
+
 # --- the job, against the test database's (empty) registry --------------------
 
 

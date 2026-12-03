@@ -117,6 +117,13 @@ class TenureSpan:
     #: interval bound mean. Carried on the span so a writer that moves an edge (``replace``)
     #: keeps the bounds right; never part of equality or the repr.
     terms: TermCalendar = field(default=CALENDAR_YEAR, compare=False, repr=False)
+    #: The earliest and latest DATED sighting of the holder in this tenure (usa-wa#650: a
+    #: committee report they signed under the title). Evidence about the tenure, never an
+    #: edge: the true start is no later than the first sighting and the true end no earlier
+    #: than the last, so each narrows its edge's interval and moves nothing. Inside the span,
+    #: whatever an edge's basis — a writer that moves an edge past one must restate it.
+    first_sighted: date | None = None
+    last_sighted: date | None = None
 
     def __post_init__(self) -> None:
         if self.end_basis is None:
@@ -136,6 +143,24 @@ class TenureSpan:
                 f"membership_type {self.membership_type!r} is not one of {MEMBERSHIP_TYPES}"
             )
         self._check_windows()
+        self._check_sightings()
+
+    def _check_sightings(self) -> None:
+        """A sighting lies inside the span, the first no later than the last."""
+        end = self.valid_to or date.max
+        for label, seen in (("first", self.first_sighted), ("last", self.last_sighted)):
+            if seen is not None and not self.valid_from <= seen <= end:
+                raise ValueError(
+                    f"{label} sighting {seen} lies outside [{self.valid_from}, {self.valid_to}]"
+                )
+        if (
+            self.first_sighted is not None
+            and self.last_sighted is not None
+            and self.first_sighted > self.last_sighted
+        ):
+            raise ValueError(
+                f"first sighting {self.first_sighted} is after the last, {self.last_sighted}"
+            )
 
     def _check_windows(self) -> None:
         """A window sits on a DATED edge, inside the span — so a writer that moves a
@@ -165,12 +190,16 @@ class TenureSpan:
         Exact for a dated day. An observed start was first attested somewhere in its
         start biennium, and a derived one (moved onto another tenure's boundary) is no
         earlier than the moved date; either way the bound is that biennium's last day,
-        clamped by the span's own end (#501 D6)."""
+        clamped by the span's own end (#501 D6). A first sighting (#650) narrows it."""
         if self.start_basis == BASIS_DATED:
-            return self.start_window_end or self.valid_from
-        ceiling = self.terms.end(self.start_biennium)
-        bound = ceiling if self.valid_to is None else min(ceiling, self.valid_to)
-        return max(self.valid_from, bound)
+            bound = self.start_window_end or self.valid_from
+        else:
+            ceiling = self.terms.end(self.start_biennium)
+            bound = ceiling if self.valid_to is None else min(ceiling, self.valid_to)
+            bound = max(self.valid_from, bound)
+        if self.first_sighted is not None:
+            bound = min(bound, self.first_sighted)
+        return bound
 
     @property
     def valid_to_earliest(self) -> date | None:
@@ -179,13 +208,17 @@ class TenureSpan:
 
         The mirror of :attr:`valid_from_latest`: exact for a dated day, else the end
         biennium's first day, clamped by the span's own start — and, for a derived end,
-        never later than the moved date itself."""
+        never later than the moved date itself. A last sighting (#650) narrows it."""
         if self.valid_to is None:
             return None
         if self.end_basis == BASIS_DATED:
-            return self.end_window_start or self.valid_to
-        floor = max(self.terms.start(self.end_biennium), self.valid_from)
-        return min(self.valid_to, floor)
+            bound = self.end_window_start or self.valid_to
+        else:
+            floor = max(self.terms.start(self.end_biennium), self.valid_from)
+            bound = min(self.valid_to, floor)
+        if self.last_sighted is not None:
+            bound = max(bound, self.last_sighted)
+        return bound
 
     @property
     def source_id(self) -> str:

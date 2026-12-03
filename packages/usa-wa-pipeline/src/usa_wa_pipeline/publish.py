@@ -274,7 +274,11 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
     "span_kind": FieldDoc(
         "What the tenure tracks: party, chamber-senate, committee or chamber-house; or, from "
         "the 2026 general (#600), chamber-senate-elect / chamber-house-elect: a member-elect, "
-        "elected and not yet seated, from general election day to the day before the term."
+        "elected and not yet seated, from general election day to the day before the term; "
+        "or, from 2003-04 (#650), committee-chair / committee-vice-chair / "
+        "committee-ranking-member / committee-assistant-ranking-member: a committee title "
+        "seen signed on a committee report, one span per biennium, within the holder's "
+        "membership of that committee."
     ),
     "span_discriminator": FieldDoc("What the span is scoped to: an LD, a position, a committee."),
     "span_start_biennium": FieldDoc(
@@ -314,17 +318,20 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
     "valid_from_latest": FieldDoc(
         "The latest the true start can be: [valid_from, valid_from_latest] holds it. Equal "
         "to valid_from when dated to the day; the attested term's last day, clamped by "
-        "valid_to, when observed or derived."
+        "valid_to, when observed or derived; no later than the first sighting where one is "
+        "recorded (#650: the first report a committee officer signed under the title)."
     ),
     "valid_to_earliest": FieldDoc(
         "The earliest the true end can be: [valid_to_earliest, valid_to] holds it. Equal to "
         "valid_to when dated to the day; the attested term's first day, clamped by "
-        "valid_from, otherwise. Null while open."
+        "valid_from, otherwise; no earlier than the last sighting where one is recorded "
+        "(#650). Null while open."
     ),
     "membership_type": FieldDoc(
         "How the tenure holds its role. principal: in its own right — the only kind that "
         "counts toward role_periods.max_holders; substitute: serving while the principal is "
-        "on leave; ex_officio and acting are declared and not yet populated.",
+        "on leave; acting: holding the title for now (#650: an Acting Chair); ex_officio is "
+        "declared and not yet populated.",
         enum=("principal", "substitute", "ex_officio", "acting"),
     ),
 }
@@ -340,9 +347,14 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
     "role_type": FieldDoc(
         "The kind of slot: party_member, committee_member, state_senator or "
         "state_representative; or (#600) state_senator_elect / state_representative_elect, a "
-        "seat-elect: role a member-elect holds before the term opens."
+        "seat-elect: role a member-elect holds before the term opens; or (#650) "
+        "committee_chair, committee_vice_chair, committee_ranking_member or "
+        "committee_assistant_ranking_member, a committee officer role on the committee org."
     ),
-    "name": FieldDoc("A display name for the slot."),
+    "name": FieldDoc(
+        "A display name for the slot; a qualified committee officer role is named by the "
+        "title WSL prints (Vice Chair, Operating; Co-Chair; 2nd Vice Chair)."
+    ),
     "span_kind": FieldDoc("The span_kind of the tenures that fill it."),
     "span_discriminator": FieldDoc("The span_discriminator of the tenures that fill it."),
     "org_source_id": FieldDoc("The organization the slot belongs to, by its source id."),
@@ -350,7 +362,9 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
     "district": FieldDoc("The legislative district number; null off a district seat."),
     "qualifier": FieldDoc(
         "The seat label, where the source has one: Position 1 or 2 for a House seat; null "
-        "for a Senate seat, which has none. Never invented."
+        "for a Senate seat, which has none; for a committee officer role (#650), the "
+        "qualifier WSL prints with the title (Operating, Capital; Co, 2nd), a role of its own. "
+        "Never invented."
     ),
 }
 
@@ -366,8 +380,9 @@ ROLE_PERIOD_FIELDS: dict[str, FieldDoc] = {
         "Periods tile: the next one opens the day after. Null through the present."
     ),
     "max_holders": FieldDoc(
-        "The most principals the role seats at once; null for no limit (party, committee). "
-        "One for a seat-elect role (#600)."
+        "The most principals the role seats at once; null for no limit (party, committee; "
+        "and a committee officer role, #650, whose observed spans overlap across a "
+        "mid-session change). One for a seat-elect role (#600)."
     ),
     "max_holders_basis": FieldDoc(
         "Where max_holders came from. kind: the seat kind's rule (one per Senate seat, House "
@@ -497,6 +512,39 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
             ),
         ),
         min_rows=6500,
+    ),
+    PublishedDataset(
+        "stg_wsl_committee_officers",
+        "staging",
+        (
+            ContractRelease(
+                "1.0.0",
+                (
+                    "biennium",
+                    "committee_id",
+                    "committee_agency",
+                    "committee_name",
+                    "member_id",
+                    "name",
+                    "position",
+                    "officer_kind",
+                    "qualifier",
+                    "qualifier_slug",
+                    "refusal",
+                    "membership_type",
+                    "first_sighted",
+                    "last_sighted",
+                    "signatures",
+                    "last_resource_id",
+                    "source",
+                    "resource_id",
+                ),
+                "#650: first release — one row per officer-biennium from CommitteeActionService "
+                "signatures (2003-04 on): first and last sighting, the wire of each, how the "
+                "title is held; a title nothing recognizes stages with refusal set",
+            ),
+        ),
+        min_rows=1740,  # ~95% of the first full build's 1,835 (2026-12-03), the #472 rule
     ),
     PublishedDataset(
         "stg_wsl_meetings",
@@ -905,6 +953,34 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "(dated; valid_from_latest = the first evidence) to the day before the term "
                 "opens (dated); never is_active. No field moved, so contract_hash holds",
             ),
+            ContractRelease(
+                "1.11.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#650: committee officer assignments from 2003-04 — span_kind committee-chair "
+                "/ committee-vice-chair / committee-ranking-member / "
+                "committee-assistant-ranking-member, one per biennium, observed on the term and "
+                "derived where the membership ends sooner; the sightings narrow "
+                "valid_from_latest and valid_to_earliest; an Acting Chair is the first "
+                "membership_type acting. No field moved, so contract_hash holds",
+            ),
         ),
         min_rows=7950,
         fields=ASSIGNMENT_FIELDS,
@@ -935,6 +1011,13 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 ("role_key", "valid_from", "valid_to", "max_holders", "max_holders_basis"),
                 "#600: seat-elect roles hold one member-elect, in a period opening on the "
                 "first election day it covers, not a term start. No field moved",
+            ),
+            ContractRelease(
+                "1.3.0",
+                ("role_key", "valid_from", "valid_to", "max_holders", "max_holders_basis"),
+                "#650: committee officer roles hold no stated limit (max_holders null, basis "
+                "kind), like a committee's members: their observed spans overlap across a "
+                "mid-session change. No field moved",
             ),
         ),
         min_rows=300,
@@ -977,6 +1060,26 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "#600: the seat-elect roles (seat-elect:senate:ld-N, "
                 "seat-elect:house:ld-N:position-P) and their role types state_senator_elect "
                 "and state_representative_elect. No field moved, so contract_hash holds",
+            ),
+            ContractRelease(
+                "1.5.0",
+                (
+                    "entity_id",
+                    "role_key",
+                    "role_type",
+                    "name",
+                    "span_kind",
+                    "span_discriminator",
+                    "org_source_id",
+                    "org_entity_id",
+                    "district",
+                    "qualifier",
+                ),
+                "#650: committee officer roles (committee-chair-role:<committee id>, "
+                "committee-vice-chair-role:<id>[:<qualifier>], …) on the committee org, role "
+                "types committee_chair / committee_vice_chair / committee_ranking_member / "
+                "committee_assistant_ranking_member; qualifier carries the title's qualifier "
+                "as WSL prints it. No field moved, so contract_hash holds",
             ),
         ),
         min_rows=295,

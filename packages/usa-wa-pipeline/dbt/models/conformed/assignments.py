@@ -38,6 +38,9 @@ def model(dbt, session):
             sos_results=dbt.ref("stg_sos_results").df().to_dict("records"),
             first_seen=dbt.ref("stg_wsl_first_seen").df().to_dict("records"),
             elections=dbt.ref("stg_sos_election").df().to_dict("records"),
+            # #650: the committee officers, clamped to the memberships built beside them
+            committee_officers=dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
+            committees=dbt.ref("stg_wsl_committees").df().to_dict("records"),
             events=operator_events(),
         ),
         # USA_WA_BIENNIUM pins a scoped rebuild; shared with both probes

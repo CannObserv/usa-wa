@@ -524,3 +524,109 @@ class TestShape:
                     sponsors=[{"member_id": "100", "biennium": "2019-20"}],
                 )
             )
+
+
+# ---- committee officers (#650) -------------------------------------------------------
+# An officer span is cited by the wires that date its published interval: the first
+# sighting's (valid_from_latest) always, the last sighting's (valid_to_earliest) once the
+# span has closed. An open span therefore cites one stable wire through a session, rather
+# than re-minting `citations` every night a new report is signed.
+
+FIRST = "committee-exec-actions:2023-24:1001"
+LAST = "committee-exec-actions:2023-24:1200"
+
+
+def _officer_row(**over) -> dict:
+    row = {
+        "biennium": "2023-24",
+        "committee_id": "902",
+        "member_id": "100",
+        "officer_kind": "committee-chair",
+        "qualifier_slug": None,
+        "source": WSL,
+        "resource_id": FIRST,
+        "last_resource_id": LAST,
+    }
+    row.update(over)
+    return row
+
+
+def _officer_assignment(**over) -> dict:
+    return _assignment(
+        **{
+            "role_key": "committee-chair-role:902",
+            "span_kind": "committee-chair",
+            "span_discriminator": "902",
+            "span_start_biennium": "2023-24",
+            "span_end_biennium": "2023-24",
+            "valid_from": "2023-01-09",
+            "valid_to": "2025-01-12",
+            **over,
+        }
+    )
+
+
+def test_a_closed_officer_span_cites_its_first_and_last_sighting() -> None:
+    rows, counters = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment()],
+            committee_officers=[_officer_row()],
+            roles=[{"entity_id": ROLE_A, "role_key": "committee-chair-role:902"}],
+        )
+    )
+    assert _cited(rows, "assignment", "100:committee-chair:902:2023-24") == {
+        (WSL, FIRST),
+        (WSL, LAST),
+    }
+    # the role is cited by the union of its assignments', as every role is
+    assert _cited(rows, "role", ROLE_A) == {(WSL, FIRST), (WSL, LAST)}
+    assert counters["uncited_assignments"] == 0
+
+
+def test_an_open_officer_span_cites_only_its_first_sighting() -> None:
+    rows, _ = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment(valid_to=None, is_active=True)],
+            committee_officers=[_officer_row()],
+        )
+    )
+    assert _cited(rows, "assignment", "100:committee-chair:902:2023-24") == {(WSL, FIRST)}
+
+
+def test_a_qualified_officer_span_cites_its_own_title_only() -> None:
+    capital = _officer_row(
+        officer_kind="committee-vice-chair",
+        committee_id="4024",
+        qualifier_slug="capital",
+        resource_id="committee-exec-actions:2023-24:9",
+        last_resource_id="committee-exec-actions:2023-24:9",
+    )
+    operating = _officer_row(
+        officer_kind="committee-vice-chair", committee_id="4024", qualifier_slug="operating"
+    )
+    rows, _ = citation_rows(
+        _inputs(
+            assignments=[
+                _officer_assignment(
+                    role_key="committee-vice-chair-role:4024:operating",
+                    span_kind="committee-vice-chair",
+                    span_discriminator="4024-operating",
+                )
+            ],
+            committee_officers=[capital, operating],
+        )
+    )
+    assert _cited(rows, "assignment", "100:committee-vice-chair:4024-operating:2023-24") == {
+        (WSL, FIRST),
+        (WSL, LAST),
+    }
+
+
+def test_an_officer_span_no_staged_row_names_is_uncited() -> None:
+    _, counters = citation_rows(_inputs(assignments=[_officer_assignment()]))
+    assert counters["uncited_assignments"] == 1
+
+
+def test_an_officer_row_with_no_wire_is_refused_loudly() -> None:
+    with pytest.raises(ValueError, match="resource_id"):
+        citation_rows(_inputs(committee_officers=[_officer_row(resource_id=None)]))

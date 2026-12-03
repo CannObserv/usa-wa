@@ -1,6 +1,6 @@
 """A built-looking pipeline duckdb for the jobs that rebuild spans from staging.
 
-The registrar (#655) and ``registry_coverage`` both read the six staging tables the
+The registrar (#655) and ``registry_coverage`` both read the eight staging tables the
 ``assignments`` model refs and rebuild both span families from them, so a fixture
 must hold them in their real staged shape: a bare ``member_id`` column no longer
 stands in for ``stg_wsl_sponsors``.
@@ -16,7 +16,13 @@ import pandas as pd
 
 from usa_wa_pipeline.staging.roster import ROSTER_SCHEMA
 from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
-from usa_wa_pipeline.staging.wsl import COMMITTEE_MEMBER_SCHEMA, FIRST_SEEN_SCHEMA, SPONSOR_SCHEMA
+from usa_wa_pipeline.staging.wsl import (
+    COMMITTEE_MEMBER_SCHEMA,
+    COMMITTEE_OFFICER_SCHEMA,
+    COMMITTEE_SCHEMA,
+    FIRST_SEEN_SCHEMA,
+    SPONSOR_SCHEMA,
+)
 
 #: The biennium every fake row sits in: the current one on the suite's dates.
 CURRENT = "2025-26"
@@ -89,8 +95,9 @@ def write_staging_db(
     sponsors: Iterable[Mapping[str, Any]] = (),
     roster: Iterable[Mapping[str, Any]] = (),
     sos: Iterable[Mapping[str, Any]] = (),
+    committees: Iterable[Mapping[str, Any]] = (),
 ) -> str:
-    """Write the six staging tables the span build reads into ``db_path``."""
+    """Write the eight staging tables the span build reads into ``db_path``."""
     con = duckdb.connect(db_path)
     try:
         for table, schema, rows in (
@@ -100,6 +107,8 @@ def write_staging_db(
             ("stg_sos_results", RESULT_SCHEMA, sos),
             ("stg_wsl_first_seen", FIRST_SEEN_SCHEMA, ()),
             ("stg_sos_election", ELECTION_SCHEMA, ()),
+            ("stg_wsl_committee_officers", COMMITTEE_OFFICER_SCHEMA, ()),
+            ("stg_wsl_committees", COMMITTEE_SCHEMA, committees),
         ):
             _create(con, table, schema, rows)
     finally:
