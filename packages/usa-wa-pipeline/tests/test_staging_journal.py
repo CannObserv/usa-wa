@@ -262,3 +262,29 @@ def test_dbt_accepts_exactly_the_refusals_staging_can_write():
     [column] = [c for c in model["columns"] if c["name"] == "refusal"]
     [test] = column["data_tests"]
     assert set(test["accepted_values"]["arguments"]["values"]) == set(journal.REFUSALS)
+
+
+def test_a_committee_printed_twice_stages_each_name_once(tmp_path):
+    """A Journal reprinting a block (a list read twice into the record) would break the
+    model's key and abort the nightly: the repeat is refused, one row a name and title."""
+    store = _store(tmp_path, {_ONE: b"one"})
+    reading = (_adopted(_RULES, _WAYS, _RULES), None)
+    rows = journal.journal_officer_rows(store, parse=_parser({b"one": reading}))
+    rules = [r for r in rows if r["committee_name"] == "Rules"]
+    assert [(r["printed_name"], r["refusal"]) for r in rules] == [
+        ("Heck", journal.REFUSAL_LISTED_TWICE),
+        ("Conway", journal.REFUSAL_LISTED_TWICE),
+        ("Braun", journal.REFUSAL_LISTED_TWICE),
+    ]
+    assert [r["refusal"] for r in rows if r["committee_name"] == "Ways & Means"] == [None] * 3
+
+
+def test_two_refused_blocks_under_one_name_are_one_row(tmp_path):
+    refused = AdoptedCommittee("Housing", 3, (), PROBLEM_SIZE_MISMATCH)
+    store = _store(tmp_path, {_ONE: b"one"})
+    rows = journal.journal_officer_rows(
+        store, parse=_parser({b"one": (_adopted(refused, refused), None)})
+    )
+    assert [(r["committee_name"], r["refusal"]) for r in rows] == [
+        ("Housing", journal.REFUSAL_LISTED_TWICE)
+    ]

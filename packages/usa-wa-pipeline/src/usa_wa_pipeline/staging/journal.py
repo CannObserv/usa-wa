@@ -25,7 +25,8 @@ qualified title keys as CAS keys it.
 - ``chamber_unread`` / ``day_unread`` — the document states neither readably;
 - ``date_conflict`` — the list prints a date for itself other than the Journal's day, so it
   is not that day's adoption;
-- ``listed_twice`` — one name under one title twice in one block, one row for both.
+- ``listed_twice`` — one name under one title twice, in one block or in a block printed
+  twice, one row for both.
 
 A plain member stages nothing, and neither does a Journal with no list.
 """
@@ -178,17 +179,35 @@ def _committee_rows(
     blank = {"printed_name": None, "surname": None, "initials": None, "position": None}
     if committee.problem is not None:
         return [_refused({**block, **blank}, committee.problem)]
-    rows: dict[tuple[str, str | None, str | None], dict[str, Any]] = {}
+    rows: list[dict[str, Any]] = []
     for entry in committee.entries:
         title = _title(entry.position) if entry.position is not None else None
         if title is None:
             continue
         row = {**block, **_named(entry), **title}
-        if journal_refusal is not None:
-            row = _refused(row, journal_refusal)
-        key = (entry.printed, row["officer_kind"] or entry.position, row["qualifier_slug"])
-        rows[key] = _refused(row, REFUSAL_LISTED_TWICE) if key in rows else row
-    return list(rows.values())
+        rows.append(_refused(row, journal_refusal) if journal_refusal is not None else row)
+    return rows
+
+
+def _row_key(row: dict[str, Any]) -> tuple[Any, ...]:
+    """The model's key within a Journal (``stg_journal_committee_officers_key``)."""
+    return (
+        row["committee_name"],
+        row["printed_name"],
+        row["officer_kind"] or row["position"] or row["refusal"],
+        row["qualifier_slug"],
+    )
+
+
+def _once_each(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One row a key: a name under one title twice, in one block or a block printed twice,
+    is one row refused ``listed_twice``. Two rows on one key would break the model's key and
+    abort the night, and the join could not tell them apart."""
+    kept: dict[tuple[Any, ...], dict[str, Any]] = {}
+    for row in rows:
+        key = _row_key(row)
+        kept[key] = _refused(kept[key], REFUSAL_LISTED_TWICE) if key in kept else row
+    return list(kept.values())
 
 
 def _named(entry: AdoptedEntry) -> dict[str, Any]:
@@ -230,12 +249,16 @@ def journal_officer_rows(store: RawStore, *, parse: Parser = read_journal) -> li
             "revisions_agree": all(issue.adopted == adopted for issue in issues),
         }
         refusal = _journal_refusal(adopted)
-        for committee in adopted.committees:
-            for row in _committee_rows(committee, base, refusal):
-                rows.append(
-                    {
-                        **{column: row.get(column) for column in JOURNAL_OFFICER_COLUMNS},
-                        **_provenance(store, standing.resource_id),
-                    }
-                )
+        listed = [
+            row
+            for committee in adopted.committees
+            for row in _committee_rows(committee, base, refusal)
+        ]
+        for row in _once_each(listed):
+            rows.append(
+                {
+                    **{column: row.get(column) for column in JOURNAL_OFFICER_COLUMNS},
+                    **_provenance(store, standing.resource_id),
+                }
+            )
     return rows
