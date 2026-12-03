@@ -143,21 +143,33 @@ def _membership_for(
     return holding[0] if len(holding) == 1 else None
 
 
-def _officer_span(
-    row: dict[str, Any], membership: TenureSpan, *, current_biennium: str
-) -> TenureSpan:
-    biennium = str(row["biennium"])
+def _edges(
+    biennium: str, membership: TenureSpan, *, current_biennium: str
+) -> tuple[date, str, date | None, str | None]:
+    """``(valid_from, start_basis, valid_to, end_basis)``: the term, clamped to the membership
+    (``derived`` where the membership starts or ends inside it); open only in the current
+    biennium while the membership is."""
     term_start, term_end = WA_TERMS.start(biennium), WA_TERMS.end(biennium)
     if membership.valid_from > term_start:
         valid_from, start_basis = membership.valid_from, BASIS_DERIVED
     else:
         valid_from, start_basis = term_start, BASIS_OBSERVED
     if membership.valid_to is not None and membership.valid_to < term_end:
-        valid_to, end_basis = membership.valid_to, BASIS_DERIVED
-    elif biennium == current_biennium and membership.valid_to is None:
-        valid_to, end_basis = None, None
-    else:
-        valid_to, end_basis = term_end, BASIS_OBSERVED
+        return valid_from, start_basis, membership.valid_to, BASIS_DERIVED
+    if biennium == current_biennium and membership.valid_to is None:
+        return valid_from, start_basis, None, None
+    return valid_from, start_basis, term_end, BASIS_OBSERVED
+
+
+def _within(day: date | None, start: date, end: date | None) -> bool:
+    return day is None or (start <= day and (end is None or day <= end))
+
+
+def _officer_span(
+    row: dict[str, Any], edges: tuple[date, str, date | None, str | None]
+) -> TenureSpan:
+    valid_from, start_basis, valid_to, end_basis = edges
+    biennium = str(row["biennium"])
     return TenureSpan(
         member_id=str(row["member_id"]),
         kind=str(row["officer_kind"]),
@@ -232,13 +244,17 @@ def build_officer_spans(
         if membership is None:
             report.refuse(row, REFUSAL_SIGHTING_OUTSIDE_TENURE)
             continue
-        try:
-            span = _officer_span(row, membership, current_biennium=current_biennium)
-        except ValueError:
-            # a sighting outside the term itself: the span refuses it rather than move it
+        edges = _edges(biennium, membership, current_biennium=current_biennium)
+        if not all(
+            _within(_day(row.get(column)), edges[0], edges[2])
+            for column in ("first_sighted", "last_sighted")
+        ):
+            # inside the membership but outside the term it is clamped to (a pre-term
+            # January seating, #282): refused rather than moved. Any other failure to
+            # build the span is a bug, and raises.
             report.refuse(row, REFUSAL_SIGHTING_OUTSIDE_TENURE)
             continue
         report.built[biennium] += 1
-        spans.append(span)
+        spans.append(_officer_span(row, edges))
     spans.sort(key=lambda s: (s.member_id, s.kind, s.discriminator, s.start_biennium))
     return spans

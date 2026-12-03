@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 import pytest
@@ -266,3 +266,14 @@ def test_the_report_names_at_most_a_sample_and_counts_every_refusal() -> None:
     assert counters["bienniums"][PAST]["refused"] == {REFUSAL_TITLE_UNRECOGNIZED: 30}
     assert len(counters["refusals"]) == 20
     assert report.counters()["refusals"] == report.refusals
+
+
+def test_a_sighting_before_the_term_inside_a_pre_term_membership_is_refused() -> None:
+    """CR 7: the membership may open before the term (a pre-term January seating, #282), but
+    the officer span is clamped to the term, so a sighting before it is refused by name."""
+    early = WA_TERMS.start(PAST) - timedelta(days=5)
+    refusal = _refused(
+        [_officer(first_sighted=early + timedelta(days=1))],
+        [_membership(valid_from=early, start_basis="dated")],
+    )
+    assert refusal["reason"] == REFUSAL_SIGHTING_OUTSIDE_TENURE
