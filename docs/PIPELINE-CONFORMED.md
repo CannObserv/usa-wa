@@ -182,7 +182,7 @@ key the span is published under (biennium, committee, member, kind, qualifier), 
 An adoption never moves evidence: one a sighting precedes dates nothing (`kept_observed`);
 one outside the tenure is refused (`adoption_outside_tenure`) and the sighted span builds as
 before; one whose CAS row is refused is refused with it. `registry_coverage` reports all of
-it under `committee_officers.adopted`, per Journal, with `revisions_disagree` — counted,
+it under `committee_officers.adopted`, per Journal, with `not_latest` — counted,
 never gated. The join runs inside `build_families`, from staging, so the registrar and the
 coverage probe rebuild the same spans. A qualified role only a Journal names takes the
 Journal's printing; CAS names any role both print. **A new biennium's Journals plug in with
