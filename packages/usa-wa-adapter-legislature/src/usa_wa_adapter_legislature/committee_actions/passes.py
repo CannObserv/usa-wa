@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
+from time import monotonic
 from typing import Any
 
 from clearinghouse_core.logging import get_logger
@@ -56,6 +57,11 @@ WINDOW_DAYS = 3
 #: Records per manifest in the backfill: about two minutes of paced calls.
 CHUNK = 250
 
+#: The backfill's guard is also asked once this many seconds have passed since it was last
+#: asked (#649 CR 9): a chunk is two minutes only at WSL's usual pace, and the transport sets
+#: no operation timeout, so a slow WSL could stretch one chunk past the guard's margin.
+GUARD_SECONDS = 60.0
+
 SERVICE_URL = f"{WSL_BASE_URL}/CommitteeActionService.asmx"
 
 
@@ -73,8 +79,9 @@ class RunRoller:
     """One backfill's manifests: a fresh :class:`RawRun` every ``every`` records.
 
     A run's entries reach the store only when it closes, so one run per backfill would lose
-    hours to a crash; one per chunk loses a chunk. At each chunk edge, after the close,
-    ``guard`` may name a reason to stop: :class:`Paused` is raised and the next run resumes."""
+    hours to a crash; one per chunk loses a chunk. ``guard`` is asked at each chunk edge, after
+    the close, and between edges once ``guard_seconds`` have passed on ``clock`` (#649 CR 9); a
+    reason closes the open chunk and raises :class:`Paused`, and the next run resumes."""
 
     def __init__(
         self,
@@ -82,10 +89,15 @@ class RunRoller:
         *,
         every: int = CHUNK,
         guard: Callable[[], str | None] | None = None,
+        guard_seconds: float = GUARD_SECONDS,
+        clock: Callable[[], float] = monotonic,
     ) -> None:
         self.store = store
         self.every = every
         self.guard = guard
+        self.guard_seconds = guard_seconds
+        self._clock = clock
+        self._asked = clock()
         self._run: RawRun | None = store.open_run()
         self._count = 0
 
@@ -96,18 +108,30 @@ class RunRoller:
         return self._run
 
     def tick(self) -> None:
-        """Count one recorded entry; at ``every``, close the chunk and consult the guard."""
+        """Count one recorded entry; at ``every``, close the chunk and consult the guard, and
+        between edges consult it whenever ``guard_seconds`` have passed."""
         self._count += 1
         if self._count >= self.every:
             self._close()
-            reason = self.guard() if self.guard else None
+            reason = self._ask(self._clock())
             if reason:
                 raise Paused(reason)
             self._run = self.store.open_run()
+        elif self.guard is not None:
+            now = self._clock()
+            if now - self._asked >= self.guard_seconds:
+                reason = self._ask(now)
+                if reason:
+                    self._close()
+                    raise Paused(reason)
 
     def close(self) -> None:
         """Close the open chunk, if it recorded anything."""
         self._close()
+
+    def _ask(self, now: float) -> str | None:
+        self._asked = now
+        return self.guard() if self.guard else None
 
     def _close(self) -> None:
         if self._run is not None and self._count:

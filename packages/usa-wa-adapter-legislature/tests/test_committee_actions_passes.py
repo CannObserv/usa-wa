@@ -38,7 +38,12 @@ from usa_wa_adapter_legislature.resources import (
 
 
 async def _backfill(store, client, **kwargs):
-    roller = RunRoller(store, every=kwargs.pop("every", 1000), guard=kwargs.pop("guard", None))
+    roller = RunRoller(
+        store,
+        every=kwargs.pop("every", 1000),
+        guard=kwargs.pop("guard", None),
+        **{k: kwargs.pop(k) for k in ("guard_seconds", "clock") if k in kwargs},
+    )
     try:
         return await backfill_biennium(
             store,
@@ -208,6 +213,42 @@ class TestRunRoller:
         counters = await _backfill(store, resumed)
         assert len(resumed.bills_asked()) == 1
         assert counters["complete"] is True
+
+    async def test_a_slow_chunk_asks_the_guard_on_the_clock(self, tmp_path) -> None:
+        # #649 CR 9: the margin assumes ~0.5 s a call; a slow WSL (no operation timeout) would
+        # stretch one chunk past it, so between chunk edges the guard is also asked every
+        # guard_seconds, and a reason closes the open chunk before the pause.
+        store = seeded_store(tmp_path)
+        clock = iter(range(0, 10_000, 61))  # every reading 61 s after the last
+        answers = iter([None, "the nightly starts at 08:02Z"])
+        with pytest.raises(Paused, match="08:02Z"):
+            await _backfill(
+                store,
+                FakeActions(),
+                every=1000,
+                guard=lambda: next(answers),
+                guard_seconds=60,
+                clock=lambda: next(clock),
+            )
+        # Asked after each of the two lists; the second answer paused with both kept.
+        assert len([k for k in store.latest() if k.startswith("committee-reported:")]) == 2
+        resumed = FakeActions()
+        counters = await _backfill(store, resumed)
+        assert len(resumed.bills_asked()) == 3
+        assert counters["complete"] is True
+
+    async def test_a_fast_chunk_asks_the_guard_only_at_its_edge(self, tmp_path) -> None:
+        store = seeded_store(tmp_path)
+        asked = []
+        await _backfill(
+            store,
+            FakeActions(),
+            every=1000,
+            guard=lambda: asked.append(1),
+            guard_seconds=60,
+            clock=lambda: 0,
+        )
+        assert asked == []
 
 
 class TestNightlyWindow:

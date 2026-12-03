@@ -14,9 +14,10 @@ explicit one is the operator's call (2025-26 before the 2026-12-07 flip, its ses
 
 **Never beside the nightly.** The WSL limiter is per process (``transport._WSL_LIMITER``), so
 a backfill running with ``usa-wa-pipeline.service`` would double the request rate on WSL. Before
-the first request and at every chunk edge the guard (:func:`pipeline_conflict`) asks systemd
-whether the nightly is running or due within ``--margin-minutes``; if so the run closes its
-chunk and stops ``ok`` with ``paused`` set. It fails closed: a schedule it cannot read is a
+the first request, at every chunk edge, and once a minute between edges (a slow WSL stretches a
+chunk; #649 CR 9) the guard (:func:`pipeline_conflict`) asks systemd whether the nightly is
+running or due within ``--margin-minutes``; if so the run closes its chunk and stops ``ok`` with
+``paused`` set. It fails closed: a schedule it cannot read is a
 reason to stop. ``--no-nightly-guard`` is for a host without the units. One backfill at a time:
 a second is refused by an exclusive lock beside the store's ``latest.json``.
 
@@ -74,7 +75,8 @@ PIPELINE_TIMER = "usa-wa-pipeline.timer"
 #: is ``activating`` for its whole run, which ``is-active`` answers with exit 3 (#649 CR 1).
 RUNNING_STATES = frozenset({"active", "activating", "reloading", "deactivating"})
 
-#: How long before the nightly the guard stops: well over a chunk's paced calls.
+#: How long before the nightly the guard stops: well over the guard's
+#: :data:`~.passes.GUARD_SECONDS` between asks, plus one slow call.
 DEFAULT_MARGIN_MINUTES = 20
 
 
