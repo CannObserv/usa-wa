@@ -8,7 +8,9 @@ before the filing one), landing each biennium's reported-out lists and every lis
 executive actions (:func:`~.harvest.backfill_biennium`). **Resumable:** a resource already in
 the store is never asked for again, and manifests close every
 :data:`~.harvest.CHUNK` records, so a rerun after a crash, a pause or an error picks up where
-the store stops.
+the store stops. The flip side (#649 CR 6): a list, once landed, is never refreshed, so backfill
+only bienniums whose committees have stopped reporting — the default ``--last`` does; an
+explicit one is the operator's call (2025-26 before the 2026-12-07 flip, its sessions over).
 
 **Never beside the nightly.** The WSL limiter is per process (``transport._WSL_LIMITER``), so
 a backfill running with ``usa-wa-pipeline.service`` would double the request rate on WSL. Before
