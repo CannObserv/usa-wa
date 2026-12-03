@@ -105,7 +105,8 @@ removes a version by renaming it to `.tmp-*` and then deleting it, so the existi
 sweep finishes a crashed prune and no reader ever sees a half-removed version.
 
 **Trigger, not mechanism.** Open a pruner issue when `data/datasets/` passes
-**1 G** (195 M on 2026-11-30, growing about 2 M/day, so roughly a year out), or
+**1 G** (211 M on 2026-12-03, about 5 M/day; #649's backfill adds ~28k rows at 352 B each to
+every daily `stg_raw_fetches` version, ~15 M/day after it, so late January 2027), or
 when the #394 headroom sensor alerts and this tree is among the causes. The sensor
 alerts at 85% of `/` used, about 3.75 G free of 25 G (`alert_at_percent` in
 `/etc/cannobserv/disk-gc/disk-gc.conf`). Nothing watches the 1 G figure.
