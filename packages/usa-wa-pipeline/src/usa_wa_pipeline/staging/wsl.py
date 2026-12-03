@@ -1,5 +1,5 @@
 """WSL staging rows (#306): archived SOAP wires → committees, sponsors,
-committee members, meeting refs.
+committee members, meeting refs, committee officers (#650).
 
 Each builder walks the raw store's ``latest.json`` (the newest ok wire per
 resource — the file analog of the deleted cohort providers' "latest roster per
@@ -12,19 +12,29 @@ a parser on an exact upstream string.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import date, datetime
 from typing import Any
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature import parsing
+from usa_wa_adapter_legislature.committee_actions.officers import (
+    UnrecognizedTitle,
+    classify_position,
+    signatures,
+)
 from usa_wa_adapter_legislature.meetings.windows import (
     COMMITTEE_MEETINGS_RESOURCE_PREFIX,
 )
 from usa_wa_adapter_legislature.resources import (
+    COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX,
     COMMITTEE_MEMBERS_HIST_RESOURCE_PREFIX,
     COMMITTEES_ROSTER_RESOURCE_PREFIX,
     SPONSORS_RESOURCE_PREFIX,
+    parse_committee_exec_actions_resource_id,
     parse_committee_members_hist_resource_id,
 )
+from usa_wa_adapter_legislature.role_keys import qualifier_slug
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA, first_fetches
 from usa_wa_pipeline.staging.common import latest_wires as _latest_wires
 from usa_wa_pipeline.staging.common import provenance as _provenance
@@ -98,6 +108,33 @@ FIRST_SEEN_SCHEMA = {
     **PROVENANCE_SCHEMA,
 }
 FIRST_SEEN_COLUMNS = list(FIRST_SEEN_SCHEMA)
+#: #650: one row per officer-biennium — every sighting of one (committee, member, title) in
+#: a biennium's ``committee-exec-actions:`` wires, folded. ``officer_kind`` is the title's
+#: span kind, null with ``refusal`` set when no title is recognized (never guessed, never
+#: dropped). ``position``/``qualifier``/``name`` are the latest sighting's spelling;
+#: ``resource_id`` is the first sighting's wire, ``last_resource_id`` the last's.
+COMMITTEE_OFFICER_SCHEMA = {
+    "biennium": "VARCHAR",
+    "committee_id": "VARCHAR",
+    "committee_agency": "VARCHAR",
+    "committee_name": "VARCHAR",
+    "member_id": "VARCHAR",
+    "name": "VARCHAR",
+    "position": "VARCHAR",
+    "officer_kind": "VARCHAR",
+    "qualifier": "VARCHAR",
+    "qualifier_slug": "VARCHAR",
+    "refusal": "VARCHAR",
+    "first_sighted": "DATE",
+    "last_sighted": "DATE",
+    "signatures": "BIGINT",
+    "last_resource_id": "VARCHAR",
+    **PROVENANCE_SCHEMA,
+}
+COMMITTEE_OFFICER_COLUMNS = list(COMMITTEE_OFFICER_SCHEMA)
+
+#: The one refusal staging can name; the cross-source ones are the conformed tier's.
+REFUSAL_TITLE_UNRECOGNIZED = "title_unrecognized"
 
 
 def committee_rows(
@@ -245,3 +282,99 @@ def first_seen_rows(
         }
         for (resource_id, member), (fetched_at, sha) in sorted(first.items())
     ]
+
+
+@dataclass
+class _Sighting:
+    """One signature under a title, with what orders it: its day, then its wire."""
+
+    day: date | None
+    resource_id: str
+    signature: dict[str, Any]
+    committee: dict[str, Any]
+
+
+def _hearing_day(value: Any) -> date | None:
+    """A ``HearingDate`` as a day: zeep hands a ``datetime``, a fixture may hand text."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    return datetime.fromisoformat(str(value)).date()
+
+
+def _title_key(position: str | None) -> tuple[str | None, str | None, str | None]:
+    """``(officer_kind, qualifier_slug, refusal)`` — ``None`` kind and refusal for a plain
+    member, who is no officer and stages nothing."""
+    try:
+        title = classify_position(position)
+    except UnrecognizedTitle:
+        return None, " ".join((position or "").split()), REFUSAL_TITLE_UNRECOGNIZED
+    if title.kind is None:
+        return None, None, None
+    return title.kind, (qualifier_slug(title.qualifier) if title.qualifier else None), None
+
+
+def committee_officer_rows(
+    store: RawStore, *, parse: Parser = parsing.parse_committee_executive_actions
+) -> list[dict[str, Any]]:
+    """``committee-exec-actions:<biennium>:<bill>`` wires → one row per officer-biennium (#650).
+
+    Each action's ``Committee`` names the committee and each signature its member (by WSL
+    ``MemberId``), so no name is matched. A title is read by its words
+    (:func:`~usa_wa_adapter_legislature.committee_actions.officers.classify_position`); one
+    nothing recognizes stages with ``refusal`` set. Sightings are observations: a row says
+    the title was signed under between ``first_sighted`` and ``last_sighted``, never when it
+    was conferred. The biennium is the request's, from the resource id."""
+    groups: dict[tuple[str, str, str, str | None, str | None], list[_Sighting]] = {}
+    refused: set[tuple[str, str, str, str | None, str | None]] = set()
+    for resource_id, wire in _latest_wires(store, COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX):
+        biennium, _ = parse_committee_exec_actions_resource_id(resource_id)
+        for action in parse(wire):
+            committee = action.get("Committee") or {}
+            day = _hearing_day(action.get("HearingDate"))
+            for signature in signatures(action):
+                kind, slug, refusal = _title_key(signature.get("Position"))
+                if kind is None and refusal is None:
+                    continue
+                key = (
+                    biennium,
+                    _text(committee.get("Id")) or "",
+                    _text(signature.get("MemberId")) or "",
+                    kind,
+                    slug,
+                )
+                if refusal:
+                    refused.add(key)
+                groups.setdefault(key, []).append(_Sighting(day, resource_id, signature, committee))
+    rows = []
+    for key in sorted(groups, key=lambda k: tuple(part or "" for part in k)):
+        biennium, committee_id, member_id, kind, slug = key
+        seen = sorted(groups[key], key=lambda s: (s.day or date.min, s.resource_id))
+        dated = [s for s in seen if s.day is not None]
+        first = min(seen, key=lambda s: (s.day or date.max, s.resource_id))
+        last = seen[-1]
+        title = None if key in refused else classify_position(last.signature.get("Position"))
+        rows.append(
+            {
+                "biennium": biennium,
+                "committee_id": committee_id,
+                "committee_agency": last.committee.get("Agency"),
+                "committee_name": last.committee.get("Name"),
+                "member_id": member_id,
+                "name": last.signature.get("Name"),
+                "position": last.signature.get("Position"),
+                "officer_kind": kind,
+                "qualifier": title.qualifier if title else None,
+                "qualifier_slug": None if key in refused else slug,
+                "refusal": REFUSAL_TITLE_UNRECOGNIZED if key in refused else None,
+                "first_sighted": dated[0].day if dated else None,
+                "last_sighted": dated[-1].day if dated else None,
+                "signatures": len(seen),
+                "last_resource_id": last.resource_id,
+                **_provenance(store, first.resource_id),
+            }
+        )
+    return rows
