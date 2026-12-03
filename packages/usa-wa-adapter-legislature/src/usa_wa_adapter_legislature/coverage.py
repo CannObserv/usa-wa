@@ -77,11 +77,12 @@ WSL_COVERAGE: tuple[CoverageClaim, ...] = (
         status=CoverageStatus.verified,
         audited_at=date(2026, 12, 3),
         notes=(
-            "Titled signers from 2003-04 (#643 sampled; #649's backfill landed every closed "
-            "biennium from the floor, and #650 built officer roles from each). 2001-02 answers "
-            "36 actions, all untitled. Titled Senate signers begin 2005-06 (#643), so 2003-04 "
-            "is House-heavy. Observations only: an officer who signs no report is unseen, and "
-            "a committee that reports no bills (Senate Rules) has none."
+            "Verified 2026-12-03 over #649's whole backfill (26,436 wires, 0 errors): every "
+            "biennium from 2003-04 to 2025-26 stages officers in both chambers (2003-04: 83 "
+            "House, 58 Senate officer-bienniums; #643's sample had found Senate titles only "
+            "from 2005-06). 2001-02 answers 36 actions, all untitled. Observations only: an "
+            "officer who signs no report is unseen, and a committee that reports no bills "
+            "(Senate and House Rules) has none."
         ),
     ),
 )
