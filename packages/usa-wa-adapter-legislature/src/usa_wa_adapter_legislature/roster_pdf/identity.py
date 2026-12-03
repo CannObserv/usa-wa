@@ -497,7 +497,7 @@ def resolve_identities(
                     f"{sorted(r.year for r in sides[True])} — the edition no longer prints "
                     "the adjudicated shape; re-adjudicate IDENTITY_WIDOW_SPLITS"
                 )
-            if not (sides[False] and sides[True]):
+            if fold in splits and not (sides[False] and sides[True]):
                 # #663: the widow guard's both-sides rule, for a year split. One side left
                 # would mint ONE person here while `split_folds()` still tells the collision
                 # gate, the roster↔WSL join and the citer that the fold holds two.
