@@ -33,6 +33,7 @@ _parse_lock = threading.Lock()
 _committee_client = WSLClient.offline("CommitteeService")
 _meeting_client = WSLClient.offline("CommitteeMeetingService")
 _sponsor_client = WSLClient.offline("SponsorService")
+_action_client = WSLClient.offline("CommitteeActionService")
 
 
 def parse_committees(wire: bytes) -> list[dict[str, Any]]:
@@ -65,3 +66,22 @@ def parse_committee_meetings(wire: bytes) -> list[dict[str, Any]]:
         return []
     with _parse_lock:
         return _meeting_client._parse_committee_meetings_sync(wire)
+
+
+def parse_committee_executive_actions(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetCommitteeExecutiveActionsByBill`` envelope → ``CommitteeAction`` dicts
+    (#649). A bill with no action is an empty *result*, not an empty wire: both parse to
+    ``[]``."""
+    if not wire:
+        return []
+    with _parse_lock:
+        return _action_client._parse_committee_executive_actions_sync(wire)
+
+
+def parse_legislation_reported_out_of_committee(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetLegislationReportedOutOfCommittee`` envelope → ``LegislationInfo`` dicts,
+    one per report (#649)."""
+    if not wire:
+        return []
+    with _parse_lock:
+        return _action_client._parse_legislation_reported_out_of_committee_sync(wire)

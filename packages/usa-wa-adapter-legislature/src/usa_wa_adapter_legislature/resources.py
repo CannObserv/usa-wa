@@ -10,6 +10,8 @@ lives beside its window arithmetic in :mod:`usa_wa_adapter_legislature.meetings.
 
 from __future__ import annotations
 
+from datetime import date
+
 COMMITTEES_RESOURCE_PREFIX = "committees:"
 #: Historical full-roster archive (sub-project 3), distinct from the daily
 #: ``committees:<biennium>`` GetActiveCommittees archive — a *different* SOAP
@@ -26,6 +28,19 @@ SPONSORS_RESOURCE_PREFIX = "sponsors:"
 #: keys this same op by the *current* biennium — it returns exactly the set the retired
 #: ``GetActiveCommitteeMembers`` pull did — so one uniform archive covers current + history.
 COMMITTEE_MEMBERS_HIST_RESOURCE_PREFIX = "committee-members-hist:"
+#: One bill's committee executive actions (#649):
+#: ``committee-exec-actions:<biennium>:<bill number>`` drives
+#: ``CommitteeActionService.GetCommitteeExecutiveActionsByBill(biennium, billNumber)``. Keyed on
+#: the request's own arguments, so epic #642's legislation build reads these wires by
+#: (biennium, bill) rather than fetching them again.
+COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX = "committee-exec-actions:"
+#: One committee's reported-out bill list over a date window (#649):
+#: ``committee-reported:<biennium>:<begin>:<end>:<id>:<agency>:<name>`` drives
+#: ``GetLegislationReportedOutOfCommittee(name, agency, begin, end)``. The backfill's window is
+#: the whole biennium, the nightly's a few trailing days; both are the request, so the id says
+#: which list a bill came from. The id leads, as in the members key, because the payload never
+#: carries the committee.
+COMMITTEE_REPORTED_RESOURCE_PREFIX = "committee-reported:"
 
 
 def committee_members_hist_resource_id(
@@ -47,3 +62,54 @@ def parse_committee_members_hist_resource_id(resource_id: str) -> tuple[str, str
     rest = resource_id[len(COMMITTEE_MEMBERS_HIST_RESOURCE_PREFIX) :]
     biennium, committee_source_id, agency, committee_name = rest.split(":", 3)
     return biennium, committee_source_id, agency, committee_name
+
+
+def committee_exec_actions_resource_id(biennium: str, bill_number: int) -> str:
+    """Build the ``committee-exec-actions:<biennium>:<bill number>`` resource id (#649)."""
+    return f"{COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX}{biennium}:{bill_number}"
+
+
+def parse_committee_exec_actions_resource_id(resource_id: str) -> tuple[str, int]:
+    """Parse ``committee-exec-actions:<biennium>:<bill number>`` → (biennium, bill number)."""
+    rest = _without_prefix(resource_id, COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX)
+    biennium, bill_number = rest.split(":")
+    return biennium, int(bill_number)
+
+
+def committee_reported_resource_id(
+    biennium: str,
+    begin: date,
+    end: date,
+    committee_source_id: str,
+    agency: str,
+    committee_name: str,
+) -> str:
+    """Build ``committee-reported:<biennium>:<begin>:<end>:<id>:<agency>:<name>`` (#649)."""
+    return (
+        f"{COMMITTEE_REPORTED_RESOURCE_PREFIX}{biennium}:{begin.isoformat()}:{end.isoformat()}:"
+        f"{committee_source_id}:{agency}:{committee_name}"
+    )
+
+
+def parse_committee_reported_resource_id(
+    resource_id: str,
+) -> tuple[str, date, date, str, str, str]:
+    """Parse a ``committee-reported:`` id → (biennium, begin, end, committee id, agency, name).
+
+    Splits on the first five colons only, so a committee name with a colon round-trips."""
+    rest = _without_prefix(resource_id, COMMITTEE_REPORTED_RESOURCE_PREFIX)
+    biennium, begin, end, committee_source_id, agency, committee_name = rest.split(":", 5)
+    return (
+        biennium,
+        date.fromisoformat(begin),
+        date.fromisoformat(end),
+        committee_source_id,
+        agency,
+        committee_name,
+    )
+
+
+def _without_prefix(resource_id: str, prefix: str) -> str:
+    if not resource_id.startswith(prefix):
+        raise ValueError(f"not a {prefix!r} resource id: {resource_id!r}")
+    return resource_id[len(prefix) :]

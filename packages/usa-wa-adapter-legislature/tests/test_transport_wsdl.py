@@ -81,7 +81,12 @@ def _base_type_gains_a_field(dest: Path) -> tuple[Path, bytes]:
 
 
 def test_every_service_the_seam_parses_is_vendored() -> None:
-    for service in ("CommitteeService", "CommitteeMeetingService", "SponsorService"):
+    for service in (
+        "CommitteeService",
+        "CommitteeMeetingService",
+        "SponsorService",
+        "CommitteeActionService",
+    ):
         assert vendored_wsdl(service).is_file()
 
 
@@ -144,6 +149,7 @@ def test_the_cassette_scan_finds_every_vendored_service() -> None:
         "CommitteeService",
         "CommitteeMeetingService",
         "SponsorService",
+        "CommitteeActionService",
     }
 
 
