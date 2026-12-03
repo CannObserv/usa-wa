@@ -16,12 +16,19 @@ from __future__ import annotations
 import pytest
 
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
-from usa_wa_adapter_legislature.roster_pdf.identity import split_folds
+from usa_wa_adapter_legislature.roster_pdf.identity import (
+    IDENTITY_SPLITS,
+    IDENTITY_WIDOW_SPLITS,
+    split_folds,
+)
 from usa_wa_pipeline.conformed.namesakes import (
     COLLISION_COLUMNS,
     DISTINCT_INITIAL_VARIANTS,
     DISTINCT_NAMESAKES,
     INITIAL_VARIANT_COLUMNS,
+    KIND_NAMESAKE,
+    KIND_WIDOW_SPLIT,
+    KIND_YEAR_SPLIT,
     STALE_ENTRY_COLUMNS,
     STALE_NAMESAKE_COLUMNS,
     allowed_folds,
@@ -497,6 +504,10 @@ def _stale_folds(persons: list[dict]) -> dict[str, int]:
     return {r["name_fold"]: r["live_entities"] for r in stale_namesake_entries(persons)}
 
 
+def _stale_rows(persons: list[dict]) -> dict[str, dict]:
+    return {r["name_fold"]: r for r in stale_namesake_entries(persons)}
+
+
 def test_a_namesake_fold_two_live_entities_share_is_not_stale() -> None:
     """Today's shape: father and son, two live entities, one fold."""
     assert "bobmccaslin" not in _stale_folds(_mccaslins("Bob McCaslin", "Bob McCaslin"))
@@ -526,23 +537,69 @@ def test_an_unnamed_entity_never_counts_toward_a_fold() -> None:
     )
 
 
-def test_the_split_folds_are_not_judged_here() -> None:
-    """#637 Q1: a split's fold lives beside the resolver it re-keys, not in this list.
+def test_a_split_fold_is_judged_on_its_roster_named_entities() -> None:
+    """#663, reversing #637 Q1's exclusion: a split adjudicates two people too, so it is
+    stale below two. Q1's reason still governs the fix: the entry drives what the resolver
+    mints, so its row says re-adjudicate, never remove. Both of a split's people publish
+    the roster's name (`persons` survivorship), so that is who counts."""
+    row = _stale_rows([_person("R", "Tom Brown", "roster")])["tombrown"]
+    assert row["kind"] == KIND_YEAR_SPLIT
+    assert row["live_entities"] == 1
+    assert "re-adjudicate IDENTITY_SPLITS" in row["evidence"]
+    assert "1937" in row["evidence"]
 
-    `tombrown` down to one live entity is a degraded split, and still no row here."""
-    assert "tombrown" in split_folds()
-    assert "tombrown" not in _stale_folds([_person("R", "Tom Brown", "roster")])
+
+def test_every_live_split_fold_two_roster_named_entities_share_is_not_stale() -> None:
+    """Today's shape on the 12-02 build: each split fold, two roster-named entities."""
+    persons = [
+        _person(f"{fold}{i}", name, "roster")
+        for fold, name in (
+            ("J", "Elmer E. Johnston"),
+            ("B", "Tom Brown"),
+            ("S", "Jurie B. Smith"),
+        )
+        for i in range(2)
+    ]
+    assert not split_folds() & set(_stale_folds(persons))
 
 
-def test_on_an_empty_corpus_every_namesake_is_stale_sorted_with_its_evidence() -> None:
-    """Why the dbt test is not judged in the hermetic build: both would read stale."""
+def test_a_widow_split_reduced_to_one_entity_names_its_own_table() -> None:
+    row = _stale_rows([_person("S", "Jurie B. Smith", "roster")])["juriebsmith"]
+    assert row["kind"] == KIND_WIDOW_SPLIT
+    assert "re-adjudicate IDENTITY_WIDOW_SPLITS" in row["evidence"]
+
+
+def test_a_stranger_on_a_merged_split_fold_is_not_excused_silently() -> None:
+    """#663 acceptance: a later merge leaves the split one entity, and a WSL `Tom Brown`
+    minted elsewhere makes two live. The collision gate excuses exactly two on an allowed
+    fold, so it is the STALE WARN that fires: the stranger is not one of the split's
+    roster-named people, so the split still counts one."""
+    persons = [_person("R", "Tom Brown", "roster"), _person("W", "Tom Brown", "wsl")]
+    assert collision_rows(persons) == []
+    assert _stale_folds(persons)["tombrown"] == 1
+
+
+def test_a_namesake_fold_counts_every_live_entity_whatever_its_name_source() -> None:
+    """The roster-named count is the splits' alone: `bobmccaslin` publishes one roster-named
+    and one WSL-named entity by design, and is not stale."""
+    persons = [_person("R", "Bob McCaslin", "roster"), _person("W", "Bob McCaslin", "wsl")]
+    assert "bobmccaslin" not in _stale_folds(persons)
+
+
+def test_on_an_empty_corpus_every_allowed_fold_is_stale_sorted_with_its_evidence() -> None:
+    """Why the dbt test is not judged in the hermetic build: all five would read stale."""
     stale = stale_namesake_entries([])
     assert list(stale[0]) == STALE_NAMESAKE_COLUMNS
-    assert [r["name_fold"] for r in stale] == sorted(DISTINCT_NAMESAKES)
+    assert [r["name_fold"] for r in stale] == sorted(allowed_folds())
     assert all(r["live_entities"] == 0 for r in stale)
-    assert [r["evidence"] for r in stale] == [
-        DISTINCT_NAMESAKES[f] for f in sorted(DISTINCT_NAMESAKES)
-    ]
+    kinds = {r["name_fold"]: r["kind"] for r in stale}
+    assert kinds == {
+        **dict.fromkeys(DISTINCT_NAMESAKES, KIND_NAMESAKE),
+        **dict.fromkeys(IDENTITY_SPLITS, KIND_YEAR_SPLIT),
+        **dict.fromkeys(IDENTITY_WIDOW_SPLITS, KIND_WIDOW_SPLIT),
+    }
+    evidence = {r["name_fold"]: r["evidence"] for r in stale}
+    assert {f: evidence[f] for f in DISTINCT_NAMESAKES} == DISTINCT_NAMESAKES
 
 
 def test_a_person_missing_its_name_fails_the_stale_check_loudly() -> None:
