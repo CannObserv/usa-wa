@@ -183,7 +183,7 @@ def run_coverage(
     counters["member_elects"] = dict(elect_counts)
     # #650: the committee officers' per-biennium join rate and every refusal by name —
     # reported, never gated: a title the build can't place is a finding, not a failed night
-    counters["committee_officers"] = officer_report.counters()
+    counters["committee_officers"] = officer_report.counters(sample=_SAMPLE)
     counters["integrity_failures"] = [name for name in GATED_COUNTERS if counters[name]]
     clean = not counters["integrity_failures"]
     (logger.info if clean else logger.error)(

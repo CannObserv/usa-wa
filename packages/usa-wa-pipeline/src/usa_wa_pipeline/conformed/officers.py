@@ -80,8 +80,10 @@ class OfficerReport:
             }
         )
 
-    def counters(self) -> dict[str, Any]:
-        """The report as plain data: per-biennium counts and join rate, and the refusals."""
+    def counters(self, *, sample: int | None = None) -> dict[str, Any]:
+        """The report as plain data: per-biennium counts and join rate, and the refusals —
+        the first ``sample`` of them when a nightly log line must stay bounded (the counts
+        always cover every one)."""
         bienniums = sorted(self.staged)
         return {
             "staged": sum(self.staged.values()),
@@ -96,7 +98,7 @@ class OfficerReport:
                 for b in bienniums
             },
             "join_rate": {b: round(self.built[b] / self.staged[b], 4) for b in bienniums},
-            "refusals": self.refusals,
+            "refusals": self.refusals if sample is None else self.refusals[:sample],
         }
 
 

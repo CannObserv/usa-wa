@@ -252,3 +252,17 @@ def test_the_report_gives_each_bienniums_join_rate() -> None:
     assert counters["join_rate"][PAST] == pytest.approx(0.5)
     assert counters["refused"] == 1
     assert counters["refusals"] == report.refusals
+
+
+def test_the_report_names_at_most_a_sample_and_counts_every_refusal() -> None:
+    """CR 2: a new upstream title refuses every row it signs — the nightly line names a
+    sample, and the per-reason counts and the total stay whole."""
+    report = OfficerReport()
+    for member in range(30):
+        report.staged[PAST] += 1
+        report.refuse(_officer(member_id=str(member)), REFUSAL_TITLE_UNRECOGNIZED)
+    counters = report.counters(sample=20)
+    assert counters["refused"] == 30
+    assert counters["bienniums"][PAST]["refused"] == {REFUSAL_TITLE_UNRECOGNIZED: 30}
+    assert len(counters["refusals"]) == 20
+    assert report.counters()["refusals"] == report.refusals
