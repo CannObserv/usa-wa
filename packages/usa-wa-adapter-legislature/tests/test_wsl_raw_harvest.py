@@ -679,6 +679,19 @@ class TestCommitteeActionsWindow:
             r.message == "wsl_raw_harvest_committee_actions_degraded" for r in caplog.records
         )
 
+    async def test_an_accepted_rollover_night_stays_ok_with_no_roster_to_read(
+        self, tmp_path
+    ) -> None:
+        """CR 3: the unpublished biennium has no roster yet, so the window has none to read.
+        That is the acceptance's fact, already reported, not a second loss."""
+        summary = await _rollover_night(tmp_path, sponsors=0)
+        summary["committee_actions"] = {**self.QUIET, "roster_missing": 1}
+        assert job_outcome(summary, accepted=TestAcceptedRosterFaults.ACCEPT).outcome == "ok"
+
+    async def test_a_missing_roster_on_a_night_the_roster_landed_degrades(self) -> None:
+        run = {**self.OK_RUN, "committee_actions": {**self.QUIET, "roster_missing": 1}}
+        assert job_outcome(run).outcome == "degraded"
+
     async def test_a_pinned_run_asks_no_window(self, tmp_path, monkeypatch) -> None:
         """A run pinned to another biennium (a rehearsal) refreshes nothing else (#597)."""
         result, seen = await self._job(

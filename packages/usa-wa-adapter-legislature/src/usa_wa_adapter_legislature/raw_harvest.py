@@ -514,6 +514,21 @@ def _rollover_signature(counters: dict[str, Any]) -> bool:
     )
 
 
+def _window_awaits_roster(counters: dict[str, Any]) -> bool:
+    """The committee-actions window's only loss is a roster the store never had, on a night
+    the roster itself faulted (#649 CR 3): the unpublished biennium the rollover acceptance
+    already reports (#452), not a second outage. Whether that night exits 0 stays the
+    acceptance's decision."""
+    window = counters.get("committee_actions") or {}
+    return bool(
+        counters.get("roster_faulted") == 1
+        and window.get("roster_missing")
+        and not window.get("failed")
+        and not window["lists"]["errors"]
+        and not window["actions"]["errors"]
+    )
+
+
 def job_outcome(
     counters: dict[str, Any],
     *,
@@ -577,7 +592,7 @@ def job_outcome(
             },
         )
     passes_degraded = False
-    if window_degraded(counters.get("committee_actions")):
+    if window_degraded(counters.get("committee_actions")) and not _window_awaits_roster(counters):
         passes_degraded = True
         logger.warning(
             "wsl_raw_harvest_committee_actions_degraded",
