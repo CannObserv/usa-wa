@@ -120,3 +120,39 @@ seats that many. Exactly five qualify, all 1889 (LD-2 ×3, LD-5 ×3, LD-8 ×2,
 LD-18 ×3, LD-19 ×5). One caveat if House coverage deepens past 1965: pre-1965
 House seats were at-large (#230), which is a `role_periods` population, not a
 gate change.
+
+## Ballot backfills keep every published House day (#591)
+
+A pre-2008 ballot staged for #140 seats a mid-biennium predecessor for the whole
+biennium. Five live successors are seated today by the #118 back-chain alone:
+
+- Ormsby
+- Schmick
+- N. Smith
+- Herrera
+- Liias
+
+The predecessor's ballot claims the seat, so the back-chain seed is refused. The
+successors keep their seats with no projector or overlay change:
+
+- The successor's own ballot at the next general builds the tenure from the
+  following floor.
+- #282's lookback re-dates that tenure to the operator `seated` event. Dates and
+  bases are kept; only the `span_key` moves one biennium later.
+- The predecessor's own `departed` event ends their tenure, dated, before the
+  seating.
+
+**Acceptance** is `packages/usa-wa-pipeline/tests/test_published_house_coverage.py`, in the
+integration tier. It
+rebuilds the catalog's latest `assignments` from its store, with the fixture archive
+ballots staged. It requires:
+
+- every published House day still held by the same member and seat
+  (`usa_wa_pipeline.house_coverage.lost_house_days`, by days, not `span_key`s);
+- the five pinned;
+- the unpositioned member-bienniums through 2007-08 equal to the pinned 30, so each
+  move is named.
+
+It reads the production registry read-only. Point `USA_WA_DATASETS_ROOT` and
+`USA_WA_PIPELINE_DB` at the published tree and the store that built it. #140 swaps the
+fixture for the staged archive.

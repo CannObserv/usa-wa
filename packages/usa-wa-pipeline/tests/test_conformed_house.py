@@ -14,6 +14,7 @@ import pytest
 
 from clearinghouse_domain_legislative.operator_overlay import SuccessionEvent
 from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
+from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed import house as house_module
 from usa_wa_pipeline.conformed.house import (
     build_house_spans,
@@ -522,3 +523,91 @@ def test_a_stale_ghosts_own_house_span_does_not_attest_another_seat(caplog) -> N
         r for r in caplog.records if r.getMessage() == "operator_seated_no_span_out_of_biennium"
     ]
     assert refusal.reason == "unattested"
+
+
+#: usa-wa#591's five mid-biennium successions, two shapes: a seating in the biennium's
+#: first year (Ormsby, LD 3 Pos. 2, 2003) and one in its second (Liias, LD 21 Pos. 2,
+#: January 2008). Each predecessor won the general that seated the biennium; each
+#: successor won the seat at the next general. Before #140, no pre-2008 ballot is staged,
+#: so the successor was seated by the #118 back-chain alone.
+_SUCCESSIONS = {
+    "first-year": {
+        "ld": 3,
+        "bienniums": ("2001-02", "2003-04", "2005-06"),
+        "predecessor": ("1381", "Gombosky", ("2000", "2002"), date(2003, 8, 10)),
+        "successor": ("9207", "Ormsby", "2004", date(2003, 9, 30)),
+    },
+    "second-year": {
+        "ld": 21,
+        "bienniums": ("2005-06", "2007-08", "2009-10"),
+        "predecessor": ("7240", "Sullivan", ("2004", "2006"), date(2008, 1, 5)),
+        "successor": ("13546", "Liias", "2008", date(2008, 1, 7)),
+    },
+}
+
+
+def _succession_spans(shape: str, *, predecessor_ballots: bool) -> dict[str, TenureSpan]:
+    case = _SUCCESSIONS[shape]
+    ld, (before, during, after) = case["ld"], case["bienniums"]
+    pred_id, pred_last, pred_years, departed = case["predecessor"]
+    succ_id, succ_last, succ_year, seated = case["successor"]
+    results = [_result(succ_year, ld, 2, f"Pat {succ_last}")]
+    results += [_result(succ_year, ld, 1, "Pat Partner")]
+    if predecessor_ballots:
+        for year in pred_years:
+            results += [
+                _result(year, ld, 2, f"Pat {pred_last}"),
+                _result(year, ld, 1, "Pat Partner"),
+            ]
+    spans = build_house_spans(
+        sponsors=[
+            _sponsor(pred_id, before, str(ld), pred_last),
+            _sponsor("1", before, str(ld), "Partner"),
+            _sponsor(pred_id, during, str(ld), pred_last),
+            _sponsor(succ_id, during, str(ld), succ_last),
+            _sponsor("1", during, str(ld), "Partner"),
+            _sponsor(succ_id, after, str(ld), succ_last),
+            _sponsor("1", after, str(ld), "Partner"),
+        ],
+        committee_members=[],
+        sos_results=results,
+        events=[
+            SuccessionEvent(pred_id, "departed", departed),
+            SuccessionEvent(succ_id, "seated", seated, KIND_HOUSE, f"ld-{ld}-position-2"),
+        ],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    return {s.member_id: s for s in spans}
+
+
+@pytest.mark.parametrize("shape", sorted(_SUCCESSIONS))
+def test_a_successor_keeps_the_seat_once_the_predecessors_ballot_is_staged(shape: str) -> None:
+    """usa-wa#591: the predecessor's ballot claims the seat for the biennium, so the
+    back-chain seed is refused. The successor's own next-general ballot builds their
+    tenure from the following biennium's floor, and the #282 lookback re-dates it to
+    the seating. Every day is still held, and the dates and bases are kept. Only the
+    key moves a biennium later."""
+    case = _SUCCESSIONS[shape]
+    succ_id, _, _, seated = case["successor"]
+    before = _succession_spans(shape, predecessor_ballots=False)[succ_id]
+    after = _succession_spans(shape, predecessor_ballots=True)[succ_id]
+    assert after.discriminator == before.discriminator == f"ld-{case['ld']}-position-2"
+    assert (after.valid_from, after.valid_to) == (before.valid_from, before.valid_to)
+    assert (after.start_basis, after.end_basis) == (before.start_basis, before.end_basis)
+    assert after.valid_from == seated
+    assert (before.start_biennium, after.start_biennium) == case["bienniums"][1:]
+
+
+@pytest.mark.parametrize("shape", sorted(_SUCCESSIONS))
+def test_the_predecessors_tenure_ends_on_their_departure_before_the_seating(shape: str) -> None:
+    """The predecessor's `departed` event closes their tenure, dated. That date comes
+    before the successor's seating, so the two tenures do not overlap."""
+    case = _SUCCESSIONS[shape]
+    pred_id, _, _, departed = case["predecessor"]
+    succ_id, _, _, seated = case["successor"]
+    spans = _succession_spans(shape, predecessor_ballots=True)
+    predecessor = spans[pred_id]
+    assert predecessor.discriminator == spans[succ_id].discriminator
+    assert predecessor.valid_to == departed < seated
+    assert predecessor.end_basis == "dated"
