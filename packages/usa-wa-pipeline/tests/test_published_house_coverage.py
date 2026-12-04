@@ -72,7 +72,9 @@ from usa_wa_pipeline.publish import pipeline_db_path
 from usa_wa_pipeline.registry_read import crosswalk_rows
 from usa_wa_pipeline.staging_read import load_staging
 
-pytestmark = pytest.mark.integration
+# ``db`` as well as ``integration`` (#185): the test opens its own engine on the production
+# registry, so the conftest's fixture sweep cannot see that it needs a database.
+pytestmark = [pytest.mark.integration, pytest.mark.db]
 
 FIXTURE = Path(__file__).parent / "fixtures" / "sos_archive_house_general_winners_1990_2006.csv"
 
