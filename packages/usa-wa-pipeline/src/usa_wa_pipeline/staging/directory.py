@@ -33,7 +33,7 @@ qualified title keys as CAS keys it.
   size the OCR broke), one row for it, its text in ``unplaced_line``;
 - ``chamber_unread`` / ``year_unread`` — the list's heading states neither readably;
 - ``list_unread`` — the edition reads no list (or is no readable PDF): one row for it;
-- ``listed_twice`` — one name under one title twice in a list, one row for both.
+- ``listed_twice`` — one name under one title twice in an edition, one row for both.
 
 A plain member stages nothing.
 """
@@ -216,19 +216,20 @@ def _row_key(row: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def _once_each(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """One row a key: a name under one title twice is one row refused ``listed_twice``. Two
-    rows on one key would break the model's key and abort the night."""
+    """One row a key, across the edition's lists: a name under one title twice is one row
+    refused ``listed_twice``; a refused block or an unplaced line twice is one row keeping its
+    own refusal. Two rows on one key would break the model's key and abort the night."""
     kept: dict[tuple[Any, ...], dict[str, Any]] = {}
     for row in rows:
         key = _row_key(row)
-        if key in kept:
+        if key in kept and kept[key]["printed_name"] is not None:
             kept[key] = {
                 **kept[key],
                 **_NO_TITLE,
                 "refusal": REFUSAL_LISTED_TWICE,
                 "membership_type": None,
             }
-        else:
+        elif key not in kept:
             kept[key] = row
     return list(kept.values())
 
@@ -255,7 +256,7 @@ def _list_rows(listed: DirectoryList, edition: str) -> list[dict[str, Any]]:
         }
         for line in listed.unplaced
     ]
-    return _once_each(rows)
+    return rows
 
 
 def _edition_year(stem: str) -> int | None:
@@ -290,7 +291,7 @@ def directory_officer_rows(
             wire, legends=legends.get(edition, {}), ocr_stars=ocr_stars.get(edition, {})
         )
         listed = [] if read_edition is None else list(read_edition.lists)
-        found = [row for one in listed for row in _list_rows(one, edition)]
+        found = _once_each([row for one in listed for row in _list_rows(one, edition)])
         if not any(one.committees for one in listed):
             found = [_unread_row(edition)]
         provenance = _provenance(store, resource_id)

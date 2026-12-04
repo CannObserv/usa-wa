@@ -264,3 +264,17 @@ def test_a_list_with_no_chamber_refuses_its_unreadable_names_as_unread_chamber(t
     )
     rows, _ = _rows(tmp_path, {_1995: b"a"}, {b"a": _edition(_list(garbled, chamber=None))})
     assert [r["refusal"] for r in rows] == ["chamber_unread"]
+
+
+def test_one_name_under_one_title_in_two_lists_of_an_edition_is_one_row_refused(tmp_path):
+    """The model's key is per edition: a chamber printed twice (two runs) holds one key once."""
+    owen = ListedCommittee("Rules", 1, (_entry("Owen", "Chair"),))
+    rows, _ = _rows(tmp_path, {_1995: b"a"}, {b"a": _edition(_list(owen), _list(owen))})
+    assert [(r["printed_name"], r["refusal"]) for r in rows] == [("Owen", "listed_twice")]
+
+
+def test_a_refused_block_or_unplaced_line_printed_twice_keeps_its_own_refusal(tmp_path):
+    refused = ListedCommittee("Housing", 8, (), PROBLEM_SIZE_MISMATCH)
+    one = _list(refused, unplaced=("Housing (B)-Nelson, Chair;",))
+    rows, _ = _rows(tmp_path, {_1995: b"a"}, {b"a": _edition(one, one)})
+    assert [r["refusal"] for r in rows] == ["size_mismatch", "line_unplaced"]
