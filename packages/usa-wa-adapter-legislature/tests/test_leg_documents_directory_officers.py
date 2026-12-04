@@ -724,3 +724,11 @@ def test_an_initial_or_suffix_printed_without_its_comma_is_still_read(printed, s
     edition = _list(f"Education (2) - {printed}, Chair; Swecker.")
     entry = edition.lists[0].committees[0].entries[0]
     assert (entry.printed, entry.surname, entry.initials) == (printed, surname, initials)
+
+
+@pytest.mark.parametrize("suffix", ["II", "JR", "Jr."])
+def test_a_suffix_after_a_comma_is_never_read_as_initials(suffix):
+    """``II`` and ``JR`` are one or two capitals, as ``J.R.`` is: a suffix is read first."""
+    edition = _list(f"Education (2) - Smith, {suffix}, Chair; Swecker.")
+    entry = edition.lists[0].committees[0].entries[0]
+    assert (entry.surname, entry.initials, entry.position) == ("Smith", None, "Chair")

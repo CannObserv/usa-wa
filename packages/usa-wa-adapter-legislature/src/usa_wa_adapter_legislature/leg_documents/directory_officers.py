@@ -445,7 +445,7 @@ def _entry(raw: _Raw, legend: Mapping[int, str]) -> ListedEntry:
         initials, name = leading["initial"].upper(), leading["rest"]
     elif trailing is not None:
         initials, name = trailing["initial"], trailing["rest"]
-    if rest and _is_initials(rest[0]):
+    if rest and not _is_suffix(rest[0]) and _is_initials(rest[0]):  # ``II``, ``JR``: a suffix
         initials = re.sub(r"[^A-Za-z]", "", rest[0]).upper()
     inline = ", ".join(_without_party_tag(t) for t in raw.title) or None
     position, problem = _position(raw, inline, legend)
