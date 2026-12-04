@@ -272,6 +272,14 @@ OCR_TITLE_WORDS = {
 }
 #: A word drawn twice glyph by glyph: four letters or more, each doubled.
 _DOUBLED = re.compile(r"^(?:([A-Za-z])\1){4,}")
+#: A word that opens a surname and never ends one (``Van De Wege``, wrapped ``Van`` / ``De
+#: Wege`` in 2007): a block whose last name ends in one is unfinished, whatever its count.
+_PARTICLES = frozenset({"van", "von", "de", "der", "den", "del", "della", "la", "le", "da"})
+#: A sub-entry printed between blocks (``Subcommittee on International Relations – Shin,
+#: Chair``, 2009 Senate): a dash between spaces, as a head prints before its names.
+_SPACED_DASH = re.compile(r"\s[-–—]+\s")
+#: A line ending in a page number (``P11gc 18``, ``Pngc '19``: ``Page`` as OCR reads it).
+_ENDS_IN_NUMBER = re.compile(r"(?:^|\s)\W*\d+\W*$")
 #: How many lines above a chamber heading its year may be printed.
 _YEAR_REACH = 3
 
@@ -525,10 +533,11 @@ def _is_legend(line: str) -> bool:
 
 
 def _is_furniture(line: str) -> bool:
-    """A line that is never a block's text: a heading, a year, a legend, a page number."""
+    """A line that is never a block's text: a heading, a year, a legend, a page number, a
+    line with no letter (2021 House ``2222``)."""
     text = line.strip()
     return (
-        not text
+        not re.search(r"[A-Za-z]", text)
         or bool(_PAGE_NUMBER.match(text))
         or _chamber_of(text) is not None
         or bool(_YEAR_LINE.match(text))
@@ -537,9 +546,32 @@ def _is_furniture(line: str) -> bool:
 
 
 def _is_name_start(line: str) -> bool:
-    """A plain line that may begin a wrapped head's name: no list punctuation in it."""
+    """A plain line that may begin a wrapped head's name: no list punctuation in it, no
+    sub-entry's dash, and no page number."""
     text = line.strip()
-    return bool(text) and ";" not in text and "*" not in text and not text.endswith((".", ","))
+    return (
+        bool(re.search(r"[A-Za-z]", text))
+        and ";" not in text
+        and "*" not in text
+        and not text.endswith((".", ","))
+        and not _SPACED_DASH.search(text)
+        and not _ENDS_IN_NUMBER.search(text)
+    )
+
+
+def _ends_in_particle(text: str) -> bool:
+    words = text.rstrip().split()
+    return bool(words) and words[-1].lower() in _PARTICLES
+
+
+def _wrapped_name_of_next_head(block: _Block, lines: Sequence[str], index: int) -> bool:
+    """``lines[index]`` begins the next head's name, not this block's text: a plain line
+    right above a head that joining would leave the block no more whole."""
+    line = lines[index]
+    head_follows = index + 1 < len(lines) and bool(_HEAD.match(lines[index + 1].strip()))
+    if not (head_follows and _is_name_start(line)) or _ends_open(block.text):
+        return False
+    return not _complete(_joined(block.text, line), block.size)[0]
 
 
 @dataclass
@@ -561,7 +593,10 @@ def _block_at(
     while index < len(lines):
         line = lines[index]
         whole, firmly = _complete(block.text, block.size)
+        firmly = firmly and not _ends_in_particle(block.text)
         if firmly or _HEAD.match(line) or _count(block.text) > block.size:
+            break
+        if _wrapped_name_of_next_head(block, lines, index):
             break
         if _is_furniture(line):
             if whole:
@@ -607,8 +642,8 @@ def _lists(lines: Sequence[str]) -> list[_List]:
             block, index = _block_at(lines, index, head, name_start)
             current.blocks.append(block)
             continue
-        if current is not None and current.blocks and not _is_furniture(line):
-            pending.append(line)
+        if current is not None and not _is_furniture(line):
+            pending.append(line)  # before a list's first block too: its head's name start
         index += 1
     return lists
 

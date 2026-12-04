@@ -647,3 +647,66 @@ def test_an_en_dash_in_a_surname_is_a_hyphen():
     """2009, 2010 Senate ``Kohl–Welles``."""
     edition = _list("Health (2) - Kohl–Welles, Chair; Keiser.")
     assert _officers(edition.lists[0].committees[0]) == [("Kohl-Welles", None, "Chair")]
+
+
+def test_a_lists_first_head_wrapped_before_its_size_keeps_its_name():
+    """2017 Senate: ``Agriculture, Water, Trade & Economic Development`` / ``(11) — …``,
+    the list's first block."""
+    edition = _list(
+        "Agriculture, Water, Trade & Economic Development",
+        "(2) — Warnick, Chair; Hawkins.",
+    )
+    assert edition.lists[0].committees[0].name == (
+        "Agriculture, Water, Trade & Economic Development"
+    )
+
+
+def test_an_unfinished_block_leaves_the_next_heads_wrapped_name_to_it():
+    """2007 House: Appropriations Subcommittee on Education prints 19 and lists 18; its
+    reading on never takes the next head's first line, ``Appropriations Subcommittee on
+    General Government``, that joining completes nothing."""
+    edition = _list(
+        "Education (4) — Haigh, Chair; Quall; Wallace",
+        "Appropriations Subcommittee on General Government",
+        "& Audit Review (2) — Linville, Chair; Ericks.",
+    )
+    education, audit = edition.lists[0].committees
+    assert education.problem == PROBLEM_SIZE_MISMATCH
+    assert audit.name == "Appropriations Subcommittee on General Government & Audit Review"
+    assert audit.problem is None
+
+
+def test_a_surname_wrapped_onto_the_line_before_a_head_still_completes_its_block():
+    edition = _list(
+        "Agriculture (3) — Sullivan, Chair; Blake; Van",
+        "De Wege",
+        "Transportation (2) — Clibborn, Chair; Flannigan.",
+    )
+    agriculture, transportation = edition.lists[0].committees
+    assert agriculture.entries[-1].surname == "Van De Wege"
+    assert transportation.name == "Transportation"
+
+
+def test_a_subcommittee_line_is_no_heads_name_and_is_named_unplaced():
+    """2009 Senate: ``Subcommittee on International Relations – Shin, Chair`` between two
+    blocks."""
+    edition = _list(
+        "Trade (3) — Kastama, Chair; Shin, Vice Chair; Kilmer",
+        "Subcommittee on International Relations – Shin, Chair",
+        "Environment (2) – Pridemore, Chair; Rockefeller",
+    )
+    listed = edition.lists[0]
+    assert [c.name for c in listed.committees] == ["Trade", "Environment"]
+    assert listed.unplaced == ("Subcommittee on International Relations – Shin, Chair",)
+
+
+@pytest.mark.parametrize("footer", ["P11gc 18", "Pngc '19", "2222"])
+def test_a_page_footer_is_no_heads_name(footer):
+    """1997 ``P11gc 18``, ``Pngc '19`` (``Page 18``); 2021, 2023, 2025 House ``2222``."""
+    edition = _list("Trade (1) — Kastama, Chair.", footer, "Finance (1) — Frockt, Chair.")
+    assert [c.name for c in edition.lists[0].committees] == ["Trade", "Finance"]
+
+
+def test_a_line_with_no_letter_is_furniture_never_an_unplaced_line():
+    edition = _list("Trade (1) — Kastama, Chair.", "2222", "Finance (1) — Frockt, Chair.")
+    assert edition.lists[0].unplaced == ()
