@@ -251,7 +251,8 @@ def test_the_successor_keeps_the_seat_and_the_predecessor_leaves_it_first(
     assert predecessor["valid_to"] < kept["valid_from"]
 
 
-def test_the_unpositioned_member_bienniums_only_fall(built) -> None:
+def test_the_unpositioned_member_bienniums_fall_only_by_name(built) -> None:
+    """The count may only fall, and a fall fails too until the pin drops the member by name."""
     now = unpositioned_member_bienniums(built["backfilled"], built["sponsors"], through=THROUGH)
     moved_in = {k: now[k] for k in now.keys() - UNPOSITIONED.keys()}
     moved_out = {k: UNPOSITIONED[k] for k in UNPOSITIONED.keys() - now.keys()}
