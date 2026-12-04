@@ -7,7 +7,7 @@ officer build (``conformed.officers``) can fold an adoption and the CAS sighting
 role, holder and biennium into one tenure.
 
 **Exact or refused, never fuzzy** (#650, #643). Both joins are within the row's chamber and
-biennium:
+biennium (``conformed.printed_names``, shared with #678's directories):
 
 - **the committee** by its name, folded for case, spacing and punctuation only (the fold
   the qualifier key uses), against that biennium's WSL roster. The Journal names a committee
@@ -38,16 +38,16 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
-from usa_wa_adapter_legislature.role_keys import qualifier_slug
-from usa_wa_common.names import fold_token
+from usa_wa_pipeline.conformed import printed_names
 from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
 
-REFUSAL_COMMITTEE_NOT_LISTED = "committee_not_listed"
-REFUSAL_COMMITTEE_AMBIGUOUS = "committee_ambiguous"
-REFUSAL_PRESIDING_OFFICER = "presiding_officer"
-REFUSAL_MEMBER_NOT_LISTED = "member_not_listed"
-REFUSAL_NAME_AMBIGUOUS = "name_ambiguous"
+REFUSAL_COMMITTEE_NOT_LISTED = printed_names.REFUSAL_COMMITTEE_NOT_LISTED
+REFUSAL_COMMITTEE_AMBIGUOUS = printed_names.REFUSAL_COMMITTEE_AMBIGUOUS
+REFUSAL_PRESIDING_OFFICER = printed_names.REFUSAL_PRESIDING_OFFICER
+REFUSAL_MEMBER_NOT_LISTED = printed_names.REFUSAL_MEMBER_NOT_LISTED
+REFUSAL_NAME_AMBIGUOUS = printed_names.REFUSAL_NAME_AMBIGUOUS
+PRESIDING_OFFICER_CHAIRS = printed_names.PRESIDING_OFFICER_CHAIRS
 #: Not a refusal: a title staged as deliberately no officer (a budget cabinet, #650).
 EXCLUDED_NOT_AN_OFFICER = "not_an_officer"
 
@@ -70,13 +70,6 @@ DAY_ONE_COMMITTEES: dict[tuple[str, str, str], str] = {
 PRINTED_NAME_ALIASES: dict[tuple[str, str, str], str] = {
     ("2025-26", "House", "caldier"): "20760",
 }
-
-#: ``(chamber, committee name, folded)``: a committee whose chair is its chamber's presiding
-#: officer by rule, never a member adopted to it. The Lt. Governor chairs Senate Rules
-#: (Senate Rule 50) and is no senator (#479, #644); the Journal prints the surname alone.
-PRESIDING_OFFICER_CHAIRS = frozenset({("Senate", "rules")})
-
-_CHAIR_KIND = "committee-chair"
 
 
 @dataclass
@@ -147,89 +140,6 @@ class AdoptionReport:
         }
 
 
-def _name_key(name: str) -> str | None:
-    """A committee's name folded for case, spacing and punctuation; ``None`` if nothing
-    is left to key on."""
-    try:
-        return qualifier_slug(name)
-    except ValueError:
-        return None
-
-
-def _committee_index(
-    committees: Iterable[dict[str, Any]],
-) -> dict[tuple[str, str, str], set[str]]:
-    """``(biennium, chamber, folded name) → the WSL committee ids under it``."""
-    index: dict[tuple[str, str, str], set[str]] = defaultdict(set)
-    for row in committees:
-        biennium, agency = _text(row.get("biennium")), _text(row.get("agency"))
-        committee, key = _text(row.get("committee_id")), _name_key(_text(row.get("name")) or "")
-        if biennium and agency and committee and key:
-            index[(biennium, agency, key)].add(committee)
-    return index
-
-
-def _member_index(
-    sponsors: Iterable[dict[str, Any]],
-) -> dict[tuple[str, str], dict[str, tuple[str, str]]]:
-    """``(biennium, chamber) → member id → (folded surname, folded first name)``. A
-    name-blanked stub lists no one."""
-    index: dict[tuple[str, str], dict[str, tuple[str, str]]] = defaultdict(dict)
-    for row in sponsors:
-        biennium, agency = _text(row.get("biennium")), _text(row.get("agency"))
-        member, surname = _text(row.get("member_id")), fold_token(_text(row.get("last_name")) or "")
-        if biennium and agency and member and surname:
-            first = fold_token(_text(row.get("first_name")) or "")
-            index[(biennium, agency)][member] = (surname, first)
-    return index
-
-
-def _committee_for(
-    row: dict[str, Any], index: dict[tuple[str, str, str], set[str]]
-) -> tuple[str | None, str | None]:
-    """``(committee id, refusal)`` — exactly one of them."""
-    biennium, chamber = str(row["biennium"]), str(row["chamber"])
-    key = _name_key(_text(row.get("committee_name")) or "")
-    if key is None:
-        return None, REFUSAL_COMMITTEE_NOT_LISTED
-    listed = set().union(
-        *(ids for (b, a, _), ids in index.items() if (b, a) == (biennium, chamber))
-    )
-    curated = DAY_ONE_COMMITTEES.get((biennium, chamber, key))
-    found = ({curated} & listed) if curated is not None else index.get((biennium, chamber, key))
-    if not found:
-        return None, REFUSAL_COMMITTEE_NOT_LISTED
-    if len(found) > 1:
-        return None, REFUSAL_COMMITTEE_AMBIGUOUS
-    return next(iter(found)), None
-
-
-def _member_for(
-    row: dict[str, Any], index: dict[tuple[str, str], dict[str, tuple[str, str]]]
-) -> tuple[str | None, str | None]:
-    """``(member id, refusal)`` — exactly one of them. The surname must match whole; the
-    first printed initial must open the member's first name wherever one is printed."""
-    biennium, chamber = str(row["biennium"]), str(row["chamber"])
-    members = index.get((biennium, chamber), {})
-    surname = fold_token(_text(row.get("surname")) or "")
-    initial = fold_token(_text(row.get("initials")) or "")[:1]
-    if not surname:
-        return None, REFUSAL_MEMBER_NOT_LISTED
-    found = {
-        member
-        for member, (last, first) in members.items()
-        if last == surname and (not initial or first.startswith(initial))
-    }
-    alias = PRINTED_NAME_ALIASES.get((biennium, chamber, surname))
-    if alias is not None and alias in members:
-        found.add(alias)
-    if not found:
-        return None, REFUSAL_MEMBER_NOT_LISTED
-    if len(found) > 1:
-        return None, REFUSAL_NAME_AMBIGUOUS
-    return next(iter(found)), None
-
-
 def _joined(row: dict[str, Any], committee: str, member: str) -> dict[str, Any]:
     """A staged adoption with its ids: the shape the officer build folds with a CAS row."""
     return {
@@ -264,7 +174,8 @@ def adopt_officers(
     refusal. A caller that only needs the joined rows (the roles and citations models) passes
     none."""
     report = report if report is not None else AdoptionReport()
-    committee_index, member_index = _committee_index(committees), _member_index(sponsors)
+    committees_by_name = printed_names.committee_index(committees)
+    members_by_name = printed_names.member_index(sponsors)
     joined: list[dict[str, Any]] = []
     for row in rows:
         journal = str(row["journal"])
@@ -278,16 +189,18 @@ def adopt_officers(
         if staged_refusal:
             report.refuse(row, staged_refusal)
             continue
-        committee, refusal = _committee_for(row, committee_index)
+        committee, refusal = printed_names.committee_for(
+            row, committees_by_name, curated=DAY_ONE_COMMITTEES
+        )
         if committee is None:
             report.refuse(row, refusal or REFUSAL_COMMITTEE_NOT_LISTED)
             continue
-        chair = _text(row.get("officer_kind")) == _CHAIR_KIND
-        name_key = _name_key(_text(row.get("committee_name")) or "")
-        if chair and (str(row["chamber"]), name_key) in PRESIDING_OFFICER_CHAIRS:
+        if printed_names.presiding_chair(row):
             report.refuse(row, REFUSAL_PRESIDING_OFFICER)
             continue
-        member, refusal = _member_for(row, member_index)
+        member, refusal = printed_names.member_for(
+            row, members_by_name, aliases=PRINTED_NAME_ALIASES
+        )
         if member is None:
             report.refuse(row, refusal or REFUSAL_MEMBER_NOT_LISTED)
             continue
