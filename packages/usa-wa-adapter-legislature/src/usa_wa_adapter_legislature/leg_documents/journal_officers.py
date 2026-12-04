@@ -123,7 +123,7 @@ class AdoptedList:
     committees: tuple[AdoptedCommittee, ...]
 
 
-def _lines(words: Sequence[Word]) -> list[str]:
+def printed_lines(words: Sequence[Word]) -> list[str]:
     """Words → printed lines, top to bottom, each left to right."""
     grouped: list[tuple[float, list[Word]]] = []
     for word in sorted(words, key=lambda w: (w.top, w.x0)):
@@ -140,7 +140,7 @@ def column_lines(page: PageWords) -> tuple[list[str], list[str]]:
     middle = page.width / 2
     left = [w for w in page.words if (w.x0 + w.x1) / 2 < middle]
     right = [w for w in page.words if (w.x0 + w.x1) / 2 >= middle]
-    return _lines(left), _lines(right)
+    return printed_lines(left), printed_lines(right)
 
 
 def _head_key(line: str) -> str:
@@ -169,7 +169,9 @@ def _chamber(pages: Sequence[PageWords]) -> str | None:
     and at least twice as many as the other's."""
     seen: Counter = Counter()
     for page in pages:
-        words = {w.lower() for line in _lines(page.words)[:_HEAD_LINES] for w in line.split()}
+        words = {
+            w.lower() for line in printed_lines(page.words)[:_HEAD_LINES] for w in line.split()
+        }
         seen.update(c for c in (CHAMBER_HOUSE, CHAMBER_SENATE) if c.lower() in words)
     house, senate = seen[CHAMBER_HOUSE], seen[CHAMBER_SENATE]
     most, fewer = max(house, senate), min(house, senate)
@@ -191,7 +193,7 @@ def _day(pages: Sequence[PageWords]) -> date | None:
     """The first dated line of page one: the day the Journal records."""
     if not pages:
         return None
-    for line in _lines(pages[0].words)[:_DAY_LINES]:
+    for line in printed_lines(pages[0].words)[:_DAY_LINES]:
         if (found := _month_date(line)) is not None:
             return found
     return None
