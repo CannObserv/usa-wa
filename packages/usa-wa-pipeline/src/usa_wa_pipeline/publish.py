@@ -616,7 +616,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "refusal set",
             ),
         ),
-        min_rows=4020,  # ~95% of the first build's 4,235 (2026-12-04), the #472 rule
+        min_rows=4027,  # ~95% of the first build's 4,239 (2026-12-04), the #472 rule
     ),
     PublishedDataset(
         "stg_wsl_meetings",
