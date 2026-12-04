@@ -47,11 +47,16 @@ def _served(slug: str, dimension: str) -> list[tuple[str, str | None]]:
 
 
 def test_the_officer_floors_are_643s() -> None:
-    """Chair 1929, vice chair 1935, ranking 1977-78 and 1981 on (#643 § Sources at a glance)."""
+    """Chair 1929, vice chair 1935, ranking 1977-78 and 1981 on (#643 § Sources at a glance),
+    each split at 1991, the year no edition holds, where #678's parse begins."""
     slug = DIRECTORY.slug
-    assert _served(slug, COMMITTEE_CHAIR) == [("1929", "2025-26")]
-    assert _served(slug, COMMITTEE_VICE_CHAIR) == [("1935", "2025-26")]
-    assert _served(slug, COMMITTEE_RANKING_MEMBER) == [("1977", "1978"), ("1981", "2025-26")]
+    assert _served(slug, COMMITTEE_CHAIR) == [("1929", "1990"), ("1992", "2025-26")]
+    assert _served(slug, COMMITTEE_VICE_CHAIR) == [("1935", "1990"), ("1992", "2025-26")]
+    assert _served(slug, COMMITTEE_RANKING_MEMBER) == [
+        ("1977", "1978"),
+        ("1981", "1990"),
+        ("1992", "2025-26"),
+    ]
 
 
 def test_the_named_gaps_are_absent_claims() -> None:
@@ -65,14 +70,23 @@ def test_the_named_gaps_are_absent_claims() -> None:
 
 def test_directory_officer_claims_are_presence_until_parsed() -> None:
     """Keyword presence per edition, not parsed rows: assumed, and they say so, until the
-    directories are parsed (650b-2)."""
+    directories are parsed. #678 parsed the editions from 1992 (1991 has none): verified, with
+    its counts; #681 parses the ones before."""
     officers = {COMMITTEE_CHAIR, COMMITTEE_VICE_CHAIR, COMMITTEE_RANKING_MEMBER}
+    parsed = []
     for slug, claims in LEG_DOCUMENTS_COVERAGE.items():
         for claim in claims:
             assert claim.source_slug == slug
-            if claim.dimension in officers and claim.status != CoverageStatus.absent:
+            if claim.dimension not in officers or claim.status == CoverageStatus.absent:
+                continue
+            if claim.range_start >= "1992":
+                assert claim.status == CoverageStatus.verified
+                assert "#678" in claim.notes and "32 editions" in claim.notes
+                parsed.append(claim.dimension)
+            else:
                 assert claim.status == CoverageStatus.assumed
-                assert "#650" in claim.notes
+                assert "#650" in claim.notes and (claim.range_end or "") <= "1990"
+    assert sorted(parsed) == sorted(officers)
 
 
 def test_the_2025_journals_are_parsed_and_every_later_one_awaits_its_audit() -> None:
