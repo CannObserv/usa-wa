@@ -14,6 +14,7 @@ import pytest
 
 from clearinghouse_domain_legislative.operator_overlay import SuccessionEvent
 from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
+from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed import house as house_module
 from usa_wa_pipeline.conformed.house import (
     build_house_spans,
@@ -545,7 +546,7 @@ _SUCCESSIONS = {
 }
 
 
-def _succession_spans(shape: str, *, predecessor_ballots: bool) -> dict[str, object]:
+def _succession_spans(shape: str, *, predecessor_ballots: bool) -> dict[str, TenureSpan]:
     case = _SUCCESSIONS[shape]
     ld, (before, during, after) = case["ld"], case["bienniums"]
     pred_id, pred_last, pred_years, departed = case["predecessor"]
