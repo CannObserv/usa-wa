@@ -77,7 +77,9 @@ from usa_wa_adapter_legislature.roster_pdf.normalize import PageWords, Word
 __all__ = [
     "LEGENDS",
     "LEGEND_NOTE",
+    "OCR_STARS",
     "Legend",
+    "StarReadings",
     "PROBLEM_ENTRY_UNREADABLE",
     "PROBLEM_READING_AMBIGUOUS",
     "PROBLEM_SIZE_MISMATCH",
@@ -105,6 +107,8 @@ _ASST_RM = "Asst. Ranking Member"
 #: A legend: stars → the title they stand for, as ``classify_position`` reads it, or
 #: :data:`LEGEND_NOTE`.
 Legend = Mapping[int, str]
+#: An edition chamber's OCR readings of its stars: the glyphs as read → the stars printed.
+StarReadings = Mapping[str, int]
 
 #: 1993 → 2002 Senate: one star ranks, two mark the Lt. Governor (``•• -Lt. Governor Owen is
 #: a voting member``), who chairs Rules.
@@ -150,7 +154,7 @@ LEGENDS: dict[str, dict[str, dict[int, str]]] = {
     },
     "1993-telephone-directory": {
         CHAMBER_SENATE: {1: _RMM, 2: _ARMM, 3: LEGEND_NOTE},
-        CHAMBER_HOUSE: {1: _RMM},
+        CHAMBER_HOUSE: _HOUSE,
     },
     "1995-telephone-directory": {CHAMBER_SENATE: _SENATE_NOTED, CHAMBER_HOUSE: _HOUSE_ASST},
     "1996-telephone-directory": {CHAMBER_SENATE: _SENATE_NOTED, CHAMBER_HOUSE: _HOUSE_ASST},
@@ -214,6 +218,23 @@ LEGENDS: dict[str, dict[str, dict[int, str]]] = {
         },
         CHAMBER_HOUSE: _HOUSE_ASST,
     },
+}
+
+#: Curated, per edition and chamber: the OCR's reading of a star glyph → the stars printed
+#: (#678). Each was measured on the edition's own blocks: a ranking member's stars follow the
+#: vice chair, an assistant's follow his, and the legend counts them (the 1993 House prints
+#: ``.. -Assistant Ranking Minority Member``). Exact glyphs only, read only where a name
+#: starts: a glyph no edition names is a mark on a name, never stars (the 1998 House's
+#: ``"Koster``, a plain member after his block's two starred ranking members), and the name
+#: is unreadable and says so.
+OCR_STARS: dict[str, dict[str, dict[str, int]]] = {
+    "1993-telephone-directory": {
+        CHAMBER_HOUSE: {"'": 1, '"': 1, '""': 2, "..": 2, "...": 2},
+    },
+    "1997-telephone-directory": {CHAMBER_HOUSE: {'"': 1, "'*": 2, "~·*": 2}},
+    "1998-telephone-directory": {CHAMBER_SENATE: {'"': 1}, CHAMBER_HOUSE: {"..": 2}},
+    "2002-telephone-directory": {CHAMBER_HOUSE: {'"': 1, "'": 1}},
+    "2004-telephone-directory": {CHAMBER_SENATE: {"'": 1, "'\"": 3}},
 }
 
 #: ``<name> (<size>)``, the first names after it or not, a dash between or not (2018's House
@@ -399,7 +420,7 @@ def _star_split(raw: _Raw) -> _Raw:
 
 def _entry(raw: _Raw, legend: Mapping[int, str]) -> ListedEntry:
     raw = _star_split(raw)
-    name, rest = raw.tokens[0], raw.tokens[1:]
+    name, rest = raw.tokens[0].replace("\u2013", "-"), raw.tokens[1:]  # 2009 ``Kohl–Welles``
     printed = ", ".join([name, *rest])
     initials: str | None = None
     leading = _LEADING_INITIAL.match(name)
@@ -593,25 +614,32 @@ def _lists(lines: Sequence[str]) -> list[_List]:
 
 
 def read_directory_columns(
-    columns: Sequence[Sequence[str]], *, legends: Mapping[str, Legend] | None = None
+    columns: Sequence[Sequence[str]],
+    *,
+    legends: Mapping[str, Legend] | None = None,
+    ocr_stars: Mapping[str, StarReadings] | None = None,
 ) -> DirectoryEdition:
     """A run of an edition's pages, as printed lines column by column → its lists.
-    ``legends`` is the edition's, chamber → legend (:data:`LEGENDS`)."""
-    return DirectoryEdition(_read_run(columns, legends or {}))
+    ``legends`` is the edition's, chamber → legend (:data:`LEGENDS`); ``ocr_stars`` its
+    chamber → curated OCR readings of stars (:data:`OCR_STARS`)."""
+    return DirectoryEdition(_read_run(columns, legends or {}, ocr_stars or {}))
 
 
 def _read_run(
-    columns: Sequence[Sequence[str]], legends: Mapping[str, Legend]
+    columns: Sequence[Sequence[str]],
+    legends: Mapping[str, Legend],
+    ocr_stars: Mapping[str, StarReadings],
 ) -> tuple[DirectoryList, ...]:
     lines = without_running_heads(columns)
     read: list[DirectoryList] = []
     for listed in _lists(lines):
         legend = legends.get(listed.chamber, {}) if listed.chamber else {}
+        readings = ocr_stars.get(listed.chamber, {}) if listed.chamber else {}
         read.append(
             DirectoryList(
                 chamber=listed.chamber,
                 year=listed.year,
-                committees=tuple(_committee(block, legend) for block in listed.blocks),
+                committees=tuple(_committee(block, legend, readings) for block in listed.blocks),
                 unplaced=tuple(listed.unplaced),
             )
         )
@@ -639,10 +667,24 @@ def _fits(names: Sequence[_Raw], size: int, legend: Mapping[int, str]) -> bool:
     return size in {len(names), len(names) + _suffixes(names), len(names) - _noted(names, legend)}
 
 
-def _committee(block: _Block, legend: Mapping[int, str]) -> ListedCommittee:
+def _with_stars(text: str, readings: StarReadings) -> str:
+    """``text`` with each curated OCR reading of stars that starts a name read as the stars
+    (:data:`OCR_STARS`); a capital the OCR split off the name after them is rejoined
+    (``..B allasiotes``, 1993 House)."""
+    if not readings:
+        return text
+    glyphs = "|".join(re.escape(glyph) for glyph in sorted(readings, key=len, reverse=True))
+    starts = re.compile(rf"(?:^|(?<=[;,]))(\s*)({glyphs})([A-Z])(?: (?=[a-z]))?")
+    return starts.sub(lambda m: f"{m[1]}{'*' * readings[m[2]]}{m[3]}", text)
+
+
+def _committee(
+    block: _Block, legend: Mapping[int, str], readings: StarReadings | None = None
+) -> ListedCommittee:
     """A block read the one way its printed size fits; refused if no way fits, or both do
     with different names."""
-    fitting = [names for names in _readings(block.text) if _fits(names, block.size, legend)]
+    text = _with_stars(block.text, readings or {})
+    fitting = [names for names in _readings(text) if _fits(names, block.size, legend)]
     read = {tuple(_entry(raw, legend) for raw in names) for names in fitting}
     if not read:
         return ListedCommittee(block.name, block.size, (), PROBLEM_SIZE_MISMATCH)
@@ -705,10 +747,14 @@ def _page_words(page: Any) -> list[Word]:
 
 
 def read_directory(
-    wire: bytes, *, legends: Mapping[str, Legend] | None = None
+    wire: bytes,
+    *,
+    legends: Mapping[str, Legend] | None = None,
+    ocr_stars: Mapping[str, StarReadings] | None = None,
 ) -> DirectoryEdition | None:
     """An archived edition's bytes → its lists; ``None`` where the document is no readable
-    PDF, for the caller to name. ``legends`` is the edition's, chamber → legend."""
+    PDF, for the caller to name. ``legends`` is the edition's, chamber → legend;
+    ``ocr_stars`` its chamber → curated OCR readings of stars."""
     try:
         runs: list[list[list[str]]] = []
         with pdfplumber.open(io.BytesIO(wire)) as pdf:
@@ -722,5 +768,5 @@ def read_directory(
         return None
     # a page not read breaks a list: a block after it is never the list before it
     return DirectoryEdition(
-        tuple(listed for run in runs for listed in _read_run(run, legends or {}))
+        tuple(listed for run in runs for listed in _read_run(run, legends or {}, ocr_stars or {}))
     )

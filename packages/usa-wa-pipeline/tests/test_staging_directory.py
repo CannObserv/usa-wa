@@ -76,7 +76,7 @@ def _reader(readings: dict[bytes, DirectoryEdition | None]):
     """The reader over canned readings, recording which wires it was asked to read."""
     asked: list[bytes] = []
 
-    def read(wire, *, legends=None):
+    def read(wire, *, legends=None, ocr_stars=None):
         asked.append(wire)
         return readings[wire]
 
@@ -208,14 +208,45 @@ def test_an_edition_before_the_floor_is_never_read(tmp_path):
 def test_the_reader_is_handed_the_editions_curated_legends(tmp_path):
     seen = []
 
-    def read(wire, *, legends=None):
-        seen.append(legends)
+    def read(wire, *, legends=None, ocr_stars=None):
+        seen.append((legends, ocr_stars))
         return _edition()
 
     directory.directory_officer_rows(
         _store(tmp_path, {"legdir:2019-telephone-directory:dddddddddddd": b"d"}), read=read
     )
-    assert seen[0]["Senate"][6] == "Asst. Ranking Member, Energy & Technology"
+    assert seen[0][0]["Senate"][6] == "Asst. Ranking Member, Energy & Technology"
+
+
+def test_the_reader_is_handed_the_editions_curated_ocr_readings_of_stars(tmp_path):
+    seen = []
+
+    def read(wire, *, legends=None, ocr_stars=None):
+        seen.append(ocr_stars)
+        return _edition()
+
+    directory.directory_officer_rows(
+        _store(tmp_path, {"legdir:1993-telephone-directory:eeeeeeeeeeee": b"e"}), read=read
+    )
+    assert seen == [{"House": {"'": 1, '"': 1, '""': 2, "..": 2, "...": 2}}]
+
+
+def test_an_unreadable_name_with_no_title_stages_refused_never_dropped(tmp_path):
+    """Its title may be the stars the OCR garbled with it (1993 House ``"5ehlin``): a name
+    that reads as no name is counted, never taken for a plain member."""
+    garbled = ListedCommittee(
+        "Capital Budget",
+        2,
+        (
+            _entry("Wang", "Chair"),
+            ListedEntry('"5ehlin', None, None, None, PROBLEM_ENTRY_UNREADABLE),
+        ),
+    )
+    rows, _ = _rows(tmp_path, {_1995: b"a"}, {b"a": _edition(_list(garbled))})
+    assert [(r["printed_name"], r["position"], r["refusal"]) for r in rows] == [
+        ("Wang", "Chair", None),
+        ('"5ehlin', None, "entry_unreadable"),
+    ]
 
 
 def test_the_schema_yml_accepts_every_refusal():
@@ -225,3 +256,11 @@ def test_the_schema_yml_accepts_every_refusal():
     (refusal,) = [c for c in model["columns"] if c["name"] == "refusal"]
     (accepted,) = [t["accepted_values"] for t in refusal["data_tests"] if "accepted_values" in t]
     assert accepted["arguments"]["values"] == list(directory.REFUSALS)
+
+
+def test_a_list_with_no_chamber_refuses_its_unreadable_names_as_unread_chamber(tmp_path):
+    garbled = ListedCommittee(
+        "Olympia. (3", 1, (ListedEntry("786-7922 SKINNER", None, None, None, "entry_unreadable"),)
+    )
+    rows, _ = _rows(tmp_path, {_1995: b"a"}, {b"a": _edition(_list(garbled, chamber=None))})
+    assert [r["refusal"] for r in rows] == ["chamber_unread"]

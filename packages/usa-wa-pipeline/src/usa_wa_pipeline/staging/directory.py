@@ -27,6 +27,8 @@ qualified title keys as CAS keys it.
   curated legend explains are an unrecognized title);
 - ``size_mismatch`` / ``reading_ambiguous`` — a block the parser refused, one row for it;
 - ``entry_unreadable`` — an officer whose name, or title beside its stars, the OCR garbled;
+  and a name the OCR garbled with no title read, whose title may be the stars garbled with
+  it (``"5ehlin``): counted, never taken for a plain member;
 - ``line_unplaced`` — a printed line inside a list that belongs to no block (a head whose
   size the OCR broke), one row for it, its text in ``unplaced_line``;
 - ``chamber_unread`` / ``year_unread`` — the list's heading states neither readably;
@@ -51,6 +53,7 @@ from usa_wa_adapter_legislature.committee_actions.officers import (
 )
 from usa_wa_adapter_legislature.leg_documents.directory_officers import (
     LEGENDS,
+    OCR_STARS,
     PROBLEM_ENTRY_UNREADABLE,
     PROBLEM_READING_AMBIGUOUS,
     PROBLEM_SIZE_MISMATCH,
@@ -59,6 +62,7 @@ from usa_wa_adapter_legislature.leg_documents.directory_officers import (
     Legend,
     ListedCommittee,
     ListedEntry,
+    StarReadings,
     read_directory,
 )
 from usa_wa_adapter_legislature.leg_documents.journal_officers import PROBLEM_LINE_UNPLACED
@@ -70,8 +74,8 @@ from usa_wa_adapter_legislature.role_keys import qualifier_slug
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA
 from usa_wa_pipeline.staging.common import provenance as _provenance
 
-#: An edition's bytes, and its curated legends (chamber → legend) → its lists; ``None``
-#: where it is no readable PDF.
+#: An edition's bytes, its curated legends (chamber → legend) and OCR readings of stars
+#: (chamber → glyph → stars) → its lists; ``None`` where it is no readable PDF.
 Reader = Callable[..., DirectoryEdition | None]
 
 #: The first edition year this part reads (owner, 2026-12-04: "Split at 1991").
@@ -173,6 +177,8 @@ def _entry_row(
     entry: ListedEntry, block: dict[str, Any], list_refusal: str | None
 ) -> dict[str, Any] | None:
     """One officer's row; ``None`` for a plain member."""
+    if entry.position is None and entry.problem == PROBLEM_ENTRY_UNREADABLE:
+        return {**block, **_named(entry), **_NO_TITLE, "refusal": list_refusal or entry.problem}
     if entry.position is None:
         return None
     title = _title(entry.position)
@@ -267,6 +273,7 @@ def directory_officer_rows(
     *,
     read: Reader = read_directory,
     legends: Mapping[str, Mapping[str, Legend]] = LEGENDS,
+    ocr_stars: Mapping[str, Mapping[str, StarReadings]] = OCR_STARS,
 ) -> list[dict[str, Any]]:
     """``legdir:<edition>:<sha12>`` wires → one row per printed officer, from each edition
     labelled :data:`FIRST_EDITION_YEAR` on (#678). Edition-sorted, then in printed order."""
@@ -279,7 +286,9 @@ def directory_officer_rows(
         if year is None or year < FIRST_EDITION_YEAR:
             continue
         wire = store.object_path(entry["sha256"]).read_bytes()
-        read_edition = read(wire, legends=legends.get(edition, {}))
+        read_edition = read(
+            wire, legends=legends.get(edition, {}), ocr_stars=ocr_stars.get(edition, {})
+        )
         listed = [] if read_edition is None else list(read_edition.lists)
         found = [row for one in listed for row in _list_rows(one, edition)]
         if not any(one.committees for one in listed):

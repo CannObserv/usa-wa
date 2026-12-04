@@ -15,6 +15,7 @@ from usa_wa_adapter_legislature.committee_actions.officers import classify_posit
 from usa_wa_adapter_legislature.leg_documents.directory_officers import (
     LEGEND_NOTE,
     LEGENDS,
+    OCR_STARS,
     PROBLEM_ENTRY_UNREADABLE,
     PROBLEM_READING_AMBIGUOUS,
     PROBLEM_SIZE_MISMATCH,
@@ -581,3 +582,68 @@ def test_a_title_after_a_title_qualifies_it_however_the_commas_are_read():
     (committee,) = edition.lists[0].committees
     assert committee.problem is None
     assert _officers(committee)[1] == ("Honeyford", None, "Vice Chair, Capital Budget Chair")
+
+
+def _stars_list(*lines: str, ocr_stars=None) -> DirectoryEdition:
+    return read_directory_columns(
+        [["1993 Membership of", "House Standing Committees", *lines]],
+        legends={"House": {1: "Ranking Minority Member", 2: "Assistant Ranking Minority Member"}},
+        ocr_stars=ocr_stars,
+    )
+
+
+_1993_HOUSE = {"'": 1, '"': 1, '""': 2, "..": 2, "...": 2}
+
+
+def test_a_curated_ocr_reading_of_stars_is_read_as_the_stars():
+    """1993 House prints its stars as ``•`` and ``**``; the OCR reads them ``'`` ``"`` and
+    ``""`` ``..``, a name that reads as no name, its officer lost without the curated map."""
+    edition = _stars_list(
+        'Commerce (4) -Heavey, Chair; "Lisk, ""Chandler, Conway.',
+        ocr_stars={"House": _1993_HOUSE},
+    )
+    assert _officers(edition.lists[0].committees[0]) == [
+        ("Heavey", None, "Chair"),
+        ("Lisk", None, "Ranking Minority Member"),
+        ("Chandler", None, "Assistant Ranking Minority Member"),
+    ]
+
+
+def test_a_capital_the_ocr_split_off_after_curated_stars_is_rejoined():
+    """``..B allasiotes``, ``...M orton`` (1993 House)."""
+    edition = _stars_list(
+        "Judiciary (3) -Appelwick, Chair; •Padden, ..B allasiotes.",
+        "Capital Budget (2) -Wang, Chair; ...M orton.",
+        ocr_stars={"House": _1993_HOUSE},
+    )
+    judiciary, capital = edition.lists[0].committees
+    assert _officers(judiciary)[-1] == ("Ballasiotes", None, "Assistant Ranking Minority Member")
+    assert _officers(capital)[-1] == ("Morton", None, "Assistant Ranking Minority Member")
+
+
+def test_a_glyph_no_curated_map_names_is_never_read_as_stars():
+    """1998 House ``Delvin,"Koster``: a stray mark on a plain member, its block's ranking
+    members already starred. Uncurated, the name is unreadable and says so."""
+    edition = _stars_list('Agriculture (2) -Chandler, Chair; "Koster.')
+    entry = edition.lists[0].committees[0].entries[1]
+    assert (entry.position, entry.problem) == (None, PROBLEM_ENTRY_UNREADABLE)
+
+
+def test_a_curated_glyph_is_read_only_at_the_start_of_a_name():
+    edition = _stars_list("Education (2) -O'Brien, Chair; Dorn.", ocr_stars={"House": _1993_HOUSE})
+    assert _officers(edition.lists[0].committees[0]) == [("O'Brien", None, "Chair")]
+
+
+def test_every_curated_ocr_star_reading_is_punctuation_for_an_edition_with_a_legend():
+    for edition, chambers in OCR_STARS.items():
+        for chamber, glyphs in chambers.items():
+            assert chamber in LEGENDS[edition]
+            for glyph, stars in glyphs.items():
+                assert glyph and not any(c.isalnum() for c in glyph) and stars >= 1
+                assert stars in LEGENDS[edition][chamber]
+
+
+def test_an_en_dash_in_a_surname_is_a_hyphen():
+    """2009, 2010 Senate ``Kohl–Welles``."""
+    edition = _list("Health (2) - Kohl–Welles, Chair; Keiser.")
+    assert _officers(edition.lists[0].committees[0]) == [("Kohl-Welles", None, "Chair")]
