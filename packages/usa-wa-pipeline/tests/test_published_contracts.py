@@ -231,12 +231,13 @@ def test_the_release_versions() -> None:
     are minors too: new kinds, role types and seat-elect periods, no field moved. So are
     the committee officers (#650): four kinds, four role types, their uncapped periods. The
     day-one Journals (#675) date an officer's start: assignments alone moves, on semantics.
-    So do the directories (#678): officers listed 1991-92 on, no field moved."""
+    So do the directories (#678): officers listed 1991-92 on, and an officer role's period
+    opening on its earliest tenure moves earlier with them (role_periods), no field moved."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.1.0",
         "1.13.0",
-        "1.3.0",
+        "1.4.0",
     )
     assert versions["roles"] == "1.5.0"
     assert versions["stg_wsl_committee_officers"] == "1.0.0"

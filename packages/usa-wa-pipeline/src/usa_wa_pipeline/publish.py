@@ -1146,6 +1146,14 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "kind), like a committee's members: their observed spans overlap across a "
                 "mid-session change. No field moved",
             ),
+            ContractRelease(
+                "1.4.0",
+                ("role_key", "valid_from", "valid_to", "max_holders", "max_holders_basis"),
+                "#678: an officer role's period opens on its earliest tenure, now as early as "
+                "1991-92 where a directory lists one: an existing role's period can open "
+                "earlier, re-keying it, and a role only a directory names gains one. No field "
+                "moved",
+            ),
         ),
         min_rows=300,
         fields=ROLE_PERIOD_FIELDS,
