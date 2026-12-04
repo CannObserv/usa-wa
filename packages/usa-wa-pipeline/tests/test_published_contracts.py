@@ -230,11 +230,12 @@ def test_the_release_versions() -> None:
     on semantics alone: observed edges are statutory term days. The member-elects (#600)
     are minors too: new kinds, role types and seat-elect periods, no field moved. So are
     the committee officers (#650): four kinds, four role types, their uncapped periods. The
-    day-one Journals (#675) date an officer's start: assignments alone moves, on semantics."""
+    day-one Journals (#675) date an officer's start: assignments alone moves, on semantics.
+    So do the directories (#678): officers listed 1991-92 on, no field moved."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.1.0",
-        "1.12.0",
+        "1.13.0",
         "1.3.0",
     )
     assert versions["roles"] == "1.5.0"

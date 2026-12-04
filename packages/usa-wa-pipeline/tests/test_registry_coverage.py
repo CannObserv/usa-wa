@@ -249,6 +249,29 @@ def test_the_adopted_officers_are_reported_by_journal_with_each_refusal_named():
     assert "committee_officers" not in result.counters["integrity_failures"]
 
 
+def test_the_listed_officers_are_reported_by_edition_with_each_refusal_named():
+    """#678: a listing that joins nothing is counted and named, never gated."""
+    listing = {
+        "edition": "2025-26-committee-assignment-telephone-directory",
+        "chamber": "Senate",
+        "printed_year": 2025,
+        "biennium": CURRENT,
+        "committee_name": "Rules",
+        "printed_name": "Heck",
+        "surname": "Heck",
+        "position": "Chair",
+        "officer_kind": "committee-chair",
+        "refusal": None,
+        "source": "usa_wa_legislature_directory",
+        "resource_id": "legdir:2025-26-committee-assignment-telephone-directory:0123456789ab",
+    }
+    result = _run(_staging(directory_officers=[listing]))
+    report = result.counters["committee_officers"]["listed"]
+    edition = report["editions"]["2025-26-committee-assignment-telephone-directory"]
+    assert (edition["staged"], edition["refused"]) == (1, {"presiding_officer": 1})
+    assert "committee_officers" not in result.counters["integrity_failures"]
+
+
 # --- the job, against the test database's (empty) registry --------------------
 
 

@@ -12,6 +12,7 @@ emits nothing (the round-4 lesson recorded in `conformed/assignments.py`).
 
 from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA, CitationInputs, citation_rows
+from usa_wa_pipeline.conformed.listed import list_officers
 from usa_wa_pipeline.frames import typed_relation
 
 
@@ -36,6 +37,13 @@ def model(dbt, session):
             # build joins it
             adopted_officers=adopt_officers(
                 dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
+                sponsors=sponsors,
+                committees=committees,
+            ),
+            # #678: each edition that lists an officer's tenure, joined as the span build
+            # joins it
+            listed_officers=list_officers(
+                dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
                 sponsors=sponsors,
                 committees=committees,
             ),

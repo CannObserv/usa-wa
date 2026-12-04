@@ -24,6 +24,8 @@ def test_load_staging_reads_the_tables_the_assignments_model_reads(tmp_path):
     assert staging["committee_officers"] == [] and staging["committees"] == []
     # #675: the day-one Journals' adoptions, empty with no Journal archived
     assert staging["journal_officers"] == []
+    # #678: the directories' listings, empty with no edition archived
+    assert staging["directory_officers"] == []
 
 
 def test_the_staging_inputs_are_the_models_the_assignments_model_refs():

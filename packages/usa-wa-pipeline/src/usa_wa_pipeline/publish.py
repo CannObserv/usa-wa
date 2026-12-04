@@ -275,10 +275,12 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "What the tenure tracks: party, chamber-senate, committee or chamber-house; or, from "
         "the 2026 general (#600), chamber-senate-elect / chamber-house-elect: a member-elect, "
         "elected and not yet seated, from general election day to the day before the term; "
-        "or, from 2003-04 (#650), committee-chair / committee-vice-chair / "
+        "or, from 1991-92 (#650, #678), committee-chair / committee-vice-chair / "
         "committee-ranking-member / committee-assistant-ranking-member: a committee title "
-        "seen signed on a committee report, one span per biennium, within the holder's "
-        "membership of that committee."
+        "seen signed on a committee report (2003-04 on), adopted in a day-one Journal (2025 "
+        "on) or listed in a telephone directory edition, one span per biennium, within the "
+        "holder's membership of that committee (before 1999-00, which archives none, the "
+        "holder's service)."
     ),
     "span_discriminator": FieldDoc("What the span is scoped to: an LD, a position, a committee."),
     "span_start_biennium": FieldDoc(
@@ -1077,6 +1079,34 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "2025-26; still one row per role, holder and biennium, the CAS sightings "
                 "narrowing its end. An officer only the Journal names (Rules, which reports "
                 "no bills) appears. No field moved, so contract_hash holds",
+            ),
+            ContractRelease(
+                "1.13.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#678: a committee officer a telephone directory edition lists, from 1991-92: "
+                "where no CAS signature or Journal witnesses the tenure (every officer before "
+                "2003-04; Rules before 2025), one row per role, holder and biennium, observed "
+                "at the term's edges, derived where the membership (before 1999-00, the "
+                "holder's service) starts or ends inside it, nothing sighted. A listing moves "
+                "no row it confirms. No field moved, so contract_hash holds",
             ),
         ),
         min_rows=7950,

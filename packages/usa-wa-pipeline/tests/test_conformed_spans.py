@@ -1689,3 +1689,89 @@ def test_an_adoption_from_after_the_current_biennium_builds_nothing() -> None:
     )
     assert _chairs(families) == []
     assert not report.adoption.staged and report.adoption.refusals == []
+
+
+# ---- listed officers (#678) ----------------------------------------------------------
+
+_EDITION = "2025-26-committee-assignment-telephone-directory"
+
+
+def _listing(**over) -> dict:
+    """A staged directory listing (``stg_directory_committee_officers``): names, never ids."""
+    row = {
+        "edition": _EDITION,
+        "chamber": "Senate",
+        "printed_year": 2025,
+        "biennium": CURRENT,
+        "committee_name": "Ways & Means",
+        "committee_size": 23,
+        "printed_name": "Whitfield",
+        "surname": "Whitfield",
+        "initials": None,
+        "position": "Chair",
+        "officer_kind": KIND_COMMITTEE_CHAIR,
+        "qualifier": None,
+        "qualifier_slug": None,
+        "refusal": None,
+        "membership_type": "principal",
+        "unplaced_line": None,
+        "source": "usa_wa_legislature_directory",
+        "resource_id": "legdir:2025-26-committee-assignment-telephone-directory:0123456789ab",
+    }
+    row.update(over)
+    return row
+
+
+def _listed_inputs(*listed: dict, officers=(), committee_name="Ways & Means") -> SpanInputs:
+    return replace(
+        _adopted_inputs(officers=officers, committee_name=committee_name),
+        directory_officers=list(listed),
+    )
+
+
+def test_a_listing_and_its_sightings_are_one_span_the_listing_moving_nothing() -> None:
+    sighted = _chair("1", CURRENT, first_sighted=date(2025, 1, 22), last_sighted=date(2025, 3, 1))
+    alone = build_families(
+        _listed_inputs(officers=[sighted]), current_biennium=CURRENT, as_of=ALL_DUE
+    )
+    report = OfficerReport()
+    families = build_families(
+        _listed_inputs(_listing(), officers=[sighted]),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    assert _chairs(families) == _chairs(alone)
+    listed = report.counters()["listed"]["editions"][_EDITION]
+    assert (listed["staged"], listed["joined"], listed["confirmed"]) == (1, 1, 1)
+
+
+def test_an_officer_only_a_directory_lists_joins_the_wsl_family() -> None:
+    families = build_families(_listed_inputs(_listing()), current_biennium=CURRENT, as_of=ALL_DUE)
+    [chair] = _chairs(families)
+    assert (chair.member_id, chair.discriminator, chair.start_basis) == ("1", "500", "observed")
+    assert (chair.first_sighted, chair.last_sighted) == (None, None)
+
+
+def test_a_listed_presiding_officer_is_never_a_senator() -> None:
+    report = OfficerReport()
+    families = build_families(
+        _listed_inputs(_listing(committee_name="Rules"), committee_name="Rules"),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    assert _chairs(families) == []
+    assert [r["reason"] for r in report.listing.refusals] == [REFUSAL_PRESIDING_OFFICER]
+
+
+def test_a_listing_from_after_the_current_biennium_builds_nothing() -> None:
+    report = OfficerReport()
+    families = build_families(
+        _listed_inputs(_listing(biennium="2027-28")),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    assert _chairs(families) == []
+    assert not report.listing.staged and report.listing.refusals == []

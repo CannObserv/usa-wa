@@ -36,6 +36,9 @@ budget cabinet), counted apart under ``excluded``. Under its ``adopted`` (#675),
 Journals' adoptions: per Journal, how many were staged, joined to ids, dated a start (and how
 many of those no CAS signer evidences), kept ``observed`` or refused, each refusal by name, and
 any Journal read from an issue other than its latest, which read no list (``not_latest``).
+Under its ``listed`` (#678), the directories' listings: per edition, how many were staged,
+joined to ids, confirmed a sighted or adopted tenure, built one alone (``listed_only``) or
+were refused, each refusal by name.
 
 Exit ``0`` clean · ``1`` any gated counter nonzero · ``4`` degraded — the build
 holds no sponsors, no roster rows, or sponsors with no ballot rows. Each would

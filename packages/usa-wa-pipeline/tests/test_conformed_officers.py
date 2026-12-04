@@ -11,6 +11,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_COMMITTEE_CHAIR,
     KIND_COMMITTEE_VICE_CHAIR,
+    KIND_PARTY,
 )
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_common.legislative_calendar import WA_TERMS
@@ -18,7 +19,9 @@ from usa_wa_pipeline.conformed.officers import (
     REFUSAL_ADOPTION_OUTSIDE_TENURE,
     REFUSAL_COMMITTEE_NOT_LISTED,
     REFUSAL_MEMBER_NOT_LISTED,
+    REFUSAL_MEMBERSHIPS_AMBIGUOUS,
     REFUSAL_NOT_A_MEMBER,
+    REFUSAL_NOT_SERVING,
     REFUSAL_SIGHTING_OUTSIDE_TENURE,
     REFUSAL_TITLE_UNRECOGNIZED,
     OfficerReport,
@@ -78,9 +81,11 @@ def _membership(
     )
 
 
-def _build(rows, memberships, *, current=CURRENT, sponsors=None, committees=None, adopted=()):
+def _build(
+    rows, memberships, *, current=CURRENT, sponsors=None, committees=None, adopted=(), listed=()
+):
     report = OfficerReport()
-    named = [*rows, *adopted]
+    named = [*rows, *adopted, *listed]
     bienniums = {r["biennium"] for r in named}
     spans = build_officer_spans(
         rows,
@@ -93,6 +98,7 @@ def _build(rows, memberships, *, current=CURRENT, sponsors=None, committees=None
         memberships=memberships,
         current_biennium=current,
         adopted=adopted,
+        listed=listed,
         report=report,
     )
     return spans, report
@@ -532,3 +538,164 @@ def test_the_officer_report_carries_the_adoptions() -> None:
     counters = report.counters(sample=5)
     assert counters["adopted"]["dated"] == 1
     assert counters["adopted"]["refusals"] == []
+
+
+# --- #678: the directories' listings ------------------------------------------------------
+
+EDITION = "2023-telephone-directory-committee-assignments"
+EARLY = "1995-96"
+
+
+def _listing(**over: Any) -> dict[str, Any]:
+    """A joined listing (``conformed.listed``): the edition's row with its WSL ids."""
+    row = {
+        "biennium": PAST,
+        "committee_id": "902",
+        "committee_agency": "House",
+        "committee_name": "Judiciary",
+        "member_id": "100",
+        "name": "Lantz",
+        "position": "Chair",
+        "officer_kind": KIND_COMMITTEE_CHAIR,
+        "qualifier": None,
+        "qualifier_slug": None,
+        "membership_type": "principal",
+        "edition": EDITION,
+        "source": "usa_wa_legislature_directory",
+        "resource_id": "legdir:2023-telephone-directory-committee-assignments:aaaaaaaaaaaa",
+    }
+    row.update(over)
+    return row
+
+
+def _party(member: str = "100", start: str = EARLY, end: str = EARLY, **over: Any) -> TenureSpan:
+    to = over.pop("valid_to", WA_TERMS.end(end))
+    return TenureSpan(
+        member_id=member,
+        kind=KIND_PARTY,
+        discriminator=over.pop("discriminator", "democratic"),
+        start_biennium=start,
+        end_biennium=end,
+        valid_from=over.pop("valid_from", WA_TERMS.start(start)),
+        valid_to=to,
+        is_active=to is None,
+        terms=WA_TERMS,
+        **over,
+    )
+
+
+def _listed_counts(report: OfficerReport, edition: str = EDITION) -> dict[str, Any]:
+    return report.counters()["listed"]["editions"][edition]
+
+
+def test_a_listing_confirms_the_tenure_its_sightings_build_and_moves_nothing() -> None:
+    """A directory says who held a title in its biennium, never since when: the sighted span
+    is what it was, and the listing is counted, confirmed."""
+    alone, _ = _build([_officer()], [_membership()])
+    [span], report = _build([_officer()], [_membership()], listed=[_listing()])
+    assert [span] == alone
+    counts = _listed_counts(report)
+    assert (counts["confirmed"], counts["listed_only"]) == (1, 0)
+    assert report.counters()["bienniums"][PAST] == {"staged": 1, "built": 1, "refused": {}}
+
+
+def test_a_listing_confirms_the_tenure_an_adoption_builds() -> None:
+    listing = _listing(biennium=CURRENT)
+    alone, _ = _build([], [_open()], adopted=[_adoption()])
+    spans, report = _build([], [_open()], adopted=[_adoption()], listed=[listing])
+    assert spans == alone
+    assert _listed_counts(report)["confirmed"] == 1
+
+
+def test_an_officer_only_a_directory_lists_holds_the_term_clamped_to_the_membership() -> None:
+    """Rules reports no bills, and no Journal before 2025 is read: the edition is the only
+    witness. Observed at the term's edges, and nothing sighted."""
+    [span], report = _build([], [_membership()], listed=[_listing()])
+    assert (span.member_id, span.kind, span.discriminator) == ("100", KIND_COMMITTEE_CHAIR, "902")
+    assert (span.valid_from, span.start_basis) == (WA_TERMS.start(PAST), "observed")
+    assert (span.valid_to, span.end_basis) == (WA_TERMS.end(PAST), "observed")
+    assert (span.first_sighted, span.last_sighted) == (None, None)
+    assert report.counters()["staged"] == 0  # no CAS row: 650a's join rate keeps its meaning
+    assert _listed_counts(report)["listed_only"] == 1
+
+
+def test_a_listed_only_tenure_ends_with_the_membership() -> None:
+    left = date(2023, 6, 30)
+    [span], _ = _build([], [_membership(valid_to=left, end_basis="derived")], listed=[_listing()])
+    assert (span.valid_to, span.end_basis) == (left, "derived")
+
+
+def test_a_listed_officer_with_no_membership_where_the_biennium_has_some_is_refused() -> None:
+    spans, report = _build([], [_membership(committee="903")], listed=[_listing()])
+    assert spans == []
+    assert _listed_counts(report)["refused"] == {REFUSAL_NOT_A_MEMBER: 1}
+
+
+def test_two_memberships_and_no_day_to_choose_one_is_refused() -> None:
+    """A listing has no day: of two memberships on the committee that biennium, it cannot
+    say which held the title."""
+    first = _membership(valid_to=date(2023, 3, 1))
+    second = _membership(valid_from=date(2023, 9, 1))
+    spans, report = _build([], [first, second], listed=[_listing()])
+    assert spans == []
+    assert _listed_counts(report)["refused"] == {REFUSAL_MEMBERSHIPS_AMBIGUOUS: 1}
+
+
+def test_where_no_membership_is_archived_a_listing_holds_the_members_service() -> None:
+    """1991-92 → 1997-98: WSL archives no committee membership, so the clamp is the
+    member's own service that biennium (the union of the party spans), derived where it
+    starts or ends inside the term (Locke left the House 1994-01-03)."""
+    early = _listing(biennium=EARLY)
+    [span], report = _build([], [_membership(), _party()], listed=[early])
+    assert (span.valid_from, span.start_basis) == (WA_TERMS.start(EARLY), "observed")
+    assert (span.valid_to, span.end_basis) == (WA_TERMS.end(EARLY), "observed")
+    assert _listed_counts(report)["listed_only"] == 1
+    left = date(1995, 6, 30)
+    [span], _ = _build([], [_party(valid_to=left)], listed=[early])
+    assert (span.valid_to, span.end_basis) == (left, "derived")
+
+
+def test_a_party_switch_is_one_unbroken_service() -> None:
+    switched = date(1995, 6, 30)
+    parties = [
+        _party(valid_to=switched),
+        _party(valid_from=switched + timedelta(days=1), discriminator="republican"),
+    ]
+    [span], _ = _build([], parties, listed=[_listing(biennium=EARLY)])
+    assert (span.valid_from, span.valid_to) == (WA_TERMS.start(EARLY), WA_TERMS.end(EARLY))
+
+
+def test_where_no_membership_is_archived_a_listing_with_no_service_is_refused() -> None:
+    spans, report = _build([], [_party(member="200")], listed=[_listing(biennium=EARLY)])
+    assert spans == []
+    assert _listed_counts(report)["refused"] == {REFUSAL_NOT_SERVING: 1}
+
+
+def test_a_listing_whose_sightings_are_refused_is_refused_with_them() -> None:
+    spans, report = _build([_officer()], [_membership(committee="903")], listed=[_listing()])
+    assert spans == []
+    assert _listed_counts(report)["refused"] == {REFUSAL_NOT_A_MEMBER: 1}
+
+
+def test_two_editions_listing_one_tenure_build_it_once() -> None:
+    later = _listing(edition="2024-telephone-directory", resource_id="legdir:2024:bbbbbbbbbbbb")
+    spans, report = _build([], [_membership()], listed=[_listing(), later])
+    assert len(spans) == 1
+    assert _listed_counts(report)["listed_only"] == 1
+    assert _listed_counts(report, "2024-telephone-directory")["listed_only"] == 1
+
+
+def test_two_editions_listing_two_holders_build_two_overlapping_tenures() -> None:
+    """Nothing dates the handover between editions, so neither tenure is closed (#675)."""
+    successor = _listing(member_id="200", edition="2024-telephone-directory")
+    spans, _ = _build([], [_membership(), _membership("200")], listed=[_listing(), successor])
+    assert sorted(s.member_id for s in spans) == ["100", "200"]
+    assert {(s.valid_from, s.valid_to) for s in spans} == {
+        (WA_TERMS.start(PAST), WA_TERMS.end(PAST))
+    }
+
+
+def test_a_listing_after_the_current_biennium_builds_nothing() -> None:
+    future = _listing(biennium="2027-28")
+    spans, report = _build([], [_open()], listed=[future])
+    assert spans == [] and report.listing.refusals == []

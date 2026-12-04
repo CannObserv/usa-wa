@@ -100,6 +100,7 @@ from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.crosswalk import merge_map, resolve_merged
 from usa_wa_pipeline.conformed.elect import build_elect_spans
 from usa_wa_pipeline.conformed.house import build_house_spans
+from usa_wa_pipeline.conformed.listed import list_officers
 from usa_wa_pipeline.conformed.memberships import apply_memberships
 from usa_wa_pipeline.conformed.movers import (
     chamber_moves,
@@ -188,6 +189,9 @@ class SpanInputs:
     #: Journal prints, names only. Joined to ids against ``sponsors`` and ``committees``
     #: inside the build, so every job that rebuilds the spans joins them alike.
     journal_officers: list[dict[str, Any]] = field(default_factory=list)
+    #: #678's listed officers (``stg_directory_committee_officers``): what each telephone
+    #: directory edition prints, names only, joined inside the build as the Journals are.
+    directory_officers: list[dict[str, Any]] = field(default_factory=list)
 
 
 def seatings_from_sponsors(rows: list[dict[str, Any]]) -> list[Seating]:
@@ -674,6 +678,7 @@ def without_future_bienniums(inputs: SpanInputs, *, current_biennium: str) -> Sp
         committee_members=[r for r in inputs.committee_members if _current_or_past(r)],
         committee_officers=[r for r in inputs.committee_officers if _current_or_past(r)],
         journal_officers=[r for r in inputs.journal_officers if _current_or_past(r)],
+        directory_officers=[r for r in inputs.directory_officers if _current_or_past(r)],
     )
     if future:
         logger.info(
@@ -855,6 +860,12 @@ def build_families(
             sponsors=inputs.sponsors,
             committees=inputs.committees,
             report=officer_report.adoption,
+        ),
+        listed=list_officers(
+            inputs.directory_officers,
+            sponsors=inputs.sponsors,
+            committees=inputs.committees,
+            report=officer_report.listing,
         ),
         report=officer_report,
     )

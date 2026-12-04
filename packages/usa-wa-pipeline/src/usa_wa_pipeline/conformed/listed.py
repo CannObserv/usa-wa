@@ -155,7 +155,13 @@ class ListingReport:
     def counters(self, *, sample: int | None = None) -> dict[str, Any]:
         """The report as plain data: per-edition counts, and the refusals — the first
         ``sample`` of them when a nightly log line must stay bounded."""
-        editions = sorted(set(self.staged) | set(self.excluded) | set(self.refused))
+        editions = sorted(
+            set(self.staged)
+            | set(self.excluded)
+            | set(self.refused)
+            | set(self.confirmed)
+            | set(self.listed_only)
+        )
         return {
             "staged": sum(self.staged.values()),
             "joined": sum(self.joined.values()),

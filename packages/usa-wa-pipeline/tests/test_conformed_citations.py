@@ -718,3 +718,71 @@ def test_an_adoption_cites_its_own_title_only() -> None:
 def test_an_adoption_with_no_wire_is_refused_loudly() -> None:
     with pytest.raises(ValueError, match="resource_id"):
         citation_rows(_inputs(adopted_officers=[_adoption_row(resource_id=None)]))
+
+
+# ---- listed officers (#678): the edition is cited on every tenure it lists -----------------
+
+DIRECTORY = "usa_wa_legislature_directory"
+EDITION_WIRE = "legdir:2023-telephone-directory-committee-assignments:aaaaaaaaaaaa"
+
+
+def _listing_row(**over) -> dict:
+    """A joined listing (``conformed.listed``)."""
+    row = {
+        "biennium": "2023-24",
+        "committee_id": "902",
+        "member_id": "100",
+        "officer_kind": "committee-chair",
+        "qualifier_slug": None,
+        "edition": "2023-telephone-directory-committee-assignments",
+        "source": DIRECTORY,
+        "resource_id": EDITION_WIRE,
+    }
+    row.update(over)
+    return row
+
+
+def test_a_listed_officer_span_cites_the_edition_beside_its_sightings() -> None:
+    """The edition confirms the holder in its biennium: a witness the row rests on too."""
+    rows, _ = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment()],
+            committee_officers=[_officer_row()],
+            listed_officers=[_listing_row()],
+        )
+    )
+    assert _cited(rows, "assignment", "100:committee-chair:902:2023-24") == {
+        (DIRECTORY, EDITION_WIRE),
+        (WSL, FIRST),
+        (WSL, LAST),
+    }
+
+
+def test_an_officer_span_only_editions_attest_cites_each_edition() -> None:
+    later = _listing_row(resource_id="legdir:2024-telephone-directory:bbbbbbbbbbbb")
+    rows, counters = citation_rows(
+        _inputs(assignments=[_officer_assignment()], listed_officers=[_listing_row(), later])
+    )
+    assert _cited(rows, "assignment", "100:committee-chair:902:2023-24") == {
+        (DIRECTORY, EDITION_WIRE),
+        (DIRECTORY, "legdir:2024-telephone-directory:bbbbbbbbbbbb"),
+    }
+    assert counters["uncited_assignments"] == 0
+
+
+def test_a_listing_cites_its_own_title_only() -> None:
+    rows, _ = citation_rows(
+        _inputs(
+            assignments=[_officer_assignment()],
+            committee_officers=[_officer_row()],
+            listed_officers=[_listing_row(officer_kind="committee-vice-chair")],
+        )
+    )
+    assert (DIRECTORY, EDITION_WIRE) not in _cited(
+        rows, "assignment", "100:committee-chair:902:2023-24"
+    )
+
+
+def test_a_listing_with_no_wire_is_refused_loudly() -> None:
+    with pytest.raises(ValueError, match="resource_id"):
+        citation_rows(_inputs(listed_officers=[_listing_row(resource_id=None)]))

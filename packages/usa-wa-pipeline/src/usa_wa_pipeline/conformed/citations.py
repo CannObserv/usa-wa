@@ -128,6 +128,9 @@ class CitationInputs:
     #: #675: the day-one Journals' adoptions, joined to ids (``conformed.adopted``): what
     #: dates an adopted officer's start.
     adopted_officers: list[dict[str, Any]] = field(default_factory=list)
+    #: #678: the directories' listings, joined to ids (``conformed.listed``): each edition
+    #: that lists an officer's tenure.
+    listed_officers: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _text(value: Any) -> str | None:
@@ -347,6 +350,24 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
             continue  # refused by the span build too
         adoption_wires.setdefault((member, kind, discriminator, biennium), {})[adopted_on] = wire
 
+    # #678: an edition is cited on every tenure it lists, sighted or not: it says who held
+    # the title in its biennium, and the published row rests on that whichever source built
+    # it. A listing of another title, or of a tenure the build refused, cites nothing.
+    listing_wires: dict[tuple[str, str, str, str], set[tuple[str, str]]] = {}
+    for row in inputs.listed_officers:
+        wire = _wire(row, what="listed officer")
+        kind, member = _text(row.get("officer_kind")), _text(row.get("member_id"))
+        biennium = _text(row.get("biennium"))
+        if not (kind and member and biennium):
+            continue
+        try:
+            discriminator = committee_officer_span_discriminator(
+                _text(row.get("committee_id")) or "", _text(row.get("qualifier_slug"))
+            )
+        except ValueError:
+            continue  # refused by the span build too
+        listing_wires.setdefault((member, kind, discriminator, biennium), set()).add(wire)
+
     roster_wires: dict[str, set[tuple[str, str]]] = {}
     for row in inputs.roster:
         wire = _wire(row, what="roster")
@@ -393,6 +414,7 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
                 adopted = adoption_wires.get(key, {}).get(cell_day(assignment.get("valid_from")))
                 if adopted is not None:
                     wires.add(adopted)
+            wires |= listing_wires.get(key, set())
         elif member:
             for biennium in _covered_bienniums(assignment, newest=newest_biennium):
                 if _text(assignment.get("span_kind")) == KIND_COMMITTEE:
