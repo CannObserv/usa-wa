@@ -22,6 +22,7 @@ from usa_wa_pipeline.conformed.officers import (
     REFUSAL_MEMBERSHIPS_AMBIGUOUS,
     REFUSAL_NOT_A_MEMBER,
     REFUSAL_NOT_SERVING,
+    REFUSAL_QUALIFIER_UNMATCHED,
     REFUSAL_SIGHTING_OUTSIDE_TENURE,
     REFUSAL_TITLE_UNRECOGNIZED,
     OfficerReport,
@@ -699,3 +700,24 @@ def test_a_listing_after_the_current_biennium_builds_nothing() -> None:
     future = _listing(biennium="2027-28")
     spans, report = _build([], [_open()], listed=[future])
     assert spans == [] and report.listing.refusals == []
+
+
+def test_a_listing_beside_its_holders_tenure_under_another_qualifier_builds_nothing() -> None:
+    """2017 Senate prints Rolfes ``Asst. Ranking Minority Member, Operating``; CAS sees her
+    sign ``…, Operating Budget``. One title respelled is never a second role: the listing
+    is refused, and the sighted tenure is what it was."""
+    sighted = _officer(qualifier="Operating Budget", qualifier_slug="operating-budget")
+    respelled = _listing(qualifier="Operating", qualifier_slug="operating")
+    alone, _ = _build([sighted], [_membership()])
+    spans, report = _build([sighted], [_membership()], listed=[respelled])
+    assert spans == alone
+    assert _listed_counts(report)["refused"] == {REFUSAL_QUALIFIER_UNMATCHED: 1}
+
+
+def test_two_editions_respelling_a_title_neither_sighted_build_both() -> None:
+    """2001 House prints Co-Chair (tied), 2002 Chair: two titles nothing else witnesses, each
+    the edition's own."""
+    co = _listing(qualifier="Co", qualifier_slug="co")
+    chair = _listing(edition="2024-telephone-directory")
+    spans, _ = _build([], [_membership()], listed=[co, chair])
+    assert sorted(s.discriminator for s in spans) == ["902", "902-co"]

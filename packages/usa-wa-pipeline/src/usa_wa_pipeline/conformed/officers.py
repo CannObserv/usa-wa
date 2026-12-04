@@ -72,7 +72,10 @@ to ids). A listing meets the CAS row and the adoption on the same key:
   is the member's own service, the party spans that biennium joined unbroken: none is
   ``not_serving``, a broken one ``memberships_ambiguous``;
 - **two editions** of one biennium listing one holder build one span; listing two holders
-  of one title build two, overlapping, as a mid-session change does.
+  of one title build two, overlapping, as a mid-session change does;
+- **a respelled title** — a listing whose holder holds a sighted or adopted tenure that
+  biennium on the same committee and title under another qualifier (``Operating`` printed,
+  ``Operating Budget`` signed) builds nothing: ``qualifier_unmatched``.
 
 Where the CAS row or the adoption is refused, the listing is refused with it, for its reason.
 Listings are counted and refused in :attr:`OfficerReport.listing`, per edition.
@@ -115,6 +118,10 @@ REFUSAL_ADOPTION_OUTSIDE_TENURE = "adoption_outside_tenure"
 #: A listing only (#678): several spells of membership on the committee that biennium (or of
 #: service, where none is archived), and no day to choose the one that held the title.
 REFUSAL_MEMBERSHIPS_AMBIGUOUS = "memberships_ambiguous"
+#: A listing only (#678): its holder holds a tenure that biennium on the same committee and
+#: title under another qualifier (``Operating`` printed, ``Operating Budget`` signed). One
+#: title respelled is never a second role.
+REFUSAL_QUALIFIER_UNMATCHED = "qualifier_unmatched"
 #: A listing only (#678), where WSL archives no committee membership that biennium: the
 #: member served no day of it (no party span).
 REFUSAL_NOT_SERVING = "not_serving"
@@ -464,7 +471,9 @@ def _listed_tenures(
     report: ListingReport,
 ) -> list[TenureSpan]:
     """Each listed tenure's outcome (#678): confirming one built, refused with one refused,
-    or built alone from the term, clamped."""
+    refused beside its holder's tenure under another qualifier, or built alone from the term,
+    clamped."""
+    held = {key[:4] for key, refusal in outcomes.items() if refusal is None}
     spans: list[TenureSpan] = []
     for key, rows in by_key.items():
         if key in outcomes:
@@ -474,6 +483,10 @@ def _listed_tenures(
                     report.confirmed[str(row["edition"])] += 1
                 else:
                     report.refuse(row, refusal)
+            continue
+        if key[:4] in held:
+            for row in rows:
+                report.refuse(row, REFUSAL_QUALIFIER_UNMATCHED)
             continue
         edges, refusal = rosters.listing_edges(rows[0])
         if edges is None:

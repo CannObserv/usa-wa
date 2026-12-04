@@ -199,6 +199,7 @@ and the adoption on the same key:
 | listed only (every officer before 2003-04; Rules before 2025) | one; the term, `observed`, clamped to the one membership on the committee (`derived`); several and no day: `memberships_ambiguous` |
 | listed only, before 1999-00 (WSL archives no membership) | one; the term clamped to the member's service, the party spans joined unbroken: none is `not_serving` |
 | two editions, one holder / two holders | one span / two, overlapping |
+| listed beside its holder's sighted or adopted tenure, under another qualifier (a respelled title: `Vice Chair, Budget` for CAS's operating budget) | none: `qualifier_unmatched`; the tenure stands |
 
 A listing whose CAS row or adoption is refused is refused with it. `registry_coverage` reports
 it under `committee_officers.listed`, per edition — counted, never gated. `registry_coverage` reports all of
