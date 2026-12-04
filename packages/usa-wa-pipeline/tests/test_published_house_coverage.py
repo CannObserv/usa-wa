@@ -144,6 +144,7 @@ def _published_assignments() -> list[dict[str, Any]]:
 
 def _fixture_ballots(staged: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """The fixture rows in the staging shape: every staged column, the absent ones null."""
+    assert staged, "the store stages no SOS ballot rows: no shape to stage the fixture in"
     columns = list(staged[0])
     with FIXTURE.open(newline="") as f:
         return [{c: row.get(c) for c in columns} for row in csv.DictReader(f)]
