@@ -57,6 +57,28 @@ before; and where the CAS row is refused, the adoption is refused with it, for i
 Of several adoptions of one tenure the earliest stands. Adoptions are counted and refused in
 :attr:`OfficerReport.adoption`, per Journal; ``staged`` / ``built`` / ``join_rate`` keep
 counting CAS rows only.
+
+**A directory listing confirms, or stands alone** (#678). A telephone directory edition
+prints who held each title in its biennium, never a day (``conformed.listed`` joins its names
+to ids). A listing meets the CAS row and the adoption on the same key:
+
+- **a sighted or adopted tenure** — the listing confirms it (``confirmed``) and moves
+  nothing: no sighting, no adoption day, no edge;
+- **listed only** (Rules, which reports no bills, before any Journal is read; every officer
+  before CAS, 1991-92 → 2001-02) — one span, the biennium's term, ``observed``, clamped to
+  the one membership on the committee that biennium (``derived`` where it starts or ends
+  inside); several, with no day to choose, are refused (``memberships_ambiguous``). Where
+  WSL archives no committee membership in the biennium at all (before 1999-00), the clamp
+  is the member's own service, the party spans that biennium joined unbroken: none is
+  ``not_serving``, a broken one ``memberships_ambiguous``;
+- **two editions** of one biennium listing one holder build one span; listing two holders
+  of one title build two, overlapping, as a mid-session change does;
+- **a respelled title** — a listing whose holder holds a sighted or adopted tenure that
+  biennium on the same committee and title under another qualifier (``Operating`` printed,
+  ``Operating Budget`` signed) builds nothing: ``qualifier_unmatched``.
+
+Where the CAS row or the adoption is refused, the listing is refused with it, for its reason.
+Listings are counted and refused in :attr:`OfficerReport.listing`, per edition.
 """
 
 from __future__ import annotations
@@ -64,7 +86,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from clearinghouse_domain_legislative.boundary_basis import (
@@ -76,14 +98,15 @@ from clearinghouse_domain_legislative.membership_types import (
     MEMBERSHIP_ACTING,
     MEMBERSHIP_PRINCIPAL,
 )
-from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE, OFFICER_KINDS
+from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE, KIND_PARTY, OFFICER_KINDS
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
-from clearinghouse_domain_legislative.terms import parse_biennium
+from clearinghouse_domain_legislative.terms import bienniums_in_range, parse_biennium
 from usa_wa_adapter_legislature.role_keys import committee_officer_span_discriminator
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_pipeline.conformed.adopted import AdoptionReport
 from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
+from usa_wa_pipeline.conformed.listed import ListingReport
 
 REFUSAL_TITLE_UNRECOGNIZED = "title_unrecognized"
 REFUSAL_MEMBER_NOT_LISTED = "member_not_listed"
@@ -92,6 +115,16 @@ REFUSAL_NOT_A_MEMBER = "not_a_member"
 REFUSAL_SIGHTING_OUTSIDE_TENURE = "sighting_outside_tenure"
 #: An adoption only (#675): its day lies outside the tenure it would date.
 REFUSAL_ADOPTION_OUTSIDE_TENURE = "adoption_outside_tenure"
+#: A listing only (#678): several spells of membership on the committee that biennium (or of
+#: service, where none is archived), and no day to choose the one that held the title.
+REFUSAL_MEMBERSHIPS_AMBIGUOUS = "memberships_ambiguous"
+#: A listing only (#678): its holder holds a tenure that biennium on the same committee and
+#: title under another qualifier (``Operating`` printed, ``Operating Budget`` signed). One
+#: title respelled is never a second role.
+REFUSAL_QUALIFIER_UNMATCHED = "qualifier_unmatched"
+#: A listing only (#678), where WSL archives no committee membership that biennium: the
+#: member served no day of it (no party span).
+REFUSAL_NOT_SERVING = "not_serving"
 #: Not a refusal: a title staged as deliberately no officer (a budget cabinet; owner,
 #: 2026-12-03). Counted apart, so refusals and the join rate keep their meaning.
 EXCLUDED_NOT_AN_OFFICER = "not_an_officer"
@@ -101,7 +134,8 @@ EXCLUDED_NOT_AN_OFFICER = "not_an_officer"
 class OfficerReport:
     """What the build did with each staged officer row: per biennium, how many were staged,
     built and refused (by reason), and every refusal by name. ``adoption`` is the same for
-    the day-one Journals' adoptions (#675), per Journal."""
+    the day-one Journals' adoptions (#675), per Journal, and ``listing`` for the directories'
+    listings (#678), per edition."""
 
     staged: Counter = field(default_factory=Counter)
     built: Counter = field(default_factory=Counter)
@@ -109,6 +143,7 @@ class OfficerReport:
     refusals: list[dict[str, Any]] = field(default_factory=list)
     excluded: dict[str, Counter] = field(default_factory=lambda: defaultdict(Counter))
     adoption: AdoptionReport = field(default_factory=AdoptionReport)
+    listing: ListingReport = field(default_factory=ListingReport)
 
     def refuse(self, row: dict[str, Any], reason: str) -> None:
         biennium = str(row["biennium"])
@@ -145,6 +180,7 @@ class OfficerReport:
             "excluded": {b: dict(sorted(c.items())) for b, c in sorted(self.excluded.items())},
             "refusals": self.refusals if sample is None else self.refusals[:sample],
             "adopted": self.adoption.counters(sample=sample),
+            "listed": self.listing.counters(sample=sample),
         }
 
 
@@ -171,8 +207,16 @@ def _membership_for(
     return holding[0] if len(holding) == 1 else None
 
 
+@dataclass(frozen=True)
+class _Spell:
+    """An unbroken stretch a title is clamped to: a membership, or a member's service."""
+
+    valid_from: date
+    valid_to: date | None
+
+
 def _edges(
-    biennium: str, membership: TenureSpan, *, current_biennium: str
+    biennium: str, membership: TenureSpan | _Spell, *, current_biennium: str
 ) -> tuple[date, str, date | None, str | None]:
     """``(valid_from, start_basis, valid_to, end_basis)``: the term, clamped to the membership
     (``derived`` where the membership starts or ends inside it); open only in the current
@@ -246,16 +290,28 @@ class _Rosters:
     committees: frozenset[tuple[str | None, str | None]]
     by_seat: dict[tuple[str, str], list[TenureSpan]]
     current_biennium: str
+    #: #678: each member's party spans, their service, and the bienniums WSL archives any
+    #: committee membership in.
+    service: dict[str, list[TenureSpan]] = field(default_factory=dict)
+    archived: frozenset[str] = frozenset()
+
+    def _listed(self, row: dict[str, Any]) -> str | None:
+        """The refusal for a member or a committee the biennium's rosters omit."""
+        biennium = str(row["biennium"])
+        member, committee = _text(row.get("member_id")), _text(row.get("committee_id"))
+        if (biennium, member) not in self.members:
+            return REFUSAL_MEMBER_NOT_LISTED
+        if (biennium, committee) not in self.committees or not (committee or "").isdigit():
+            return REFUSAL_COMMITTEE_NOT_LISTED
+        return None
 
     def memberships(self, row: dict[str, Any]) -> tuple[list[TenureSpan], str | None]:
         """``(the member's spans on the committee that biennium, refusal)``: a refusal, or
         at least one span."""
         biennium = str(row["biennium"])
         member, committee = _text(row.get("member_id")), _text(row.get("committee_id"))
-        if (biennium, member) not in self.members:
-            return [], REFUSAL_MEMBER_NOT_LISTED
-        if (biennium, committee) not in self.committees or not (committee or "").isdigit():
-            return [], REFUSAL_COMMITTEE_NOT_LISTED
+        if (refusal := self._listed(row)) is not None:
+            return [], refusal
         candidates = [
             m
             for m in self.by_seat.get((member or "", committee or ""), [])
@@ -283,6 +339,56 @@ class _Rosters:
             # build the span is a bug, and raises.
             return None, outside
         return edges, None
+
+    def listing_edges(self, row: dict[str, Any]) -> tuple[Edges | None, str | None]:
+        """``(edges, refusal)`` for a title a directory lists, with no day (#678): the term,
+        clamped to the one membership on the committee that biennium, or, in a biennium WSL
+        archives no membership in, to the member's unbroken service."""
+        biennium = str(row["biennium"])
+        if biennium in self.archived:
+            candidates, refusal = self.memberships(row)
+            if refusal is not None:
+                return None, refusal
+            if len(candidates) > 1:
+                return None, REFUSAL_MEMBERSHIPS_AMBIGUOUS
+            spell: TenureSpan | _Spell = candidates[0]
+        else:
+            if (refusal := self._listed(row)) is not None:
+                return None, refusal
+            spells = self._service(str(row.get("member_id")), biennium)
+            if not spells:
+                return None, REFUSAL_NOT_SERVING
+            if len(spells) > 1:
+                return None, REFUSAL_MEMBERSHIPS_AMBIGUOUS
+            spell = spells[0]
+        return _edges(biennium, spell, current_biennium=self.current_biennium), None
+
+    def _service(self, member: str, biennium: str) -> list[_Spell]:
+        """The member's party spans within the biennium's term, joined where unbroken."""
+        term_start, term_end = WA_TERMS.start(biennium), WA_TERMS.end(biennium)
+        within = sorted(
+            (
+                s
+                for s in self.service.get(member, [])
+                if s.valid_from <= term_end and (s.valid_to is None or s.valid_to >= term_start)
+            ),
+            key=lambda s: s.valid_from,
+        )
+        spells: list[_Spell] = []
+        for span in within:
+            last = spells[-1] if spells else None
+            if last is not None and (
+                last.valid_to is None or span.valid_from <= last.valid_to + timedelta(days=1)
+            ):
+                to = (
+                    None
+                    if last.valid_to is None or span.valid_to is None
+                    else max(last.valid_to, span.valid_to)
+                )
+                spells[-1] = _Spell(last.valid_from, to)
+            else:
+                spells.append(_Spell(span.valid_from, span.valid_to))
+        return spells
 
 
 def _earliest_adoptions(
@@ -330,17 +436,74 @@ def _sighted_and_adopted(
 
 def _adopted_only(
     adoption: dict[str, Any], rosters: _Rosters, report: AdoptionReport
-) -> TenureSpan | None:
+) -> tuple[TenureSpan | None, str | None]:
     """The tenure of an officer only a Journal names (#675): dated from the adoption, ending
-    as a sighted one does. ``None``, refused and named, where no membership holds the day."""
+    as a sighted one does. ``(None, refusal)``, refused and named, where no membership holds
+    the day."""
     journal, day = str(adoption["journal"]), _day(adoption["adopted_on"])
     edges, refusal = rosters.edges(adoption, day, day, outside=REFUSAL_ADOPTION_OUTSIDE_TENURE)
     if edges is None or day is None:
-        report.refuse(adoption, refusal or REFUSAL_ADOPTION_OUTSIDE_TENURE)
-        return None
+        refusal = refusal or REFUSAL_ADOPTION_OUTSIDE_TENURE
+        report.refuse(adoption, refusal)
+        return None, refusal
     report.dated[journal] += 1
     report.journal_only[journal] += 1
-    return _officer_span(adoption, _dated(edges, day))
+    return _officer_span(adoption, _dated(edges, day)), None
+
+
+def _listings_by_tenure(
+    listed: Iterable[dict[str, Any]], ceiling: int | None
+) -> dict[TenureKey, list[dict[str, Any]]]:
+    """Each tenure's listings, in first-seen order; none after the current biennium."""
+    by_key: dict[TenureKey, list[dict[str, Any]]] = defaultdict(list)
+    for row in listed:
+        start = _start_year(str(row["biennium"]))
+        if start is None or ceiling is None or start > ceiling:
+            continue
+        by_key[tenure_key(row)].append(row)
+    return by_key
+
+
+def _listed_tenures(
+    by_key: dict[TenureKey, list[dict[str, Any]]],
+    outcomes: dict[TenureKey, str | None],
+    rosters: _Rosters,
+    report: ListingReport,
+) -> list[TenureSpan]:
+    """Each listed tenure's outcome (#678): confirming one built, refused with one refused,
+    refused beside its holder's tenure under another qualifier, or built alone from the term,
+    clamped."""
+    held = {key[:4] for key, refusal in outcomes.items() if refusal is None}
+    spans: list[TenureSpan] = []
+    for key, rows in by_key.items():
+        if key in outcomes:
+            refusal = outcomes[key]
+            for row in rows:
+                if refusal is None:
+                    report.confirmed[str(row["edition"])] += 1
+                else:
+                    report.refuse(row, refusal)
+            continue
+        if key[:4] in held:
+            for row in rows:
+                report.refuse(row, REFUSAL_QUALIFIER_UNMATCHED)
+            continue
+        edges, refusal = rosters.listing_edges(rows[0])
+        if edges is None:
+            for row in rows:
+                report.refuse(row, refusal or REFUSAL_NOT_A_MEMBER)
+            continue
+        for row in rows:
+            report.listed_only[str(row["edition"])] += 1
+        acting = {_text(r.get("membership_type")) for r in rows} == {MEMBERSHIP_ACTING}
+        spans.append(
+            _officer_span(
+                rows[0],
+                edges,
+                membership_type=MEMBERSHIP_ACTING if acting else MEMBERSHIP_PRINCIPAL,
+            )
+        )
+    return spans
 
 
 def build_officer_spans(
@@ -351,19 +514,27 @@ def build_officer_spans(
     memberships: Iterable[TenureSpan],
     current_biennium: str,
     adopted: Iterable[dict[str, Any]] = (),
+    listed: Iterable[dict[str, Any]] = (),
     report: OfficerReport | None = None,
 ) -> list[TenureSpan]:
     """Every officer span the staged rows evidence, ordered like the other families.
 
     ``memberships`` are the build's own ``committee`` spans, after every overlay (only the
     ``committee`` kind is read). ``adopted`` are the day-one Journals' adoptions, joined to
-    ids (``conformed.adopted.adopt_officers``, #675). ``report`` (a caller that reports
-    passes one) receives the per-biennium counts and every refusal."""
+    ids (``conformed.adopted.adopt_officers``, #675); ``listed`` the directories' listings,
+    joined to ids (``conformed.listed.list_officers``, #678), whose clamp before 1999-00 is
+    the ``party`` spans ``memberships`` holds too. ``report`` (a caller that reports passes
+    one) receives the per-biennium counts and every refusal."""
     report = report if report is not None else OfficerReport()
     by_seat: dict[tuple[str, str], list[TenureSpan]] = defaultdict(list)
+    service: dict[str, list[TenureSpan]] = defaultdict(list)
+    archived: set[str] = set()
     for span in memberships:
         if span.kind == KIND_COMMITTEE:
             by_seat[(span.member_id, span.discriminator)].append(span)
+            archived.update(bienniums_in_range(span.start_biennium, span.end_biennium))
+        elif span.kind == KIND_PARTY:
+            service[span.member_id].append(span)
     rosters = _Rosters(
         members=frozenset((_text(r.get("biennium")), _text(r.get("member_id"))) for r in sponsors),
         committees=frozenset(
@@ -371,10 +542,14 @@ def build_officer_spans(
         ),
         by_seat=by_seat,
         current_biennium=current_biennium,
+        service=dict(service),
+        archived=frozenset(archived),
     )
     ceiling = _start_year(current_biennium)
     adoptions = _earliest_adoptions(adopted, ceiling)
     sighted: set[TenureKey] = set()
+    #: each sighted or adopted tenure → ``None`` where it built, else its refusal (#678)
+    outcomes: dict[TenureKey, str | None] = {}
     spans: list[TenureSpan] = []
     for row in rows:
         biennium = str(row["biennium"])
@@ -398,19 +573,24 @@ def build_officer_spans(
         )
         if edges is None:
             report.refuse(row, refusal or REFUSAL_SIGHTING_OUTSIDE_TENURE)
+            outcomes.setdefault(tenure_key(row), refusal or REFUSAL_SIGHTING_OUTSIDE_TENURE)
             if adoption is not None:
                 # one claim, one outcome: never a second span beside a refusal
                 report.adoption.refuse(adoption, refusal or REFUSAL_SIGHTING_OUTSIDE_TENURE)
             continue
         report.built[biennium] += 1
+        outcomes[tenure_key(row)] = None
         if adoption is None:
             spans.append(_officer_span(row, edges))
         else:
             spans.append(_sighted_and_adopted(row, adoption, edges, report.adoption))
     for key, adoption in adoptions.items():
         if key not in sighted:
-            span = _adopted_only(adoption, rosters, report.adoption)
+            span, refusal = _adopted_only(adoption, rosters, report.adoption)
+            outcomes[key] = refusal
             if span is not None:
                 spans.append(span)
+    listings = _listings_by_tenure(listed, ceiling)
+    spans += _listed_tenures(listings, outcomes, rosters, report.listing)
     spans.sort(key=lambda s: (s.member_id, s.kind, s.discriminator, s.start_biennium))
     return spans

@@ -16,6 +16,11 @@ dependencies = [
     # y-coordinate. Text-only extraction cannot do this. A system `pdftotext` would be invisible
     # to uv.lock, and units run `uv run --frozen --no-sync`.
     "pdfplumber>=0.11.4,<1",
+    # The telephone directories (#678) are scanned for their committee-list pages with pdfium,
+    # which reads a page's text without laying it out: every page of 32 editions in ~7 s,
+    # where pdfplumber lays out the ~200 list pages alone in ~16 s. pdfplumber already
+    # depends on it; declared because it is imported.
+    "pypdfium2>=4.30,<6",
     "python-ulid>=3.0,<4",
     "sqlalchemy>=2.1.6,<3",
     "zeep>=4.3.1,<5",

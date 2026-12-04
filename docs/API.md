@@ -173,7 +173,10 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   `valid_from_latest` / `valid_to_earliest` are the first and last sighting. An officer who
   signs nothing is not seen, and a mid-session successor overlaps the predecessor. From 2025-26
   the day-one Journal that adopted an officer dates the start (`start_basis` `dated`, #675),
-  the same span as the sightings, and names the officers who sign nothing (Rules).
+  the same span as the sightings, and names the officers who sign nothing (Rules). From 1991-92
+  a telephone directory edition that lists an officer adds a span only where nothing above
+  does (#678: every officer before 2003-04, Rules before 2025): the term, `observed`, clamped
+  to the membership (before 1999-00 the holder's service), and nothing sighted.
 
 `valid_to` is a handoff date — a successor may open on the same day — and the filters are
 unchanged: `as_of` still reads the outer bounds, `valid_to` included, so on a handoff day it

@@ -398,3 +398,26 @@ def test_cas_names_a_role_both_sources_print() -> None:
     assert officer_qualifiers([_titled()], adopted=[adopted]) == {
         "committee-vice-chair-role:4024:operating": ("Operating", "Vice Chair, Operating")
     }
+
+
+def test_a_role_only_a_directory_names_shows_the_directory_s_qualifier() -> None:
+    """#678: a qualified role neither CAS nor a Journal names is named as the edition
+    prints it; either of them names a role both print."""
+    listed = _titled(
+        biennium="1995-96",
+        position="Vice Chair, Higher Education",
+        qualifier="Higher Education",
+        qualifier_slug="higher-education",
+    )
+    printed_again = _titled(position="Vice Chair, OPERATING", qualifier="OPERATING")
+    assert officer_qualifiers([_titled()], listed=[listed, printed_again]) == {
+        "committee-vice-chair-role:4024:higher-education": (
+            "Higher Education",
+            "Vice Chair, Higher Education",
+        ),
+        "committee-vice-chair-role:4024:operating": ("Operating", "Vice Chair, Operating"),
+    }
+    adopted = _titled(position="Vice Chair, Op.", qualifier="Op")
+    assert officer_qualifiers([], adopted=[adopted], listed=[printed_again]) == {
+        "committee-vice-chair-role:4024:operating": ("Op", "Vice Chair, Op.")
+    }

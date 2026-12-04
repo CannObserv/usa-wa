@@ -8,6 +8,7 @@ registry; only the organization it belongs to is registry-joined.
 
 from clearinghouse_core.registry import KIND_ORG, KIND_ROLE
 from usa_wa_pipeline.conformed.adopted import adopt_officers
+from usa_wa_pipeline.conformed.listed import list_officers
 from usa_wa_pipeline.conformed.roles import ROLE_SCHEMA, officer_qualifiers, role_rows
 from usa_wa_pipeline.conformed.spans import entity_index
 from usa_wa_pipeline.frames import typed_relation
@@ -16,6 +17,8 @@ from usa_wa_pipeline.registry_read import crosswalk_frame
 
 def model(dbt, session):
     dbt.config(materialized="table")
+    sponsors = dbt.ref("stg_wsl_sponsors").df().to_dict("records")
+    committees = dbt.ref("stg_wsl_committees").df().to_dict("records")
     # Two crosswalks: the role's own ULID (#313) and the org it sits in. The
     # role one is keyed on `role_key`, which the seed carried across from
     # `canonical.roles` so PM's 312 anchors stay valid.
@@ -24,13 +27,19 @@ def model(dbt, session):
         entity_index(crosswalk_frame(KIND_ORG)),
         entity_index(crosswalk_frame(KIND_ROLE)),
         # #650: a qualified officer role shows the qualifier as WSL prints it; #675: one
-        # only a day-one Journal names, as the Journal prints it
+        # only a day-one Journal names, as the Journal prints it; #678: one only a directory
+        # names, as the edition prints it
         qualifiers=officer_qualifiers(
             dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
             adopted=adopt_officers(
                 dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
-                sponsors=dbt.ref("stg_wsl_sponsors").df().to_dict("records"),
-                committees=dbt.ref("stg_wsl_committees").df().to_dict("records"),
+                sponsors=sponsors,
+                committees=committees,
+            ),
+            listed=list_officers(
+                dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
+                sponsors=sponsors,
+                committees=committees,
             ),
         ),
     )

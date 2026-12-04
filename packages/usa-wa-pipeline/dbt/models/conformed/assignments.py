@@ -43,6 +43,8 @@ def model(dbt, session):
             committees=dbt.ref("stg_wsl_committees").df().to_dict("records"),
             # #675: the day-one Journals' adoptions, folded with the sightings of one tenure
             journal_officers=dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
+            # #678: the directories' listings, confirming a tenure or standing alone
+            directory_officers=dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
             events=operator_events(),
         ),
         # USA_WA_BIENNIUM pins a scoped rebuild; shared with both probes

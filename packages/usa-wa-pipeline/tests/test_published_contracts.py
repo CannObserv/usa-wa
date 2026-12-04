@@ -35,6 +35,7 @@ from clearinghouse_domain_legislative.span_kinds import (
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
 from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
 from usa_wa_pipeline.publish import PUBLISHED_DATASETS
+from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 
 
@@ -229,21 +230,29 @@ def test_the_release_versions() -> None:
     on semantics alone: observed edges are statutory term days. The member-elects (#600)
     are minors too: new kinds, role types and seat-elect periods, no field moved. So are
     the committee officers (#650): four kinds, four role types, their uncapped periods. The
-    day-one Journals (#675) date an officer's start: assignments alone moves, on semantics."""
+    day-one Journals (#675) date an officer's start: assignments alone moves, on semantics.
+    So do the directories (#678): officers listed 1991-92 on, and an officer role's period
+    opening on its earliest tenure moves earlier with them (role_periods), no field moved."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.1.0",
-        "1.12.0",
-        "1.3.0",
+        "1.13.0",
+        "1.4.0",
     )
     assert versions["roles"] == "1.5.0"
     assert versions["stg_wsl_committee_officers"] == "1.0.0"
     assert versions["stg_journal_committee_officers"] == "1.0.0"
+    assert versions["stg_directory_committee_officers"] == "1.0.0"
 
 
 def test_the_journal_staging_release_is_the_models_columns() -> None:
     """#675: the published field list is the staging schema, in its order."""
     assert _dataset("stg_journal_committee_officers").columns == tuple(JOURNAL_OFFICER_SCHEMA)
+
+
+def test_the_directory_staging_release_is_the_models_columns() -> None:
+    """#678: the published field list is the staging schema, in its order."""
+    assert _dataset("stg_directory_committee_officers").columns == tuple(DIRECTORY_OFFICER_SCHEMA)
 
 
 def test_a_dated_officer_start_is_described() -> None:

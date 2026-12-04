@@ -275,10 +275,12 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "What the tenure tracks: party, chamber-senate, committee or chamber-house; or, from "
         "the 2026 general (#600), chamber-senate-elect / chamber-house-elect: a member-elect, "
         "elected and not yet seated, from general election day to the day before the term; "
-        "or, from 2003-04 (#650), committee-chair / committee-vice-chair / "
+        "or, from 1991-92 (#650, #678), committee-chair / committee-vice-chair / "
         "committee-ranking-member / committee-assistant-ranking-member: a committee title "
-        "seen signed on a committee report, one span per biennium, within the holder's "
-        "membership of that committee."
+        "seen signed on a committee report (2003-04 on), adopted in a day-one Journal (2025 "
+        "on) or listed in a telephone directory edition, one span per biennium, within the "
+        "holder's membership of that committee (before 1999-00, which archives none, the "
+        "holder's service)."
     ),
     "span_discriminator": FieldDoc("What the span is scoped to: an LD, a position, a committee."),
     "span_start_biennium": FieldDoc(
@@ -581,6 +583,40 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
             ),
         ),
         min_rows=131,  # ~95% of the first build's 138 (2026-12-03), the #472 rule
+    ),
+    PublishedDataset(
+        "stg_directory_committee_officers",
+        "staging",
+        (
+            ContractRelease(
+                "1.0.0",
+                (
+                    "edition",
+                    "chamber",
+                    "printed_year",
+                    "biennium",
+                    "committee_name",
+                    "committee_size",
+                    "printed_name",
+                    "surname",
+                    "initials",
+                    "position",
+                    "officer_kind",
+                    "qualifier",
+                    "qualifier_slug",
+                    "refusal",
+                    "membership_type",
+                    "unplaced_line",
+                    "source",
+                    "resource_id",
+                ),
+                "#678: first release — one row per committee officer a telephone directory "
+                "edition prints (the editions labelled 1991 on): names as printed, the printed "
+                "year and its biennium, never a day; a row that names no officer stages with "
+                "refusal set",
+            ),
+        ),
+        min_rows=4027,  # ~95% of the first build's 4,239 (2026-12-04), the #472 rule
     ),
     PublishedDataset(
         "stg_wsl_meetings",
@@ -1044,6 +1080,34 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "narrowing its end. An officer only the Journal names (Rules, which reports "
                 "no bills) appears. No field moved, so contract_hash holds",
             ),
+            ContractRelease(
+                "1.13.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#678: a committee officer a telephone directory edition lists, from 1991-92: "
+                "where no CAS signature or Journal witnesses the tenure (every officer before "
+                "2003-04; Rules before 2025), one row per role, holder and biennium, observed "
+                "at the term's edges, derived where the membership (before 1999-00, the "
+                "holder's service) starts or ends inside it, nothing sighted. A listing moves "
+                "no row it confirms. No field moved, so contract_hash holds",
+            ),
         ),
         min_rows=7950,
         fields=ASSIGNMENT_FIELDS,
@@ -1081,6 +1145,14 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "#650: committee officer roles hold no stated limit (max_holders null, basis "
                 "kind), like a committee's members: their observed spans overlap across a "
                 "mid-session change. No field moved",
+            ),
+            ContractRelease(
+                "1.4.0",
+                ("role_key", "valid_from", "valid_to", "max_holders", "max_holders_basis"),
+                "#678: an officer role's period opens on its earliest tenure, now as early as "
+                "1991-92 where a directory lists one: an existing role's period can open "
+                "earlier, re-keying it, and a role only a directory names gains one. No field "
+                "moved",
             ),
         ),
         min_rows=300,

@@ -251,6 +251,7 @@ def officer_qualifiers(
     officers: Iterable[Mapping[str, Any]],
     *,
     adopted: Iterable[Mapping[str, Any]] = (),
+    listed: Iterable[Mapping[str, Any]] = (),
 ) -> dict[str, tuple[str, str | None]]:
     """Each qualified officer role's key → ``(qualifier, title)`` as WSL prints them (#650).
 
@@ -266,8 +267,13 @@ def officer_qualifiers(
 
     ``adopted`` (the day-one Journals' adoptions, joined to ids, #675) names only a role no
     CAS row does: a Journal abbreviates (``Asst.``), and a role's published name must not
-    turn on which source printed it last."""
-    return {**_printed_qualifiers(adopted), **_printed_qualifiers(officers)}
+    turn on which source printed it last. ``listed`` (the directories' listings, joined to
+    ids, #678) names only a role neither CAS nor a Journal does, by the same rule."""
+    return {
+        **_printed_qualifiers(listed),
+        **_printed_qualifiers(adopted),
+        **_printed_qualifiers(officers),
+    }
 
 
 def _printed_qualifiers(

@@ -1,6 +1,6 @@
 """A built-looking pipeline duckdb for the jobs that rebuild spans from staging.
 
-The registrar (#655) and ``registry_coverage`` both read the nine staging tables the
+The registrar (#655) and ``registry_coverage`` both read the ten staging tables the
 ``assignments`` model refs and rebuild both span families from them, so a fixture
 must hold them in their real staged shape: a bare ``member_id`` column no longer
 stands in for ``stg_wsl_sponsors``.
@@ -14,6 +14,7 @@ from typing import Any
 import duckdb
 import pandas as pd
 
+from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.roster import ROSTER_SCHEMA
 from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
@@ -98,7 +99,7 @@ def write_staging_db(
     sos: Iterable[Mapping[str, Any]] = (),
     committees: Iterable[Mapping[str, Any]] = (),
 ) -> str:
-    """Write the nine staging tables the span build reads into ``db_path``."""
+    """Write the ten staging tables the span build reads into ``db_path``."""
     con = duckdb.connect(db_path)
     try:
         for table, schema, rows in (
@@ -111,6 +112,7 @@ def write_staging_db(
             ("stg_wsl_committee_officers", COMMITTEE_OFFICER_SCHEMA, ()),
             ("stg_wsl_committees", COMMITTEE_SCHEMA, committees),
             ("stg_journal_committee_officers", JOURNAL_OFFICER_SCHEMA, ()),
+            ("stg_directory_committee_officers", DIRECTORY_OFFICER_SCHEMA, ()),
         ):
             _create(con, table, schema, rows)
     finally:

@@ -181,7 +181,28 @@ key the span is published under (biennium, committee, member, kind, qualifier), 
 
 An adoption never moves evidence: one a sighting precedes dates nothing (`kept_observed`);
 one outside the tenure is refused (`adoption_outside_tenure`) and the sighted span builds as
-before; one whose CAS row is refused is refused with it. `registry_coverage` reports all of
+before; one whose CAS row is refused is refused with it.
+
+**A directory listing confirms, or stands alone** (#678, `conformed/listed.py`).
+`stg_directory_committee_officers` stages what each telephone directory edition prints, 1992
+→ 2025-26: a holder in the edition's biennium, never a day. `list_officers` joins it exactly as
+the Journals join (`conformed/printed_names.py`, shared), with its own curated tables:
+`DIRECTORY_COMMITTEES` (a committee the edition names other than WSL's roster that biennium,
+each from 1999-00 checked against that committee's membership) and `DIRECTORY_NAME_ALIASES`
+(an OCR misreading, `Hom` for Horn, or a rename; every Journal rename too). The presiding
+officer is refused before anything else, however the name reads. A listing meets the CAS row
+and the adoption on the same key:
+
+| Evidence | Span |
+|---|---|
+| a sighted or adopted tenure | unchanged; the listing is `confirmed` and the edition cited |
+| listed only (every officer before 2003-04; Rules before 2025) | one; the term, `observed`, clamped to the one membership on the committee (`derived`); several and no day: `memberships_ambiguous` |
+| listed only, before 1999-00 (WSL archives no membership) | one; the term clamped to the member's service, the party spans joined unbroken: none is `not_serving` |
+| two editions, one holder / two holders | one span / two, overlapping |
+| listed beside its holder's sighted or adopted tenure, under another qualifier (a respelled title: `Vice Chair, Budget` for CAS's operating budget) | none: `qualifier_unmatched`; the tenure stands |
+
+A listing whose CAS row or adoption is refused is refused with it. `registry_coverage` reports
+it under `committee_officers.listed`, per edition — counted, never gated. `registry_coverage` reports all of
 it under `committee_officers.adopted`, per Journal, with `not_latest` — counted,
 never gated. The join runs inside `build_families`, from staging, so the registrar and the
 coverage probe rebuild the same spans. A qualified role only a Journal names takes the
@@ -349,7 +370,7 @@ by the wires that date its published interval: the first sighting's always, the 
 once the span has closed, so an open span's citations hold still through a session instead of
 re-minting this dataset each night a report is signed, plus the Journal that adopted them where
 it dated the published start (#675: `start_basis` `dated` on the adoption's own day; an adoption
-that dated nothing is never cited); a
+that dated nothing is never cited), and every directory edition that lists the tenure (#678); a
 role by the union of its assignments' citations, since `role_for_span` is a pure
 function of the seat and there is no staging row to cite.
 

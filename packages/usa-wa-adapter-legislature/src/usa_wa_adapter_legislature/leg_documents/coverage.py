@@ -90,12 +90,25 @@ _PRESENCE = (
     "officer keywords. #650's parse turns this into counts, and only then is it verified."
 )
 
+#: The day #678 parsed the 1992 → 2025-26 editions.
+_DIRECTORIES_PARSED = date(2026, 12, 4)
+_PARSED = (
+    "Parsed by #678 (directory_officers): 32 editions, 1992 to 2025-26, each standing "
+    "committee block read to its printed size, 4,239 rows staged, 97 refused and named "
+    "(a block whose names miss its size, an OCR-garbled name, a line in no block)."
+)
+
 #: The years #643 found no directory edition for.
 MISSING_EDITIONS = ("1931", "1945", "1953", "1991", "1994", "2024")
 
 
 def _directory(
-    dimension: str, start: str, end: str | None, status: CoverageStatus, notes: str
+    dimension: str,
+    start: str,
+    end: str | None,
+    status: CoverageStatus,
+    notes: str,
+    audited: date = _AUDITED,
 ) -> CoverageClaim:
     return CoverageClaim(
         source_slug=DIRECTORY_SOURCE_SLUG,
@@ -103,7 +116,7 @@ def _directory(
         range_start=start,
         range_end=end,
         status=status,
-        audited_at=_AUDITED,
+        audited_at=audited,
         notes=notes,
     )
 
@@ -131,18 +144,36 @@ DIRECTORY_COVERAGE: tuple[CoverageClaim, ...] = (
     _directory(
         COMMITTEE_CHAIR,
         "1929",
-        _LATEST,
+        "1990",
         CoverageStatus.assumed,
         f"{_PRESENCE} No committee section in 1967-69 or the 1975 regular edition; the "
         "1979-80 House section not found [unverified]. Gaps where no edition exists are "
-        "the directory_edition absent claims.",
+        "the directory_edition absent claims. #681 parses these editions.",
+    ),
+    _directory(
+        COMMITTEE_CHAIR,
+        "1992",
+        _LATEST,
+        CoverageStatus.verified,
+        f"{_PARSED} 1,158 chairs. The Senate Rules chair is the Lt. Governor, no member "
+        "(refused presiding_officer).",
+        _DIRECTORIES_PARSED,
     ),
     _directory(
         COMMITTEE_VICE_CHAIR,
         "1935",
-        _LATEST,
+        "1990",
         CoverageStatus.assumed,
-        f"{_PRESENCE} 'Vice Chairman' from 1935; 'Vice Chairwoman' in 1977.",
+        f"{_PRESENCE} 'Vice Chairman' from 1935; 'Vice Chairwoman' in 1977. #681 parses "
+        "these editions.",
+    ),
+    _directory(
+        COMMITTEE_VICE_CHAIR,
+        "1992",
+        _LATEST,
+        CoverageStatus.verified,
+        f"{_PARSED} 1,316 vice chairs.",
+        _DIRECTORIES_PARSED,
     ),
     _directory(
         COMMITTEE_RANKING_MEMBER,
@@ -161,10 +192,21 @@ DIRECTORY_COVERAGE: tuple[CoverageClaim, ...] = (
     _directory(
         COMMITTEE_RANKING_MEMBER,
         "1981",
-        _LATEST,
+        "1990",
         CoverageStatus.assumed,
         f"{_PRESENCE} By star legend from 1981, per edition and per chamber; the OCR'd "
-        "legends before ~2005 can't be read reliably, so the mapping is curated per edition.",
+        "legends before ~2005 can't be read reliably, so the mapping is curated per edition. "
+        "#681 parses these editions.",
+    ),
+    _directory(
+        COMMITTEE_RANKING_MEMBER,
+        "1992",
+        _LATEST,
+        CoverageStatus.verified,
+        f"{_PARSED} 1,039 ranking members and 629 assistants, by the star legend curated "
+        "per edition and chamber (LEGENDS) and the OCR's readings of the stars (OCR_STARS); "
+        "the 1999-2001 House, tied, stars no one.",
+        _DIRECTORIES_PARSED,
     ),
 )
 
