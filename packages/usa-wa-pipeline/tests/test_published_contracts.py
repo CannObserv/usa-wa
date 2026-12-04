@@ -35,6 +35,7 @@ from clearinghouse_domain_legislative.span_kinds import (
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
 from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
 from usa_wa_pipeline.publish import PUBLISHED_DATASETS
+from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 
 
@@ -239,11 +240,17 @@ def test_the_release_versions() -> None:
     assert versions["roles"] == "1.5.0"
     assert versions["stg_wsl_committee_officers"] == "1.0.0"
     assert versions["stg_journal_committee_officers"] == "1.0.0"
+    assert versions["stg_directory_committee_officers"] == "1.0.0"
 
 
 def test_the_journal_staging_release_is_the_models_columns() -> None:
     """#675: the published field list is the staging schema, in its order."""
     assert _dataset("stg_journal_committee_officers").columns == tuple(JOURNAL_OFFICER_SCHEMA)
+
+
+def test_the_directory_staging_release_is_the_models_columns() -> None:
+    """#678: the published field list is the staging schema, in its order."""
+    assert _dataset("stg_directory_committee_officers").columns == tuple(DIRECTORY_OFFICER_SCHEMA)
 
 
 def test_a_dated_officer_start_is_described() -> None:

@@ -583,6 +583,40 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         min_rows=131,  # ~95% of the first build's 138 (2026-12-03), the #472 rule
     ),
     PublishedDataset(
+        "stg_directory_committee_officers",
+        "staging",
+        (
+            ContractRelease(
+                "1.0.0",
+                (
+                    "edition",
+                    "chamber",
+                    "printed_year",
+                    "biennium",
+                    "committee_name",
+                    "committee_size",
+                    "printed_name",
+                    "surname",
+                    "initials",
+                    "position",
+                    "officer_kind",
+                    "qualifier",
+                    "qualifier_slug",
+                    "refusal",
+                    "membership_type",
+                    "unplaced_line",
+                    "source",
+                    "resource_id",
+                ),
+                "#678: first release — one row per committee officer a telephone directory "
+                "edition prints (the editions labelled 1991 on): names as printed, the printed "
+                "year and its biennium, never a day; a row that names no officer stages with "
+                "refusal set",
+            ),
+        ),
+        min_rows=4020,  # ~95% of the first build's 4,235 (2026-12-04), the #472 rule
+    ),
+    PublishedDataset(
         "stg_wsl_meetings",
         "staging",
         (
