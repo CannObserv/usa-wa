@@ -142,12 +142,13 @@ successors keep their seats with no projector or overlay change:
 - The predecessor's own `departed` event ends their tenure, dated, before the
   seating.
 
-**Acceptance** is `tests/test_published_house_coverage.py`, in the integration tier. It
+**Acceptance** is `packages/usa-wa-pipeline/tests/test_published_house_coverage.py`, in the
+integration tier. It
 rebuilds the catalog's latest `assignments` from its store, with the fixture archive
 ballots staged. It requires:
 
 - every published House day still held by the same member and seat
-  (`house_coverage.lost_house_days`, by days, not `span_key`s);
+  (`usa_wa_pipeline.house_coverage.lost_house_days`, by days, not `span_key`s);
 - the five pinned;
 - the unpositioned member-bienniums through 2007-08 equal to the pinned 30, so each
   move is named.
