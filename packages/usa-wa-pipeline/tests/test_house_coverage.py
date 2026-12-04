@@ -157,3 +157,11 @@ def test_only_a_house_tenure_positions_a_member() -> None:
     sponsors = [_sponsor("1", "2001-02")]
     rows = [_row("1", date(2001, 1, 8), None, span_kind="party", role_key="party:d")]
     assert ("1", "2001-02") in unpositioned_member_bienniums(rows, sponsors, through="2007-08")
+
+
+def test_an_earlier_tenure_in_the_same_seat_holds_none_of_a_later_ones_days() -> None:
+    """A return to the seat: the first tenure ends before the published one opens."""
+    published = [_row("1", date(2009, 1, 12), date(2011, 1, 9))]
+    rebuilt = [_row("1", date(2003, 1, 13), date(2005, 1, 9))]
+    [(_, first)] = lost_house_days(published, rebuilt)
+    assert first == date(2009, 1, 12)
