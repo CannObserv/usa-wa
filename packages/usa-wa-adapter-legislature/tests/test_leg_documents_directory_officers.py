@@ -710,3 +710,17 @@ def test_a_page_footer_is_no_heads_name(footer):
 def test_a_line_with_no_letter_is_furniture_never_an_unplaced_line():
     edition = _list("Trade (1) — Kastama, Chair.", "2222", "Finance (1) — Frockt, Chair.")
     assert edition.lists[0].unplaced == ()
+
+
+@pytest.mark.parametrize(
+    ("printed", "surname", "initials"),
+    [
+        ("R Fisher", "Fisher", "R"),  # 1993 House: the initial's period lost
+        ("Sheldon T.", "Sheldon", "T"),  # 2001 Senate: the initial after, no comma
+        ("Zellinsky Sr.", "Zellinsky", None),  # 1997 House: the suffix, no comma
+    ],
+)
+def test_an_initial_or_suffix_printed_without_its_comma_is_still_read(printed, surname, initials):
+    edition = _list(f"Education (2) - {printed}, Chair; Swecker.")
+    entry = edition.lists[0].committees[0].entries[0]
+    assert (entry.printed, entry.surname, entry.initials) == (printed, surname, initials)

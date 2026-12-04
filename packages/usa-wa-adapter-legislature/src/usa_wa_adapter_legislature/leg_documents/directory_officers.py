@@ -255,6 +255,11 @@ _PARTY_TAG = re.compile(r"^[A-Z]{1,3}$")
 _SURNAME = re.compile(r"^[^\W\d_](?:[^\W\d_]|[ .'’-])*$")
 _INITIALS = re.compile(r"^(?:[A-Z]\.?){1,2}$")
 _LEADING_INITIAL = re.compile(r"^(?P<initial>[A-Za-z])\.\s*(?P<rest>\S.*)$")
+#: An initial whose period the OCR lost (``R Fisher``, 1993 House): one capital, a space,
+#: and a capitalised word.
+_BARE_INITIAL = re.compile(r"^(?P<initial>[A-Z])\s+(?P<rest>[A-Z]\S*)$")
+#: An initial printed after the surname with no comma (``Sheldon T.``, 2001 Senate).
+_TRAILING_INITIAL = re.compile(r"^(?P<rest>\S.*?)\s+(?P<initial>[A-Z])\.?$")
 _SUFFIXES = frozenset({"sr", "jr", "ii", "iii"})
 #: A title fused to its qualifier with no comma (``Vice ChairHigher Education``, 2005;
 #: ``Ranking Minority Member Capital``, 2012), or followed by one in parentheses
@@ -431,9 +436,15 @@ def _entry(raw: _Raw, legend: Mapping[int, str]) -> ListedEntry:
     name, rest = raw.tokens[0].replace("\u2013", "-"), raw.tokens[1:]  # 2009 ``Kohl–Welles``
     printed = ", ".join([name, *rest])
     initials: str | None = None
-    leading = _LEADING_INITIAL.match(name)
+    words = name.split()
+    if len(words) > 1 and _is_suffix(words[-1]):
+        name = " ".join(words[:-1])  # ``Zellinsky Sr.``: the suffix, its comma lost
+    leading = _LEADING_INITIAL.match(name) or _BARE_INITIAL.match(name)
+    trailing = _TRAILING_INITIAL.match(name)
     if leading is not None:
         initials, name = leading["initial"].upper(), leading["rest"]
+    elif trailing is not None:
+        initials, name = trailing["initial"], trailing["rest"]
     if rest and _is_initials(rest[0]):
         initials = re.sub(r"[^A-Za-z]", "", rest[0]).upper()
     inline = ", ".join(_without_party_tag(t) for t in raw.title) or None
