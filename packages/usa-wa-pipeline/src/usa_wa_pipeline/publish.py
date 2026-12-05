@@ -426,8 +426,11 @@ ROLE_PERIOD_FIELDS: dict[str, FieldDoc] = {
 #: The FLOORS (``min_rows``, #472) were set at about 95% of each dataset's
 #: published count on 2026-10-06, rounded down: the absolute backstop for drift
 #: too slow for :data:`SHRINK_WINDOW` to see. They are deliberately not raised as
-#: a dataset grows; the window covers the recent past. `stg_sos_filings` floors at
-#: 0 because it is empty in production — an accepted outage (#333).
+#: a dataset grows; the window covers the recent past.
+#:
+#: Delisted, the #314 way, and pinned absent by the publisher tests: `pm_anchors`
+#: (#314) and `stg_sos_filings` (#333), whose WhoFiled source serves 2008–2018
+#: only, and which never held a row. Their version dirs stay on disk.
 PUBLISHED_DATASETS: list[PublishedDataset] = [
     PublishedDataset(
         "stg_wsl_committees",
@@ -730,40 +733,6 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         # #611: the 2026-11-27 nightly archived sos-election:20261103, and the raw
         # store keeps every fetch, so the row count only grows from here.
         min_rows=1,
-    ),
-    PublishedDataset(
-        "stg_sos_filings",
-        "staging",
-        (
-            ContractRelease(
-                "1.4.0",
-                (
-                    "election_date",
-                    "ballot_name",
-                    "party_name",
-                    "race_name",
-                    "race_jurisdiction_name",
-                    "source",
-                    "resource_id",
-                ),
-                "frozen in place at the #385 cutover: the version it was already publishing",
-            ),
-            ContractRelease(
-                "2.0.0",
-                (
-                    "election_date",
-                    "ballot_name",
-                    "party_name",
-                    "race_name",
-                    "race_jurisdiction_name",
-                    "source",
-                    "resource_id",
-                ),
-                "#361: every field integer → string. The model was empty, and an empty "
-                "model's columns inferred INTEGER; a type change is major",
-            ),
-        ),
-        min_rows=0,
     ),
     PublishedDataset(
         "stg_raw_fetches",

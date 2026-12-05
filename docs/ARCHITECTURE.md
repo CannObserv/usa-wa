@@ -152,8 +152,8 @@ tree above to a new coinage, and drop the noun the module path already carries.
 Each source owns an independent provenance chain, so it can be harvested, re-audited, integrity-
 swept, and reasoned about in isolation:
 
-- **Its own `Source` slug** — one per feed (`usa_wa_sos` filings vs `usa_wa_sos_results`
-  results), never shared, and so its own slice of the raw store. An object traces unambiguously
+- **Its own `Source` slug** — one per feed (`usa_wa_sos` filings, retired in #333, vs
+  `usa_wa_sos_results` results), never shared, and so its own slice of the raw store. An object traces unambiguously
   to one feed. Declared **once**, in the package's `coverage.py`, and imported by the raw harvest,
   the staging model and every registry-key reader: the slug is also the key namespace
   (`usa_wa_legislature:<member_id>`), so a retyped copy that misses a rename matches nothing,
@@ -161,7 +161,7 @@ swept, and reasoned about in isolation:
   A registry namespace that is *not* the slug (PDC's `wa_pdc`) is declared beside the slug in
   `coverage.py` and guarded the same way.
 - **Its own archive key** — the resource-id scheme in a pure `resources.py`
-  (`sos-whofiled:<YYYYMMDD>` vs `sos-legresults:<YYYYMMDD>`), imported by both the raw harvest and
+  (`sos-whofiled:<YYYYMM>` until #333, vs `sos-legresults:<YYYYMMDD>`), imported by both the raw harvest and
   the staging model. Keys never collide across sources, and a rename breaks the import rather than
   silently emptying a staging model.
 - **Its own transport + parser + normalize** — the wire contract lives with the source that
@@ -178,7 +178,9 @@ swept, and reasoned about in isolation:
   a byte-identical re-fetch still counts as fetched (`unchanged`), so a quiet day is not an alarm,
   and a TTL-masked outage still is. A *known* outage is accepted in code, with a reason and an
   issue, and the acceptance degrades the run the night the source recovers
-  (`usa_wa_adapter_sos.raw_harvest.ACCEPTED_OUTAGES`, #333). A *window* known in advance — the
+  (`usa_wa_adapter_sos.raw_harvest.ACCEPTED_OUTAGES`, #333). Check the source's coverage claims
+  before accepting one: #333's "outage" was a harvest asking only for years inside its source's
+  declared `absent` span, which no recovery could ever clear. A *window* known in advance — the
   biennium rollover before WSL publishes — is accepted the same way, pinned to one biennium and
   conditioned on its sponsors still being empty (`ACCEPTED_ROSTER_FAULTS`,
   `build_warnings.ACCEPTED_WARNINGS`, #452).
@@ -201,16 +203,17 @@ corpus rather than publishing no House seats.
 
 ## Worked example — WA SOS House Position
 
-The House Position seat (`chamber-house`, `Position 1/2`) is an **application** with two SOS
-**sources** behind it:
+The House Position seat (`chamber-house`, `Position 1/2`) is an **application** that had two SOS
+**sources** behind it. One is now retired (#333), and the example keeps it, because its exit is
+part of the lesson:
 
-| | `filings/` (source `usa_wa_sos`) | `results/` (source `usa_wa_sos_results`) |
+| | `filings/` (source `usa_wa_sos`), **retired** | `results/` (source `usa_wa_sos_results`) |
 |---|---|---|
 | feed | votewa `ExportToExcel` candidate filings | `results.vote.wa.gov` legislative election results (2026+: the `results.votewa.gov` workbook, #575) |
 | coverage | 2008–2018 (retired to Power BI for 2020+) | 2008–present (incl. current cycle) |
 | unique value | candidacy metadata (filing date, withdrawal, contact — #99) | ballot Position **+** vote counts, current-cycle |
-| archive key | `sos-whofiled:<YYYYMMDD>` | `sos-legresults:<YYYYMMDD>` |
-| today | staged and published (`stg_sos_filings`); feeds no span; an accepted outage (#333) | feeds the seat |
+| archive key | `sos-whofiled:<YYYYMM>` | `sos-legresults:<YYYYMMDD>` |
+| today | retired (#333): the raw harvest asked only for 2020-on years and never landed a wire; `stg_sos_filings` delisted; the `Source` row and its coverage claims kept | feeds the seat |
 
 Traced end to end, through the results source:
 
@@ -236,9 +239,12 @@ Traced end to end, through the results source:
    binds any new identity, `publish` writes `assignments`, `roles` and `citations`, and the
    serving load hands them to the API.
 
-Which SOS archive supplies the position is the binder's concern, not the House logic's — filings
-retain their standalone value, results serve the live seat, and a future feed joins the same way.
-This is *yes-and*, never *either-or*: each source is kept for what only it covers.
+Which SOS archive supplies the position is the binder's concern, not the House logic's — results
+serve the live seat, and a future feed joins the same way. This is *yes-and*, never *either-or*:
+each source is kept for what only it covers. Filings were kept on that rule until #333 found that
+nothing read what only they covered, and that the harvest could not land it
+([research](research/2026-12-05-sos-filings-retirement.md)). Retiring them touched no House logic,
+no conformed model and no other dataset: the same seam, used in reverse.
 
 ## Audit before you build
 

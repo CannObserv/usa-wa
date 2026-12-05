@@ -37,7 +37,7 @@ Read-only literally: since #313 the deployment registers no mutating route at al
 
 ```bash
 curl -s localhost:8001/api/v1/health/jobs | jq            # last run per job slug (#178)
-curl -s localhost:8001/api/v1/sources/wa_sos_filings/coverage | jq   # declared vs verified (#180)
+curl -s localhost:8001/api/v1/sources/usa_wa_sos/coverage | jq       # declared vs verified, gaps too (#180)
 curl -s 'localhost:8001/api/v1/assignments?span_kind=chamber-house&as_of=2019-06-01' | jq
 curl -s localhost:8001/openapi.json | jq '.paths | keys'
 ```

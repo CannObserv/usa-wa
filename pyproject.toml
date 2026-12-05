@@ -278,7 +278,6 @@ forbidden_modules = [
     "usa_wa_adapter_legislature.leg_documents.transport",
     "usa_wa_adapter_legislature.roster_pdf.transport",
     "usa_wa_adapter_pdc.transport",
-    "usa_wa_adapter_sos.filings.transport",
     "usa_wa_adapter_sos.results.transport",
 ]
 
@@ -302,7 +301,6 @@ forbidden_modules = [
     "usa_wa_adapter_legislature.leg_documents.transport",
     "usa_wa_adapter_legislature.roster_pdf.transport",
     "usa_wa_adapter_pdc.transport",
-    "usa_wa_adapter_sos.filings.transport",
     "usa_wa_adapter_sos.results.transport",
 ]
 # NO EXCEPTIONS (#201). #189 granted two — the daily drivers each ran a source's Phase-A

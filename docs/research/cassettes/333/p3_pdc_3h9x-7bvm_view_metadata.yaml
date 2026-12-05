@@ -1,0 +1,2165 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - data.wa.gov
+      user-agent:
+      - research-probe/1.0
+    method: GET
+    uri: https://data.wa.gov/api/views/3h9x-7bvm.json
+  response:
+    body:
+      string: "{\n  \"id\" : \"3h9x-7bvm\",\n  \"name\" : \"Campaign Finance Summary\",\n
+        \ \"assetType\" : \"dataset\",\n  \"attribution\" : \"Public Disclosure Commission\",\n
+        \ \"attributionLink\" : \"http://www.pdc.wa.gov\",\n  \"averageRating\" :
+        0,\n  \"category\" : \"Politics\",\n  \"createdAt\" : 1498170767,\n  \"description\"
+        : \"This data set contains a summary of information about candidate campaigns
+        and political committees by election year. For candidate campaigns and single-year/election
+        committees, a single record is provided that covers all activity of the campaign
+        for the given election year. Information for continuing political committees
+        is summarized by calendar/reporting year. The data set covers that prior 16
+        years plus the current election year. The data are compiled from the campaign
+        reports deposit (C3), campaign summary reports (C4), campaign registrations
+        (C1/C1pc) and candidate declarations and elections data provided to the PDC
+        by the Washington Secretary of State. Records are updated in near real-time,
+        typically less than 2 minutes from the time the campaign submits new data.\\n\\nThis
+        dataset is a best-effort by the PDC to provide a complete set of records as
+        described herewith. The PDC provides access to the original reports for the
+        purpose of record verification.\\n\\nDescriptions attached to this dataset
+        do not constitute legal definitions; please consult RCW 42.17A and WAC Title
+        390 for legal definitions and additional information regarding political finance
+        disclosure requirements.\\n\\nCONDITION OF RELEASE: This publication and or
+        referenced documents constitutes a list of individuals prepared by the Washington
+        State Public Disclosure Commission and may not be used for commercial purposes.
+        This list is provided on the condition and with the understanding that the
+        persons receiving it agree to this statutorily imposed limitation on its use.
+        See RCW 42.56.070(9) and AGO 1975 No. 15.\",\n  \"diciBackend\" : false,\n
+        \ \"displayType\" : \"table\",\n  \"downloadCount\" : 16151,\n  \"hideFromCatalog\"
+        : false,\n  \"hideFromDataJson\" : false,\n  \"iconUrl\" : \"fileId:05aa48c5-2083-4503-a20f-867cd53c437e\",\n
+        \ \"licenseId\" : \"PUBLIC_DOMAIN\",\n  \"locked\" : false,\n  \"newBackend\"
+        : true,\n  \"numberOfComments\" : 0,\n  \"oid\" : 42623326,\n  \"provenance\"
+        : \"official\",\n  \"publicationAppendEnabled\" : false,\n  \"publicationDate\"
+        : 1790881836,\n  \"publicationGroup\" : 14281283,\n  \"publicationStage\"
+        : \"published\",\n  \"resourceName\" : \"candidate_campaign_finance_summary\",\n
+        \ \"rowIdentifierColumnId\" : 647763552,\n  \"rowsUpdatedAt\" : 1796446620,\n
+        \ \"rowsUpdatedBy\" : \"u89u-rx5w\",\n  \"tableId\" : 20645960,\n  \"totalTimesRated\"
+        : 0,\n  \"viewCount\" : 17073,\n  \"viewLastModified\" : 1790881836,\n  \"viewType\"
+        : \"tabular\",\n  \"approvals\" : [ {\n    \"reviewedAt\" : 1559761675,\n
+        \   \"reviewedAutomatically\" : true,\n    \"state\" : \"approved\",\n    \"submissionId\"
+        : 7771478,\n    \"submissionObject\" : \"public_audience_request\",\n    \"submissionOutcome\"
+        : \"change_audience\",\n    \"submittedAt\" : 1559761675,\n    \"targetAudience\"
+        : \"public\",\n    \"workflowId\" : 2106,\n    \"submissionDetails\" : {\n
+        \     \"permissionType\" : \"READ\"\n    },\n    \"submissionOutcomeApplication\"
+        : {\n      \"failureCount\" : 0,\n      \"status\" : \"success\"\n    },\n
+        \   \"submitter\" : {\n      \"id\" : \"6hhm-htpq\",\n      \"displayName\"
+        : \"Washington Public Disclosure Commission\"\n    }\n  } ],\n  \"clientContext\"
+        : {\n    \"clientContextVariables\" : [ ],\n    \"inheritedVariables\" : {
+        }\n  },\n  \"columns\" : [ {\n    \"id\" : 647763552,\n    \"name\" : \"id\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"PDC internal identifier
+        that corresponds to a candidate or Political committee record in an election
+        year. \",\n    \"fieldName\" : \"id\",\n    \"position\" : 1,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 49214852,\n    \"width\" : 124,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"57875\",\n      \"largest\" : \"co-2030-42488\",\n
+        \     \"null\" : \"0\",\n      \"top\" : [ {\n        \"item\" : \"ca-2009-14080\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14081\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14082\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14083\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14084\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14085\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14086\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14087\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14088\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14089\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14090\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14091\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14092\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14093\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14094\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14095\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14096\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14097\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14098\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"ca-2009-14079\",\n
+        \       \"count\" : \"1\"\n      } ],\n      \"smallest\" : \"ca-2009-14079\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : {\n      \"displayStyle\" : \"plain\",\n      \"align\" :
+        \"left\"\n    }\n  }, {\n    \"id\" : 647763553,\n    \"name\" : \"filer_id\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"The unique id assigned
+        to a candidate or political committee. The filer id is consistent across election
+        years with the exception that an individual running for a second office in
+        the same election year will receive a second filer id. There is no correlation
+        between the two. For a candidate and single-election-year committee such as
+        a ballot committee, the combination of filer_id and election_year uniquely
+        identifies a campaign.\",\n    \"fieldName\" : \"filer_id\",\n    \"position\"
+        : 2,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 49214853,\n
+        \   \"width\" : 113,\n    \"cachedContents\" : {\n      \"non_null\" : \"57875\",\n
+        \     \"largest\" : \"ZWOLW--500\",\n      \"null\" : \"0\",\n      \"top\"
+        : [ {\n        \"item\" : \"DEMORI 001\",\n        \"count\" : \"34\"\n      },
+        {\n        \"item\" : \"ENTEHI 105\",\n        \"count\" : \"28\"\n      },
+        {\n        \"item\" : \"SPOKRCC204\",\n        \"count\" : \"22\"\n      },
+        {\n        \"item\" : \"AMALTS 016\",\n        \"count\" : \"21\"\n      },
+        {\n        \"item\" : \"MACHNP 772\",\n        \"count\" : \"19\"\n      },
+        {\n        \"item\" : \"HNTBH  105\",\n        \"count\" : \"19\"\n      },
+        {\n        \"item\" : \"WELLFC 402\",\n        \"count\" : \"19\"\n      },
+        {\n        \"item\" : \"1STDDN 011\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"20THLD 579\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"20THLDN531\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"11THRE 057\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"14THLD 908\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"1199NP 119\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"18THLDE685\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"18THLD 674\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"17THLDN682\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"19THLD 527\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"16THLD 362\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"11THDR 126\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"15THLD 930\",\n        \"count\" : \"18\"\n      }
+        ],\n      \"smallest\" : \"10THDDN257\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n
+        \     \"align\" : \"left\"\n    }\n  }, {\n    \"id\" : 647763554,\n    \"name\"
+        : \"filer_type\",\n    \"dataTypeName\" : \"text\",\n    \"description\" :
+        \"This column designates if this is a candidate committee (CA) or a political
+        committee (CO).\",\n    \"fieldName\" : \"filer_type\",\n    \"position\"
+        : 3,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 53989570,\n
+        \   \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\" : \"57875\",\n
+        \     \"largest\" : \"OS\",\n      \"null\" : \"0\",\n      \"top\" : [ {\n
+        \       \"item\" : \"CA\",\n        \"count\" : \"36869\"\n      }, {\n        \"item\"
+        : \"CO\",\n        \"count\" : \"19961\"\n      }, {\n        \"item\" : \"OS\",\n
+        \       \"count\" : \"1045\"\n      } ],\n      \"smallest\" : \"CA\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  }, {\n    \"id\" : 647763555,\n    \"name\" : \"registered\",\n    \"dataTypeName\"
+        : \"calendar_date\",\n    \"description\" : \"The date the campaign first
+        submitted a registration. Candidates may not have a date registered if they
+        have declared their candidacy with the Secretary of State  or submitted a
+        financial affairs statement indicating their candidacy and have not submitted
+        their registration.   \",\n    \"fieldName\" : \"registered\",\n    \"position\"
+        : 4,\n    \"renderTypeName\" : \"calendar_date\",\n    \"tableColumnId\" :
+        151612390,\n    \"cachedContents\" : {\n      \"non_null\" : \"28059\",\n
+        \     \"largest\" : \"2026-12-02T00:00:00.000\",\n      \"null\" : \"29816\",\n
+        \     \"top\" : [ {\n        \"item\" : \"2023-05-22T00:00:00.000\",\n        \"count\"
+        : \"166\"\n      }, {\n        \"item\" : \"2025-05-12T00:00:00.000\",\n        \"count\"
+        : \"137\"\n      }, {\n        \"item\" : \"2021-05-27T00:00:00.000\",\n        \"count\"
+        : \"136\"\n      }, {\n        \"item\" : \"2021-06-03T00:00:00.000\",\n        \"count\"
+        : \"135\"\n      }, {\n        \"item\" : \"2019-05-11T00:00:00.000\",\n        \"count\"
+        : \"134\"\n      }, {\n        \"item\" : \"2021-05-28T00:00:00.000\",\n        \"count\"
+        : \"130\"\n      }, {\n        \"item\" : \"2023-05-26T00:00:00.000\",\n        \"count\"
+        : \"128\"\n      }, {\n        \"item\" : \"2025-05-19T00:00:00.000\",\n        \"count\"
+        : \"115\"\n      }, {\n        \"item\" : \"2015-06-22T00:00:00.000\",\n        \"count\"
+        : \"109\"\n      }, {\n        \"item\" : \"2025-05-07T00:00:00.000\",\n        \"count\"
+        : \"107\"\n      }, {\n        \"item\" : \"2025-05-21T00:00:00.000\",\n        \"count\"
+        : \"106\"\n      }, {\n        \"item\" : \"2023-05-18T00:00:00.000\",\n        \"count\"
+        : \"104\"\n      }, {\n        \"item\" : \"2023-05-23T00:00:00.000\",\n        \"count\"
+        : \"104\"\n      }, {\n        \"item\" : \"2025-05-23T00:00:00.000\",\n        \"count\"
+        : \"102\"\n      }, {\n        \"item\" : \"2023-06-02T00:00:00.000\",\n        \"count\"
+        : \"96\"\n      }, {\n        \"item\" : \"2025-05-13T00:00:00.000\",\n        \"count\"
+        : \"87\"\n      }, {\n        \"item\" : \"2019-06-24T00:00:00.000\",\n        \"count\"
+        : \"86\"\n      }, {\n        \"item\" : \"2025-05-16T00:00:00.000\",\n        \"count\"
+        : \"86\"\n      }, {\n        \"item\" : \"2025-05-06T00:00:00.000\",\n        \"count\"
+        : \"85\"\n      }, {\n        \"item\" : \"2021-06-04T00:00:00.000\",\n        \"count\"
+        : \"84\"\n      } ],\n      \"smallest\" : \"1899-12-31T00:00:00.000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : { }\n  }, {\n    \"id\" : 647763556,\n    \"name\" : \"declared\",\n
+        \   \"dataTypeName\" : \"calendar_date\",\n    \"description\" : \"The date
+        the candidate campaign declared their candidacy with the Secretary of State.
+        This field only applies to candidate campaigns. \",\n    \"fieldName\" : \"declared\",\n
+        \   \"position\" : 5,\n    \"renderTypeName\" : \"calendar_date\",\n    \"tableColumnId\"
+        : 151612389,\n    \"cachedContents\" : {\n      \"non_null\" : \"17126\",\n
+        \     \"largest\" : \"2026-10-14T00:00:00.000\",\n      \"null\" : \"40749\",\n
+        \     \"top\" : [ {\n        \"item\" : \"2023-05-15T00:00:00.000\",\n        \"count\"
+        : \"1753\"\n      }, {\n        \"item\" : \"2025-05-05T00:00:00.000\",\n
+        \       \"count\" : \"1711\"\n      }, {\n        \"item\" : \"2021-05-17T00:00:00.000\",\n
+        \       \"count\" : \"1374\"\n      }, {\n        \"item\" : \"2019-05-13T00:00:00.000\",\n
+        \       \"count\" : \"898\"\n      }, {\n        \"item\" : \"2026-05-04T00:00:00.000\",\n
+        \       \"count\" : \"706\"\n      }, {\n        \"item\" : \"2025-05-09T00:00:00.000\",\n
+        \       \"count\" : \"671\"\n      }, {\n        \"item\" : \"2023-05-19T00:00:00.000\",\n
+        \       \"count\" : \"670\"\n      }, {\n        \"item\" : \"2022-05-16T00:00:00.000\",\n
+        \       \"count\" : \"664\"\n      }, {\n        \"item\" : \"2023-05-16T00:00:00.000\",\n
+        \       \"count\" : \"606\"\n      }, {\n        \"item\" : \"2024-05-06T00:00:00.000\",\n
+        \       \"count\" : \"583\"\n      }, {\n        \"item\" : \"2019-05-17T00:00:00.000\",\n
+        \       \"count\" : \"564\"\n      }, {\n        \"item\" : \"2025-05-08T00:00:00.000\",\n
+        \       \"count\" : \"559\"\n      }, {\n        \"item\" : \"2023-05-18T00:00:00.000\",\n
+        \       \"count\" : \"542\"\n      }, {\n        \"item\" : \"2025-05-06T00:00:00.000\",\n
+        \       \"count\" : \"523\"\n      }, {\n        \"item\" : \"2023-05-17T00:00:00.000\",\n
+        \       \"count\" : \"501\"\n      }, {\n        \"item\" : \"2021-05-21T00:00:00.000\",\n
+        \       \"count\" : \"486\"\n      }, {\n        \"item\" : \"2025-05-07T00:00:00.000\",\n
+        \       \"count\" : \"470\"\n      }, {\n        \"item\" : \"2019-05-20T00:00:00.000\",\n
+        \       \"count\" : \"462\"\n      }, {\n        \"item\" : \"2021-05-20T00:00:00.000\",\n
+        \       \"count\" : \"416\"\n      }, {\n        \"item\" : \"2021-05-18T00:00:00.000\",\n
+        \       \"count\" : \"380\"\n      } ],\n      \"smallest\" : \"2019-05-13T00:00:00.000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : { }\n  }, {\n    \"id\" : 647763557,\n    \"name\" : \"withdrew\",\n
+        \   \"dataTypeName\" : \"calendar_date\",\n    \"description\" : \"The date
+        of withdrawl when a  candidate withdraws their candidacy.\",\n    \"fieldName\"
+        : \"withdrew\",\n    \"position\" : 6,\n    \"renderTypeName\" : \"calendar_date\",\n
+        \   \"tableColumnId\" : 151612388,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"77\",\n      \"largest\" : \"2026-05-29T00:00:00.000\",\n      \"null\"
+        : \"57798\",\n      \"top\" : [ {\n        \"item\" : \"2025-05-13T00:00:00.000\",\n
+        \       \"count\" : \"33\"\n      }, {\n        \"item\" : \"2025-05-12T00:00:00.000\",\n
+        \       \"count\" : \"8\"\n      }, {\n        \"item\" : \"2023-05-23T00:00:00.000\",\n
+        \       \"count\" : \"6\"\n      }, {\n        \"item\" : \"2024-05-14T00:00:00.000\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"2025-05-09T00:00:00.000\",\n
+        \       \"count\" : \"4\"\n      }, {\n        \"item\" : \"2026-05-13T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2025-05-07T00:00:00.000\",\n
+        \       \"count\" : \"2\"\n      }, {\n        \"item\" : \"2023-05-22T00:00:00.000\",\n
+        \       \"count\" : \"2\"\n      }, {\n        \"item\" : \"2022-05-24T00:00:00.000\",\n
+        \       \"count\" : \"2\"\n      }, {\n        \"item\" : \"2025-05-06T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2025-05-08T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2019-05-17T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2026-05-29T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2019-06-26T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2021-07-02T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2021-07-28T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2021-08-19T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2023-05-26T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2023-10-10T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"2024-05-07T00:00:00.000\",\n
+        \       \"count\" : \"1\"\n      } ],\n      \"smallest\" : \"2019-05-17T00:00:00.000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : { }\n  }, {\n    \"id\" : 647763558,\n    \"name\" : \"discontinued\",\n
+        \   \"dataTypeName\" : \"calendar_date\",\n    \"description\" : \"The date
+        the candidate campaign discontinued their campaign.\",\n    \"fieldName\"
+        : \"discontinued\",\n    \"position\" : 7,\n    \"renderTypeName\" : \"calendar_date\",\n
+        \   \"tableColumnId\" : 151612387,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"250\",\n      \"largest\" : \"2026-06-30T00:00:00.000\",\n      \"null\"
+        : \"57625\",\n      \"top\" : [ {\n        \"item\" : \"2021-06-03T00:00:00.000\",\n
+        \       \"count\" : \"6\"\n      }, {\n        \"item\" : \"2023-06-12T00:00:00.000\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"2021-05-28T00:00:00.000\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"2025-05-22T00:00:00.000\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"2021-07-26T00:00:00.000\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"2025-05-23T00:00:00.000\",\n
+        \       \"count\" : \"4\"\n      }, {\n        \"item\" : \"2023-06-16T00:00:00.000\",\n
+        \       \"count\" : \"4\"\n      }, {\n        \"item\" : \"2021-06-02T00:00:00.000\",\n
+        \       \"count\" : \"4\"\n      }, {\n        \"item\" : \"2021-06-04T00:00:00.000\",\n
+        \       \"count\" : \"4\"\n      }, {\n        \"item\" : \"2025-06-20T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2021-06-23T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2023-06-14T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2023-06-27T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2025-06-11T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2023-05-31T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2021-07-28T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2023-06-02T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2024-05-14T00:00:00.000\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"2021-07-21T00:00:00.000\",\n
+        \       \"count\" : \"2\"\n      }, {\n        \"item\" : \"2021-07-08T00:00:00.000\",\n
+        \       \"count\" : \"2\"\n      } ],\n      \"smallest\" : \"2018-09-30T00:00:00.000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : { }\n  }, {\n    \"id\" : 647763559,\n    \"name\" : \"filing_type\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"This field indicated
+        the type of campaign finance reports being filed. \\\"Electronic\\\" indicates
+        that all reports are filed electronically and all of the fields containing
+        financial data are correctly calculated from the filed reports. \\\"Paper\\\"
+        indicates that all campaign finance reports have been filed on paper and all
+        of the fields containing financial data will be empty. \\\"Mixed\\\" indicates
+        that one or more reports are filed on paper and all of the fields containing
+        financial data are potentially incorrect. For both paper and mixed, please
+        consult the individual reports in our \\\"Imaged documents and reports data
+        set to determine the campaign finance details. An empty value indicates that
+        no campaign finance (C3 or C4) reports have been filed)\",\n    \"fieldName\"
+        : \"filing_type\",\n    \"position\" : 8,\n    \"renderTypeName\" : \"text\",\n
+        \   \"tableColumnId\" : 54974232,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"23239\",\n      \"largest\" : \"Paper\",\n      \"null\"
+        : \"34636\",\n      \"top\" : [ {\n        \"item\" : \"Electronic\",\n        \"count\"
+        : \"22076\"\n      }, {\n        \"item\" : \"Paper\",\n        \"count\"
+        : \"869\"\n      }, {\n        \"item\" : \"Mixed\",\n        \"count\" :
+        \"294\"\n      } ],\n      \"smallest\" : \"Electronic\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"displayStyle\" : \"plain\",\n      \"align\" : \"left\"\n    }\n
+        \ }, {\n    \"id\" : 647763560,\n    \"name\" : \"receipt_date\",\n    \"dataTypeName\"
+        : \"calendar_date\",\n    \"description\" : \"The postmark date of the relevant
+        candidate C1  or political committee C1pc registration. A political committee
+        is not required to submit a new or amended C1pc every year. It is possible
+        that a C1pc may be several years old if there are no updates to report.\",\n
+        \   \"fieldName\" : \"receipt_date\",\n    \"position\" : 9,\n    \"renderTypeName\"
+        : \"calendar_date\",\n    \"tableColumnId\" : 49215342,\n    \"width\" : 192,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"48020\",\n      \"largest\"
+        : \"2026-12-02T00:00:00.000\",\n      \"null\" : \"9855\",\n      \"top\"
+        : [ {\n        \"item\" : \"2007-01-30T00:00:00.000\",\n        \"count\"
+        : \"201\"\n      }, {\n        \"item\" : \"2019-05-11T00:00:00.000\",\n        \"count\"
+        : \"197\"\n      }, {\n        \"item\" : \"2023-05-22T00:00:00.000\",\n        \"count\"
+        : \"166\"\n      }, {\n        \"item\" : \"2025-05-12T00:00:00.000\",\n        \"count\"
+        : \"142\"\n      }, {\n        \"item\" : \"2021-05-28T00:00:00.000\",\n        \"count\"
+        : \"136\"\n      }, {\n        \"item\" : \"2021-06-03T00:00:00.000\",\n        \"count\"
+        : \"136\"\n      }, {\n        \"item\" : \"2021-05-27T00:00:00.000\",\n        \"count\"
+        : \"136\"\n      }, {\n        \"item\" : \"2023-05-26T00:00:00.000\",\n        \"count\"
+        : \"128\"\n      }, {\n        \"item\" : \"2007-02-11T00:00:00.000\",\n        \"count\"
+        : \"127\"\n      }, {\n        \"item\" : \"2025-05-19T00:00:00.000\",\n        \"count\"
+        : \"115\"\n      }, {\n        \"item\" : \"2015-06-22T00:00:00.000\",\n        \"count\"
+        : \"109\"\n      }, {\n        \"item\" : \"2007-01-22T00:00:00.000\",\n        \"count\"
+        : \"109\"\n      }, {\n        \"item\" : \"2025-05-07T00:00:00.000\",\n        \"count\"
+        : \"107\"\n      }, {\n        \"item\" : \"2025-05-21T00:00:00.000\",\n        \"count\"
+        : \"106\"\n      }, {\n        \"item\" : \"2023-05-23T00:00:00.000\",\n        \"count\"
+        : \"104\"\n      }, {\n        \"item\" : \"2025-05-23T00:00:00.000\",\n        \"count\"
+        : \"104\"\n      }, {\n        \"item\" : \"2023-05-18T00:00:00.000\",\n        \"count\"
+        : \"104\"\n      }, {\n        \"item\" : \"2023-06-02T00:00:00.000\",\n        \"count\"
+        : \"100\"\n      }, {\n        \"item\" : \"2007-01-08T00:00:00.000\",\n        \"count\"
+        : \"93\"\n      }, {\n        \"item\" : \"2017-06-04T00:00:00.000\",\n        \"count\"
+        : \"89\"\n      } ],\n      \"smallest\" : \"1899-12-31T00:00:00.000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : {\n      \"view\" : \"date\",\n      \"align\" : \"left\"\n
+        \   }\n  }, {\n    \"id\" : 647763561,\n    \"name\" : \"election_year\",\n
+        \   \"dataTypeName\" : \"number\",\n    \"description\" : \"The year of the
+        election for a candidate or the calendar year that a political committee is
+        registered for.\",\n    \"fieldName\" : \"election_year\",\n    \"position\"
+        : 10,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\" : 49214855,\n
+        \   \"width\" : 174,\n    \"cachedContents\" : {\n      \"non_null\" : \"57875\",\n
+        \     \"largest\" : \"2030\",\n      \"null\" : \"0\",\n      \"top\" : [
+        {\n        \"item\" : \"2025\",\n        \"count\" : \"5794\"\n      }, {\n
+        \       \"item\" : \"2023\",\n        \"count\" : \"5546\"\n      }, {\n        \"item\"
+        : \"2021\",\n        \"count\" : \"4371\"\n      }, {\n        \"item\" :
+        \"2019\",\n        \"count\" : \"4083\"\n      }, {\n        \"item\" : \"2017\",\n
+        \       \"count\" : \"3618\"\n      }, {\n        \"item\" : \"2015\",\n        \"count\"
+        : \"3532\"\n      }, {\n        \"item\" : \"2013\",\n        \"count\" :
+        \"3268\"\n      }, {\n        \"item\" : \"2011\",\n        \"count\" : \"3262\"\n
+        \     }, {\n        \"item\" : \"2009\",\n        \"count\" : \"3060\"\n      },
+        {\n        \"item\" : \"2026\",\n        \"count\" : \"2699\"\n      }, {\n
+        \       \"item\" : \"2024\",\n        \"count\" : \"2525\"\n      }, {\n        \"item\"
+        : \"2018\",\n        \"count\" : \"2438\"\n      }, {\n        \"item\" :
+        \"2022\",\n        \"count\" : \"2399\"\n      }, {\n        \"item\" : \"2020\",\n
+        \       \"count\" : \"2289\"\n      }, {\n        \"item\" : \"2014\",\n        \"count\"
+        : \"2136\"\n      }, {\n        \"item\" : \"2016\",\n        \"count\" :
+        \"2093\"\n      }, {\n        \"item\" : \"2010\",\n        \"count\" : \"2090\"\n
+        \     }, {\n        \"item\" : \"2012\",\n        \"count\" : \"1941\"\n      },
+        {\n        \"item\" : \"2008\",\n        \"count\" : \"273\"\n      }, {\n
+        \       \"item\" : \"2007\",\n        \"count\" : \"237\"\n      } ],\n      \"smallest\"
+        : \"2007\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : {\n      \"precisionStyle\" : \"standard\",\n      \"noCommas\"
+        : \"true\",\n      \"align\" : \"right\"\n    }\n  }, {\n    \"id\" : 647763562,\n
+        \   \"name\" : \"candidate_committee_status\",\n    \"dataTypeName\" : \"text\",\n
+        \   \"description\" : \"The status of a campaign at a point in time: Candidate
+        declared \u2013 indicates that a candidate formally declared their candidacy
+        during declaration week in May. Candidate registered - indicates that the
+        candidate submitted their candidate registration to the PDC. Candidate withdrew
+        \u2013 indicates that a candidate formally declared and then formally withdrew
+        their declaration in May. Candidate discontinued campaign \u2013 indicates
+        that the candidate registered their campaign, may or may not have raised money,
+        did not formally withdraw, and stopped campaigning. Candidate deceased \u2013
+        indicates that the candidate died after registration.\",\n    \"fieldName\"
+        : \"candidate_committee_status\",\n    \"position\" : 11,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 50183580,\n    \"width\" : 172,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"33506\",\n      \"largest\" : \"Candidate withdrew\",\n
+        \     \"null\" : \"24369\",\n      \"top\" : [ {\n        \"item\" : \"Candidate
+        declared\",\n        \"count\" : \"16849\"\n      }, {\n        \"item\" :
+        \"Candidate registered\",\n        \"count\" : \"15498\"\n      }, {\n        \"item\"
+        : \"Candidate discontinued campaign\",\n        \"count\" : \"888\"\n      },
+        {\n        \"item\" : \"Candidate withdrew\",\n        \"count\" : \"230\"\n
+        \     }, {\n        \"item\" : \"Candidate deceased\",\n        \"count\"
+        : \"41\"\n      } ],\n      \"smallest\" : \"Candidate deceased\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"displayStyle\" : \"plain\",\n      \"align\" : \"left\"\n    }\n
+        \ }, {\n    \"id\" : 647763563,\n    \"name\" : \"filer_name\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"The candidate name as reported on the
+        form C1 candidate registration or the political committee name as reported
+        on the C1pc registration. The name will be consistent across all records for
+        the same filer id and election year but may differ across years due to candidates
+        or committees changing their name.\",\n    \"fieldName\" : \"filer_name\",\n
+        \   \"position\" : 12,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 49214856,\n    \"width\" : 198,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"57875\",\n      \"largest\" : \"ZWICKER RICHARD D (RICH ZWICKER)\",\n
+        \     \"null\" : \"0\",\n      \"top\" : [ {\n        \"item\" : \"Adams County
+        Democrats\",\n        \"count\" : \"20\"\n      }, {\n        \"item\" : \"HNTB
+        Holdings Ltd. Political Action Committee\",\n        \"count\" : \"19\"\n
+        \     }, {\n        \"item\" : \"SERVICE EMPLOYEES INTERNATIONAL UNION WA
+        STATE COUNCIL PAC\",\n        \"count\" : \"19\"\n      }, {\n        \"item\"
+        : \"Machinists Non Partisan Political League\",\n        \"count\" : \"19\"\n
+        \     }, {\n        \"item\" : \"DEMOCRAT, REPUBLICAN, INDEPENDENT VOTER EDUCATION\",\n
+        \       \"count\" : \"19\"\n      }, {\n        \"item\" : \"Wells Fargo and
+        Company Employee PAC (aka Wells Fargo Employee PAC)\",\n        \"count\"
+        : \"19\"\n      }, {\n        \"item\" : \"21ST LEGISLATIVE DISTRICT REPUBLICAN
+        PARTY (21st LD GOP)\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"20TH LEG DIST REPUB COMM\",\n        \"count\" : \"18\"\n      }, {\n
+        \       \"item\" : \"22ND LEG DIST REPUB ORG COMM (22nd LD)\",\n        \"count\"
+        : \"18\"\n      }, {\n        \"item\" : \"19th Legislative District Democrats\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"11TH LEGISLATIVE
+        DISTRICT REPUBLICANS\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"20th LD Democratic Committee (20th LDDC)\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"14TH LEGISLATIVE DISTRICT DEMOCRATIC PARTY\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"21ST LEGISLATIVE
+        DEMOCRATS - VICTORY FUND (21ST DEM VI)\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"11TH LEGISLATIVE DISTRICT DEMOCRATS\",\n        \"count\"
+        : \"18\"\n      }, {\n        \"item\" : \"1ST LEG DIST REPUBLICANS\",\n        \"count\"
+        : \"18\"\n      }, {\n        \"item\" : \"17th Legislative District Democrats
+        (17th LD Dems)\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"10TH DISTRICT DEMOCRATS\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"15th Legislative Democratic Central Committee\",\n        \"count\" :
+        \"18\"\n      }, {\n        \"item\" : \"18TH LEG DIST DEMO CENT COMM NON
+        EXEMPT (18THLDCC)\",\n        \"count\" : \"18\"\n      } ],\n      \"smallest\"
+        : \"10TH DISTRICT DEMOCRATS\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n
+        \     \"align\" : \"left\"\n    }\n  }, {\n    \"id\" : 647763564,\n    \"name\"
+        : \"committee_acronym\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"If a political committee is known by an abbreviation it is placed in this
+        column. This acronym is optional. An example would be the WA Education Association,
+        whose acronym is WEA.\",\n    \"fieldName\" : \"committee_acronym\",\n    \"position\"
+        : 13,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 53989709,\n
+        \   \"width\" : 125,\n    \"cachedContents\" : {\n      \"non_null\" : \"4868\",\n
+        \     \"largest\" : \"ZG PAC\",\n      \"null\" : \"53007\",\n      \"top\"
+        : [ {\n        \"item\" : \"KCDCC\",\n        \"count\" : \"54\"\n      },
+        {\n        \"item\" : \"CCRCC\",\n        \"count\" : \"39\"\n      }, {\n
+        \       \"item\" : \"LCRCC\",\n        \"count\" : \"37\"\n      }, {\n        \"item\"
+        : \"CCDCC\",\n        \"count\" : \"36\"\n      }, {\n        \"item\" : \"SCDCC\",\n
+        \       \"count\" : \"36\"\n      }, {\n        \"item\" : \"BCRP\",\n        \"count\"
+        : \"36\"\n      }, {\n        \"item\" : \"KCRP\",\n        \"count\" : \"36\"\n
+        \     }, {\n        \"item\" : \"CCDW\",\n        \"count\" : \"34\"\n      },
+        {\n        \"item\" : \"SCYD\",\n        \"count\" : \"27\"\n      }, {\n
+        \       \"item\" : \"38th LDD\",\n        \"count\" : \"27\"\n      }, {\n
+        \       \"item\" : \"TCYD\",\n        \"count\" : \"20\"\n      }, {\n        \"item\"
+        : \"26th LDRC\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"40th LD Dems\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"28THLDRC\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"24th LD Dem\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"22nd LD\",\n        \"count\" : \"18\"\n      }, {\n        \"item\" :
+        \"16th LD Democrats\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"41ST LD DEMS\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"21st LD GOP\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"21ST DEM VI\",\n        \"count\" : \"18\"\n      } ],\n      \"smallest\"
+        : \"12LDKCGOP\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763565,\n    \"name\"
+        : \"committee_address\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The street address of the committee. For candidates, this is the address
+        provided for the candidate committee, not necessarily the address of the candidate.\",\n
+        \   \"fieldName\" : \"committee_address\",\n    \"position\" : 14,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 50216007,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"49062\",\n      \"largest\" : \"wneville.iv@gmail.com\",\n
+        \     \"null\" : \"8813\",\n      \"top\" : [ {\n        \"item\" : \"PO BOX
+        9100\",\n        \"count\" : \"361\"\n      }, {\n        \"item\" : \"PO
+        Box 21961\",\n        \"count\" : \"180\"\n      }, {\n        \"item\" :
+        \"PO Box 27113\",\n        \"count\" : \"148\"\n      }, {\n        \"item\"
+        : \"PO Box 9100\",\n        \"count\" : \"143\"\n      }, {\n        \"item\"
+        : \"975 Carpenter Rd NE Ste 101\",\n        \"count\" : \"133\"\n      },
+        {\n        \"item\" : \"401 2nd Ave S Ste 303\",\n        \"count\" : \"88\"\n
+        \     }, {\n        \"item\" : \"PO Box 1283\",\n        \"count\" : \"84\"\n
+        \     }, {\n        \"item\" : \"603 STEWART ST #819\",\n        \"count\"
+        : \"81\"\n      }, {\n        \"item\" : \"PO Box 7437\",\n        \"count\"
+        : \"81\"\n      }, {\n        \"item\" : \"603 STEWART STREET SUITE 819\",\n
+        \       \"count\" : \"78\"\n      }, {\n        \"item\" : \"218 MAIN STREET,
+        PMB 412\",\n        \"count\" : \"77\"\n      }, {\n        \"item\" : \"P.O.
+        Box 27113\",\n        \"count\" : \"71\"\n      }, {\n        \"item\" : \"PO
+        Box 205\",\n        \"count\" : \"68\"\n      }, {\n        \"item\" : \"PO
+        BOX 4897\",\n        \"count\" : \"62\"\n      }, {\n        \"item\" : \"401
+        2nd Avenue South, Suite 303\",\n        \"count\" : \"57\"\n      }, {\n        \"item\"
+        : \"119 1ST AVE S STE 320\",\n        \"count\" : \"54\"\n      }, {\n        \"item\"
+        : \"603 STEWART STREET #819\",\n        \"count\" : \"51\"\n      }, {\n        \"item\"
+        : \"PO BOX 21961\",\n        \"count\" : \"48\"\n      }, {\n        \"item\"
+        : \"119 1ST AVENUE SOUTH, SUITE 320\",\n        \"count\" : \"47\"\n      },
+        {\n        \"item\" : \"2518 S Brandon Ct\",\n        \"count\" : \"45\"\n
+        \     } ],\n      \"smallest\" : \"?\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763566,\n
+        \   \"name\" : \"committee_city\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The city of the committee. For candidates, this is the address provided
+        for the candidate committee, not necessarily the address of the candidate.\",\n
+        \   \"fieldName\" : \"committee_city\",\n    \"position\" : 15,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 50216008,\n    \"width\" : 169,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"49064\",\n      \"largest\" : \"ZILLAH\",\n      \"null\"
+        : \"8811\",\n      \"top\" : [ {\n        \"item\" : \"SEATTLE\",\n        \"count\"
+        : \"3790\"\n      }, {\n        \"item\" : \"Seattle\",\n        \"count\"
+        : \"2039\"\n      }, {\n        \"item\" : \"OLYMPIA\",\n        \"count\"
+        : \"1386\"\n      }, {\n        \"item\" : \"TACOMA\",\n        \"count\"
+        : \"1031\"\n      }, {\n        \"item\" : \"SPOKANE\",\n        \"count\"
+        : \"972\"\n      }, {\n        \"item\" : \"VANCOUVER\",\n        \"count\"
+        : \"949\"\n      }, {\n        \"item\" : \"Olympia\",\n        \"count\"
+        : \"809\"\n      }, {\n        \"item\" : \"BELLINGHAM\",\n        \"count\"
+        : \"664\"\n      }, {\n        \"item\" : \"BELLEVUE\",\n        \"count\"
+        : \"656\"\n      }, {\n        \"item\" : \"Spokane\",\n        \"count\"
+        : \"555\"\n      }, {\n        \"item\" : \"Vancouver\",\n        \"count\"
+        : \"481\"\n      }, {\n        \"item\" : \"Tacoma\",\n        \"count\" :
+        \"463\"\n      }, {\n        \"item\" : \"EVERETT\",\n        \"count\" :
+        \"443\"\n      }, {\n        \"item\" : \"YAKIMA\",\n        \"count\" : \"405\"\n
+        \     }, {\n        \"item\" : \"Bellevue\",\n        \"count\" : \"344\"\n
+        \     }, {\n        \"item\" : \"PUYALLUP\",\n        \"count\" : \"320\"\n
+        \     }, {\n        \"item\" : \"FEDERAL WAY\",\n        \"count\" : \"313\"\n
+        \     }, {\n        \"item\" : \"Bellingham\",\n        \"count\" : \"305\"\n
+        \     }, {\n        \"item\" : \"Everett\",\n        \"count\" : \"296\"\n
+        \     }, {\n        \"item\" : \"SPOKANE VALLEY\",\n        \"count\" : \"294\"\n
+        \     } ],\n      \"smallest\" : \"100 NELSON STREET\",\n      \"count\" :
+        \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" : {
+        }\n  }, {\n    \"id\" : 647763567,\n    \"name\" : \"committee_county\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"The county of the
+        committee. For candidates, this is the address provided for the candidate
+        committee, not necessarily the address of the candidate.\",\n    \"fieldName\"
+        : \"committee_county\",\n    \"position\" : 16,\n    \"renderTypeName\" :
+        \"text\",\n    \"tableColumnId\" : 50216009,\n    \"width\" : 174,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"37058\",\n      \"largest\" : \"YAKIMA\",\n      \"null\"
+        : \"20817\",\n      \"top\" : [ {\n        \"item\" : \"KING\",\n        \"count\"
+        : \"6639\"\n      }, {\n        \"item\" : \"PIERCE\",\n        \"count\"
+        : \"2923\"\n      }, {\n        \"item\" : \"SNOHOMISH\",\n        \"count\"
+        : \"2903\"\n      }, {\n        \"item\" : \"SPOKANE\",\n        \"count\"
+        : \"1658\"\n      }, {\n        \"item\" : \"CLARK\",\n        \"count\" :
+        \"1618\"\n      }, {\n        \"item\" : \"YAKIMA\",\n        \"count\" :
+        \"1364\"\n      }, {\n        \"item\" : \"WHATCOM\",\n        \"count\" :
+        \"1319\"\n      }, {\n        \"item\" : \"KITSAP\",\n        \"count\" :
+        \"1178\"\n      }, {\n        \"item\" : \"SKAGIT\",\n        \"count\" :
+        \"1163\"\n      }, {\n        \"item\" : \"THURSTON\",\n        \"count\"
+        : \"1154\"\n      }, {\n        \"item\" : \"BENTON\",\n        \"count\"
+        : \"961\"\n      }, {\n        \"item\" : \"GRANT\",\n        \"count\" :
+        \"957\"\n      }, {\n        \"item\" : \"GRAYS HARBOR\",\n        \"count\"
+        : \"939\"\n      }, {\n        \"item\" : \"LEWIS\",\n        \"count\" :
+        \"904\"\n      }, {\n        \"item\" : \"CLALLAM\",\n        \"count\" :
+        \"831\"\n      }, {\n        \"item\" : \"COWLITZ\",\n        \"count\" :
+        \"825\"\n      }, {\n        \"item\" : \"CHELAN\",\n        \"count\" : \"782\"\n
+        \     }, {\n        \"item\" : \"MASON\",\n        \"count\" : \"665\"\n      },
+        {\n        \"item\" : \"OKANOGAN\",\n        \"count\" : \"658\"\n      },
+        {\n        \"item\" : \"WHITMAN\",\n        \"count\" : \"614\"\n      } ],\n
+        \     \"smallest\" : \"ADAMS\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763568,\n
+        \   \"name\" : \"committee_state\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The state of the committee. For candidates, this is the address provided
+        for the candidate committee, not necessarily the address of the candidate.\",\n
+        \   \"fieldName\" : \"committee_state\",\n    \"position\" : 17,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 50216010,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"37291\",\n      \"largest\" : \"WY\",\n      \"null\"
+        : \"20584\",\n      \"top\" : [ {\n        \"item\" : \"WA\",\n        \"count\"
+        : \"32253\"\n      }, {\n        \"item\" : \"Washington\",\n        \"count\"
+        : \"2504\"\n      }, {\n        \"item\" : \"Wa\",\n        \"count\" : \"616\"\n
+        \     }, {\n        \"item\" : \"DC\",\n        \"count\" : \"502\"\n      },
+        {\n        \"item\" : \"wa\",\n        \"count\" : \"284\"\n      }, {\n        \"item\"
+        : \"CA\",\n        \"count\" : \"133\"\n      }, {\n        \"item\" : \"OR\",\n
+        \       \"count\" : \"97\"\n      }, {\n        \"item\" : \"WASHINGTON\",\n
+        \       \"count\" : \"68\"\n      }, {\n        \"item\" : \"VA\",\n        \"count\"
+        : \"58\"\n      }, {\n        \"item\" : \"MD\",\n        \"count\" : \"55\"\n
+        \     }, {\n        \"item\" : \"WA - WASHINGTON\",\n        \"count\" : \"55\"\n
+        \     }, {\n        \"item\" : \"NY\",\n        \"count\" : \"46\"\n      },
+        {\n        \"item\" : \"TX\",\n        \"count\" : \"45\"\n      }, {\n        \"item\"
+        : \"IL\",\n        \"count\" : \"43\"\n      }, {\n        \"item\" : \"washington\",\n
+        \       \"count\" : \"35\"\n      }, {\n        \"item\" : \"OH\",\n        \"count\"
+        : \"33\"\n      }, {\n        \"item\" : \"United States\",\n        \"count\"
+        : \"31\"\n      }, {\n        \"item\" : \"MN\",\n        \"count\" : \"28\"\n
+        \     }, {\n        \"item\" : \"WASHINGTON (WA)\",\n        \"count\" : \"26\"\n
+        \     }, {\n        \"item\" : \"ID\",\n        \"count\" : \"23\"\n      }
+        ],\n      \"smallest\" : \"01-2589\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763569,\n
+        \   \"name\" : \"committee_zip\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The zip code of the committee. For candidates, this is the address provided
+        for the candidate committee, not necessarily the address of the candidate.\",\n
+        \   \"fieldName\" : \"committee_zip\",\n    \"position\" : 18,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 50216011,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"49062\",\n      \"largest\" : \"WA98620\",\n      \"null\"
+        : \"8813\",\n      \"top\" : [ {\n        \"item\" : \"98501\",\n        \"count\"
+        : \"833\"\n      }, {\n        \"item\" : \"98109\",\n        \"count\" :
+        \"678\"\n      }, {\n        \"item\" : \"98507\",\n        \"count\" : \"675\"\n
+        \     }, {\n        \"item\" : \"98101\",\n        \"count\" : \"651\"\n      },
+        {\n        \"item\" : \"98102\",\n        \"count\" : \"517\"\n      }, {\n
+        \       \"item\" : \"98104\",\n        \"count\" : \"476\"\n      }, {\n        \"item\"
+        : \"98111\",\n        \"count\" : \"466\"\n      }, {\n        \"item\" :
+        \"98584\",\n        \"count\" : \"419\"\n      }, {\n        \"item\" : \"98632\",\n
+        \       \"count\" : \"378\"\n      }, {\n        \"item\" : \"98362\",\n        \"count\"
+        : \"364\"\n      }, {\n        \"item\" : \"98926\",\n        \"count\" :
+        \"339\"\n      }, {\n        \"item\" : \"99362\",\n        \"count\" : \"335\"\n
+        \     }, {\n        \"item\" : \"98371\",\n        \"count\" : \"319\"\n      },
+        {\n        \"item\" : \"99301\",\n        \"count\" : \"312\"\n      }, {\n
+        \       \"item\" : \"99352\",\n        \"count\" : \"308\"\n      }, {\n        \"item\"
+        : \"98837\",\n        \"count\" : \"305\"\n      }, {\n        \"item\" :
+        \"98401\",\n        \"count\" : \"298\"\n      }, {\n        \"item\" : \"98250\",\n
+        \       \"count\" : \"293\"\n      }, {\n        \"item\" : \"98277\",\n        \"count\"
+        : \"283\"\n      }, {\n        \"item\" : \"98383\",\n        \"count\" :
+        \"276\"\n      } ],\n      \"smallest\" : \"02108\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n
+        \   \"id\" : 647763570,\n    \"name\" : \"committee_email\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"The email address of the committee. For
+        candidates, this is the email address provided for the candidate committee,
+        not necessarily the email address of the candidate.\",\n    \"fieldName\"
+        : \"committee_email\",\n    \"position\" : 19,\n    \"renderTypeName\" : \"text\",\n
+        \   \"tableColumnId\" : 50216012,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"44898\",\n      \"largest\" : \"zzorrozua@hotmail.com\",\n
+        \     \"null\" : \"12977\",\n      \"top\" : [ {\n        \"item\" : \"PHIL@SEATTLECFO.COM\",\n
+        \       \"count\" : \"320\"\n      }, {\n        \"item\" : \"JAY@BLUEWAVEPOLITICS.COM\",\n
+        \       \"count\" : \"201\"\n      }, {\n        \"item\" : \"JEFFDAVIS@MADISONCORP.BIZ\",\n
+        \       \"count\" : \"135\"\n      }, {\n        \"item\" : \"info@enterprisewashington.org\",\n
+        \       \"count\" : \"133\"\n      }, {\n        \"item\" : \"info@argo.us\",\n
+        \       \"count\" : \"127\"\n      }, {\n        \"item\" : \"HEATHER@CLARKECOMPANY.NET\",\n
+        \       \"count\" : \"112\"\n      }, {\n        \"item\" : \"INFO@ARGO.US\",\n
+        \       \"count\" : \"107\"\n      }, {\n        \"item\" : \"phil@seattlecfo.com\",\n
+        \       \"count\" : \"96\"\n      }, {\n        \"item\" : \"COMPLIANCE@BLUEWAVEPOLITICS.COM\",\n
+        \       \"count\" : \"90\"\n      }, {\n        \"item\" : \"COLLEENMORSE@EARTHLINK.NET\",\n
+        \       \"count\" : \"77\"\n      }, {\n        \"item\" : \"compliance@bluewavepolitics.com\",\n
+        \       \"count\" : \"77\"\n      }, {\n        \"item\" : \"INFO@ARGOSTRATEGIES.COM\",\n
+        \       \"count\" : \"76\"\n      }, {\n        \"item\" : \"accounting@fusewashington.org\",\n
+        \       \"count\" : \"70\"\n      }, {\n        \"item\" : \"GSMORSE@GMAIL.COM\",\n
+        \       \"count\" : \"66\"\n      }, {\n        \"item\" : \"ARTC@BIAW.COM\",\n
+        \       \"count\" : \"54\"\n      }, {\n        \"item\" : \"lora@bluewavepolitics.com\",\n
+        \       \"count\" : \"53\"\n      }, {\n        \"item\" : \"ALF@WSMA.ORG\",\n
+        \       \"count\" : \"51\"\n      }, {\n        \"item\" : \"LCHILDERS2B@CHARTER.NET\",\n
+        \       \"count\" : \"44\"\n      }, {\n        \"item\" : \"outsourcing@aristotle.com\",\n
+        \       \"count\" : \"42\"\n      }, {\n        \"item\" : \"NIC@PROGRESSIVESTRATEGIESNW.COM\",\n
+        \       \"count\" : \"39\"\n      } ],\n      \"smallest\" : \"?\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"displayStyle\" : \"email\"\n    }\n  }, {\n    \"id\" : 647763571,\n
+        \   \"name\" : \"candidate_email\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The candidate\u2019s personal e-mail. This email may be the same as the
+        candidate\u2019s committee email.\",\n    \"fieldName\" : \"candidate_email\",\n
+        \   \"position\" : 20,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 49214867,\n    \"width\" : 280,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"33078\",\n      \"largest\" : \"zzzapspeed@hotmail.com\",\n      \"null\"
+        : \"24797\",\n      \"top\" : [ {\n        \"item\" : \"compliance@bluewavepolitics.com\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"lchilders2b@charter.net\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"linda@currie-mclain.com\",\n
+        \       \"count\" : \"15\"\n      }, {\n        \"item\" : \"phil@seattlecfo.com\",\n
+        \       \"count\" : \"14\"\n      }, {\n        \"item\" : \"cowlover0824@yahoo.com\",\n
+        \       \"count\" : \"13\"\n      }, {\n        \"item\" : \"mark@partyofcommons.com\",\n
+        \       \"count\" : \"13\"\n      }, {\n        \"item\" : \"votestrom@gmail.com\",\n
+        \       \"count\" : \"11\"\n      }, {\n        \"item\" : \"tina.orwall@gmail.com\",\n
+        \       \"count\" : \"11\"\n      }, {\n        \"item\" : \"chad@magendanz.com\",\n
+        \       \"count\" : \"10\"\n      }, {\n        \"item\" : \"plharris@comcast.net\",\n
+        \       \"count\" : \"9\"\n      }, {\n        \"item\" : \"jcfitzgibbon@gmail.com\",\n
+        \       \"count\" : \"9\"\n      }, {\n        \"item\" : \"goodspaceguy42@yahoo.com\",\n
+        \       \"count\" : \"9\"\n      }, {\n        \"item\" : \"wjhirt2014@gmail.com\",\n
+        \       \"count\" : \"9\"\n      }, {\n        \"item\" : \"larry@larryspringer.org\",\n
+        \       \"count\" : \"9\"\n      }, {\n        \"item\" : \"johnlovick@frontier.com\",\n
+        \       \"count\" : \"9\"\n      }, {\n        \"item\" : \"dtakko@comcast.net\",\n
+        \       \"count\" : \"8\"\n      }, {\n        \"item\" : \"info@marcusriccelli.com\",\n
+        \       \"count\" : \"8\"\n      }, {\n        \"item\" : \"monica.stonier@gmail.com\",\n
+        \       \"count\" : \"8\"\n      }, {\n        \"item\" : \"friendsofvandanaslatter@gmail.com\",\n
+        \       \"count\" : \"8\"\n      }, {\n        \"item\" : \"friendsforcindyryu@yahoo.com\",\n
+        \       \"count\" : \"8\"\n      } ],\n      \"smallest\" : \"?\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"displayStyle\" : \"email\",\n      \"align\" : \"left\"\n    }\n
+        \ }, {\n    \"id\" : 647763572,\n    \"name\" : \"candidate_committee_phone\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"The committee phone
+        number. In the case of a candidate, this is the phone number of the candidate,
+        not the candidate's committee.\",\n    \"fieldName\" : \"candidate_committee_phone\",\n
+        \   \"position\" : 21,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 49214868,\n    \"width\" : 171,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"35486\",\n      \"largest\" : \"Text or Call: (360) 472-2044\",\n      \"null\"
+        : \"22389\",\n      \"top\" : [ {\n        \"item\" : \"206-382-5552\",\n
+        \       \"count\" : \"415\"\n      }, {\n        \"item\" : \"206-682-7328\",\n
+        \       \"count\" : \"380\"\n      }, {\n        \"item\" : \"206-745-2010\",\n
+        \       \"count\" : \"325\"\n      }, {\n        \"item\" : \"425-466-0619\",\n
+        \       \"count\" : \"127\"\n      }, {\n        \"item\" : \"206-617-9762\",\n
+        \       \"count\" : \"123\"\n      }, {\n        \"item\" : \"360-634-8230\",\n
+        \       \"count\" : \"122\"\n      }, {\n        \"item\" : \"2063825552\",\n
+        \       \"count\" : \"114\"\n      }, {\n        \"item\" : \"360-628-8129\",\n
+        \       \"count\" : \"86\"\n      }, {\n        \"item\" : \"425-990-0404\",\n
+        \       \"count\" : \"73\"\n      }, {\n        \"item\" : \"2066827328\",\n
+        \       \"count\" : \"59\"\n      }, {\n        \"item\" : \"253-459-4758\",\n
+        \       \"count\" : \"59\"\n      }, {\n        \"item\" : \"253-392-7585\",\n
+        \       \"count\" : \"52\"\n      }, {\n        \"item\" : \"206-441-9762\",\n
+        \       \"count\" : \"51\"\n      }, {\n        \"item\" : \"206-281-8901\",\n
+        \       \"count\" : \"51\"\n      }, {\n        \"item\" : \"2064200133\",\n
+        \       \"count\" : \"49\"\n      }, {\n        \"item\" : \"509-949-7650\",\n
+        \       \"count\" : \"49\"\n      }, {\n        \"item\" : \"360-956-7279\",\n
+        \       \"count\" : \"38\"\n      }, {\n        \"item\" : \"206-486-0085\",\n
+        \       \"count\" : \"37\"\n      }, {\n        \"item\" : \"425-775-8449\",\n
+        \       \"count\" : \"37\"\n      }, {\n        \"item\" : \"2069472309\",\n
+        \       \"count\" : \"37\"\n      } ],\n      \"smallest\" : \"?\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"displayStyle\" : \"plain\",\n      \"align\" : \"left\"\n    }\n
+        \ }, {\n    \"id\" : 647763573,\n    \"name\" : \"office\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"The office sought by the candidate.\",\n
+        \   \"fieldName\" : \"office\",\n    \"position\" : 22,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 49214869,\n    \"width\" : 172,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"36865\",\n      \"largest\" : \"WATER & SEWER
+        COMMISSIONER\",\n      \"null\" : \"21010\",\n      \"top\" : [ {\n        \"item\"
+        : \"CITY COUNCIL MEMBER\",\n        \"count\" : \"9345\"\n      }, {\n        \"item\"
+        : \"SCHOOL DIRECTOR\",\n        \"count\" : \"7364\"\n      }, {\n        \"item\"
+        : \"FIRE COMMISSIONER\",\n        \"count\" : \"3083\"\n      }, {\n        \"item\"
+        : \"STATE REPRESENTATIVE\",\n        \"count\" : \"2514\"\n      }, {\n        \"item\"
+        : \"HOSPITAL COMMISSIONER\",\n        \"count\" : \"1247\"\n      }, {\n        \"item\"
+        : \"PORT COMMISSIONER\",\n        \"count\" : \"1215\"\n      }, {\n        \"item\"
+        : \"COUNTY COMMISSIONER\",\n        \"count\" : \"1200\"\n      }, {\n        \"item\"
+        : \"MAYOR\",\n        \"count\" : \"1193\"\n      }, {\n        \"item\" :
+        \"SUPERIOR COURT JUDGE\",\n        \"count\" : \"1096\"\n      }, {\n        \"item\"
+        : \"WATER & SEWER COMMISSIONER\",\n        \"count\" : \"1083\"\n      },
+        {\n        \"item\" : \"COUNTY CHARTER REVIEW COMMISSIONER\",\n        \"count\"
+        : \"1013\"\n      }, {\n        \"item\" : \"PARK & RECREATION COMMISSIONER\",\n
+        \       \"count\" : \"984\"\n      }, {\n        \"item\" : \"DISTRICT COURT
+        JUDGE\",\n        \"count\" : \"745\"\n      }, {\n        \"item\" : \"STATE
+        SENATOR\",\n        \"count\" : \"714\"\n      }, {\n        \"item\" : \"PUBLIC
+        UTILITY COMMISSIONER\",\n        \"count\" : \"569\"\n      }, {\n        \"item\"
+        : \"COUNTY COUNCIL MEMBER\",\n        \"count\" : \"543\"\n      }, {\n        \"item\"
+        : \"COUNTY SHERIFF\",\n        \"count\" : \"405\"\n      }, {\n        \"item\"
+        : \"COUNTY ASSESSOR\",\n        \"count\" : \"318\"\n      }, {\n        \"item\"
+        : \"COUNTY PROSECUTOR\",\n        \"count\" : \"312\"\n      }, {\n        \"item\"
+        : \"COUNTY AUDITOR\",\n        \"count\" : \"296\"\n      } ],\n      \"smallest\"
+        : \"APPEALS COURT JUDGE\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n
+        \     \"align\" : \"left\"\n    }\n  }, {\n    \"id\" : 647763574,\n    \"name\"
+        : \"office_code\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The numeric code that defines the office. For example the office code
+        31 defines the office of Mayor. Combined with the jurisdiction_code it defines
+        a particular office such as Mayor of Olympia.\",\n    \"fieldName\" : \"office_code\",\n
+        \   \"position\" : 23,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 50183614,\n    \"width\" : 75,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"36865\",\n      \"largest\" : \"69\",\n      \"null\" : \"21010\",\n      \"top\"
+        : [ {\n        \"item\" : \"32\",\n        \"count\" : \"9345\"\n      },
+        {\n        \"item\" : \"49\",\n        \"count\" : \"7364\"\n      }, {\n
+        \       \"item\" : \"44\",\n        \"count\" : \"3083\"\n      }, {\n        \"item\"
+        : \"13\",\n        \"count\" : \"2514\"\n      }, {\n        \"item\" : \"45\",\n
+        \       \"count\" : \"1247\"\n      }, {\n        \"item\" : \"47\",\n        \"count\"
+        : \"1215\"\n      }, {\n        \"item\" : \"23\",\n        \"count\" : \"1200\"\n
+        \     }, {\n        \"item\" : \"31\",\n        \"count\" : \"1193\"\n      },
+        {\n        \"item\" : \"16\",\n        \"count\" : \"1096\"\n      }, {\n
+        \       \"item\" : \"53\",\n        \"count\" : \"1083\"\n      }, {\n        \"item\"
+        : \"30\",\n        \"count\" : \"1013\"\n      }, {\n        \"item\" : \"46\",\n
+        \       \"count\" : \"984\"\n      }, {\n        \"item\" : \"17\",\n        \"count\"
+        : \"745\"\n      }, {\n        \"item\" : \"12\",\n        \"count\" : \"714\"\n
+        \     }, {\n        \"item\" : \"48\",\n        \"count\" : \"569\"\n      },
+        {\n        \"item\" : \"25\",\n        \"count\" : \"543\"\n      }, {\n        \"item\"
+        : \"27\",\n        \"count\" : \"405\"\n      }, {\n        \"item\" : \"21\",\n
+        \       \"count\" : \"318\"\n      }, {\n        \"item\" : \"26\",\n        \"count\"
+        : \"312\"\n      }, {\n        \"item\" : \"20\",\n        \"count\" : \"296\"\n
+        \     } ],\n      \"smallest\" : \"03\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n
+        \     \"align\" : \"left\"\n    }\n  }, {\n    \"id\" : 647763575,\n    \"name\"
+        : \"jurisdiction\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The political jurisdiction associated with the office of a candidate or
+        the jurisdiction of a ballot measure in the case of a political committee
+        supporting or opposing a ballot measure. This field will be empty when a candidate
+        or ballot measure jurisdiction is statewide.\",\n    \"fieldName\" : \"jurisdiction\",\n
+        \   \"position\" : 24,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 49214870,\n    \"width\" : 244,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"37718\",\n      \"largest\" : \"ZILLAH SD 205\",\n      \"null\" : \"20157\",\n
+        \     \"top\" : [ {\n        \"item\" : \"CITY OF SEATTLE\",\n        \"count\"
+        : \"457\"\n      }, {\n        \"item\" : \"State of Washington\",\n        \"count\"
+        : \"452\"\n      }, {\n        \"item\" : \"CLARK CO\",\n        \"count\"
+        : \"367\"\n      }, {\n        \"item\" : \"PIERCE CO\",\n        \"count\"
+        : \"334\"\n      }, {\n        \"item\" : \"KING CO SUPERIOR COURT\",\n        \"count\"
+        : \"287\"\n      }, {\n        \"item\" : \"SNOHOMISH CO\",\n        \"count\"
+        : \"270\"\n      }, {\n        \"item\" : \"WHATCOM CO\",\n        \"count\"
+        : \"254\"\n      }, {\n        \"item\" : \"KING CO\",\n        \"count\"
+        : \"237\"\n      }, {\n        \"item\" : \"CLALLAM CO\",\n        \"count\"
+        : \"206\"\n      }, {\n        \"item\" : \"SAN JUAN CO\",\n        \"count\"
+        : \"169\"\n      }, {\n        \"item\" : \"CITY OF SPOKANE\",\n        \"count\"
+        : \"167\"\n      }, {\n        \"item\" : \"CITY OF TACOMA\",\n        \"count\"
+        : \"166\"\n      }, {\n        \"item\" : \"YAKIMA CO\",\n        \"count\"
+        : \"164\"\n      }, {\n        \"item\" : \"SKAGIT CO\",\n        \"count\"
+        : \"160\"\n      }, {\n        \"item\" : \"LEWIS CO\",\n        \"count\"
+        : \"147\"\n      }, {\n        \"item\" : \"ASOTIN CO\",\n        \"count\"
+        : \"134\"\n      }, {\n        \"item\" : \"JEFFERSON CO\",\n        \"count\"
+        : \"131\"\n      }, {\n        \"item\" : \"SPOKANE CO\",\n        \"count\"
+        : \"130\"\n      }, {\n        \"item\" : \"CITY OF EVERETT\",\n        \"count\"
+        : \"123\"\n      }, {\n        \"item\" : \"PIERCE CO SUPERIOR COURT\",\n
+        \       \"count\" : \"122\"\n      } ],\n      \"smallest\" : \"ABERDEEN SD
+        005\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n      \"align\"
+        : \"left\"\n    }\n  }, {\n    \"id\" : 647763576,\n    \"name\" : \"jurisdiction_code\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"The unique identifier
+        of the jurisdiction. It is associated with the office of a candidate or the
+        jurisdiction of a ballot measure in the case of a political committee supporting
+        or opposing a ballot measure. This field will be empty when a candidate or
+        ballot measure jurisdiction is statewide.\",\n    \"fieldName\" : \"jurisdiction_code\",\n
+        \   \"position\" : 25,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 49214871,\n    \"width\" : 103,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"37698\",\n      \"largest\" : \"9969\",\n      \"null\" : \"20177\",\n
+        \     \"top\" : [ {\n        \"item\" : \"4048\",\n        \"count\" : \"457\"\n
+        \     }, {\n        \"item\" : \"1000\",\n        \"count\" : \"452\"\n      },
+        {\n        \"item\" : \"3147\",\n        \"count\" : \"367\"\n      }, {\n
+        \       \"item\" : \"3879\",\n        \"count\" : \"334\"\n      }, {\n        \"item\"
+        : \"3536\",\n        \"count\" : \"287\"\n      }, {\n        \"item\" : \"4107\",\n
+        \       \"count\" : \"270\"\n      }, {\n        \"item\" : \"4335\",\n        \"count\"
+        : \"254\"\n      }, {\n        \"item\" : \"5090\",\n        \"count\" : \"237\"\n
+        \     }, {\n        \"item\" : \"3133\",\n        \"count\" : \"206\"\n      },
+        {\n        \"item\" : \"4038\",\n        \"count\" : \"169\"\n      }, {\n
+        \       \"item\" : \"4150\",\n        \"count\" : \"167\"\n      }, {\n        \"item\"
+        : \"4217\",\n        \"count\" : \"166\"\n      }, {\n        \"item\" : \"4418\",\n
+        \       \"count\" : \"164\"\n      }, {\n        \"item\" : \"4064\",\n        \"count\"
+        : \"160\"\n      }, {\n        \"item\" : \"3626\",\n        \"count\" : \"147\"\n
+        \     }, {\n        \"item\" : \"3029\",\n        \"count\" : \"134\"\n      },
+        {\n        \"item\" : \"3433\",\n        \"count\" : \"131\"\n      }, {\n
+        \       \"item\" : \"4151\",\n        \"count\" : \"130\"\n      }, {\n        \"item\"
+        : \"3280\",\n        \"count\" : \"123\"\n      }, {\n        \"item\" : \"3884\",\n
+        \       \"count\" : \"122\"\n      } ],\n      \"smallest\" : \"1000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : {\n      \"displayStyle\" : \"plain\",\n      \"align\" :
+        \"left\"\n    }\n  }, {\n    \"id\" : 647763577,\n    \"name\" : \"jurisdiction_county\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"The county associated
+        with the jurisdiction of a candidate or the jurisdiction of a ballot measure
+        in the case of a political committee supporting or opposing a ballot measure.
+        Multi-county jurisdictions are reported as the primary county. This field
+        will be empty when a candidate or ballot measure jurisdiction is statewide.\",\n
+        \   \"fieldName\" : \"jurisdiction_county\",\n    \"position\" : 26,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 49214872,\n    \"width\" : 121,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"37058\",\n      \"largest\" : \"YAKIMA\",\n      \"null\"
+        : \"20817\",\n      \"top\" : [ {\n        \"item\" : \"KING\",\n        \"count\"
+        : \"6639\"\n      }, {\n        \"item\" : \"PIERCE\",\n        \"count\"
+        : \"2923\"\n      }, {\n        \"item\" : \"SNOHOMISH\",\n        \"count\"
+        : \"2903\"\n      }, {\n        \"item\" : \"SPOKANE\",\n        \"count\"
+        : \"1658\"\n      }, {\n        \"item\" : \"CLARK\",\n        \"count\" :
+        \"1618\"\n      }, {\n        \"item\" : \"YAKIMA\",\n        \"count\" :
+        \"1364\"\n      }, {\n        \"item\" : \"WHATCOM\",\n        \"count\" :
+        \"1319\"\n      }, {\n        \"item\" : \"KITSAP\",\n        \"count\" :
+        \"1178\"\n      }, {\n        \"item\" : \"SKAGIT\",\n        \"count\" :
+        \"1163\"\n      }, {\n        \"item\" : \"THURSTON\",\n        \"count\"
+        : \"1154\"\n      }, {\n        \"item\" : \"BENTON\",\n        \"count\"
+        : \"961\"\n      }, {\n        \"item\" : \"GRANT\",\n        \"count\" :
+        \"957\"\n      }, {\n        \"item\" : \"GRAYS HARBOR\",\n        \"count\"
+        : \"939\"\n      }, {\n        \"item\" : \"LEWIS\",\n        \"count\" :
+        \"904\"\n      }, {\n        \"item\" : \"CLALLAM\",\n        \"count\" :
+        \"831\"\n      }, {\n        \"item\" : \"COWLITZ\",\n        \"count\" :
+        \"825\"\n      }, {\n        \"item\" : \"CHELAN\",\n        \"count\" : \"782\"\n
+        \     }, {\n        \"item\" : \"MASON\",\n        \"count\" : \"665\"\n      },
+        {\n        \"item\" : \"OKANOGAN\",\n        \"count\" : \"658\"\n      },
+        {\n        \"item\" : \"WHITMAN\",\n        \"count\" : \"614\"\n      } ],\n
+        \     \"smallest\" : \"ADAMS\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n
+        \     \"align\" : \"left\"\n    }\n  }, {\n    \"id\" : 647763578,\n    \"name\"
+        : \"jurisdiction_type\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The type of jurisdiction this a candidate office represents: Statewide,
+        Local, Judicial, etc. In the case of a committee supporting or opposing a
+        ballot measure, it is the jurisdiction type of the ballot measure jurisdiction.\",\n
+        \   \"fieldName\" : \"jurisdiction_type\",\n    \"position\" : 27,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 49214873,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"37654\",\n      \"largest\" : \"Various\",\n      \"null\"
+        : \"20221\",\n      \"top\" : [ {\n        \"item\" : \"Local\",\n        \"count\"
+        : \"31025\"\n      }, {\n        \"item\" : \"Legislative\",\n        \"count\"
+        : \"3228\"\n      }, {\n        \"item\" : \"Judicial\",\n        \"count\"
+        : \"2208\"\n      }, {\n        \"item\" : \"School District\",\n        \"count\"
+        : \"351\"\n      }, {\n        \"item\" : \"Statewide\",\n        \"count\"
+        : \"341\"\n      }, {\n        \"item\" : \"City\",\n        \"count\" : \"193\"\n
+        \     }, {\n        \"item\" : \"County\",\n        \"count\" : \"115\"\n
+        \     }, {\n        \"item\" : \"State\",\n        \"count\" : \"111\"\n      },
+        {\n        \"item\" : \"Fire District\",\n        \"count\" : \"37\"\n      },
+        {\n        \"item\" : \"Hospital District\",\n        \"count\" : \"17\"\n
+        \     }, {\n        \"item\" : \"Various\",\n        \"count\" : \"13\"\n
+        \     }, {\n        \"item\" : \"Park and Rec District\",\n        \"count\"
+        : \"8\"\n      }, {\n        \"item\" : \"Port\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"Public Utility District\",\n        \"count\"
+        : \"2\"\n      }, {\n        \"item\" : \"Appointed\",\n        \"count\"
+        : \"2\"\n      } ],\n      \"smallest\" : \"Appointed\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"displayStyle\" : \"plain\",\n      \"align\" : \"left\"\n    }\n
+        \ }, {\n    \"id\" : 647763579,\n    \"name\" : \"jurisdiction_voters\",\n
+        \   \"dataTypeName\" : \"number\",\n    \"description\" : \"The number of
+        registered voters in the jurisdiction. This number is based on the voter count
+        of the prior year's election.\",\n    \"fieldName\" : \"jurisdiction_voters\",\n
+        \   \"position\" : 28,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\"
+        : 151612386,\n    \"cachedContents\" : {\n      \"non_null\" : \"34538\",\n
+        \     \"largest\" : \"5098691\",\n      \"null\" : \"23337\",\n      \"top\"
+        : [ {\n        \"item\" : \"243155\",\n        \"count\" : \"112\"\n      },
+        {\n        \"item\" : \"441987\",\n        \"count\" : \"94\"\n      }, {\n
+        \       \"item\" : \"73724\",\n        \"count\" : \"89\"\n      }, {\n        \"item\"
+        : \"463183\",\n        \"count\" : \"75\"\n      }, {\n        \"item\" :
+        \"416727\",\n        \"count\" : \"75\"\n      }, {\n        \"item\" : \"580880\",\n
+        \       \"count\" : \"71\"\n      }, {\n        \"item\" : \"1081940\",\n
+        \       \"count\" : \"63\"\n      }, {\n        \"item\" : \"1190493\",\n
+        \       \"count\" : \"61\"\n      }, {\n        \"item\" : \"414727\",\n        \"count\"
+        : \"60\"\n      }, {\n        \"item\" : \"741235\",\n        \"count\" :
+        \"59\"\n      }, {\n        \"item\" : \"293107\",\n        \"count\" : \"59\"\n
+        \     }, {\n        \"item\" : \"1330075\",\n        \"count\" : \"58\"\n
+        \     }, {\n        \"item\" : \"483946\",\n        \"count\" : \"57\"\n      },
+        {\n        \"item\" : \"159720\",\n        \"count\" : \"56\"\n      }, {\n
+        \       \"item\" : \"1379405\",\n        \"count\" : \"56\"\n      }, {\n
+        \       \"item\" : \"22789\",\n        \"count\" : \"56\"\n      }, {\n        \"item\"
+        : \"502553\",\n        \"count\" : \"55\"\n      }, {\n        \"item\" :
+        \"46069\",\n        \"count\" : \"55\"\n      }, {\n        \"item\" : \"127669\",\n
+        \       \"count\" : \"54\"\n      }, {\n        \"item\" : \"554554\",\n        \"count\"
+        : \"54\"\n      } ],\n      \"smallest\" : \"0\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n
+        \   \"id\" : 647763580,\n    \"name\" : \"jurisdiction_reporting_code\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"Jurisdictions have
+        different reporting requirements based on the jurisdiction size and local
+        laws adopted by certain jurisdictions. \\\"N\\\" indicates that there are
+        no mandatory reporting requirements. \\\"F\\\" indicates that candidates are
+        only required to file a financial affairs statement. \\\"C\\\" indicates that
+        candidates are required to file both a financial affairs statement and a candidate
+        registration. Candidates in an \\\"N\\\" or \\\"F\\\" jurisdiction may still
+        have reporting requirements depending on the amount their campaign raises
+        or spends.\",\n    \"fieldName\" : \"jurisdiction_reporting_code\",\n    \"position\"
+        : 29,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 151612385,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"36735\",\n      \"largest\"
+        : \"N\",\n      \"null\" : \"21140\",\n      \"top\" : [ {\n        \"item\"
+        : \"C\",\n        \"count\" : \"28613\"\n      }, {\n        \"item\" : \"F\",\n
+        \       \"count\" : \"4995\"\n      }, {\n        \"item\" : \"N\",\n        \"count\"
+        : \"3127\"\n      } ],\n      \"smallest\" : \"C\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n
+        \   \"id\" : 647763581,\n    \"name\" : \"jurisdiction_reporting_requirement\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"Text description
+        of the codes in jurisdiction_reporting_code\",\n    \"fieldName\" : \"jurisdiction_reporting_requirement\",\n
+        \   \"position\" : 30,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 151612384,\n    \"cachedContents\" : {\n      \"non_null\" : \"36869\",\n
+        \     \"largest\" : \"Registration and financial affairs\",\n      \"null\"
+        : \"21006\",\n      \"top\" : [ {\n        \"item\" : \"Registration and financial
+        affairs\",\n        \"count\" : \"28747\"\n      }, {\n        \"item\" :
+        \"Financial affairs only\",\n        \"count\" : \"4995\"\n      }, {\n        \"item\"
+        : \"No reporting required\",\n        \"count\" : \"3127\"\n      } ],\n      \"smallest\"
+        : \"Financial affairs only\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763582,\n
+        \   \"name\" : \"committee_category\",\n    \"dataTypeName\" : \"text\",\n
+        \   \"description\" : \"This column contains a category for a political committee
+        (PAC) for example:  Continuing Political Committee, Party Committee,  committees
+        Affiliated with a party, Single election year committee, School levy committee,
+        Local ballot initiative, Caucus political committee, Statewide Initiative
+        committee.\",\n    \"fieldName\" : \"committee_category\",\n    \"position\"
+        : 31,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 53991264,\n
+        \   \"width\" : 178,\n    \"cachedContents\" : {\n      \"non_null\" : \"48947\",\n
+        \     \"largest\" : \"Surplus\",\n      \"null\" : \"8928\",\n      \"top\"
+        : [ {\n        \"item\" : \"Candidate\",\n        \"count\" : \"28061\"\n
+        \     }, {\n        \"item\" : \"Other\",\n        \"count\" : \"4704\"\n
+        \     }, {\n        \"item\" : \"Continuing Committee (Business)\",\n        \"count\"
+        : \"2401\"\n      }, {\n        \"item\" : \"Issue\",\n        \"count\" :
+        \"1783\"\n      }, {\n        \"item\" : \"Local Ballot Measure\",\n        \"count\"
+        : \"1430\"\n      }, {\n        \"item\" : \"Continuing Committee (Union)\",\n
+        \       \"count\" : \"1309\"\n      }, {\n        \"item\" : \"Continuing
+        Committee\",\n        \"count\" : \"1130\"\n      }, {\n        \"item\" :
+        \"Democratic Leg District Party\",\n        \"count\" : \"1113\"\n      },
+        {\n        \"item\" : \"Out-of-state political committee\",\n        \"count\"
+        : \"1045\"\n      }, {\n        \"item\" : \"Education\",\n        \"count\"
+        : \"1025\"\n      }, {\n        \"item\" : \"Republican Leg District Party\",\n
+        \       \"count\" : \"893\"\n      }, {\n        \"item\" : \"Republican County
+        Party\",\n        \"count\" : \"848\"\n      }, {\n        \"item\" : \"Democratic
+        County Party\",\n        \"count\" : \"793\"\n      }, {\n        \"item\"
+        : \"Single Election Committee\",\n        \"count\" : \"623\"\n      }, {\n
+        \       \"item\" : \"Democratic Other\",\n        \"count\" : \"472\"\n      },
+        {\n        \"item\" : \"Republican Other\",\n        \"count\" : \"418\"\n
+        \     }, {\n        \"item\" : \"Minor Party\",\n        \"count\" : \"332\"\n
+        \     }, {\n        \"item\" : \"Statewide Ballot Measure\",\n        \"count\"
+        : \"330\"\n      }, {\n        \"item\" : \"Democratic Caucus Affiliated\",\n
+        \       \"count\" : \"37\"\n      }, {\n        \"item\" : \"Democratic Caucus\",\n
+        \       \"count\" : \"37\"\n      } ],\n      \"smallest\" : \"Candidate\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : { }\n  }, {\n    \"id\" : 647763583,\n    \"name\" : \"political_committee_type\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"This column designates
+        the persuasion of the PAC; for example, Business, union, PAC, etc.\",\n    \"fieldName\"
+        : \"political_committee_type\",\n    \"position\" : 32,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 53991522,\n    \"width\" : 182,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"57875\",\n      \"largest\" : \"Statewide Ballot
+        Measure\",\n      \"null\" : \"0\",\n      \"top\" : [ {\n        \"item\"
+        : \"Candidate\",\n        \"count\" : \"36869\"\n      }, {\n        \"item\"
+        : \"Other\",\n        \"count\" : \"4814\"\n      }, {\n        \"item\" :
+        \"Continuing Committee (Business)\",\n        \"count\" : \"2401\"\n      },
+        {\n        \"item\" : \"Issue\",\n        \"count\" : \"1783\"\n      }, {\n
+        \       \"item\" : \"Local Ballot Measure\",\n        \"count\" : \"1430\"\n
+        \     }, {\n        \"item\" : \"Continuing Committee (Union)\",\n        \"count\"
+        : \"1309\"\n      }, {\n        \"item\" : \"Continuing Committee\",\n        \"count\"
+        : \"1130\"\n      }, {\n        \"item\" : \"Democratic Leg District Party\",\n
+        \       \"count\" : \"1113\"\n      }, {\n        \"item\" : \"Out-of-State\",\n
+        \       \"count\" : \"1045\"\n      }, {\n        \"item\" : \"Education\",\n
+        \       \"count\" : \"1025\"\n      }, {\n        \"item\" : \"Republican
+        Leg District Party\",\n        \"count\" : \"893\"\n      }, {\n        \"item\"
+        : \"Republican County Party\",\n        \"count\" : \"848\"\n      }, {\n
+        \       \"item\" : \"Democratic County Party\",\n        \"count\" : \"793\"\n
+        \     }, {\n        \"item\" : \"Single Election Committee\",\n        \"count\"
+        : \"623\"\n      }, {\n        \"item\" : \"Democratic Other\",\n        \"count\"
+        : \"472\"\n      }, {\n        \"item\" : \"Republican Other\",\n        \"count\"
+        : \"418\"\n      }, {\n        \"item\" : \"Minor Party\",\n        \"count\"
+        : \"332\"\n      }, {\n        \"item\" : \"Statewide Ballot Measure\",\n
+        \       \"count\" : \"330\"\n      }, {\n        \"item\" : \"Democratic Caucus
+        Affiliated\",\n        \"count\" : \"37\"\n      }, {\n        \"item\" :
+        \"Democratic Caucus\",\n        \"count\" : \"37\"\n      } ],\n      \"smallest\"
+        : \"Candidate\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763584,\n    \"name\"
+        : \"bonafide_committee\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"An X in this column means this is a bona fide party committee\",\n    \"fieldName\"
+        : \"bonafide_committee\",\n    \"position\" : 33,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 53991589,\n    \"width\" : 126,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"4071\",\n      \"largest\" : \"X\",\n      \"null\"
+        : \"53804\",\n      \"top\" : [ {\n        \"item\" : \"X\",\n        \"count\"
+        : \"4071\"\n      } ],\n      \"smallest\" : \"X\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n
+        \   \"id\" : 647763585,\n    \"name\" : \"bonafide_type\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"The type of bonafide party committee,
+        for example State Party, County Party, Leg Dist Party, party Associated committee.\",\n
+        \   \"fieldName\" : \"bonafide_type\",\n    \"position\" : 34,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 53991630,\n    \"width\" : 152,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"4961\",\n      \"largest\" : \"State Party\",\n
+        \     \"null\" : \"52914\",\n      \"top\" : [ {\n        \"item\" : \"Leg
+        Dist Party\",\n        \"count\" : \"2020\"\n      }, {\n        \"item\"
+        : \"County Party\",\n        \"count\" : \"1659\"\n      }, {\n        \"item\"
+        : \"Associated\",\n        \"count\" : \"890\"\n      }, {\n        \"item\"
+        : \"Minor Party\",\n        \"count\" : \"320\"\n      }, {\n        \"item\"
+        : \"State Party\",\n        \"count\" : \"72\"\n      } ],\n      \"smallest\"
+        : \"Associated\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763586,\n    \"name\"
+        : \"position\",\n    \"dataTypeName\" : \"text\",\n    \"description\" : \"The
+        position associated with an office. This field typically applies to jurisdictions
+        that have multiple positions or seats. This field does not apply to political
+        committees.\",\n    \"fieldName\" : \"position\",\n    \"position\" : 35,\n
+        \   \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 50277060,\n    \"width\"
+        : 100,\n    \"cachedContents\" : {\n      \"non_null\" : \"15580\",\n      \"largest\"
+        : \"Superior Court Judge Position 9\",\n      \"null\" : \"42295\",\n      \"top\"
+        : [ {\n        \"item\" : \"2\",\n        \"count\" : \"3564\"\n      }, {\n
+        \       \"item\" : \"1\",\n        \"count\" : \"3509\"\n      }, {\n        \"item\"
+        : \"3\",\n        \"count\" : \"2760\"\n      }, {\n        \"item\" : \"4\",\n
+        \       \"count\" : \"1834\"\n      }, {\n        \"item\" : \"5\",\n        \"count\"
+        : \"1783\"\n      }, {\n        \"item\" : \"7\",\n        \"count\" : \"573\"\n
+        \     }, {\n        \"item\" : \"6\",\n        \"count\" : \"538\"\n      },
+        {\n        \"item\" : \"8\",\n        \"count\" : \"76\"\n      }, {\n        \"item\"
+        : \"9\",\n        \"count\" : \"42\"\n      }, {\n        \"item\" : \"10\",\n
+        \       \"count\" : \"25\"\n      }, {\n        \"item\" : \"City Council
+        Member District 1, Position 1\",\n        \"count\" : \"19\"\n      }, {\n
+        \       \"item\" : \"11\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"City Council Member District 1, Position 2\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"Charter Review Commissioner District 2\",\n
+        \       \"count\" : \"17\"\n      }, {\n        \"item\" : \"Charter Review
+        Commissioner District 1, Position 3\",\n        \"count\" : \"17\"\n      },
+        {\n        \"item\" : \"Charter Review Commissioner District 3\",\n        \"count\"
+        : \"16\"\n      }, {\n        \"item\" : \"Charter Review Commissioner District
+        1, Position 1\",\n        \"count\" : \"16\"\n      }, {\n        \"item\"
+        : \"Charter Review Commissioner District 1, Position 2\",\n        \"count\"
+        : \"16\"\n      }, {\n        \"item\" : \"12\",\n        \"count\" : \"16\"\n
+        \     }, {\n        \"item\" : \"City Council Member District 2, Position
+        2\",\n        \"count\" : \"15\"\n      } ],\n      \"smallest\" : \"1\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : { }\n  }, {\n    \"id\" : 647763587,\n    \"name\" : \"party_code\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"Unique code that
+        represents a candidates party. i.e. R represents Republican.\",\n    \"fieldName\"
+        : \"party_code\",\n    \"position\" : 36,\n    \"renderTypeName\" : \"text\",\n
+        \   \"tableColumnId\" : 50879709,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"18201\",\n      \"largest\" : \"SL\",\n      \"null\"
+        : \"39674\",\n      \"top\" : [ {\n        \"item\" : \"N\",\n        \"count\"
+        : \"9627\"\n      }, {\n        \"item\" : \"R\",\n        \"count\" : \"3430\"\n
+        \     }, {\n        \"item\" : \"D\",\n        \"count\" : \"2652\"\n      },
+        {\n        \"item\" : \"NO\",\n        \"count\" : \"1780\"\n      }, {\n
+        \       \"item\" : \"I\",\n        \"count\" : \"358\"\n      }, {\n        \"item\"
+        : \"O\",\n        \"count\" : \"224\"\n      }, {\n        \"item\" : \"L\",\n
+        \       \"count\" : \"103\"\n      }, {\n        \"item\" : \"G\",\n        \"count\"
+        : \"13\"\n      }, {\n        \"item\" : \"CP\",\n        \"count\" : \"7\"\n
+        \     }, {\n        \"item\" : \"S\",\n        \"count\" : \"5\"\n      },
+        {\n        \"item\" : \"SL\",\n        \"count\" : \"2\"\n      } ],\n      \"smallest\"
+        : \"CP\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763588,\n    \"name\"
+        : \"party\",\n    \"dataTypeName\" : \"text\",\n    \"description\" : \"The
+        political party as declared by the candidate on their C1 registration form.
+        Contains only parties recognized by Washington State law.\",\n    \"fieldName\"
+        : \"party\",\n    \"position\" : 37,\n    \"renderTypeName\" : \"text\",\n
+        \   \"tableColumnId\" : 49214874,\n    \"width\" : 160,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"22361\",\n      \"largest\" : \"WORKERS WORLD\",\n
+        \     \"null\" : \"35514\",\n      \"top\" : [ {\n        \"item\" : \"NON
+        PARTISAN\",\n        \"count\" : \"9627\"\n      }, {\n        \"item\" :
+        \"REPUBLICAN\",\n        \"count\" : \"5274\"\n      }, {\n        \"item\"
+        : \"DEMOCRATIC\",\n        \"count\" : \"4631\"\n      }, {\n        \"item\"
+        : \"NONE\",\n        \"count\" : \"1808\"\n      }, {\n        \"item\" :
+        \"INDEPENDENT\",\n        \"count\" : \"362\"\n      }, {\n        \"item\"
+        : \"OTHER\",\n        \"count\" : \"243\"\n      }, {\n        \"item\" :
+        \"GREEN\",\n        \"count\" : \"206\"\n      }, {\n        \"item\" : \"LIBERTARIAN\",\n
+        \       \"count\" : \"189\"\n      }, {\n        \"item\" : \"CONSTITUTION\",\n
+        \       \"count\" : \"11\"\n      }, {\n        \"item\" : \"SOCIALIST WORKERS\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"AMERICAN HERITAGE\",\n
+        \       \"count\" : \"2\"\n      }, {\n        \"item\" : \"SOCIALISM AND
+        LIBERATION\",\n        \"count\" : \"2\"\n      }, {\n        \"item\" : \"WORKERS
+        WORLD\",\n        \"count\" : \"1\"\n      } ],\n      \"smallest\" : \"AMERICAN
+        HERITAGE\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n      \"align\"
+        : \"left\"\n    }\n  }, {\n    \"id\" : 647763589,\n    \"name\" : \"election_date\",\n
+        \   \"dataTypeName\" : \"calendar_date\",\n    \"description\" : \"This is
+        the calendar month/day/year of the election where a candidate is elected to
+        office or the date of the election for a ballot initiative committee.\",\n
+        \   \"fieldName\" : \"election_date\",\n    \"position\" : 38,\n    \"renderTypeName\"
+        : \"calendar_date\",\n    \"tableColumnId\" : 49214875,\n    \"width\" : 269,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"31613\",\n      \"largest\"
+        : \"2030-11-05T00:00:00.000\",\n      \"null\" : \"26262\",\n      \"top\"
+        : [ {\n        \"item\" : \"2025-11-04T00:00:00.000\",\n        \"count\"
+        : \"2500\"\n      }, {\n        \"item\" : \"2023-11-07T00:00:00.000\",\n
+        \       \"count\" : \"2476\"\n      }, {\n        \"item\" : \"2021-11-02T00:00:00.000\",\n
+        \       \"count\" : \"2464\"\n      }, {\n        \"item\" : \"2019-11-05T00:00:00.000\",\n
+        \       \"count\" : \"2150\"\n      }, {\n        \"item\" : \"2017-11-07T00:00:00.000\",\n
+        \       \"count\" : \"2073\"\n      }, {\n        \"item\" : \"2015-11-03T00:00:00.000\",\n
+        \       \"count\" : \"2065\"\n      }, {\n        \"item\" : \"2011-11-08T00:00:00.000\",\n
+        \       \"count\" : \"1970\"\n      }, {\n        \"item\" : \"2013-11-05T00:00:00.000\",\n
+        \       \"count\" : \"1922\"\n      }, {\n        \"item\" : \"2009-11-03T00:00:00.000\",\n
+        \       \"count\" : \"1915\"\n      }, {\n        \"item\" : \"2010-11-02T00:00:00.000\",\n
+        \       \"count\" : \"1338\"\n      }, {\n        \"item\" : \"2018-11-06T00:00:00.000\",\n
+        \       \"count\" : \"1326\"\n      }, {\n        \"item\" : \"2014-11-04T00:00:00.000\",\n
+        \       \"count\" : \"1293\"\n      }, {\n        \"item\" : \"2026-11-03T00:00:00.000\",\n
+        \       \"count\" : \"1182\"\n      }, {\n        \"item\" : \"2022-11-08T00:00:00.000\",\n
+        \       \"count\" : \"1153\"\n      }, {\n        \"item\" : \"2020-11-03T00:00:00.000\",\n
+        \       \"count\" : \"1092\"\n      }, {\n        \"item\" : \"2012-11-06T00:00:00.000\",\n
+        \       \"count\" : \"1089\"\n      }, {\n        \"item\" : \"2024-11-05T00:00:00.000\",\n
+        \       \"count\" : \"1080\"\n      }, {\n        \"item\" : \"2016-11-08T00:00:00.000\",\n
+        \       \"count\" : \"1045\"\n      }, {\n        \"item\" : \"2008-11-04T00:00:00.000\",\n
+        \       \"count\" : \"202\"\n      }, {\n        \"item\" : \"2007-11-06T00:00:00.000\",\n
+        \       \"count\" : \"156\"\n      } ],\n      \"smallest\" : \"2007-11-06T00:00:00.000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : {\n      \"view\" : \"date\",\n      \"align\" : \"left\"\n
+        \   }\n  }, {\n    \"id\" : 647763590,\n    \"name\" : \"reporting_option\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"This field represents
+        the level of reporting required by the filer. The FULL reporting option requires
+        all contribution and expenditure reports. The MINI reporting option does not
+        require any reports after the C1 registration report is filed. Please consult
+        the PDC web site for more information regarding reporting options.\",\n    \"fieldName\"
+        : \"reporting_option\",\n    \"position\" : 39,\n    \"renderTypeName\" :
+        \"text\",\n    \"tableColumnId\" : 49214876,\n    \"width\" : 292,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"38341\",\n      \"largest\" : \"mini\",\n      \"null\"
+        : \"19534\",\n      \"top\" : [ {\n        \"item\" : \"full\",\n        \"count\"
+        : \"26216\"\n      }, {\n        \"item\" : \"mini\",\n        \"count\" :
+        \"12125\"\n      } ],\n      \"smallest\" : \"full\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : {\n      \"displayStyle\"
+        : \"plain\",\n      \"align\" : \"left\"\n    }\n  }, {\n    \"id\" : 647763591,\n
+        \   \"name\" : \"active_candidate\",\n    \"dataTypeName\" : \"checkbox\",\n
+        \   \"description\" : \"Indicates that a candidate campaign is considered
+        \\\"active\\\" in the election. Candidates who have withdrawn or discontinued
+        their campaigns are not considered active. Also candidates who registered
+        their campaign with the PDC but did not formally declare their candidacy with
+        elections officials during or after the declarations period are not considered
+        active. Candidates who did not advance from the primary election or did not
+        win the general election are still considered active. Campaigns prior to 2024
+        may have incomplete or missing data for this field.\",\n    \"fieldName\"
+        : \"active_candidate\",\n    \"position\" : 40,\n    \"renderTypeName\" :
+        \"checkbox\",\n    \"tableColumnId\" : 153711773,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"36869\",\n      \"null\" : \"21006\",\n      \"top\"
+        : [ {\n        \"item\" : true,\n        \"count\" : \"36164\"\n      }, {\n
+        \       \"item\" : false,\n        \"count\" : \"705\"\n      } ],\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  }, {\n    \"id\" : 647763592,\n    \"name\" : \"on_primary_election_ballot\",\n
+        \   \"dataTypeName\" : \"checkbox\",\n    \"description\" : \"Indicates that
+        the candidate is appearing on the primary election ballot. This datum is only
+        available after election status has been determined and the field will be
+        null/empty before that point. Campaigns prior to 2024 may have incomplete
+        or missing data for this field.\",\n    \"fieldName\" : \"on_primary_election_ballot\",\n
+        \   \"position\" : 41,\n    \"renderTypeName\" : \"checkbox\",\n    \"tableColumnId\"
+        : 153711772,\n    \"cachedContents\" : {\n      \"non_null\" : \"17840\",\n
+        \     \"null\" : \"40035\",\n      \"top\" : [ {\n        \"item\" : true,\n
+        \       \"count\" : \"11088\"\n      }, {\n        \"item\" : false,\n        \"count\"
+        : \"6752\"\n      } ],\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763593,\n
+        \   \"name\" : \"on_general_election_ballot\",\n    \"dataTypeName\" : \"checkbox\",\n
+        \   \"description\" : \"Indicates that the candidate is appearing on the general
+        election ballot. This datum is only available after election status has been
+        determined and the field will be null/empty before that point. Campaigns prior
+        to 2024 may have incomplete or missing data for this field.\",\n    \"fieldName\"
+        : \"on_general_election_ballot\",\n    \"position\" : 42,\n    \"renderTypeName\"
+        : \"checkbox\",\n    \"tableColumnId\" : 153711771,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"17931\",\n      \"null\" : \"39944\",\n      \"top\"
+        : [ {\n        \"item\" : true,\n        \"count\" : \"15378\"\n      }, {\n
+        \       \"item\" : false,\n        \"count\" : \"2553\"\n      } ],\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  }, {\n    \"id\" : 647763594,\n    \"name\" : \"primary_election_status\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"The most recent
+        status for a candidate in the primary election. Upon registration, this field
+        is empty. After the primary election, the status of the campaign is assigned
+        as Lost in primary; Judge certified before primary; Not in primary; Won in
+        primary; Unopposed in primary. \",\n    \"fieldName\" : \"primary_election_status\",\n
+        \   \"position\" : 43,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 49214877,\n    \"width\" : 376,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"29397\",\n      \"largest\" : \"Unopposed in primary\",\n      \"null\"
+        : \"28478\",\n      \"top\" : [ {\n        \"item\" : \"Qualified for general\",\n
+        \       \"count\" : \"16114\"\n      }, {\n        \"item\" : \"Not in primary\",\n
+        \       \"count\" : \"8188\"\n      }, {\n        \"item\" : \"Lost in primary\",\n
+        \       \"count\" : \"4062\"\n      }, {\n        \"item\" : \"Judge certified
+        before primary\",\n        \"count\" : \"564\"\n      }, {\n        \"item\"
+        : \"Unopposed in primary\",\n        \"count\" : \"469\"\n      } ],\n      \"smallest\"
+        : \"Judge certified before primary\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n
+        \     \"align\" : \"left\"\n    }\n  }, {\n    \"id\" : 647763595,\n    \"name\"
+        : \"general_election_status\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"For candidates, this field represents the status at a point in time. The
+        field starts out as empty; after the general election, the status of the campaign
+        is assigned as Lost in general; Judge certified before general; Won in general;
+        Unopposed in general. \",\n    \"fieldName\" : \"general_election_status\",\n
+        \   \"position\" : 44,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 49214878,\n    \"width\" : 376,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"26256\",\n      \"largest\" : \"Won in general\",\n      \"null\" : \"31619\",\n
+        \     \"top\" : [ {\n        \"item\" : \"Won in general\",\n        \"count\"
+        : \"13998\"\n      }, {\n        \"item\" : \"Lost in general\",\n        \"count\"
+        : \"8103\"\n      }, {\n        \"item\" : \"Unopposed in general\",\n        \"count\"
+        : \"4137\"\n      }, {\n        \"item\" : \"Judge certified before general\",\n
+        \       \"count\" : \"18\"\n      } ],\n      \"smallest\" : \"Judge certified
+        before general\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : {\n      \"displayStyle\" : \"plain\",\n      \"align\"
+        : \"left\"\n    }\n  }, {\n    \"id\" : 647763596,\n    \"name\" : \"election_status\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"This field represent
+        the status of a candidate jurisdiction relationship. The candidate could be
+        an Incumbent running again for the same office. The candidate could be a challenger
+        running against an incumbent. Or, the seat that is up for election could be
+        an open seat meaning that there is no incumbent running for that seat. \",\n
+        \   \"fieldName\" : \"election_status\",\n    \"position\" : 45,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 49214879,\n    \"width\" : 280,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"1403\",\n      \"largest\" : \"Open seat\",\n
+        \     \"null\" : \"56472\",\n      \"top\" : [ {\n        \"item\" : \"Incumbent\",\n
+        \       \"count\" : \"576\"\n      }, {\n        \"item\" : \"Challenger\",\n
+        \       \"count\" : \"564\"\n      }, {\n        \"item\" : \"Open seat\",\n
+        \       \"count\" : \"263\"\n      } ],\n      \"smallest\" : \"Challenger\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : {\n      \"displayStyle\" : \"plain\",\n      \"align\" :
+        \"left\"\n    }\n  }, {\n    \"id\" : 647763597,\n    \"name\" : \"exempt_nonexempt\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"This column designate
+        whether a party committee is exempt from contribution limits or is non-exempt
+        which means it is subject to limits when giving contributions.\",\n    \"fieldName\"
+        : \"exempt_nonexempt\",\n    \"position\" : 46,\n    \"renderTypeName\" :
+        \"text\",\n    \"tableColumnId\" : 53991763,\n    \"width\" : 139,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"4078\",\n      \"largest\" : \"N\",\n      \"null\"
+        : \"53797\",\n      \"top\" : [ {\n        \"item\" : \"N\",\n        \"count\"
+        : \"3142\"\n      }, {\n        \"item\" : \"E\",\n        \"count\" : \"936\"\n
+        \     } ],\n      \"smallest\" : \"E\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763598,\n
+        \   \"name\" : \"ballot_committee\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"An X in this column designates the committee is supporting or opposing
+        one or more ballot measures.\",\n    \"fieldName\" : \"ballot_committee\",\n
+        \   \"position\" : 47,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 53991866,\n    \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"2428\",\n      \"largest\" : \"X\",\n      \"null\" : \"55447\",\n      \"top\"
+        : [ {\n        \"item\" : \"X\",\n        \"count\" : \"2428\"\n      } ],\n
+        \     \"smallest\" : \"X\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763599,\n
+        \   \"name\" : \"ballot_proposal_count\",\n    \"dataTypeName\" : \"number\",\n
+        \   \"description\" : \"The number of ballot proposals that the committee
+        is supporting or opposing in the election year. This field does not apply
+        to candidate committees.\",\n    \"fieldName\" : \"ballot_proposal_count\",\n
+        \   \"position\" : 48,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\"
+        : 152615152,\n    \"cachedContents\" : {\n      \"non_null\" : \"19961\",\n
+        \     \"largest\" : \"56\",\n      \"null\" : \"37914\",\n      \"top\" :
+        [ {\n        \"item\" : \"0\",\n        \"count\" : \"18399\"\n      }, {\n
+        \       \"item\" : \"1\",\n        \"count\" : \"1478\"\n      }, {\n        \"item\"
+        : \"2\",\n        \"count\" : \"38\"\n      }, {\n        \"item\" : \"3\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"5\",\n        \"count\"
+        : \"9\"\n      }, {\n        \"item\" : \"6\",\n        \"count\" : \"6\"\n
+        \     }, {\n        \"item\" : \"4\",\n        \"count\" : \"4\"\n      },
+        {\n        \"item\" : \"7\",\n        \"count\" : \"3\"\n      }, {\n        \"item\"
+        : \"8\",\n        \"count\" : \"3\"\n      }, {\n        \"item\" : \"16\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"44\",\n        \"count\"
+        : \"1\"\n      }, {\n        \"item\" : \"56\",\n        \"count\" : \"1\"\n
+        \     } ],\n      \"smallest\" : \"0\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763600,\n
+        \   \"name\" : \"ballot_number\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The ballot number or numbers assigned to a ballot proposal. Local ballot
+        proposals in different jurisdictions may have overlapping ballot numbers.
+        This field is a comma separated list of unique ballot numbers being supported
+        or opposed by the committee.\",\n    \"fieldName\" : \"ballot_number\",\n
+        \   \"position\" : 49,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 53992008,\n    \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"792\",\n      \"largest\" : \"West Valley School District Proposition
+        1 & 2\",\n      \"null\" : \"57083\",\n      \"top\" : [ {\n        \"item\"
+        : \"1\",\n        \"count\" : \"239\"\n      }, {\n        \"item\" : \"Proposition
+        1\",\n        \"count\" : \"42\"\n      }, {\n        \"item\" : \"\",\n        \"count\"
+        : \"25\"\n      }, {\n        \"item\" : \"TBD\",\n        \"count\" : \"21\"\n
+        \     }, {\n        \"item\" : \"Prop 1\",\n        \"count\" : \"19\"\n      },
+        {\n        \"item\" : \"2\",\n        \"count\" : \"12\"\n      }, {\n        \"item\"
+        : \"Proposition No. 1\",\n        \"count\" : \"10\"\n      }, {\n        \"item\"
+        : \"522\",\n        \"count\" : \"8\"\n      }, {\n        \"item\" : \"732\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"1639\",\n        \"count\"
+        : \"4\"\n      }, {\n        \"item\" : \"88\",\n        \"count\" : \"4\"\n
+        \     }, {\n        \"item\" : \"2117\",\n        \"count\" : \"4\"\n      },
+        {\n        \"item\" : \"74\",\n        \"count\" : \"4\"\n      }, {\n        \"item\"
+        : \"Proposition 1, Proposition 2\",\n        \"count\" : \"4\"\n      }, {\n
+        \       \"item\" : \"940\",\n        \"count\" : \"3\"\n      }, {\n        \"item\"
+        : \"1631\",\n        \"count\" : \"3\"\n      }, {\n        \"item\" : \"1929\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"8\",\n        \"count\"
+        : \"3\"\n      }, {\n        \"item\" : \"N/A\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"1366\",\n        \"count\" : \"3\"\n      }
+        ],\n      \"smallest\" : \"\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763601,\n
+        \   \"name\" : \"ballot_title\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The title of the ballot proposal that the committee is supporting or opposing.
+        For a given year, a committee may choose to support multiple ballot proposals.
+        When there is more than one title, the ballot title will be shown as \\\"Various\\\".
+        If there are multiple ballot_proposals but the titles are all the same, the
+        title will be shown.\",\n    \"fieldName\" : \"ballot_title\",\n    \"position\"
+        : 50,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 152615151,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"1384\",\n      \"largest\"
+        : \"YET ANOTHER TIM EYMAN INITIATIVE\",\n      \"null\" : \"56491\",\n      \"top\"
+        : [ {\n        \"item\" : \"School\",\n        \"count\" : \"246\"\n      },
+        {\n        \"item\" : \"City\",\n        \"count\" : \"54\"\n      }, {\n
+        \       \"item\" : \"Various\",\n        \"count\" : \"43\"\n      }, {\n
+        \       \"item\" : \"County\",\n        \"count\" : \"40\"\n      }, {\n        \"item\"
+        : \"Fire\",\n        \"count\" : \"30\"\n      }, {\n        \"item\" : \"\",\n
+        \       \"count\" : \"30\"\n      }, {\n        \"item\" : \"Hospital\",\n
+        \       \"count\" : \"26\"\n      }, {\n        \"item\" : \"PROPOSITION 1\",\n
+        \       \"count\" : \"16\"\n      }, {\n        \"item\" : \"LEVY\",\n        \"count\"
+        : \"16\"\n      }, {\n        \"item\" : \"BOND\",\n        \"count\" : \"10\"\n
+        \     }, {\n        \"item\" : \"Park\",\n        \"count\" : \"8\"\n      },
+        {\n        \"item\" : \"SCHOOL BOND\",\n        \"count\" : \"8\"\n      },
+        {\n        \"item\" : \"SCHOOL LEVY\",\n        \"count\" : \"5\"\n      },
+        {\n        \"item\" : \"PROP 1\",\n        \"count\" : \"4\"\n      }, {\n
+        \       \"item\" : \"Kshama Sawant\",\n        \"count\" : \"4\"\n      },
+        {\n        \"item\" : \"REGARDING FOOD LABELING\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"M&O LEVY\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"CONSTRUCTION BONDS\",\n        \"count\"
+        : \"3\"\n      }, {\n        \"item\" : \"SALES TAX INCREASE\",\n        \"count\"
+        : \"3\"\n      }, {\n        \"item\" : \"ISSAQUAH SCHOOL DISTRICT LEVIES\",\n
+        \       \"count\" : \"3\"\n      } ],\n      \"smallest\" : \"\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  }, {\n    \"id\" : 647763602,\n    \"name\" : \"for_or_against\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"Designates whether
+        the committee is supporting or opposing one or more ballot proposals. If the
+        committee's stance is to both support and oppose various ballot proposals,
+        the value of this field will be \\\"both\\\".\",\n    \"fieldName\" : \"for_or_against\",\n
+        \   \"position\" : 51,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 53992009,\n    \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"1529\",\n      \"largest\" : \"for\",\n      \"null\" : \"56346\",\n      \"top\"
+        : [ {\n        \"item\" : \"for\",\n        \"count\" : \"1293\"\n      },
+        {\n        \"item\" : \"against\",\n        \"count\" : \"230\"\n      },
+        {\n        \"item\" : \"both\",\n        \"count\" : \"6\"\n      } ],\n      \"smallest\"
+        : \"against\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763603,\n    \"name\"
+        : \"ballot_proposal_detail\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"Full details about all the ballot proposals being supported or opposed
+        by the committee in JSON format, with the intent that this information can
+        be consumed by computer systems. \",\n    \"fieldName\" : \"ballot_proposal_detail\",\n
+        \   \"position\" : 52,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 152615150,\n    \"cachedContents\" : {\n      \"non_null\" : \"1562\",\n
+        \     \"largest\" : \"[{\\\"proposal_id\\\" : 9, \\\"proposal_type\\\" : \\\"local\\\",
+        \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"LEVY\\\", \\\"stance\\\" :
+        \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null,
+        \\\"jurisdiction_county\\\" : null}]\",\n      \"null\" : \"56313\",\n      \"top\"
+        : [ {\n        \"item\" : \"[{\\\"proposal_id\\\" : 492, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"\\\", \\\"stance\\\"
+        : \\\"\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null,
+        \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"5\"\n      },
+        {\n        \"item\" : \"[{\\\"proposal_id\\\" : 135, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"\\\", \\\"stance\\\"
+        : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null,
+        \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"4\"\n      },
+        {\n        \"item\" : \"[{\\\"proposal_id\\\" : 208, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"LEVY\\\",
+        \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 572, \\\"proposal_type\\\"
+        : \\\"statewide\\\", \\\"number\\\" : \\\"522\\\", \\\"title\\\" : \\\"REGARDING
+        FOOD LABELING\\\", \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null,
+        \\\"jurisdiction_type\\\" : null, \\\"jurisdiction_county\\\" : null}]\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"[{\\\"proposal_id\\\"
+        : 641, \\\"proposal_type\\\" : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\"
+        : \\\"\\\", \\\"stance\\\" : \\\"\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 289, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"BOND\\\",
+        \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 412, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"\\\", \\\"stance\\\"
+        : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null,
+        \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"3\"\n      },
+        {\n        \"item\" : \"[{\\\"proposal_id\\\" : 353, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"TRANSPORTATION
+        LEVY\\\", \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"2\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 300, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"\\\", \\\"stance\\\"
+        : \\\"\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null,
+        \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"2\"\n      },
+        {\n        \"item\" : \"[{\\\"proposal_id\\\" : 365, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"1\\\", \\\"title\\\" : \\\"PROPOSITION
+        1\\\", \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"2\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 282, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"PROPOSITION
+        1\\\", \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"2\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 215, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"BOND AND LEVY\\\",
+        \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"2\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 312, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"1\\\", \\\"title\\\" : \\\"\\\", \\\"stance\\\"
+        : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null,
+        \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"2\"\n      },
+        {\n        \"item\" : \"[{\\\"proposal_id\\\" : 313, \\\"proposal_type\\\"
+        : \\\"statewide\\\", \\\"number\\\" : \\\"735\\\", \\\"title\\\" : \\\"GET
+        BIG MONEY OUT OF ELECTIONS\\\", \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\"
+        : null, \\\"jurisdiction_type\\\" : null, \\\"jurisdiction_county\\\" : null}]\",\n
+        \       \"count\" : \"2\"\n      }, {\n        \"item\" : \"[{\\\"proposal_id\\\"
+        : 2083, \\\"proposal_type\\\" : \\\"initiative\\\", \\\"number\\\" : \\\"I-001\\\",
+        \\\"title\\\" : \\\"Restore and expand parental rights in public schools\\\",
+        \\\"stance\\\" : \\\"against\\\", \\\"jurisdiction\\\" : \\\"State of Washington\\\",
+        \\\"jurisdiction_type\\\" : \\\"State\\\", \\\"jurisdiction_county\\\" : null},
+        {\\\"proposal_id\\\" : 2084, \\\"proposal_type\\\" : \\\"initiative\\\", \\\"number\\\"
+        : \\\"I-638\\\", \\\"title\\\" : \\\"Defending Equity in Interscholastic Sports\\\",
+        \\\"stance\\\" : \\\"against\\\", \\\"jurisdiction\\\" : \\\"State of Washington\\\",
+        \\\"jurisdiction_type\\\" : \\\"State\\\", \\\"jurisdiction_county\\\" : null},
+        {\\\"proposal_id\\\" : 2085, \\\"proposal_type\\\" : \\\"initiative\\\", \\\"number\\\"
+        : \\\"I-645\\\", \\\"title\\\" : \\\"Effort to Repeal the Millionaires Tax\\\",
+        \\\"stance\\\" : \\\"against\\\", \\\"jurisdiction\\\" : \\\"State of Washington\\\",
+        \\\"jurisdiction_type\\\" : \\\"State\\\", \\\"jurisdiction_county\\\" : null},
+        {\\\"proposal_id\\\" : 2086, \\\"proposal_type\\\" : \\\"initiative\\\", \\\"number\\\"
+        : \\\"Proposition No. 1\\\", \\\"title\\\" : \\\"Adoption of a Foundational
+        Government Services Policy\\\", \\\"stance\\\" : \\\"against\\\", \\\"jurisdiction\\\"
+        : \\\"SNOHOMISH CO\\\", \\\"jurisdiction_type\\\" : \\\"County\\\", \\\"jurisdiction_county\\\"
+        : \\\"SNOHOMISH\\\"}, {\\\"proposal_id\\\" : 2087, \\\"proposal_type\\\" :
+        \\\"initiative\\\", \\\"number\\\" : \\\"Proposition No. 2\\\", \\\"title\\\"
+        : \\\"Prioritize Funding of Budget Stabilization Funds\\\", \\\"stance\\\"
+        : \\\"against\\\", \\\"jurisdiction\\\" : \\\"SNOHOMISH CO\\\", \\\"jurisdiction_type\\\"
+        : \\\"County\\\", \\\"jurisdiction_county\\\" : \\\"SNOHOMISH\\\"}, {\\\"proposal_id\\\"
+        : 2088, \\\"proposal_type\\\" : \\\"initiative\\\", \\\"number\\\" : \\\"Proposition
+        No. 3\\\", \\\"title\\\" : \\\"Converting All Elected County Offices to Nonpartisan
+        Offices\\\", \\\"stance\\\" : \\\"against\\\", \\\"jurisdiction\\\" : \\\"SNOHOMISH
+        CO\\\", \\\"jurisdiction_type\\\" : \\\"County\\\", \\\"jurisdiction_county\\\"
+        : \\\"SNOHOMISH\\\"}, {\\\"proposal_id\\\" : 2089, \\\"proposal_type\\\" :
+        \\\"initiative\\\", \\\"number\\\" : \\\"Proposition No. 4\\\", \\\"title\\\"
+        : \\\"Increasing Public Access to County Financial Transparency\\\", \\\"stance\\\"
+        : \\\"against\\\", \\\"jurisdiction\\\" : \\\"SNOHOMISH CO\\\", \\\"jurisdiction_type\\\"
+        : \\\"County\\\", \\\"jurisdiction_county\\\" : \\\"SNOHOMISH\\\"}, {\\\"proposal_id\\\"
+        : 2090, \\\"proposal_type\\\" : \\\"initiative\\\", \\\"number\\\" : \\\"Proposition
+        No. 5\\\", \\\"title\\\" : \\\"Requiring a 4/5 Supermajority Council Vote
+        to Increase Taxes\\\", \\\"stance\\\" : \\\"against\\\", \\\"jurisdiction\\\"
+        : \\\"SNOHOMISH CO\\\", \\\"jurisdiction_type\\\" : \\\"County\\\", \\\"jurisdiction_county\\\"
+        : \\\"SNOHOMISH\\\"}]\",\n        \"count\" : \"2\"\n      }, {\n        \"item\"
+        : \"[{\\\"proposal_id\\\" : 224, \\\"proposal_type\\\" : \\\"local\\\", \\\"number\\\"
+        : \\\"\\\", \\\"title\\\" : \\\"PROPOSITION 1\\\", \\\"stance\\\" : \\\"for\\\",
+        \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null, \\\"jurisdiction_county\\\"
+        : null}]\",\n        \"count\" : \"2\"\n      }, {\n        \"item\" : \"[{\\\"proposal_id\\\"
+        : 169, \\\"proposal_type\\\" : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\"
+        : \\\"RECALL BD CITY COUNCIL MEMBER PEPPER\\\", \\\"stance\\\" : \\\"for\\\",
+        \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\" : null, \\\"jurisdiction_county\\\"
+        : null}]\",\n        \"count\" : \"2\"\n      }, {\n        \"item\" : \"[{\\\"proposal_id\\\"
+        : 1516, \\\"proposal_type\\\" : \\\"initiative\\\", \\\"number\\\" : \\\"2117\\\",
+        \\\"title\\\" : \\\"Climate Committment Act Repeal\\\", \\\"stance\\\" : \\\"against\\\",
+        \\\"jurisdiction\\\" : \\\"State of Washington\\\", \\\"jurisdiction_type\\\"
+        : \\\"State\\\", \\\"jurisdiction_county\\\" : null}]\",\n        \"count\"
+        : \"2\"\n      }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 181, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"SCHOOL BOND\\\",
+        \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\" : null, \\\"jurisdiction_type\\\"
+        : null, \\\"jurisdiction_county\\\" : null}]\",\n        \"count\" : \"2\"\n
+        \     }, {\n        \"item\" : \"[{\\\"proposal_id\\\" : 111, \\\"proposal_type\\\"
+        : \\\"local\\\", \\\"number\\\" : \\\"\\\", \\\"title\\\" : \\\"EDUCATION
+        AND OPERATIONS LEVY\\\", \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\"
+        : null, \\\"jurisdiction_type\\\" : null, \\\"jurisdiction_county\\\" : null}]\",\n
+        \       \"count\" : \"2\"\n      } ],\n      \"smallest\" : \"[{\\\"proposal_id\\\"
+        : 1000, \\\"proposal_type\\\" : \\\"levy\\\", \\\"number\\\" : \\\"1\\\",
+        \\\"title\\\" : \\\"City\\\", \\\"stance\\\" : \\\"for\\\", \\\"jurisdiction\\\"
+        : \\\"CITY OF SHORELINE\\\", \\\"jurisdiction_type\\\" : \\\"City\\\", \\\"jurisdiction_county\\\"
+        : \\\"KING\\\"}]\",\n      \"count\" : \"57875\",\n      \"cardinality\" :
+        \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763604,\n
+        \   \"name\" : \"other_pac\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"An X in this column designates the committee as a Continuing Political
+        Committee.\",\n    \"fieldName\" : \"other_pac\",\n    \"position\" : 53,\n
+        \   \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 53992010,\n    \"width\"
+        : 100,\n    \"cachedContents\" : {\n      \"non_null\" : \"6797\",\n      \"largest\"
+        : \"X\",\n      \"null\" : \"51078\",\n      \"top\" : [ {\n        \"item\"
+        : \"X\",\n        \"count\" : \"4814\"\n      }, {\n        \"item\" : \"\",\n
+        \       \"count\" : \"1983\"\n      } ],\n      \"smallest\" : \"\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  }, {\n    \"id\" : 647763606,\n    \"name\" : \"treasurer_address\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"The address of the
+        treasurer as reported on the C1pc registration.\",\n    \"fieldName\" : \"treasurer_address\",\n
+        \   \"position\" : 55,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 53992068,\n    \"width\" : 182,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"47258\",\n      \"largest\" : \"wneville.iv@gmail.com\",\n      \"null\"
+        : \"10617\",\n      \"top\" : [ {\n        \"item\" : \"PO BOX 9100\",\n        \"count\"
+        : \"547\"\n      }, {\n        \"item\" : \"PO Box 9100\",\n        \"count\"
+        : \"420\"\n      }, {\n        \"item\" : \"PO Box 1283\",\n        \"count\"
+        : \"416\"\n      }, {\n        \"item\" : \"PO Box 15855\",\n        \"count\"
+        : \"371\"\n      }, {\n        \"item\" : \"349 16th Ave E #60\",\n        \"count\"
+        : \"341\"\n      }, {\n        \"item\" : \"P.O. Box 581\",\n        \"count\"
+        : \"245\"\n      }, {\n        \"item\" : \"PO Box 21961\",\n        \"count\"
+        : \"191\"\n      }, {\n        \"item\" : \"401 2nd Ave S Ste 303\",\n        \"count\"
+        : \"177\"\n      }, {\n        \"item\" : \"349 16TH AVE E #60\",\n        \"count\"
+        : \"149\"\n      }, {\n        \"item\" : \"P.O. Box 15855\",\n        \"count\"
+        : \"142\"\n      }, {\n        \"item\" : \"603 STEWART ST #819\",\n        \"count\"
+        : \"130\"\n      }, {\n        \"item\" : \"PO Box 424\",\n        \"count\"
+        : \"128\"\n      }, {\n        \"item\" : \"P.O. BOX 581\",\n        \"count\"
+        : \"122\"\n      }, {\n        \"item\" : \"510 Plum St SE\",\n        \"count\"
+        : \"122\"\n      }, {\n        \"item\" : \"119 1ST AVENUE SOUTH, SUITE 320\",\n
+        \       \"count\" : \"115\"\n      }, {\n        \"item\" : \"119 1ST AVE
+        S STE 320\",\n        \"count\" : \"115\"\n      }, {\n        \"item\" :
+        \"POST OFFICE BOX 2408\",\n        \"count\" : \"113\"\n      }, {\n        \"item\"
+        : \"PO BOX 1283\",\n        \"count\" : \"105\"\n      }, {\n        \"item\"
+        : \"603 STEWART STREET #819\",\n        \"count\" : \"101\"\n      }, {\n
+        \       \"item\" : \"1752 NW Market Street #4155\",\n        \"count\" : \"87\"\n
+        \     } ],\n      \"smallest\" : \"?\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763607,\n
+        \   \"name\" : \"treasurer_city\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The city of the treasurer as reported on the C1pc registration.\",\n    \"fieldName\"
+        : \"treasurer_city\",\n    \"position\" : 56,\n    \"renderTypeName\" : \"text\",\n
+        \   \"tableColumnId\" : 53992069,\n    \"width\" : 178,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"47260\",\n      \"largest\" : \"ZILLAH\",\n      \"null\"
+        : \"10615\",\n      \"top\" : [ {\n        \"item\" : \"SEATTLE\",\n        \"count\"
+        : \"4019\"\n      }, {\n        \"item\" : \"Seattle\",\n        \"count\"
+        : \"2939\"\n      }, {\n        \"item\" : \"OLYMPIA\",\n        \"count\"
+        : \"1303\"\n      }, {\n        \"item\" : \"TACOMA\",\n        \"count\"
+        : \"1002\"\n      }, {\n        \"item\" : \"VANCOUVER\",\n        \"count\"
+        : \"913\"\n      }, {\n        \"item\" : \"Olympia\",\n        \"count\"
+        : \"882\"\n      }, {\n        \"item\" : \"SPOKANE\",\n        \"count\"
+        : \"843\"\n      }, {\n        \"item\" : \"Tacoma\",\n        \"count\" :
+        \"626\"\n      }, {\n        \"item\" : \"BELLINGHAM\",\n        \"count\"
+        : \"612\"\n      }, {\n        \"item\" : \"Spokane\",\n        \"count\"
+        : \"589\"\n      }, {\n        \"item\" : \"BELLEVUE\",\n        \"count\"
+        : \"580\"\n      }, {\n        \"item\" : \"Puyallup\",\n        \"count\"
+        : \"544\"\n      }, {\n        \"item\" : \"Vancouver\",\n        \"count\"
+        : \"461\"\n      }, {\n        \"item\" : \"YAKIMA\",\n        \"count\" :
+        \"443\"\n      }, {\n        \"item\" : \"EVERETT\",\n        \"count\" :
+        \"437\"\n      }, {\n        \"item\" : \"PUYALLUP\",\n        \"count\" :
+        \"371\"\n      }, {\n        \"item\" : \"SPOKANE VALLEY\",\n        \"count\"
+        : \"302\"\n      }, {\n        \"item\" : \"SHELTON\",\n        \"count\"
+        : \"287\"\n      }, {\n        \"item\" : \"WOODINVILLE\",\n        \"count\"
+        : \"280\"\n      }, {\n        \"item\" : \"RENTON\",\n        \"count\" :
+        \"276\"\n      } ],\n      \"smallest\" : \"?\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n
+        \   \"id\" : 647763608,\n    \"name\" : \"treasurer_state\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"The state of the treasurer as reported
+        on the C1pc registration.\",\n    \"fieldName\" : \"treasurer_state\",\n    \"position\"
+        : 57,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 53992076,\n
+        \   \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\" : \"35468\",\n
+        \     \"largest\" : \"WV\",\n      \"null\" : \"22407\",\n      \"top\" :
+        [ {\n        \"item\" : \"WA\",\n        \"count\" : \"31619\"\n      }, {\n
+        \       \"item\" : \"Washington\",\n        \"count\" : \"2283\"\n      },
+        {\n        \"item\" : \"Wa\",\n        \"count\" : \"601\"\n      }, {\n        \"item\"
+        : \"wa\",\n        \"count\" : \"268\"\n      }, {\n        \"item\" : \"OR\",\n
+        \       \"count\" : \"73\"\n      }, {\n        \"item\" : \"DC\",\n        \"count\"
+        : \"67\"\n      }, {\n        \"item\" : \"CA\",\n        \"count\" : \"62\"\n
+        \     }, {\n        \"item\" : \"WASHINGTON\",\n        \"count\" : \"60\"\n
+        \     }, {\n        \"item\" : \"WA - WASHINGTON\",\n        \"count\" : \"37\"\n
+        \     }, {\n        \"item\" : \"United States\",\n        \"count\" : \"32\"\n
+        \     }, {\n        \"item\" : \"ID\",\n        \"count\" : \"28\"\n      },
+        {\n        \"item\" : \"washington\",\n        \"count\" : \"26\"\n      },
+        {\n        \"item\" : \"Wa.\",\n        \"count\" : \"19\"\n      }, {\n        \"item\"
+        : \"TN\",\n        \"count\" : \"19\"\n      }, {\n        \"item\" : \"Texas\",\n
+        \       \"count\" : \"19\"\n      }, {\n        \"item\" : \"FL\",\n        \"count\"
+        : \"18\"\n      }, {\n        \"item\" : \"WA`\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"WASHINGTON (WA)\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"WA.\",\n        \"count\" : \"16\"\n      },
+        {\n        \"item\" : \"w\",\n        \"count\" : \"14\"\n      } ],\n      \"smallest\"
+        : \"3462\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763609,\n    \"name\"
+        : \"treasurer_zip\",\n    \"dataTypeName\" : \"text\",\n    \"description\"
+        : \"The zip code of the treasurer as reported on the C1pc registration.\",\n
+        \   \"fieldName\" : \"treasurer_zip\",\n    \"position\" : 58,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 53992077,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"47258\",\n      \"largest\" : \"WA98620\",\n      \"null\"
+        : \"10617\",\n      \"top\" : [ {\n        \"item\" : \"98109\",\n        \"count\"
+        : \"1104\"\n      }, {\n        \"item\" : \"98501\",\n        \"count\" :
+        \"975\"\n      }, {\n        \"item\" : \"98115\",\n        \"count\" : \"728\"\n
+        \     }, {\n        \"item\" : \"98104\",\n        \"count\" : \"728\"\n      },
+        {\n        \"item\" : \"98101\",\n        \"count\" : \"707\"\n      }, {\n
+        \       \"item\" : \"98371\",\n        \"count\" : \"661\"\n      }, {\n        \"item\"
+        : \"98507\",\n        \"count\" : \"630\"\n      }, {\n        \"item\" :
+        \"98401\",\n        \"count\" : \"589\"\n      }, {\n        \"item\" : \"98112\",\n
+        \       \"count\" : \"572\"\n      }, {\n        \"item\" : \"98584\",\n        \"count\"
+        : \"414\"\n      }, {\n        \"item\" : \"98111\",\n        \"count\" :
+        \"412\"\n      }, {\n        \"item\" : \"98632\",\n        \"count\" : \"393\"\n
+        \     }, {\n        \"item\" : \"98072\",\n        \"count\" : \"373\"\n      },
+        {\n        \"item\" : \"98926\",\n        \"count\" : \"324\"\n      }, {\n
+        \       \"item\" : \"98362\",\n        \"count\" : \"320\"\n      }, {\n        \"item\"
+        : \"99362\",\n        \"count\" : \"320\"\n      }, {\n        \"item\" :
+        \"98225\",\n        \"count\" : \"306\"\n      }, {\n        \"item\" : \"98837\",\n
+        \       \"count\" : \"301\"\n      }, {\n        \"item\" : \"98531\",\n        \"count\"
+        : \"299\"\n      }, {\n        \"item\" : \"98250\",\n        \"count\" :
+        \"284\"\n      } ],\n      \"smallest\" : \"?\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : { }\n  }, {\n
+        \   \"id\" : 647763610,\n    \"name\" : \"treasurer_phone\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"The phone number of the treasurer as
+        reported on the C1pc registration.\",\n    \"fieldName\" : \"treasurer_phone\",\n
+        \   \"position\" : 59,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\"
+        : 53992078,\n    \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"32881\",\n      \"largest\" : \"Text or Call: (360) 472-2044\",\n      \"null\"
+        : \"24994\",\n      \"top\" : [ {\n        \"item\" : \"206-745-2010\",\n
+        \       \"count\" : \"666\"\n      }, {\n        \"item\" : \"206-335-8815\",\n
+        \       \"count\" : \"537\"\n      }, {\n        \"item\" : \"253-988-2455\",\n
+        \       \"count\" : \"505\"\n      }, {\n        \"item\" : \"206-218-3108\",\n
+        \       \"count\" : \"469\"\n      }, {\n        \"item\" : \"206-682-7328\",\n
+        \       \"count\" : \"403\"\n      }, {\n        \"item\" : \"360-628-8129\",\n
+        \       \"count\" : \"303\"\n      }, {\n        \"item\" : \"206-382-5552\",\n
+        \       \"count\" : \"228\"\n      }, {\n        \"item\" : \"2063825552\",\n
+        \       \"count\" : \"152\"\n      }, {\n        \"item\" : \"206-617-9762\",\n
+        \       \"count\" : \"142\"\n      }, {\n        \"item\" : \"(253) 220-5590\",\n
+        \       \"count\" : \"142\"\n      }, {\n        \"item\" : \"206-486-0085\",\n
+        \       \"count\" : \"135\"\n      }, {\n        \"item\" : \"800-225-7166\",\n
+        \       \"count\" : \"122\"\n      }, {\n        \"item\" : \"253-220-5590\",\n
+        \       \"count\" : \"121\"\n      }, {\n        \"item\" : \"(253)220-5590\",\n
+        \       \"count\" : \"96\"\n      }, {\n        \"item\" : \"636-432-3168\",\n
+        \       \"count\" : \"87\"\n      }, {\n        \"item\" : \"509-924-4211\",\n
+        \       \"count\" : \"73\"\n      }, {\n        \"item\" : \"360-671-8200\",\n
+        \       \"count\" : \"72\"\n      }, {\n        \"item\" : \"2066827328\",\n
+        \       \"count\" : \"72\"\n      }, {\n        \"item\" : \"253-208-3523\",\n
+        \       \"count\" : \"69\"\n      }, {\n        \"item\" : \"425-277-4570\",\n
+        \       \"count\" : \"68\"\n      } ],\n      \"smallest\" : \"?\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  }, {\n    \"id\" : 647763611,\n    \"name\" : \"has_reports\",\n    \"dataTypeName\"
+        : \"checkbox\",\n    \"description\" : \"Indicates if the candidate or committee
+        has filed any campaign finance reports such as C3, C4 or C5. If a committee
+        has only filed a registration and not any financial disclosure reports, the
+        value will be false.\",\n    \"fieldName\" : \"has_reports\",\n    \"position\"
+        : 60,\n    \"renderTypeName\" : \"checkbox\",\n    \"tableColumnId\" : 162422828,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"57875\",\n      \"null\"
+        : \"0\",\n      \"top\" : [ {\n        \"item\" : false,\n        \"count\"
+        : \"33591\"\n      }, {\n        \"item\" : true,\n        \"count\" : \"24284\"\n
+        \     } ],\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763612,\n    \"name\"
+        : \"contributions_amount\",\n    \"dataTypeName\" : \"number\",\n    \"description\"
+        : \"The sum total of all contributions reported. Refer to the \\\"Contributions
+        to Candidates and Political Committees\\\" data set for line-item details.\",\n
+        \   \"fieldName\" : \"contributions_amount\",\n    \"position\" : 61,\n    \"renderTypeName\"
+        : \"number\",\n    \"tableColumnId\" : 49214886,\n    \"width\" : 340,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"24284\",\n      \"largest\" : \"31576864.54\",\n
+        \     \"null\" : \"33591\",\n      \"top\" : [ {\n        \"item\" : \"0.0\",\n
+        \       \"count\" : \"3682\"\n      }, {\n        \"item\" : \"100.00\",\n
+        \       \"count\" : \"91\"\n      }, {\n        \"item\" : \"500.00\",\n        \"count\"
+        : \"69\"\n      }, {\n        \"item\" : \"1000.00\",\n        \"count\" :
+        \"58\"\n      }, {\n        \"item\" : \"5000.00\",\n        \"count\" : \"48\"\n
+        \     }, {\n        \"item\" : \"2000.00\",\n        \"count\" : \"43\"\n
+        \     }, {\n        \"item\" : \"250.00\",\n        \"count\" : \"38\"\n      },
+        {\n        \"item\" : \"200.00\",\n        \"count\" : \"32\"\n      }, {\n
+        \       \"item\" : \"50.00\",\n        \"count\" : \"26\"\n      }, {\n        \"item\"
+        : \"1500.00\",\n        \"count\" : \"26\"\n      }, {\n        \"item\" :
+        \"2500.00\",\n        \"count\" : \"26\"\n      }, {\n        \"item\" : \"600.00\",\n
+        \       \"count\" : \"24\"\n      }, {\n        \"item\" : \"1200.00\",\n
+        \       \"count\" : \"21\"\n      }, {\n        \"item\" : \"750.00\",\n        \"count\"
+        : \"20\"\n      }, {\n        \"item\" : \"10000.00\",\n        \"count\"
+        : \"20\"\n      }, {\n        \"item\" : \"300.00\",\n        \"count\" :
+        \"19\"\n      }, {\n        \"item\" : \"150.00\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"5100.00\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"1100.00\",\n        \"count\" : \"17\"\n
+        \     }, {\n        \"item\" : \"700.00\",\n        \"count\" : \"17\"\n      }
+        ],\n      \"smallest\" : \"-6259.87\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"precisionStyle\" : \"standard\",\n
+        \     \"humane\" : \"false\",\n      \"currencyStyle\" : \"USD\",\n      \"align\"
+        : \"left\"\n    }\n  }, {\n    \"id\" : 647763613,\n    \"name\" : \"carryforward_amount\",\n
+        \   \"dataTypeName\" : \"number\",\n    \"description\" : \"This filed indicates
+        the amount of money that was reported as the starting balance on the first
+        C4 filed for this filer_id and election year. For continuing committees, this
+        is the balance carried forward for the previous year. For all others, this
+        is money that was remaining from a previous campaign. For example, remaining
+        funds from a candidate's 2012 campaign may be applied as the starting balance
+        of the candidate's 2014 campaign. Any value reported here is not new funds,
+        it was reported as a gain on a previous campaign or election year. Nothing
+        in this definition supersedes applicable WAC/RCW. \",\n    \"fieldName\" :
+        \"carryforward_amount\",\n    \"position\" : 62,\n    \"renderTypeName\" :
+        \"number\",\n    \"tableColumnId\" : 54974309,\n    \"width\" : 100,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"23239\",\n      \"largest\" : \"7210678.40\",\n
+        \     \"null\" : \"34636\",\n      \"top\" : [ {\n        \"item\" : \"0.0\",\n
+        \       \"count\" : \"11648\"\n      }, {\n        \"item\" : \"100.00\",\n
+        \       \"count\" : \"86\"\n      }, {\n        \"item\" : \"1000.00\",\n
+        \       \"count\" : \"60\"\n      }, {\n        \"item\" : \"500.00\",\n        \"count\"
+        : \"50\"\n      }, {\n        \"item\" : \"50.00\",\n        \"count\" : \"35\"\n
+        \     }, {\n        \"item\" : \"5000.00\",\n        \"count\" : \"30\"\n
+        \     }, {\n        \"item\" : \"2000.00\",\n        \"count\" : \"28\"\n
+        \     }, {\n        \"item\" : \"2500.00\",\n        \"count\" : \"24\"\n
+        \     }, {\n        \"item\" : \"200.00\",\n        \"count\" : \"24\"\n      },
+        {\n        \"item\" : \"25.00\",\n        \"count\" : \"20\"\n      }, {\n
+        \       \"item\" : \"400.00\",\n        \"count\" : \"15\"\n      }, {\n        \"item\"
+        : \"250.00\",\n        \"count\" : \"15\"\n      }, {\n        \"item\" :
+        \"600.00\",\n        \"count\" : \"13\"\n      }, {\n        \"item\" : \"300.00\",\n
+        \       \"count\" : \"12\"\n      }, {\n        \"item\" : \"10000.00\",\n
+        \       \"count\" : \"12\"\n      }, {\n        \"item\" : \"1500.00\",\n
+        \       \"count\" : \"11\"\n      }, {\n        \"item\" : \"1100.00\",\n
+        \       \"count\" : \"10\"\n      }, {\n        \"item\" : \"150.00\",\n        \"count\"
+        : \"10\"\n      }, {\n        \"item\" : \"3000.00\",\n        \"count\" :
+        \"10\"\n      }, {\n        \"item\" : \"800.00\",\n        \"count\" : \"8\"\n
+        \     } ],\n      \"smallest\" : \"-637997.13\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : {\n      \"precisionStyle\"
+        : \"currency\",\n      \"humane\" : \"false\",\n      \"currencyStyle\" :
+        \"USD\",\n      \"precision\" : \"2\",\n      \"align\" : \"right\"\n    }\n
+        \ }, {\n    \"id\" : 647763614,\n    \"name\" : \"expenditures_amount\",\n
+        \   \"dataTypeName\" : \"number\",\n    \"description\" : \"The sum total
+        of all expenditures reported. Refer to the \\\"Expenditures by Candidates
+        and Political Committees\\\" data set for line-item details.\",\n    \"fieldName\"
+        : \"expenditures_amount\",\n    \"position\" : 63,\n    \"renderTypeName\"
+        : \"number\",\n    \"tableColumnId\" : 138846206,\n    \"width\" : 328,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"24284\",\n      \"largest\"
+        : \"31559800.93\",\n      \"null\" : \"33591\",\n      \"top\" : [ {\n        \"item\"
+        : \"0.0\",\n        \"count\" : \"2818\"\n      }, {\n        \"item\" : \"1000.00\",\n
+        \       \"count\" : \"93\"\n      }, {\n        \"item\" : \"500.00\",\n        \"count\"
+        : \"84\"\n      }, {\n        \"item\" : \"2000.00\",\n        \"count\" :
+        \"68\"\n      }, {\n        \"item\" : \"2500.00\",\n        \"count\" : \"52\"\n
+        \     }, {\n        \"item\" : \"4000.00\",\n        \"count\" : \"33\"\n
+        \     }, {\n        \"item\" : \"5000.00\",\n        \"count\" : \"32\"\n
+        \     }, {\n        \"item\" : \"10000.00\",\n        \"count\" : \"29\"\n
+        \     }, {\n        \"item\" : \"250.00\",\n        \"count\" : \"29\"\n      },
+        {\n        \"item\" : \"3000.00\",\n        \"count\" : \"28\"\n      }, {\n
+        \       \"item\" : \"2400.00\",\n        \"count\" : \"26\"\n      }, {\n
+        \       \"item\" : \"1500.00\",\n        \"count\" : \"25\"\n      }, {\n
+        \       \"item\" : \"4800.00\",\n        \"count\" : \"24\"\n      }, {\n
+        \       \"item\" : \"800.00\",\n        \"count\" : \"21\"\n      }, {\n        \"item\"
+        : \"1600.00\",\n        \"count\" : \"20\"\n      }, {\n        \"item\" :
+        \"25000.00\",\n        \"count\" : \"19\"\n      }, {\n        \"item\" :
+        \"15000.00\",\n        \"count\" : \"18\"\n      }, {\n        \"item\" :
+        \"6000.00\",\n        \"count\" : \"18\"\n      }, {\n        \"item\" : \"192.00\",\n
+        \       \"count\" : \"16\"\n      }, {\n        \"item\" : \"60.00\",\n        \"count\"
+        : \"15\"\n      } ],\n      \"smallest\" : \"-10429.90\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"precisionStyle\" : \"standard\",\n      \"humane\" : \"false\",\n
+        \     \"currencyStyle\" : \"USD\",\n      \"align\" : \"right\"\n    }\n  },
+        {\n    \"id\" : 647763615,\n    \"name\" : \"loans_amount\",\n    \"dataTypeName\"
+        : \"number\",\n    \"description\" : \"The current outstanding loan balance
+        of the campaign as of the time that the most recent C4 campaign summary report
+        was filed.\",\n    \"fieldName\" : \"loans_amount\",\n    \"position\" : 64,\n
+        \   \"renderTypeName\" : \"number\",\n    \"tableColumnId\" : 49214888,\n
+        \   \"width\" : 244,\n    \"cachedContents\" : {\n      \"non_null\" : \"23239\",\n
+        \     \"largest\" : \"4656000.00\",\n      \"null\" : \"34636\",\n      \"top\"
+        : [ {\n        \"item\" : \"0.0\",\n        \"count\" : \"20392\"\n      },
+        {\n        \"item\" : \"5000.00\",\n        \"count\" : \"94\"\n      }, {\n
+        \       \"item\" : \"1000.00\",\n        \"count\" : \"94\"\n      }, {\n
+        \       \"item\" : \"2000.00\",\n        \"count\" : \"76\"\n      }, {\n
+        \       \"item\" : \"500.00\",\n        \"count\" : \"59\"\n      }, {\n        \"item\"
+        : \"6000.00\",\n        \"count\" : \"50\"\n      }, {\n        \"item\" :
+        \"3000.00\",\n        \"count\" : \"42\"\n      }, {\n        \"item\" : \"100.00\",\n
+        \       \"count\" : \"37\"\n      }, {\n        \"item\" : \"7500.00\",\n
+        \       \"count\" : \"34\"\n      }, {\n        \"item\" : \"10000.00\",\n
+        \       \"count\" : \"33\"\n      }, {\n        \"item\" : \"2500.00\",\n
+        \       \"count\" : \"33\"\n      }, {\n        \"item\" : \"4000.00\",\n
+        \       \"count\" : \"31\"\n      }, {\n        \"item\" : \"1500.00\",\n
+        \       \"count\" : \"28\"\n      }, {\n        \"item\" : \"4700.00\",\n
+        \       \"count\" : \"23\"\n      }, {\n        \"item\" : \"200.00\",\n        \"count\"
+        : \"21\"\n      }, {\n        \"item\" : \"-5000.00\",\n        \"count\"
+        : \"17\"\n      }, {\n        \"item\" : \"300.00\",\n        \"count\" :
+        \"15\"\n      }, {\n        \"item\" : \"-6000.00\",\n        \"count\" :
+        \"15\"\n      }, {\n        \"item\" : \"400.00\",\n        \"count\" : \"15\"\n
+        \     }, {\n        \"item\" : \"-500.00\",\n        \"count\" : \"14\"\n
+        \     } ],\n      \"smallest\" : \"-552002.87\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : {\n      \"precisionStyle\"
+        : \"currency\",\n      \"humane\" : \"false\",\n      \"currencyStyle\" :
+        \"USD\",\n      \"precision\" : \"2\",\n      \"align\" : \"right\"\n    }\n
+        \ }, {\n    \"id\" : 647763616,\n    \"name\" : \"pledges_amount\",\n    \"dataTypeName\"
+        : \"number\",\n    \"description\" : \"The current total pledges reported
+        by the campaign as of the time that the most recent C4 campaign summary report
+        was filed.\",\n    \"fieldName\" : \"pledges_amount\",\n    \"position\" :
+        65,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\" : 49214889,\n
+        \   \"width\" : 268,\n    \"cachedContents\" : {\n      \"non_null\" : \"23996\",\n
+        \     \"largest\" : \"1050000.00\",\n      \"null\" : \"33879\",\n      \"top\"
+        : [ {\n        \"item\" : \"0.0\",\n        \"count\" : \"23868\"\n      },
+        {\n        \"item\" : \"100.00\",\n        \"count\" : \"13\"\n      }, {\n
+        \       \"item\" : \"500.00\",\n        \"count\" : \"11\"\n      }, {\n        \"item\"
+        : \"50.00\",\n        \"count\" : \"4\"\n      }, {\n        \"item\" : \"250.00\",\n
+        \       \"count\" : \"4\"\n      }, {\n        \"item\" : \"625000.00\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"10000.00\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"5000.00\",\n        \"count\"
+        : \"3\"\n      }, {\n        \"item\" : \"25.00\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"1000.00\",\n        \"count\" : \"3\"\n      },
+        {\n        \"item\" : \"2790.10\",\n        \"count\" : \"3\"\n      }, {\n
+        \       \"item\" : \"200.00\",\n        \"count\" : \"3\"\n      }, {\n        \"item\"
+        : \"125.00\",\n        \"count\" : \"2\"\n      }, {\n        \"item\" : \"50000.00\",\n
+        \       \"count\" : \"2\"\n      }, {\n        \"item\" : \"180.00\",\n        \"count\"
+        : \"2\"\n      }, {\n        \"item\" : \"300.00\",\n        \"count\" : \"2\"\n
+        \     }, {\n        \"item\" : \"350.00\",\n        \"count\" : \"2\"\n      },
+        {\n        \"item\" : \"225.00\",\n        \"count\" : \"2\"\n      }, {\n
+        \       \"item\" : \"35.00\",\n        \"count\" : \"1\"\n      }, {\n        \"item\"
+        : \"85.00\",\n        \"count\" : \"1\"\n      } ],\n      \"smallest\" :
+        \"0.0\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : {\n      \"precisionStyle\" : \"currency\",\n      \"humane\"
+        : \"false\",\n      \"currencyStyle\" : \"USD\",\n      \"precision\" : \"2\",\n
+        \     \"align\" : \"right\"\n    }\n  }, {\n    \"id\" : 647763617,\n    \"name\"
+        : \"debts_amount\",\n    \"dataTypeName\" : \"number\",\n    \"description\"
+        : \"The current outstanding debt of the campaign as of the time that the most
+        recent C4 campaign summary report was filed.\",\n    \"fieldName\" : \"debts_amount\",\n
+        \   \"position\" : 66,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\"
+        : 50184689,\n    \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"23996\",\n      \"largest\" : \"1327387.49\",\n      \"null\" : \"33879\",\n
+        \     \"top\" : [ {\n        \"item\" : \"0.0\",\n        \"count\" : \"22670\"\n
+        \     }, {\n        \"item\" : \"1250.00\",\n        \"count\" : \"45\"\n
+        \     }, {\n        \"item\" : \"500.00\",\n        \"count\" : \"31\"\n      },
+        {\n        \"item\" : \"2000.00\",\n        \"count\" : \"24\"\n      }, {\n
+        \       \"item\" : \"1000.00\",\n        \"count\" : \"20\"\n      }, {\n
+        \       \"item\" : \"250.00\",\n        \"count\" : \"20\"\n      }, {\n        \"item\"
+        : \"300.00\",\n        \"count\" : \"16\"\n      }, {\n        \"item\" :
+        \"4000.00\",\n        \"count\" : \"15\"\n      }, {\n        \"item\" : \"3000.00\",\n
+        \       \"count\" : \"15\"\n      }, {\n        \"item\" : \"1500.00\",\n
+        \       \"count\" : \"14\"\n      }, {\n        \"item\" : \"200.00\",\n        \"count\"
+        : \"12\"\n      }, {\n        \"item\" : \"845.90\",\n        \"count\" :
+        \"12\"\n      }, {\n        \"item\" : \"2500.00\",\n        \"count\" : \"10\"\n
+        \     }, {\n        \"item\" : \"600.00\",\n        \"count\" : \"10\"\n      },
+        {\n        \"item\" : \"6000.00\",\n        \"count\" : \"9\"\n      }, {\n
+        \       \"item\" : \"2300.00\",\n        \"count\" : \"7\"\n      }, {\n        \"item\"
+        : \"350.00\",\n        \"count\" : \"7\"\n      }, {\n        \"item\" : \"800.00\",\n
+        \       \"count\" : \"7\"\n      }, {\n        \"item\" : \"150.00\",\n        \"count\"
+        : \"7\"\n      }, {\n        \"item\" : \"900.00\",\n        \"count\" : \"6\"\n
+        \     } ],\n      \"smallest\" : \"-75.00\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : {\n      \"precisionStyle\"
+        : \"currency\",\n      \"humane\" : \"false\",\n      \"currencyStyle\" :
+        \"USD\",\n      \"precision\" : \"2\",\n      \"align\" : \"right\"\n    }\n
+        \ }, {\n    \"id\" : 647763618,\n    \"name\" : \"independent_expenditures_for_amount\",\n
+        \   \"dataTypeName\" : \"number\",\n    \"description\" : \"When the row is
+        a candidate, the sum total of all independent (third party) expenditures made
+        in support of the candidate. When the row is a committee, the sum of all independent
+        expenditures reported by the committee. For candidates, independent expenditures
+        are reported by the entity making the expenditure and the amount reported
+        here only includes amounts where the third party accurately reported the name
+        of the candidate. Refer to the \\\"Independent Expenditures\\\" data set for
+        line-item details.\",\n    \"fieldName\" : \"independent_expenditures_for_amount\",\n
+        \   \"position\" : 67,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\"
+        : 49623941,\n    \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"4085\",\n      \"largest\" : \"1389896.21\",\n      \"null\" : \"53790\",\n
+        \     \"top\" : [ {\n        \"item\" : \"0\",\n        \"count\" : \"162\"\n
+        \     }, {\n        \"item\" : \"52.72\",\n        \"count\" : \"95\"\n      },
+        {\n        \"item\" : \"130.74\",\n        \"count\" : \"86\"\n      }, {\n
+        \       \"item\" : \"120.40\",\n        \"count\" : \"59\"\n      }, {\n        \"item\"
+        : \"268.31\",\n        \"count\" : \"41\"\n      }, {\n        \"item\" :
+        \"132.34\",\n        \"count\" : \"37\"\n      }, {\n        \"item\" : \"131.41\",\n
+        \       \"count\" : \"35\"\n      }, {\n        \"item\" : \"133.71\",\n        \"count\"
+        : \"32\"\n      }, {\n        \"item\" : \"55.97\",\n        \"count\" : \"31\"\n
+        \     }, {\n        \"item\" : \"398.94\",\n        \"count\" : \"23\"\n      },
+        {\n        \"item\" : \"131.96\",\n        \"count\" : \"23\"\n      }, {\n
+        \       \"item\" : \"83.96\",\n        \"count\" : \"22\"\n      }, {\n        \"item\"
+        : \"173.98\",\n        \"count\" : \"22\"\n      }, {\n        \"item\" :
+        \"329.93\",\n        \"count\" : \"21\"\n      }, {\n        \"item\" : \"739.68\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"527.89\",\n        \"count\"
+        : \"17\"\n      }, {\n        \"item\" : \"111.94\",\n        \"count\" :
+        \"17\"\n      }, {\n        \"item\" : \"215.59\",\n        \"count\" : \"16\"\n
+        \     }, {\n        \"item\" : \"115.80\",\n        \"count\" : \"15\"\n      },
+        {\n        \"item\" : \"103.25\",\n        \"count\" : \"14\"\n      } ],\n
+        \     \"smallest\" : \"0\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"precisionStyle\" : \"currency\",\n
+        \     \"humane\" : \"false\",\n      \"currencyStyle\" : \"USD\",\n      \"precision\"
+        : \"2\",\n      \"align\" : \"right\"\n    }\n  }, {\n    \"id\" : 647763619,\n
+        \   \"name\" : \"independent_expenditures_against_amount\",\n    \"dataTypeName\"
+        : \"number\",\n    \"description\" : \"When the row is a candidate, the sum
+        total of all independent (third party) expenditures made in opposition to
+        the candidate. When the row is a committee, the sum of all independent expenditures
+        reported by the committee. For candidates, independent expenditures are reported
+        by the entity making the expenditure and the amount reported here only includes
+        amounts where the third party accurately reported the name of the candidate.
+        Refer to the \\\"Independent Expenditures\\\" data set for line-item details.\",\n
+        \   \"fieldName\" : \"independent_expenditures_against_amount\",\n    \"position\"
+        : 68,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\" : 49623942,\n
+        \   \"width\" : 100,\n    \"cachedContents\" : {\n      \"non_null\" : \"4085\",\n
+        \     \"largest\" : \"9303879.56\",\n      \"null\" : \"53790\",\n      \"top\"
+        : [ {\n        \"item\" : \"0\",\n        \"count\" : \"3318\"\n      }, {\n
+        \       \"item\" : \"91.24\",\n        \"count\" : \"9\"\n      }, {\n        \"item\"
+        : \"76.13\",\n        \"count\" : \"5\"\n      }, {\n        \"item\" : \"129.20\",\n
+        \       \"count\" : \"5\"\n      }, {\n        \"item\" : \"624.75\",\n        \"count\"
+        : \"4\"\n      }, {\n        \"item\" : \"267.64\",\n        \"count\" : \"4\"\n
+        \     }, {\n        \"item\" : \"939.57\",\n        \"count\" : \"4\"\n      },
+        {\n        \"item\" : \"1575.00\",\n        \"count\" : \"4\"\n      }, {\n
+        \       \"item\" : \"1700.00\",\n        \"count\" : \"3\"\n      }, {\n        \"item\"
+        : \"430.25\",\n        \"count\" : \"3\"\n      }, {\n        \"item\" : \"3175.87\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"379.61\",\n        \"count\"
+        : \"3\"\n      }, {\n        \"item\" : \"943.30\",\n        \"count\" : \"3\"\n
+        \     }, {\n        \"item\" : \"203.60\",\n        \"count\" : \"3\"\n      },
+        {\n        \"item\" : \"796.25\",\n        \"count\" : \"3\"\n      }, {\n
+        \       \"item\" : \"117.65\",\n        \"count\" : \"3\"\n      }, {\n        \"item\"
+        : \"150.00\",\n        \"count\" : \"3\"\n      }, {\n        \"item\" : \"143.33\",\n
+        \       \"count\" : \"3\"\n      }, {\n        \"item\" : \"171.32\",\n        \"count\"
+        : \"3\"\n      }, {\n        \"item\" : \"4218.75\",\n        \"count\" :
+        \"3\"\n      } ],\n      \"smallest\" : \"0\",\n      \"count\" : \"57875\",\n
+        \     \"cardinality\" : \"57875\"\n    },\n    \"format\" : {\n      \"precisionStyle\"
+        : \"currency\",\n      \"humane\" : \"false\",\n      \"currencyStyle\" :
+        \"USD\",\n      \"precision\" : \"2\",\n      \"align\" : \"right\"\n    }\n
+        \ }, {\n    \"id\" : 647763620,\n    \"name\" : \"url\",\n    \"dataTypeName\"
+        : \"url\",\n    \"description\" : \"A link to a PDF version of the candidate
+        C1 registration report as it was filed to the PDC.\",\n    \"fieldName\" :
+        \"url\",\n    \"position\" : 69,\n    \"renderTypeName\" : \"url\",\n    \"tableColumnId\"
+        : 49624048,\n    \"width\" : 239,\n    \"format\" : {\n      \"align\" : \"left\"\n
+        \   },\n    \"subColumnTypes\" : [ \"url\", \"description\" ]\n  }, {\n    \"id\"
+        : 647763621,\n    \"name\" : \"committee_id\",\n    \"dataTypeName\" : \"number\",\n
+        \   \"description\" : \"The unique identifier of a committee. For a continuing
+        committee, this id will be the same for all the years that the committee is
+        registered. Single year committees and candidate committees will have a unique
+        id for each year even though the candidate or committee organization might
+        be the same across years. Surplus accounts will have a single committee id
+        across all years.\",\n    \"fieldName\" : \"committee_id\",\n    \"position\"
+        : 70,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\" : 122888427,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"49068\",\n      \"largest\"
+        : \"42533\",\n      \"null\" : \"8807\",\n      \"top\" : [ {\n        \"item\"
+        : \"35706\",\n        \"count\" : \"19\"\n      }, {\n        \"item\" : \"35623\",\n
+        \       \"count\" : \"19\"\n      }, {\n        \"item\" : \"35583\",\n        \"count\"
+        : \"19\"\n      }, {\n        \"item\" : \"35554\",\n        \"count\" : \"19\"\n
+        \     }, {\n        \"item\" : \"22\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"7\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"30\",\n        \"count\" : \"18\"\n      }, {\n        \"item\" : \"10\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"27\",\n        \"count\"
+        : \"18\"\n      }, {\n        \"item\" : \"11\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"12\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"21\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"14\",\n        \"count\" : \"18\"\n      }, {\n        \"item\" : \"15\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"9\",\n        \"count\"
+        : \"18\"\n      }, {\n        \"item\" : \"4\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"17\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"19\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"20\",\n        \"count\" : \"18\"\n      }, {\n        \"item\" : \"16\",\n
+        \       \"count\" : \"18\"\n      } ],\n      \"smallest\" : \"1\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"precisionStyle\" : \"standard\",\n      \"noCommas\" : \"true\"\n
+        \   }\n  }, {\n    \"id\" : 647763622,\n    \"name\" : \"person_id\",\n    \"dataTypeName\"
+        : \"number\",\n    \"description\" : \"The unique ID assigned to a public
+        office holder or candidate. This id is consistent across years and, offices
+        or candidacies and is the preferred id for identifying a natural person.\",\n
+        \   \"fieldName\" : \"person_id\",\n    \"position\" : 71,\n    \"renderTypeName\"
+        : \"number\",\n    \"tableColumnId\" : 139017204,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"56652\",\n      \"largest\" : \"60582\",\n      \"null\"
+        : \"1223\",\n      \"top\" : [ {\n        \"item\" : \"26189\",\n        \"count\"
+        : \"26\"\n      }, {\n        \"item\" : \"34128\",\n        \"count\" : \"22\"\n
+        \     }, {\n        \"item\" : \"32906\",\n        \"count\" : \"22\"\n      },
+        {\n        \"item\" : \"34070\",\n        \"count\" : \"19\"\n      }, {\n
+        \       \"item\" : \"44338\",\n        \"count\" : \"19\"\n      }, {\n        \"item\"
+        : \"26954\",\n        \"count\" : \"19\"\n      }, {\n        \"item\" : \"44269\",\n
+        \       \"count\" : \"19\"\n      }, {\n        \"item\" : \"32907\",\n        \"count\"
+        : \"19\"\n      }, {\n        \"item\" : \"44421\",\n        \"count\" : \"19\"\n
+        \     }, {\n        \"item\" : \"33893\",\n        \"count\" : \"19\"\n      },
+        {\n        \"item\" : \"44298\",\n        \"count\" : \"19\"\n      }, {\n
+        \       \"item\" : \"32729\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"32732\",\n        \"count\" : \"18\"\n      }, {\n        \"item\" : \"32728\",\n
+        \       \"count\" : \"18\"\n      }, {\n        \"item\" : \"32739\",\n        \"count\"
+        : \"18\"\n      }, {\n        \"item\" : \"32740\",\n        \"count\" : \"18\"\n
+        \     }, {\n        \"item\" : \"32744\",\n        \"count\" : \"18\"\n      },
+        {\n        \"item\" : \"32726\",\n        \"count\" : \"18\"\n      }, {\n
+        \       \"item\" : \"32737\",\n        \"count\" : \"18\"\n      }, {\n        \"item\"
+        : \"32747\",\n        \"count\" : \"18\"\n      } ],\n      \"smallest\" :
+        \"1\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763623,\n    \"name\"
+        : \"candidacy_id\",\n    \"dataTypeName\" : \"number\",\n    \"description\"
+        : \"Candidacy ID\",\n    \"fieldName\" : \"candidacy_id\",\n    \"position\"
+        : 72,\n    \"renderTypeName\" : \"number\",\n    \"tableColumnId\" : 122888425,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"36869\",\n      \"largest\"
+        : \"3397349\",\n      \"null\" : \"21006\",\n      \"top\" : [ {\n        \"item\"
+        : \"3\",\n        \"count\" : \"1\"\n      }, {\n        \"item\" : \"4\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"5\",\n        \"count\"
+        : \"1\"\n      }, {\n        \"item\" : \"6\",\n        \"count\" : \"1\"\n
+        \     }, {\n        \"item\" : \"7\",\n        \"count\" : \"1\"\n      },
+        {\n        \"item\" : \"8\",\n        \"count\" : \"1\"\n      }, {\n        \"item\"
+        : \"9\",\n        \"count\" : \"1\"\n      }, {\n        \"item\" : \"10\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"11\",\n        \"count\"
+        : \"1\"\n      }, {\n        \"item\" : \"12\",\n        \"count\" : \"1\"\n
+        \     }, {\n        \"item\" : \"13\",\n        \"count\" : \"1\"\n      },
+        {\n        \"item\" : \"14\",\n        \"count\" : \"1\"\n      }, {\n        \"item\"
+        : \"15\",\n        \"count\" : \"1\"\n      }, {\n        \"item\" : \"16\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"17\",\n        \"count\"
+        : \"1\"\n      }, {\n        \"item\" : \"18\",\n        \"count\" : \"1\"\n
+        \     }, {\n        \"item\" : \"19\",\n        \"count\" : \"1\"\n      },
+        {\n        \"item\" : \"20\",\n        \"count\" : \"1\"\n      }, {\n        \"item\"
+        : \"21\",\n        \"count\" : \"1\"\n      }, {\n        \"item\" : \"1\",\n
+        \       \"count\" : \"1\"\n      } ],\n      \"smallest\" : \"1\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        {\n      \"noCommas\" : \"true\"\n    }\n  }, {\n    \"id\" : 647763624,\n
+        \   \"name\" : \"fund_id\",\n    \"dataTypeName\" : \"number\",\n    \"description\"
+        : \"The unique identifier for all reporting and finance records associated
+        with a single campaign. This can be used to correlate records across different
+        datasets. For candidates and single-year committees, the fund_id is the same
+        for everything reported for that campaign. For continuing political committees,
+        their reporting is annual, and they have a unique fund_id for each reporting
+        year.\",\n    \"fieldName\" : \"fund_id\",\n    \"position\" : 73,\n    \"renderTypeName\"
+        : \"number\",\n    \"tableColumnId\" : 122888428,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"25041\",\n      \"largest\" : \"28654\",\n      \"null\"
+        : \"32834\",\n      \"top\" : [ {\n        \"item\" : \"27094\",\n        \"count\"
+        : \"2\"\n      }, {\n        \"item\" : \"12\",\n        \"count\" : \"1\"\n
+        \     }, {\n        \"item\" : \"62\",\n        \"count\" : \"1\"\n      },
+        {\n        \"item\" : \"15\",\n        \"count\" : \"1\"\n      }, {\n        \"item\"
+        : \"16\",\n        \"count\" : \"1\"\n      }, {\n        \"item\" : \"19\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"35\",\n        \"count\"
+        : \"1\"\n      }, {\n        \"item\" : \"41\",\n        \"count\" : \"1\"\n
+        \     }, {\n        \"item\" : \"44\",\n        \"count\" : \"1\"\n      },
+        {\n        \"item\" : \"49\",\n        \"count\" : \"1\"\n      }, {\n        \"item\"
+        : \"56\",\n        \"count\" : \"1\"\n      }, {\n        \"item\" : \"57\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"58\",\n        \"count\"
+        : \"1\"\n      }, {\n        \"item\" : \"60\",\n        \"count\" : \"1\"\n
+        \     }, {\n        \"item\" : \"14\",\n        \"count\" : \"1\"\n      },
+        {\n        \"item\" : \"63\",\n        \"count\" : \"1\"\n      }, {\n        \"item\"
+        : \"65\",\n        \"count\" : \"1\"\n      }, {\n        \"item\" : \"66\",\n
+        \       \"count\" : \"1\"\n      }, {\n        \"item\" : \"67\",\n        \"count\"
+        : \"1\"\n      }, {\n        \"item\" : \"11\",\n        \"count\" : \"1\"\n
+        \     } ],\n      \"smallest\" : \"10\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"noCommas\" : \"true\"\n    }\n
+        \ }, {\n    \"id\" : 647763625,\n    \"name\" : \"legislative_district\",\n
+        \   \"dataTypeName\" : \"text\",\n    \"description\" : \"Legislative District\",\n
+        \   \"fieldName\" : \"legislative_district\",\n    \"position\" : 74,\n    \"renderTypeName\"
+        : \"text\",\n    \"tableColumnId\" : 122888993,\n    \"cachedContents\" :
+        {\n      \"non_null\" : \"3228\",\n      \"largest\" : \"49\",\n      \"null\"
+        : \"54647\",\n      \"top\" : [ {\n        \"item\" : \"30\",\n        \"count\"
+        : \"89\"\n      }, {\n        \"item\" : \"01\",\n        \"count\" : \"84\"\n
+        \     }, {\n        \"item\" : \"31\",\n        \"count\" : \"80\"\n      },
+        {\n        \"item\" : \"22\",\n        \"count\" : \"80\"\n      }, {\n        \"item\"
+        : \"42\",\n        \"count\" : \"79\"\n      }, {\n        \"item\" : \"26\",\n
+        \       \"count\" : \"78\"\n      }, {\n        \"item\" : \"05\",\n        \"count\"
+        : \"76\"\n      }, {\n        \"item\" : \"18\",\n        \"count\" : \"75\"\n
+        \     }, {\n        \"item\" : \"39\",\n        \"count\" : \"74\"\n      },
+        {\n        \"item\" : \"37\",\n        \"count\" : \"73\"\n      }, {\n        \"item\"
+        : \"17\",\n        \"count\" : \"72\"\n      }, {\n        \"item\" : \"25\",\n
+        \       \"count\" : \"71\"\n      }, {\n        \"item\" : \"24\",\n        \"count\"
+        : \"71\"\n      }, {\n        \"item\" : \"21\",\n        \"count\" : \"70\"\n
+        \     }, {\n        \"item\" : \"32\",\n        \"count\" : \"70\"\n      },
+        {\n        \"item\" : \"04\",\n        \"count\" : \"70\"\n      }, {\n        \"item\"
+        : \"41\",\n        \"count\" : \"69\"\n      }, {\n        \"item\" : \"03\",\n
+        \       \"count\" : \"69\"\n      }, {\n        \"item\" : \"38\",\n        \"count\"
+        : \"68\"\n      }, {\n        \"item\" : \"28\",\n        \"count\" : \"68\"\n
+        \     } ],\n      \"smallest\" : \"01\",\n      \"count\" : \"57875\",\n      \"cardinality\"
+        : \"57875\"\n    },\n    \"format\" : {\n      \"noCommas\" : \"true\"\n    }\n
+        \ }, {\n    \"id\" : 647763626,\n    \"name\" : \"treasurer_name\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"Treasurer Name\",\n    \"fieldName\"
+        : \"treasurer_name\",\n    \"position\" : 75,\n    \"renderTypeName\" : \"text\",\n
+        \   \"tableColumnId\" : 122888426,\n    \"cachedContents\" : {\n      \"non_null\"
+        : \"47999\",\n      \"largest\" : \"ZIPPORAH J. JARMON\",\n      \"null\"
+        : \"9876\",\n      \"top\" : [ {\n        \"item\" : \"JASON BENNETT\",\n
+        \       \"count\" : \"644\"\n      }, {\n        \"item\" : \"Jason Bennett\",\n
+        \       \"count\" : \"559\"\n      }, {\n        \"item\" : \"PHILIP LLOYD\",\n
+        \       \"count\" : \"559\"\n      }, {\n        \"item\" : \"Andy Lo\",\n
+        \       \"count\" : \"532\"\n      }, {\n        \"item\" : \"Tom Perry\",\n
+        \       \"count\" : \"416\"\n      }, {\n        \"item\" : \"Abbot Taylor\",\n
+        \       \"count\" : \"341\"\n      }, {\n        \"item\" : \"JAY PETTERSON\",\n
+        \       \"count\" : \"290\"\n      }, {\n        \"item\" : \"Jason Michaud\",\n
+        \       \"count\" : \"286\"\n      }, {\n        \"item\" : \"ABBOT TAYLOR\",\n
+        \       \"count\" : \"263\"\n      }, {\n        \"item\" : \"HEATHER CLARKE\",\n
+        \       \"count\" : \"170\"\n      }, {\n        \"item\" : \"Heather Clarke\",\n
+        \       \"count\" : \"166\"\n      }, {\n        \"item\" : \"JASON MICHAUD\",\n
+        \       \"count\" : \"147\"\n      }, {\n        \"item\" : \"Philip Lloyd\",\n
+        \       \"count\" : \"138\"\n      }, {\n        \"item\" : \"Julia Gorton\",\n
+        \       \"count\" : \"133\"\n      }, {\n        \"item\" : \"JEFF DAVIS\",\n
+        \       \"count\" : \"129\"\n      }, {\n        \"item\" : \"TOM PERRY\",\n
+        \       \"count\" : \"127\"\n      }, {\n        \"item\" : \"CAM CONSULTING\",\n
+        \       \"count\" : \"114\"\n      }, {\n        \"item\" : \"Sharon Hanek\",\n
+        \       \"count\" : \"104\"\n      }, {\n        \"item\" : \"Jeanne Legault\",\n
+        \       \"count\" : \"99\"\n      }, {\n        \"item\" : \"Josie Olsen\",\n
+        \       \"count\" : \"92\"\n      } ],\n      \"smallest\" : \"?\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  }, {\n    \"id\" : 647763627,\n    \"name\" : \"pac_type\",\n    \"dataTypeName\"
+        : \"text\",\n    \"description\" : \"Pac_type can be bonafide, candidate,
+        caucus, pac, or surplus\",\n    \"fieldName\" : \"pac_type\",\n    \"position\"
+        : 76,\n    \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 123212601,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"49068\",\n      \"largest\"
+        : \"pac\",\n      \"null\" : \"8807\",\n      \"top\" : [ {\n        \"item\"
+        : \"candidate\",\n        \"count\" : \"28062\"\n      }, {\n        \"item\"
+        : \"pac\",\n        \"count\" : \"15817\"\n      }, {\n        \"item\" :
+        \"bonafide\",\n        \"count\" : \"4071\"\n      }, {\n        \"item\"
+        : \"out-of-state\",\n        \"count\" : \"1045\"\n      }, {\n        \"item\"
+        : \"caucus\",\n        \"count\" : \"73\"\n      } ],\n      \"smallest\"
+        : \"bonafide\",\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763628,\n    \"name\"
+        : \"continuing\",\n    \"dataTypeName\" : \"checkbox\",\n    \"description\"
+        : \"Whether the PAC is continuing or not. Only set for PACs. Null for candidate,
+        surplus, bonafide and caucus.\",\n    \"fieldName\" : \"continuing\",\n    \"position\"
+        : 77,\n    \"renderTypeName\" : \"checkbox\",\n    \"tableColumnId\" : 123212600,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"21006\",\n      \"null\"
+        : \"36869\",\n      \"top\" : [ {\n        \"item\" : true,\n        \"count\"
+        : \"18098\"\n      }, {\n        \"item\" : false,\n        \"count\" : \"2908\"\n
+        \     } ],\n      \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n
+        \   },\n    \"format\" : { }\n  }, {\n    \"id\" : 647763629,\n    \"name\"
+        : \"updated_at\",\n    \"dataTypeName\" : \"calendar_date\",\n    \"description\"
+        : \"The last time that the committee information was updated. This includes
+        information such as the contact information or an amendment to the registration
+        as changes in financial information that result from submitting or amending
+        a report.\",\n    \"fieldName\" : \"updated_at\",\n    \"position\" : 78,\n
+        \   \"renderTypeName\" : \"calendar_date\",\n    \"tableColumnId\" : 141863138,\n
+        \   \"cachedContents\" : {\n      \"non_null\" : \"57783\",\n      \"largest\"
+        : \"2026-12-04T13:03:57.000\",\n      \"null\" : \"92\",\n      \"top\" :
+        [ {\n        \"item\" : \"2022-01-11T07:28:27.000\",\n        \"count\" :
+        \"6908\"\n      }, {\n        \"item\" : \"2025-12-10T15:10:24.000\",\n        \"count\"
+        : \"1148\"\n      }, {\n        \"item\" : \"2020-05-08T14:55:38.000\",\n
+        \       \"count\" : \"1117\"\n      }, {\n        \"item\" : \"2020-05-08T14:55:31.000\",\n
+        \       \"count\" : \"497\"\n      }, {\n        \"item\" : \"2024-01-18T10:27:08.000\",\n
+        \       \"count\" : \"436\"\n      }, {\n        \"item\" : \"2019-09-30T06:50:36.000\",\n
+        \       \"count\" : \"231\"\n      }, {\n        \"item\" : \"2020-05-08T14:55:35.000\",\n
+        \       \"count\" : \"211\"\n      }, {\n        \"item\" : \"2025-12-10T15:08:02.000\",\n
+        \       \"count\" : \"157\"\n      }, {\n        \"item\" : \"2026-09-17T11:58:11.000\",\n
+        \       \"count\" : \"150\"\n      }, {\n        \"item\" : \"2025-12-10T15:07:59.000\",\n
+        \       \"count\" : \"146\"\n      }, {\n        \"item\" : \"2025-12-10T15:07:49.000\",\n
+        \       \"count\" : \"137\"\n      }, {\n        \"item\" : \"2025-12-10T15:08:16.000\",\n
+        \       \"count\" : \"131\"\n      }, {\n        \"item\" : \"2025-12-10T15:07:51.000\",\n
+        \       \"count\" : \"126\"\n      }, {\n        \"item\" : \"2025-12-10T15:07:44.000\",\n
+        \       \"count\" : \"112\"\n      }, {\n        \"item\" : \"2025-12-10T15:08:19.000\",\n
+        \       \"count\" : \"110\"\n      }, {\n        \"item\" : \"2025-12-10T15:08:14.000\",\n
+        \       \"count\" : \"106\"\n      }, {\n        \"item\" : \"2025-12-10T15:08:04.000\",\n
+        \       \"count\" : \"105\"\n      }, {\n        \"item\" : \"2026-10-09T14:06:49.000\",\n
+        \       \"count\" : \"101\"\n      }, {\n        \"item\" : \"2025-12-10T15:08:12.000\",\n
+        \       \"count\" : \"92\"\n      }, {\n        \"item\" : \"2024-01-20T17:34:00.000\",\n
+        \       \"count\" : \"80\"\n      } ],\n      \"smallest\" : \"2018-12-21T10:44:17.000\",\n
+        \     \"count\" : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n
+        \   \"format\" : {\n      \"view\" : \"date_time\"\n    }\n  }, {\n    \"id\"
+        : 647763630,\n    \"name\" : \"row_checksum\",\n    \"dataTypeName\" : \"text\",\n
+        \   \"description\" : \"A checksum to track whether any data has changed in
+        the row.\",\n    \"fieldName\" : \"row_checksum\",\n    \"position\" : 79,\n
+        \   \"renderTypeName\" : \"text\",\n    \"tableColumnId\" : 172202087,\n    \"cachedContents\"
+        : {\n      \"non_null\" : \"0\",\n      \"null\" : \"57875\",\n      \"count\"
+        : \"57875\",\n      \"cardinality\" : \"57875\"\n    },\n    \"format\" :
+        { }\n  } ],\n  \"grants\" : [ {\n    \"inherited\" : false,\n    \"type\"
+        : \"viewer\",\n    \"flags\" : [ \"public\" ]\n  } ],\n  \"license\" : {\n
+        \   \"name\" : \"Public Domain\"\n  },\n  \"metadata\" : {\n    \"rdfSubject\"
+        : \"0\",\n    \"custom_fields\" : {\n      \"Temporal\" : {\n        \"Posting
+        Frequency\" : \"Daily\",\n        \"Period of Time\" : \"Last 10 years. See
+        description\"\n      }\n    },\n    \"rowIdentifier\" : 647763552,\n    \"rowLabel\"
+        : \"Campaign summary information for a candidate or political committee\",\n
+        \   \"availableDisplayTypes\" : [ \"table\", \"fatrow\", \"page\" ],\n    \"renderTypeConfig\"
+        : {\n      \"visible\" : {\n        \"table\" : true\n      }\n    }\n  },\n
+        \ \"owner\" : {\n    \"id\" : \"79jf-2se2\",\n    \"createdAt\" : 1738620373,\n
+        \   \"displayName\" : \"PDC-IT\",\n    \"screenName\" : \"PDC-IT\",\n    \"type\"
+        : \"team\",\n    \"members\" : [ {\n      \"id\" : \"prrr-ps5v\",\n      \"createdAt\"
+        : 1492022136,\n      \"displayName\" : \"Bill King\",\n      \"screenName\"
+        : \"Bill King\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n
+        \     \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n
+        \   }, {\n      \"id\" : \"ux2g-av4t\",\n      \"createdAt\" : 1724340944,\n
+        \     \"displayName\" : \"David Metzler\",\n      \"screenName\" : \"David
+        Metzler\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n
+        \     \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n
+        \   }, {\n      \"id\" : \"7ufr-e4xv\",\n      \"createdAt\" : 1707850431,\n
+        \     \"displayName\" : \"Dillon Ching\",\n      \"screenName\" : \"Dillon
+        Ching\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n      \"type\"
+        : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n    }, {\n      \"id\"
+        : \"y884-6s37\",\n      \"createdAt\" : 1493835524,\n      \"displayName\"
+        : \"James Gutholm (PDC)\",\n      \"profileImageUrlLarge\" : \"/api/users/y884-6s37/profile_images/LARGE\",\n
+        \     \"profileImageUrlMedium\" : \"/api/users/y884-6s37/profile_images/THUMB\",\n
+        \     \"profileImageUrlSmall\" : \"/api/users/y884-6s37/profile_images/TINY\",\n
+        \     \"screenName\" : \"James Gutholm (PDC)\",\n      \"teamId\" : 1705846,\n
+        \     \"teamRole\" : \"owner\",\n      \"type\" : \"interactive\",\n      \"flags\"
+        : [ \"siteMember\" ]\n    }, {\n      \"id\" : \"qkg5-hqnb\",\n      \"createdAt\"
+        : 1720717790,\n      \"displayName\" : \"Jim Coleman\",\n      \"screenName\"
+        : \"Jim Coleman\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n
+        \     \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n
+        \   }, {\n      \"id\" : \"beqm-ecd8\",\n      \"createdAt\" : 1738698255,\n
+        \     \"displayName\" : \"Lindy Myers\",\n      \"screenName\" : \"Lindy Myers\",\n
+        \     \"teamId\" : 1705846,\n      \"teamRole\" : \"member\",\n      \"type\"
+        : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n    }, {\n      \"id\"
+        : \"wbgp-mrig\",\n      \"createdAt\" : 1707850470,\n      \"displayName\"
+        : \"michael.dailey\",\n      \"screenName\" : \"michael.dailey\",\n      \"teamId\"
+        : 1705846,\n      \"teamRole\" : \"owner\",\n      \"type\" : \"interactive\",\n
+        \     \"flags\" : [ \"siteMember\" ]\n    }, {\n      \"id\" : \"v65d-qje9\",\n
+        \     \"createdAt\" : 1787266185,\n      \"displayName\" : \"Nick Holmquist\",\n
+        \     \"screenName\" : \"Nick Holmquist\",\n      \"teamId\" : 1705846,\n
+        \     \"teamRole\" : \"member\",\n      \"type\" : \"interactive\",\n      \"flags\"
+        : [ \"siteMember\" ]\n    }, {\n      \"id\" : \"6u2g-9ajj\",\n      \"createdAt\"
+        : 1724341154,\n      \"displayName\" : \"Sravya Yandamuri\",\n      \"screenName\"
+        : \"Sravya Yandamuri\",\n      \"teamId\" : 1705846,\n      \"teamRole\" :
+        \"owner\",\n      \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\"
+        ]\n    }, {\n      \"id\" : \"u89u-rx5w\",\n      \"createdAt\" : 1701793082,\n
+        \     \"displayName\" : \"WA Public Disclosure Commission\",\n      \"profileImageUrlLarge\"
+        : \"/api/users/u89u-rx5w/profile_images/LARGE\",\n      \"profileImageUrlMedium\"
+        : \"/api/users/u89u-rx5w/profile_images/THUMB\",\n      \"profileImageUrlSmall\"
+        : \"/api/users/u89u-rx5w/profile_images/TINY\",\n      \"screenName\" : \"WA
+        Public Disclosure Commission\",\n      \"teamId\" : 1705846,\n      \"teamRole\"
+        : \"member\",\n      \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\"
+        ]\n    } ]\n  },\n  \"query\" : { },\n  \"rights\" : [ \"read\" ],\n  \"tableAuthor\"
+        : {\n    \"id\" : \"79jf-2se2\",\n    \"createdAt\" : 1738620373,\n    \"displayName\"
+        : \"PDC-IT\",\n    \"screenName\" : \"PDC-IT\",\n    \"type\" : \"team\",\n
+        \   \"members\" : [ {\n      \"id\" : \"prrr-ps5v\",\n      \"createdAt\"
+        : 1492022136,\n      \"displayName\" : \"Bill King\",\n      \"screenName\"
+        : \"Bill King\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n
+        \     \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n
+        \   }, {\n      \"id\" : \"ux2g-av4t\",\n      \"createdAt\" : 1724340944,\n
+        \     \"displayName\" : \"David Metzler\",\n      \"screenName\" : \"David
+        Metzler\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n
+        \     \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n
+        \   }, {\n      \"id\" : \"7ufr-e4xv\",\n      \"createdAt\" : 1707850431,\n
+        \     \"displayName\" : \"Dillon Ching\",\n      \"screenName\" : \"Dillon
+        Ching\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n      \"type\"
+        : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n    }, {\n      \"id\"
+        : \"y884-6s37\",\n      \"createdAt\" : 1493835524,\n      \"displayName\"
+        : \"James Gutholm (PDC)\",\n      \"profileImageUrlLarge\" : \"/api/users/y884-6s37/profile_images/LARGE\",\n
+        \     \"profileImageUrlMedium\" : \"/api/users/y884-6s37/profile_images/THUMB\",\n
+        \     \"profileImageUrlSmall\" : \"/api/users/y884-6s37/profile_images/TINY\",\n
+        \     \"screenName\" : \"James Gutholm (PDC)\",\n      \"teamId\" : 1705846,\n
+        \     \"teamRole\" : \"owner\",\n      \"type\" : \"interactive\",\n      \"flags\"
+        : [ \"siteMember\" ]\n    }, {\n      \"id\" : \"qkg5-hqnb\",\n      \"createdAt\"
+        : 1720717790,\n      \"displayName\" : \"Jim Coleman\",\n      \"screenName\"
+        : \"Jim Coleman\",\n      \"teamId\" : 1705846,\n      \"teamRole\" : \"owner\",\n
+        \     \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n
+        \   }, {\n      \"id\" : \"beqm-ecd8\",\n      \"createdAt\" : 1738698255,\n
+        \     \"displayName\" : \"Lindy Myers\",\n      \"screenName\" : \"Lindy Myers\",\n
+        \     \"teamId\" : 1705846,\n      \"teamRole\" : \"member\",\n      \"type\"
+        : \"interactive\",\n      \"flags\" : [ \"siteMember\" ]\n    }, {\n      \"id\"
+        : \"wbgp-mrig\",\n      \"createdAt\" : 1707850470,\n      \"displayName\"
+        : \"michael.dailey\",\n      \"screenName\" : \"michael.dailey\",\n      \"teamId\"
+        : 1705846,\n      \"teamRole\" : \"owner\",\n      \"type\" : \"interactive\",\n
+        \     \"flags\" : [ \"siteMember\" ]\n    }, {\n      \"id\" : \"v65d-qje9\",\n
+        \     \"createdAt\" : 1787266185,\n      \"displayName\" : \"Nick Holmquist\",\n
+        \     \"screenName\" : \"Nick Holmquist\",\n      \"teamId\" : 1705846,\n
+        \     \"teamRole\" : \"member\",\n      \"type\" : \"interactive\",\n      \"flags\"
+        : [ \"siteMember\" ]\n    }, {\n      \"id\" : \"6u2g-9ajj\",\n      \"createdAt\"
+        : 1724341154,\n      \"displayName\" : \"Sravya Yandamuri\",\n      \"screenName\"
+        : \"Sravya Yandamuri\",\n      \"teamId\" : 1705846,\n      \"teamRole\" :
+        \"owner\",\n      \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\"
+        ]\n    }, {\n      \"id\" : \"u89u-rx5w\",\n      \"createdAt\" : 1701793082,\n
+        \     \"displayName\" : \"WA Public Disclosure Commission\",\n      \"profileImageUrlLarge\"
+        : \"/api/users/u89u-rx5w/profile_images/LARGE\",\n      \"profileImageUrlMedium\"
+        : \"/api/users/u89u-rx5w/profile_images/THUMB\",\n      \"profileImageUrlSmall\"
+        : \"/api/users/u89u-rx5w/profile_images/TINY\",\n      \"screenName\" : \"WA
+        Public Disclosure Commission\",\n      \"teamId\" : 1705846,\n      \"teamRole\"
+        : \"member\",\n      \"type\" : \"interactive\",\n      \"flags\" : [ \"siteMember\"
+        ]\n    } ]\n  },\n  \"tags\" : [ \"political finance\", \"elections\", \"campaign\",
+        \"political committee\" ],\n  \"flags\" : [ \"default\", \"ownerMayBeContacted\",
+        \"restorable\", \"restorePossibleForType\" ]\n}\n"
+    headers:
+      access-control-allow-origin:
+      - '*'
+      connection:
+      - keep-alive
+      content-length:
+      - '149338'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 05 Dec 2026 05:08:06 GMT
+      server:
+      - nginx
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      x-socrata-region:
+      - aws-us-east-1-fedramp-prod
+      x-socrata-requestid:
+      - 10f3d2ffe9c880f739ef505aedf14815
+    status:
+      code: 200
+      message: OK
+version: 1

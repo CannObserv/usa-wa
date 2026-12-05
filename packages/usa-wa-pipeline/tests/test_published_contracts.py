@@ -148,7 +148,7 @@ def test_the_transition_froze_each_dataset_at_the_version_it_was_publishing() ->
         "stg_roster_members": "1.4.0",
         "stg_pdc_winners": "1.4.0",
         "stg_sos_results": "1.4.0",
-        "stg_sos_filings": "1.4.0",
+        "stg_sos_filings": "1.4.0",  # delisted by #333; the record of what it published
         "stg_raw_fetches": "2.0.0",
         "person_crosswalk": "2.0.0",
         "org_crosswalk": "1.2.0",

@@ -67,29 +67,9 @@ def test_sos_result_rows(tmp_path) -> None:
     assert row["votes"] == "26583"
 
 
-def test_sos_filing_rows(tmp_path) -> None:
-    store = _store(tmp_path, "usa_wa_sos", {"sos-whofiled:20241105": b"w"})
-
-    def parse(wire: bytes):
-        return [
-            {
-                "BallotName": "Dana Whitfield",
-                "PartyName": "Democratic",
-                "RaceName": "State Representative Pos. 1",
-                "RaceJurisdictionName": "Legislative District 14",
-            }
-        ]
-
-    [row] = sos.filing_rows(store, parse=parse)
-    assert row["election_date"] == "20241105"
-    assert row["ballot_name"] == "Dana Whitfield"
-    assert row["race_jurisdiction_name"] == "Legislative District 14"
-
-
 def test_empty_stores_yield_no_rows(tmp_path) -> None:
     assert pdc.winner_rows(RawStore(tmp_path, "usa_wa_pdc")) == []
     assert sos.result_rows(RawStore(tmp_path, "usa_wa_sos_results")) == []
-    assert sos.filing_rows(RawStore(tmp_path, "usa_wa_sos")) == []
 
 
 def _election_run(store: RawStore, when: str, body: bytes | None) -> None:

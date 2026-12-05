@@ -93,7 +93,7 @@ survive a rename.
 | Every version that was the latest at any moment within the bucket's `db/` lifecycle (90 days today) | `backup.restore` checks a restored registry against the newest crosswalk version at or before the dump, not the latest. The window follows the lifecycle rule ([RECOVERY.md](RECOVERY.md)), not this number: if that rule changes, this window changes with it. Without it the check silently weakens |
 | Each calendar month's first version | The archival sample: history stays readable at monthly grain |
 
-A dataset that has been delisted (`pm_anchors`, #314) is frozen: it mints
+A dataset that has been delisted (`pm_anchors`, #314; `stg_sos_filings`, #333) is frozen: it mints
 nothing, so it never grows, and the pruner leaves its tree alone.
 
 **A pruner is a second writer of this tree (#357).** It writes no bytes, but the
@@ -138,7 +138,7 @@ red. Never edit a standing release: append a new `ContractRelease` with the next
 version and the columns the build now produces. Additive = minor; rename,
 removal or a type change = major, per dataset. A type change moves no name, so
 the drift test stays green: bump when you edit a `*_SCHEMA` type, or the
-publisher's gate below refuses the night's publish (`stg_sos_filings` 2.0.0, #361).
+publisher's gate below refuses the night's publish (`stg_sos_filings` 2.0.0, #361; delisted in #333).
 
 **Two gates, catching different mistakes.**
 

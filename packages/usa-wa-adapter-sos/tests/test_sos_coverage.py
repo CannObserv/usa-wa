@@ -32,6 +32,16 @@ def test_the_votewa_retirement_is_an_absent_claim_not_prose():
     assert known_gaps(SOS_FILINGS_COVERAGE) == (SOS_FILINGS_RETIRED,)
 
 
+def test_the_retired_feed_says_nothing_here_fetches_it():
+    """#333: the harvest asked only for 2020-on years, inside the ``absent`` claim, and was
+    retired rather than waived. The claims stay as the record of what the feed serves, and
+    each says no harvest here reads it, so ``verified`` reads as the feed's span rather than
+    as data held."""
+    for claim in SOS_FILINGS_COVERAGE:
+        assert "#333" in claim.notes
+        assert "retired" in claim.notes
+
+
 def test_the_results_feed_has_no_gap():
     """The second source exists precisely because it covers what filings cannot — the contrast
     the coverage table makes queryable instead of inferable from two docstrings."""
@@ -61,3 +71,11 @@ async def test_provisioning_seeds_both_sos_feeds(db_session, usa_wa):
         ("2020", "absent"),
     }
     assert {(r.range_start, r.status) for r in await _rows(results)} == {("2008", "verified")}
+
+
+async def test_the_retired_source_row_keeps_its_votewa_base_url(db_session, usa_wa):
+    """#333 deleted the filings transport that owned the votewa base URL; the Source row
+    the API serves still names the host its claims describe."""
+    jurisdiction = await resolve_jurisdiction(db_session)
+    row = await get_or_create_source(db_session, jurisdiction)
+    assert row.base_url == "https://eledataweb.votewa.gov"

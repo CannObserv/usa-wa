@@ -213,6 +213,18 @@ def test_the_cutover_tier_is_empty() -> None:
     assert [d.name for d in PUBLISHED_DATASETS if d.tier == "cutover"] == []
 
 
+def test_the_retired_filings_dataset_stays_delisted() -> None:
+    """#333: `stg_sos_filings` never held a row. Its source, votewa's WhoFiled export,
+    serves 2008–2018 only, and the harvest asked only for later years.
+
+    Delisted the #314 way: the catalog is rebuilt from `PUBLISHED_DATASETS`, so the
+    entry stops appearing, and its four version dirs stay readable at their URLs. No
+    other dataset's version moves (#385: versions are per-dataset), and power-map pins
+    none of it. Pinned by name so a revived source re-lists it as a decision, not as a
+    copy of a stale entry."""
+    assert "stg_sos_filings" not in {d.name for d in PUBLISHED_DATASETS}
+
+
 def test_publishes_a_non_dbt_table_with_empty_lineage(built_db, tmp_path) -> None:
     """A table the dbt manifest knows nothing about publishes with `derived_from:
     []` — honest lineage, not a failure, and no special-casing in the publisher.

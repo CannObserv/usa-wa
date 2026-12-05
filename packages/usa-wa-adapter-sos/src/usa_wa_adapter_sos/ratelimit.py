@@ -1,9 +1,9 @@
 """Shared courtesy rate-limit primitives for the WA SOS sources (the #77 pattern).
 
-Package-internal infrastructure, not business logic: each SOS **source** (``filings``,
-``results``) hits a *different* upstream host, so each owns its own limiter *instance* + env knob,
-but they share this one implementation rather than duplicating it. A generic async min-interval
-gate + a fault-tolerant env-float reader.
+Package-internal infrastructure, not business logic: each SOS **source** owns its own limiter
+*instance* + env knob, one per upstream host, and they share this one implementation rather than
+duplicating it. ``results`` is the only user since the filings source retired (#333). A generic
+async min-interval gate + a fault-tolerant env-float reader.
 """
 
 from __future__ import annotations

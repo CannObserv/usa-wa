@@ -100,7 +100,7 @@ def test_problems_groups_warnings_and_puts_errors_first(pipeline):
     levels = [p.level for p in problems]
     assert levels == sorted(levels, key=ns.LEVEL_RANK.__getitem__)
     errors = [p.message for p in problems if p.level == "ERROR"]
-    # The SOS WhoFiled export's known HTTP 500 (#333) logs an ERROR too, earlier in the run.
+    # The fixture night predates #333: the retired WhoFiled harvest's 500s logged an ERROR too.
     assert errors == ["sos_raw_harvest_cohort_failed", "registry_coverage_report"]
     by_message = {p.message: p for p in problems}
     assert by_message["operator_event_predates_span"].count > 1

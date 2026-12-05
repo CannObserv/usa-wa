@@ -26,7 +26,7 @@ def test_the_election_json_is_keyed_by_the_same_date() -> None:
 
 def test_election_year_from_unknown_resource_id_raises() -> None:
     with pytest.raises(ValueError, match="unknown resource_id"):
-        election_year_from_resource_id("sos-whofiled:202411")
+        election_year_from_resource_id("house-winners:2024")
 
 
 @pytest.mark.asyncio
@@ -35,4 +35,4 @@ async def test_get_or_create_results_source_is_idempotent(db_session, usa_wa) ->
     second = await get_or_create_results_source(db_session, usa_wa)
     assert first.id == second.id
     assert first.slug == SOS_RESULTS_SOURCE_SLUG
-    assert first.slug != "usa_wa_sos"  # distinct provenance root from the filings source
+    assert first.slug != "usa_wa_sos"  # distinct provenance root from the retired filings source

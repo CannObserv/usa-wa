@@ -1,0 +1,68 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - data.wa.gov
+      user-agent:
+      - research-probe/1.0
+    method: GET
+    uri: https://data.wa.gov/resource/3h9x-7bvm.json?%24select=primary_election_status%2Ccount%28%2A%29&%24where=office%3D%27STATE+REPRESENTATIVE%27+AND+election_year%3D%272024%27&%24group=primary_election_status
+  response:
+    body:
+      string: '[{"count":"37"}
+
+        ,{"primary_election_status":"Lost in primary","count":"50"}
+
+        ,{"primary_election_status":"Qualified for general","count":"178"}
+
+        ,{"primary_election_status":"Not in primary","count":"1"}]
+
+        '
+    headers:
+      access-control-allow-origin:
+      - '*'
+      connection:
+      - keep-alive
+      content-length:
+      - '202'
+      content-type:
+      - application/json;charset=utf-8
+      date:
+      - Sat, 05 Dec 2026 05:08:06 GMT
+      etag:
+      - '"Z29sZi4yMjA0XzEyNzdfNTA0MDIzdlhkRnhKeFNicmw3SjR3dUF3anJReHpIRWxZ---gzipJbaNZ3G7DbYQAf35gELlZA52s2Q--gzip--gzip"'
+      last-modified:
+      - Sat, 05 Dec 2026 04:57:00 GMT
+      server:
+      - nginx
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      x-socrata-region:
+      - aws-us-east-1-fedramp-prod
+      x-socrata-requestid:
+      - fcc0ae751b1b004beeb4b3f8a677f555
+      x-soda2-data-out-of-date:
+      - 'false'
+      x-soda2-fields:
+      - '["primary_election_status","count"]'
+      x-soda2-secondary-last-modified:
+      - Sat, 05 Dec 2026 04:57:00 GMT
+      x-soda2-truth-last-modified:
+      - Sat, 05 Dec 2026 04:57:00 GMT
+      x-soda2-types:
+      - '["text","number"]'
+    status:
+      code: 200
+      message: OK
+version: 1
