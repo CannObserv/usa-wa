@@ -219,6 +219,11 @@ forbids, for columns no consumer reads.
   results site as each primary's own export. That is the results transport, at a primary date.
 - **For #140:** nothing changes. The source was already "exhausted … not a seat source" there.
 
+**The raw store.** `raw/usa_wa_sos/` stays on the host: `latest.json` and 114 run manifests,
+every entry an `err`, 472 K on 2026-12-05. It is the record of the failed runs.
+`stg_raw_fetches` already ignores a source that never landed a wire, and the backup mirror ships it
+like any slice, so no host step removes it.
+
 ## Known limits
 
 - **The 2008–2018 span was not re-verified.** The last observations are 2026-07-17 (the 2016
