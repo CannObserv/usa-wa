@@ -22,8 +22,10 @@ never landed a wire. Nothing read the source, so it was retired rather than capp
 stay, projected onto the ``usa_wa_sos`` Source row by :mod:`usa_wa_adapter_sos.provisioning`:
 they still say what the feed serves, and that nothing here reads it.
 
-Pure Python — imported by both harvest CLIs for their bounds, and projected into
-``clearinghouse_core.source_coverage`` by :mod:`usa_wa_adapter_sos.provisioning`.
+Pure Python. The raw harvest imports the results slug; the bounds' last reader, the Postgres
+harvests, went in #412. :mod:`usa_wa_adapter_sos.provisioning` projects the claims into
+``clearinghouse_core.source_coverage``, and ``scripts/tests/test_source_slug_literals.py`` holds
+each slug to this one definition.
 """
 
 from __future__ import annotations
