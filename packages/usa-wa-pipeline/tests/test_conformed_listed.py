@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import pytest
-
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE_CHAIR,
     KIND_COMMITTEE_VICE_CHAIR,
@@ -14,8 +12,6 @@ from usa_wa_pipeline.conformed import listed
 from usa_wa_pipeline.conformed.adopted import PRINTED_NAME_ALIASES
 from usa_wa_pipeline.conformed.listed import ListingReport, list_officers
 from usa_wa_pipeline.conformed.printed_names import name_key
-
-pytestmark = pytest.mark.usefixtures("no_dns")
 
 _EDITION = "1995-telephone-directory"
 _WIRE = "legdir:1995-telephone-directory:aaaaaaaaaaaa"

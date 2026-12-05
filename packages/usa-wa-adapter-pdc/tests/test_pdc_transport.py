@@ -89,12 +89,11 @@ async def test_fetch_senate_winners_round_trip(pdc_vcr) -> None:
 
 
 @pytest.mark.asyncio
-@pytest.mark.usefixtures("no_dns")
 async def test_an_unmatched_request_raises_rather_than_going_live(pdc_vcr) -> None:
     """``record_mode='none'`` is the tier's no-live-PDC guarantee, so pin it, not just the replays
     that happen to match (#569: vcrpy 9.0 rewrote the error an unmatched request raises). The Senate
-    query is not in the House cassette. With name lookups refused, a request vcr let through would
-    fail as ``httpx.ConnectError`` instead."""
+    query is not in the House cassette. Name lookups are refused by the default-tier guard (#684),
+    so a request vcr let through would fail as ``httpx.ConnectError`` instead."""
     with pdc_vcr.use_cassette("campaign_finance_summary_house_2024.yaml"):
         with pytest.raises(CannotOverwriteExistingCassetteException):
             await PDCClient().fetch_senate_winners(ELECTION_YEAR)

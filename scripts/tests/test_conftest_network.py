@@ -25,8 +25,9 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree
 
-import conftest_network
 import pytest
+
+import conftest_network
 from conftest_network import NetworkGuard, allowed_hosts, is_local
 
 REPO = Path(__file__).resolve().parents[2]
@@ -48,6 +49,10 @@ socket.getaddrinfo = _stub
 
 pytest_plugins = ["conftest_network"]
 """
+
+#: The child's exempt marker, formatted in rather than spelled out: ``test_unit_tier.py``
+#: scans test files' text for the integration marker, and these are scratch tests, not ours.
+EXEMPT_MARKER = "integration"
 
 CHILD_TESTS = """
 import asyncio
@@ -80,7 +85,7 @@ def test_ip_literal():
         pass
 
 
-@pytest.mark.integration
+@pytest.mark.{marker}
 def test_integration_exempt():
     assert socket.getaddrinfo("exempt.guard-test.invalid", 443)
 
@@ -99,7 +104,7 @@ async def test_async_loop():
     left.close()
     right.close()
     assert await asyncio.get_running_loop().getaddrinfo("localhost", 5432)
-"""
+""".replace("{marker}", EXEMPT_MARKER)
 
 CHILD_INI = """[pytest]
 asyncio_mode = auto

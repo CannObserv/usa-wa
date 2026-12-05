@@ -72,12 +72,11 @@ async def test_fetch_whofiled_round_trip(sos_vcr) -> None:
 
 
 @pytest.mark.asyncio
-@pytest.mark.usefixtures("no_dns")
 async def test_an_unmatched_request_raises_rather_than_going_live(sos_vcr) -> None:
     """``record_mode='none'`` is the tier's no-live-votewa guarantee, so pin it, not just the
     replays that happen to match (#569: vcrpy 9.0 rewrote the error an unmatched request raises).
-    The 2018 election date is not in the 2016 cassette. With name lookups refused, a request vcr let
-    through would fail as ``httpx.ConnectError`` instead."""
+    The 2018 election date is not in the 2016 cassette. Name lookups are refused by the default-tier
+    guard (#684), so a request vcr let through would fail as ``httpx.ConnectError`` instead."""
     with sos_vcr.use_cassette("whofiled_2016.yaml"):
         with pytest.raises(CannotOverwriteExistingCassetteException):
             await SOSFilingsClient().fetch_whofiled(2018)

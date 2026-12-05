@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
-import pytest
 import yaml
 
 from clearinghouse_core.rawstore import RawStore
@@ -18,8 +17,6 @@ from usa_wa_adapter_legislature.leg_documents.directory_officers import (
 )
 from usa_wa_pipeline import PROJECT_DIR
 from usa_wa_pipeline.staging import directory
-
-pytestmark = pytest.mark.usefixtures("no_dns")
 
 _SLUG = "usa_wa_legislature_directory"
 _1995 = "legdir:1995-telephone-directory:aaaaaaaaaaaa"

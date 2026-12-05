@@ -70,8 +70,9 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     cassette's ``record_mode='none'``, which guards only the HTTP layer vcr patches.
 
     Sync tests only. An async test that runs first builds the session event loop under this
-    fixture, and the loop's own ``socketpair`` is refused; async tests use the root's
-    ``no_dns`` (#569)."""
+    fixture, and the loop's own ``socketpair`` is refused. Every test, async included, already
+    runs under the root's default-tier lookup guard (#684, ``conftest_network.py``); this is the
+    stricter socket-level variant on top of it."""
 
     def refuse(*_args: Any, **_kwargs: Any) -> None:
         raise OSError("network blocked by test (#563)")
