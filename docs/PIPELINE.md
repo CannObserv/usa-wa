@@ -72,6 +72,10 @@ The pre-commit hook `dbt-build` runs the gate whenever a commit touches
 `target/` and `logs/` and the local `data/` db are git-ignored; the gate writes its
 artifacts into a temp dir so the checkout stays clean.
 
+**dbt stays offline (#683):** `flags: send_anonymous_usage_stats: false` in `dbt_project.yml`
+(pinned, with a recorded real `dbt parse`). `dbt --version` still calls PyPI; use `uv pip show
+dbt-core`.
+
 ## The raw tier (#304)
 
 Upstream of dbt: pristine wires in a file store at `USA_WA_RAW_ROOT` (default
