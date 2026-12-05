@@ -171,16 +171,13 @@ telephone directory edition lists the holders in its biennium, never a day (#678
 sighted or adopted span and moves nothing, or, where it is the only witness, builds the term's
 span, clamped to the membership (before 1999-00, the holder's service).
 
-**The President of the Senate (#479)** is the office the members PDF's officers table prints,
-one span per session (1889 on) on `president-role:usa_wa_senate`, never merged across sessions:
-one row, one citation. Observed from a printed table, so outside `SINGLE_HOLDER_KINDS` (the
-1909 and 1919 successions follow each other inside a dated month) and `SEAT_KINDS`. How the
-holder holds it is the title's: a Lt. Governor `ex_officio`; the Senate's elected President
-`principal`; a Pro Tem or appointed acting President `acting`. Each printed holder is a
-curated person, never a guessed name; nine never sat and are registered under the roster key
-their name folds to. By Senate Rule 50 the President also chairs Senate Rules: a
-`committee-chair` span on its org, `ex_officio`, on the President's edges, wherever a source
-lists the chair (1991-92 on; #644 dates the practice to 1909).
+**The President of the Senate (#479)**: one span per session of the members PDF's officers
+table (1889 on), on `president-role:usa_wa_senate`, never merged: one row, one citation. In no
+kind set (1909 and 1919 hand over inside a dated month). The title gives `membership_type`: a
+Lt. Governor `ex_officio`, the Senate's elected President `principal`, a Pro Tem `acting`.
+Holders are curated, never guessed; nine never sat and are registered under their roster
+fold. The President also chairs Senate Rules (#644: by 1909 at the latest): `committee-chair`,
+`ex_officio`, on the President's edges, wherever a source lists the chair (1991-92 on).
 
 `SEAT_KINDS = (chamber-senate, chamber-house, committee)` — the seat-scoped subset. `party` is an
 affiliation, not a seat. A seat-scoped operator event MUST name a `SEAT_KINDS` value; a typo would
