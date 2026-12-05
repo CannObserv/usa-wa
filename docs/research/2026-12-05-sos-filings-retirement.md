@@ -5,12 +5,12 @@ asked for, before anything is deleted. It answers that triage's four questions a
 recommendation. The sources are the repo at `origin/main` `da53fd88`, prod's own API, catalog and
 journal, and power-map read through the GitHub API. Nothing here re-probed `eledataweb.votewa.gov`:
 the 2026-12-04 nightly's journal already shows the three 500s. The live requests the recovery
-routes would need are listed under [§ Recovery routes](#3-recovery-routes-for-2020), and none ran
-without the owner's word.
+routes would need are listed under [§ Recovery routes](#3-recovery-routes-for-2020). They ran
+after the owner approved them on 2026-12-05, and the owner decided to retire the source.
 
 ## Verdict
 
-**Retire the source.** The harvest, its staging model, its key test and the published
+**Retire the source** (the owner's decision, 2026-12-05). The harvest, its staging model, its key test and the published
 `stg_sos_filings` dataset all go. The `usa_wa_sos` Source row and its two coverage claims stay,
 because they record the retirement as a fact the API can serve.
 
@@ -95,8 +95,10 @@ declared claim says it will not.
 The PDC column list comes from the adapter's own cassette
 (`campaign_finance_summary_house_2024.yaml`, recorded 2026-07-07). It shows the 98 seated 2024
 House winners, every one of them carrying `candidate_email` and a `declared` date. The cassette
-holds winners only, so it does not show that the dataset also carries primary losers and
-withdrawals. Probe P4 below would show it.
+holds winners only. Probe P4 shows that the dataset also carries the rest: 266 State
+Representative candidacies for 2024, 50 of them `Lost in primary`. Probe P3 defines `declared` as
+"the date the candidate campaign declared their candidacy with the Secretary of State". That is
+the SOS filing date, carried by PDC.
 
 **So the 2020-on reclaim route, if one is ever wanted, is PDC, not SOS.** The dataset is already
 in the deployment's transport and on the SoQL host the PDC adapter uses. Reaching non-winners
@@ -109,8 +111,8 @@ filed. See [For later issues](#for-later-issues).
 |---|---|---|
 | The WhoFiled `ExportToExcel` itself | Retired for 2020 on (declared and observed). Not re-probed: the 12-04 journal shows the 500s. | none |
 | The SOS Power BI report | Not recordable as a cassette. Never drive a browser at it (owner directive). Whether it has an export is unknown. | none |
-| A data.wa.gov mirror of the SOS candidate filings | Unknown | **P1**, **P2** |
-| PDC `3h9x-7bvm` as the candidacy route | Columns known (cassette). Non-winner coverage unconfirmed. | **P3**, **P4** |
+| A data.wa.gov mirror of the SOS candidate filings | **None exists** (P1, P2) | **P1**, **P2** |
+| PDC `3h9x-7bvm` as the candidacy route | **Confirmed**: it carries non-winners, and `declared` is the SOS declaration date (P3, P4) | **P3**, **P4** |
 | The SOS helpdesk, (800) 448-4881 | Needs a human: the owner's option. Not needed for the recommendation. | none |
 
 Proposed probes, each a single GET, recorded under `cassettes/333/` with one request per file, and
@@ -128,7 +130,19 @@ any body over 256 K listed in `OVERSIZE.tsv` by digest:
 None of them can change the verdict. They decide only what [For later issues](#for-later-issues)
 can claim about a reclaim route.
 
-**Probe results:** _pending the owner's decision._
+**Probe results** (2026-12-05 ~05:08Z, all HTTP 200, recorded in
+[`cassettes/333/`](cassettes/333/)):
+
+| Probe | Result |
+|---|---|
+| P1 | 38 datasets: 23 from PDC (campaign finance, lobbying, enforcement) and 15 Asotin County election-results sets. **No SOS candidate-filing dataset.** The body is 442,379 bytes, so it is not committed: see [`OVERSIZE.tsv`](cassettes/333/OVERSIZE.tsv). |
+| P2 | One item: `bk3x-v4pt` *Statewide Elections Data*. It is an `href` link page (`backend: not_a_dataset`, 2010–2016), not data. Its links are voter participation, registration counts and the VRDB download form. **No filings.** |
+| P3 | `3h9x-7bvm` *Campaign Finance Summary* (PDC). `declared`: "the date the candidate campaign declared their candidacy with the Secretary of State". `active_candidate` is false for withdrawn or discontinued campaigns. The ballot flags are "incomplete or missing" before 2024. |
+| P4 | 2024 State Representative: 178 `Qualified for general`, **50 `Lost in primary`**, 1 `Not in primary`, 37 with no status. That is 266 candidacies in all, against the 98 winners the adapter harvests. |
+
+**So no SOS route for 2020 on exists outside Power BI, and PDC already carries the candidacy
+universe** (declared date, primary outcome, withdrawal, email) at the host the PDC adapter
+reads.
 
 ## 4. The cost of retiring
 
@@ -188,8 +202,7 @@ say the harvest is retired.
    - `ARCHITECTURE.md` keeps its worked example of a second source on one target, marked
      retired: the lesson is in the shape, not the source.
    - The dated `docs/plans/` records stay as they are.
-4. **power-map.** No action needed. A courtesy notice goes to power-map only on the owner's
-   consent.
+4. **power-map.** No action needed. The owner approved a courtesy notice on 2026-12-05.
 
 **Keep** would mean leaving a harvest in place that cannot land anything, until SOS reopens an
 export it moved to Power BI six years ago. The only way to keep the source and get data from it
@@ -201,7 +214,8 @@ forbids, for columns no consumer reads.
 - **For a candidacy-universe issue, if one is ever filed:** the 2020-on route is PDC
   `3h9x-7bvm` (`declared`, `on_primary_election_ballot`, `primary_election_status`,
   `active_candidate`, `candidate_email`), reached by widening the PDC adapter's `$where`, not by
-  SOS. P4 settles whether non-winners are in it. Primary-only candidates are also on the SOS
+  SOS. P4 shows the non-winners are in it: 266 candidacies for 2024 State Representative, against
+  the 98 winners the adapter harvests. Its ballot flags are incomplete before 2024 (P3). Primary-only candidates are also on the SOS
   results site as each primary's own export. That is the results transport, at a primary date.
 - **For #140:** nothing changes. The source was already "exhausted … not a seat source" there.
 

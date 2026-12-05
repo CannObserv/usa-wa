@@ -1,0 +1,2 @@
+name	url	status	bytes	sha256	fetched_utc
+p1_socrata_catalog_data_wa_gov_q_candidate	https://api.us.socrata.com/api/catalog/v1?domains=data.wa.gov&q=candidate&limit=100	200	442379	48c5d92d9a10eb58476ba38d391ab736d42f872961ab66dc7166fffa9d219f56	2026-12-05T05:08:05Z
