@@ -9,18 +9,22 @@ roster re-check also uses as its product); an unchanged measurement is a quiet e
 from __future__ import annotations
 
 import json
+import threading
 from datetime import UTC, date, datetime
 
 from zeep.exceptions import Fault
 
+from clearinghouse_core.job import EXIT_FAILED
 from clearinghouse_core.runs import OUTCOME_DEGRADED, OUTCOME_OK
+from usa_wa_adapter_legislature import probe_availability
 from usa_wa_adapter_legislature.probe_availability import (
     Availability,
     changed_fields,
+    main,
     measure,
     probe,
 )
-from usa_wa_adapter_legislature.transport import WireFetch
+from usa_wa_adapter_legislature.transport import WireFetch, WSLClient
 
 BIENNIUM = "2027-28"
 
@@ -248,3 +252,30 @@ def test_a_published_count_going_empty_is_news() -> None:
     """The other direction is a state change too: a roster that vanishes is worth a look."""
     previous = _availability(sponsors_house=98).as_record(datetime.now(UTC))
     assert changed_fields(previous, _availability(sponsors_house=0)) == ["sponsors_house"]
+
+
+def test_a_wsl_that_never_answers_fails_the_probe_and_logs_nothing(
+    tmp_path, monkeypatch, stalled_wsl
+) -> None:
+    """#669: a timeout is an outage, so the run fails (exit 1, the unit's "WSL did not
+    answer"). It never reports "unavailable": that would append a false measurement, and
+    rows → faulting would mail as news (exit 4) the next day as well."""
+    host = stalled_wsl()
+    monkeypatch.setattr(
+        probe_availability,
+        "WSLClient",
+        lambda service: WSLClient(service, base_url=host.base_url, timeout=0.2),
+    )
+    log = tmp_path / "wsl-availability.jsonl"
+    # In a thread, so a regression fails here in seconds rather than after zeep's 300 s load
+    # bound, past which the run would still exit 1 and pass.
+    exit_codes: list[int] = []
+    run = threading.Thread(
+        target=lambda: exit_codes.append(main(["--biennium", BIENNIUM, "--log", str(log)])),
+        daemon=True,
+    )
+    run.start()
+    run.join(10)
+    assert exit_codes == [EXIT_FAILED]
+    assert host.requests == 1  # the first call failed the run: nothing more was asked
+    assert not log.exists()

@@ -128,6 +128,22 @@ def configure_wsl_rate_limit(min_interval: float) -> None:
     _WSL_LIMITER.set_interval(min_interval)
 
 
+#: Seconds any one WSL request may wait, per read (#669): the connect, then each socket read,
+#: of the ``?wsdl`` load and of every SOAP operation. zeep's defaults bound only the load, at
+#: 300 s, and leave operations unbounded, so a WSL that accepts and never answers hung the
+#: caller. Measured from the raw manifests: the slowest of 28,725 replies took at most 6.1 s.
+#: 30 s, not more, because a fully hung nightly pays it once per call (up to 39 calls) inside
+#: the pipeline unit's ``TimeoutStartSec=1800`` — docs/MODULES-LEGISLATURE.md § WSL timeout.
+DEFAULT_WSL_OPERATION_TIMEOUT = 30.0
+
+
+def _env_operation_timeout() -> float:
+    """Read `USA_WA_WSL_OPERATION_TIMEOUT` (default on unset/malformed, and on a value ≤ 0:
+    ``requests`` refuses 0, and "0 disables" would bring the hang back)."""
+    value = env_float("USA_WA_WSL_OPERATION_TIMEOUT", DEFAULT_WSL_OPERATION_TIMEOUT)
+    return value if value > 0 else DEFAULT_WSL_OPERATION_TIMEOUT
+
+
 #: WSL committee data floors at 1991; ``GetCommittees`` for an earlier (or malformed)
 #: biennium raises a SOAP Fault rather than returning empty. Treating that as "no
 #: committees" lets the floor probe / harvest stop cleanly at the boundary instead of
@@ -224,14 +240,26 @@ class WSLClient:
 
     Construct with a service name; the underlying ``zeep.Client`` is built
     on first call. Re-using a single instance amortises the WSDL fetch.
+
+    ``timeout`` bounds each read of the WSDL load and of every operation (#669); ``None``
+    reads `USA_WA_WSL_OPERATION_TIMEOUT` (:data:`DEFAULT_WSL_OPERATION_TIMEOUT`). A call
+    that exceeds it raises ``requests.exceptions.Timeout``.
     """
 
     def __init__(
-        self, service: str, *, base_url: str = WSL_BASE_URL, wsdl: Path | None = None
+        self,
+        service: str,
+        *,
+        base_url: str = WSL_BASE_URL,
+        wsdl: Path | None = None,
+        timeout: float | None = None,
     ) -> None:
         self.service = service
         self._wsdl_url = str(wsdl) if wsdl is not None else f"{base_url}/{service}.asmx?wsdl"
-        self._transport = _CapturingTransport()
+        if timeout is not None and not timeout > 0:
+            raise ValueError(f"WSLClient timeout must be > 0 seconds, got {timeout!r}")
+        bound = _env_operation_timeout() if timeout is None else timeout
+        self._transport = _CapturingTransport(timeout=bound, operation_timeout=bound)
         self._client: Client | None = None
         #: Re-parses a wire this client's binding rejects (``offline`` clients only).
         self._fallback: WSLClient | None = None

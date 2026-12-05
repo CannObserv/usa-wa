@@ -58,8 +58,9 @@ WINDOW_DAYS = 3
 CHUNK = 250
 
 #: The backfill's guard is also asked once this many seconds have passed since it was last
-#: asked (#649 CR 9): a chunk is two minutes only at WSL's usual pace, and the transport sets
-#: no operation timeout, so a slow WSL could stretch one chunk past the guard's margin.
+#: asked (#649 CR 9): a chunk is two minutes only at WSL's usual pace, and each call may take
+#: up to the transport's per-read bound (#669, 30 s), so a slow WSL could stretch one chunk
+#: past the guard's margin.
 GUARD_SECONDS = 60.0
 
 SERVICE_URL = f"{WSL_BASE_URL}/CommitteeActionService.asmx"
