@@ -41,7 +41,7 @@ What stays at package top level is what serves every archive: `transport.py`
 [ARCHITECTURE.md](ARCHITECTURE.md): the WSL SOAP wire at package top level, and
 `roster_pdf/` — the Legislature's own published *Members of the Legislature 1889-2025*
 roster, with its own `Source`, slug, archive key, transport, parser and raw harvest. The SOS
-filings+results pair is the precedent. They differ in kind, not just in endpoint: SOAP is a
+filings+results pair is the precedent (filings retired in #333). They differ in kind, not just in endpoint: SOAP is a
 daily API, the roster is a **frozen document revised about twice a decade**, so it is
 harvested by hand, re-checked monthly by a dry-run timer (#237), never joins the nightly
 harvests, and is never authoritative for the current biennium (it lags it by design).
