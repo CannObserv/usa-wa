@@ -136,11 +136,13 @@ WSL that accepts and never answers hung every caller. A timed-out call raises
   write included). Median 0.5 s (the limiter). Slowest 6.1 s: a `committee-reported`, 2005-06
   Senate, in #649's backfill. Next slowest 4.5 s. The nightly's largest reply, the 1.4 MB
   `committee-meetings`, 2.8 s.
-- **Why 30 s, not 60:** a fully hung nightly pays the bound once per call. With the roster
-  failing, the fan-out is skipped, but the four main pulls, the next/outgoing sponsors gate and
-  the CAS window's per-committee lists (34) are still asked: up to **39** calls, 1,170 s at
-  30 s, beside the ~5.5 min the rest of the chain takes, inside `TimeoutStartSec=1800`. At
-  60 s it would not fit. A new pass or more committees eat into the margin.
+- **Why 30 s, not 60:** a fully hung nightly pays the bound once per call. The roster fails,
+  so the fan-out is skipped, but the four main pulls and the next biennium's sponsors gate are
+  still asked, plus, in session, the CAS window's 34 per-committee lists: **39** calls, 1,170 s
+  at 30 s, beside the ~5.5 min the rest of the chain takes, inside `TimeoutStartSec=1800`. From
+  the filing flip to term start the window is closed and the outgoing sponsors gate runs
+  instead: 6 calls (the stalled-host harvest test pins it). At 60 s, 39 calls would not fit. A
+  new pass or more committees eat into the margin.
 - **What a hung night exits with:** a full hang errors every main pull, so the harvest exits
   4 (`every_attempt_failed`). `pipeline-nightly.sh` contains it, builds on the last good wires,
   and exits 1 at the end, so the mail fires. One timed-out main-pass call alone is a counted
