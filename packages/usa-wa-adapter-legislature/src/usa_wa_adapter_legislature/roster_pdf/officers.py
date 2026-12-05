@@ -226,7 +226,8 @@ def parse_president_pages(pages: Sequence[PageWords]) -> OfficersReport:
                     holders.append(_Holder(int(line[0].text), 1, name, title, page.page_number))
                 elif current is None:
                     unparsed.append(text)
-                elif current.depth > 0 or (current.residence is not None and text.startswith("(")):
+                # A parenthetical is the annotation, after a residence line or not (CR 6).
+                elif current.depth > 0 or text.startswith("("):
                     current.annotation.append(text)
                     current.depth = max(0, current.depth + _depth(text))
                 elif current.residence is None and not current.annotation:

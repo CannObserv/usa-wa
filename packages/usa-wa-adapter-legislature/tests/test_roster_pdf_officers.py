@@ -260,3 +260,21 @@ def test_a_wrapped_annotation_line_opening_on_a_year_stays_in_the_annotation() -
     assert [(r.year, r.name, r.annotation) for r in report.records] == [
         (1909, "M. E. Hay", "Named governor in 1909 March")
     ]
+
+
+def test_an_annotation_with_no_residence_before_it_is_still_the_annotation() -> None:
+    """CR 6: a parenthetical straight after the name line is the annotation, wrapped or not."""
+    page = _page(
+        1,
+        [
+            HEADING,
+            (94, [(90, "1909"), (122, "M."), (136, "E."), (150, "Hay")]),
+            (105, [(122, "(Named"), (160, "governor")]),
+            (116, [(122, "in"), (135, "March)")]),
+            END,
+        ],
+    )
+    report = parse_president_pages([page])
+    assert [(r.name, r.residence, r.annotation) for r in report.records] == [
+        ("M. E. Hay", None, "Named governor in March")
+    ]
