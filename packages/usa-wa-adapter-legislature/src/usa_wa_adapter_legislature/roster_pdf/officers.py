@@ -49,6 +49,10 @@ _END = re.compile(r"\bpresidents\s+pro\s+tempore\b", re.IGNORECASE)
 _FOLIO = re.compile(r"(?:^|\s)-\s*\d+\s*-(?:\s|$)")
 _YEAR = re.compile(r"^(18|19|20)\d\d$")
 
+#: The folio sits below this fraction of the page height: 0.966 on 2025-06-05, under the
+#: last session line at 0.92.
+_FOOT_BAND = 0.9
+
 #: A gap across the midline narrower than this makes one run of the two halves: a line set
 #: across the page (the running banner), not two columns. Measured on 2025-06-05: the column
 #: gutter is never under 89 pt; the banner's word space is 2.4 pt.
@@ -141,7 +145,16 @@ def _depth(text: str) -> int:
 def _body(page: PageWords, *, after: float | None, before: float | None) -> list[Word]:
     """The page's words between the headings (exclusive), above the folio and its footer."""
     lines = _lines(page.words)
-    folio = next((top for top, line in lines if _FOLIO.search(_text(line))), None)
+    # Only at the foot of the page, where the source sets it: an annotation can print the
+    # same shape (``1909 - 1911 -``), and taken mid-page it would cut the rest (CR 7).
+    folio = next(
+        (
+            top
+            for top, line in lines
+            if top >= page.height * _FOOT_BAND and _FOLIO.search(_text(line))
+        ),
+        None,
+    )
     floor = before if folio is None else min(folio, before if before is not None else folio)
     words = []
     for top, line in lines:

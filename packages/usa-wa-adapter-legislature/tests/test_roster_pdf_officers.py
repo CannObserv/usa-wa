@@ -278,3 +278,32 @@ def test_an_annotation_with_no_residence_before_it_is_still_the_annotation() -> 
     assert [(r.name, r.residence, r.annotation) for r in report.records] == [
         ("M. E. Hay", None, "Named governor in March")
     ]
+
+
+def test_a_folio_shape_mid_page_does_not_cut_the_page() -> None:
+    """CR 7: the folio is looked for at the foot of the page, where the source sets it."""
+    page = _page(
+        1,
+        [
+            HEADING,
+            (94, [(90, "1909"), (122, "M."), (136, "E."), (150, "Hay")]),
+            (105, [(122, "Spokane")]),
+            (
+                116,
+                [
+                    (122, "(Served"),
+                    (160, "1909"),
+                    (185, "-"),
+                    (190, "1911"),
+                    (215, "-"),
+                    (222, "resigned)"),
+                ],
+            ),
+            (140, [(90, "1911"), (122, "W."), (136, "H."), (150, "Paulhamus")]),
+            (700, [(90, "Presidents"), (140, "Pro"), (160, "Tempore")]),
+            (765, [(290, "-"), (296, "155"), (316, "-")]),
+        ],
+    )
+    report = parse_president_pages([page])
+    assert [r.name for r in report.records] == ["M. E. Hay", "W. H. Paulhamus"]
+    assert report.unparsed == ()
