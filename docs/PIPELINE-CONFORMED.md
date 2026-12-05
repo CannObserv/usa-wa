@@ -218,7 +218,8 @@ and **an uncurated holder fails the build**; nine never sat and are registered b
 `adjudicate register` under the key their name folds to, and `persons` names them from the
 table. One `president` span per row, on the term's edges, open in the current biennium; four
 edges the annotations date are curated in `PRESIDENT_EDGES`, each failing the build if the
-clause it reads is reprinted. The title gives `membership_type`. The President's Rules chair
+clause it reads is reprinted. The title gives `membership_type`. A new biennium has no
+President, and so no chair, until an edition prints its session (2027-28: Heck, from 2027-01-11). The President's Rules chair
 joins the refusals: every directory edition or day-one Journal row `presiding_chair` refuses
 names a committee and a biennium, and each of that biennium's President spans is copied onto
 `committee-chair` on the committee, `ex_officio`. Both join `build_families` last, in the

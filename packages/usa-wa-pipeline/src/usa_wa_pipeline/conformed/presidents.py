@@ -15,6 +15,11 @@ session mapped to its biennium, never merged across sessions (one row, one citat
 are ``observed`` at the term's edges, open in the current biennium. The four the table's
 annotations date are curated in :data:`PRESIDENT_EDGES`, each naming the clause it reads, so a
 reprinted annotation fails the build rather than keeping a date the edition no longer prints.
+**A new biennium waits for its edition** (CR 3): until an archived members PDF prints the
+current biennium's session, no President span is open (the last closes at its term's end,
+``observed``) and that biennium's listed chair counts ``chair_no_president``. From 2027-01-11
+that is Heck's 2027-28, until the edition after the 2027 session. Nothing carries a holder
+forward: the table prints sessions, and a term's length is not a sighting.
 How the holder holds the office is the title's: a Lt. Governor ``ex_officio``; the Senate's
 own President (Smith, 1903) ``principal``; the Pro Tem it prints as President (Paulhamus,
 1911) ``acting``. A successor's row prints no title, so its type is curated with its edges.
