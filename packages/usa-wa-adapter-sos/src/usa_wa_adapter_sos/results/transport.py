@@ -9,8 +9,8 @@ the ballot ``Position 1/2`` this source exists to supply.
 The export filename is **not derivable** — recent years are ``export/<date>_Legislative.csv`` but
 older ones carry a certification timestamp (``export/20121106_Legislative_20121205_1451.csv``), so
 the client **traverses** the election's ``export.html`` index to discover the actual href, then
-fetches it (the CSV 302s to a lowercase path — redirects are followed). Like the sibling filings
-transport it mirrors the :class:`WireFetch` contract: the pristine CSV body is archived + hashed
+fetches it (the CSV 302s to a lowercase path — redirects are followed). Like the other adapters'
+transports it mirrors the :class:`WireFetch` contract: the pristine CSV body is archived + hashed
 (#54); the derived parse is a convenience so a caller doesn't re-decode.
 
 **From 2026 the SOS publishes on a vendor platform instead (#575).** ``results.vote.wa.gov``
@@ -24,9 +24,10 @@ election-JSON URL as :attr:`WireFetch.url`, the traversal's real entry point, so
 that rather than the old index it began from (#54); an old-site fetch reports none.
 
 A central courtesy min-interval gate (:data:`_RESULTS_LIMITER`, the #77 pattern) spaces calls to
-the results hosts — *distinct* from the filings source, hence its own limiter and env knob
-``USA_WA_SOS_RESULTS_MIN_REQUEST_INTERVAL`` (default 1.0s, ``0`` disables). One gate spans both
-results hosts: a fallback is one more call in the same sequential harvest.
+the results hosts — its own limiter and env knob, distinct from the votewa filings source's
+until that retired (#333): ``USA_WA_SOS_RESULTS_MIN_REQUEST_INTERVAL`` (default 1.0s, ``0``
+disables). One gate spans both results hosts: a fallback is one more call in the same
+sequential harvest.
 """
 
 from __future__ import annotations
@@ -54,7 +55,7 @@ PLATFORM_BASE_URL = "https://results.votewa.gov"
 PLATFORM_STATE = "washington"
 
 #: Env knob for the results-host courtesy floor (seconds); overridable via
-#: :func:`configure_results_rate_limit`. Distinct from the filings host's knob.
+#: :func:`configure_results_rate_limit`. Once distinct from the retired filings host's knob (#333).
 RESULTS_MIN_INTERVAL_ENV = "USA_WA_SOS_RESULTS_MIN_REQUEST_INTERVAL"
 
 #: Default courtesy floor between any two ``results.vote.wa.gov`` calls — gentle (a low-QPS

@@ -4,6 +4,9 @@ The votewa sibling of :mod:`usa_wa_adapter_pdc.provisioning`, called nightly by
 ``usa_wa_pipeline.coverage_seed`` for the ``usa_wa_sos`` and ``usa_wa_sos_results`` REST
 :class:`Source` rows and their coverage claims. The ``usa-wa`` Jurisdiction resolve stays
 generic — :func:`usa_wa_common.jurisdiction.resolve_jurisdiction`.
+
+``usa_wa_sos`` outlives its harvest (#333): no code fetches votewa now, but the row and its
+claims keep the 2020-on retirement an answer ``/sources`` can give.
 """
 
 from __future__ import annotations
@@ -20,8 +23,11 @@ from usa_wa_adapter_sos.coverage import (
     SOS_RESULTS_COVERAGE,
     SOS_RESULTS_SOURCE_SLUG,
 )
-from usa_wa_adapter_sos.filings.transport import SOS_BASE_URL
 from usa_wa_adapter_sos.results.transport import RESULTS_BASE_URL
+
+#: The votewa election-data host the retired filings source read (#333). It lived on the
+#: deleted filings transport; the Source row still names it.
+VOTEWA_BASE_URL = "https://eledataweb.votewa.gov"
 
 
 async def get_or_create_source(session: AsyncSession, jurisdiction: Jurisdiction) -> Source:
@@ -42,7 +48,7 @@ async def get_or_create_source(session: AsyncSession, jurisdiction: Jurisdiction
         name="WA Secretary of State (votewa)",
         slug=SOS_FILINGS_SOURCE_SLUG,
         kind="rest",
-        base_url=SOS_BASE_URL,
+        base_url=VOTEWA_BASE_URL,
         reliability=1.0,
         cache_ttl_days=1,
         # The archived filing CSV (#54) is a long-lived provenance record, not an operational

@@ -187,7 +187,7 @@ def test_the_test_database_url_is_never_printed(child) -> None:
 
 def test_disabling_the_plugin_is_the_one_run_level_switch(tmp_path: Path) -> None:
     """``-p no:conftest_network`` turns the guard off for a deliberate cassette re-record
-    (``PDC_RECORD=1`` / ``SOS_RECORD=1``); nothing else does."""
+    (``PDC_RECORD=1``); nothing else does."""
     _proc, outcomes = _run_child(tmp_path, "-p", "no:conftest_network")
     assert outcomes["test_swallowed_lookup"] == "passed"
 

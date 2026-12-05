@@ -83,12 +83,6 @@ def test_sos_result_rows_carry_their_export(tmp_path) -> None:
     assert (row["source"], row["resource_id"]) == ("usa_wa_sos_results", "sos-legresults:20241105")
 
 
-def test_sos_filing_rows_carry_their_export(tmp_path) -> None:
-    store = _store(tmp_path, "usa_wa_sos", {"sos-whofiled:20240517": b"csv"})
-    [row] = sos.filing_rows(store, parse=lambda _: [{"BallotName": "A B"}])
-    assert (row["source"], row["resource_id"]) == ("usa_wa_sos", "sos-whofiled:20240517")
-
-
 def test_provenance_columns_are_declared_last_by_every_builder() -> None:
     """Appended, never interleaved: the published staging schemas are additive
     (a minor on that dataset's own `schema_version`, #385), so a consumer reading
@@ -101,6 +95,5 @@ def test_provenance_columns_are_declared_last_by_every_builder() -> None:
         roster.ROSTER_COLUMNS,
         pdc.WINNER_COLUMNS,
         sos.RESULT_COLUMNS,
-        sos.FILING_COLUMNS,
     ):
         assert columns[-2:] == ["source", "resource_id"]

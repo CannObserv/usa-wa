@@ -3,8 +3,8 @@
 A model that returns a bare ``pd.DataFrame`` leaves its column types to duckdb's
 inference, and duckdb reads an ``object`` column with no values as ``INTEGER``.
 That is every column of an empty model — the hermetic build's whole corpus, and
-in production any model whose source is empty today (``stg_sos_filings`` shipped
-all-INTEGER for weeks) — and any populated column that happens to be all NULL.
+in production any model whose source is empty (``stg_sos_filings``, retired in #333,
+shipped all-INTEGER for weeks) — and any populated column that happens to be all NULL.
 SQL that is correct against real types then fails to bind, or binds and means
 something else, and the published datapackage advertises the wrong types.
 
