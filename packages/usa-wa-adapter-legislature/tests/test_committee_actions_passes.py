@@ -215,9 +215,9 @@ class TestRunRoller:
         assert counters["complete"] is True
 
     async def test_a_slow_chunk_asks_the_guard_on_the_clock(self, tmp_path) -> None:
-        # #649 CR 9: the margin assumes ~0.5 s a call; a slow WSL (no operation timeout) would
-        # stretch one chunk past it, so between chunk edges the guard is also asked every
-        # guard_seconds, and a reason closes the open chunk before the pause.
+        # #649 CR 9: the margin assumes ~0.5 s a call; a slow WSL (up to the #669 per-read
+        # bound a call) would stretch one chunk past it, so between chunk edges the guard is
+        # also asked every guard_seconds, and a reason closes the open chunk before the pause.
         store = seeded_store(tmp_path)
         clock = iter(range(0, 10_000, 61))  # every reading 61 s after the last
         answers = iter([None, "the nightly starts at 08:02Z"])
