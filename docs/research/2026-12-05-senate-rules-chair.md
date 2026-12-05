@@ -149,10 +149,11 @@ Journal's (`conformed/adopted.py`) likewise [traced]. Those are the rows a span 
 
 ## Before 1929: the bound Senate Journals
 
-Each bound volume prints the Senate's rules as adopted, and the standing-committee
-appointments. #643's recording of the index lists one Senate volume per session from 1890-91
+A bound volume prints the standing-committee appointments and, in most sessions, the
+Senate's rules as adopted (1890-91 readopts "the rules of the first Senate" without
+printing them). #643's recording of the index lists one Senate volume per session from 1890-91
 [measured]; **no 1889 volume is listed**. Each is one PDF, 29–59 MB, over the 256 K cassette
-ceiling, so each would go in `cassettes/644/OVERSIZE.tsv` by digest.
+ceiling, so each fetched volume goes in `cassettes/644/OVERSIZE.tsv` by digest.
 
 | Volume | URL path | Size [stated] |
 |---|---|---|
