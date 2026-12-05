@@ -241,3 +241,22 @@ def test_a_line_across_the_midline_below_the_columns_is_reported() -> None:
     )
     report = parse_president_pages([page])
     assert report.unparsed == ("SOMETHING CENTRED",)
+
+
+def test_a_wrapped_annotation_line_opening_on_a_year_stays_in_the_annotation() -> None:
+    """CR 5: inside an open parenthetical, a year is the clause's text, not a session."""
+    page = _page(
+        1,
+        [
+            HEADING,
+            (94, [(90, "1909"), (122, "M."), (136, "E."), (150, "Hay")]),
+            (105, [(122, "Spokane")]),
+            (116, [(122, "(Named"), (160, "governor"), (205, "in")]),
+            (127, [(90, "1909"), (122, "March)")]),
+            END,
+        ],
+    )
+    report = parse_president_pages([page])
+    assert [(r.year, r.name, r.annotation) for r in report.records] == [
+        (1909, "M. E. Hay", "Named governor in 1909 March")
+    ]

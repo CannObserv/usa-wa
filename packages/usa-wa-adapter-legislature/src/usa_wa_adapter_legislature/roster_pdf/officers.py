@@ -220,7 +220,8 @@ def parse_president_pages(pages: Sequence[PageWords]) -> OfficersReport:
             for _, line in column:
                 text = _text(line)
                 current = holders[-1] if holders else None
-                if _YEAR.match(line[0].text):
+                # Inside an open parenthetical a year is the clause's text (CR 5).
+                if _YEAR.match(line[0].text) and (current is None or current.depth == 0):
                     name, title = _name_and_title(_text(line[1:]))
                     holders.append(_Holder(int(line[0].text), 1, name, title, page.page_number))
                 elif current is None:
