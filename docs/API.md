@@ -158,7 +158,8 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   `[valid_from, valid_from_latest]` holds the true start and `[valid_to_earliest,
   valid_to]` the true end. Exact for a day-dated edge; the attested biennium otherwise.
 - **`membership_type`** — `principal | substitute | ex_officio | acting`; only a principal
-  counts toward a seat's capacity. Three rows are `substitute` (the military substitutes).
+  counts toward a seat's capacity. Three rows are `substitute` (the military substitutes);
+  `ex_officio` is the Lt. Governor's (#479, below).
 - **Member-elects (#600)** — `span_kind` `chamber-senate-elect | chamber-house-elect` on a
   `seat-elect:` role (`role_type` `state_senator_elect | state_representative_elect`): from the
   general election (`dated`; `valid_from_latest` is the first evidence) to the day before the
@@ -177,6 +178,14 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   a telephone directory edition that lists an officer adds a span only where nothing above
   does (#678: every officer before 2003-04, Rules before 2025): the term, `observed`, clamped
   to the membership (before 1999-00 the holder's service), and nothing sighted.
+- **The President of the Senate (#479)** — `span_kind` `president` on
+  `president-role:usa_wa_senate` (`role_type` `president_of_the_senate`, the Senate org): one
+  span per session the members PDF's *Presidents of the Senate* table prints, 1889 on, the term's
+  edges (`observed`), four dated from the table's annotations (1909, 1919). `membership_type` is
+  `ex_officio` for a Lt. Governor, `principal` for the Senate's own President (1903, 1909) and
+  `acting` for an acting one (1911, 1919-20). Nine holders never sat, so `persons` names them
+  from the table. The President also holds `committee-chair-role:209` (Senate Rules),
+  `ex_officio`, in each biennium from 1991-92 a directory or day-one Journal prints it.
 
 `valid_to` is a handoff date — a successor may open on the same day — and the filters are
 unchanged: `as_of` still reads the outer bounds, `valid_to` included, so on a handoff day it
