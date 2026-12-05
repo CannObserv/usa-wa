@@ -50,9 +50,11 @@ the raw store and the nightly-built `data/pipeline.duckdb` (read-only, built 202
 - **The words "ex officio" and "voting member" are late.** `Chairman (ex officio)` is printed
   once, in 1965. "Voting member" first appears in **1990** (`Lt. Gov. Pritchard is a voting
   member`), not in 1995 as the pre-flight had it, and recurs in 27 editions through 2025-26.
-- **1909's vacancy did not move the chair.** Senator Ruth, President Pro Tempore, presided
-  from 1909-01-28 while Hay acted as governor in Governor Cosgrove's absence; Hay still
-  signed the Rules reports as chairman [measured]. 1911 and 1919–20 are unread.
+- **In 1909 the chair followed the presiding officer.** Senator Ruth, President Pro Tempore,
+  presided from 1909-01-28 while Hay acted as governor in Governor Cosgrove's absence. Every
+  Rules report Hay signs as chairman predates that; on 02-23 President Ruth appointed Senator
+  Smith to the committee, and the volume's appendix (p. 1035) prints its chairman as
+  `Hay-Ruth` [measured]. 1911 and 1919–20 are unread.
 
 ## Two kinds of evidence
 
@@ -128,8 +130,10 @@ Journal's (`conformed/adopted.py`) likewise [traced]. Those are the rows a span 
   `sj_25_001`]. Nothing makes the Pro Tem the chair.
 - **1909:** Ruth, President Pro Tempore, presided from 1909-01-28 (the 18th day), while Hay
   acted as governor in Cosgrove's absence; a resolution that day paid Ruth "as presiding
-  officer of this body for this session" [measured]. Hay stayed Rules chairman: he signed the
-  committee's reports [measured]. The Pro Tem presided; he did not take the chair of Rules.
+  officer of this body for this session" [measured]. The Rules chair went with him: Hay's
+  signatures as chairman all predate 01-28, Ruth appointed Senator Smith to the committee on
+  02-23 (confirmed 02-25), and the appendix's room table prints the chairman `Hay-Ruth`
+  (p. 1035) [measured]. Unlike today's Rule 2, the Pro Tem who presided also chaired Rules.
 - **1911** (Paulhamus, President Pro Tem, is the table's President) and **1919–20** (Hart
   becomes governor; Carlyon acting, then elected) are unread. Leave them unattested.
 
@@ -186,8 +190,8 @@ ceiling, so each would go in `cassettes/644/OVERSIZE.tsv` by digest.
   appoint all special, joint and the hereinafter named standing committees"); Rules and
   Joint Rules is `M. E. Hay (chairman), Senators Ruth, Falconer, Knickerbocker, Metcalf`
   (p. 84). The rules (pp. 87–110) list the committee (No. 36, five members) and give it
-  "charge of the daily calendar", but name no chair. The committee grouping table repeats
-  Hay [measured].
+  "charge of the daily calendar", but name no chair. The session-time grouping table prints
+  Hay; the appendix's room table prints `Hay-Ruth` (p. 1035) [measured].
 
 **Round 2 is not fetched.** The bisection's next volumes (1899, then 1895 or 1903) were not
 approved in this pass; 1893–1907 and 1911–1927 stay unattested.
@@ -222,9 +226,9 @@ approved in this pass; 1893–1907 and 1911–1927 stay unattested.
 - **Don't derive before 1991-92.** There is no organization to hold it (see § For #681).
 - **Ruth's 1909 start.** The members PDF dates Hay's exit to "March 1909" (Cosgrove's death)
   and says Ruth was "elected President in 1909 to succeed President Hay". The 1909 Journal
-  shows Ruth presiding from 1909-01-28 as Pro Tem, with Hay still President [measured]. A
-  span keyed on the PDF should cite the PDF's wording, not the Journal's dates; the two
-  describe different events.
+  shows Ruth presiding, and chairing Rules, from 1909-01-28 as Pro Tem while Hay was acting
+  governor [measured]. A span keyed on the PDF should cite the PDF's wording, not the
+  Journal's dates; the two describe different events.
 
 ## For #681
 
