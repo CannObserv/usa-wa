@@ -144,8 +144,8 @@ WSL that accepts and never answers hung every caller. A timed-out call raises
 - **What a hung night exits with:** a full hang errors every main pull, so the harvest exits
   4 (`every_attempt_failed`). `pipeline-nightly.sh` contains it, builds on the last good wires,
   and exits 1 at the end, so the mail fires. One timed-out main-pass call alone is a counted
-  `err` and the run exits 0, like any per-resource error; in the window or a next/outgoing
-  pass any error degrades.
+  `err` and the run exits 0, like any per-resource error, except the roster: its loss skips
+  the fan-out and degrades (exit 4). In the window or a next/outgoing pass any error degrades.
 - **Probes fail, never "unavailable":** `probe_availability` exits 1, the unit's "WSL did not
   answer", and appends nothing. A timeout logged as a measurement would mail a false state
   change. The on-demand probes and `raw_backfill` behave the same way (the backfill contains
