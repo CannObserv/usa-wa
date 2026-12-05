@@ -9,13 +9,17 @@ prefixes of it. The default parser runs the adapter's real extraction
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Callable
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from typing import Any
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.roster_pdf.extraction import extract_pages
-from usa_wa_adapter_legislature.roster_pdf.normalize import parse_district_pages_reporting
+from usa_wa_adapter_legislature.roster_pdf.normalize import (
+    PageWords,
+    parse_district_pages_reporting,
+)
 from usa_wa_adapter_legislature.roster_pdf.officers import parse_president_pages
 from usa_wa_adapter_legislature.roster_pdf.resources import ROSTER_RESOURCE_PREFIX
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA
@@ -50,10 +54,26 @@ ROSTER_OFFICER_SCHEMA = {
 ROSTER_OFFICER_COLUMNS = list(ROSTER_OFFICER_SCHEMA)
 
 
+#: The last wire's word geometry, by its sha256 (CR 10): ``stg_roster_members`` and
+#: ``stg_roster_officers`` read the same newest revision in one dbt process, and extracting
+#: its 233 pages takes ~58 s. One entry, immutable, a pure function of the bytes.
+_PAGES: tuple[str, tuple[PageWords, ...]] | None = None
+
+
+def _pages(wire: bytes) -> tuple[PageWords, ...]:
+    """The wire's pages, extracted once per distinct wire."""
+    global _PAGES
+    digest = hashlib.sha256(wire).hexdigest()
+    if _PAGES is None or _PAGES[0] != digest:
+        pages = tuple(replace(page, words=tuple(page.words)) for page in extract_pages(wire))
+        _PAGES = (digest, pages)
+    return _PAGES[1]
+
+
 def _parse_pdf(wire: bytes) -> list[dict[str, Any]]:
     """The real path: PDF bytes → RosterRecords as dicts (page_number dropped —
     a layout artifact, not a fact about the member)."""
-    report = parse_district_pages_reporting(extract_pages(wire))
+    report = parse_district_pages_reporting(_pages(wire))
     rows = []
     for record in report.records:
         row = asdict(record)
@@ -68,7 +88,7 @@ def _parse_officers(wire: bytes) -> list[dict[str, Any]]:
     A line the parser could not place fails the staging rather than leaving a holder out of
     the table: the table is short and curated against (``conformed.presidents``), so a parse
     regression must stop the build, not publish a shorter office."""
-    report = parse_president_pages(extract_pages(wire))
+    report = parse_president_pages(_pages(wire))
     if report.unparsed:
         raise ValueError(f"roster officers table unparsed: {list(report.unparsed)}")
     rows = []

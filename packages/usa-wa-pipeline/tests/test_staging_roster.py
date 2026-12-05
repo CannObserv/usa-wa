@@ -1,11 +1,13 @@
 """Roster-PDF staging row-builder (#306): the newest archived revision only."""
 
 from datetime import UTC, datetime
+from types import SimpleNamespace
 
 import pytest
 import yaml
 
 from clearinghouse_core.rawstore import RawStore
+from usa_wa_adapter_legislature.roster_pdf.normalize import PageWords, Word
 from usa_wa_pipeline import PROJECT_DIR
 from usa_wa_pipeline.conformed.spans import roster_records
 from usa_wa_pipeline.staging import roster
@@ -156,3 +158,39 @@ def test_an_unparsed_officers_line_fails_the_staging(tmp_path) -> None:
 
     with pytest.raises(ValueError, match="unparsed"):
         roster.roster_officer_rows(store, parse=parse)
+
+
+def test_both_parsers_share_one_extraction_of_a_wire(monkeypatch) -> None:
+    """CR 10: the members and the officers models read the same 233-page wire; the second
+    reuses the first's word geometry (~58 s each), which is a pure function of the bytes."""
+    calls: list[bytes] = []
+
+    def extract(wire: bytes):
+        calls.append(wire)
+        return [PageWords(page_number=1, width=612.0, words=[Word("x", 0.0, 5.0, 10.0)])]
+
+    monkeypatch.setattr(roster, "_PAGES", None)
+    monkeypatch.setattr(roster, "extract_pages", extract)
+    monkeypatch.setattr(
+        roster, "parse_district_pages_reporting", lambda pages: SimpleNamespace(records=())
+    )
+    monkeypatch.setattr(
+        roster, "parse_president_pages", lambda pages: SimpleNamespace(records=(), unparsed=())
+    )
+    roster._parse_pdf(b"edition")
+    roster._parse_officers(b"edition")
+    assert calls == [b"edition"]
+    roster._parse_officers(b"another")
+    assert calls == [b"edition", b"another"]
+
+
+def test_shared_pages_are_immutable(monkeypatch) -> None:
+    monkeypatch.setattr(roster, "_PAGES", None)
+    monkeypatch.setattr(
+        roster,
+        "extract_pages",
+        lambda wire: [PageWords(page_number=1, width=612.0, words=[Word("x", 0.0, 5.0, 10.0)])],
+    )
+    pages = roster._pages(b"edition")
+    assert isinstance(pages, tuple)
+    assert isinstance(pages[0].words, tuple)
