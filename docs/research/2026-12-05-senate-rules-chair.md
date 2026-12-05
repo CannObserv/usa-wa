@@ -40,7 +40,7 @@ the raw store and the nightly-built `data/pipeline.duckdb` (read-only, built 202
   [measured]. The President was in office each time (Meyers, then Cherberg). A listing that
   names no chair attests nothing either way; those sessions are **not attested** and must not
   be derived.
-- **Attested by a listing:** 1929–1943 (as `President, Chairman`), 1955, 1959–1990 (by
+- **Attested by a listing:** 1909 (the Journal's appointments), 1929–1943 (as `President, Chairman`), 1955, 1959–1990 (by
   surname or `Lt. Gov.`), and every biennium 1991-92 → 2025-26 (staged) [measured].
   Missing editions leave the 1931, 1945, 1953 and 1971 sessions without evidence (1991 has
   no edition either, but the 1992 edition attests its biennium).
