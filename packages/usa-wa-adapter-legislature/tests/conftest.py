@@ -8,6 +8,9 @@ Re-recording is a deliberate one-shot dev workflow (see package README).
 from __future__ import annotations
 
 import socket
+import threading
+from collections.abc import Callable, Iterator
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +22,11 @@ from usa_wa_adapter_legislature.caucus.transport import (
     configure_caucus_rate_limit,
 )
 from usa_wa_adapter_legislature.roster_pdf.transport import configure_leg_rate_limit
-from usa_wa_adapter_legislature.transport import configure_wsl_rate_limit
+from usa_wa_adapter_legislature.transport import (
+    WSL_BASE_URL,
+    configure_wsl_rate_limit,
+    vendored_wsdl,
+)
 
 CASSETTE_DIR = Path(__file__).parent / "cassettes"
 
@@ -80,6 +87,81 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket, "socket", refuse)
     monkeypatch.setattr(socket, "create_connection", refuse)
     monkeypatch.setattr(socket, "getaddrinfo", refuse)
+
+
+class StalledWSL:
+    """A loopback WSL that accepts every connection and never answers (#669).
+
+    ``serve_wsdl=False`` stalls everything, the ``?wsdl`` GET included: the outage a live
+    client meets first. ``serve_wsdl=True`` answers the GET with the vendored WSDL, its
+    endpoint rewritten to this host, and stalls only the SOAP POST. ``requests`` counts what
+    reached the host. Loopback only, so the default-tier network guard (#684) allows it."""
+
+    def __init__(self, *, serve_wsdl: bool) -> None:
+        self.serve_wsdl = serve_wsdl
+        self.requests = 0
+        self._release = threading.Event()
+        self._lock = threading.Lock()
+        self._server = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
+        self._server.daemon_threads = True
+        self.base_url = f"http://127.0.0.1:{self._server.server_port}"
+        self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
+        self._thread.start()
+
+    def _handler(self) -> type[BaseHTTPRequestHandler]:
+        host = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *_args: Any) -> None:
+                pass
+
+            def do_GET(self) -> None:
+                host._count()
+                if not host.serve_wsdl:
+                    host._release.wait()
+                    return
+                service = self.path.split("?", 1)[0].strip("/").removesuffix(".asmx")
+                body = (
+                    vendored_wsdl(service)
+                    .read_bytes()
+                    .replace(WSL_BASE_URL.encode(), host.base_url.encode())
+                )
+                self.send_response(200)
+                self.send_header("Content-Type", "text/xml; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_POST(self) -> None:
+                host._count()
+                host._release.wait()
+
+        return Handler
+
+    def _count(self) -> None:
+        with self._lock:
+            self.requests += 1
+
+    def close(self) -> None:
+        """Free the held handlers, then the listening socket."""
+        self._release.set()
+        self._server.shutdown()
+        self._server.server_close()
+
+
+@pytest.fixture
+def stalled_wsl() -> Iterator[Callable[..., StalledWSL]]:
+    """Start a :class:`StalledWSL` per call; every one is closed at teardown."""
+    hosts: list[StalledWSL] = []
+
+    def start(*, serve_wsdl: bool = False) -> StalledWSL:
+        host = StalledWSL(serve_wsdl=serve_wsdl)
+        hosts.append(host)
+        return host
+
+    yield start
+    for host in hosts:
+        host.close()
 
 
 @pytest.fixture(scope="session")

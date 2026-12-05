@@ -6,6 +6,7 @@ no database at all.
 """
 
 import argparse
+import asyncio
 import json
 import logging
 from dataclasses import dataclass, field
@@ -14,7 +15,7 @@ from datetime import date
 import pytest
 from zeep.exceptions import Fault
 
-from clearinghouse_core.job import JobContext, JobFailure
+from clearinghouse_core.job import EXIT_DEGRADED, JobContext, JobFailure
 from clearinghouse_core.rawstore import RawRun, RawStore
 from usa_wa_adapter_legislature import raw_harvest
 from usa_wa_adapter_legislature.meetings.windows import biennium_window, meetings_resource_id
@@ -26,6 +27,7 @@ from usa_wa_adapter_legislature.raw_harvest import (
     job_outcome,
 )
 from usa_wa_adapter_legislature.resources import committee_members_hist_resource_id
+from usa_wa_adapter_legislature.transport import WSLClient
 
 BIENNIUM = "2025-26"
 
@@ -1082,3 +1084,38 @@ async def test_the_outgoing_pass_runs_until_the_statutory_term_ends(tmp_path, mo
         committees=_CommitteesByBiennium(),
     )
     assert summary["outgoing_biennium"]["biennium"] == BIENNIUM
+
+
+async def test_a_wsl_that_never_answers_degrades_the_night_instead_of_hanging(
+    tmp_path, monkeypatch, stalled_wsl
+) -> None:
+    """#669: a WSL that accepts and never answers. Each call raises at the timeout, and
+    record_fetch contains it: the run ends degraded (exit 4) with the errors counted, rather
+    than blocking until systemd kills the unit. Between the filing flip and the term flip
+    the night asks six things: the four main pulls, then the outgoing and the next
+    biennium's sponsors. The roster errored, so no member fan-out is attempted."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    host = stalled_wsl()
+
+    def stalled(service: str) -> WSLClient:
+        return WSLClient(service, base_url=host.base_url, timeout=0.2)
+
+    summary = await asyncio.wait_for(
+        harvest_raw(
+            tmp_path,
+            committee_client=stalled("CommitteeService"),
+            meeting_client=stalled("CommitteeMeetingService"),
+            sponsor_client=stalled("SponsorService"),
+            today=FILING_FLIP,
+        ),
+        30,
+    )
+    assert (summary["fetched"], summary["errors"], summary["fanout_skipped"]) == (0, 4, 1)
+    assert summary["outgoing_biennium"]["errors"] == 1
+    assert summary["next_biennium"]["errors"] == 1
+    assert host.requests == 6
+    result = job_outcome(summary)
+    assert result.outcome == "degraded"
+    assert result.resolved_exit_code() == EXIT_DEGRADED
+    statuses = _entries(tmp_path)
+    assert len(statuses) == 6 and set(statuses.values()) == {"err"}
