@@ -153,4 +153,5 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     )
     if reporter is not None:
         reporter.write_line(message, red=True)
-    session.exitstatus = pytest.ExitCode.TESTS_FAILED
+    if session.exitstatus in (pytest.ExitCode.OK, pytest.ExitCode.NO_TESTS_COLLECTED):
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
