@@ -49,7 +49,7 @@ harvests, and is never authoritative for the current biennium (it lags it by des
 ```
   usa-wa-adapter-legislature/         — Layer 3: WA Legislature SOAP source mapping
     src/usa_wa_adapter_legislature/
-      transport.py    — WSLClient: per-service zeep wrapper with lazy WSDL load; SOAP calls via asyncio.to_thread. `WSLClient.offline(service)` binds to the vendored `wsdl/` copy instead of `?wsdl`, and `binding_drift` compares a loaded live binding with it (#563, § Vendored WSDLs). `fetch_active_committees` + `fetch_committee_meetings` + `fetch_committees` + `fetch_sponsors` + `fetch_committee_executive_actions` + `fetch_legislation_reported_out_of_committee` (`CommitteeActionService`, #649) + `fetch_historical_committee_members` (`GetCommitteeMembers(biennium, agency, Name)`, #82 — the **only** archived roster op; a committee absent that biennium, or a sub-1999-00 biennium, raises a benign Fault swallowed to an *empty* WireFetch, matched on the two specific messages so unrelated faults still propagate) return WireFetch (parsed records + pristine SOAP wire for archival, #54) — the raw harvest's pulls. Non-archival parsed-dict siblings `get_committees` / `get_sponsors` / `get_active_committee_members` serve the write-free probes (the last only for the identity probe, which needs a second *endpoint* to cross-check `Id` stability). `parse_committee_meetings` / `parse_committees` / `parse_sponsors` / `parse_historical_committee_members` re-deserialize an *archived* wire offline through the same operation binding (no data re-pull; on a live-URL client the binding is still built from one `?wsdl` GET — the raw harvest's roster parse); each guarded by a transport cassette round-trip test. **Central WSL rate limiter (#77)**: a global min-interval gate every SOAP operation POST passes through (`_CapturingTransport.post` → `_WSL_LIMITER`), so no caller can burst the single WSL host. An instance of the shared `ratelimit.RateLimiter`; env-tunable `USA_WA_WSL_MIN_REQUEST_INTERVAL` (default 0.5s, set 0 to disable); `configure_wsl_rate_limit()` sets it in-process — the test suite zeroes it via an autouse fixture; the harvests whose `--pause-seconds` it served were deleted in #412 PR F. **Timeout (#669):** every read of the `?wsdl` load and of each operation is bounded at `USA_WA_WSL_OPERATION_TIMEOUT` (30 s) — § WSL timeout
+      transport.py    — WSLClient: per-service zeep wrapper with lazy WSDL load; SOAP calls via asyncio.to_thread. `WSLClient.offline(service)` binds to the vendored `wsdl/` copy instead of `?wsdl`, and `binding_drift` compares a loaded live binding with it (#563, § Vendored WSDLs). `fetch_active_committees` + `fetch_committee_meetings` + `fetch_committees` + `fetch_sponsors` + `fetch_committee_executive_actions` + `fetch_legislation_reported_out_of_committee` (`CommitteeActionService`, #649) + `fetch_historical_committee_members` (`GetCommitteeMembers(biennium, agency, Name)`, #82 — the **only** archived roster op; a committee absent that biennium, or a sub-1999-00 biennium, raises a benign Fault swallowed to an *empty* WireFetch, matched on the two specific messages so unrelated faults still propagate) return WireFetch (parsed records + pristine SOAP wire for archival, #54) — the raw harvest's pulls. Non-archival parsed-dict siblings `get_committees` / `get_sponsors` / `get_active_committee_members` serve the write-free probes (the last only for the identity probe, which needs a second *endpoint* to cross-check `Id` stability). `parse_committee_meetings` / `parse_committees` / `parse_sponsors` / `parse_historical_committee_members` re-deserialize an *archived* wire offline through the same operation binding (no data re-pull; on a live-URL client the binding is still built from one `?wsdl` GET — the raw harvest's roster parse); each guarded by a transport cassette round-trip test. **Central WSL rate limiter (#77)**: a global min-interval gate every SOAP operation POST passes through (`_CapturingTransport.post` → `_WSL_LIMITER`), so no caller can burst the single WSL host. An instance of the shared `ratelimit.RateLimiter`; env-tunable `USA_WA_WSL_MIN_REQUEST_INTERVAL` (default 0.5s, set 0 to disable); `configure_wsl_rate_limit()` sets it in-process — the test suite zeroes it via an autouse fixture; the harvests whose `--pause-seconds` it served were deleted in #412 PR F. **Timeout:** § WSL timeout (#669)
       ratelimit.py    — **the package's courtesy limiter** (#77, hoisted from `transport.py` by #236): `RateLimiter`, a thread-safe min-interval gate (reserves the next slot under a lock, sleeps outside it, so concurrent `to_thread` callers are spaced without one holding the lock while sleeping) + `env_float(name, default)` (unset/malformed → default, never an import-time crash). One implementation, one instance per host: `_WSL_LIMITER` (`wslwebservices.leg.wa.gov`) and the roster PDF's `_LEG_LIMITER` (`leg.wa.gov`). `acquire()` blocks — an async caller dispatches it via `asyncio.to_thread`. The SOS package keeps an async sibling (`usa_wa_adapter_sos.ratelimit`); a shared Layer-1 home for both is deferred, not rejected (#236)
       resources.py    — the WSL archive's resource ids (#412): the `committees:` / `committees-roster:` / `sponsors:` / `committee-members-hist:` prefixes, and #649's `committee-exec-actions:<biennium>:<bill>` / `committee-reported:<biennium>:<begin>:<end>:<id>:<agency>:<name>`, with builders + parsers; no prefix is a prefix of another (staging selects by `startswith`). Pure; shared by `raw_harvest` and the pipeline's WSL staging
       parsing.py      — offline archived-wire parse seam (#306): module-level sync wrappers (`parse_committees`/`parse_sponsors`/`parse_committee_members`/`parse_committee_meetings`, and #649's `parse_committee_executive_actions`/`parse_legislation_reported_out_of_committee` for #650) over the per-service clients' offline binding replay, so `usa_wa_pipeline` staging depends on *parsing* without importing `transport` (the layer contract); empty wire (archived benign fault) → `[]`; the module singletons are `WSLClient.offline` clients, so a parse makes **no network call** (#563)
@@ -125,36 +125,18 @@ attribute publishes until the copy is replaced. Then:
 
 ## WSL timeout (#669)
 
-Every `WSLClient` bounds each read of its `?wsdl` load and of every SOAP operation at
-`USA_WA_WSL_OPERATION_TIMEOUT` (**30 s**; `timeout=` in the constructor). zeep's defaults
-bounded only the load, at 300 s, and a failed load is retried on the client's next call, so a
-WSL that accepts and never answers hung every caller. A timed-out call raises
-`requests.exceptions.Timeout`.
+Every `WSLClient` bounds each read of its `?wsdl` load and of each SOAP operation at
+`USA_WA_WSL_OPERATION_TIMEOUT` (**30 s**; `timeout=`), raising `requests.exceptions.Timeout`.
+zeep bounded only the load (300 s, retried on each later call) and no operation.
 
-- **Measured** (raw manifests, 2026-11-01 → 12-05, no request made): 146 runs, 28,725 fetches.
-  The gap between consecutive `fetched_at` bounds one round trip from above (limiter wait and
-  write included). Median 0.5 s (the limiter). Slowest 6.1 s: a `committee-reported`, 2005-06
-  Senate, in #649's backfill. Next slowest 4.5 s. The nightly's largest reply, the 1.4 MB
-  `committee-meetings`, 2.8 s.
-- **Why 30 s, not 60:** a fully hung nightly pays the bound once per call. The roster fails,
-  so the fan-out is skipped, but the four main pulls and the next biennium's sponsors gate are
-  still asked, plus, in session, the CAS window's 34 per-committee lists: **39** calls, 1,170 s
-  at 30 s, beside the ~5.5 min the rest of the chain takes, inside `TimeoutStartSec=1800`. From
-  the filing flip to term start the window is closed and the outgoing sponsors gate runs
-  instead: 6 calls (the stalled-host harvest test pins it). At 60 s, 39 calls would not fit. A
-  new pass or more committees eat into the margin.
-- **What a hung night exits with:** a full hang errors every main pull, so the harvest exits
-  4 (`every_attempt_failed`). `pipeline-nightly.sh` contains it, builds on the last good wires,
-  and exits 1 at the end, so the mail fires. One timed-out main-pass call alone is a counted
-  `err` and the run exits 0, like any per-resource error, except the roster: its loss skips
-  the fan-out and degrades (exit 4). In the window or a next/outgoing pass any error degrades.
-- **Probes fail, never "unavailable":** `probe_availability` exits 1, the unit's "WSL did not
-  answer", and appends nothing. A timeout logged as a measurement would mail a false state
-  change. The on-demand probes fail the same way (exit 1). `raw_backfill` does not: it
-  contains each timeout through `record_fetch`, ends incomplete (exit 4) and resumes from the
-  store.
-- **Per read, not a total deadline:** a server that sends a byte within every timeout is never
-  cut off, and nothing bounds a stage that times out call after call (no circuit breaker). The
-  bound is per connection attempt: a host resolving to N addresses that all drop the SYN costs
-  N × 30 s a call, and the DNS lookup itself is unbounded. Tests: `test_transport_timeout.py` and the stalled-host cases beside the harvest
-  and probe tests, all against the loopback `stalled_wsl` fixture.
+- **Measured**, raw manifests 2026-11-01 → 12-05, no request: 28,725 fetch gaps (an upper bound
+  on a round trip), median 0.5 s; slowest 6.1 s (`committee-reported`, #649's backfill).
+- **30 s, not 60:** a fully hung night pays it per call. 4 main pulls + the next-sponsors gate
+  + in session 34 CAS lists = 39 calls, 1,170 s, inside `TimeoutStartSec=1800` beside the
+  chain's ~5.5 min. Filing flip → term start: 6 (pinned by the stall test). More calls eat the margin.
+- **Exits:** a full hang → harvest 4 → nightly 1 (mailed). One main-pass timeout → `err`, exit
+  0, except the roster (fan-out lost → 4); window and next/outgoing errors → 4.
+  `probe_availability` and the on-demand probes → 1, nothing logged (never "unavailable": a
+  false state change would mail). `raw_backfill` contains it → 4, resumes from the store.
+- **Limits:** per read, not a total deadline: a trickle is never cut off, a stage of timeouts
+  has no circuit breaker, each of N resolved addresses gets 30 s, DNS is unbounded.
