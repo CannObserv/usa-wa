@@ -6,10 +6,11 @@ is a hard error, so live PDC (data.wa.gov) is never silently contacted.
 Re-recording is a deliberate one-shot dev workflow. To re-record a cassette, delete the
 target file and run its test with ``PDC_RECORD=1`` set, e.g.::
 
-    PDC_RECORD=1 uv run pytest --no-cov \
-        packages/usa-wa-adapter-pdc/tests/test_transport.py -k fetch_house_winners
+    PDC_RECORD=1 uv run pytest --no-cov -p no:conftest_network \
+        packages/usa-wa-adapter-pdc/tests/test_pdc_transport.py -k fetch_house_winners
 
 which flips the fixture to ``record_mode='once'`` for that run (hits live PDC once).
+``-p no:conftest_network`` lifts the default-tier network guard (#684) for that run only.
 """
 
 from __future__ import annotations

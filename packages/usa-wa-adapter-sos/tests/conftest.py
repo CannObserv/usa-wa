@@ -6,10 +6,11 @@ hard error, so live votewa (``eledataweb.votewa.gov``) is never silently contact
 Re-recording is a deliberate one-shot dev workflow. To re-record a cassette, delete the
 target file and run its test with ``SOS_RECORD=1`` set, e.g.::
 
-    SOS_RECORD=1 uv run pytest --no-cov \
+    SOS_RECORD=1 uv run pytest --no-cov -p no:conftest_network \
         packages/usa-wa-adapter-sos/tests/test_filings_transport.py -k fetch_whofiled
 
 which flips the fixture to ``record_mode='once'`` for that run (hits live votewa once).
+``-p no:conftest_network`` lifts the default-tier network guard (#684) for that run only.
 """
 
 from __future__ import annotations
