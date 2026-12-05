@@ -190,7 +190,7 @@ ceiling, so each fetched volume goes in `cassettes/644/OVERSIZE.tsv` by digest.
 - **1909 (1,396 pp.):** committees appointed 1909-01-13 under Rule 6 ("The president shall
   appoint all special, joint and the hereinafter named standing committees"); Rules and
   Joint Rules is `M. E. Hay (chairman), Senators Ruth, Falconer, Knickerbocker, Metcalf`
-  (p. 84). The rules (pp. 87–110) list the committee (No. 36, five members) and give it
+  (p. 84). The rules (pp. 87–99) list the committee (No. 36, five members) and give it
   "charge of the daily calendar", but name no chair. The session-time grouping table prints
   Hay; the appendix's room table prints `Hay-Ruth` (p. 1035) [measured].
 
