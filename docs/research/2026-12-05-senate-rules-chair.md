@@ -30,7 +30,7 @@ the raw store and the nightly-built `data/pipeline.duckdb` (read-only, built 202
 
 - **The floor is 1909, at the latest, and after 1890-91.** The 1909 Journal's committee
   appointments print `Rules and Joint Rules—M. E. Hay (chairman)`, and Hay signs the
-  committee's reports as its chairman [measured]. The 1890-91 Journal's print
+  committee's reports as its chairman [measured]. The 1890-91 Journal prints
   `Rules and Joint Rules.—Vestal, Thompson (G. T.), Austin`, and Senator Vestal signs as
   chairman [measured]: the President did not chair Rules then. The President's first session
   as chair lies in **1893–1909**, by appointment, not by any rule read here, and the sessions **1893–1907 and 1911–1927 are unread** (§ Before 1929).
