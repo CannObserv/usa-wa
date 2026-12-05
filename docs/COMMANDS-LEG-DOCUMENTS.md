@@ -62,6 +62,27 @@ A document the site no longer serves at all goes through
 `clearinghouse_core.rawstore.ingest_operator_file` (#647), wrapped the way
 `caucus.raw_harvest.ingest_caucus_file` wraps it. This module has no `--from-file` yet.
 
+## The nightly journal capture (#695)
+
+The nightly pipeline chain (`scripts/pipeline-nightly.sh`) runs the capture with
+`--feed journal` as its last harvest, before the first dbt build. So a day-one Journal posted
+today is read tonight, and the President of the Senate it names opens the new biennium's span
+(`stg_journal_presiding_officers` → `conformed/presidents.py`; owner, 2026-12-05). A quiet
+night costs the journal feed's index and year pages (4 GETs, 6 from 2027) and writes nothing;
+a new issue is one more GET. The 2025 day one's first issue is dated about 1.2 days after the
+session opened, so expect the 2027 Journal's President in the nightly of 2027-01-13 or 01-14.
+
+- **No `ETag`:** #648 measured none on GET or HEAD, so the href is the change signal (a
+  re-issue mints a new media key). The transport logs `leg_documents_validator_seen` if one
+  ever appears: grep the nightly's journal for it before building a conditional GET.
+- **A replacement in place** (the same key, new bytes) is invisible to the nightly; `--refetch`
+  is the audit.
+- **A failure** is contained like every harvest's (the build still runs) and counted: the
+  nightly exits 1 and its email names the stage. Act on the summary as for the monthly run.
+- **To capture by hand** (the nightly missed a day, or to see a day-one issue sooner):
+  `python -m usa_wa_adapter_legislature.leg_documents.raw_harvest --feed journal`; the next
+  nightly builds from it.
+
 ## The monthly re-check
 
 `usa-wa-leg-documents-recheck.timer` runs the capture bare on the 2nd at 09:00 UTC. That's not

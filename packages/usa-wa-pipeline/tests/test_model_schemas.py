@@ -30,6 +30,7 @@ from usa_wa_pipeline.registry_read import CROSSWALK_SCHEMA
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.fetches import FETCH_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
+from usa_wa_pipeline.staging.journal_presiding import PRESIDING_SCHEMA
 from usa_wa_pipeline.staging.pdc import WINNER_SCHEMA
 from usa_wa_pipeline.staging.roster import ROSTER_OFFICER_SCHEMA, ROSTER_SCHEMA
 from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
@@ -45,6 +46,7 @@ from usa_wa_pipeline.staging.wsl import (
 MODEL_SCHEMAS = {
     "stg_directory_committee_officers": DIRECTORY_OFFICER_SCHEMA,
     "stg_journal_committee_officers": JOURNAL_OFFICER_SCHEMA,
+    "stg_journal_presiding_officers": PRESIDING_SCHEMA,
     "stg_pdc_winners": WINNER_SCHEMA,
     "stg_raw_fetches": FETCH_SCHEMA,
     "stg_roster_members": ROSTER_SCHEMA,

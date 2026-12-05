@@ -312,7 +312,9 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
     ),
     "start_basis": FieldDoc(
         "Where valid_from came from. dated: a source states it (an operator event, a day; "
-        "for a committee officer, #675, the day-one Journal that adopts them); "
+        "for a committee officer, #675, the day-one Journal that adopts them; for a "
+        "President of the Senate in a biennium no members PDF prints yet, #695, the day-one "
+        "Journal whose opening names them presiding); "
         "derived: a rule moved it onto another tenure's boundary — an inference, not "
         "evidence; observed: the first day of the first TERM the tenure is attested in (#598: "
         "from 1981 the second Monday in January, RCW 44.04.021; Jan 1 before). "
@@ -1124,6 +1126,34 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "209), ex_officio, in each biennium from 1991-92 a directory or day-one "
                 "Journal lists it. The first ex_officio rows. No field moved, so "
                 "contract_hash holds",
+            ),
+            ContractRelease(
+                "1.15.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#695: a President of the Senate span may also open from a day-one Senate "
+                "Journal, for a biennium no members PDF prints yet: dated at the day its "
+                "opening names the President presiding (signature-confirmed), cited to that "
+                "Journal, with the Rules chair on its edges. Once an edition prints the "
+                "session, the table's span stands alone (observed at the term's edges, cited "
+                "to the edition). No field moved, so contract_hash holds",
             ),
         ),
         min_rows=7950,

@@ -90,6 +90,25 @@ models:
           - accepted_values:
               arguments:
                 values: ["principal", "acting"]
+  - name: stg_journal_presiding_officers
+    description: "One row per day-one Senate Journal (#695): the President of the Senate its opening names as presiding (`<title> <name>, President of the Senate,`), bounded by the name its closing signature prints, from the standing issue (ranked as stg_journal_committee_officers ranks them; one that reads none gives way, `latest_issue` false). Names only: the holder is joined in the conformed tier. A House Journal stages nothing; a Senate Journal that reads no President stages one row with `refusal` set at its latest issue, never dropped. Key and floor in tests/."
+    columns:
+      - name: journal
+        data_tests: [not_null]
+      - name: revisions
+        data_tests: [not_null]
+      - name: latest_issue
+        data_tests: [not_null]
+      - name: chamber
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Senate"]
+      - name: refusal
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["no_opening", "unsigned", "name_conflict", "untitled", "chamber_unread", "day_unread", "unreadable"]
   - name: stg_directory_committee_officers
     description: "One row per committee officer a telephone directory edition prints (#678), the editions labelled 1991 on: names as printed, the printed year and its biennium (never a day), the title read as a CAS signer's is, a starred entry's from the edition's curated legend. Only each edition's list pages are laid out. A row that names no officer stages with `refusal` set, never dropped; an edition that reads no list is one `list_unread` row. Key and floor in tests/."
     columns:

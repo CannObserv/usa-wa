@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 import httpx
 import pytest
 import respx
@@ -32,6 +34,29 @@ class _FakeClock:
 
 
 class TestFetch:
+    @respx.mock
+    async def test_a_validator_the_site_starts_sending_is_logged(self, caplog) -> None:
+        """#695 (owner: "check for ETAG"): #648 measured none, so the harvest keys on the
+        href; every nightly request re-checks for free, and names one if it appears."""
+        respx.get(URL).mock(
+            return_value=httpx.Response(
+                200, content=b"%PDF-1.4", headers={"etag": '"abc"', "last-modified": "x"}
+            )
+        )
+        with caplog.at_level(logging.INFO):
+            async with LegDocumentsClient() as client:
+                await client.get(URL)
+        [seen] = [r for r in caplog.records if r.message == "leg_documents_validator_seen"]
+        assert (seen.url, seen.etag, seen.last_modified) == (URL, '"abc"', "x")
+
+    @respx.mock
+    async def test_no_validator_logs_nothing(self, caplog) -> None:
+        respx.get(URL).mock(return_value=httpx.Response(200, content=b"%PDF-1.4"))
+        with caplog.at_level(logging.INFO):
+            async with LegDocumentsClient() as client:
+                await client.get(URL)
+        assert not [r for r in caplog.records if r.message == "leg_documents_validator_seen"]
+
     @respx.mock
     async def test_returns_the_bytes_their_digest_and_the_final_url(self) -> None:
         moved = "https://leg.wa.gov/media/zzzzzzzz/1929-telephone-directory.pdf"

@@ -13,7 +13,10 @@ Two rules bind it:
 **No validators to be conditional on.** ``leg.wa.gov/media`` sends neither ``ETag`` nor
 ``Last-Modified`` (measured 2026-12-01 on GET and HEAD, as #237 found for the roster). The
 change signal is the href: each re-issue mints a new media key. So the harvest fetches only
-hrefs it hasn't recorded, and the transport stays a plain GET.
+hrefs it hasn't recorded, and the transport stays a plain GET. Every response is still
+checked for one (#695, owner: "check for ETAG"): a validator the site starts sending is logged
+``leg_documents_validator_seen``, so the nightly journal capture re-measures #648's finding at
+no extra request, and a conditional GET can be built on evidence, not hope.
 
 No retries: the re-check is monthly, and a failed document is contained, reported, and fetched
 by the next run, since an href never recorded is fetched again. A non-2xx raises
@@ -27,8 +30,11 @@ from types import TracebackType
 
 import httpx
 
+from clearinghouse_core.logging import get_logger
 from usa_wa_adapter_legislature.caucus.transport import GENERIC_USER_AGENT, Fetched
 from usa_wa_adapter_legislature.roster_pdf.transport import leg_limiter
+
+logger = get_logger(__name__)
 
 #: Per-request httpx timeout (each connect and each read), the roster's: the largest edition
 #: is 7.5 MB (2017).
@@ -67,11 +73,22 @@ class LegDocumentsClient:
             raise RuntimeError("LegDocumentsClient.get outside `async with`")
         response = await self._client.get(url)
         response.raise_for_status()
+        _note_validators(url, response.headers)
         return Fetched(
             wire=response.content,
             url=str(response.request.url),
             content_type=response.headers.get("content-type"),
             headers=dict(response.headers),
+        )
+
+
+def _note_validators(url: str, headers: httpx.Headers) -> None:
+    """Log a response's ``ETag``/``Last-Modified``, if the site ever sends one (#695)."""
+    etag, last_modified = headers.get("etag"), headers.get("last-modified")
+    if etag is not None or last_modified is not None:
+        logger.info(
+            "leg_documents_validator_seen",
+            extra={"url": url, "etag": etag, "last_modified": last_modified},
         )
 
 

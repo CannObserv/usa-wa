@@ -18,6 +18,7 @@ import re
 from datetime import datetime
 
 import pdfplumber
+from pdfplumber.page import Page
 
 from usa_wa_adapter_legislature.roster_pdf.normalize import PageWords, Word
 
@@ -36,22 +37,17 @@ def extract_pages(wire: bytes) -> list[PageWords]:
     districts run 1-60 historically, and the section sits at PDF pages 20-154 in the 2025
     revision, which is not where the printed page numbers say it is.
     """
-    pages: list[PageWords] = []
     with pdfplumber.open(io.BytesIO(wire)) as pdf:
-        for index, page in enumerate(pdf.pages):
-            words = [
-                Word(text=w["text"], x0=w["x0"], x1=w["x1"], top=w["top"])
-                for w in page.extract_words()
-            ]
-            pages.append(
-                PageWords(
-                    page_number=index + 1,
-                    width=page.width,
-                    height=page.height,
-                    words=words,
-                )
-            )
-    return pages
+        return [page_words(page, index + 1) for index, page in enumerate(pdf.pages)]
+
+
+def page_words(page: Page, page_number: int) -> PageWords:
+    """One open pdfplumber page's word geometry: for a reader that needs only some pages
+    (#695 reads a Journal's first and last few, not its fifty)."""
+    words = [
+        Word(text=w["text"], x0=w["x0"], x1=w["x1"], top=w["top"]) for w in page.extract_words()
+    ]
+    return PageWords(page_number=page_number, width=page.width, height=page.height, words=words)
 
 
 def extract_revision_date(wire: bytes) -> str | None:

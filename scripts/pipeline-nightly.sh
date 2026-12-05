@@ -198,6 +198,19 @@ for job in usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_pdc.raw_harvest
   fi
 done
 
+# #695: the day-one Journals, archived nightly (owner, 2026-12-05) and last among the
+# harvests, so an issue posted today builds tonight: the 2027-28 President span opens on its
+# day-one Senate Journal. The journal feed only (the directories stay monthly, #648): its
+# index and year pages, then any href not yet held, through the leg.wa.gov limiter. No
+# ETag to be conditional on (#648 measured none); a re-issue mints a new href.
+job=usa_wa_adapter_legislature.leg_documents.raw_harvest
+if ! skipped "$job"; then
+  if ! run_stage "$job" $UV python -m "$job" --feed journal; then
+    echo "pipeline-nightly: harvest failed (contained): $job" >&2
+    failures=$((failures + 1))
+  fi
+fi
+
 # dbt_build SELECTOR TARGET — one of the two builds (#661), into its own target dir.
 dbt_build() {
   run_stage "dbt build $1" $UV dbt build \
