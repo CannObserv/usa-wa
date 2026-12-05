@@ -197,7 +197,9 @@ _TITLE_TYPES = {
 
 @dataclass
 class PresidentReport:
-    """What the builds did: table rows read, spans built, rows after the current biennium,
+    """What the builds did: table rows read, spans built, rows (and day-one Journal
+    readings, #695) after the current biennium, spans a Journal opened (``journal_built``),
+    Journal readings that gave way to a session the table prints (``journal_gave_way``),
     chairs built, and listed Rules-chair bienniums with no President span."""
 
     counts: Counter = field(default_factory=Counter)
