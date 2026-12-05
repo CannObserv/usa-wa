@@ -199,6 +199,9 @@ class SpanInputs:
     #: #479's Presidents of the Senate (``stg_roster_officers``): the members PDF's table, one
     #: row per holder per session. Empty builds no President and no ex-officio chair.
     roster_officers: list[dict[str, Any]] = field(default_factory=list)
+    #: #695's presiding Presidents (``stg_journal_presiding_officers``): one per day-one
+    #: Senate Journal, opening a biennium the table prints no session of (H1).
+    journal_presiding: list[dict[str, Any]] = field(default_factory=list)
 
 
 def seatings_from_sponsors(rows: list[dict[str, Any]]) -> list[Seating]:
@@ -792,7 +795,9 @@ def build_families(
     family their person is keyed in, with the Senate Rules chair they hold ex officio in each
     biennium a directory or a day-one Journal prints it. Their sessions are the members PDF's,
     so a session after the current biennium builds nothing; their edges are the term's, or
-    curated where the table dates one, so no window, membership or clip moves them.
+    curated where the table dates one, so no window, membership or clip moves them. A
+    biennium the table prints no session of opens on its day-one Journal's presiding
+    President instead (#695), dated at the day presided.
 
     ``as_of`` (:func:`as_of_date`, usa-wa#617) reaches both families, each of which drops
     the events not yet due on it; those are logged here, once. The member-elects read every
@@ -887,6 +892,7 @@ def build_families(
     # they hold ex officio where a listing prints it (the rows `list_officers` refuses).
     presidents = build_president_spans(
         inputs.roster_officers,
+        presiding=inputs.journal_presiding,
         current_biennium=current_biennium,
         report=officer_report.presidents,
     )

@@ -20,6 +20,18 @@ current biennium's session, no President span is open (the last closes at its te
 ``observed``) and that biennium's listed chair counts ``chair_no_president``. From 2027-01-11
 that is Heck's 2027-28, until the edition after the 2027 session. Nothing carries a holder
 forward: the table prints sessions, and a term's length is not a sighting.
+
+**The day-one Journal, for a biennium the table does not print yet** (#695, H1). The President
+calls the Senate to order on a session's first day, and the Senate Journal's opening names
+them, its last page signed by them (``stg_journal_presiding_officers``). For a biennium no
+edition prints a session of, that reading opens the President span: ``dated`` at the day the
+Journal presided, cited to the Journal, its holder and title through the same curated maps,
+exact or the build fails. **Once an edition prints the session, the table's span stands
+alone** (observed at the term's edges, cited to the edition), so every biennium the table
+prints reads the same way; the Journal gives way, counted ``journal_gave_way``. A Journal
+President the table's session does not print fails the build (two sources disagreeing is
+adjudicated, never picked between), as do two Journal Presidents in one biennium. The owner's
+rule (2026-12-05): no carry-forward; "we should confirm in the daily journal".
 How the holder holds the office is the title's: a Lt. Governor ``ex_officio``; the Senate's
 own President (Smith, 1903) ``principal``; the Pro Tem it prints as President (Paulhamus,
 1911) ``acting``. A successor's row prints no title, so its type is curated with its edges.
@@ -59,6 +71,7 @@ from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_common.names import fold_token
 from usa_wa_pipeline.conformed import printed_names
 from usa_wa_pipeline.conformed.adopted import DAY_ONE_COMMITTEES
+from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
 from usa_wa_pipeline.conformed.listed import DIRECTORY_COMMITTEES
 
@@ -175,6 +188,8 @@ PRESIDENT_EDGES: dict[tuple[int, str], CuratedEdges] = {
 #: The printed title, folded → how its holder holds the office.
 _TITLE_TYPES = {
     "lt governor": MEMBERSHIP_EX_OFFICIO,
+    # the day-one Journal's opening spells it out (#695)
+    "lieutenant governor": MEMBERSHIP_EX_OFFICIO,
     "president": MEMBERSHIP_PRINCIPAL,
     "president pro tem": MEMBERSHIP_ACTING,
 }
@@ -196,18 +211,21 @@ def _title_key(title: str) -> str:
     return " ".join(fold_token(part) for part in title.replace(".", " ").split())
 
 
-def _membership(row: Mapping[str, Any], curated: CuratedEdges | None) -> str:
-    if curated is not None and curated.membership_type is not None:
-        return curated.membership_type
-    title = _text(row.get("title"))
+def _title_membership(title: str | None, who: str) -> str:
     membership = _TITLE_TYPES.get(_title_key(title)) if title else None
     if membership is None:
         raise ValueError(
-            f"the {row.get('year')} President of the Senate {row.get('name')!r} prints title "
-            f"{title!r}, which no membership type is curated for: add it to "
-            "usa_wa_pipeline/conformed/presidents.py"
+            f"{who} prints title {title!r}, which no membership type is curated for: add it "
+            "to usa_wa_pipeline/conformed/presidents.py"
         )
     return membership
+
+
+def _membership(row: Mapping[str, Any], curated: CuratedEdges | None) -> str:
+    if curated is not None and curated.membership_type is not None:
+        return curated.membership_type
+    who = f"the {row.get('year')} President of the Senate {row.get('name')!r}"
+    return _title_membership(_text(row.get("title")), who)
 
 
 def _holder(name: str, year: int) -> Holder:
@@ -280,13 +298,90 @@ def _check_curated_rows_present(rows: Sequence[Mapping[str, Any]]) -> None:
         )
 
 
+def _printed_holders(rows: Iterable[Mapping[str, Any]]) -> dict[str, set[str]]:
+    """Each biennium the table prints a session of → the holders it prints for it."""
+    printed: dict[str, set[str]] = {}
+    for row in rows:
+        biennium = biennium_for_date(date(int(row["year"]), 1, 1))
+        printed.setdefault(biennium, set()).add(str(row["name"]))
+    return printed
+
+
+def journal_presidents(
+    presiding: Iterable[Mapping[str, Any]], rows: Iterable[Mapping[str, Any]]
+) -> tuple[dict[str, list[Mapping[str, Any]]], int]:
+    """``(biennium → the Journal readings that open it, how many gave way)`` (#695, H1).
+
+    A reading stands only for a biennium the table prints no session of. Where the table
+    prints one, the reading gives way, and must name one of the session's holders: a Journal
+    President the table does not print fails the build. Two Journals naming two Presidents
+    in one biennium fail it too. A refused reading is no reading."""
+    printed = _printed_holders(rows)
+    standing: dict[str, list[Mapping[str, Any]]] = {}
+    gave_way = 0
+    for row in presiding:
+        name = _text(row.get("printed_name"))
+        if _text(row.get("refusal")) or name is None:
+            continue
+        biennium = str(row["biennium"])
+        if biennium in printed:
+            if name not in printed[biennium]:
+                raise ValueError(
+                    f"the {biennium} day-one Journal ({row.get('journal')}) names {name!r} "
+                    f"presiding, whom the members PDF's table does not print for that session "
+                    f"({sorted(printed[biennium])}): adjudicate the two sources"
+                )
+            gave_way += 1
+            continue
+        readings = standing.setdefault(biennium, [])
+        others = {str(other["printed_name"]) for other in readings} - {name}
+        if others:
+            raise ValueError(
+                f"the {biennium} day-one Journals name two Presidents, {sorted(others)} and "
+                f"{name!r}: adjudicate them in usa_wa_pipeline/conformed/presidents.py"
+            )
+        readings.append(row)
+    return standing, gave_way
+
+
+def _journal_span(readings: Sequence[Mapping[str, Any]], *, current_biennium: str) -> TenureSpan:
+    """A biennium's President from its day-one Journal: dated at the earliest day presided."""
+    first = min(readings, key=lambda row: _day(row["presided_on"]) or date.max)
+    biennium, name, day = (
+        str(first["biennium"]),
+        str(first["printed_name"]),
+        _day(first["presided_on"]),
+    )
+    if day is None:
+        raise ValueError(f"the {biennium} day-one Journal reading {dict(first)!r} has no day")
+    holder = _holder(name, day.year)
+    end = None if biennium == current_biennium else WA_TERMS.end(biennium)
+    who = f"the {biennium} day-one Journal's President {name!r}"
+    return TenureSpan(
+        member_id=holder.member_id,
+        kind=KIND_PRESIDENT,
+        discriminator=SENATE_ORG,
+        start_biennium=biennium,
+        end_biennium=biennium,
+        valid_from=day,
+        valid_to=end,
+        is_active=end is None,
+        start_basis=BASIS_DATED,
+        end_basis=None,
+        membership_type=_title_membership(_text(first.get("title")), who),
+        terms=WA_TERMS,
+    )
+
+
 def build_president_spans(
     rows: Iterable[Mapping[str, Any]],
     *,
     current_biennium: str,
+    presiding: Iterable[Mapping[str, Any]] = (),
     report: PresidentReport | None = None,
 ) -> dict[str, list[TenureSpan]]:
-    """One ``president`` span per staged row up to the current biennium, keyed by family."""
+    """One ``president`` span per staged row up to the current biennium, and one per biennium
+    a day-one Journal opens that the table prints no session of (#695), keyed by family."""
     report = report if report is not None else PresidentReport()
     rows = list(rows)
     clauses = _session_clauses(rows)
@@ -300,6 +395,18 @@ def build_president_spans(
         span = _span(row, current_biennium=current_biennium, clauses=clauses)
         families[_holder(str(row["name"]), int(row["year"])).source].append(span)
         report.counts["built"] += 1
+    standing, gave_way = journal_presidents(presiding, rows)
+    if gave_way:
+        report.counts["journal_gave_way"] += gave_way
+    for biennium, readings in standing.items():
+        if biennium > current_biennium:
+            report.counts["future"] += 1
+            continue
+        span = _journal_span(readings, current_biennium=current_biennium)
+        families[_holder(str(readings[0]["printed_name"]), span.valid_from.year).source].append(
+            span
+        )
+        report.counts["journal_built"] += 1
     for spans in families.values():
         spans.sort(key=lambda s: (s.member_id, s.start_biennium, s.valid_from))
     return families
@@ -397,10 +504,13 @@ def build_ex_officio_chair_spans(
 
 def president_wires(
     rows: Iterable[Mapping[str, Any]],
+    presiding: Iterable[Mapping[str, Any]] = (),
 ) -> dict[tuple[str, str, str], set[tuple[str, str]]]:
     """``(family, member id, biennium) → the wires`` of the table rows that print each
-    curated holder in a session: a President span's citations, and the person's. A row no
+    curated holder in a session, and of the day-one Journals that open a biennium the table
+    does not print (#695, H1): a President span's citations, and the person's. A row no
     curated holder names cites nothing (the span build has already failed on it)."""
+    rows = list(rows)
     out: dict[tuple[str, str, str], set[tuple[str, str]]] = {}
     for row in rows:
         wire = _wire(row, what="President of the Senate")
@@ -409,4 +519,11 @@ def president_wires(
             continue
         biennium = biennium_for_date(date(int(row["year"]), 1, 1))
         out.setdefault((holder.source, holder.member_id, biennium), set()).add(wire)
+    standing, _ = journal_presidents(presiding, rows)
+    for biennium, readings in standing.items():
+        for row in readings:
+            wire = _wire(row, what="day-one Journal President")
+            holder = PRESIDENT_HOLDERS.get(str(row.get("printed_name")))
+            if holder is not None:
+                out.setdefault((holder.source, holder.member_id, biennium), set()).add(wire)
     return out

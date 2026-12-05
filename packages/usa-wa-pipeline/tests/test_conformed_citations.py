@@ -895,3 +895,45 @@ def test_the_ex_officio_chair_is_cited_by_the_listings_that_print_it() -> None:
         edition
     }
     assert counters["uncited_assignments"] == 0
+
+
+# ---- #695: a President a day-one Journal opens --------------------------------------------
+
+JOURNAL_WIRE = ("usa_wa_legislature_journal", "legjournal:sj_27_001:abc")
+
+
+def _presided_row(biennium: str) -> dict:
+    return {
+        "journal": "sj_27_001",
+        "chamber": "Senate",
+        "biennium": biennium,
+        "presided_on": None,
+        "printed_name": "Denny Heck",
+        "title": "Lieutenant Governor",
+        "signed_name": "DENNY HECK",
+        "refusal": None,
+        "source": JOURNAL_WIRE[0],
+        "resource_id": JOURNAL_WIRE[1],
+    }
+
+
+def test_a_president_a_day_one_journal_opens_is_cited_by_that_journal() -> None:
+    """H1: 2027-28 before an edition prints it — the span and the person rest on the
+    Journal; the table's 2025-26 still cites the table alone."""
+    rows, counters = citation_rows(
+        _inputs(
+            person_crosswalk=[_key(f"{WSL}:31656", PERSON_A)],
+            assignments=[
+                _president_assignment("31656", WSL, "2025-26"),
+                _president_assignment("31656", WSL, "2027-28"),
+            ],
+            roster_officers=[_president_row(2025, "Denny Heck")],
+            journal_presiding=[_presided_row("2027-28")],
+        )
+    )
+    assert _cited(rows, "assignment", "31656:president:usa_wa_senate:2027-28") == {JOURNAL_WIRE}
+    assert _cited(rows, "assignment", "31656:president:usa_wa_senate:2025-26") == {
+        (ROSTER_SOURCE, ROSTER_WIRE)
+    }
+    assert JOURNAL_WIRE in _cited(rows, "person", PERSON_A)
+    assert counters["uncited_assignments"] == 0

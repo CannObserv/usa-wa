@@ -1858,3 +1858,41 @@ def test_the_president_chairs_rules_where_a_directory_prints_it() -> None:
     ]
     assert report.counters()["listed"]["refused"] == 1
     assert report.counters()["presidents"] == {"built": 1, "chairs": 1, "rows": 1}
+
+
+def _presided(biennium: str) -> dict:
+    return {
+        "journal": f"sj_{biennium[2:4]}_001",
+        "chamber": "Senate",
+        "biennium": biennium,
+        "presided_on": WA_TERMS.start(biennium),
+        "printed_name": "Denny Heck",
+        "title": "Lieutenant Governor",
+        "signed_name": "DENNY HECK",
+        "refusal": None,
+        "source": "usa_wa_legislature_journal",
+        "resource_id": f"legjournal:sj_{biennium[2:4]}_001:abc",
+    }
+
+
+def test_a_day_one_journal_opens_the_president_the_table_has_not_printed() -> None:
+    """#695 H1: the current biennium's President, from its day-one Journal, before the
+    members PDF prints the session; the table's own biennium stays the table's."""
+    report = OfficerReport()
+    families = build_families(
+        replace(
+            _inputs(BIENNIUM, CURRENT),
+            roster_officers=[_president(2023, "Denny Heck")],
+            journal_presiding=[_presided(CURRENT)],
+        ),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    presidents = {
+        (s.start_biennium, s.start_basis, s.is_active)
+        for s in families[SOURCE]
+        if s.kind == KIND_PRESIDENT
+    }
+    assert presidents == {("2023-24", "observed", False), (CURRENT, "dated", True)}
+    assert report.counters()["presidents"]["journal_built"] == 1
