@@ -153,7 +153,8 @@ WSL that accepts and never answers hung every caller. A timed-out call raises
   change. The on-demand probes fail the same way (exit 1). `raw_backfill` does not: it
   contains each timeout through `record_fetch`, ends incomplete (exit 4) and resumes from the
   store.
-- **Per read, not a total deadline:** a server that trickles bytes slower than one read per
-  timeout is not bounded, and neither is a stage that hangs call after call (no circuit
-  breaker). Tests: `test_transport_timeout.py` and the stalled-host cases beside the harvest
+- **Per read, not a total deadline:** a server that sends a byte within every timeout is never
+  cut off, and nothing bounds a stage that times out call after call (no circuit breaker). The
+  bound is per connection attempt: a host resolving to N addresses that all drop the SYN costs
+  N × 30 s a call, and the DNS lookup itself is unbounded. Tests: `test_transport_timeout.py` and the stalled-host cases beside the harvest
   and probe tests, all against the loopback `stalled_wsl` fixture.
