@@ -305,6 +305,18 @@ def build_president_spans(
     return families
 
 
+def _wire(row: Mapping[str, Any], *, what: str) -> tuple[str, str]:
+    """The row's raw coordinates, refused if it lost them (CR 9) — as ``citations._wire``
+    (#313): skipping it would surface only later, as an uncited span."""
+    source, resource_id = _text(row.get("source")), _text(row.get("resource_id"))
+    if not source or not resource_id:
+        raise ValueError(
+            f"{what} row carries no source/resource_id: {dict(row)!r} — staging rows must "
+            "name the wire they were read from (#313)"
+        )
+    return source, resource_id
+
+
 def _presiding_rows(
     rows: Iterable[Mapping[str, Any]],
     committees: printed_names.CommitteeIndex,
@@ -314,10 +326,10 @@ def _presiding_rows(
     for row in rows:
         if not printed_names.presiding_chair(dict(row)):
             continue
+        wire = _wire(row, what="presiding chair")
         committee, _ = printed_names.committee_for(dict(row), committees, curated=curated)
-        source, resource_id = _text(row.get("source")), _text(row.get("resource_id"))
-        if committee is not None and source and resource_id:
-            yield committee, str(row["biennium"]), (source, resource_id)
+        if committee is not None:
+            yield committee, str(row["biennium"]), wire
 
 
 def presiding_wires(
@@ -385,12 +397,10 @@ def president_wires(
     curated holder names cites nothing (the span build has already failed on it)."""
     out: dict[tuple[str, str, str], set[tuple[str, str]]] = {}
     for row in rows:
+        wire = _wire(row, what="President of the Senate")
         holder = PRESIDENT_HOLDERS.get(str(row.get("name")))
-        source, resource_id = _text(row.get("source")), _text(row.get("resource_id"))
-        if holder is None or not source or not resource_id:
+        if holder is None:
             continue
         biennium = biennium_for_date(date(int(row["year"]), 1, 1))
-        out.setdefault((holder.source, holder.member_id, biennium), set()).add(
-            (source, resource_id)
-        )
+        out.setdefault((holder.source, holder.member_id, biennium), set()).add(wire)
     return out

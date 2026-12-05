@@ -24,6 +24,7 @@ from usa_wa_pipeline.conformed.presidents import (
     PresidentReport,
     build_ex_officio_chair_spans,
     build_president_spans,
+    president_wires,
     presiding_wires,
 )
 
@@ -354,3 +355,16 @@ def test_a_biennium_with_two_presidents_gives_each_the_chair_on_his_own_edges():
     ]
     assert report.counters()["chairs"] == 2
     assert "chair_no_president" not in report.counters()
+
+
+def test_a_row_with_no_wire_is_refused_not_skipped():
+    """CR 9: as ``citations._wire`` (#313): a lost provenance column is a plumbing bug, and
+    skipping the row would surface only later, as an uncited span."""
+    with pytest.raises(ValueError, match="source/resource_id"):
+        presiding_wires(
+            [{**listing("2025-26", "2025-26-cad"), "resource_id": None}],
+            [],
+            committees=[committee("2025-26")],
+        )
+    with pytest.raises(ValueError, match="source/resource_id"):
+        president_wires([{**officer(2025, "Denny Heck"), "source": None}])
