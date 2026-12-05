@@ -91,3 +91,19 @@ def test_the_officer_kinds_are_neither_single_holder_nor_seat_kinds():
     assert not set(OFFICER_KINDS) & set(SINGLE_HOLDER_KINDS)
     assert not set(OFFICER_KINDS) & set(SEAT_KINDS)
     assert KIND_COMMITTEE not in OFFICER_KINDS
+
+
+def test_the_president_kind_is_its_own():
+    """#479: the President of the Senate is observed from the members PDF, one span per
+    session, and two holders of one session follow each other (1909, 1919) — never a seat,
+    never a committee title, and never clipped as a seat would be."""
+    from clearinghouse_domain_legislative.span_kinds import (
+        ELECT_KINDS,
+        KIND_PRESIDENT,
+        OFFICER_KINDS,
+        SINGLE_HOLDER_KINDS,
+    )
+
+    assert KIND_PRESIDENT == "president"
+    for kinds in (SINGLE_HOLDER_KINDS, SEAT_KINDS, OFFICER_KINDS, ELECT_KINDS):
+        assert KIND_PRESIDENT not in kinds

@@ -70,3 +70,12 @@ OFFICER_KINDS = (
     KIND_COMMITTEE_RANKING_MEMBER,
     KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
 )
+
+#: The President of the Senate (usa-wa#479): the members PDF's *Presidents of the Senate*,
+#: one span per session it prints, on the Senate's own role. OBSERVED from a printed table,
+#: not seated: two holders of one session follow each other (1909, 1919), so it is neither a
+#: ``SINGLE_HOLDER_KINDS`` seat (the clip would read the pair as a succession it must date)
+#: nor a ``SEAT_KINDS`` one (no operator ``seated``/``vacated`` names the office). The
+#: discriminator is the chamber org's source id, so the role key is
+#: ``president-role:usa_wa_senate`` (the shipped ``<kind>-role:<org source id>`` shape, #231).
+KIND_PRESIDENT = "president"
