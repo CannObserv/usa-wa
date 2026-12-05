@@ -786,3 +786,112 @@ def test_a_listing_cites_its_own_title_only() -> None:
 def test_a_listing_with_no_wire_is_refused_loudly() -> None:
     with pytest.raises(ValueError, match="resource_id"):
         citation_rows(_inputs(listed_officers=[_listing_row(resource_id=None)]))
+
+
+# ---- #479: the Presidents of the Senate and their ex-officio Rules chair ------------------
+
+ROSTER_WIRE = "legroster:2025-06-05"
+
+
+def _president_row(year: int, name: str) -> dict:
+    return {
+        "revision": "2025-06-05",
+        "year": year,
+        "order": 1,
+        "name": name,
+        "title": "Lt. Governor",
+        "residence": None,
+        "annotation": None,
+        "source": ROSTER_SOURCE,
+        "resource_id": ROSTER_WIRE,
+    }
+
+
+def _president_assignment(member_id: str, source: str, biennium: str, **over) -> dict:
+    return _assignment(
+        entity_id=PERSON_A,
+        member_id=member_id,
+        source=source,
+        role_key="president-role:usa_wa_senate",
+        span_kind="president",
+        span_discriminator="usa_wa_senate",
+        span_start_biennium=biennium,
+        span_end_biennium=biennium,
+        membership_type="ex_officio",
+        **over,
+    )
+
+
+def test_a_president_who_never_sat_is_cited_by_the_officers_table() -> None:
+    """The person and the span both rest on the table's row; no member row names them."""
+    span = _president_assignment("mehay:1909", ROSTER_SOURCE, "1909-10")
+    rows, counters = citation_rows(
+        _inputs(
+            person_crosswalk=[_key(f"{ROSTER_SOURCE}:mehay:1909", PERSON_A)],
+            assignments=[span],
+            roster_officers=[_president_row(1909, "M. E. Hay")],
+        )
+    )
+    assert _cited(rows, "person", PERSON_A) == {(ROSTER_SOURCE, ROSTER_WIRE)}
+    assert _cited(rows, "assignment", "mehay:1909:president:usa_wa_senate:1909-10") == {
+        (ROSTER_SOURCE, ROSTER_WIRE)
+    }
+    assert (counters["uncited_persons"], counters["uncited_assignments"]) == (0, 0)
+
+
+def test_a_wsl_president_span_is_cited_by_its_session_row_only() -> None:
+    """A President's span is the table's claim, not the sponsor roster's: Owen was no
+    senator in 2003, so his sponsor wires attest nothing about this office."""
+    span = _president_assignment("321", WSL, "2003-04")
+    rows, counters = citation_rows(
+        _inputs(
+            person_crosswalk=[_key(f"{WSL}:321", PERSON_A)],
+            assignments=[span],
+            sponsors=[_sponsor("321", "2003-04")],
+            roster_officers=[_president_row(2003, "Brad Owen"), _president_row(2005, "Brad Owen")],
+        )
+    )
+    assert _cited(rows, "assignment", "321:president:usa_wa_senate:2003-04") == {
+        (ROSTER_SOURCE, ROSTER_WIRE)
+    }
+    assert counters["uncited_assignments"] == 0
+
+
+def test_a_president_span_no_row_attests_is_uncited() -> None:
+    span = _president_assignment("321", WSL, "2003-04")
+    _, counters = citation_rows(_inputs(assignments=[span], roster_officers=[]))
+    assert counters["uncited_assignments"] == 1
+
+
+def test_the_ex_officio_chair_is_cited_by_the_listings_that_print_it() -> None:
+    """Pritchard's 1991-92 chair is a roster-family span: it cites the directory that prints
+    the Lt. Governor as chair, never his member rows (the roster family's default)."""
+    chair = _assignment(
+        entity_id=PERSON_A,
+        member_id="joelmpritchard:1959",
+        source=ROSTER_SOURCE,
+        role_key="committee-chair-role:209",
+        span_kind="committee-chair",
+        span_discriminator="209",
+        span_start_biennium="1991-92",
+        span_end_biennium="1991-92",
+        membership_type="ex_officio",
+    )
+    edition = ("usa_wa_legislature_directory", "legdir:1992-telephone-directory:aaaa")
+    rows, counters = citation_rows(
+        _inputs(
+            assignments=[chair],
+            roster=[
+                {
+                    "year": 1959,
+                    "name": "Joel M. Pritchard",
+                    **{"source": ROSTER_SOURCE, "resource_id": ROSTER_WIRE},
+                }
+            ],
+            presiding_wires={("209", "1991-92"): {edition}},
+        )
+    )
+    assert _cited(rows, "assignment", "joelmpritchard:1959:committee-chair:209:1991-92") == {
+        edition
+    }
+    assert counters["uncited_assignments"] == 0

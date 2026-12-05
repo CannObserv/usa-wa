@@ -352,3 +352,22 @@ def build_ex_officio_chair_spans(
         )
         report.counts["chairs"] += 1
     return families
+
+
+def president_wires(
+    rows: Iterable[Mapping[str, Any]],
+) -> dict[tuple[str, str, str], set[tuple[str, str]]]:
+    """``(family, member id, biennium) → the wires`` of the table rows that print each
+    curated holder in a session: a President span's citations, and the person's. A row no
+    curated holder names cites nothing (the span build has already failed on it)."""
+    out: dict[tuple[str, str, str], set[tuple[str, str]]] = {}
+    for row in rows:
+        holder = PRESIDENT_HOLDERS.get(str(row.get("name")))
+        source, resource_id = _text(row.get("source")), _text(row.get("resource_id"))
+        if holder is None or not source or not resource_id:
+            continue
+        biennium = biennium_for_date(date(int(row["year"]), 1, 1))
+        out.setdefault((holder.source, holder.member_id, biennium), set()).add(
+            (source, resource_id)
+        )
+    return out

@@ -70,10 +70,18 @@ from datetime import date
 from typing import Any
 
 from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED
-from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE, OFFICER_KINDS
+from clearinghouse_domain_legislative.membership_types import MEMBERSHIP_EX_OFFICIO
+from clearinghouse_domain_legislative.span_kinds import (
+    KIND_COMMITTEE,
+    KIND_PRESIDENT,
+    OFFICER_KINDS,
+)
 from clearinghouse_domain_legislative.terms import bienniums_in_range
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
-from usa_wa_adapter_legislature.role_keys import committee_officer_span_discriminator
+from usa_wa_adapter_legislature.role_keys import (
+    committee_officer_span_discriminator,
+    parse_committee_officer_span_discriminator,
+)
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
 from usa_wa_adapter_legislature.roster_pdf.identity import (
     identity_fold,
@@ -84,6 +92,7 @@ from usa_wa_adapter_pdc.coverage import PDC_KEY_NAMESPACE
 from usa_wa_common.orgs import STRUCTURAL_ORGS
 from usa_wa_pipeline.conformed.cells import day as cell_day
 from usa_wa_pipeline.conformed.crosswalk import merge_map, resolve_merged
+from usa_wa_pipeline.conformed.presidents import president_wires
 
 #: The published shape. ``entity_id`` is a registry ULID for person/organization
 #: /role and a span ``source_id`` for assignment — see the module docstring.
@@ -131,6 +140,12 @@ class CitationInputs:
     #: #678: the directories' listings, joined to ids (``conformed.listed``): each edition
     #: that lists an officer's tenure.
     listed_officers: list[dict[str, Any]] = field(default_factory=list)
+    #: #479: ``stg_roster_officers``, the Presidents of the Senate table: each President span's
+    #: and each President's evidence.
+    roster_officers: list[dict[str, Any]] = field(default_factory=list)
+    #: #479: ``(committee id, biennium) → wires`` of the listings that print a presiding
+    #: officer as a committee's chair (``presidents.presiding_wires``): the ex-officio chair's.
+    presiding_wires: dict[tuple[str, str], set[tuple[str, str]]] = field(default_factory=dict)
 
 
 def _text(value: Any) -> str | None:
@@ -279,6 +294,14 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
         if entity:
             cite(ENTITY_PERSON, entity, wire)
 
+    # #479: the Presidents of the Senate table names each holder, by the curated map.
+    presidents = president_wires(inputs.roster_officers)
+    for (source, member, _), wires in presidents.items():
+        entity = person_by_key.get(f"{source}:{member}")
+        if entity:
+            for wire in wires:
+                cite(ENTITY_PERSON, entity, wire)
+
     # ---- organizations -------------------------------------------------
     org_by_key = _key_index(inputs.org_crosswalk)
     for rows, what in (
@@ -395,7 +418,22 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
         source_id = _span_source_id(assignment)
         member = _text(assignment.get("member_id"))
         wires: set[tuple[str, str]] = set()
-        if _text(assignment.get("source")) == ROSTER_SOURCE:
+        kind = _text(assignment.get("span_kind"))
+        start = _text(assignment.get("span_start_biennium")) or ""
+        if kind == KIND_PRESIDENT:
+            # #479: the table row of the holder's session, in either family
+            source = _text(assignment.get("source")) or ""
+            wires = set(presidents.get((source, member or "", start), set()))
+        elif (
+            kind in OFFICER_KINDS
+            and _text(assignment.get("membership_type")) == MEMBERSHIP_EX_OFFICIO
+        ):
+            # #479: the President's Rules chair, by the listings that print it
+            committee, _ = parse_committee_officer_span_discriminator(
+                _text(assignment.get("span_discriminator")) or ""
+            )
+            wires = set(inputs.presiding_wires.get((committee, start), set()))
+        elif _text(assignment.get("source")) == ROSTER_SOURCE:
             # A roster identity is `<fold>:<first-session-year>`; the fold half
             # is the join. No year filter — see the module docstring.
             wires = set(roster_wires.get((member or "").rsplit(":", 1)[0], set()))
