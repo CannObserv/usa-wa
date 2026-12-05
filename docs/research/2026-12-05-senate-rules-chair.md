@@ -81,9 +81,9 @@ biennium attests that biennium again. `President` = the office printed without a
 | Session(s) | Holder (members PDF) | Directory prints | Kind |
 |---|---|---|---|
 | 1889 | Laughton | no Journal volume on the index | unattested |
-| **1890-91** | Laughton | Journal p. 57: `Rules and Joint Rules.—Vestal, Thompson (G. T.), Austin`; reports signed `S. VESTAL, Chairman` | **listing: a senator chairs** |
+| **1890-91** | Laughton | Journal p. 57: `Rules and Joint Rules.—Vestal, Thompson (G. T.), Austin`; report signed `S. VESTAL, Chairman Committee on Rules and Joint Rules.` | **listing: a senator chairs** |
 | 1893–1907 | Luce … Coon (incl. Smith 1903) | no directory; Journals unread | unattested |
-| 1909 | Hay (Ruth presiding from 01-28) | Journal p. 84: `Rules and Joint Rules—M. E. Hay (chairman)`; reports signed `M. E. HAY, Chairman` | listing (Journal) |
+| 1909 | Hay (Ruth presiding from 01-28) | Journal p. 84: `Rules and Joint Rules—M. E. Hay (chairman)`; reports signed `M. E. HAY, Chairman Committee on Rules and Joint Rules.` (to 01-28); appendix p. 1035: `Rules and Joint Rules ...... Hay-Ruth` | listing (Journal) |
 | 1911–1927 | Paulhamus … Johnson (incl. Carlyon 1919–20) | no directory; Journals unread | unattested |
 | 1929 | Gellatly | `Rules and Joint Rules—President, Chairman` | listing |
 | 1931 | Gellatly | no edition | unattested |
