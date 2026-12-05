@@ -29,6 +29,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_HOUSE,
     KIND_PARTY,
+    KIND_PRESIDENT,
     KIND_SENATE,
     OFFICER_KINDS,
 )
@@ -232,14 +233,16 @@ def test_the_release_versions() -> None:
     the committee officers (#650): four kinds, four role types, their uncapped periods. The
     day-one Journals (#675) date an officer's start: assignments alone moves, on semantics.
     So do the directories (#678): officers listed 1991-92 on, and an officer role's period
-    opening on its earliest tenure moves earlier with them (role_periods), no field moved."""
+    opening on its earliest tenure moves earlier with them (role_periods), no field moved.
+    The Presidents of the Senate (#479) move four, each a minor: nine persons who never sat,
+    a span kind and its role type, the first ex_officio rows, an uncapped period."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
-        "2.1.0",
-        "1.13.0",
-        "1.4.0",
+        "2.2.0",
+        "1.14.0",
+        "1.5.0",
     )
-    assert versions["roles"] == "1.5.0"
+    assert versions["roles"] == "1.6.0"
     assert versions["stg_wsl_committee_officers"] == "1.0.0"
     assert versions["stg_journal_committee_officers"] == "1.0.0"
     assert versions["stg_directory_committee_officers"] == "1.0.0"
@@ -277,6 +280,7 @@ def test_the_member_elect_vocabularies_are_accepted() -> None:
         KIND_HOUSE,
         *ELECT_KINDS,
         *OFFICER_KINDS,
+        KIND_PRESIDENT,
     }
     assert {"state_senator_elect", "state_representative_elect"} <= set(
         _accepted_values("roles", "role_type")
@@ -291,3 +295,21 @@ def test_the_committee_officer_vocabularies_are_accepted() -> None:
     assert role_types <= set(_accepted_values("roles", "role_type"))
     described = _dataset("roles").fields["role_type"].description
     assert all(role_type in described for role_type in role_types)
+
+
+@pytest.mark.parametrize("name", ["persons"])
+def test_the_persons_release_moves_no_field(name: str) -> None:
+    """#479: nine persons join; no column moves, so the hash holds."""
+    dataset = _dataset(name)
+    assert dataset.releases[-1].columns == dataset.releases[-2].columns
+
+
+def test_the_president_vocabularies_are_accepted_and_described() -> None:
+    """#479: the span kind and role type, accepted by dbt and named by the field docs; the
+    membership type ex_officio no longer reads as unpopulated."""
+    assert KIND_PRESIDENT in _accepted_values("assignments", "span_kind")
+    assert "president_of_the_senate" in _accepted_values("roles", "role_type")
+    assert "president_of_the_senate" in _dataset("roles").fields["role_type"].description
+    assert KIND_PRESIDENT in _dataset("assignments").fields["span_kind"].description
+    membership = _dataset("assignments").fields["membership_type"].description
+    assert "not yet populated" not in membership and "Lt. Governor" in membership

@@ -421,3 +421,13 @@ def test_a_role_only_a_directory_names_shows_the_directory_s_qualifier() -> None
     assert officer_qualifiers([], adopted=[adopted], listed=[printed_again]) == {
         "committee-vice-chair-role:4024:operating": ("Op", "Vice Chair, Op.")
     }
+
+
+def test_the_president_names_the_senate_s_own_role() -> None:
+    """#479: one role on the Senate org, keyed ``<kind>-role:<org source id>`` (#231)."""
+    role = role_for_span("president", "usa_wa_senate")
+    assert role.role_key == "president-role:usa_wa_senate"
+    assert role.role_type == "president_of_the_senate"
+    assert role.name == "President of the Senate"
+    assert role.org_source_id == "usa_wa_senate"
+    assert (role.district, role.qualifier) == (None, None)

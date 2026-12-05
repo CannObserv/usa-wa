@@ -5,8 +5,9 @@ seat's capacity (``max_holders``), so a substitute serving under a principal on
 leave is not a second holder of the seat — the clip never pairs them, and the
 occupancy gate never counts them.
 
-``ex_officio`` and ``acting`` are declared with no rows yet: #479 populates the
-first (the Lt. Governor as President of the Senate).
+``ex_officio`` is held by the Lt. Governor as President of the Senate, and as the chair of
+Senate Rules the President holds by rule (#479). ``acting`` by an Acting Chair (#650) and an
+acting President (#479).
 """
 
 from __future__ import annotations

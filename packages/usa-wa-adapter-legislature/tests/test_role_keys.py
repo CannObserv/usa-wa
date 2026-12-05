@@ -10,6 +10,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE_VICE_CHAIR,
 )
 from usa_wa_adapter_legislature.role_keys import (
+    chamber_officer_role_source_id,
     committee_member_role_source_id,
     committee_officer_role_source_id,
     committee_officer_span_discriminator,
@@ -86,3 +87,20 @@ def test_the_assistant_ranking_member_key():
         committee_officer_role_source_id(KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER, "3518-capital")
         == "committee-assistant-ranking-member-role:3518:capital"
     )
+
+
+def test_the_president_key_is_the_kind_on_the_chamber_org():
+    """#479: the President of the Senate's role, the shipped ``<kind>-role:<org source id>``
+    shape (#231) on the Senate org."""
+    assert chamber_officer_role_source_id("president", "usa_wa_senate") == (
+        "president-role:usa_wa_senate"
+    )
+
+
+def test_a_chamber_officer_key_refuses_an_unknown_kind_or_org():
+    """A chamber officer is a declared kind on a chamber org: a typo would mint a role
+    nothing else names."""
+    with pytest.raises(ValueError):
+        chamber_officer_role_source_id("presdent", "usa_wa_senate")
+    with pytest.raises(ValueError):
+        chamber_officer_role_source_id("president", "usa_wa_senat")

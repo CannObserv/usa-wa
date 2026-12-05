@@ -206,10 +206,16 @@ def person_rows(
     sponsors: list[dict[str, Any]],
     roster: list[dict[str, Any]],
     pdc: list[dict[str, Any]],
+    officers: list[dict[str, Any]] | tuple[()] = (),
     own_names: tuple[OwnName, ...] = OWN_NAMES,
 ) -> list[dict[str, Any]]:
     """One conformed person per live registry entity; ``name_own`` from ``own_names``
-    (:mod:`~usa_wa_pipeline.conformed.own_names`)."""
+    (:mod:`~usa_wa_pipeline.conformed.own_names`).
+
+    ``officers`` (``stg_roster_officers``, #479) names a roster key no member row does: a
+    President of the Senate who never sat, whom the same members PDF prints only in its
+    officers table. A fallback after the member rows, by the same fold, so a legislator's
+    published name never turns on the officers table, and the source is still the roster's."""
     wsl_latest: dict[str, tuple[str, str]] = {}
     for row in sponsors:
         member_id, name = row.get("member_id"), _display_name(row.get("name"))
@@ -250,6 +256,16 @@ def person_rows(
             roster_latest[(fold, side)] = (year, display)
     split_side = _split_side_of_keys(split_rows)
 
+    officer_latest: dict[str, tuple[int, str]] = {}
+    for row in officers:
+        name = _name(row.get("name"))
+        display = _display_name(name) if name else None
+        if not name or display is None:
+            continue
+        fold, year = identity_fold(name), int(row["year"])
+        if fold not in officer_latest or year > officer_latest[fold][0]:
+            officer_latest[fold] = (year, display)
+
     pdc_names = {
         row["person_id"]: _display_name(row.get("filer_name"))
         for row in pdc
@@ -267,6 +283,13 @@ def person_rows(
                 if hit:
                     name_full, name_source = hit[1], NAME_SOURCE_ROSTER
                     break
+        if name_full is None:
+            for key in keys:
+                if key["key_namespace"] == ROSTER_SOURCE_SLUG:
+                    hit = officer_latest.get(key["key_value"].rsplit(":", 1)[0])
+                    if hit:
+                        name_full, name_source = hit[1], NAME_SOURCE_ROSTER
+                        break
         if name_full is None:
             for key in keys:
                 if key["key_namespace"] == WSL_SOURCE_SLUG:

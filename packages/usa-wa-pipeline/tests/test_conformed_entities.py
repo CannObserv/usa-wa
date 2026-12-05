@@ -693,3 +693,31 @@ def test_a_year_split_names_each_side_from_its_own_rows() -> None:
 
     assert by_id["01E"]["name_full"] == "Elmer E. Johnston"
     assert by_id["01F"]["name_full"] == "Hon. Elmer E. Johnston"
+
+
+def _roster_key(entity_id: str, key_value: str) -> dict:
+    return {
+        "entity_id": entity_id,
+        "key_namespace": "usa_wa_legislature_roster",
+        "key_value": key_value,
+        "merged_into": None,
+    }
+
+
+def test_a_president_who_never_sat_is_named_from_the_officers_table() -> None:
+    """#479: nine Presidents of the Senate have no member row to name them; the same
+    members PDF prints them in its officers table, so the name is the roster's."""
+    crosswalk = [_roster_key("01H", "mehay:1909")]
+    officers = [{"year": 1909, "order": 1, "name": "M. E. Hay", "title": "Lt. Governor"}]
+    [row] = person_rows(crosswalk, sponsors=[], roster=[], pdc=[], officers=officers)
+    assert (row["name_full"], row["name_source"]) == ("M. E. Hay", "roster")
+
+
+def test_a_member_row_still_names_a_president_who_sat() -> None:
+    """The officers table is a fallback: a legislator keeps the name their member rows give,
+    so no published person changes."""
+    crosswalk = [_roster_key("01S", "johnjamessmith:1899")]
+    roster = [{"year": 1899, "name": "John James Smith", "district": 24, "chamber": "senate"}]
+    officers = [{"year": 1903, "order": 1, "name": "Dr. John James Smith", "title": "President"}]
+    [row] = person_rows(crosswalk, sponsors=[], roster=roster, pdc=[], officers=officers)
+    assert row["name_full"] == "John James Smith"

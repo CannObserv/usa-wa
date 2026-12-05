@@ -436,7 +436,8 @@ class AssignmentSummary(ApiModel):
             "never `is_active` — ask who is elected on a day with `as_of`; or a committee "
             "officer's `committee-chair` | `committee-vice-chair` | `committee-ranking-member` "
             "| `committee-assistant-ranking-member` (#650): a title seen signed on a committee "
-            "report, one span per biennium."
+            "report, one span per biennium; or `president` (#479): the President of the "
+            "Senate, one span per session of the members PDF's table."
         )
     )
     span_discriminator: str = Field(
@@ -473,7 +474,8 @@ class AssignmentSummary(ApiModel):
     membership_type: Literal["principal", "substitute", "ex_officio", "acting"] | None = Field(
         default=None,
         description="How the tenure holds its role; only a `principal` counts toward a "
-        "seat's capacity.",
+        "seat's capacity. `ex_officio`: by virtue of another office (#479: the Lt. Governor "
+        "as President of the Senate and as Senate Rules' chair).",
     )
 
     @computed_field

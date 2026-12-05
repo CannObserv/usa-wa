@@ -251,7 +251,11 @@ PERSON_FIELDS: dict[str, FieldDoc] = {
         "The name as the winning source prints it — roster > WSL > PDC, newest "
         "attestation first. A married-name form is kept exactly as printed."
     ),
-    "name_source": FieldDoc("Which source supplied name_full: roster, wsl or pdc."),
+    "name_source": FieldDoc(
+        "Which source supplied name_full: roster, wsl or pdc. roster includes the members "
+        "PDF's officers table (#479), which alone names a President of the Senate who never "
+        "sat."
+    ),
     "name_own": FieldDoc(
         "Her own name, where the roster prints a married-name form: extracted where her "
         "given name is printed in it, the honorific dropped where it is her own name with "
@@ -280,7 +284,10 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "seen signed on a committee report (2003-04 on), adopted in a day-one Journal (2025 "
         "on) or listed in a telephone directory edition, one span per biennium, within the "
         "holder's membership of that committee (before 1999-00, which archives none, the "
-        "holder's service)."
+        "holder's service); or (#479) president: the President of the Senate, one span per "
+        "session of the members PDF's table, 1889 on, discriminated by the Senate org. The "
+        "President also holds committee-chair on Senate Rules ex officio (membership_type), "
+        "in each biennium from 1991-92 a directory or day-one Journal lists it."
     ),
     "span_discriminator": FieldDoc("What the span is scoped to: an LD, a position, a committee."),
     "span_start_biennium": FieldDoc(
@@ -333,8 +340,9 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
     "membership_type": FieldDoc(
         "How the tenure holds its role. principal: in its own right — the only kind that "
         "counts toward role_periods.max_holders; substitute: serving while the principal is "
-        "on leave; acting: holding the title for now (#650: an Acting Chair); ex_officio is "
-        "declared and not yet populated.",
+        "on leave; acting: holding the title for now (#650: an Acting Chair; #479: an acting "
+        "President of the Senate); ex_officio: by virtue of another office (#479: the Lt. "
+        "Governor as President of the Senate, and as the chair of Senate Rules).",
         enum=("principal", "substitute", "ex_officio", "acting"),
     ),
 }
@@ -352,7 +360,8 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
         "state_representative; or (#600) state_senator_elect / state_representative_elect, a "
         "seat-elect: role a member-elect holds before the term opens; or (#650) "
         "committee_chair, committee_vice_chair, committee_ranking_member or "
-        "committee_assistant_ranking_member, a committee officer role on the committee org."
+        "committee_assistant_ranking_member, a committee officer role on the committee org; "
+        "or (#479) president_of_the_senate, president-role:usa_wa_senate on the Senate org."
     ),
     "name": FieldDoc(
         "A display name for the slot; a qualified committee officer role is named by the "
@@ -385,7 +394,9 @@ ROLE_PERIOD_FIELDS: dict[str, FieldDoc] = {
     "max_holders": FieldDoc(
         "The most principals the role seats at once; null for no limit (party, committee; "
         "and a committee officer role, #650, whose observed spans overlap across a "
-        "mid-session change). One for a seat-elect role (#600)."
+        "mid-session change; and the President of the Senate, #479, whose 1909 and 1919 "
+        "holders follow each other inside a month the table dates). One for a seat-elect "
+        "role (#600)."
     ),
     "max_holders_basis": FieldDoc(
         "Where max_holders came from. kind: the seat kind's rule (one per Senate seat, House "
@@ -808,6 +819,13 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "#384/#501: `name_own` appended — her own name where the roster prints a "
                 "married-name form, null elsewhere. Additive, so a minor",
             ),
+            ContractRelease(
+                "2.2.0",
+                ("entity_id", "name_full", "name_source", "name_own"),
+                "#479: the nine Presidents of the Senate who never sat in the Legislature "
+                "(1889-1987), named from the members PDF's officers table (name_source "
+                "roster). No field moved, so contract_hash holds",
+            ),
         ),
         min_rows=2950,
         fields=PERSON_FIELDS,
@@ -1077,6 +1095,36 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "holder's service) starts or ends inside it, nothing sighted. A listing moves "
                 "no row it confirms. No field moved, so contract_hash holds",
             ),
+            ContractRelease(
+                "1.14.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#479: span_kind president, the President of the Senate, one row per session "
+                "the members PDF's table prints (1889 on) on president-role:usa_wa_senate, "
+                "observed at the term's edges (four dated from the table's annotations); "
+                "membership_type ex_officio for a Lt. Governor, principal or acting for the "
+                "Senate's own. And the President's chair of Senate Rules (committee-chair on "
+                "209), ex_officio, in each biennium from 1991-92 a directory or day-one "
+                "Journal lists it. The first ex_officio rows. No field moved, so "
+                "contract_hash holds",
+            ),
         ),
         min_rows=7950,
         fields=ASSIGNMENT_FIELDS,
@@ -1121,6 +1169,14 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "#678: an officer role's period opens on its earliest tenure, now as early as "
                 "1991-92 where a directory lists one: an existing role's period can open "
                 "earlier, re-keying it, and a role only a directory names gains one. No field "
+                "moved",
+            ),
+            ContractRelease(
+                "1.5.0",
+                ("role_key", "valid_from", "valid_to", "max_holders", "max_holders_basis"),
+                "#479: president-role:usa_wa_senate holds no stated limit (max_holders null, "
+                "basis kind) from 1889: its 1909 and 1919 holders follow each other inside a "
+                "dated month. committee-chair-role:209 gains a period from 1991-92. No field "
                 "moved",
             ),
         ),
@@ -1184,6 +1240,24 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "types committee_chair / committee_vice_chair / committee_ranking_member / "
                 "committee_assistant_ranking_member; qualifier carries the title's qualifier "
                 "as WSL prints it. No field moved, so contract_hash holds",
+            ),
+            ContractRelease(
+                "1.6.0",
+                (
+                    "entity_id",
+                    "role_key",
+                    "role_type",
+                    "name",
+                    "span_kind",
+                    "span_discriminator",
+                    "org_source_id",
+                    "org_entity_id",
+                    "district",
+                    "qualifier",
+                ),
+                "#479: president-role:usa_wa_senate, role type president_of_the_senate, on "
+                "the Senate org; and committee-chair-role:209, Senate Rules' chair, which the "
+                "President holds ex officio. No field moved, so contract_hash holds",
             ),
         ),
         min_rows=295,

@@ -46,7 +46,7 @@ would change the meaning of:
   `committee`, Joint/`Other` bodies as `other`.
 - `roles.role_type` — `state_senator | state_representative | party_member | committee_member`,
   plus `state_senator_elect | state_representative_elect` (#600, the `seat-elect:` roles),
-  gated; so are `assignments.span_kind` and `org_lineage.slug`.
+  the four committee officer types (#650) and `president_of_the_senate` (#479), gated; so are `assignments.span_kind` and `org_lineage.slug`.
 - `assignments.start_basis` / `end_basis` — `dated | derived | observed | open` (§2);
   `assignments.membership_type` — `principal | substitute | ex_officio | acting`;
   `role_periods.max_holders_basis` — `kind | roster`. All gated, and published as the
@@ -145,7 +145,8 @@ a cross-layer test in `usa-wa-facts-seats/tests/test_span_kinds_guard.py`.
 | `KIND_HOUSE` | `chamber-house` | `ld-{n}-position-{p}` | the House family (`conformed.house`, WSL × SOS) |
 | `KIND_COMMITTEE` | `committee` | the committee's stable WSL `Id` | the WSL committee-membership family |
 | `KIND_SENATE_ELECT` / `KIND_HOUSE_ELECT` | `chamber-senate-elect` / `chamber-house-elect` | the seat's own | the member-elects (`conformed.elect`, #600), in the WSL family |
-| `OFFICER_KINDS` | `committee-chair` / `committee-vice-chair` / `committee-ranking-member` / `committee-assistant-ranking-member` | the committee's WSL `Id`, then `-<qualifier slug>` for a qualified title (`4024-operating`) | the committee officers (`conformed.officers`, #650), in the WSL family |
+| `OFFICER_KINDS` | `committee-chair` / `committee-vice-chair` / `committee-ranking-member` / `committee-assistant-ranking-member` | the committee's WSL `Id`, then `-<qualifier slug>` for a qualified title (`4024-operating`) | the committee officers (`conformed.officers`, #650), in the WSL family; the President's ex-officio Rules chair (`conformed.presidents`, #479), in the holder's family |
+| `KIND_PRESIDENT` | `president` | the chamber org's source id (`usa_wa_senate`) | the Presidents of the Senate (`conformed.presidents`, #479), in the holder's family |
 
 **Member-elects (#600)** are elected and not yet seated: from the seating general's election day
 (`dated`, with `valid_from_latest` = the first evidence, WSL's first archived listing or SOS
@@ -169,6 +170,14 @@ sightings, never a second, and the only evidence of an officer who signs nothing
 telephone directory edition lists the holders in its biennium, never a day (#678): it confirms a
 sighted or adopted span and moves nothing, or, where it is the only witness, builds the term's
 span, clamped to the membership (before 1999-00, the holder's service).
+
+**The President of the Senate (#479)**: one span per session of the members PDF's officers
+table (1889 on), on `president-role:usa_wa_senate`, never merged: one row, one citation. In no
+kind set (1909 and 1919 hand over inside a dated month). The title gives `membership_type`: a
+Lt. Governor `ex_officio`, the Senate's elected President `principal`, a Pro Tem `acting`.
+Holders are curated, never guessed; nine never sat and are registered under their roster
+fold. The President also chairs Senate Rules (#644: by 1909 at the latest): `committee-chair`,
+`ex_officio`, on the President's edges, wherever a source lists the chair (1991-92 on).
 
 `SEAT_KINDS = (chamber-senate, chamber-house, committee)` — the seat-scoped subset. `party` is an
 affiliation, not a seat. A seat-scoped operator event MUST name a `SEAT_KINDS` value; a typo would

@@ -108,6 +108,10 @@ from usa_wa_pipeline.conformed.movers import (
     date_mover_committees,
 )
 from usa_wa_pipeline.conformed.officers import OfficerReport, build_officer_spans
+from usa_wa_pipeline.conformed.presidents import (
+    build_ex_officio_chair_spans,
+    build_president_spans,
+)
 from usa_wa_pipeline.conformed.roles import role_for_span
 from usa_wa_pipeline.conformed.span_key import span_key
 from usa_wa_pipeline.conformed.windows import apply_windows, edge_windows
@@ -192,6 +196,9 @@ class SpanInputs:
     #: #678's listed officers (``stg_directory_committee_officers``): what each telephone
     #: directory edition prints, names only, joined inside the build as the Journals are.
     directory_officers: list[dict[str, Any]] = field(default_factory=list)
+    #: #479's Presidents of the Senate (``stg_roster_officers``): the members PDF's table, one
+    #: row per holder per session. Empty builds no President and no ex-officio chair.
+    roster_officers: list[dict[str, Any]] = field(default_factory=list)
 
 
 def seatings_from_sponsors(rows: list[dict[str, Any]]) -> list[Seating]:
@@ -781,6 +788,12 @@ def build_families(
     Journals' adoptions (``conformed.adopted``, #675) are joined to ids here and folded into
     the same build, so an adoption and the sightings of one tenure are one span.
 
+    The Presidents of the Senate (``conformed.presidents``, #479) join last, each in the
+    family their person is keyed in, with the Senate Rules chair they hold ex officio in each
+    biennium a directory or a day-one Journal prints it. Their sessions are the members PDF's,
+    so a session after the current biennium builds nothing; their edges are the term's, or
+    curated where the table dates one, so no window, membership or clip moves them.
+
     ``as_of`` (:func:`as_of_date`, usa-wa#617) reaches both families, each of which drops
     the events not yet due on it; those are logged here, once. The member-elects read every
     event, and a ``never_seated`` is never deferred.
@@ -870,6 +883,22 @@ def build_families(
         report=officer_report,
     )
     families[SOURCE] = [*families[SOURCE], *elect, *officers]
+    # #479: the Presidents, each in the family their person is keyed in, and the Rules chair
+    # they hold ex officio where a listing prints it (the rows `list_officers` refuses).
+    presidents = build_president_spans(
+        inputs.roster_officers,
+        current_biennium=current_biennium,
+        report=officer_report.presidents,
+    )
+    chairs = build_ex_officio_chair_spans(
+        inputs.directory_officers,
+        inputs.journal_officers,
+        presidents=presidents,
+        committees=inputs.committees,
+        report=officer_report.presidents,
+    )
+    for source in (SOURCE, ROSTER_SOURCE):
+        families[source] = [*families[source], *presidents[source], *chairs[source]]
     return families
 
 

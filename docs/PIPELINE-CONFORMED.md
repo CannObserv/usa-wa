@@ -209,6 +209,23 @@ coverage probe rebuild the same spans. A qualified role only a Journal names tak
 Journal's printing; CAS names any role both print. **A new biennium's Journals plug in with
 no code change**; a renamed committee or member is refused by name until curated.
 
+**The President of the Senate is the members PDF's table, curated** (#479,
+`conformed/presidents.py`). `stg_roster_officers` stages the *Presidents of the Senate* table of
+the same newest revision `stg_roster_members` reads (`roster_pdf.officers`, a geometry parser
+bounded by the two tables' headings; a line it cannot place fails the staging). Each printed
+holder joins a person through `PRESIDENT_HOLDERS` — exact, each with the PDF index's evidence,
+and **an uncurated holder fails the build**; nine never sat and are registered by
+`adjudicate register` under the key their name folds to, and `persons` names them from the
+table. One `president` span per row, on the term's edges, open in the current biennium; four
+edges the annotations date are curated in `PRESIDENT_EDGES`, each failing the build if the
+clause it reads is reprinted. The title gives `membership_type`. A new biennium has no
+President, and so no chair, until an edition prints its session (2027-28: Heck, from 2027-01-11). The President's Rules chair
+joins the refusals: every directory edition or day-one Journal row `presiding_chair` refuses
+names a committee and a biennium, and each of that biennium's President spans is copied onto
+`committee-chair` on the committee, `ex_officio`. Both join `build_families` last, in the
+holder's family; `registry_coverage` reports their counts under
+`committee_officers.presidents`.
+
 **Roles and seats are structural, not registered** (`conformed/roles.py`). A
 Role is a named slot in an Organization; an Assignment binds one in time
 (ONTOLOGY.md § 2). The span already carries the slot's identity as
@@ -370,7 +387,9 @@ by the wires that date its published interval: the first sighting's always, the 
 once the span has closed, so an open span's citations hold still through a session instead of
 re-minting this dataset each night a report is signed, plus the Journal that adopted them where
 it dated the published start (#675: `start_basis` `dated` on the adoption's own day; an adoption
-that dated nothing is never cited), and every directory edition that lists the tenure (#678); a
+that dated nothing is never cited), and every directory edition that lists the tenure (#678);
+a President of the Senate (#479), person and span, by the officers-table row of the session, and
+the President's ex-officio Rules chair by every edition and Journal that prints it; a
 role by the union of its assignments' citations, since `role_for_span` is a pure
 function of the seat and there is no staging row to cite.
 

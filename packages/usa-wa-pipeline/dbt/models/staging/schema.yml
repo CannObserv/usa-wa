@@ -136,6 +136,18 @@ models:
       - name: order
         quote: true
         data_tests: [not_null]
+  - name: stg_roster_officers
+    description: The newest roster-PDF revision's Presidents of the Senate, one row per holder per session (#479).
+    columns:
+      - name: year
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+      - name: order
+        quote: true
+        data_tests: [not_null]
+      - name: resource_id
+        data_tests: [not_null]
   - name: stg_pdc_winners
     description: One row per (chamber, election_year, filer) from the archived SODA winner cohorts (#307).
     columns:
