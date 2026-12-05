@@ -186,7 +186,9 @@ async def _probe_job(ctx: JobContext) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run the write-free extent probe. Always exit ``0`` — the finding is the output.
+    """Run the write-free extent probe. Exit ``0`` whatever it finds — the finding is the
+    output. A WSL that does not answer (a transport error, or a call past the #669 timeout)
+    has no finding: exit ``1``.
 
     ``needs_db=False``, so no DSN is resolved and no ledger row is written. ``--json``
     is the harness's: it emits the run envelope with the probe summary under

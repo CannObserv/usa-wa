@@ -344,8 +344,9 @@ async def _probe_job(ctx: JobContext) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run the write-free probe. Always exit ``0`` — the finding is the output, and a
-    stability *divergence* is a result to read, not a job failure.
+    """Run the write-free probe. Exit ``0`` whatever it finds — the finding is the output,
+    and a stability *divergence* is a result to read, not a job failure. A WSL that does not
+    answer (a transport error, or a call past the #669 timeout) has no finding: exit ``1``.
 
     ``needs_db=False``, so the harness resolves no DSN and writes no ledger row: there
     is no database to write it to, and forcing one would emit two "ledger unavailable"
