@@ -220,7 +220,7 @@ table. One `president` span per row, on the term's edges, open in the current bi
 edges the annotations date are curated in `PRESIDENT_EDGES`, each failing the build if the
 clause it reads is reprinted. The title gives `membership_type`. The President's Rules chair
 joins the refusals: every directory edition or day-one Journal row `presiding_chair` refuses
-names a committee and a biennium, and that biennium's single President span is copied onto
+names a committee and a biennium, and each of that biennium's President spans is copied onto
 `committee-chair` on the committee, `ex_officio`. Both join `build_families` last, in the
 holder's family; `registry_coverage` reports their counts under
 `committee_officers.presidents`.

@@ -277,8 +277,8 @@ def test_the_president_chairs_rules_ex_officio_where_a_listing_prints_it():
 
 
 def test_no_listing_no_chair_and_no_president_no_chair():
-    """2027-28 has no listing yet: no chair. A listed biennium with no President span (a
-    holder the table hasn't reached) builds none either, and is counted."""
+    """2025-26 has a President and no listing: no chair. 2023-24 has a listing and no
+    President span (a session the table hasn't reached): no chair either, and counted."""
     presidents = build_president_spans([officer(2025, "Denny Heck")], current_biennium="2025-26")
     report = PresidentReport()
     chairs = build_ex_officio_chair_spans(
@@ -329,3 +329,28 @@ def test_a_curated_edge_whose_row_is_gone_fails_the_build():
         build_president_spans(
             [officer(1909, "M. E. Hay", annotation=HAY)], current_biennium="2025-26"
         )
+
+
+def test_a_biennium_with_two_presidents_gives_each_the_chair_on_his_own_edges():
+    """CR 2: the chair follows the office through a mid-biennium succession."""
+    presidents = build_president_spans(
+        [
+            officer(1909, "M. E. Hay", annotation=HAY),
+            officer(1909, "A.S. Ruth", title=None, order=2, annotation=RUTH),
+        ],
+        current_biennium="2025-26",
+    )
+    report = PresidentReport()
+    chairs = build_ex_officio_chair_spans(
+        [listing("1909-10", "1909-journal")],
+        [],
+        presidents=presidents,
+        committees=[committee("1909-10")],
+        report=report,
+    )
+    assert sorted((s.member_id, s.valid_from, s.valid_to) for s in chairs[ROSTER]) == [
+        ("asruth:1901", date(1909, 3, 1), date(1910, 12, 31)),
+        ("mehay:1909", date(1909, 1, 1), date(1909, 3, 31)),
+    ]
+    assert report.counters()["chairs"] == 2
+    assert "chair_no_president" not in report.counters()

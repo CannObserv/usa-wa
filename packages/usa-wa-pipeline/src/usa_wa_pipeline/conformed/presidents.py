@@ -23,10 +23,11 @@ own President (Smith, 1903) ``principal``; the Pro Tem it prints as President (P
 rules", and the directories print the President as its chair in every biennium from 1991-92
 (#644). Those rows are refused as members (``printed_names.presiding_chair``) and are the
 evidence here: for each biennium a directory edition or a day-one Journal prints the chair of
-a presiding-officer committee, the biennium's President holds ``committee-chair`` on that
-committee, ``ex_officio``, on the President's own edges. A biennium no source lists (2027-28,
-until one does) builds no chair, and one with no single President span builds none and is
-counted. Before 1991-92 there is no committee org to hold it (#681's).
+a presiding-officer committee, each of the biennium's Presidents holds ``committee-chair`` on
+that committee, ``ex_officio``, on that President span's own edges (a mid-biennium succession
+hands the chair on with the office). A biennium no source lists builds no chair, and one no
+President span covers builds none and is counted. Before 1991-92 there is no committee org
+to hold it (#681's).
 """
 
 from __future__ import annotations
@@ -177,7 +178,7 @@ _TITLE_TYPES = {
 @dataclass
 class PresidentReport:
     """What the builds did: table rows read, spans built, rows after the current biennium,
-    and listed Rules-chair bienniums with no single President span."""
+    chairs built, and listed Rules-chair bienniums with no President span."""
 
     counts: Counter = field(default_factory=Counter)
 
@@ -343,7 +344,9 @@ def build_ex_officio_chair_spans(
     report: PresidentReport | None = None,
 ) -> dict[str, list[TenureSpan]]:
     """The President's ex-officio chair of each presiding-officer committee, per listed
-    biennium, on the President span's own edges, keyed by the President's family."""
+    biennium, on each President span's own edges (a mid-biennium succession hands the chair
+    on with the office, CR 2), keyed by the President's family. A listed biennium no President
+    span covers builds none and is counted ``chair_no_president``."""
     report = report if report is not None else PresidentReport()
     by_biennium: dict[str, list[tuple[str, TenureSpan]]] = {}
     for source, spans in presidents.items():
@@ -353,19 +356,19 @@ def build_ex_officio_chair_spans(
     wires = presiding_wires(directory_rows, journal_rows, committees=committees)
     for committee, biennium in sorted(wires):
         holders = by_biennium.get(biennium, [])
-        if len(holders) != 1:
+        if not holders:
             report.counts["chair_no_president"] += 1
             continue
-        source, president = holders[0]
-        families[source].append(
-            replace(
-                president,
-                kind=KIND_COMMITTEE_CHAIR,
-                discriminator=committee_officer_span_discriminator(committee, None),
-                membership_type=MEMBERSHIP_EX_OFFICIO,
+        for source, president in holders:
+            families[source].append(
+                replace(
+                    president,
+                    kind=KIND_COMMITTEE_CHAIR,
+                    discriminator=committee_officer_span_discriminator(committee, None),
+                    membership_type=MEMBERSHIP_EX_OFFICIO,
+                )
             )
-        )
-        report.counts["chairs"] += 1
+            report.counts["chairs"] += 1
     return families
 
 
