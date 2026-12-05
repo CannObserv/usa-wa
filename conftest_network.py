@@ -142,13 +142,14 @@ def _network_guard() -> Iterator[None]:
 
 
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
-    """Fail the run for a lookup no test owned: import time, or a late session teardown."""
+    """Fail the run for a lookup no test reported: import time, or a fixture torn down after
+    its test's own check (module or session scope)."""
     if _GUARD is None or not _GUARD.attempts:
         return
     hosts = sorted({host for _test, host in _GUARD.attempts})
     reporter = session.config.pluginmanager.get_plugin("terminalreporter")
     message = (
-        f"network guard (#684): outside name lookup(s) outside any test: {', '.join(hosts)} "
+        f"network guard (#684): outside name lookup(s) no test reported: {', '.join(hosts)} "
         f"({CASSETTE_DOC})"
     )
     if reporter is not None:
