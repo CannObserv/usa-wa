@@ -166,3 +166,78 @@ def test_only_the_section_is_read() -> None:
         (1889, "Charles Laughton", "Lt. Governor", "Conconully, Okanogan County", 2)
     ]
     assert report.unparsed == ()
+
+
+HEADING = (80, [(264, "Presidents"), (311, "of"), (322, "the"), (337, "Senate")])
+END = (700, [(90, "Presidents"), (140, "Pro"), (160, "Tempore")])
+#: The running banner, centred across the midline (306), as the source sets it.
+BANNER = (57, [(250, "OFFICERS"), (300, "OF"), (313, "THE"), (332, "SENATE")])
+
+
+def test_a_successor_carried_to_the_next_page_is_still_the_sessions_second_row() -> None:
+    """CR 1: lines at the top of a column before its first year continue the last holder —
+    only the banner, centred across the midline, is cut."""
+    first = _page(
+        1,
+        [
+            HEADING,
+            (
+                94,
+                [
+                    (90, "1909"),
+                    (122, "M."),
+                    (136, "E."),
+                    (150, "Hay,"),
+                    (175, "Lt."),
+                    (192, "Governor"),
+                ],
+            ),
+            (105, [(122, "Spokane,"), (165, "Spokane"), (205, "County")]),
+        ],
+    )
+    second = _page(
+        2,
+        [
+            BANNER,
+            (79, [(122, "A.S."), (146, "Ruth")]),
+            (90, [(122, "Olympia,"), (165, "Thurston"), (210, "County")]),
+            (112, [(90, "1911"), (122, "W."), (136, "H."), (150, "Paulhamus")]),
+            END,
+        ],
+    )
+    report = parse_president_pages([first, second])
+    assert [(r.year, r.order, r.name, r.residence) for r in report.records] == [
+        (1909, 1, "M. E. Hay", "Spokane, Spokane County"),
+        (1909, 2, "A.S. Ruth", "Olympia, Thurston County"),
+        (1911, 1, "W. H. Paulhamus", None),
+    ]
+    assert report.unparsed == ()
+
+
+def test_a_line_before_any_session_is_reported_not_dropped() -> None:
+    page = _page(
+        1,
+        [
+            HEADING,
+            (94, [(122, "Stray"), (150, "Line")]),
+            (105, [(90, "1889"), (122, "Charles"), (166, "Laughton")]),
+            END,
+        ],
+    )
+    report = parse_president_pages([page])
+    assert [r.name for r in report.records] == ["Charles Laughton"]
+    assert report.unparsed == ("Stray Line",)
+
+
+def test_a_line_across_the_midline_below_the_columns_is_reported() -> None:
+    page = _page(
+        1,
+        [
+            HEADING,
+            (105, [(90, "1889"), (122, "Charles"), (166, "Laughton")]),
+            (300, [(280, "SOMETHING"), (330, "CENTRED")]),
+            END,
+        ],
+    )
+    report = parse_president_pages([page])
+    assert report.unparsed == ("SOMETHING CENTRED",)

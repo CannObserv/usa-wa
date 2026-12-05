@@ -320,3 +320,12 @@ def test_the_presiding_wires_are_every_edition_and_journal_that_prints_the_chair
             ("usa_wa_legislature_journal", "legjournal:sj_25_001:abc"),
         }
     }
+
+
+def test_a_curated_edge_whose_row_is_gone_fails_the_build():
+    """CR 1: a curated holder the table no longer prints (a parse that lost a line) stops the
+    build, rather than publishing the session with one President fewer."""
+    with pytest.raises(ValueError, match="A.S. Ruth"):
+        build_president_spans(
+            [officer(1909, "M. E. Hay", annotation=HAY)], current_biennium="2025-26"
+        )

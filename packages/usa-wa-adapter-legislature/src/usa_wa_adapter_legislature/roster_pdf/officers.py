@@ -20,8 +20,11 @@ name line in the same session is a second holder (1909, 1919), printed without a
 **Bounded by the two tables' headings, never a page range.** The section opens at the
 *Presidents of the Senate* heading and ends at the *Presidents Pro Tempore* one. A missing
 end is refused whole: the section's extent would be unknown, and reading on would turn the
-Pro Tem table (and anything after it) into Presidents. On each page, the running banner
-above the first session and the folio (``- 149 -``) with the footer beside it are not rows.
+Pro Tem table (and anything after it) into Presidents. On each page, the running banner and
+the folio (``- 149 -``) with the footer beside it are not rows. The banner is cut by its
+shape, never its words: a line set across the midline, above the page's column text. Every
+other line is read, so a successor, residence or annotation carried to the top of the next
+column or page still belongs to the last holder (CR 1).
 
 Report-don't-drop, as :mod:`.normalize`: what this cannot place is named in ``unparsed``.
 The holder's identity, the meaning of the title, and the annotation's dates are the
@@ -45,6 +48,11 @@ _SECTION = re.compile(r"\bpresidents\s+of\s+the\s+senate\b", re.IGNORECASE)
 _END = re.compile(r"\bpresidents\s+pro\s+tempore\b", re.IGNORECASE)
 _FOLIO = re.compile(r"(?:^|\s)-\s*\d+\s*-(?:\s|$)")
 _YEAR = re.compile(r"^(18|19|20)\d\d$")
+
+#: A gap across the midline narrower than this makes one run of the two halves: a line set
+#: across the page (the running banner), not two columns. Measured on 2025-06-05: the column
+#: gutter is never under 89 pt; the banner's word space is 2.4 pt.
+_GUTTER = 12.0
 
 NO_SECTION = "no Presidents of the Senate heading"
 NO_END = "no Presidents Pro Tempore heading after the section"
@@ -170,16 +178,32 @@ def _section(pages: Sequence[PageWords]) -> tuple[list[tuple[PageWords, list[Wor
     return [], NO_END
 
 
-def _columns(page: PageWords, words: list[Word]) -> list[list[tuple[float, list[Word]]]]:
-    """The body's lines, left column then right, the banner above the first session cut."""
+def _across(line: Sequence[Word], middle: float) -> bool:
+    """Whether the line is set across the midline as one run, not as two columns."""
+    if any(w.x0 < middle < w.x1 for w in line):
+        return True
+    return any(a.x0 < middle <= b.x0 and b.x0 - a.x1 < _GUTTER for a, b in zip(line, line[1:]))
+
+
+def _columns(
+    page: PageWords, words: list[Word]
+) -> tuple[list[list[tuple[float, list[Word]]]], list[str]]:
+    """``(columns, stray)``: the body's lines, left column then right, and the text of each
+    line set across the midline below the page's column text. One above it is the banner."""
     middle = page.width / 2
-    columns = [[w for w in words if w.x0 < middle], [w for w in words if w.x0 >= middle]]
-    out = []
-    for column in columns:
-        lines = _lines(column)
-        first = next((i for i, (_, line) in enumerate(lines) if _YEAR.match(line[0].text)), None)
-        out.append([] if first is None else lines[first:])
-    return out
+    column_words: list[Word] = []
+    stray: list[str] = []
+    seen_columns = False
+    for _, line in _lines(words):
+        if _across(line, middle):
+            if seen_columns:
+                stray.append(_text(line))
+            continue
+        seen_columns = True
+        column_words.extend(line)
+    left = [w for w in column_words if w.x0 < middle]
+    right = [w for w in column_words if w.x0 >= middle]
+    return [_lines(left), _lines(right)], stray
 
 
 def parse_president_pages(pages: Sequence[PageWords]) -> OfficersReport:
@@ -190,7 +214,9 @@ def parse_president_pages(pages: Sequence[PageWords]) -> OfficersReport:
     holders: list[_Holder] = []
     unparsed: list[str] = []
     for page, words in section:
-        for column in _columns(page, words):
+        columns, stray = _columns(page, words)
+        unparsed.extend(stray)
+        for column in columns:
             for _, line in column:
                 text = _text(line)
                 current = holders[-1] if holders else None

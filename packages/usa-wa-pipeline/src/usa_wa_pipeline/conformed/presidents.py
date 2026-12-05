@@ -260,6 +260,20 @@ def _span(row: Mapping[str, Any], *, current_biennium: str, clauses: dict[int, s
     )
 
 
+def _check_curated_rows_present(rows: Sequence[Mapping[str, Any]]) -> None:
+    """Every curated edge of a session the table prints names a row it prints (CR 1): a
+    holder lost from a session (a parse that dropped a line) fails the build, rather than
+    publishing the session with one President fewer."""
+    printed = {(int(row["year"]), str(row["name"])) for row in rows}
+    years = {year for year, _ in printed}
+    missing = sorted(key for key in PRESIDENT_EDGES if key[0] in years and key not in printed)
+    if missing:
+        raise ValueError(
+            f"PRESIDENT_EDGES names {missing}, which the table no longer prints: a lost row, "
+            "or a holder to re-adjudicate in usa_wa_pipeline/conformed/presidents.py"
+        )
+
+
 def build_president_spans(
     rows: Iterable[Mapping[str, Any]],
     *,
@@ -270,6 +284,7 @@ def build_president_spans(
     report = report if report is not None else PresidentReport()
     rows = list(rows)
     clauses = _session_clauses(rows)
+    _check_curated_rows_present(rows)
     families: dict[str, list[TenureSpan]] = {WSL_SOURCE_SLUG: [], ROSTER_SOURCE_SLUG: []}
     for row in rows:
         report.counts["rows"] += 1
