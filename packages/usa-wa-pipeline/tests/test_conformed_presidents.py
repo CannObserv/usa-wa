@@ -18,6 +18,7 @@ from clearinghouse_domain_legislative.membership_types import (
     MEMBERSHIP_PRINCIPAL,
 )
 from usa_wa_common.legislative_calendar import WA_TERMS
+from usa_wa_pipeline.conformed import printed_names
 from usa_wa_pipeline.conformed.presidents import (
     PRESIDENT_EDGES,
     PRESIDENT_HOLDERS,
@@ -368,3 +369,20 @@ def test_a_row_with_no_wire_is_refused_not_skipped():
         )
     with pytest.raises(ValueError, match="source/resource_id"):
         president_wires([{**officer(2025, "Denny Heck"), "source": None}])
+
+
+def test_only_a_senate_presiding_chair_is_the_president_s(monkeypatch):
+    """CR 11: were the House's presiding chair ever curated (the Speaker's), its rows would
+    not hand the President of the Senate a House committee."""
+    monkeypatch.setattr(
+        printed_names,
+        "PRESIDING_OFFICER_CHAIRS",
+        printed_names.PRESIDING_OFFICER_CHAIRS | {("House", "rules")},
+    )
+    house = {**listing("2025-26", "2025-26-cad"), "chamber": "House"}
+    wires = presiding_wires(
+        [house],
+        [],
+        committees=[{**committee("2025-26", "300"), "agency": "House"}],
+    )
+    assert wires == {}

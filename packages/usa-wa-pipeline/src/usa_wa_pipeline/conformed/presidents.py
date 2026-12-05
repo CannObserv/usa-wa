@@ -305,6 +305,10 @@ def build_president_spans(
     return families
 
 
+#: The chamber whose presiding officer this module's office is, as staging prints it.
+_SENATE = "Senate"
+
+
 def _wire(row: Mapping[str, Any], *, what: str) -> tuple[str, str]:
     """The row's raw coordinates, refused if it lost them (CR 9) — as ``citations._wire``
     (#313): skipping it would surface only later, as an uncited span."""
@@ -324,7 +328,9 @@ def _presiding_rows(
 ) -> Iterable[tuple[str, str, tuple[str, str]]]:
     """``(committee id, biennium, wire)`` for each row printing a presiding officer's chair."""
     for row in rows:
-        if not printed_names.presiding_chair(dict(row)):
+        # The President of the Senate's only: a House presiding chair (the Speaker's) is
+        # another office's (CR 11).
+        if not printed_names.presiding_chair(dict(row)) or _text(row.get("chamber")) != _SENATE:
             continue
         wire = _wire(row, what="presiding chair")
         committee, _ = printed_names.committee_for(dict(row), committees, curated=curated)
