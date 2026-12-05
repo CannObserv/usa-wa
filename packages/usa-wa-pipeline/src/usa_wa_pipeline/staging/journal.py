@@ -234,8 +234,9 @@ def _named(entry: AdoptedEntry) -> dict[str, Any]:
     }
 
 
-def _issues(store: RawStore, modified: Dater) -> dict[str, list[_Issue]]:
-    """Every archived issue, grouped by its Journal's stem, latest first."""
+def ranked_issues(store: RawStore, modified: Dater) -> dict[str, list[_Issue]]:
+    """Every archived issue, grouped by its Journal's stem, latest first (#695 ranks the
+    presiding President's issues by it too)."""
     by_journal: dict[str, list[_Issue]] = {}
     for resource_id, entry in sorted(store.latest().items()):
         if not resource_id.startswith(JOURNAL_RESOURCE_PREFIX):
@@ -283,7 +284,7 @@ def journal_officer_rows(
     """``legjournal:<stem>:<sha12>`` wires → one row per adopted officer, from each Journal's
     standing issue (#675). Journal-sorted, then in printed order."""
     rows: list[dict[str, Any]] = []
-    for stem, issues in sorted(_issues(store, modified).items()):
+    for stem, issues in sorted(ranked_issues(store, modified).items()):
         found = _standing(store, issues, read)
         if found is None:
             rows.append({**_unread_row(stem, issues), **_provenance(store, issues[0].resource_id)})
