@@ -298,12 +298,13 @@ def _check_curated_rows_present(rows: Sequence[Mapping[str, Any]]) -> None:
         )
 
 
-def _printed_holders(rows: Iterable[Mapping[str, Any]]) -> dict[str, set[str]]:
-    """Each biennium the table prints a session of → the holders it prints for it."""
-    printed: dict[str, set[str]] = {}
+def _printed_holders(rows: Iterable[Mapping[str, Any]]) -> dict[str, set[Holder | None]]:
+    """Each biennium the table prints a session of → the curated holders it prints for it
+    (``None`` for a name no one is curated for: the span build fails on it)."""
+    printed: dict[str, set[Holder | None]] = {}
     for row in rows:
         biennium = biennium_for_date(date(int(row["year"]), 1, 1))
-        printed.setdefault(biennium, set()).add(str(row["name"]))
+        printed.setdefault(biennium, set()).add(PRESIDENT_HOLDERS.get(str(row["name"])))
     return printed
 
 
@@ -325,11 +326,13 @@ def journal_presidents(
             continue
         biennium = str(row["biennium"])
         if biennium in printed:
-            if name not in printed[biennium]:
+            # the holder, not the printed form: one person printed two ways is no
+            # disagreement (CR 1); an uncurated Journal name fails on its curation
+            if _holder(name, int(biennium[:4])) not in printed[biennium]:
                 raise ValueError(
                     f"the {biennium} day-one Journal ({row.get('journal')}) names {name!r} "
-                    f"presiding, whom the members PDF's table does not print for that session "
-                    f"({sorted(printed[biennium])}): adjudicate the two sources"
+                    "presiding, whom the members PDF's table does not print for that session: "
+                    "adjudicate the two sources"
                 )
             gave_way += 1
             continue

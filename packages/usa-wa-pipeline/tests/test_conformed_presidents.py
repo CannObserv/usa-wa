@@ -540,3 +540,16 @@ def test_a_journal_span_cites_its_journal_and_gives_the_table_s_way():
     assert wires[(WSL, "31656", "2027-28")] == {(JOURNAL_SOURCE, "legjournal:sj_27_001:abc")}
     # the table's biennium cites the table alone (H1)
     assert wires[(WSL, "31656", "2025-26")] == {(ROSTER, "legroster:2025-06-05")}
+
+
+def test_the_guard_compares_holders_not_printed_forms(monkeypatch):
+    """CR 1: one person printed two ways by the two sources is no disagreement."""
+    monkeypatch.setitem(PRESIDENT_HOLDERS, "Dennis Heck", PRESIDENT_HOLDERS["Denny Heck"])
+    report = PresidentReport()
+    build_president_spans(
+        [officer(2025, "Denny Heck")],
+        presiding=[presided("2025-26", name="Dennis Heck")],
+        current_biennium="2025-26",
+        report=report,
+    )
+    assert report.counters()["journal_gave_way"] == 1
