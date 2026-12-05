@@ -148,8 +148,9 @@ WSL that accepts and never answers hung every caller. A timed-out call raises
   the fan-out and degrades (exit 4). In the window or a next/outgoing pass any error degrades.
 - **Probes fail, never "unavailable":** `probe_availability` exits 1, the unit's "WSL did not
   answer", and appends nothing. A timeout logged as a measurement would mail a false state
-  change. The on-demand probes and `raw_backfill` behave the same way (the backfill contains
-  each fetch through `record_fetch` and resumes from the store).
+  change. The on-demand probes fail the same way (exit 1). `raw_backfill` does not: it
+  contains each timeout through `record_fetch`, ends incomplete (exit 4) and resumes from the
+  store.
 - **Per read, not a total deadline:** a server that trickles bytes slower than one read per
   timeout is not bounded, and neither is a stage that hangs call after call (no circuit
   breaker). Tests: `test_transport_timeout.py` and the stalled-host cases beside the harvest
