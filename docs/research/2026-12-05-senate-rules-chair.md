@@ -78,7 +78,7 @@ members PDF's holder for that session.
 The directory's session is its printed year; an edition printed in the second year of a
 biennium attests that biennium again. `President` = the office printed without a name.
 
-| Session(s) | Holder (members PDF) | Directory prints | Kind |
+| Session(s) | Holder (members PDF) | Printed | Kind |
 |---|---|---|---|
 | 1889 | Laughton | no Journal volume on the index | unattested |
 | **1890-91** | Laughton | Journal p. 57: `Rules and Joint Rules.—Vestal, Thompson (G. T.), Austin`; report signed `S. VESTAL, Chairman Committee on Rules and Joint Rules.` | **listing: a senator chairs** |
