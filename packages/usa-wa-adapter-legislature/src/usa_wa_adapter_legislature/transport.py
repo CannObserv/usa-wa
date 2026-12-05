@@ -256,6 +256,8 @@ class WSLClient:
     ) -> None:
         self.service = service
         self._wsdl_url = str(wsdl) if wsdl is not None else f"{base_url}/{service}.asmx?wsdl"
+        if timeout is not None and not timeout > 0:
+            raise ValueError(f"WSLClient timeout must be > 0 seconds, got {timeout!r}")
         bound = _env_operation_timeout() if timeout is None else timeout
         self._transport = _CapturingTransport(timeout=bound, operation_timeout=bound)
         self._client: Client | None = None

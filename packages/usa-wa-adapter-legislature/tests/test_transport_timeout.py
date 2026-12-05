@@ -69,6 +69,13 @@ def test_the_constructor_wins_over_the_environment(monkeypatch) -> None:
     assert (transport.operation_timeout, transport.load_timeout) == (3.0, 3.0)
 
 
+@pytest.mark.parametrize("bound", [0, -1.0])
+def test_a_constructor_bound_that_is_not_positive_is_refused(bound: float) -> None:
+    # Refused where it is set, not at the first request ``requests`` would reject it on.
+    with pytest.raises(ValueError, match="timeout"):
+        WSLClient("SponsorService", timeout=bound)
+
+
 def test_the_default_applies_when_the_variable_is_unset(monkeypatch) -> None:
     monkeypatch.delenv("USA_WA_WSL_OPERATION_TIMEOUT", raising=False)
     transport = WSLClient("SponsorService")._transport
