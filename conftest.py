@@ -22,7 +22,6 @@ keeps it from creeping back.
 
 import logging
 import os
-import socket
 import sys
 from collections.abc import Iterable
 from pathlib import Path
@@ -97,10 +96,12 @@ os.environ["DATABASE_URL_OWNER"] = BLOCKED_DATABASE_URL
 # any instance built before this point.
 get_settings.cache_clear()
 
-#: The database fixtures, and the unit tier's own coverage profile (#198). Plugins
-#: rather than more of this file so the tier boundary is legible: everything above this
-#: line is what ``-m 'not db'`` relies on.
-pytest_plugins = ("conftest_db", "conftest_coverage")
+#: The database fixtures, the unit tier's own coverage profile (#198), and the default-tier
+#: network guard (#684). Plugins rather than more of this file so the tier boundary is
+#: legible: everything above this line is what ``-m 'not db'`` relies on. The guard is a
+#: plugin, not a fixture here, so a deliberate cassette re-record can turn it off with
+#: ``-p no:conftest_network``.
+pytest_plugins = ("conftest_db", "conftest_coverage", "conftest_network")
 
 
 @pytest.hookimpl(tryfirst=True)
@@ -125,22 +126,6 @@ def pytest_collection_modifyitems(items: Iterable[Any]) -> None:
     for item in items:
         if DB_FIXTURES.intersection(getattr(item, "fixturenames", ())):
             item.add_marker(pytest.mark.db)
-
-
-@pytest.fixture
-def no_dns(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Refuse every name lookup for the test's duration (#569), so a request that should
-    never leave the process fails as a connect error instead of reaching a live host.
-
-    Lookups only, unlike the legislature package's ``no_network``, which also replaces
-    ``socket.socket``: an async test that runs first builds the session event loop under
-    that one, and the loop's own ``socketpair`` is refused. A request to an IP literal
-    resolves nothing and gets past this; every host the cassettes name is a hostname."""
-
-    def refuse(*_args: object, **_kwargs: object) -> None:
-        raise OSError("name lookup blocked by test (no_dns)")
-
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
 
 
 @pytest.fixture(scope="session")

@@ -2,11 +2,7 @@
 
 from __future__ import annotations
 
-import pytest
-
 from usa_wa_pipeline.conformed import printed_names
-
-pytestmark = pytest.mark.usefixtures("no_dns")
 
 _COMMITTEES = printed_names.committee_index(
     [

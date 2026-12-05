@@ -159,7 +159,9 @@ uv run pytest
 uv run pytest --no-cov packages/usa-wa-api/tests/test_health.py
 
 # Integration-marked only (excluded by default) — coverage floor waived (#216):
-# green exits 0, red exits non-zero, no flags needed
+# green exits 0, red exits non-zero, no flags needed. 10 tests: the test database plus
+# the production registry, published tree and pipeline store, read-only. No outside
+# lookup (measured 2026-12-05); the only tier the #684 network guard exempts
 uv run pytest -m integration
 ```
 
@@ -171,12 +173,19 @@ where a test opens its own engine (root `conftest*.py`).
 `record_mode='none'`. They are git-tracked, so every recording stays in `.git`
 for good, whatever the working tree holds.
 
+- **The default-tier network guard (#684):** every test outside `-m integration`
+  runs under root `conftest_network.py`. It refuses and records any name lookup
+  except loopback and the `TEST_DATABASE_URL` host, so even a swallowed one
+  fails its test at teardown, naming the host. A test that needs upstream bytes
+  replays a cassette. An `integration`-marked test is exempt.
+
 - **What earns a cassette:** one upstream operation that an adapter's
   *transport* calls, with one operation per file. Parser and builder edge cases
   use small fixtures under `tests/fixtures/` or inline wires.
 - **Replace, never append:** delete the file and record it again. A cassette is
-  one recording, not a log. Recipes: `PDC_RECORD=1` / `SOS_RECORD=1` (each
-  package's `conftest.py`) and the legislature README's one-shot script.
+  one recording, not a log. Recipes: `PDC_RECORD=1` / `SOS_RECORD=1` with
+  `-p no:conftest_network` (each package's `conftest.py`) and the legislature
+  README's one-shot script.
 - **When:** when the upstream changes shape. For WSL, also its #24 cadence:
   whenever `CommitteeService` is touched, plus each new biennium.
 - **Ceiling: 256 K per file.** The largest is 206 K
