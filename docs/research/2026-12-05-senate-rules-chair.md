@@ -32,8 +32,8 @@ the raw store and the nightly-built `data/pipeline.duckdb` (read-only, built 202
   appointments print `Rules and Joint Rules—M. E. Hay (chairman)`, and Hay signs the
   committee's reports as its chairman [measured]. The 1890-91 Journal's print
   `Rules and Joint Rules.—Vestal, Thompson (G. T.), Austin`, and Senator Vestal signs as
-  chairman [measured]: the President did not chair Rules then. The rule's first session lies
-  in **1893–1909**, and the sessions **1893–1907 and 1911–1927 are unread** (§ Before 1929).
+  chairman [measured]: the President did not chair Rules then. The President's first session
+  as chair lies in **1893–1909**, by appointment, not by any rule read here, and the sessions **1893–1907 and 1911–1927 are unread** (§ Before 1929).
   The oldest directory, 1929, prints `Rules and Joint Rules—President, Chairman` [measured].
 - **The run is not continuous.** Four editions list Senate Rules with **no chair at all**,
   while every other committee in the same edition has one: **1947, 1949, 1951 and 1957**
@@ -242,7 +242,7 @@ approved in this pass; 1893–1907 and 1911–1927 stay unattested.
 
 ## Known limits
 
-- **1893–1907 and 1911–1927 unread.** Only the bound Journals can narrow the rule's first
+- **1893–1907 and 1911–1927 unread.** Only the bound Journals can narrow the chair's first
   appearance below 1909, or find a lapse before 1929 (§ Before 1929). A bisection would
   assume no lapse between the volumes read.
 - **Only 1890-91, 1909 and 2025 Journals were read**, and only 2025 has rule text naming the
