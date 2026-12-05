@@ -16,7 +16,7 @@ import pandas as pd
 
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
-from usa_wa_pipeline.staging.roster import ROSTER_SCHEMA
+from usa_wa_pipeline.staging.roster import ROSTER_OFFICER_SCHEMA, ROSTER_SCHEMA
 from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
 from usa_wa_pipeline.staging.wsl import (
     COMMITTEE_MEMBER_SCHEMA,
@@ -98,8 +98,9 @@ def write_staging_db(
     roster: Iterable[Mapping[str, Any]] = (),
     sos: Iterable[Mapping[str, Any]] = (),
     committees: Iterable[Mapping[str, Any]] = (),
+    roster_officers: Iterable[Mapping[str, Any]] = (),
 ) -> str:
-    """Write the ten staging tables the span build reads into ``db_path``."""
+    """Write the eleven staging tables the span build reads into ``db_path``."""
     con = duckdb.connect(db_path)
     try:
         for table, schema, rows in (
@@ -113,6 +114,7 @@ def write_staging_db(
             ("stg_wsl_committees", COMMITTEE_SCHEMA, committees),
             ("stg_journal_committee_officers", JOURNAL_OFFICER_SCHEMA, ()),
             ("stg_directory_committee_officers", DIRECTORY_OFFICER_SCHEMA, ()),
+            ("stg_roster_officers", ROSTER_OFFICER_SCHEMA, roster_officers),
         ):
             _create(con, table, schema, rows)
     finally:

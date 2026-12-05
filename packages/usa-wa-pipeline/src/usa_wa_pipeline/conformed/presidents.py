@@ -1,0 +1,354 @@
+"""The President of the Senate (#479): the members PDF's table → spans on the Senate's role,
+and the chair of Senate Rules the President holds ex officio.
+
+**Who.** ``stg_roster_officers`` stages the *Presidents of the Senate* table of the members PDF
+(``legroster:<revision>``): one row per holder per session, its title as printed. Each printed
+holder joins a registered person through :data:`PRESIDENT_HOLDERS`, curated, **exact or the
+build fails**: a holder the table adds is identified by hand, with the evidence, never by a
+guessed name (#383's rule). Twelve sat in the Legislature and join the person they already
+are — the PDF's *Index of Members and Officers* tags each as an officer, with their districts;
+nine never sat, and are registered under the roster key the members PDF's own fold mints
+(``adjudicate register``, the deploy's host step).
+
+**What.** One ``president`` span per row, on ``president-role:usa_wa_senate``: the table's
+session mapped to its biennium, never merged across sessions (one row, one citation). Edges
+are ``observed`` at the term's edges, open in the current biennium. The four the table's
+annotations date are curated in :data:`PRESIDENT_EDGES`, each naming the clause it reads, so a
+reprinted annotation fails the build rather than keeping a date the edition no longer prints.
+How the holder holds the office is the title's: a Lt. Governor ``ex_officio``; the Senate's
+own President (Smith, 1903) ``principal``; the Pro Tem it prints as President (Paulhamus,
+1911) ``acting``. A successor's row prints no title, so its type is curated with its edges.
+
+**The Rules chair.** Senate Rule 50 makes the Lt. Governor "the chair of the committee on
+rules", and the directories print the President as its chair in every biennium from 1991-92
+(#644). Those rows are refused as members (``printed_names.presiding_chair``) and are the
+evidence here: for each biennium a directory edition or a day-one Journal prints the chair of
+a presiding-officer committee, the biennium's President holds ``committee-chair`` on that
+committee, ``ex_officio``, on the President's own edges. A biennium no source lists (2027-28,
+until one does) builds no chair, and one with no single President span builds none and is
+counted. Before 1991-92 there is no committee org to hold it (#681's).
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
+from datetime import date
+from typing import Any
+
+from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED, BASIS_OBSERVED
+from clearinghouse_domain_legislative.membership_types import (
+    MEMBERSHIP_ACTING,
+    MEMBERSHIP_EX_OFFICIO,
+    MEMBERSHIP_PRINCIPAL,
+)
+from clearinghouse_domain_legislative.span_kinds import KIND_COMMITTEE_CHAIR, KIND_PRESIDENT
+from clearinghouse_domain_legislative.tenure_spans import TenureSpan
+from clearinghouse_domain_legislative.terms import biennium_for_date
+from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+from usa_wa_adapter_legislature.role_keys import committee_officer_span_discriminator
+from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
+from usa_wa_common.legislative_calendar import WA_TERMS
+from usa_wa_common.names import fold_token
+from usa_wa_pipeline.conformed import printed_names
+from usa_wa_pipeline.conformed.adopted import DAY_ONE_COMMITTEES
+from usa_wa_pipeline.conformed.cells import text as _text
+from usa_wa_pipeline.conformed.listed import DIRECTORY_COMMITTEES
+
+#: The President's office sits on the Senate (``usa_wa_common.orgs``).
+SENATE_ORG = "usa_wa_senate"
+
+
+@dataclass(frozen=True)
+class Holder:
+    """A registered person: the family their key belongs to, and the key's value."""
+
+    source: str
+    member_id: str
+
+
+def _wsl(member_id: str) -> Holder:
+    return Holder(WSL_SOURCE_SLUG, member_id)
+
+
+def _roster(key: str) -> Holder:
+    return Holder(ROSTER_SOURCE_SLUG, key)
+
+
+#: Curated: the table's printed holder → the registered person (#479, measured 2026-12-05 on
+#: ``legroster:2025-06-05``). A legislator's evidence is the PDF's own *Index of Members and
+#: Officers*, which tags the entry as an officer and gives the districts, matching the roster
+#: rows on name, chamber, district and era; never a surname alone. A holder who never sat has
+#: no index district and is registered under the key their printed name folds to.
+PRESIDENT_HOLDERS: dict[str, Holder] = {
+    # never sat in the Legislature: registered by `adjudicate register` (#479's host step)
+    "Charles E. Laughton": _roster("charleselaughton:1889"),
+    "Thurston Daniels": _roster("thurstondaniels:1897"),
+    "Henry McBride": _roster("henrymcbride:1901"),
+    "M. E. Hay": _roster("mehay:1909"),
+    "Louis F. Hart": _roster("louisfhart:1913"),
+    "William J. Coyle": _roster("williamjcoyle:1921"),
+    # `Meyers, Victor A.*` in the index; `Meyers, Jr., Victor A.*` (H-31) is another person,
+    # `victorameyersjr:1959`
+    "Victor A. Meyers": _roster("victorameyers:1933"),
+    "Emmett T. Anderson": _roster("emmetttanderson:1953"),
+    "John A. Cherberg": _roster("johnacherberg:1957"),
+    # sat: `Luce, F. H.* (President of the Senate) S-1, S-4`
+    "F. H. Luce": _roster("fhluce:1889"),
+    # `Smith, Dr. John James* (President of the Senate) S-24, S-30, H-38`
+    "Dr. John James Smith": _roster("johnjamessmith:1899"),
+    # `Coon, Charles E.* (President of the Senate) H-33`
+    "Charles E. Coon": _roster("charlesecoon:1919"),
+    # `Ruth, A. S.* (President Pro Tempore) S-18, S-22`; the Pro Tem table's 1909 row
+    "A.S. Ruth": _roster("asruth:1901"),
+    # `Paulhamus, W. H.* (President Pro Tempore, President of the Senate) S-25`
+    "W. H. Paulhamus": _roster("whpaulhamus:1907"),
+    # `Carlyon, Phillip H.* (President Pro Tempore) S-22, H-28`; the Pro Tem table prints
+    # `Phillip H. Carlyon` with the same annotation and residence
+    "P. H. Carlyon": _roster("philliphcarlyon:1907"),
+    # `Johnson, W. Lon* (President of the Senate) S-2`
+    "W. Lon Johnson": _roster("wlonjohnson:1919"),
+    # `Gellatly, John A.* (President of the Senate) H-56`
+    "John A. Gellatly": _roster("johnagellatly:1919"),
+    # `Pritchard, Joel M.* (President of the Senate) S-36, H-36`
+    "Joel M. Pritchard": _roster("joelmpritchard:1959"),
+    # `Owen, Brad (President of the Senate) S-35, H-24`
+    "Brad Owen": _wsl("321"),
+    # `Habib, Cyrus (President of the Senate) H-48, S-48`
+    "Cyrus Habib": _wsl("17216"),
+    # `Heck, Dennis L. (President of the Senate, Chief Clerk of the House) H-17`;
+    # `dennislheck:1977` is already merged into this person
+    "Denny Heck": _wsl("31656"),
+}
+
+
+@dataclass(frozen=True)
+class CuratedEdges:
+    """A session's dated edges, read from one annotation clause the session prints.
+
+    A start or end known to a month is that month's window: ``start``/``end`` is the outer
+    bound, ``start_window_end``/``end_window_start`` the inner one."""
+
+    reads: str
+    membership_type: str | None = None
+    start: date | None = None
+    start_window_end: date | None = None
+    end: date | None = None
+    end_window_start: date | None = None
+
+
+#: Curated: ``(session year, printed holder)`` → the edges the table's annotations date
+#: (#479). A successor's ``membership_type`` is here too: its row prints no title.
+PRESIDENT_EDGES: dict[tuple[int, str], CuratedEdges] = {
+    (1909, "M. E. Hay"): CuratedEdges(
+        reads="named governor upon the death of Governor Cosgrave in March 1909",
+        end=date(1909, 3, 31),
+        end_window_start=date(1909, 3, 1),
+    ),
+    # "Elected President in 1909 to succeed President Hay": the month is Hay's clause's
+    (1909, "A.S. Ruth"): CuratedEdges(
+        reads="named governor upon the death of Governor Cosgrave in March 1909",
+        membership_type=MEMBERSHIP_PRINCIPAL,
+        start=date(1909, 3, 1),
+        start_window_end=date(1909, 3, 31),
+    ),
+    (1919, "Louis F. Hart"): CuratedEdges(
+        reads="named governor upon the death of Governor Lister in February 1919",
+        end=date(1919, 2, 28),
+        end_window_start=date(1919, 2, 1),
+    ),
+    # elected President 1920-03-20: no second span in one biennium (span_key), a known limit
+    (1919, "P. H. Carlyon"): CuratedEdges(
+        reads="Appointed Acting President February 2, 1919",
+        membership_type=MEMBERSHIP_ACTING,
+        start=date(1919, 2, 2),
+    ),
+}
+
+#: The printed title, folded → how its holder holds the office.
+_TITLE_TYPES = {
+    "lt governor": MEMBERSHIP_EX_OFFICIO,
+    "president": MEMBERSHIP_PRINCIPAL,
+    "president pro tem": MEMBERSHIP_ACTING,
+}
+
+
+@dataclass
+class PresidentReport:
+    """What the builds did: table rows read, spans built, rows after the current biennium,
+    and listed Rules-chair bienniums with no single President span."""
+
+    counts: Counter = field(default_factory=Counter)
+
+    def counters(self) -> dict[str, int]:
+        """The report as plain data."""
+        return dict(sorted(self.counts.items()))
+
+
+def _title_key(title: str) -> str:
+    return " ".join(fold_token(part) for part in title.replace(".", " ").split())
+
+
+def _membership(row: Mapping[str, Any], curated: CuratedEdges | None) -> str:
+    if curated is not None and curated.membership_type is not None:
+        return curated.membership_type
+    title = _text(row.get("title"))
+    membership = _TITLE_TYPES.get(_title_key(title)) if title else None
+    if membership is None:
+        raise ValueError(
+            f"the {row.get('year')} President of the Senate {row.get('name')!r} prints title "
+            f"{title!r}, which no membership type is curated for: add it to "
+            "usa_wa_pipeline/conformed/presidents.py"
+        )
+    return membership
+
+
+def _holder(name: str, year: int) -> Holder:
+    holder = PRESIDENT_HOLDERS.get(name)
+    if holder is None:
+        raise ValueError(
+            f"the {year} President of the Senate {name!r} is no curated person: identify them "
+            "with their evidence in PRESIDENT_HOLDERS (usa_wa_pipeline/conformed/presidents.py)"
+            " and register a new key with `adjudicate register`"
+        )
+    return holder
+
+
+def _session_clauses(rows: Sequence[Mapping[str, Any]]) -> dict[int, str]:
+    clauses: dict[int, list[str]] = {}
+    for row in rows:
+        clauses.setdefault(int(row["year"]), []).append(_text(row.get("annotation")) or "")
+    return {year: " ".join(texts) for year, texts in clauses.items()}
+
+
+def _span(row: Mapping[str, Any], *, current_biennium: str, clauses: dict[int, str]) -> TenureSpan:
+    year, name = int(row["year"]), str(row["name"])
+    biennium = biennium_for_date(date(year, 1, 1))
+    curated = PRESIDENT_EDGES.get((year, name))
+    if curated is not None and curated.reads not in clauses.get(year, ""):
+        raise ValueError(
+            f"PRESIDENT_EDGES[({year}, {name!r})] reads {curated.reads!r}, which the {year} "
+            "session no longer prints: re-adjudicate it in "
+            "usa_wa_pipeline/conformed/presidents.py"
+        )
+    start, start_basis, start_window_end = WA_TERMS.start(biennium), BASIS_OBSERVED, None
+    end: date | None = WA_TERMS.end(biennium)
+    end_basis, end_window_start = None, None
+    if curated is not None and curated.start is not None:
+        start, start_basis, start_window_end = curated.start, BASIS_DATED, curated.start_window_end
+    if curated is not None and curated.end is not None:
+        end, end_basis, end_window_start = curated.end, BASIS_DATED, curated.end_window_start
+    elif biennium == current_biennium:
+        end = None
+    holder = _holder(name, year)
+    return TenureSpan(
+        member_id=holder.member_id,
+        kind=KIND_PRESIDENT,
+        discriminator=SENATE_ORG,
+        start_biennium=biennium,
+        end_biennium=biennium,
+        valid_from=start,
+        valid_to=end,
+        is_active=end is None,
+        start_basis=start_basis,
+        end_basis=end_basis,
+        membership_type=_membership(row, curated),
+        start_window_end=start_window_end,
+        end_window_start=end_window_start,
+        terms=WA_TERMS,
+    )
+
+
+def build_president_spans(
+    rows: Iterable[Mapping[str, Any]],
+    *,
+    current_biennium: str,
+    report: PresidentReport | None = None,
+) -> dict[str, list[TenureSpan]]:
+    """One ``president`` span per staged row up to the current biennium, keyed by family."""
+    report = report if report is not None else PresidentReport()
+    rows = list(rows)
+    clauses = _session_clauses(rows)
+    families: dict[str, list[TenureSpan]] = {WSL_SOURCE_SLUG: [], ROSTER_SOURCE_SLUG: []}
+    for row in rows:
+        report.counts["rows"] += 1
+        if biennium_for_date(date(int(row["year"]), 1, 1)) > current_biennium:
+            report.counts["future"] += 1
+            continue
+        span = _span(row, current_biennium=current_biennium, clauses=clauses)
+        families[_holder(str(row["name"]), int(row["year"])).source].append(span)
+        report.counts["built"] += 1
+    for spans in families.values():
+        spans.sort(key=lambda s: (s.member_id, s.start_biennium, s.valid_from))
+    return families
+
+
+def _presiding_rows(
+    rows: Iterable[Mapping[str, Any]],
+    committees: printed_names.CommitteeIndex,
+    curated: printed_names.CommitteeMap,
+) -> Iterable[tuple[str, str, tuple[str, str]]]:
+    """``(committee id, biennium, wire)`` for each row printing a presiding officer's chair."""
+    for row in rows:
+        if not printed_names.presiding_chair(dict(row)):
+            continue
+        committee, _ = printed_names.committee_for(dict(row), committees, curated=curated)
+        source, resource_id = _text(row.get("source")), _text(row.get("resource_id"))
+        if committee is not None and source and resource_id:
+            yield committee, str(row["biennium"]), (source, resource_id)
+
+
+def presiding_wires(
+    directory_rows: Iterable[Mapping[str, Any]],
+    journal_rows: Iterable[Mapping[str, Any]],
+    *,
+    committees: Iterable[Mapping[str, Any]],
+) -> dict[tuple[str, str], set[tuple[str, str]]]:
+    """``(committee id, biennium) → the wires`` of every directory edition and day-one
+    Journal that prints a presiding officer as the committee's chair: the Rules chair's
+    evidence, and its citations."""
+    index = printed_names.committee_index(committees)
+    out: dict[tuple[str, str], set[tuple[str, str]]] = {}
+    for rows, curated in (
+        (directory_rows, DIRECTORY_COMMITTEES),
+        (journal_rows, DAY_ONE_COMMITTEES),
+    ):
+        for committee, biennium, wire in _presiding_rows(rows, index, curated):
+            out.setdefault((committee, biennium), set()).add(wire)
+    return out
+
+
+def build_ex_officio_chair_spans(
+    directory_rows: Iterable[Mapping[str, Any]],
+    journal_rows: Iterable[Mapping[str, Any]],
+    *,
+    presidents: Mapping[str, Sequence[TenureSpan]],
+    committees: Iterable[Mapping[str, Any]],
+    report: PresidentReport | None = None,
+) -> dict[str, list[TenureSpan]]:
+    """The President's ex-officio chair of each presiding-officer committee, per listed
+    biennium, on the President span's own edges, keyed by the President's family."""
+    report = report if report is not None else PresidentReport()
+    by_biennium: dict[str, list[tuple[str, TenureSpan]]] = {}
+    for source, spans in presidents.items():
+        for span in spans:
+            by_biennium.setdefault(span.start_biennium, []).append((source, span))
+    families: dict[str, list[TenureSpan]] = {WSL_SOURCE_SLUG: [], ROSTER_SOURCE_SLUG: []}
+    wires = presiding_wires(directory_rows, journal_rows, committees=committees)
+    for committee, biennium in sorted(wires):
+        holders = by_biennium.get(biennium, [])
+        if len(holders) != 1:
+            report.counts["chair_no_president"] += 1
+            continue
+        source, president = holders[0]
+        families[source].append(
+            replace(
+                president,
+                kind=KIND_COMMITTEE_CHAIR,
+                discriminator=committee_officer_span_discriminator(committee, None),
+                membership_type=MEMBERSHIP_EX_OFFICIO,
+            )
+        )
+        report.counts["chairs"] += 1
+    return families

@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime
 
+import pytest
 import yaml
 
 from clearinghouse_core.rawstore import RawStore
@@ -97,3 +98,61 @@ def test_every_column_the_resolve_needs_is_gated_not_null():
     }
     assert needed, "nulling nothing drops a row — the probe above proves nothing"
     assert needed <= _schema_not_null("stg_roster_members")
+
+
+def test_roster_officer_rows_parse_the_same_newest_revision(tmp_path) -> None:
+    """#479: the Presidents of the Senate come from the revision the members do, with its
+    provenance, so a span and the person it names cite one edition."""
+    store = RawStore(tmp_path, "usa_wa_legislature_roster")
+    run = store.open_run()
+    run.record(
+        "legroster:2024-01", b"old-pdf", url="u", fetched_at=datetime(2024, 1, 1, tzinfo=UTC)
+    )
+    run.record(
+        "legroster:2025-08", b"new-pdf", url="u", fetched_at=datetime(2025, 8, 1, tzinfo=UTC)
+    )
+    run.close()
+    parsed: list[bytes] = []
+
+    def parse(wire: bytes):
+        parsed.append(wire)
+        return [
+            {
+                "year": 1909,
+                "order": 2,
+                "name": "A.S. Ruth",
+                "title": None,
+                "residence": "Olympia, Thurston County",
+                "annotation": "Elected President in 1909 to succeed President Hay",
+            }
+        ]
+
+    [row] = roster.roster_officer_rows(store, parse=parse)
+    assert parsed == [b"new-pdf"]
+    assert row["revision"] == "2025-08"
+    assert (row["year"], row["order"], row["name"], row["title"]) == (1909, 2, "A.S. Ruth", None)
+    assert (row["source"], row["resource_id"]) == (
+        "usa_wa_legislature_roster",
+        "legroster:2025-08",
+    )
+    assert list(row) == roster.ROSTER_OFFICER_COLUMNS
+
+
+def test_roster_officer_rows_empty_store(tmp_path) -> None:
+    store = RawStore(tmp_path, "usa_wa_legislature_roster")
+    assert roster.roster_officer_rows(store, parse=lambda wire: []) == []
+
+
+def test_an_unparsed_officers_line_fails_the_staging(tmp_path) -> None:
+    """Report-don't-drop: a line the parser could not place is a staging failure, never a
+    holder silently missing from the table."""
+    store = RawStore(tmp_path, "usa_wa_legislature_roster")
+    run = store.open_run()
+    run.record("legroster:2025-08", b"pdf", url="u", fetched_at=datetime(2025, 8, 1, tzinfo=UTC))
+    run.close()
+
+    def parse(wire: bytes):
+        raise ValueError("unparsed")
+
+    with pytest.raises(ValueError, match="unparsed"):
+        roster.roster_officer_rows(store, parse=parse)

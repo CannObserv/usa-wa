@@ -40,12 +40,14 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_HOUSE,
     KIND_HOUSE_ELECT,
     KIND_PARTY,
+    KIND_PRESIDENT,
     KIND_SENATE,
     KIND_SENATE_ELECT,
 )
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.role_keys import (
+    chamber_officer_role_source_id,
     committee_member_role_source_id,
     committee_officer_role_source_id,
     committee_officer_span_discriminator,
@@ -150,6 +152,16 @@ def role_for_span(span_kind: str, span_discriminator: str) -> Role:
                 # the committee is the org, as for its members; the qualifier the source
                 # prints is the build's to supply (`officer_qualifiers`), never invented here
                 org_source_id=committee_source_id,
+            )
+        if span_kind == KIND_PRESIDENT:
+            # #479: the office sits on the chamber org the discriminator names
+            return Role(
+                role_key=chamber_officer_role_source_id(span_kind, span_discriminator),
+                role_type="president_of_the_senate",
+                name="President of the Senate",
+                span_kind=span_kind,
+                span_discriminator=span_discriminator,
+                org_source_id=span_discriminator,
             )
         if span_kind == KIND_SENATE:
             ld = int(span_discriminator)

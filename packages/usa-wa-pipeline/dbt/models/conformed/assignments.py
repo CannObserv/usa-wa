@@ -45,6 +45,8 @@ def model(dbt, session):
             journal_officers=dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
             # #678: the directories' listings, confirming a tenure or standing alone
             directory_officers=dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
+            # #479: the Presidents of the Senate, from the members PDF's officers table
+            roster_officers=dbt.ref("stg_roster_officers").df().to_dict("records"),
             events=operator_events(),
         ),
         # USA_WA_BIENNIUM pins a scoped rebuild; shared with both probes

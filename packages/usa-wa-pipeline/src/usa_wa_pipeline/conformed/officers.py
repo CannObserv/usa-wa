@@ -107,6 +107,7 @@ from usa_wa_pipeline.conformed.adopted import AdoptionReport
 from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
 from usa_wa_pipeline.conformed.listed import ListingReport
+from usa_wa_pipeline.conformed.presidents import PresidentReport
 
 REFUSAL_TITLE_UNRECOGNIZED = "title_unrecognized"
 REFUSAL_MEMBER_NOT_LISTED = "member_not_listed"
@@ -144,6 +145,8 @@ class OfficerReport:
     excluded: dict[str, Counter] = field(default_factory=lambda: defaultdict(Counter))
     adoption: AdoptionReport = field(default_factory=AdoptionReport)
     listing: ListingReport = field(default_factory=ListingReport)
+    #: #479: the Presidents of the Senate and the ex-officio Rules chair they hold.
+    presidents: PresidentReport = field(default_factory=PresidentReport)
 
     def refuse(self, row: dict[str, Any], reason: str) -> None:
         biennium = str(row["biennium"])
@@ -181,6 +184,7 @@ class OfficerReport:
             "refusals": self.refusals if sample is None else self.refusals[:sample],
             "adopted": self.adoption.counters(sample=sample),
             "listed": self.listing.counters(sample=sample),
+            "presidents": self.presidents.counters(),
         }
 
 

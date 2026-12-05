@@ -20,6 +20,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_COMMITTEE_CHAIR,
     KIND_PARTY,
+    KIND_PRESIDENT,
     KIND_SENATE,
 )
 from clearinghouse_domain_legislative.tenure_spans import Observation, TenureSpan
@@ -1775,3 +1776,85 @@ def test_a_listing_from_after_the_current_biennium_builds_nothing() -> None:
     )
     assert _chairs(families) == []
     assert not report.listing.staged and report.listing.refusals == []
+
+
+def _president(year: int, name: str) -> dict:
+    return {
+        "revision": "2025-06-05",
+        "year": year,
+        "order": 1,
+        "name": name,
+        "title": "Lt. Governor",
+        "residence": None,
+        "annotation": None,
+        "source": ROSTER_SOURCE,
+        "resource_id": "legroster:2025-06-05",
+    }
+
+
+def test_the_presidents_join_the_family_their_holder_is_keyed_in() -> None:
+    """#479: a legislator President joins the person they already are, in either family; a
+    President who never sat joins the roster family under the key registered for them."""
+    families = build_families(
+        replace(
+            _inputs(BIENNIUM, CURRENT),
+            roster_officers=[_president(1957, "John A. Cherberg"), _president(2025, "Denny Heck")],
+        ),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    presidents = {
+        (source, s.member_id, s.start_biennium, s.is_active)
+        for source, spans in families.items()
+        for s in spans
+        if s.kind == KIND_PRESIDENT
+    }
+    assert presidents == {
+        (ROSTER_SOURCE, "johnacherberg:1957", "1957-58", False),
+        (SOURCE, "31656", CURRENT, True),
+    }
+
+
+def test_the_president_chairs_rules_where_a_directory_prints_it() -> None:
+    """#479: the presiding-officer chair rows #678 refuses as members are the President's
+    ex-officio chair, on the President's family; the refusal still counts."""
+    report = OfficerReport()
+    families = build_families(
+        replace(
+            _inputs(BIENNIUM, CURRENT),
+            roster_officers=[_president(2025, "Denny Heck")],
+            committees=[
+                {"biennium": CURRENT, "committee_id": "209", "name": "Rules", "agency": "Senate"}
+            ],
+            directory_officers=[
+                {
+                    "edition": "2025-26-cad",
+                    "biennium": CURRENT,
+                    "chamber": "Senate",
+                    "committee_name": "Rules",
+                    "printed_name": "Heck",
+                    "surname": "Heck",
+                    "initials": None,
+                    "position": "Chair",
+                    "officer_kind": "committee-chair",
+                    "qualifier": None,
+                    "qualifier_slug": None,
+                    "membership_type": None,
+                    "refusal": None,
+                    "source": "usa_wa_legislature_directory",
+                    "resource_id": "legdir:2025-26-cad",
+                }
+            ],
+        ),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    chairs = [
+        s for s in families[SOURCE] if (s.kind, s.discriminator) == (KIND_COMMITTEE_CHAIR, "209")
+    ]
+    assert [(s.member_id, s.membership_type, s.is_active) for s in chairs] == [
+        ("31656", "ex_officio", True)
+    ]
+    assert report.counters()["listed"]["refused"] == 1
+    assert report.counters()["presidents"] == {"built": 1, "chairs": 1, "rows": 1}
