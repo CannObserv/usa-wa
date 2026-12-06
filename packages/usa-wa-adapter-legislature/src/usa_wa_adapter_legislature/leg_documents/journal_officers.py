@@ -164,7 +164,7 @@ def without_running_heads(columns: Sequence[Sequence[str]]) -> list[str]:
     return stream
 
 
-def _chamber(pages: Sequence[PageWords]) -> str | None:
+def chamber_of(pages: Sequence[PageWords]) -> str | None:
     """The chamber the running heads name: the one whose name tops three pages or more,
     and at least twice as many as the other's."""
     seen: Counter = Counter()
@@ -189,7 +189,7 @@ def _month_date(line: str) -> date | None:
     return None
 
 
-def _day(pages: Sequence[PageWords]) -> date | None:
+def day_of(pages: Sequence[PageWords]) -> date | None:
     """The first dated line of page one: the day the Journal records."""
     if not pages:
         return None
@@ -334,8 +334,8 @@ def read_adopted_list(pages: Sequence[PageWords]) -> AdoptedList:
     legend = _legend(lines, end)
     preamble = [] if first is None else lines[max(0, first - _PREAMBLE_LINES) : first]
     return AdoptedList(
-        chamber=_chamber(pages),
-        day=_day(pages),
+        chamber=chamber_of(pages),
+        day=day_of(pages),
         list_as_of=_numeric_date(preamble),
         committees=tuple(_committee(block, legend) for block in blocks),
     )

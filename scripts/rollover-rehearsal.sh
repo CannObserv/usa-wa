@@ -89,7 +89,7 @@ if [ "$scenario" = partial ]; then
   (cd "$code_root" && $UV python scripts/rehearsal_roster.py \
     --root "$scratch/raw" --from "$outgoing" --to "$biennium" --keep "$keep")
   # A live harvest would re-fetch sponsors:<next> and supersede the synthesized wire.
-  export PIPELINE_NIGHTLY_SKIP="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest"
+  export PIPELINE_NIGHTLY_SKIP="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest usa_wa_adapter_legislature.leg_documents.raw_harvest"
 fi
 
 echo "rollover-rehearsal: $scenario under $biennium in $scratch"

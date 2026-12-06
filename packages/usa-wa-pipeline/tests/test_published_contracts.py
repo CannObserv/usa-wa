@@ -235,13 +235,17 @@ def test_the_release_versions() -> None:
     So do the directories (#678): officers listed 1991-92 on, and an officer role's period
     opening on its earliest tenure moves earlier with them (role_periods), no field moved.
     The Presidents of the Senate (#479) move four, each a minor: nine persons who never sat,
-    a span kind and its role type, the first ex_officio rows, an uncapped period."""
+    a span kind and its role type, the first ex_officio rows, an uncapped period. A day-one
+    Journal's presiding President (#695) opens a biennium no members PDF prints yet:
+    assignments alone moves, on semantics, and its staging is internal, as the table's is."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.2.0",
-        "1.14.0",
+        "1.15.0",
         "1.5.0",
     )
+    assert "stg_journal_presiding_officers" not in versions
+    assert "stg_roster_officers" not in versions
     assert versions["roles"] == "1.6.0"
     assert versions["stg_wsl_committee_officers"] == "1.0.0"
     assert versions["stg_journal_committee_officers"] == "1.0.0"
@@ -261,6 +265,11 @@ def test_the_directory_staging_release_is_the_models_columns() -> None:
 def test_a_dated_officer_start_is_described() -> None:
     """#675: start_basis says where an officer's dated start comes from."""
     assert "Journal" in _dataset("assignments").fields["start_basis"].description
+
+
+def test_a_presidents_dated_start_is_described() -> None:
+    """#695: a President span a day-one Journal opens is dated at the day it presided."""
+    assert "President" in _dataset("assignments").fields["start_basis"].description
 
 
 @pytest.mark.parametrize("name", ["assignments", "role_periods", "roles"])

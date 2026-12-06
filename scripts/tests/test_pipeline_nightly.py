@@ -439,6 +439,8 @@ HARVESTS = (
     "usa_wa_adapter_legislature.raw_harvest",
     "usa_wa_adapter_pdc.raw_harvest",
     "usa_wa_adapter_sos.raw_harvest",
+    # #695: the day-one Journals, nightly
+    "usa_wa_adapter_legislature.leg_documents.raw_harvest",
 )
 
 
@@ -632,3 +634,25 @@ def test_a_checkout_reached_through_a_symlink_is_still_the_checkout(run_nightly,
 
     assert code == 2
     assert _stages(lines) == []
+
+
+JOURNALS = "usa_wa_adapter_legislature.leg_documents.raw_harvest"
+
+
+def test_the_day_one_journals_are_archived_before_the_first_build(run_nightly):
+    """#695 (owner, 2026-12-05: "archive the journals nightly"): the journal feed only, the
+    last harvest, so an issue posted today builds tonight."""
+    code, lines = run_nightly()
+    assert code == 0
+    stages = _stages(lines)
+    assert stages.index(JOURNALS) == stages.index("usa_wa_adapter_sos.raw_harvest") + 1
+    assert stages.index(JOURNALS) < stages.index(DBT_INPUTS)
+    assert _argv(lines, JOURNALS).endswith(f"-m {JOURNALS} --feed journal")
+
+
+def test_a_failed_journal_capture_is_counted_and_the_build_still_runs(run_nightly):
+    """Contained, as every harvest is: exit 4 (an unreadable index) is an operator's."""
+    code, lines = run_nightly(STUB_FAIL=JOURNALS, STUB_RC="4")
+    assert code == 1
+    assert DBT_CONFORMED in _stages(lines)
+    assert lines[-1].startswith(f"pipeline-nightly: failed stage: {JOURNALS} (exit 4)")

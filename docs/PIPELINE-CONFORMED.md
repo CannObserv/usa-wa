@@ -218,8 +218,16 @@ and **an uncurated holder fails the build**; nine never sat and are registered b
 `adjudicate register` under the key their name folds to, and `persons` names them from the
 table. One `president` span per row, on the term's edges, open in the current biennium; four
 edges the annotations date are curated in `PRESIDENT_EDGES`, each failing the build if the
-clause it reads is reprinted. The title gives `membership_type`. A new biennium has no
-President, and so no chair, until an edition prints its session (2027-28: Heck, from 2027-01-11). The President's Rules chair
+clause it reads is reprinted. The title gives `membership_type`. **A biennium no edition
+prints a session of opens on its day-one Senate Journal instead** (#695, the owner's H1):
+`stg_journal_presiding_officers` stages the President the opening names presiding, confirmed
+by the closing signature; the span is `dated` at that day, cited to the Journal, its holder and
+title through the same curated maps. Once an edition prints the session, the table's span stands
+alone (`journal_gave_way`), so the 2027-28 span moves from `dated` to `observed` and from the
+Journal's citation to the edition's at the handoff. A Journal President the table's session
+does not print, or two in one biennium, fails the build. No carry-forward: until the day-one
+Journal is captured (nightly since #695) the new biennium has no President and no chair, counted
+`chair_no_president`. The President's Rules chair
 joins the refusals: every directory edition or day-one Journal row `presiding_chair` refuses
 names a committee and a biennium, and each of that biennium's President spans is copied onto
 `committee-chair` on the committee, `ex_officio`. Both join `build_families` last, in the
@@ -388,7 +396,8 @@ once the span has closed, so an open span's citations hold still through a sessi
 re-minting this dataset each night a report is signed, plus the Journal that adopted them where
 it dated the published start (#675: `start_basis` `dated` on the adoption's own day; an adoption
 that dated nothing is never cited), and every directory edition that lists the tenure (#678);
-a President of the Senate (#479), person and span, by the officers-table row of the session, and
+a President of the Senate (#479), person and span, by the officers-table row of the session (or,
+for a biennium the table does not print, the day-one Journal that opens it, #695), and
 the President's ex-officio Rules chair by every edition and Journal that prints it; a
 role by the union of its assignments' citations, since `role_for_span` is a pure
 function of the seat and there is no staging row to cite.

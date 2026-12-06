@@ -386,3 +386,170 @@ def test_only_a_senate_presiding_chair_is_the_president_s(monkeypatch):
         committees=[{**committee("2025-26", "300"), "agency": "House"}],
     )
     assert wires == {}
+
+
+# ---- a day-one Journal's presiding President (#695) -------------------------------------
+
+JOURNAL_SOURCE = "usa_wa_legislature_journal"
+
+
+def presided(biennium="2027-28", name="Denny Heck", title="Lieutenant Governor", day=None):
+    day = day or WA_TERMS.start(biennium)
+    yy = biennium[2:4]
+    return {
+        "journal": f"sj_{yy}_001",
+        "chamber": "Senate",
+        "biennium": biennium,
+        "presided_on": day,
+        "printed_name": name,
+        "title": title,
+        "signed_name": name.upper(),
+        "refusal": None,
+        "source": JOURNAL_SOURCE,
+        "resource_id": f"legjournal:sj_{yy}_001:abc",
+    }
+
+
+def test_a_biennium_the_table_does_not_print_opens_on_its_day_one_journal():
+    """#695 H1: 2027-28 before the edition that prints 2027 — the Journal's day, dated."""
+    report = PresidentReport()
+    families = build_president_spans(
+        [officer(2025, "Denny Heck")],
+        presiding=[presided("2027-28")],
+        current_biennium="2027-28",
+        report=report,
+    )
+    by = spans_of(families)
+    span = by[(WSL, "31656", "2027-28")]
+    assert (span.kind, span.discriminator, span.membership_type) == (
+        "president",
+        "usa_wa_senate",
+        MEMBERSHIP_EX_OFFICIO,
+    )
+    assert (span.valid_from, span.start_basis) == (date(2027, 1, 11), BASIS_DATED)
+    assert (span.valid_to, span.end_basis, span.is_active) == (None, BASIS_OPEN, True)
+    # the table's 2025-26 closes at its term's end, as it did before
+    closed = by[(WSL, "31656", "2025-26")]
+    assert (closed.valid_to, closed.end_basis) == (WA_TERMS.end("2025-26"), BASIS_OBSERVED)
+    assert report.counters()["journal_built"] == 1
+
+
+def test_a_journal_span_closes_at_its_term_s_end_once_the_biennium_is_past():
+    families = build_president_spans(
+        [], presiding=[presided("2027-28")], current_biennium="2029-30"
+    )
+    [span] = families[WSL]
+    assert (span.valid_to, span.end_basis) == (WA_TERMS.end("2027-28"), BASIS_OBSERVED)
+
+
+def test_a_biennium_the_table_prints_is_the_table_s_alone():
+    """H1: the edition that prints the session takes over; the Journal gives way, counted."""
+    report = PresidentReport()
+    families = build_president_spans(
+        [officer(2025, "Denny Heck"), officer(2027, "Denny Heck")],
+        presiding=[presided("2025-26"), presided("2027-28")],
+        current_biennium="2027-28",
+        report=report,
+    )
+    spans = sorted(families[WSL], key=lambda s: s.start_biennium)
+    assert [(s.start_biennium, s.start_basis) for s in spans] == [
+        ("2025-26", BASIS_OBSERVED),
+        ("2027-28", BASIS_OBSERVED),
+    ]
+    assert report.counters()["journal_gave_way"] == 2
+    assert "journal_built" not in report.counters()
+
+
+def test_a_journal_president_the_table_s_session_does_not_print_fails_the_build():
+    """Never a silent pick between two sources that disagree."""
+    with pytest.raises(ValueError, match="Cyrus Habib"):
+        build_president_spans(
+            [officer(2025, "Denny Heck")],
+            presiding=[presided("2025-26", name="Cyrus Habib")],
+            current_biennium="2025-26",
+        )
+
+
+def test_a_refused_reading_builds_nothing():
+    refused = {**presided("2027-28"), "refusal": "no_opening", "printed_name": None}
+    families = build_president_spans([], presiding=[refused], current_biennium="2027-28")
+    assert families == {WSL: [], ROSTER: []}
+
+
+def test_a_journal_after_the_current_biennium_builds_nothing():
+    report = PresidentReport()
+    families = build_president_spans(
+        [], presiding=[presided("2029-30")], current_biennium="2027-28", report=report
+    )
+    assert families == {WSL: [], ROSTER: []}
+    assert report.counters()["future"] == 1
+
+
+def test_a_journal_holder_is_curated_exact_or_the_build_fails():
+    with pytest.raises(ValueError, match="PRESIDENT_HOLDERS"):
+        build_president_spans(
+            [], presiding=[presided("2027-28", name="Jane Roe")], current_biennium="2027-28"
+        )
+
+
+def test_a_journal_title_no_membership_is_curated_for_fails_the_build():
+    with pytest.raises(ValueError, match="Governor-Elect"):
+        build_president_spans(
+            [], presiding=[presided("2027-28", title="Governor-Elect")], current_biennium="2027-28"
+        )
+
+
+def test_two_journal_presidents_in_one_biennium_fail_the_build():
+    with pytest.raises(ValueError, match="2027-28"):
+        build_president_spans(
+            [],
+            presiding=[presided("2027-28"), {**presided("2027-28"), "printed_name": "Cyrus Habib"}],
+            current_biennium="2027-28",
+        )
+
+
+def test_the_journal_s_president_chairs_rules_on_its_own_edges():
+    """#479's chair build reads the Journal span as any other: 2027-28's Rules chair."""
+    presidents = build_president_spans(
+        [], presiding=[presided("2027-28")], current_biennium="2027-28"
+    )
+    chairs = build_ex_officio_chair_spans(
+        [],
+        [journal("2027-28")],
+        presidents=presidents,
+        committees=[committee("2027-28")],
+    )
+    [chair] = chairs[WSL]
+    assert (chair.kind, chair.discriminator, chair.membership_type) == (
+        "committee-chair",
+        "209",
+        MEMBERSHIP_EX_OFFICIO,
+    )
+    assert (chair.valid_from, chair.start_basis, chair.valid_to) == (
+        date(2027, 1, 11),
+        BASIS_DATED,
+        None,
+    )
+
+
+def test_a_journal_span_cites_its_journal_and_gives_the_table_s_way():
+    wires = president_wires(
+        [officer(2025, "Denny Heck")],
+        presiding=[presided("2025-26"), presided("2027-28")],
+    )
+    assert wires[(WSL, "31656", "2027-28")] == {(JOURNAL_SOURCE, "legjournal:sj_27_001:abc")}
+    # the table's biennium cites the table alone (H1)
+    assert wires[(WSL, "31656", "2025-26")] == {(ROSTER, "legroster:2025-06-05")}
+
+
+def test_the_guard_compares_holders_not_printed_forms(monkeypatch):
+    """CR 1: one person printed two ways by the two sources is no disagreement."""
+    monkeypatch.setitem(PRESIDENT_HOLDERS, "Dennis Heck", PRESIDENT_HOLDERS["Denny Heck"])
+    report = PresidentReport()
+    build_president_spans(
+        [officer(2025, "Denny Heck")],
+        presiding=[presided("2025-26", name="Dennis Heck")],
+        current_biennium="2025-26",
+        report=report,
+    )
+    assert report.counters()["journal_gave_way"] == 1

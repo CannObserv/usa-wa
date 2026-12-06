@@ -51,6 +51,8 @@ def model(dbt, session):
             # #479: the Presidents of the Senate table, and the listings that print the
             # President as Senate Rules' chair
             roster_officers=dbt.ref("stg_roster_officers").df().to_dict("records"),
+            # #695: the day-one Journals that open a biennium the table does not print
+            journal_presiding=dbt.ref("stg_journal_presiding_officers").df().to_dict("records"),
             presiding_wires=presiding_wires(
                 dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
                 dbt.ref("stg_journal_committee_officers").df().to_dict("records"),

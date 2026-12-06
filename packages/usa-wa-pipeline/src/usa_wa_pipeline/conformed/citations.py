@@ -146,6 +146,9 @@ class CitationInputs:
     #: #479: ``(committee id, biennium) → wires`` of the listings that print a presiding
     #: officer as a committee's chair (``presidents.presiding_wires``): the ex-officio chair's.
     presiding_wires: dict[tuple[str, str], set[tuple[str, str]]] = field(default_factory=dict)
+    #: #695: ``stg_journal_presiding_officers``, the day-one Senate Journals' presiding
+    #: Presidents: a biennium's President span's evidence where the table prints no session.
+    journal_presiding: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _text(value: Any) -> str | None:
@@ -295,7 +298,7 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
             cite(ENTITY_PERSON, entity, wire)
 
     # #479: the Presidents of the Senate table names each holder, by the curated map.
-    presidents = president_wires(inputs.roster_officers)
+    presidents = president_wires(inputs.roster_officers, inputs.journal_presiding)
     for (source, member, _), wires in presidents.items():
         entity = person_by_key.get(f"{source}:{member}")
         if entity:
