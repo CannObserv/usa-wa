@@ -11,7 +11,7 @@ dependencies = [
     # The nightly backup's create-only writer and the restore's reader (#434).
     "google-cloud-storage>=2,<4",
     # The backup's dead-man check-in to co-status (#455).
-    "httpx>=0.27,<1",
+    "httpx>=0.29.0,<1",
     "pydantic>=2,<3",
     "python-ulid>=3.0,<4",
     # Declared, not inherited from clearinghouse-core: `postgresql.distinct_on`
