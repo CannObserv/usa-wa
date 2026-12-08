@@ -5,7 +5,7 @@ from collections.abc import Sequence
 
 import duckdb
 import pytest
-from staging_fakes import ballot_row, roster_row, sponsor_row, write_staging_db
+from staging_fakes import archive_row, ballot_row, roster_row, sponsor_row, write_staging_db
 
 from clearinghouse_core.job import OUTCOME_DEGRADED, OUTCOME_OK, JobContext
 from clearinghouse_core.registry import (
@@ -199,7 +199,8 @@ def _pipeline_db(
     roster tier nor the ballot archive is ever empty — the builder refuses both,
     and so would the nightly's `dbt build` before the registrar ran — so a fixture
     naming no roster row gets one pre-1991 stranger, and every sponsored one a
-    ballot row. ``roles`` is the built role dimension as `dbt build` left it."""
+    ballot row and an archive row (#140). ``roles`` is the built role dimension as
+    `dbt build` left it."""
     db_path = write_staging_db(
         str(tmp_path / "pipeline.duckdb"),
         sponsors=[sponsor_row(member_id) for member_id in sponsors],
@@ -209,6 +210,7 @@ def _pipeline_db(
         ]
         or ([roster_row()] if sponsors else []),
         sos=[ballot_row()] if sponsors else [],
+        archive=[archive_row()] if sponsors else [],
         committees=[{"biennium": "2025-26", "committee_id": c} for c in committees],
     )
     tables = (
