@@ -96,7 +96,9 @@ def baseline(store: RawStore) -> dict[str, Any] | None:
     raise LookupError(f"latest.json names {latest['run_id']}, whose manifest lacks the entry")
 
 
-def _changes(base: dict[str, Any] | None, url: str, sha: str, fetched: WorkbookFetch) -> tuple:
+def _changes(
+    base: dict[str, Any] | None, url: str, sha: str, fetched: WorkbookFetch
+) -> tuple[str, ...]:
     if base is None:
         return ("never_archived",)
     found = tuple(
