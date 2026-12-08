@@ -179,6 +179,11 @@ class TestChairPost:
             "Dave Paul elected chair of Postsecondary Education & Workforce Committee",
             "Rep. Ortiz-Self named chair of the Education Committee",
             "Representative Smith unanimously elected chair",
+            # The 2027-28 cycle's three per-member posts, 2026-12-07 (#704).
+            "Rep. Cortes elected to Chair new Business & Economic Development Committee",
+            "Rep. Monica Jurado Stonier to chair House Education Committee when the 2027 "
+            "legislative session opens January 11",
+            "Ortiz-Self to Chair House Labor & Workplace Standards Committee",
         ],
     )
     def test_committee_chair_announcements_match(self, title: str) -> None:
@@ -195,9 +200,40 @@ class TestChairPost:
             "Thursday, January 16",
             "Rep. Adam Bernbaum Sworn-In for 24th LD",
             "Wheelchair access at the Capitol",
+            # A caucus officer, not a committee one (blog/2024/01/10, #643 CDX cassette; #704).
+            "Rep. Street elected Vice Chair of the House Democratic Caucus",
+            "House Democrats elect new caucus leadership team",
+            "Joint statement from chairs of members of color caucuses on rent stabilization",
         ],
     )
     def test_other_posts_do_not(self, title: str) -> None:
+        assert not chair_post(title)
+
+
+class TestSlatePost:
+    """#704: the whole slate in one post, named for its committees' leadership. Its 2027-28
+    subject, sent by email on 2026-12-07, has no ``chair`` word at all."""
+
+    @pytest.mark.parametrize(
+        "title",
+        [
+            "House Democrats name committee leadership for 2027-28",
+            "House Democrats announce committee chairs",
+            "Committee Leadership for the 2029-30 Biennium",
+        ],
+    )
+    def test_slate_titles_match(self, title: str) -> None:
+        assert chair_post(title)
+
+    @pytest.mark.parametrize(
+        "title",
+        [
+            "House Democrats elect caucus leadership for 2027",
+            "Leadership statement on the budget",
+            "Committee passes bill expanding dual-language education",
+        ],
+    )
+    def test_leadership_or_committee_alone_does_not(self, title: str) -> None:
         assert not chair_post(title)
 
 

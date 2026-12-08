@@ -8,7 +8,8 @@ transport fetched:
 
 - **SDC:** the WordPress media library's JSON (:func:`media_documents`).
 - **HDC:** the site's RSS feed, a page at a time (:func:`feed_items`, :func:`hdc_posts`). Since
-  2019 they announce each chair in its own press release, not a list.
+  2019 they announce each chair in its own press release, not a list. The 2027-28 slate came
+  only by email (#704), which an operator hands over; a slate posted on-site matches too.
 - **SRC, HRC:** an Internet Archive CDX listing of the caucus's WordPress uploads
   (:func:`cdx_documents`). Both sites refuse automated clients, and we never impersonate a
   browser to get past that.
@@ -34,11 +35,19 @@ from usa_wa_adapter_legislature.caucus.resources import CaptureCycle, document_p
 #: Committees) as its own token. Matched case-insensitively against a filename or a title.
 _COMMITTEE = re.compile(r"committee|cmte|(?<![a-z])coc(?![a-z])", re.IGNORECASE)
 
-#: A chair announcement's title: a ``chair`` word (never the tail of ``wheelchair``) plus an
-#: ``elect`` word or a ``committee`` word. The 2024-25 cycle's three HDC announcements match,
-#: and caucus-chair statements, caucus leadership posts and daily e-clips don't (#647).
+#: A chair announcement's title (#647): a ``chair`` word (never the tail of ``wheelchair``)
+#: plus a ``committee`` word, or an ``elect`` word in a title that names no ``caucus`` — a
+#: caucus officer's election ("elected Vice Chair of the House Democratic Caucus") is not a
+#: committee one (#704). Caucus-chair statements, caucus leadership posts and daily e-clips
+#: don't match.
 _CHAIR = re.compile(r"\bchair", re.IGNORECASE)
-_ELECT_OR_COMMITTEE = re.compile(r"\belect|\bcommittee", re.IGNORECASE)
+_ELECT = re.compile(r"\belect", re.IGNORECASE)
+_COMMITTEE_WORD = re.compile(r"\bcommittee", re.IGNORECASE)
+_CAUCUS = re.compile(r"\bcaucus", re.IGNORECASE)
+
+#: A slate's title (#704): a ``committee`` word plus a ``leadership`` word. The 2027-28 slate,
+#: "House Democrats name committee leadership for 2027-28", has no ``chair`` word at all.
+_LEADERSHIP = re.compile(r"\bleadership", re.IGNORECASE)
 
 #: A WordPress upload path's month folder: ``.../uploads/<yyyy>/<mm>/<file>``.
 _UPLOAD_MONTH = re.compile(r"/(?P<year>\d{4})/(?P<month>\d{2})/[^/]+$")
@@ -85,8 +94,13 @@ def committee_shaped(text: str) -> bool:
 
 
 def chair_post(title: str) -> bool:
-    """A press-release title announcing a committee chair."""
-    return bool(_CHAIR.search(title) and _ELECT_OR_COMMITTEE.search(title))
+    """A press-release title announcing a committee chair, or a slate of them."""
+    committee = bool(_COMMITTEE_WORD.search(title))
+    if committee and _LEADERSHIP.search(title):
+        return True
+    if not _CHAIR.search(title):
+        return False
+    return committee or bool(_ELECT.search(title) and not _CAUCUS.search(title))
 
 
 def _filename(url: str) -> str:
