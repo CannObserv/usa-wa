@@ -139,3 +139,10 @@ class TestARefusedEmail:
         unsigned = slate_email(last_hop_signs=[b"from", b"to", b"date", b"message-id"])
         with pytest.raises(UnverifiedEmail, match="subject"):
             verify_legislature_email(unsigned, arc_key_txt())
+
+
+def test_a_date_without_a_zone_is_read_as_utc() -> None:
+    """CR 1: RFC 5322's ``-0000`` is UTC with no local zone, never the host's time."""
+    message = govdelivery_message().replace(b"+0000", b"-0000")
+    email = verify_legislature_email(slate_email(message=message), arc_key_txt())
+    assert email.sent_at == datetime(2026, 12, 7, 20, 41, 44, tzinfo=UTC)

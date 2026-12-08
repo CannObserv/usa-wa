@@ -241,9 +241,11 @@ def verify_legislature_email(raw: bytes, arc_key: bytes) -> VerifiedEmail:
     if not _on_legislature(from_domain):
         raise UnverifiedEmail(f"From {from_domain!r} is not on {LEGISLATURE_DOMAIN}")
     try:
-        sent_at = parsedate_to_datetime(_one(message, "Date")).astimezone(UTC)
+        sent_at = parsedate_to_datetime(_one(message, "Date"))
     except (TypeError, ValueError) as exc:
         raise UnverifiedEmail("the Date header can't be read") from exc
+    # RFC 5322's ``-0000`` is UTC with no local zone: naive here, never the host's time.
+    sent_at = sent_at.replace(tzinfo=UTC) if sent_at.tzinfo is None else sent_at.astimezone(UTC)
     message_id = _one(message, "Message-ID").strip().strip("<>").strip()
     text = _text_parts(message)
     hosts = {m.lower().removeprefix("www.") for m in _HOST.findall(text)}
