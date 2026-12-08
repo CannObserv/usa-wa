@@ -4,7 +4,9 @@
 
 Phase A of the archive ingest (#585 audit, § Recommendation 3): one resource,
 ``sos-results-archive:workbook``, under its own slug ``usa_wa_sos_results_archive``. Nothing
-parses it yet (#140 does), so no published dataset changes.
+parses it yet (#140 does). The one published change is the attestation: ``stg_raw_fetches``
+discovers sources from the raw root, so the next nightly after a real run publishes one row for
+the workbook (its sha256, fetch time and URL), which #140's citations will join through.
 
 **On demand, not nightly.** The archive is closed: a 1910–2006 file the SOS uploaded once
 (2026-04). A real run is started by hand: one landing GET, one workbook GET.

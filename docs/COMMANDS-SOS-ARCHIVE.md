@@ -19,6 +19,9 @@ uv run python -m usa_wa_adapter_sos.archive.raw_harvest
 - **Where it writes:** `raw/usa_wa_sos_results_archive/`, resource `sos-results-archive:workbook`.
   **Load the env first** (`USA_WA_RAW_ROOT`), or run from the primary checkout. The
   `sos_results_archive_harvest_complete` line names the absolute store it wrote.
+- **What it publishes:** nothing is parsed (#140 does that), but the next nightly's
+  `stg_raw_fetches` gains one row for the workbook: that dataset discovers every slug under the
+  raw root. Expected, not drift.
 - **What the manifest entry keeps:** the resolved href as `url`, the response's `etag` and
   `last_modified`, and the `sheets` list. `latest.json` keeps only the sha, so the re-check
   reads the validators from the entry.
