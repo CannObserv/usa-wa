@@ -10,17 +10,16 @@ consumes — the House analog of :func:`sponsors.projector.build_sponsor_observa
 the Senate seat). No PDC winner cohort: PDC is demoted to the ``person_wa_pdc`` cross-link only.
 
 Pure — no DB, no session. A sitting member with **no resolvable SOS position** (LD not in the
-archive, an SOS match miss, or a pre-2008 biennium below the votewa floor) emits **nothing**,
-counted ``missing_position`` (OQ1 / #101: a post-1965 unknown position is a data gap, not a
-position-less ``state_representative`` seat, which would be a false structural claim — PM's
+archive, an SOS match miss, or a biennium no ballot covers: before 1991-92 since #140) emits
+**nothing**, counted ``missing_position`` (OQ1 / #101: a post-1965 unknown position is a data gap,
+not a position-less ``state_representative`` seat, which would be a false structural claim — PM's
 ``requires_qualifier`` refused the same shape; the genuine pre-1965 at-large seat is #230) —
-**unless** the within-LD elimination (#103) resolves it: the chamber seats exactly 2 members/LD,
-so an LD with exactly one ballot-claimed seat and exactly one unmatched sitting member gives
-that member the remaining position deterministically. This seats a mid-biennium appointee (never
-on the ballot — Obras/Salahuddin 2025-26) and heals a ballot↔roster name change
-(Caldier→Valdez, McCabe→Mosbrucker) alike; inferred seats are tracked in ``inferred_keys``
-(the PDC #74 precedent) so the operator can audit them (the emitter, until #412 PR F, also
-cited the roster wire).
+**unless** the within-LD elimination (#103) resolves it: the chamber seats exactly 2 members/LD, so
+an LD with exactly one ballot-claimed seat and exactly one unmatched sitting member gives that
+member the remaining position deterministically. This seats a mid-biennium appointee (never on the
+ballot — Obras/Salahuddin 2025-26) and heals a ballot↔roster name change (Caldier→Valdez,
+McCabe→Mosbrucker) alike; inferred seats are tracked in ``inferred_keys`` (the PDC #74 precedent) so
+the operator can audit them (the emitter, until #412 PR F, also cited the roster wire).
 
 A ``seed_positions`` entry (#118, from :mod:`.backchain`) likewise seats an otherwise-unmatched
 member rostered in that LD — a Position back-chained from a later biennium's ballot anchor — and
@@ -86,8 +85,8 @@ def build_house_seat_observations(
     by elimination (#103) when the roster has exactly 2 sitting members and exactly one seat is
     ballot-claimed — no party constraint (the position is the seat, not the ballot name).
     Guardrails decline everything else: a 3-member roster (a named predecessor still claims
-    their seat — sequential occupancy), a double-unmatched LD, and the pre-2008 era (no seat is
-    ever ballot-claimed) all stay honest ``missing_position`` gaps.
+    their seat — sequential occupancy), a double-unmatched LD, and a biennium no ballot covers
+    (no seat is ever ballot-claimed) all stay honest ``missing_position`` gaps.
 
     ``seed_positions`` (``{ld: {member_id: qualifier}}``, #118) back-chains a member's Position
     from a later biennium's ballot anchor. A seed is applied only to an otherwise-unmatched
