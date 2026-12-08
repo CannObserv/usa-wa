@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - content.govdelivery.com
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://content.govdelivery.com/accounts/WALEGHDCMEDIA/bulletins
+  response:
+    body:
+      string: <html><body>You are being <a href="http://content.govdelivery.com/session/new">redirected</a>.</body></html>
+    headers:
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '108'
+      content-security-policy:
+      - 'default-src * data: ''unsafe-eval'' ''unsafe-inline''; worker-src ''self''
+        blob:; frame-ancestors ''self'''
+      content-type:
+      - text/html; charset=utf-8
+      date:
+      - Tue, 08 Dec 2026 20:26:06 GMT
+      location:
+      - http://content.govdelivery.com/session/new
+      p3p:
+      - CP="CAO DSP COR ADM DEV TAIo PSAo IVAo IVDo OUR DELo SAMo OTRo BUS UNI PRE",
+        policyref="/w3c/p3p.xml"
+      pragma:
+      - no-cache
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      strict-transport-security:
+      - max-age=31536000
+      x-content-type-options:
+      - nosniff
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - f6754aaa-c354-4c05-843c-ba695a9d3545
+      x-runtime:
+      - '0.013065'
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 302
+      message: Moved Temporarily
+version: 1

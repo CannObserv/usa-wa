@@ -18,6 +18,7 @@ from clearinghouse_core.rawstore import (
     PROVENANCE_KEY,
     PROVENANCE_OPERATOR_SUPPLIED,
     RawStore,
+    ingest_operator_bytes,
     ingest_operator_file,
     record_fetch,
     verify_store,
@@ -425,7 +426,10 @@ class TestIngestOperatorFile:
         )
         assert fetch.sha256 == SHA
 
-    @pytest.mark.parametrize("stated_url", ["", "   ", "a.pdf", "file:///home/x/a.pdf"])
+    @pytest.mark.parametrize(
+        "stated_url",
+        ["", "   ", "a.pdf", "file:///home/x/a.pdf", "mailto:x@example.org", "urn:", "urn:x"],
+    )
     def test_the_stated_url_must_be_a_web_address(self, store, tmp_path, stated_url) -> None:
         with pytest.raises(ValueError, match="stated_url"):
             ingest_operator_file(store, "doc:1", self._file(tmp_path), stated_url=stated_url)
@@ -476,3 +480,57 @@ class TestIngestOperatorFile:
         result = verify_store(store.root, store.source)
         assert result.clean
         assert result.objects_verified == 1
+
+    def test_a_urn_names_a_document_with_no_web_address(self, store: RawStore, tmp_path) -> None:
+        """#704: an email has no address to fetch it from. A ``urn:`` names it without
+        claiming a location, and without the per-recipient Message-ID itself."""
+        ingest_operator_file(
+            store, "doc:1", self._file(tmp_path), stated_url="urn:usa-wa:message-id-sha256:ab12"
+        )
+        [manifest] = store.manifest_paths()
+        [entry] = json.loads(manifest.read_text())["entries"]
+        assert entry["url"] == "urn:usa-wa:message-id-sha256:ab12"
+
+
+class TestIngestOperatorBytes:
+    """#704: bytes an adapter derived from a handed-over file (an email reduced to its signed
+    headers) go in through the same checks, with no temporary file."""
+
+    def test_bytes_land_with_operator_provenance(self, store: RawStore) -> None:
+        fetch = ingest_operator_bytes(
+            store, "doc:1", BODY, stated_url="https://example.org/a", extra={"k": "v"}
+        )
+        assert fetch.sha256 == SHA
+        assert store.object_path(SHA).read_bytes() == BODY
+        [manifest] = store.manifest_paths()
+        [entry] = json.loads(manifest.read_text())["entries"]
+        assert entry[PROVENANCE_KEY] == PROVENANCE_OPERATOR_SUPPLIED
+        assert entry["k"] == "v"
+
+    def test_empty_bytes_are_refused(self, store: RawStore) -> None:
+        with pytest.raises(ValueError, match="empty"):
+            ingest_operator_bytes(store, "doc:1", b"", stated_url="https://example.org/a")
+        assert store.manifest_paths() == []
+
+    def test_a_stated_digest_must_match(self, store: RawStore) -> None:
+        with pytest.raises(ValueError, match="sha256"):
+            ingest_operator_bytes(
+                store, "doc:1", BODY, stated_url="https://example.org/a", expected_sha256="0" * 64
+            )
+        assert store.manifest_paths() == []
+
+    def test_the_stated_url_is_checked(self, store: RawStore) -> None:
+        with pytest.raises(ValueError, match="stated_url"):
+            ingest_operator_bytes(store, "doc:1", BODY, stated_url="file:///x")
+        assert store.manifest_paths() == []
+
+
+def test_a_refused_handover_is_refused_before_the_file_is_read(store: RawStore, tmp_path) -> None:
+    """CR 5: what the caller stated is checked first, so the reason names it."""
+    missing = tmp_path / "never-written.pdf"
+    with pytest.raises(ValueError, match="sha256"):
+        ingest_operator_file(
+            store, "doc:1", missing, stated_url="https://example.org/a", extra={"sha256": "x"}
+        )
+    with pytest.raises(ValueError, match="stated_url"):
+        ingest_operator_file(store, "doc:1", missing, stated_url="file:///x")

@@ -1,0 +1,2 @@
+name	type	ttl	recorded_utc	sha256_of_txt	tool
+arc-20260327._domainkey.google.com	TXT	3600	2026-12-08T20:27:06Z	8416b1cd366bd013c510810685953b38028626ee5a7f2e7c63c7da434a54f569	dig 9 (system resolver), one query, #704 owner OK 2026-12-08

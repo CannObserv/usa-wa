@@ -22,6 +22,9 @@ dev = [
     # .pre-commit-config.yaml. Present transitively via pre-commit, but a gate
     # test must not depend on another package's dependency tree staying put.
     "pyyaml>=6.0,<7",
+    # The #704 signed-email tests mint throwaway RSA keys to sign a synthetic message.
+    # Present transitively, declared for the same reason as pyyaml above.
+    "cryptography>=50.0.0,<51",
     # Floor = the fix for pytest 8.4.2's two OSV advisories (#499); keep it.
     "pytest>=9.2.0,<10",
     "pytest-asyncio>=1.4.1,<2",

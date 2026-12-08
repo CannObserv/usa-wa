@@ -19,7 +19,7 @@ shape, never by a filename, because the filenames change every cycle:
 | Caucus | Route | Shape |
 |---|---|---|
 | SDC | on-site WordPress media library (`/wp-json/wp/v2/media`) | a PDF uploaded in the window whose filename or title has `committee`, `cmte` or `COC` |
-| HDC | on-site RSS feed (`/feed/?paged=N`), walked back to the window's start. The REST API answers 403 | a post whose title has `chair` and either `elect` or `committee` |
+| HDC | on-site RSS feed (`/feed/?paged=N`), walked back to the window's start. The REST API answers 403. A slate sent only by email comes by [the operator-supplied email](#the-operator-supplied-email) | a post whose title has `chair` plus `committee`, or `chair` plus `elect` and no `caucus` (a caucus officer); or a slate, `committee` plus `leadership` (#704) |
 | SRC, HRC | **Internet Archive only** (CDX over `<host>/wp-content/uploads/<yyyy>/<mm>/`, one query per month of the window, then the `id_` copy). The sites refuse automated clients, and we never impersonate a browser | an upload in the window's months with a committee token |
 
 The window is 2026-11-01 through day one, 2027-01-11 (`CURRENT_CYCLE` in
@@ -43,7 +43,7 @@ Exit codes:
   - **`vanished`:** discovery found nothing although the store holds what it found before.
   - **`cycle_closed`:** see below.
 - **`1`:** a bug.
-- **`2`:** an incomplete or refused `--from-file`.
+- **`2`:** an incomplete or refused `--from-file` or `--from-email`.
 
 ## The daily re-check, and its end
 
@@ -82,3 +82,51 @@ python -m usa_wa_adapter_legislature.caucus.raw_harvest --caucus src \
 
 The manifest entry carries `provenance: operator-supplied`. The local path is never recorded.
 The generic path under it is `clearinghouse_core.rawstore.ingest_operator_file`.
+
+## The operator-supplied email
+
+For a slate a caucus sends only as a media-list email through the legislature's GovDelivery
+service (`updates.leg.wa.gov`), as House Democrats did on 2026-12-07 (#704). Its bulletin
+archive needs a login (`docs/research/cassettes/704/`), so the owner's copy is the source:
+
+```bash
+python -m usa_wa_adapter_legislature.caucus.raw_harvest --caucus hdc \
+    --from-email /path/outside/the/repo/slate.eml \
+    --arc-key-file docs/research/cassettes/704/arc-20260327._domainkey.google.com.txt \
+    [--seen-on YYYY-MM-DD] [--dry-run]
+```
+
+- **`--from-email`** is the original `.eml` as exported, never a rendering: a PDF adds pages
+  produced at render time. Keep it outside the repo.
+- **It is checked by its ARC chain, not DKIM.** The mailing list it came through stripped the
+  legislature's own signature. Each Google hop sealed what it saw, and the first recorded
+  `dkim=pass` for `updates.leg.wa.gov`. Refused, exit `2`, nothing written, unless:
+  - the chain verifies, every seal by a trusted sealer (`google.com`) under one selector;
+  - the first hop recorded a DKIM pass on `leg.wa.gov`;
+  - the first hop's body hash equals the body's (a footer a later hop sealed in fails here);
+  - the signed `From` is on `leg.wa.gov`, and the last seal signs `From`, `Subject`, `Date`
+    and `Message-ID`;
+  - the body links to `--caucus`'s site and to no other caucus's. The list headers can't say
+    which caucus sent it: the mailing list replaces them.
+- **`--arc-key-file`** is the sealer's DKIM TXT record, looked up once and recorded
+  (`KEYS.tsv` there gives its digest and date). The job never touches DNS, so the archived
+  bytes still verify after Google rotates the key. A message sealed under a new selector needs
+  its key recorded first: one lookup, on the owner's OK.
+- **`--seen-on`** defaults to the day the message was sent.
+
+**What is archived** is the message reduced to the `ARC-*` headers, the headers the last seal
+signs and the MIME structure headers, as `message/rfc822`, re-verified before it is written.
+The trace headers (`Delivered-To`, `Received`, …) go, and the individual recipient with them.
+The list address and the subscriber tokens stay in the object, because the signatures cover
+them: the object is private (the raw store and the #434 backup), and no manifest or log
+carries them.
+
+**The manifest entry** is `provenance: operator-supplied` and `stage: proposed`: a slate names
+projected officers, confirmed by the chamber's vote on day one and subject to change until
+then. It records the subject, the date, the sender's domain, the first hop's DKIM domain and
+selector, the ARC sealer, key and key digest, and the GovDelivery account the body names. The
+`Message-ID` is per recipient, so only its digest is recorded: the `url` is
+`urn:usa-wa:message-id-sha256:<hex>` and the document path `email/<first 16 hex>`. An export of
+the same message again writes nothing. The daily re-check counts it in `held`, never as
+`vanished`. The generic path under it is `clearinghouse_core.rawstore.ingest_operator_bytes`.
+
