@@ -159,19 +159,27 @@ class TestWinners:
         assert position_for(by_year[1992], 31, fold_token("Winner"), None) == "Position 1"
         assert position_for(by_year[1992], 31, fold_token("Thomas"), None) is None
 
-    def test_staged_dicts_with_string_cells_reduce_alike(self) -> None:
-        """The dbt model hands rows back through a frame: ints may arrive as numpy ints."""
-        rows = [
-            {
+    def test_frame_rows_read_a_null_count_as_missing(self) -> None:
+        """The dbt model hands rows back through a frame, where a null ``votes`` BIGINT is
+        ``NaN``. It reads as a missing count: a sole candidacy is still seated, a contested
+        race with one is never ranked."""
+
+        def row(ld: int, candidate: str, votes: float) -> dict[str, object]:
+            return {
                 "election_year": 1990,
-                "ld": 1,
+                "ld": ld,
                 "position": "1",
-                "candidate": "Nancy Rust",
+                "candidate": candidate,
                 "party": "Democratic",
-                "votes": 10,
+                "votes": votes,
             }
-        ]
-        assert position_for(archive_house_winners(rows)[1990], 1, "rust", None) == "Position 1"
+
+        nan = float("nan")
+        by_year = archive_house_winners(
+            [row(1, "Nancy Rust", nan), row(2, "Counted One", 10), row(2, "Blank Two", nan)]
+        )
+        assert position_for(by_year[1990], 1, "rust", None) == "Position 1"
+        assert position_for(by_year[1990], 2, "counted", None) is None
 
     def test_the_curated_alias_positions_its_own_race(self) -> None:
         """Without it Thibaudeau publishes at LD 43 Position 2 for 1993-94, a wrong seat."""
