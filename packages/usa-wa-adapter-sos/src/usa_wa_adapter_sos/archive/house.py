@@ -203,10 +203,11 @@ def _repeated_races(races: Races) -> set[tuple[str, Office]]:
     first: dict[tuple[str, Office, tuple[int, ...]], tuple[int, str]] = {}
     repeats: set[tuple[str, Office]] = set()
     for year, kind, election, office in sorted(races, key=lambda k: (k[0], k[2])):
-        counts = [votes for _, _, votes in races[(year, kind, election, office)]]
-        if any(votes is None for votes in counts):
+        candidacies = races[(year, kind, election, office)]
+        counts = [votes for _, _, votes in candidacies if votes is not None]
+        if len(counts) < len(candidacies):
             continue
-        signature = (kind, office, tuple(sorted(counts)))  # type: ignore[arg-type]
+        signature = (kind, office, tuple(sorted(counts)))
         seen = first.setdefault(signature, (year, election))
         if seen != (year, election):
             repeats.add((election, office))
