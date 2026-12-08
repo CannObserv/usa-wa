@@ -1,0 +1,63 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.sos.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://www.sos.wa.gov/sites/default/files/2026-04/Washington%20State%20Elections%20Results%20Archive.xlsx
+  response:
+    body:
+      string: !!binary |
+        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
+        BQAFAEUBAAALBAAAAAA=
+    headers:
+      cache-control:
+      - public, max-age=7200
+      content-length:
+      - '1382'
+      content-type:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      date:
+      - Tue, 08 Dec 2026 14:44:47 GMT
+      etag:
+      - '"69ded51b-263345"'
+      last-modified:
+      - Wed, 15 Apr 2026 00:00:27 GMT
+      server:
+      - cloudflare
+    status:
+      code: 200
+      message: OK
+version: 1
