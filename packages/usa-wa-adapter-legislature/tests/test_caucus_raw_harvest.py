@@ -810,8 +810,10 @@ class TestOperatorEmail:
     def test_a_second_export_of_the_message_writes_nothing(self, tmp_path) -> None:
         """Trace headers differ between exports; the archived bytes don't."""
         root = tmp_path / "raw"
-        self._ingest(root, tmp_path)
-        again = self._ingest(root, tmp_path, message=with_trace(slate_email()))
+        # One message: each seal stamps its time (t=), so a fresh build is another message.
+        message = slate_email()
+        self._ingest(root, tmp_path, message=message)
+        again = self._ingest(root, tmp_path, message=with_trace(message))
         assert again.unchanged
         assert len(_store(root, HDC).manifest_paths()) == 1
 
