@@ -179,6 +179,10 @@ class SpanInputs:
     #: SOS legislative-results rows — the ballot that positions a House seat
     #: (#101). Refused empty under a live sponsor corpus for the same reason.
     sos_results: list[dict[str, Any]] = field(default_factory=list)
+    #: #140: the results archive's House general candidacies (``stg_sos_archive_house``), the
+    #: ballot for the WSL era's generals before 2008. Refused empty under a corpus reaching
+    #: 1991-92, for the same reason.
+    sos_archive: list[dict[str, Any]] = field(default_factory=list)
     #: #600's first evidence for a member-elect: each member's first archived WSL listing
     #: (``stg_wsl_first_seen``) and the archived election JSON (``stg_sos_election``).
     #: Empty builds no member-elect, never a guessed window.
@@ -547,6 +551,7 @@ def build_all_spans(
             sponsors=inputs.sponsors,
             committee_members=inputs.committee_members,
             sos_results=inputs.sos_results,
+            sos_archive=inputs.sos_archive,
             events=inputs.events,
             current_biennium=current_biennium,
             as_of=as_of,

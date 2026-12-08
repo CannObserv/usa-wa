@@ -107,3 +107,43 @@ def test_sos_election_rows_one_per_distinct_wire_at_its_first_fetch(tmp_path) ->
     assert rows[1]["sha256"] == store.put_object(official)[0]
     assert rows[1]["resource_id"] == "sos-election:20261103"
     assert set(rows[0]) == set(sos.ELECTION_SCHEMA)
+
+
+def _archive_row(year: int, candidate: str = "Nancy Rust") -> dict:
+    return {
+        "election_year": year,
+        "ld": 1,
+        "position": "1",
+        "candidate": candidate,
+        "party": "Democratic",
+        "votes": 18999,
+    }
+
+
+def test_archive_house_rows_keep_the_wsl_era_generals(tmp_path) -> None:
+    """#140: the archive's House generals that seat a WSL biennium, and no others. The
+    earlier generals are verified (#585) but wait on a pre-WSL build."""
+    store = _store(tmp_path, "usa_wa_sos_results_archive", {"sos-results-archive:workbook": b"w"})
+
+    def parse(wire: bytes):
+        assert wire == b"w"
+        return [_archive_row(1988), _archive_row(1990), _archive_row(2006), _archive_row(2008)]
+
+    rows = sos.archive_house_rows(store, parse=parse)
+    assert [r["election_year"] for r in rows] == [1990, 2006]
+    assert rows[0] == {
+        **_archive_row(1990),
+        "source": "usa_wa_sos_results_archive",
+        "resource_id": "sos-results-archive:workbook",
+    }
+    assert set(rows[0]) == set(sos.ARCHIVE_HOUSE_SCHEMA)
+
+
+def test_the_archive_years_run_from_the_wsl_floors_general_to_the_claims_ceiling() -> None:
+    """Derived, not literal: the general that seats ``GetSponsors``' 1991-92 floor, through
+    the ``house_general`` claim's last year."""
+    assert sos.ARCHIVE_HOUSE_YEARS == (1990, 2006)
+
+
+def test_an_empty_archive_store_stages_nothing(tmp_path) -> None:
+    assert sos.archive_house_rows(RawStore(tmp_path, "usa_wa_sos_results_archive")) == []

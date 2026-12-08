@@ -1,5 +1,5 @@
-"""The results archive's resource id (#638), shared by the raw harvest and, later, the #140
-staging model that reads it.
+"""The results archive's resource id (#638), shared by the raw harvest and the #140 staging
+model that reads it (``stg_sos_archive_house``).
 
 One resource: the archive is one workbook. Its key names the document, not its years or its
 upload month, so a re-upload lands as a new sha256 of the same resource.

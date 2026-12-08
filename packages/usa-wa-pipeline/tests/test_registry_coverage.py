@@ -13,7 +13,14 @@ from dataclasses import replace
 from datetime import date
 
 import pytest
-from staging_fakes import CURRENT, ballot_row, roster_row, sponsor_row, write_staging_db
+from staging_fakes import (
+    CURRENT,
+    archive_row,
+    ballot_row,
+    roster_row,
+    sponsor_row,
+    write_staging_db,
+)
 
 from clearinghouse_core.job import OUTCOME_DEGRADED, OUTCOME_FAILED, OUTCOME_OK, JobContext
 from clearinghouse_domain_legislative.seat_clipping import CapacityPeriod
@@ -137,6 +144,7 @@ def _staging(**over) -> dict:
         "committee_members": [],
         "roster": [roster_row()],
         "sos_results": [ballot_row()],
+        "sos_archive": [archive_row()],
     }
     staging.update(over)
     return staging
@@ -184,6 +192,7 @@ def test_a_registry_binding_everything_passes():
         ({"sponsors": []}, "empty_sponsors"),
         ({"roster": []}, "empty_roster_rows"),
         ({"sos_results": []}, "empty_sos_rows"),
+        ({"sos_archive": []}, "empty_archive_rows"),
     ],
 )
 def test_a_build_missing_an_input_degrades_rather_than_passing(over, reason):
@@ -282,6 +291,7 @@ async def test_the_job_reads_the_build_and_the_registry(db_session, tmp_path):
         sponsors=[sponsor_row()],
         roster=[roster_row()],
         sos=[ballot_row()],
+        archive=[archive_row()],
     )
     ctx = JobContext(
         name="registry-coverage",

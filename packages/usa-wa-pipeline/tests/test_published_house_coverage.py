@@ -1,32 +1,30 @@
-"""Acceptance (#591, inherited by #140): pre-2008 ballots take no published House day.
+"""Acceptance (#591, then #140): the archive's 1990–2006 ballots take no House day.
 
 Over the **full current published set**: the latest ``assignments`` version in the
 catalog, rebuilt the way the ``assignments`` model builds it (the built duckdb's own
-staging tables, the operator events, the person crosswalk), plus the 1990–2006
-archive ballots. Three checks:
+staging tables, the operator events, the person crosswalk). Two rebuilds are compared:
+**with** the staged archive (``stg_sos_archive_house``, as the model reads it) and
+**without** it, the build as it stood before #140. Four checks:
 
-1. **No published House span is lost.** Every day a published ``chamber-house`` tenure
-   holds is still held by the same member in the same seat. Read in days: a backfill
-   re-keys each tenure it deepens (:mod:`usa_wa_pipeline.house_coverage`).
+1. **No House span the build held without the archive is lost.** Every day such a
+   ``chamber-house`` tenure holds is still held by the same member in the same seat.
+   Read in days: the archive re-keys each tenure it deepens
+   (:mod:`usa_wa_pipeline.house_coverage`).
 2. **The five successors keep their seats.** These are the mid-biennium successions
    that the back-chain alone seated before the archive. Each successor keeps their
-   published dates and bases. Each predecessor's tenure in the seat ends, dated, on
-   their ``departed`` event, before the seating.
-3. **The 30 unpositioned member-bienniums can only fall.** Measured by date overlap
+   dates and bases. Each predecessor's tenure in the seat ends, dated, on their
+   ``departed`` event, before the seating.
+3. **The unpositioned member-bienniums can only fall.** Measured by date overlap
    through 2007-08. The test fails on any move, in either direction, so each move is
    named where the pin changes.
+4. **#383's three Era A members are seated** for 1991-92, at the seat the archive gives.
 
-**The ballots** are ``fixtures/sos_archive_house_general_winners_1990_2006.csv``. They
-come from the SOS results archive xlsx that #585 audited and #638 lands in the raw
-store. The fixture keeps the even-year General House races of 1990–2006, one strict
-top-vote winner per (election, LD, Position), and no other rows:
-
-- no odd-year row (#585: never read a Position from one);
-- no tie (there are none);
-- no scattering or write-in;
-- names verbatim, with no normalising or fuzzy matching.
-
-#140 swaps the fixture for the staged archive.
+**The ballots** were a fixture of the archive's winners until #140, which stages the
+archive itself (the same 879 winners, now through the curated aliases). The precondition
+is that the rebuild **from the store's own staging** reproduces the published rows: before
+the first nightly that publishes #140 the published rows are the without-archive build, and
+from it the with-archive one. A store built before #140 has no ``stg_sos_archive_house``,
+and the test skips on it: rebuild the store first.
 
 **Integration tier.** The test reads the published tree (``USA_WA_DATASETS_ROOT``), the
 store that built it (``USA_WA_PIPELINE_DB``), and the person crosswalk and operator
@@ -51,12 +49,14 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import duckdb
 import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from clearinghouse_core.registry import KIND_PERSON
 from clearinghouse_core.testing import production_database_url
+from usa_wa_pipeline.conformed import house as house_module
 from usa_wa_pipeline.conformed.capacity import seat_capacity
 from usa_wa_pipeline.conformed.spans import (
     SpanInputs,
@@ -70,13 +70,11 @@ from usa_wa_pipeline.house_coverage import KIND, lost_house_days, unpositioned_m
 from usa_wa_pipeline.operator_read import operator_event_rows
 from usa_wa_pipeline.publish import pipeline_db_path
 from usa_wa_pipeline.registry_read import crosswalk_rows
-from usa_wa_pipeline.staging_read import load_staging
+from usa_wa_pipeline.staging_read import STAGING_INPUTS, load_staging
 
 # ``db`` as well as ``integration`` (#185): the test opens its own engine on the production
 # registry, so the conftest's fixture sweep cannot see that it needs a database.
 pytestmark = [pytest.mark.integration, pytest.mark.db]
-
-FIXTURE = Path(__file__).parent / "fixtures" / "sos_archive_house_general_winners_1990_2006.csv"
 
 #: The archive's last year: unpositioned member-bienniums are counted through it.
 THROUGH = "2007-08"
@@ -144,17 +142,8 @@ def _published_assignments() -> list[dict[str, Any]]:
     return rows
 
 
-def _fixture_ballots(staged: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The fixture rows in the staging shape: every staged column, the absent ones null."""
-    assert staged, "the store stages no SOS ballot rows: no shape to stage the fixture in"
-    columns = list(staged[0])
-    with FIXTURE.open(newline="") as f:
-        return [{c: row.get(c) for c in columns} for row in csv.DictReader(f)]
-
-
-def _rebuild(staging: dict, events: list, persons: dict, extra_ballots: list) -> list[dict]:
-    """The ``assignments`` model's sequence, with ``extra_ballots`` staged beside SOS's."""
-    staging = dict(staging, sos_results=[*staging["sos_results"], *extra_ballots])
+def _rebuild(staging: dict, events: list, persons: dict) -> list[dict]:
+    """The ``assignments`` model's sequence over ``staging``."""
     families = build_families(
         SpanInputs(**staging, events=events),
         current_biennium=current_biennium(),
@@ -162,6 +151,23 @@ def _rebuild(staging: dict, events: list, persons: dict, extra_ballots: list) ->
     )
     rows, _ = assignment_rows(families, persons, capacity=seat_capacity(staging["roster"]))
     return rows
+
+
+def _rebuild_without_archive(staging: dict, events: list, persons: dict) -> list[dict]:
+    """The build as it stood before #140. The refusal of an empty archive under a corpus
+    reaching 1991-92 is lifted for this control alone: that refusal is #140's own guard."""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(house_module, "_reaches_the_archive_floor", lambda _rows: False)
+        return _rebuild(dict(staging, sos_archive=[]), events, persons)
+
+
+def _stages_the_archive(store: Path) -> bool:
+    con = duckdb.connect(str(store), read_only=True)
+    try:
+        tables = {name for (name,) in con.execute("show tables").fetchall()}
+    finally:
+        con.close()
+    return STAGING_INPUTS["sos_archive"] in tables
 
 
 def _registry_reads(database_url: str) -> tuple[list, list]:
@@ -193,14 +199,18 @@ def built(tmp_path_factory) -> dict[str, Any]:
         pytest.skip(f"no pipeline store at {store}: set USA_WA_PIPELINE_DB")
     copy = tmp_path_factory.mktemp("store") / "pipeline.duckdb"
     shutil.copyfile(store, copy)
+    if not _stages_the_archive(copy):
+        pytest.skip(f"the store at {store} predates #140's stg_sos_archive_house: rebuild it")
     staging = load_staging(str(copy))
+    assert staging["sos_archive"], "the store stages no archive rows: the raw store lacks it"
     events, crosswalk = _registry_reads(database_url)
     persons = entity_index(crosswalk)
     return {
         "published": published,
         "sponsors": staging["sponsors"],
-        "control": _rebuild(staging, events, persons, []),
-        "backfilled": _rebuild(staging, events, persons, _fixture_ballots(staging["sos_results"])),
+        "as_built": _rebuild(staging, events, persons),
+        "without": _rebuild_without_archive(staging, events, persons),
+        "backfilled": _rebuild(staging, events, persons),
     }
 
 
@@ -225,11 +235,11 @@ def test_the_rebuild_reproduces_the_published_house_rows(built) -> None:
     latest ``assignments``, and this code builds it the same way."""
     published = sorted(_shape(r) for r in _house(built["published"]))
     assert published, "the published assignments hold no House tenure"
-    assert sorted(_shape(r) for r in _house(built["control"])) == published
+    assert sorted(_shape(r) for r in _house(built["as_built"])) == published
 
 
-def test_no_published_house_span_is_lost(built) -> None:
-    lost = lost_house_days(built["published"], built["backfilled"])
+def test_no_house_span_held_without_the_archive_is_lost(built) -> None:
+    lost = lost_house_days(built["without"], built["backfilled"])
     assert lost == [], [
         f"{row['span_key']} ({row['valid_from']}→{row['valid_to']}) not held from {first}"
         for row, first in lost
@@ -245,7 +255,7 @@ def test_the_successor_keeps_the_seat_and_the_predecessor_leaves_it_first(
             r for r in _house(rows) if r["member_id"] == member and r["span_discriminator"] == seat
         ]
 
-    [published] = [r for r in _held(built["published"], succ) if r["valid_from"] == seated]
+    [published] = [r for r in _held(built["without"], succ) if r["valid_from"] == seated]
     [kept] = [r for r in _held(built["backfilled"], succ) if r["valid_from"] == seated]
     assert _shape(kept)[1:] == _shape(published)[1:]
     assert kept["start_basis"] == "dated"

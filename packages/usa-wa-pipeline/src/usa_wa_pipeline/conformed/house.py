@@ -65,6 +65,7 @@ from usa_wa_adapter_legislature.sponsors.roster_hygiene import (
     committee_member_ids_by_biennium,
     stale_exclusions_by_biennium,
 )
+from usa_wa_adapter_sos.archive.house import archive_house_winners
 from usa_wa_adapter_sos.results.normalize import build_house_winners
 from usa_wa_common.ballot import HousePositionsByLd
 from usa_wa_common.legislative_calendar import WA_TERMS
@@ -72,10 +73,11 @@ from usa_wa_facts_seats.house.backchain import (
     MAX_BACKCHAIN_HOPS_DEFAULT,
     backchain_house_observations,
 )
-from usa_wa_facts_seats.house.positions import merge_positions
+from usa_wa_facts_seats.house.positions import biennium_election_years, merge_positions
 from usa_wa_facts_seats.house.roster import build_house_roster, house_mover_ids
 from usa_wa_pipeline.conformed.movers import carry_mover_house_tenures, chamber_moves
 from usa_wa_pipeline.conformed.wire import committee_rosters, sponsor_wire_rows
+from usa_wa_pipeline.staging.sos import ARCHIVE_HOUSE_YEARS
 
 logger = get_logger(__name__)
 
@@ -129,12 +131,41 @@ def house_winners_by_year(
     return {year: build_house_winners(rows) for year, rows in wires.items()}
 
 
+def ballot_winners_by_year(
+    sos_results: list[dict[str, Any]], sos_archive: list[dict[str, Any]]
+) -> dict[int, HousePositionsByLd]:
+    """Both ballot producers' House winners, keyed by election year (#140).
+
+    Raises ``ValueError`` when both carry House winners for one year: the archive ends at 2006
+    and ``sos-legresults`` starts at 2008, so an overlap is a scope error upstream, and a union
+    would seat whichever spelling matched first."""
+    live = house_winners_by_year(sos_result_wires(sos_results))
+    archive = archive_house_winners(sos_archive)
+    both = sorted(year for year in live.keys() & archive.keys() if live[year] and archive[year])
+    if both:
+        raise ValueError(
+            f"the results archive and sos-legresults both stage House winners for {both}: the "
+            "two producers are selected by election year and never merged for one election"
+        )
+    return {**live, **archive}
+
+
+def _reaches_the_archive_floor(rows_by_biennium: dict[str, Any]) -> bool:
+    """Whether the corpus holds the biennium the archive's first general seats (1991-92, the
+    WSL floor): the real corpus always does; a synthetic one starts where its case does."""
+    return any(
+        biennium_election_years(biennium)[0] == ARCHIVE_HOUSE_YEARS[0]
+        for biennium in rows_by_biennium
+    )
+
+
 def build_house_spans(
     *,
     sponsors: list[dict[str, Any]],
     committee_members: list[dict[str, Any]],
     sos_results: list[dict[str, Any]],
     events: list[Any],
+    sos_archive: list[dict[str, Any]] | None = None,
     current_biennium: str,
     as_of: date,
     stale_min_coverage: float = STALE_MIN_COVERAGE_DEFAULT,
@@ -158,6 +189,10 @@ def build_house_spans(
     well inside the publish gate's 10% shrink threshold. Same rule as the #228
     deepening (CR 57) — an input whose absence deletes facts must refuse, not
     return empty.
+
+    ``sos_archive`` is ``stg_sos_archive_house`` (#140). It is refused empty under a
+    corpus that reaches the WSL floor (1991-92), for the same reason: Era A's House
+    seats are ~7% of the table, also inside the shrink threshold.
     """
     if not sponsors:
         return []
@@ -169,7 +204,14 @@ def build_house_spans(
             "nothing downstream would catch it."
         )
     rows_by_biennium = sponsor_wire_rows(sponsors)
-    winners = house_winners_by_year(sos_result_wires(sos_results))
+    if not sos_archive and _reaches_the_archive_floor(rows_by_biennium):
+        raise ValueError(
+            "the House Position seat needs the results archive for the WSL era's generals "
+            f"{ARCHIVE_HOUSE_YEARS[0]}-{ARCHIVE_HOUSE_YEARS[1]}: 0 stg_sos_archive_house rows "
+            "under a corpus reaching 1991-92. Publishing now would drop every Era A House seat, "
+            "inside the publish shrink threshold."
+        )
+    winners = ballot_winners_by_year(sos_results, sos_archive or [])
 
     # The #105 hygiene, in the Postgres tier's own order: stale exclusion, then
     # the #145 biennium-scoped operator exemption MINUS this biennium's movers

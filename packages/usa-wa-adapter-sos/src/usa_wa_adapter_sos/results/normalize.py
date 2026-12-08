@@ -21,6 +21,8 @@ position digit and separate cleanly; ``WRITE-IN`` candidacies are dropped.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
+from dataclasses import dataclass
 from typing import Any
 
 from usa_wa_common.ballot import HousePosition, SenateWinner
@@ -140,17 +142,58 @@ def build_senate_winners(rows: list[dict[str, Any]]) -> dict[int, SenateWinner]:
     return winners
 
 
+@dataclass(frozen=True)
+class HouseCandidacy:
+    """One parsed House candidacy, whatever wire it came from (#140): the results CSV's
+    ``Race`` label and the results archive's office columns both reduce to this.
+
+    ``alias_keys`` are curated canonical folds a spelling variant also answers to (the
+    archive's alias table); a wire with no alias step leaves it empty."""
+
+    ld: int
+    qualifier: str
+    candidate: str
+    party: str | None
+    votes: int | None
+    alias_keys: frozenset[str] = frozenset()
+
+
+def house_winners(candidacies: Iterable[HouseCandidacy]) -> dict[int, list[HousePosition]]:
+    """``{LD: [HousePosition]}`` of each ``(LD, qualifier)`` race's **winner**, the House
+    position map's only input (#123 hazard b for the odd specials, #590 for the even seating
+    general — a losing candidacy is no evidence of a seat).
+
+    The top-``Votes`` candidacy per race by :func:`_top_vote_winner` (a tie or an untrustworthy
+    count omits that seat; a sole candidacy is kept). A candidacy whose name folds to no key is
+    skipped. Shared by every ballot producer, so each reduces its races by one rule."""
+    by_race: dict[tuple[int, str], list[tuple[HousePosition, int | None]]] = {}
+    for candidacy in candidacies:
+        name_keys = surname_match_set(candidacy.candidate)
+        if not name_keys:
+            continue
+        position = HousePosition(
+            qualifier=candidacy.qualifier,
+            name_keys=frozenset(name_keys) | candidacy.alias_keys,
+            party_slug=sos_party_slug(candidacy.party),
+        )
+        by_race.setdefault((candidacy.ld, candidacy.qualifier), []).append(
+            (position, candidacy.votes)
+        )
+
+    winners: dict[int, list[HousePosition]] = {}
+    for (ld, _qualifier), ranked in by_race.items():
+        winner = _top_vote_winner(ranked)
+        if winner is not None:
+            winners.setdefault(ld, []).append(winner)
+    return winners
+
+
 def build_house_winners(rows: list[dict[str, Any]]) -> dict[int, list[HousePosition]]:
     """Group a legislative-results cohort's **House** rows by LD → the winning candidacy **per
-    (LD, position) race**: the House position map's only input (#123 hazard b for the odd
-    specials, #590 for the even seating general — a losing candidacy is no evidence of a seat, and
-    a general loser appointed to the LD's other seat resolved to the one they lost).
+    (LD, position) race**: :func:`house_winners` over the cohort's parsed rows.
 
-    Each seat is reduced to its **winner**: the top-``Votes`` non-write-in candidacy
-    per ``(LD, qualifier)`` race, by the same never-guess rule as :func:`build_senate_winners`
-    (:func:`_top_vote_winner` — a tie or an untrustworthy count omits that seat; a sole candidacy
-    is kept). ``WRITE-IN`` rows, Senate / other offices, and unparseable rows are skipped."""
-    by_race: dict[tuple[int, str], list[tuple[HousePosition, int | None]]] = {}
+    ``WRITE-IN`` rows, Senate / other offices, and unparseable rows are skipped."""
+    candidacies = []
     for row in rows:
         candidate = (row.get("Candidate") or "").strip()
         if candidate.upper() == _WRITE_IN or not candidate:
@@ -159,23 +202,12 @@ def build_house_winners(rows: list[dict[str, Any]]) -> dict[int, list[HousePosit
         if parsed is None:
             continue
         ld, qualifier = parsed
-        name_keys = surname_match_set(candidate)
-        if not name_keys:
-            continue
-        votes = _parse_votes(row.get("Votes"))
-        position = HousePosition(
-            qualifier=qualifier,
-            name_keys=frozenset(name_keys),
-            party_slug=sos_party_slug(row.get("Party")),
+        candidacies.append(
+            HouseCandidacy(
+                ld, qualifier, candidate, row.get("Party"), _parse_votes(row.get("Votes"))
+            )
         )
-        by_race.setdefault((ld, qualifier), []).append((position, votes))
-
-    winners: dict[int, list[HousePosition]] = {}
-    for (ld, _qualifier), candidacies in by_race.items():
-        winner = _top_vote_winner(candidacies)
-        if winner is not None:
-            winners.setdefault(ld, []).append(winner)
-    return winners
+    return house_winners(candidacies)
 
 
 def build_house_positions(rows: list[dict[str, Any]]) -> dict[int, list[HousePosition]]:

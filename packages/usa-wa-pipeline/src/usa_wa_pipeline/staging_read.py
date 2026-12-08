@@ -21,6 +21,7 @@ STAGING_INPUTS = {
     "committee_members": "stg_wsl_committee_members",
     "roster": "stg_roster_members",
     "sos_results": "stg_sos_results",
+    "sos_archive": "stg_sos_archive_house",
     "first_seen": "stg_wsl_first_seen",
     "elections": "stg_sos_election",
     "committee_officers": "stg_wsl_committee_officers",

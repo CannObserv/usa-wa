@@ -24,6 +24,7 @@ from usa_wa_adapter_sos.results.workbook import (
     is_workbook,
     legislative_rows,
     sheet_names,
+    sheet_tables,
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "results_20261103_all_results.xlsx"
@@ -194,6 +195,32 @@ def test_a_shared_string_index_past_the_table_is_unreadable() -> None:
     )
     with pytest.raises(WorkbookUnreadable, match="shared string"):
         legislative_rows(wire)
+
+
+class TestSheetTables:
+    """#140: every sheet's cells, the header row first, for a reader that finds its own columns
+    (the results archive's one sheet has none of the platform summary's)."""
+
+    def test_each_sheet_in_order_header_first(self) -> None:
+        wire = _workbook(
+            {
+                "Elections Database": [("ElectionID", "Votes"), ("1", 33850), ("2", None)],
+                "Notes": [("x",)],
+            }
+        )
+        assert sheet_tables(wire) == [
+            ("Elections Database", [["ElectionID", "Votes"], ["1", "33850"], ["2", None]]),
+            ("Notes", [["x"]]),
+        ]
+
+    def test_a_wire_that_is_no_workbook_is_unreadable(self) -> None:
+        with pytest.raises(WorkbookUnreadable):
+            sheet_tables(b"not a zip")
+
+    def test_the_size_cap_holds(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(workbook, "MAX_MEMBER_BYTES", 64)
+        with pytest.raises(WorkbookUnreadable, match="size cap"):
+            sheet_tables(_workbook({"Elections Database": _SUMMARY}))
 
 
 class TestSheetNames:
