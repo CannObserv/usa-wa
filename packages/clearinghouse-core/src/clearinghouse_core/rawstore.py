@@ -24,6 +24,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import secrets
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
@@ -315,6 +316,17 @@ class RawRun:
         return path
 
 
+#: A ``urn:<nid>:<nss>`` (RFC 8141), the stated name of a document no web address reaches.
+_URN = re.compile(r"^urn:[a-z0-9][a-z0-9-]{0,31}:\S+$", re.IGNORECASE)
+
+
+def _check_stated_url(stated_url: str) -> str:
+    url = stated_url.strip()
+    if url.lower().startswith(("http://", "https://")) or _URN.match(url):
+        return url
+    raise ValueError(f"stated_url must be an http(s) address or a urn:, got {stated_url!r}")
+
+
 def ingest_operator_file(
     store: RawStore,
     resource_id: str,
@@ -336,21 +348,47 @@ def ingest_operator_file(
     (``extra`` cannot relabel it).
 
     ``stated_url`` is recorded as the entry's ``url``: where the operator says the bytes came
-    from, not where they were read. The local path is never recorded — it is the operator's
-    machine, and manifests publish through ``stg_raw_fetches``. ``expected_sha256``, when the
-    file came with a digest, is checked before anything is written.
+    from, not where they were read. It is an ``http(s)`` address, or a ``urn:`` for a document
+    that has none, such as an email (#704). The local path is never recorded — it is the
+    operator's machine, and manifests publish through ``stg_raw_fetches``. ``expected_sha256``,
+    when the file came with a digest, is checked before anything is written.
 
-    Raises ``ValueError``, writing nothing, on an empty file, a stated URL that is not an
-    ``http(s)`` address, a digest mismatch, or an ``extra`` key naming one of the entry's
-    own :data:`ENTRY_FIELDS`. The caller owns the resource id: an adapter
+    Raises ``ValueError``, writing nothing, on an empty file, a stated URL that is neither,
+    a digest mismatch, or an ``extra`` key naming one of the entry's own
+    :data:`ENTRY_FIELDS`. The caller owns the resource id: an adapter
     computes the one its own fetch would have used.
+    """
+    _check_stated_url(stated_url)
+    return ingest_operator_bytes(
+        store,
+        resource_id,
+        Path(path).read_bytes(),
+        stated_url=stated_url,
+        content_type=content_type,
+        expected_sha256=expected_sha256,
+        extra=extra,
+    )
+
+
+def ingest_operator_bytes(
+    store: RawStore,
+    resource_id: str,
+    body: bytes,
+    *,
+    stated_url: str,
+    content_type: str | None = None,
+    expected_sha256: str | None = None,
+    extra: dict | None = None,
+) -> RawFetch:
+    """:func:`ingest_operator_file` for bytes an adapter derived from a handed-over file.
+
+    For an email reduced to the headers its signatures cover (#704), so the reduction
+    needs no temporary file. The same checks, the same provenance, the same one-entry run.
     """
     clashes = sorted(ENTRY_FIELDS & set(extra or {}))
     if clashes:
         raise ValueError(f"extra may not replace the entry's own fields: {clashes}")
-    if not stated_url.strip().lower().startswith(("http://", "https://")):
-        raise ValueError(f"stated_url must be an http(s) address, got {stated_url!r}")
-    body = Path(path).read_bytes()
+    url = _check_stated_url(stated_url)
     if not body:
         raise ValueError(f"{resource_id}: the operator-supplied file is empty")
     actual = hashlib.sha256(body).hexdigest()
@@ -362,7 +400,7 @@ def ingest_operator_file(
     fetch = run.record(
         resource_id,
         body,
-        url=stated_url.strip(),
+        url=url,
         content_type=content_type,
         extra={**(extra or {}), PROVENANCE_KEY: PROVENANCE_OPERATOR_SUPPLIED},
     )
