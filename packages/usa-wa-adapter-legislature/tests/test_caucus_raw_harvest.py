@@ -12,6 +12,17 @@ import httpx
 import pytest
 import respx
 import yaml
+from caucus_email_fakes import (
+    BODY_HTML,
+    LIST_ADDRESS,
+    MESSAGE_ID,
+    RECIPIENT,
+    SUBJECT,
+    arc_key_txt,
+    govdelivery_message,
+    slate_email,
+    with_trace,
+)
 
 from clearinghouse_core import raw_integrity
 from clearinghouse_core.job import EXIT_CONFIG, EXIT_DEGRADED, EXIT_OK
@@ -29,6 +40,7 @@ from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES, HDC, HRC, SDC, 
 from usa_wa_adapter_legislature.caucus.raw_harvest import (
     JOB_SLUG,
     harvest_caucus_raw,
+    ingest_caucus_email,
     ingest_caucus_file,
 )
 from usa_wa_adapter_legislature.caucus.resources import parse_coc_resource_id
@@ -712,3 +724,164 @@ class TestCli:
         sites.documents[SDC_2027] = NOVEMBER
         assert raw_harvest_module.main(["--caucus", "sdc"]) == EXIT_OK
         assert _store(tmp_path).latest()
+
+
+SLATE_DAY = date(2026, 12, 8)
+MID_SHA = hashlib.sha256(MESSAGE_ID.strip("<>").encode()).hexdigest()
+EMAIL_ARGS = ["--from-email", "x.eml", "--arc-key-file", "k.txt", "--caucus", "hdc"]
+
+
+class TestOperatorEmail:
+    """A caucus slate handed over as an email, checked by its ARC chain (#704)."""
+
+    def _paths(self, tmp_path, message: bytes | None = None) -> tuple[Path, Path]:
+        folder = tmp_path / "handed-over"
+        folder.mkdir(exist_ok=True)
+        eml = folder / "slate.eml"
+        eml.write_bytes(message if message is not None else slate_email())
+        key = folder / "arc.txt"
+        key.write_bytes(arc_key_txt() + b"\n")
+        return eml, key
+
+    def _ingest(self, root, tmp_path, message=None, caucus=HDC, **kwargs):
+        eml, key = self._paths(tmp_path, message)
+        kwargs.setdefault("today", SLATE_DAY)
+        return ingest_caucus_email(root, caucus=caucus, path=eml, arc_key_path=key, **kwargs)
+
+    def test_it_lands_as_a_dated_revision_named_by_its_message(self, tmp_path) -> None:
+        root = tmp_path / "raw"
+        result = self._ingest(root, tmp_path)
+
+        parsed = parse_coc_resource_id(result.resource_id)
+        assert parsed.biennium == "2027-28"
+        assert parsed.document == f"email/{MID_SHA[:16]}"
+        [entry] = _manifest_entries(_store(root, HDC))
+        assert entry[PROVENANCE_KEY] == PROVENANCE_OPERATOR_SUPPLIED
+        assert entry["url"] == f"urn:usa-wa:message-id-sha256:{MID_SHA}"
+        assert entry["content_type"] == "message/rfc822"
+
+    def test_the_manifest_records_a_proposal_and_its_signed_facts(self, tmp_path) -> None:
+        root = tmp_path / "raw"
+        self._ingest(root, tmp_path)
+        [entry] = _manifest_entries(_store(root, HDC))
+        assert entry["stage"] == "proposed"
+        assert entry["email_subject"] == SUBJECT
+        assert entry["email_date"] == "2026-12-07T20:41:44.000000Z"
+        assert entry["email_from_domain"] == "updates.leg.wa.gov"
+        assert entry["message_id_sha256"] == MID_SHA
+        assert entry["dkim_domain"] == "updates.leg.wa.gov"
+        assert entry["dkim_selector"] == "leg-test"
+        assert entry["verified_by"] == "arc"
+        assert entry["arc_sealer"] == "google.com"
+        assert entry["arc_key"] == "arc-test._domainkey.google.com"
+        assert entry["arc_key_sha256"] == hashlib.sha256(arc_key_txt()).hexdigest()
+        assert entry["arc_instances"] == 2
+        assert entry["govdelivery_accounts"] == ["WALEGHDCMEDIA"]
+
+    def test_no_address_or_message_id_reaches_the_manifest_or_the_log(
+        self, tmp_path, caplog
+    ) -> None:
+        caplog.set_level(logging.DEBUG)
+        root = tmp_path / "raw"
+        self._ingest(root, tmp_path)
+        [manifest] = _store(root, HDC).manifest_paths()
+        published = manifest.read_text() + caplog.text
+        for secret in (RECIPIENT, LIST_ADDRESS, MESSAGE_ID.strip("<>"), "handed-over"):
+            assert secret not in published
+
+    def test_the_stored_bytes_carry_no_individual_recipient(self, tmp_path) -> None:
+        root = tmp_path / "raw"
+        result = self._ingest(root, tmp_path)
+        stored = _store(root, HDC).object_path(result.sha256).read_bytes()
+        assert RECIPIENT.encode() not in stored
+        assert b"Delivered-To" not in stored
+
+    def test_seen_on_defaults_to_the_day_it_was_sent(self, tmp_path) -> None:
+        result = self._ingest(tmp_path / "raw", tmp_path)
+        assert parse_coc_resource_id(result.resource_id).seen_on == date(2026, 12, 7)
+
+    def test_a_stated_seen_on_is_kept_and_a_future_one_refused(self, tmp_path) -> None:
+        kept = self._ingest(tmp_path / "a", tmp_path, seen_on=date(2026, 12, 8))
+        assert parse_coc_resource_id(kept.resource_id).seen_on == date(2026, 12, 8)
+        with pytest.raises(ValueError, match="seen_on"):
+            self._ingest(tmp_path / "b", tmp_path, seen_on=date(2026, 12, 9))
+        assert not (tmp_path / "b").exists()
+
+    def test_a_second_export_of_the_message_writes_nothing(self, tmp_path) -> None:
+        """Trace headers differ between exports; the archived bytes don't."""
+        root = tmp_path / "raw"
+        self._ingest(root, tmp_path)
+        again = self._ingest(root, tmp_path, message=with_trace(slate_email()))
+        assert again.unchanged
+        assert len(_store(root, HDC).manifest_paths()) == 1
+
+    def test_an_unverified_message_is_refused_and_nothing_written(self, tmp_path) -> None:
+        with pytest.raises(ValueError, match="ARC"):
+            self._ingest(tmp_path / "raw", tmp_path, message=govdelivery_message())
+        assert not (tmp_path / "raw").exists()
+
+    def test_a_message_of_another_caucus_is_refused(self, tmp_path) -> None:
+        with pytest.raises(ValueError, match=SDC.host):
+            self._ingest(tmp_path / "raw", tmp_path, caucus=SDC)
+        assert not (tmp_path / "raw").exists()
+
+    def test_a_message_linking_two_caucuses_is_refused(self, tmp_path) -> None:
+        both = BODY_HTML + f'<a href="{HRC.site}/news/">HRC</a>'
+        message = slate_email(message=govdelivery_message(body_html=both))
+        with pytest.raises(ValueError, match=HRC.host):
+            self._ingest(tmp_path / "raw", tmp_path, message=message)
+
+    def test_a_dry_run_verifies_and_writes_nothing(self, tmp_path) -> None:
+        result = self._ingest(tmp_path / "raw", tmp_path, dry_run=True)
+        assert result.resource_id.startswith("coc:2027-28:2026-12-07:")
+        assert not (tmp_path / "raw").exists()
+
+    async def test_the_next_recheck_holds_it_and_never_calls_it_vanished(
+        self, tmp_path, sites
+    ) -> None:
+        """Discovery never finds an email, and an operator's revision is no baseline."""
+        root = tmp_path / "raw"
+        self._ingest(root, tmp_path)
+
+        summary = await _harvest(root, caucuses=(HDC,), today=SLATE_DAY)
+
+        assert summary.caucuses["hdc"]["held"] == 1
+        assert summary.caucuses["hdc"]["vanished"] is False
+        assert not summary.degraded
+
+    def test_through_the_cli_with_the_integrity_sweep_green(self, tmp_path, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: SLATE_DAY)
+        root = tmp_path / "raw"
+        eml, key = self._paths(tmp_path)
+        argv = ["--root", str(root), "--caucus", "hdc", "--from-email", str(eml)]
+        argv += ["--arc-key-file", str(key), "--seen-on", "2026-12-07", "--json"]
+
+        assert raw_harvest_module.main(argv) == EXIT_OK
+        [rid] = _store(root, HDC).latest()
+        assert parse_coc_resource_id(rid).seen_on == date(2026, 12, 7)
+        assert raw_integrity.main(["--root", str(root), "--expect-objects", "--json"]) == EXIT_OK
+
+    def test_the_cli_refuses_a_forged_message_with_exit_two(self, tmp_path, monkeypatch) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: SLATE_DAY)
+        eml, key = self._paths(tmp_path, slate_email().replace(b"Cortes", b"Someone"))
+        argv = ["--root", str(tmp_path / "raw"), "--caucus", "hdc", "--from-email", str(eml)]
+        assert raw_harvest_module.main([*argv, "--arc-key-file", str(key)]) == EXIT_CONFIG
+        assert not (tmp_path / "raw").exists()
+
+    @pytest.mark.parametrize(
+        "argv",
+        [
+            ["--from-email", "x.eml", "--caucus", "hdc"],
+            ["--from-email", "x.eml", "--arc-key-file", "k.txt"],
+            ["--arc-key-file", "k.txt", "--caucus", "hdc"],
+            [*EMAIL_ARGS, "--caucus", "sdc"],
+            [*EMAIL_ARGS, "--from-file", "y"],
+            [*EMAIL_ARGS, "--source-url", SRC_DOC],
+            [*EMAIL_ARGS, "--sha256", "ab"],
+        ],
+    )
+    def test_the_cli_refuses_an_incomplete_email_handover(self, tmp_path, monkeypatch, argv):
+        patch_job_runtime(monkeypatch)
+        assert raw_harvest_module.main(["--root", str(tmp_path), *argv]) == EXIT_CONFIG

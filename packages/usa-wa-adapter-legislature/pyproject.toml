@@ -8,6 +8,12 @@ dependencies = [
     "clearinghouse-core",
     "clearinghouse-domain-legislative",
     "usa-wa-common",
+    # A caucus slate that arrives by email (#704) is checked by its ARC chain before it is
+    # archived: dkimpy verifies the seals (its own RSA, DNS answered from a recorded key file)
+    # and authres reads the sealed authentication results. Hand-rolled DKIM canonicalization
+    # is the hazard these avoid.
+    "authres>=1.2.0,<2",
+    "dkimpy>=1.1.8,<2",
     # The roster PDF's download (roster_pdf/transport.py). Nothing else this package
     # declares brings it: zeep speaks `requests`.
     "httpx>=0.27,<1",

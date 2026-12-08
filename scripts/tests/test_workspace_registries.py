@@ -62,7 +62,7 @@ _NAME_AND_EXTRAS = re.compile(r"^\s*[A-Za-z0-9][A-Za-z0-9._-]*\s*(\[[^\]]*\])?")
 # the root `[dependency-groups]` and every member's dependency tables. A
 # parse that silently sees nothing would otherwise pass. Adding or removing a
 # dependency moves it — update it in the same change.
-EXPECTED_SPECIFIED_ENTRIES = 44
+EXPECTED_SPECIFIED_ENTRIES = 47
 
 
 def _config() -> dict:
