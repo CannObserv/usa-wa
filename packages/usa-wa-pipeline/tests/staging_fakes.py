@@ -18,7 +18,7 @@ from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal_presiding import PRESIDING_SCHEMA
 from usa_wa_pipeline.staging.roster import ROSTER_OFFICER_SCHEMA, ROSTER_SCHEMA
-from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
+from usa_wa_pipeline.staging.sos import ARCHIVE_HOUSE_SCHEMA, ELECTION_SCHEMA, RESULT_SCHEMA
 from usa_wa_pipeline.staging.wsl import (
     COMMITTEE_MEMBER_SCHEMA,
     COMMITTEE_OFFICER_SCHEMA,
@@ -75,6 +75,18 @@ def ballot_row() -> dict[str, Any]:
     }
 
 
+def archive_row() -> dict[str, Any]:
+    """One staged results-archive candidacy (#140), from a general no fake sponsor ran in."""
+    return {
+        "election_year": 1990,
+        "ld": 41,
+        "position": "1",
+        "candidate": "Chris Vance",
+        "party": "Republican",
+        "votes": 30000,
+    }
+
+
 def _create(
     con: duckdb.DuckDBPyConnection,
     table: str,
@@ -98,10 +110,11 @@ def write_staging_db(
     sponsors: Iterable[Mapping[str, Any]] = (),
     roster: Iterable[Mapping[str, Any]] = (),
     sos: Iterable[Mapping[str, Any]] = (),
+    archive: Iterable[Mapping[str, Any]] = (),
     committees: Iterable[Mapping[str, Any]] = (),
     roster_officers: Iterable[Mapping[str, Any]] = (),
 ) -> str:
-    """Write the twelve staging tables the span build reads into ``db_path``."""
+    """Write the thirteen staging tables the span build reads into ``db_path``."""
     con = duckdb.connect(db_path)
     try:
         for table, schema, rows in (
@@ -109,6 +122,7 @@ def write_staging_db(
             ("stg_wsl_committee_members", COMMITTEE_MEMBER_SCHEMA, ()),
             ("stg_roster_members", ROSTER_SCHEMA, roster),
             ("stg_sos_results", RESULT_SCHEMA, sos),
+            ("stg_sos_archive_house", ARCHIVE_HOUSE_SCHEMA, archive),
             ("stg_wsl_first_seen", FIRST_SEEN_SCHEMA, ()),
             ("stg_sos_election", ELECTION_SCHEMA, ()),
             ("stg_wsl_committee_officers", COMMITTEE_OFFICER_SCHEMA, ()),

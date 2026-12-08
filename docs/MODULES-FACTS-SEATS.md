@@ -33,7 +33,8 @@ packages/
                           #590 — a loser appointed to the other seat resolved to the one lost)
         backchain.py  —   pure `backchain_house_observations` (#118): carries a ballot-class
                           member's Position back one biennium at a time through continuous
-                          same-LD tenure, reaching 2003-04→2007-08 below the SOS floor; breaks
+                          same-LD tenure, where a mid-biennium arrival has no ballot of their
+                          own (ballots reach back to 1991-92 since #140); breaks
                           at `REDISTRICTING_ERA_START_BIENNIA`, an LD move or tenure gap, and
                           `MAX_BACKCHAIN_HOPS_DEFAULT` (4)
         roster.py     —   `HouseRosterEntry`, `build_house_roster` (WSL `GetSponsors` rows →

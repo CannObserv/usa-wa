@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import io
 import zipfile
+from xml.sax.saxutils import escape
 
 _CONTENT_TYPES = (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -65,3 +66,101 @@ def archive_workbook(
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, text)
     return buffer.getvalue()
+
+
+#: The archive sheet's 16 columns, in the order #585 measured.
+ARCHIVE_HEADER = (
+    "ElectionID",
+    "ElectionDate",
+    "Description",
+    "ElectionTypeID",
+    "OfficeID",
+    "OfficeType",
+    "OfficeName",
+    "OfficePosition",
+    "OfficeKey",
+    "MeasureText",
+    "FirstName",
+    "LastName",
+    "BallotName",
+    "BallotOrder",
+    "PartyName",
+    "Votes",
+)
+
+
+def archive_row(
+    year: int,
+    ld: int,
+    position: int | None,
+    ballot_name: str,
+    votes: int | None,
+    *,
+    kind: str = "General",
+    party: str | None = "Democratic",
+    office_type: str = "Legislative",
+    office: str | None = None,
+    election_id: int | None = None,
+    election_date: int = 33178,
+    last_name: object = None,
+) -> dict[str, object]:
+    """One sheet row as the archive files it: a House race when ``position`` is given, else
+    the district's Senate race. ``election_date`` is a date serial, as the real cells are."""
+    chamber = "Representative" if position is not None else "Senator"
+    return {
+        "ElectionID": election_id if election_id is not None else year * 10 + (kind == "General"),
+        "ElectionDate": election_date,
+        "Description": f"{year} {kind}",
+        "ElectionTypeID": kind,
+        "OfficeType": office_type,
+        "OfficeName": office or f"State {chamber} District #{ld}",
+        "OfficePosition": f"Position #{position}" if position is not None else None,
+        "LastName": last_name if last_name is not None else ballot_name.split()[-1],
+        "BallotName": ballot_name,
+        "PartyName": party,
+        "Votes": votes,
+    }
+
+
+def archive_table_workbook(
+    rows: list[dict[str, object]], *, header: tuple[str, ...] = ARCHIVE_HEADER
+) -> bytes:
+    """A one-sheet archive workbook of ``rows``: inline strings, ``<v>`` numbers, booleans as
+    ``t="b"`` (the cell type ``LastName`` takes for the surname ``True``)."""
+    cells = [_cells(1, list(header))]
+    for r, row in enumerate(rows, start=2):
+        cells.append(_cells(r, [row.get(name) for name in header]))
+    sheet = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        f"<sheetData>{''.join(cells)}</sheetData></worksheet>"
+    )
+    members = {
+        "[Content_Types].xml": _CONTENT_TYPES,
+        "_rels/.rels": "",
+        "xl/workbook.xml": _workbook_xml(("Elections Database",)),
+        "xl/_rels/workbook.xml.rels": _WORKBOOK_RELS,
+        "xl/worksheets/sheet1.xml": sheet,
+    }
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, text in members.items():
+            info = zipfile.ZipInfo(name, date_time=(2026, 4, 15, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, text)
+    return buffer.getvalue()
+
+
+def _cells(r: int, values: list[object]) -> str:
+    out = []
+    for c, value in enumerate(values):
+        ref = f"{chr(65 + c)}{r}"
+        if value is None:
+            continue
+        if isinstance(value, bool):
+            out.append(f'<c r="{ref}" t="b"><v>{int(value)}</v></c>')
+        elif isinstance(value, int):
+            out.append(f'<c r="{ref}"><v>{value}</v></c>')
+        else:
+            out.append(f'<c r="{ref}" t="inlineStr"><is><t>{escape(str(value))}</t></is></c>')
+    return f'<row r="{r}">{"".join(out)}</row>'

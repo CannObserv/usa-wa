@@ -121,10 +121,11 @@ LD-18 ×3, LD-19 ×5). One caveat if House coverage deepens past 1965: pre-1965
 House seats were at-large (#230), which is a `role_periods` population, not a
 gate change.
 
-## Ballot backfills keep every published House day (#591)
+## Ballot backfills keep every published House day (#591, #140)
 
-A pre-2008 ballot staged for #140 seats a mid-biennium predecessor for the whole
-biennium. Five live successors are seated today by the #118 back-chain alone:
+The archive's 1990–2006 ballots (#140) seat a mid-biennium predecessor for the
+whole biennium. Five successors were seated by the #118 back-chain alone before
+them:
 
 - Ormsby
 - Schmick
@@ -143,16 +144,18 @@ successors keep their seats with no projector or overlay change:
   seating.
 
 **Acceptance** is `packages/usa-wa-pipeline/tests/test_published_house_coverage.py`, in the
-integration tier. It
-rebuilds the catalog's latest `assignments` from its store, with the fixture archive
-ballots staged. It requires:
+integration tier. It rebuilds the catalog's latest `assignments` from its store twice, with
+the staged archive (`stg_sos_archive_house`) and without it, and requires:
 
-- every published House day still held by the same member and seat
+- the rebuild from the store's own staging to reproduce the published House rows;
+- every House day the without-archive build holds still held by the same member and seat
   (`usa_wa_pipeline.house_coverage.lost_house_days`, by days, not `span_key`s);
 - the five pinned;
 - the unpositioned member-bienniums through 2007-08 equal to the pinned 30, so each
-  move is named.
+  move is named;
+- #383's three Era A members (Miller LD 45 Position 2, King LD 49 Position 1, Day LD 3
+  Position 1) seated from 1991-92.
 
 It reads the production registry read-only. Point `USA_WA_DATASETS_ROOT` and
-`USA_WA_PIPELINE_DB` at the published tree and the store that built it. #140 swaps the
-fixture for the staged archive.
+`USA_WA_PIPELINE_DB` at the published tree and the store that built it; a store built
+before #140 has no `stg_sos_archive_house`, and the test skips on it.

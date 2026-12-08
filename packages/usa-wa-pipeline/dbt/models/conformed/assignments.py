@@ -36,6 +36,8 @@ def model(dbt, session):
             committee_members=dbt.ref("stg_wsl_committee_members").df().to_dict("records"),
             roster=roster,
             sos_results=dbt.ref("stg_sos_results").df().to_dict("records"),
+            # #140: the results archive's House generals, 1990-2006, never in stg_sos_results
+            sos_archive=dbt.ref("stg_sos_archive_house").df().to_dict("records"),
             first_seen=dbt.ref("stg_wsl_first_seen").df().to_dict("records"),
             elections=dbt.ref("stg_sos_election").df().to_dict("records"),
             # #650: the committee officers, clamped to the memberships built beside them

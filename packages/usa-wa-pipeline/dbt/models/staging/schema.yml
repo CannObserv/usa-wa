@@ -185,6 +185,19 @@ models:
         data_tests: [not_null]
       - name: sha256
         data_tests: [not_null]
+  - name: stg_sos_archive_house
+    description: "The results archive's House candidacies of the even-year generals that seat a WSL biennium, 1990-2006, one row per (election_year, ld, position, candidate) (#140). Internal: no published dataset; only the House build reads it, never seat_winners."
+    columns:
+      - name: election_year
+        data_tests: [not_null]
+      - name: ld
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+      - name: candidate
+        data_tests: [not_null]
+      - name: resource_id
+        data_tests: [not_null]
   - name: stg_sos_results
     description: One row per (election, race, candidate) from the archived results exports (#307).
     columns:

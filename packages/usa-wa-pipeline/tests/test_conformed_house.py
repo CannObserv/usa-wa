@@ -17,6 +17,7 @@ from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed import house as house_module
 from usa_wa_pipeline.conformed.house import (
+    ballot_winners_by_year,
     build_house_spans,
     house_winners_by_year,
     sos_result_wires,
@@ -611,3 +612,104 @@ def test_the_predecessors_tenure_ends_on_their_departure_before_the_seating(shap
     assert predecessor.discriminator == spans[succ_id].discriminator
     assert predecessor.valid_to == departed < seated
     assert predecessor.end_basis == "dated"
+
+
+# --- #140: the results archive, the third producer -------------------------------------
+
+
+def _archive(year: int, district: int, position: int, candidate: str, votes: int = 30000) -> dict:
+    """A ``stg_sos_archive_house`` row: one candidacy of an archive general."""
+    return {
+        "election_year": year,
+        "ld": district,
+        "position": str(position),
+        "candidate": candidate,
+        "party": "Democratic",
+        "votes": votes,
+        "source": "usa_wa_sos_results_archive",
+        "resource_id": "sos-results-archive:workbook",
+    }
+
+
+#: A live ballot for an LD none of these cases seats: the live input is never empty.
+_LIVE = [_result("2008", 49, 1, "Somebody Else")]
+
+
+def _era_a(sponsors: list[dict], archive: list[dict]) -> list:
+    return build_house_spans(
+        sponsors=sponsors,
+        committee_members=[],
+        sos_results=_LIVE,
+        sos_archive=archive,
+        events=[],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+
+
+def test_the_archive_positions_an_era_a_member() -> None:
+    """Era A (#140): the 1990 general seats 1991-92, which no live ballot reaches."""
+    [span] = _era_a(
+        [_sponsor("226", "1991-92", "49", "King")], [_archive(1990, 49, 2, "Joseph E. King")]
+    )
+    assert (span.member_id, span.discriminator, span.start_biennium) == (
+        "226",
+        "ld-49-position-2",
+        "1991-92",
+    )
+
+
+def test_an_archive_loser_positions_nobody() -> None:
+    """#585 Recommendation 2: the archive's map holds winners only."""
+    spans = _era_a(
+        [_sponsor("1370", "1991-92", "31", "Thomas")],
+        [_archive(1990, 31, 1, "Winner One", 20000), _archive(1990, 31, 1, "Les Thomas", 15000)],
+    )
+    assert spans == []
+
+
+def test_the_curated_alias_reaches_the_seat() -> None:
+    """1998 LD 18 Position 2 spells Pennington ``Penninton``; WSL spells it right."""
+    spans = _era_a(
+        [
+            _sponsor("1", "1991-92", "1", "Floor"),
+            _sponsor("3264", "1999-00", "18", "Pennington"),
+        ],
+        [_archive(1990, 1, 1, "Pat Floor"), _archive(1998, 18, 2, "John Penninton")],
+    )
+    assert {(s.member_id, s.discriminator) for s in spans} >= {("3264", "ld-18-position-2")}
+
+
+def test_both_producers_are_read_by_election_year() -> None:
+    by_year = ballot_winners_by_year(
+        [_result("2008", 5, 1, "Pat Rivera")], [_archive(2006, 5, 1, "Pat Rivera")]
+    )
+    assert sorted(by_year) == [2006, 2008]
+
+
+def test_an_election_both_producers_stage_is_refused() -> None:
+    """The archive ends at 2006 and ``sos-legresults`` starts at 2008: the two are never
+    merged for one election, so a year both stage is a scope error, not a union."""
+    with pytest.raises(ValueError, match="2006"):
+        ballot_winners_by_year(
+            [_result("2006", 5, 1, "Pat Rivera")], [_archive(2006, 5, 1, "Pat Rivera")]
+        )
+
+
+def test_a_corpus_reaching_the_wsl_floor_refuses_an_empty_archive() -> None:
+    """The CR 57 rule: an empty archive would delete Era A, ~7% of the table, inside the
+    publish shrink gate. The real corpus reaches 1991-92; a synthetic one need not."""
+    with pytest.raises(ValueError, match="archive"):
+        _era_a([_sponsor("226", "1991-92", "49", "King")], [])
+
+
+def test_a_corpus_above_the_wsl_floor_needs_no_archive() -> None:
+    [span] = build_house_spans(
+        sponsors=[_sponsor("100", BIENNIUM, "5", "Rivera")],
+        committee_members=[],
+        sos_results=[_result("2008", 5, 1, "Pat Rivera")],
+        events=[],
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    assert span.discriminator == "ld-5-position-1"

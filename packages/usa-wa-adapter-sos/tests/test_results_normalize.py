@@ -9,9 +9,11 @@ exclusion and the GOP party synonym.
 from __future__ import annotations
 
 from usa_wa_adapter_sos.results.normalize import (
+    HouseCandidacy,
     build_house_positions,
     build_house_winners,
     build_senate_winners,
+    house_winners,
     parse_house_race,
     parse_senate_race,
 )
@@ -232,3 +234,48 @@ def test_build_house_positions_canonicalises_gop_party() -> None:
     ]
     by_ld = build_house_positions(rows)
     assert by_ld[2][0].party_slug == "republican"  # GOP folds so the party tiebreak still works
+
+
+class TestHouseWinners:
+    """#140: the per-(LD, Position) winner reduction, shared by both ballot producers. The
+    results CSV reaches it through ``build_house_winners``; the results archive, whose labels
+    are its own, hands it parsed candidacies."""
+
+    def test_the_top_vote_candidacy_of_each_race_wins(self) -> None:
+        by_ld = house_winners(
+            [
+                HouseCandidacy(43, "Position 1", "Ed Murray", "Democratic", 100),
+                HouseCandidacy(43, "Position 1", "A Loser", "Republican", 40),
+                HouseCandidacy(43, "Position 2", "Frank Chopp", "Democratic", None),
+            ]
+        )
+        assert position_for(by_ld, 43, fold_token("Murray"), None) == "Position 1"
+        assert position_for(by_ld, 43, fold_token("Chopp"), None) == "Position 2"
+        assert position_for(by_ld, 43, fold_token("Loser"), None) is None
+
+    def test_an_alias_key_joins_the_name_keys(self) -> None:
+        """A curated alias adds the canonical fold; the ballot's own spelling still matches."""
+        [winner] = house_winners(
+            [
+                HouseCandidacy(
+                    43,
+                    "Position 1",
+                    "Patricia (Pat) Thibadeau",
+                    "Democratic",
+                    29992,
+                    alias_keys=frozenset({"thibaudeau"}),
+                )
+            ]
+        )[43]
+        assert {"thibadeau", "thibaudeau"} <= winner.name_keys
+
+    def test_a_tie_omits_the_race(self) -> None:
+        assert (
+            house_winners(
+                [
+                    HouseCandidacy(7, "Position 1", "A", None, 5),
+                    HouseCandidacy(7, "Position 1", "B", None, 5),
+                ]
+            )
+            == {}
+        )
