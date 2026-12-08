@@ -33,7 +33,7 @@ else holds the events. The root conftest blocks ``DATABASE_URL`` for the session
 test reads the DSN the conftest remembered, deliberately, in one ``READ ONLY``
 transaction. The store is copied before it is read, so a running nightly holds no lock
 against it. The store must be the one that built the catalog's latest
-``assignments``: the first check is that the rebuild without the fixture reproduces the
+``assignments``: the first check is that the rebuild from its staging reproduces the
 published House rows.
 """
 
