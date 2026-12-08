@@ -118,6 +118,14 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
     # to two caucus sites and the Internet Archive, so network-online; the job ledger's row,
     # so Postgres + migrate. Exit 4 on vanished/unreadable/cycle-closed → notify handler; a
     # new revision exits 0.
+    # Monthly SOS results archive re-check (#638): the archive harvest, --dry-run. Egress to
+    # www.sos.wa.gov, so network-online; the job ledger's row, so Postgres + migrate. Exit 4 on
+    # a change or an unlocatable/unreadable workbook → notify handler.
+    "usa-wa-sos-results-archive-recheck.service": {
+        "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
+        "Before": set(),
+        "OnFailure": NOTIFY,
+    },
     "usa-wa-caucus-coc-recheck.service": {
         "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
         "Before": set(),
@@ -142,6 +150,11 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
     "usa-wa-caucus-coc-recheck.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-leg-documents-recheck.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-wsl-availability-probe.timer": {"After": set(), "Before": set(), "OnFailure": set()},
+    "usa-wa-sos-results-archive-recheck.timer": {
+        "After": set(),
+        "Before": set(),
+        "OnFailure": set(),
+    },
 }
 
 
