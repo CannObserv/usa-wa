@@ -132,6 +132,27 @@ def test_a_race_filed_as_senate_is_never_refiled_and_its_mate_stays() -> None:
     assert _seats(rows) == {(1990, 39, "2", "Position Two")}
 
 
+def test_two_generals_in_one_year_are_refused_never_merged() -> None:
+    """The held file has one General per year. A second, unless it repeats the first (and is
+    dropped), would pool two elections' candidacies into one race: refuse, never guess."""
+    wire = archive_table_workbook(
+        [
+            archive_row(1990, 5, 1, "First Edition", 100, election_id=24),
+            archive_row(1990, 5, 1, "Other Edition", 120, election_id=99),
+        ]
+    )
+    with pytest.raises(WorkbookUnreadable, match="1990"):
+        house_general_rows(wire)
+
+
+def test_a_repeated_general_in_one_year_is_dropped_not_refused() -> None:
+    rows = _rows(
+        archive_row(1990, 5, 1, "Kept", 100, election_id=24),
+        archive_row(1990, 5, 1, "Kept Again", 100, election_id=99),
+    )
+    assert _seats(rows) == {(1990, 5, "1", "Kept")}
+
+
 def test_columns_are_found_by_header_not_position() -> None:
     header = tuple(reversed(ARCHIVE_HEADER))
     wire = archive_table_workbook([archive_row(1990, 1, 2, "Grace Cole", 17863)], header=header)

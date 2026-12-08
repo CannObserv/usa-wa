@@ -69,11 +69,14 @@ def house_general_rows(wire: bytes) -> list[dict[str, Any]]:
 
     Each row: ``election_year``, ``ld``, ``position`` (the ballot's digit), ``candidate``
     (``BallotName``, stripped), ``party`` (``PartyName``) and ``votes`` (``None`` when blank).
-    Raises :class:`WorkbookUnreadable` when no sheet carries the archive's columns."""
+    Raises :class:`WorkbookUnreadable` when no sheet carries the archive's columns, or when one
+    year's House rows come from two general elections that do not repeat each other: pooled,
+    their candidacies would make one race."""
     columns, rows = _archive_table(wire)
     races = _legislative_races(rows, columns)
     repeats = _repeated_races(races)
     out = []
+    elections: dict[int, set[str]] = {}
     for (year, kind, election, office), candidacies in races.items():
         chamber, ld, position = office
         if (
@@ -84,6 +87,7 @@ def house_general_rows(wire: bytes) -> list[dict[str, Any]]:
             or (election, office) in repeats
         ):
             continue
+        elections.setdefault(year, set()).add(election)
         for candidate, party, votes in candidacies:
             out.append(
                 {
@@ -95,6 +99,9 @@ def house_general_rows(wire: bytes) -> list[dict[str, Any]]:
                     "votes": votes,
                 }
             )
+    pooled = {year: sorted(ids) for year, ids in elections.items() if len(ids) > 1}
+    if pooled:
+        raise WorkbookUnreadable(f"more than one House general election in a year: {pooled}")
     return out
 
 
