@@ -28,6 +28,7 @@ from usa_wa_adapter_legislature.raw_harvest import (
 )
 from usa_wa_adapter_legislature.resources import committee_members_hist_resource_id
 from usa_wa_adapter_legislature.transport import WSLClient
+from usa_wa_common.legislative_calendar import filing_biennium_on, filing_window
 
 BIENNIUM = "2025-26"
 
@@ -527,6 +528,21 @@ class TestWsdlDrift:
     publishes), then OnFailure= mails."""
 
     OK_RUN = {"biennium": BIENNIUM, "fetched": 6, "unchanged": 0, "skipped_fresh": 0, "errors": 0}
+
+    #: The last day of ``BIENNIUM``'s filing window: the run's own biennium, so the job
+    #: asks the CAS window rather than skipping it as pinned (#649).
+    TODAY = filing_window(BIENNIUM)[1]
+
+    @pytest.fixture(autouse=True)
+    def _frozen_clock(self, monkeypatch) -> None:
+        """The job compares ``OK_RUN``'s biennium with the site clock; pin that clock (#700).
+
+        On the real one the test went red at the 2026-12-07 filing flip, and would again
+        at every flip after."""
+        monkeypatch.setattr(raw_harvest, "_site_today", lambda: self.TODAY)
+
+    def test_the_frozen_day_is_the_runs_own_biennium(self) -> None:
+        assert filing_biennium_on(self.TODAY) == BIENNIUM
 
     @staticmethod
     def _ctx(tmp_path) -> JobContext:
