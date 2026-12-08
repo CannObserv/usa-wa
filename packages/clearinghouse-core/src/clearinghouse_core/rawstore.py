@@ -320,7 +320,11 @@ class RawRun:
 _URN = re.compile(r"^urn:[a-z0-9][a-z0-9-]{0,31}:\S+$", re.IGNORECASE)
 
 
-def _check_stated_url(stated_url: str) -> str:
+def _check_handover(stated_url: str, extra: dict | None) -> str:
+    """What the caller states about a handed-over file, checked before a byte is read."""
+    clashes = sorted(ENTRY_FIELDS & set(extra or {}))
+    if clashes:
+        raise ValueError(f"extra may not replace the entry's own fields: {clashes}")
     url = stated_url.strip()
     if url.lower().startswith(("http://", "https://")) or _URN.match(url):
         return url
@@ -358,7 +362,7 @@ def ingest_operator_file(
     :data:`ENTRY_FIELDS`. The caller owns the resource id: an adapter
     computes the one its own fetch would have used.
     """
-    _check_stated_url(stated_url)
+    _check_handover(stated_url, extra)
     return ingest_operator_bytes(
         store,
         resource_id,
@@ -385,10 +389,7 @@ def ingest_operator_bytes(
     For an email reduced to the headers its signatures cover (#704), so the reduction
     needs no temporary file. The same checks, the same provenance, the same one-entry run.
     """
-    clashes = sorted(ENTRY_FIELDS & set(extra or {}))
-    if clashes:
-        raise ValueError(f"extra may not replace the entry's own fields: {clashes}")
-    url = _check_stated_url(stated_url)
+    url = _check_handover(stated_url, extra)
     if not body:
         raise ValueError(f"{resource_id}: the operator-supplied file is empty")
     actual = hashlib.sha256(body).hexdigest()

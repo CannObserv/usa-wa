@@ -523,3 +523,14 @@ class TestIngestOperatorBytes:
         with pytest.raises(ValueError, match="stated_url"):
             ingest_operator_bytes(store, "doc:1", BODY, stated_url="file:///x")
         assert store.manifest_paths() == []
+
+
+def test_a_refused_handover_is_refused_before_the_file_is_read(store: RawStore, tmp_path) -> None:
+    """CR 5: what the caller stated is checked first, so the reason names it."""
+    missing = tmp_path / "never-written.pdf"
+    with pytest.raises(ValueError, match="sha256"):
+        ingest_operator_file(
+            store, "doc:1", missing, stated_url="https://example.org/a", extra={"sha256": "x"}
+        )
+    with pytest.raises(ValueError, match="stated_url"):
+        ingest_operator_file(store, "doc:1", missing, stated_url="file:///x")
