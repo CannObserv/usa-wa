@@ -5,7 +5,7 @@ Archive* is one workbook holding every legislative election from 1910 to 2006, a
 ([report](research/2026-11-20-sos-results-archive-audit.md)). #638 archives it as a raw source
 (Phase A), and #140 builds on it. Module reference: [MODULES-SOS.md](MODULES-SOS.md).
 
-## Raw harvest (#638)
+## Raw harvest
 
 A **closed archive, harvested on demand**. Its path carries the upload month
 (`/sites/default/files/2026-04/…`), so the href is resolved from the landing page on every run,

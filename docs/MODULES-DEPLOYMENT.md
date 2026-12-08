@@ -51,7 +51,7 @@ docs/research/        — Discovery outputs (Archiver/Watcher contracts, multi-s
 docs/                 — Reference docs (COMMANDS, SKILLS)
 deploy/               — Systemd unit + deployment config. Service table: [DEPLOYMENT.md](DEPLOYMENT.md)
 scripts/              — the ten operational shell entrypoints (migrate, dbt-gate, pipeline-nightly, notify-failure, verify-units, assert-main-checkout, assert-venv-integrity, pre-ship, audit-lock, rollover-rehearsal), `context_manifest_drift.py` behind the session hook, `notify_summary.py` (the failure email's triage summary, #656 — stdlib-only, run by notify-failure), `rehearsal_roster.py` (the #135 rehearsal's synthesized partial roster — writes only beside a `.rehearsal` marker), and `scripts/tests/` — the repo-level guards that pin these docs, the systemd units and the workspace registries. CLIs by name: [COMMANDS.md](COMMANDS.md)
-.github/              — one GitHub Actions workflow, the weekly context cadence. It is the only scheduled job not on this VM: [DEPLOYMENT.md](DEPLOYMENT.md) § Scheduled work outside systemd. Also `dependabot.yml`, the monthly grouped `uv.lock` PR (#499): [DEPLOYMENT-HOST.md](DEPLOYMENT-HOST.md) § Dependency updates
+.github/              — one GitHub Actions workflow, the weekly context cadence. It is the only scheduled job not on this VM: § Scheduled work outside systemd, below. Also `dependabot.yml`, the monthly grouped `uv.lock` PR (#499): [DEPLOYMENT-HOST.md](DEPLOYMENT-HOST.md) § Dependency updates
 .claude/              — Claude Code settings, hooks and the skill symlinks
 .skills/              — the skill knobs (context budgets, the ship gate's path list and advice, the `patching-hosts` host knob) and `doctor.sh`
 skills/               — skills discovered by agentskills.io, symlinks into the vendor trees
@@ -76,3 +76,38 @@ The prose beside each entry is not pinned — only the inventory. Before #373 th
 tree drew `serving/` as a child of `api/`, omitted `datasets.py`, `serving.py`,
 `cli/`, `conftest_coverage.py` and six of the ten root directories, and nothing
 reported it.
+
+## Scheduled work outside systemd (#221)
+
+One scheduled job does **not** run on this VM and so appears in neither table
+of [DEPLOYMENT.md](DEPLOYMENT.md): `.github/workflows/context-cadence.yml`, a GitHub Actions workflow on
+`11 18 * * 3` (Wed 18:11 UTC). It measures the agent-context surface —
+`AGENTS.md` against its 6,000-token budget, plus the doc tree and cross-reference
+seams — and appends **one** `baseline:scheduled` row to
+`.skills/context-metrics.jsonl`, refreshing `.skills/context-token-ratio` and
+`.skills/context-token-counts` in the same commit. It does not curate; curation
+needs judgement and stays agent-triggered, prompted by what the rows show.
+Installed and verified by the `curating-context` skill's `install-cadence.sh` —
+re-run that rather than hand-editing the workflow.
+
+Two consequences:
+
+- **Its row reaches `main` by pull request.** The job reads the committed
+  `.skills/merge_mode` (`pr`, #593) and, as `github-actions[bot]`, pushes its row
+  to `context/weekly-measurement` and opens or updates one standing PR. It needs
+  the repo's *Allow GitHub Actions to create and approve pull requests* (on since
+  2026-11-28).
+  To test it, dispatch *Run workflow* on `main`: *Re-run* replays the old run's
+  commit and render, which pushed straight to `main` on address-validator#426.
+- **Red means the mechanism broke, never that the surface grew.** Budget and seam
+  drift are reported as `::warning::` and never fail the job. A failing run means
+  the measurement did not happen — most likely the `ANTHROPIC_API_KEY` org secret
+  stopped resolving, which the workflow preflights first precisely because the
+  alternative failure is silence.
+
+`.gitattributes` carries `.skills/context-metrics.jsonl merge=union` for this
+job: the ledger is append-only, so a scheduled append racing a human commit lands
+on the same last line and cannot auto-merge. The two calibration files carry
+`merge=ours` and `merge=context-counts` (#593's re-render), whose drivers are per
+clone: `install-cadence.sh --check` prints the two `git config` lines to run in
+the main checkout.
