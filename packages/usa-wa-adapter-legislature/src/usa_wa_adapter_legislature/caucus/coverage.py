@@ -92,14 +92,16 @@ CAUCUS_BY_CODE: dict[str, Caucus] = {c.code: c for c in CAUCUSES}
 _AUDITED = date(2026, 12, 1)
 
 
-def _claim(slug: str, status: CoverageStatus, notes: str) -> CoverageClaim:
+def _claim(
+    slug: str, status: CoverageStatus, notes: str, audited: date = _AUDITED
+) -> CoverageClaim:
     return CoverageClaim(
         source_slug=slug,
         dimension=PROPOSED_COMMITTEE_OFFICERS,
         range_start="2027-28",
         range_end="2027-28",
         status=status,
-        audited_at=_AUDITED,
+        audited_at=audited,
         notes=notes,
     )
 
@@ -130,9 +132,14 @@ CAUCUS_COVERAGE: dict[str, tuple[CoverageClaim, ...]] = {
             HDC_SOURCE_SLUG,
             CoverageStatus.assumed,
             "Per-member press releases ('elected … chair'), enumerated from the site's RSS "
-            "feed. The REST API answers 403. As of 2026-12-01 the feed holds no 2027-28 chair "
-            "announcement since 2026-11-01. The 2025 cycle had three (2024-12-12, "
-            "2025-01-10, 2025-01-13).",
+            "feed (the REST API answers 403), plus a slate a caucus sends only by email, "
+            "handed over by the operator and checked by its ARC chain (#704). As of "
+            "2026-12-08: three 2027-28 chair posts (Cortes, Jurado Stonier, Ortiz-Self, all "
+            "2026-12-07), and the full slate of 18 committees, sent by email on 2026-12-07 "
+            "('House Democrats name committee leadership for 2027-28'). The slate names "
+            "projected officers, to be confirmed by the chamber on day one, not adopted "
+            "roles. The 2025 cycle had three posts (2024-12-12, 2025-01-10, 2025-01-13).",
+            date(2026, 12, 8),
         ),
     ),
     HRC_SOURCE_SLUG: (

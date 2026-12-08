@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 from usa_wa_adapter_legislature.caucus.coverage import (
     CAUCUS_BY_CODE,
     CAUCUS_COVERAGE,
@@ -45,3 +47,15 @@ def test_hosts() -> None:
         "housedemocrats.wa.gov",
         "houserepublicans.wa.gov",
     ]
+
+
+def test_hdc_names_its_slate_a_proposal_audited_on_its_own_date() -> None:
+    """#704: the 2027-28 slate came by email on 2026-12-07. It names projected officers, to
+    be confirmed by the chamber on day one, never adopted roles. Only HDC was re-audited."""
+    [hdc] = CAUCUS_COVERAGE["usa_wa_caucus_hdc"]
+    assert hdc.audited_at == date(2026, 12, 8)
+    assert "email" in hdc.notes
+    assert "projected" in hdc.notes
+    assert "no 2027-28 chair announcement" not in hdc.notes
+    others = [c for slug, (c,) in CAUCUS_COVERAGE.items() if slug != "usa_wa_caucus_hdc"]
+    assert {c.audited_at for c in others} == {date(2026, 12, 1)}
