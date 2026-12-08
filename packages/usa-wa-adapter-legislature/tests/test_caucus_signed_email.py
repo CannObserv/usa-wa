@@ -140,6 +140,11 @@ class TestARefusedEmail:
         with pytest.raises(UnverifiedEmail, match="subject"):
             verify_legislature_email(unsigned, arc_key_txt())
 
+    def test_a_from_naming_two_addresses_is_refused(self) -> None:
+        message = govdelivery_message(from_addr=f"a@{LEG_DOMAIN}, b@example.org")
+        with pytest.raises(UnverifiedEmail, match="From names 2 addresses"):
+            verify_legislature_email(slate_email(message=message), arc_key_txt())
+
 
 def test_a_date_without_a_zone_is_read_as_utc() -> None:
     """CR 1: RFC 5322's ``-0000`` is UTC with no local zone, never the host's time."""

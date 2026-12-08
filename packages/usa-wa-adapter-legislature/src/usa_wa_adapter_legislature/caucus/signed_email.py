@@ -236,7 +236,10 @@ def verify_legislature_email(raw: bytes, arc_key: bytes) -> VerifiedEmail:
     if first is None or _body_hash(body, first) != first.get("bh"):
         raise UnverifiedEmail("the body changed after the first hop sealed it")
     message = email.message_from_bytes(archived, policy=email.policy.compat32)
-    [(_, from_addr)] = getaddresses([_one(message, "From")]) or [("", "")]
+    senders = getaddresses([_one(message, "From")])
+    if len(senders) != 1:
+        raise UnverifiedEmail(f"From names {len(senders)} addresses, not one")
+    [(_, from_addr)] = senders
     from_domain = from_addr.rsplit("@", 1)[-1].lower() if "@" in from_addr else ""
     if not _on_legislature(from_domain):
         raise UnverifiedEmail(f"From {from_domain!r} is not on {LEGISLATURE_DOMAIN}")
