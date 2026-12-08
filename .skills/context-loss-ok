@@ -156,3 +156,8 @@ docs/DEPLOYMENT.md :: disproven :: alone (dependabot-core#14073), and 34 of #499
 # @run base=861b271dbfda file=docs/DEPLOYMENT.md
 disproven :: | Once, after #412 PR F lands on `main` | Its nine canonical-tier units (`usa-wa-{wsl,pdc,sos}-refresh.{service,timer}`, `usa-wa-{pdc,sos}-archive-refresh.service`, `usa-wa-{senate,house}-corroboration.{service,timer}`, `usa-wa-succession-invariants.{service,timer}`, `usa-wa-committee-lineage-invariants.{service,timer}`) are gone from `deploy/`, but their installed copies remain, disabled since PR E and naming deleted modules: `sudo rm` each from `/etc/systemd/system/`, then `sudo systemctl daemon-reload` |
 # @run end
+# #638: § Scheduled work outside systemd moved verbatim to MODULES-DEPLOYMENT.md; "neither
+# table above" now names DEPLOYMENT.md's tables, since nothing is above it there.
+# @run base=80792ae854d8 file=docs/DEPLOYMENT.md
+docs/DEPLOYMENT.md :: retarget :: above: `.github/workflows/context-cadence.yml`, a GitHub Actions workflow on
+# @run end

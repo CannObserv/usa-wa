@@ -15,6 +15,7 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 import pytest
+from archive_fakes import archive_workbook
 
 from usa_wa_adapter_sos.results import workbook
 from usa_wa_adapter_sos.results.normalize import build_house_positions, build_senate_winners
@@ -22,6 +23,7 @@ from usa_wa_adapter_sos.results.workbook import (
     WorkbookUnreadable,
     is_workbook,
     legislative_rows,
+    sheet_names,
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "results_20261103_all_results.xlsx"
@@ -192,3 +194,23 @@ def test_a_shared_string_index_past_the_table_is_unreadable() -> None:
     )
     with pytest.raises(WorkbookUnreadable, match="shared string"):
         legislative_rows(wire)
+
+
+class TestSheetNames:
+    """#638: the archive harvest's integrity check — the bytes open as a workbook with sheets.
+    Phase A parses nothing, so it reads only the sheet list, through the same guarded reader."""
+
+    def test_names_every_sheet_in_order(self) -> None:
+        wire = archive_workbook(sheets=("Elections Database", "Notes"))
+        assert sheet_names(wire) == ["Elections Database", "Notes"]
+
+    def test_a_non_workbook_is_unreadable(self) -> None:
+        with pytest.raises(WorkbookUnreadable):
+            sheet_names(b"<html>moved</html>")
+
+    def test_a_zip_without_a_workbook_part_is_unreadable(self) -> None:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("readme.txt", "not a workbook")
+        with pytest.raises(WorkbookUnreadable):
+            sheet_names(buffer.getvalue())

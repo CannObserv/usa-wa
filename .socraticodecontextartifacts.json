@@ -106,6 +106,11 @@
       "description": "Telephone directories and day-one journals capture (#648): the raw harvest, its monthly href-conditional re-check with the alert runbook, and earlier journal issues by --url."
     },
     {
+      "name": "commands-sos-archive",
+      "path": "./docs/COMMANDS-SOS-ARCHIVE.md",
+      "description": "SOS election results archive (#638): the 1910-2006 workbook's raw harvest, its monthly conditional (If-None-Match/If-Modified-Since) dry-run re-check, and the alert runbook."
+    },
+    {
       "name": "commands-roster",
       "path": "./docs/COMMANDS-ROSTER.md",
       "description": "Roster PDF commands \u2014 the raw harvest of an edition and its monthly dry-run edition re-check (#225/#237/#421) with the alert runbook."

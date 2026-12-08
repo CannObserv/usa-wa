@@ -1,0 +1,18 @@
+[Unit]
+Description=usa-wa — monthly SOS results archive re-check
+Documentation=https://github.com/CannObserv/usa-wa/issues/638
+
+[Timer]
+# Monthly, the 3rd at 09:00 UTC: the 1st and 2nd at 09:00 are the roster and leg-documents
+# re-checks (#237, #648), clear of the daily chain (08:00 pipeline, 09:20 WSL probe, 09:40
+# caucus re-check, 10:17 backup) and the Sunday 08:00 integrity sweep. Monthly for a closed
+# archive: a conditional request costs a 304, and a re-upload is seen within a month.
+OnCalendar=*-*-03 09:00:00 UTC
+# Run on next boot if the box was down at the scheduled time; at this cadence a missed run
+# would otherwise wait a month.
+Persistent=true
+# Jitter to avoid firing on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

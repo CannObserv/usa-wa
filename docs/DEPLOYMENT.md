@@ -20,6 +20,7 @@ So are the weekly window's two update runs, OS (#497) and dependencies (#499).
 | WSL availability probe (daily, #135) | oneshot + timer | — | `systemctl` (`usa-wa-wsl-availability-probe.timer` → `.service`; 09:20 UTC, #135). `python -m usa_wa_adapter_legislature.probe_availability --biennium 2027-28 --until 2027-02-28`: write-free (no raw store, no database, no ledger row). Appends how much of 2027-28 WSL serves to `data/research/wsl-availability.jsonl`; **exit 4 = a count changed state** (faulting → empty → has rows; growth alone is logged, not mailed) — the morning WSL starts publishing the new biennium, which is when the rollover's nightly warnings can stop. After `--until` it asks nothing and exits 0; disable the timer then. Runbook: [RUNBOOK-ROLLOVER.md](RUNBOOK-ROLLOVER.md) |
 | Caucus proposal capture (daily, #647) | oneshot + timer | — | `systemctl` (`usa-wa-caucus-coc-recheck.timer` → `.service`; 09:40 UTC). Exit 4 = an operator condition; disable it after 2027-01-11. Runbook: [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.md) |
 | Directory + journal capture (monthly, #648) | oneshot + timer | — | `systemctl` (`usa-wa-leg-documents-recheck.timer` → `.service`; 2nd 09:00 UTC). Exit 4 = an operator condition. Runbook: [COMMANDS-LEG-DOCUMENTS.md](COMMANDS-LEG-DOCUMENTS.md) |
+| SOS results archive re-check (monthly, #638) | oneshot + timer | — | `systemctl` (`usa-wa-sos-results-archive-recheck.timer` → `.service`; 3rd 09:00 UTC). A conditional dry run: a quiet month is a 304. Exit 4 = a change or an unlocatable/unreadable workbook. Runbook: [COMMANDS-SOS-ARCHIVE.md](COMMANDS-SOS-ARCHIVE.md) |
 | Nightly backup (daily) | oneshot + timer | — | `systemctl` (`usa-wa-backup.timer` → `.service`; 10:17 UTC, #434). `python -m usa_wa_api.backup.run`: dumps the database (`pg_dump -Fc`, verified, the registry's row counts as metadata) to `gs://co-gcs-usa-wa-backup/db/<host>/<stamp>.dump` and mirrors the raw store's new objects and manifests under `raw/`, create-only. Exit 1 = either half did not ship → operator email; exit 2 = no bucket configured or a misplaced key. Every run but a dry one checks in to the co-status dead-man monitor (#455), which alarms when a night's check-in never arrives. Runs sandboxed as its own dynamic user `usa_wa_backup` with no capabilities, no database credential (peer auth to a `pg_read_all_data` role) and the GCS key as a systemd credential — the one unit that loads `/etc/usa-wa/backup.env` and **not** `/etc/usa-wa/.env`. Runbook, restore and provisioning: [RECOVERY.md](RECOVERY.md) |
 | Failure alerts | templated oneshot | — | `OnFailure=` → `usa-wa-notify-failure@.service` |
 | API (dev) | FastAPI | 8001 | manual uvicorn |
@@ -31,38 +32,9 @@ The same guard pins README's fresh-host provisioning block.
 
 ## Scheduled work outside systemd (#221)
 
-One scheduled job does **not** run on this VM and so appears in neither table
-above: `.github/workflows/context-cadence.yml`, a GitHub Actions workflow on
-`11 18 * * 3` (Wed 18:11 UTC). It measures the agent-context surface —
-`AGENTS.md` against its 6,000-token budget, plus the doc tree and cross-reference
-seams — and appends **one** `baseline:scheduled` row to
-`.skills/context-metrics.jsonl`, refreshing `.skills/context-token-ratio` and
-`.skills/context-token-counts` in the same commit. It does not curate; curation
-needs judgement and stays agent-triggered, prompted by what the rows show.
-Installed and verified by the `curating-context` skill's `install-cadence.sh` —
-re-run that rather than hand-editing the workflow.
-
-Two consequences:
-
-- **Its row reaches `main` by pull request.** The job reads the committed
-  `.skills/merge_mode` (`pr`, #593) and, as `github-actions[bot]`, pushes its row
-  to `context/weekly-measurement` and opens or updates one standing PR. It needs
-  the repo's *Allow GitHub Actions to create and approve pull requests* (on since
-  2026-11-28).
-  To test it, dispatch *Run workflow* on `main`: *Re-run* replays the old run's
-  commit and render, which pushed straight to `main` on address-validator#426.
-- **Red means the mechanism broke, never that the surface grew.** Budget and seam
-  drift are reported as `::warning::` and never fail the job. A failing run means
-  the measurement did not happen — most likely the `ANTHROPIC_API_KEY` org secret
-  stopped resolving, which the workflow preflights first precisely because the
-  alternative failure is silence.
-
-`.gitattributes` carries `.skills/context-metrics.jsonl merge=union` for this
-job: the ledger is append-only, so a scheduled append racing a human commit lands
-on the same last line and cannot auto-merge. The two calibration files carry
-`merge=ours` and `merge=context-counts` (#593's re-render), whose drivers are per
-clone: `install-cadence.sh --check` prints the two `git config` lines to run in
-the main checkout.
+One scheduled job runs off this VM: the weekly context cadence, a GitHub Actions workflow.
+What it does, how its row reaches `main`, and what a red run means:
+[MODULES-DEPLOYMENT.md](MODULES-DEPLOYMENT.md#scheduled-work-outside-systemd-221).
 
 ## Failure alerting (#49)
 
@@ -208,6 +180,7 @@ silently deploys nothing. Pinned by `scripts/tests/test_docs_unit_copy_drift.py`
 | After editing `deploy/usa-wa-roster-pdf-recheck.{service,timer}` | `sudo cp deploy/usa-wa-roster-pdf-recheck.{service,timer} /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl restart usa-wa-roster-pdf-recheck.timer` |
 | After editing `deploy/usa-wa-caucus-coc-recheck.{service,timer}` | `sudo cp deploy/usa-wa-caucus-coc-recheck.{service,timer} /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl restart usa-wa-caucus-coc-recheck.timer` |
 | After editing `deploy/usa-wa-leg-documents-recheck.{service,timer}` | `sudo cp deploy/usa-wa-leg-documents-recheck.{service,timer} /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl restart usa-wa-leg-documents-recheck.timer` |
+| After editing `deploy/usa-wa-sos-results-archive-recheck.{service,timer}` | `sudo cp deploy/usa-wa-sos-results-archive-recheck.{service,timer} /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl restart usa-wa-sos-results-archive-recheck.timer` |
 | After editing `deploy/usa-wa-wsl-availability-probe.{service,timer}` | `sudo cp deploy/usa-wa-wsl-availability-probe.{service,timer} /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl restart usa-wa-wsl-availability-probe.timer` — the 2029 rollover bumps `--biennium`/`--until` here (#135). Write-free, so a by-hand `systemctl start usa-wa-wsl-availability-probe.service` is safe |
 | After editing `deploy/usa-wa-backup.{service,timer}` | `sudo cp deploy/usa-wa-backup.{service,timer} /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl restart usa-wa-backup.timer`. A sandbox line changed? Prove it with one by-hand run before the next 10:17 ([RECOVERY.md](RECOVERY.md) § The sandbox). A new `LoadCredential=` source must exist first, or the run fails `243/CREDENTIALS` — `/etc/usa-wa/backup-checkin.key` since #455, empty until its monitor exists |
 | After editing `deploy/usa-wa-notify-failure@.service` | `sudo cp deploy/usa-wa-notify-failure@.service /etc/systemd/system/ && sudo systemctl daemon-reload` (templated `OnFailure=` handler — nothing to restart; next failure picks it up) |

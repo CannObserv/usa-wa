@@ -10,6 +10,7 @@ Grouped references split out so each stays loadable on its own:
 - [COMMANDS-ROSTER.md](COMMANDS-ROSTER.md) — the roster PDF: raw harvest + monthly edition re-check (#421/#237)
 - [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.md) — the caucus Committee-on-Committees proposals: capture, daily re-check to day one, operator-supplied files (#647)
 - [COMMANDS-LEG-DOCUMENTS.md](COMMANDS-LEG-DOCUMENTS.md) — the telephone directories and day-one journals: capture, monthly re-check, earlier issues by URL (#648)
+- [COMMANDS-SOS-ARCHIVE.md](COMMANDS-SOS-ARCHIVE.md) — the SOS 1910–2006 results archive workbook: raw harvest + monthly conditional re-check (#638)
 - [DEPLOYMENT-HOST.md](DEPLOYMENT-HOST.md) § Host maintenance — the canonical disk GC (#394, #508); plain bash, not job-harness CLIs
 
 ## Command index
@@ -51,6 +52,14 @@ no ledger row.
 | `python -m usa_wa_pipeline.chamber_move_departures` | Write-free nightly probe (#518): a current `departed` whose member has roster-term or sponsor-biennium rows in **both** chambers covering its date (each window through the January 31 after its last year) — a chamber move recorded member-wide, which closes the new tenure; record `vacated` + `seated` instead. Exit 1 names each unaccepted hit, or a stale entry in its `ACCEPTED` allowlist; 4 = no roster rows, sponsors or current departures |
 | `python -m usa_wa_pipeline.publish` | Publish versioned dataset snapshots + catalog from the built duckdb (#311); exit 1 = refused, nothing minted. Four refusals: a missing table; a row count below its `min_rows` floor (no flag lifts it — lower it in `publish.PUBLISHED_DATASETS`); a row shrink past `--max-shrink` against the max of the last 7 versions (#472; a degraded build — override only for a verified contraction); and a contract gate (#385) — a dataset's published shape changed while its `schema_version` stood still, or the declared version sits below the published one. The contract refusal is fixed in `publish.PUBLISHED_DATASETS`, not by a flag: append a `ContractRelease` |
 | `python -m usa_wa_api.serving.load` | Published datasets → the disposable Postgres `serving` schema the API reads (#313). Catalog-driven; refuses on a datapackage/table contract break, loading nothing. Nightly, after publish |
+
+### SOS results archive
+
+Full options, exit codes and the runbook: [COMMANDS-SOS-ARCHIVE.md](COMMANDS-SOS-ARCHIVE.md).
+
+| Command | Purpose |
+|---|---|
+| `python -m usa_wa_adapter_sos.archive.raw_harvest` | Archive the 1910–2006 workbook into the raw store, href resolved from the landing page (#638). `--dry-run` is the monthly re-check (the 3rd): conditional on the stored `ETag`/`Last-Modified`, so a quiet month is a 304. Exit 4 = a change (`never_archived`, `moved`, `new_edition`, `validators_changed`) on a dry run, or `unlocatable`/`unreadable` |
 
 ### Roster PDF
 
@@ -168,7 +177,7 @@ uv run pytest -m integration
 `db` is applied automatically to anything resolving `test_engine`/`db_session`, by hand
 where a test opens its own engine (root `conftest*.py`).
 
-**VCR cassettes: the retention policy (#396).** There are 10 files (780 K) under
+**VCR cassettes: the retention policy (#396).** There are 15 files (1.3 MB) under
 `packages/usa-wa-adapter-{legislature,pdc,sos}/tests/cassettes/`, replayed with
 `record_mode='none'`. They are git-tracked, so every recording stays in `.git`
 for good, whatever the working tree holds.
@@ -185,11 +194,12 @@ for good, whatever the working tree holds.
 - **Replace, never append:** delete the file and record it again. A cassette is
   one recording, not a log. Recipes: `PDC_RECORD=1` with
   `-p no:conftest_network` (the PDC `conftest.py`) and the legislature
-  README's one-shot script.
+  README's one-shot script. The SOS archive's two real ones are copies of its
+  research recordings (#638); its 200 is synthetic, as its `conftest.py` says.
 - **When:** when the upstream changes shape. For WSL, also its #24 cadence:
   whenever `CommitteeService` is touched, plus each new biennium.
-- **Ceiling: 256 K per file.** The largest is 206 K
-  (`campaign_finance_summary_house_2024.yaml`). A recording over the ceiling
+- **Ceiling: 256 K per file.** The largest is 211 K
+  (`sos_results_archive_landing.yaml`, #638). A recording over the ceiling
   narrows its request (a SoQL `$limit`, one committee) or becomes a trimmed
   fixture. History is the real cost, and the ceiling bounds it.
   `scripts/tests/test_cassette_policy.py` enforces it, and the two research

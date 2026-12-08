@@ -1,0 +1,56 @@
+[Unit]
+Description=usa-wa — SOS results archive re-check (#638: conditional fetch + compare, archive nothing) one-shot
+Documentation=https://github.com/CannObserv/usa-wa/issues/638
+# The SOS Election Results Archive is one closed workbook (every legislative election
+# 1910-2006, #585), archived once by hand. This unit asks whether it changed, and nothing more:
+# the stored ETag/Last-Modified go out as If-None-Match/If-Modified-Since, so a quiet month is
+# one landing GET plus a 304 with no body. The workbook (~2.5 MB) is downloaded only when its
+# href moved or no validator was stored. Nothing downstream reads this run.
+# usa-wa-migrate.service: schema at head before the job ledger's writes (#178). Ordering only.
+# Egress to www.sos.wa.gov, so network-online.
+After=network-online.target postgresql.service usa-wa-migrate.service
+Wants=network-online.target
+# The alert IS the product (#49). Exit 4 (EXIT_DEGRADED): news — the workbook is a new edition,
+# its href moved, its validators changed, or it was never archived; or an operator condition —
+# the landing page links no workbook or several, or the body is no workbook. Exit 1: an outage.
+# Runbook: docs/COMMANDS-SOS-ARCHIVE.md. %n → this unit's full name.
+OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=4 news, not a fault: the archive workbook changed, moved or was never archived (run the real harvest), or it can't be located or read
+X-ExitMeaning=1 an outage: www.sos.wa.gov did not answer
+X-Runbook=docs/COMMANDS-SOS-ARCHIVE.md
+
+[Service]
+Type=oneshot
+User=exedev
+WorkingDirectory=/home/exedev/usa-wa
+
+# Refuse to start off a non-main checkout (#87): the enforcement behind the
+# "main is the deployed code" convention, which #84 showed is not self-enforcing.
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-main-checkout.sh
+
+# Refuse to start against a venv whose editable installs resolve outside
+# /home/exedev/usa-wa/packages/ (#279). A `uv run` in a worktree that shares this
+# venv restamps them at .worktrees/<slug>/packages/…; the checkout stays on main,
+# so the guard above passes and every import here fails once that worktree is
+# gone — days later, reported as `Unable to configure formatter 'json'`.
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-venv-integrity.sh
+
+# Pin PATH so `uv` resolves regardless of the inherited systemd default.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# App role only: the one DB write is the job ledger's run row; --dry-run writes no raw store.
+# USA_WA_RAW_ROOT names the store the baseline is read from; USA_WA_SOS_SITE_MIN_REQUEST_INTERVAL
+# (optional, default 1.0s) spaces the www.sos.wa.gov requests.
+EnvironmentFile=/etc/usa-wa/.env
+
+# --frozen --no-sync: run against the installed venv as-is (AGENTS.md § Server Lifecycle, #30).
+# --dry-run is the only flag (pinned by scripts/tests/test_sos_results_archive_recheck_unit.py):
+# compare and write nothing, so a timer can never move what sos-results-archive:workbook cites.
+ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_sos.archive.raw_harvest --dry-run
+
+# Two requests in a quiet month; one 2.5 MB GET at most. The client's 120s timeout bounds each
+# connect/read, not a whole request, so this is the run's real bound; a hang fails into OnFailure=.
+TimeoutStartSec=600
+
+# This unit is started by usa-wa-sos-results-archive-recheck.timer; no [Install] WantedBy.

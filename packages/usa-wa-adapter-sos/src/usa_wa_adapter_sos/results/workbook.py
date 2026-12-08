@@ -118,6 +118,21 @@ def _count(text: str) -> int | None:
     return int(number) if number.is_integer() else None
 
 
+def sheet_names(wire: bytes) -> list[str]:
+    """The workbook's sheet names, in order — the results archive harvest's integrity check
+    (#638), which parses nothing else. Raises :class:`WorkbookUnreadable` when the wire is no
+    workbook; the ``xl/workbook.xml`` read passes the same size cap as every other member."""
+    try:
+        archive = zipfile.ZipFile(io.BytesIO(wire))
+    except zipfile.BadZipFile as exc:
+        raise WorkbookUnreadable("wire is not a workbook") from exc
+    with archive:
+        return [
+            sheet.get("name") or ""
+            for sheet in _read_xml(archive, "xl/workbook.xml").iter(f"{_MAIN}sheet")
+        ]
+
+
 def _summary_table(wire: bytes) -> tuple[dict[str, int], list[Row]]:
     """The summary sheet's column indexes and its data rows."""
     try:

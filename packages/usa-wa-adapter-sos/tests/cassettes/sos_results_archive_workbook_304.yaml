@@ -1,0 +1,67 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.sos.wa.gov
+      if-modified-since:
+      - Wed, 15 Apr 2026 00:00:27 GMT
+      if-none-match:
+      - '"69ded51b-263345"'
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://www.sos.wa.gov/sites/default/files/2026-04/Washington%20State%20Elections%20Results%20Archive.xlsx
+  response:
+    body:
+      string: ''
+    headers:
+      access-control-allow-origin:
+      - '*'
+      cache-control:
+      - public, max-age=7200
+      cf-cache-status:
+      - EXPIRED
+      cf-ray:
+      - a66c8cd2e900efc2-PDX
+      connection:
+      - keep-alive
+      date:
+      - Tue, 08 Dec 2026 14:44:47 GMT
+      etag:
+      - '"69ded51b-263345"'
+      expires:
+      - Tue, 08 Dec 2026 16:44:47 GMT
+      last-modified:
+      - Wed, 15 Apr 2026 00:00:27 GMT
+      server:
+      - cloudflare
+      strict-transport-security:
+      - max-age=2592000; preload
+      via:
+      - 1.1 varnish, 1.1 varnish, 1.1 varnish, 1.1 varnish, 1.1 varnish
+      x-cache:
+      - MISS, MISS, MISS, MISS, MISS
+      x-cache-hits:
+      - 0, 0, 0, 0, 0
+      x-content-type-options:
+      - nosniff
+      x-pantheon-styx-hostname:
+      - styx-us-a-cd74d5b85-fjct8
+      x-served-by:
+      - cache-chi-klot8100126-CHI, cache-dfw-kdfw8210164-DFW, cache-dfw-ktki8620096-DFW,
+        cache-dfw-ktki8620096-DFW, cache-dfw-kdfw8210136-DFW
+      x-styx-req-id:
+      - b7b8a471-f261-11f1-966a-96a40a68398c
+      x-timer:
+      - S1796663693.289011,VS0,VE241
+    status:
+      code: 304
+      message: Not Modified
+version: 1

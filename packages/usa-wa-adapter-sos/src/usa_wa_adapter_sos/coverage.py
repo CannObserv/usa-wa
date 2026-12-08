@@ -1,4 +1,4 @@
-"""SOS source coverage (#180) — the two SOS feeds' ranges, including the votewa gap.
+"""SOS source coverage (#180) — the SOS feeds' ranges, including the votewa gap.
 
 This is where ``status = absent`` earns the schema. The fact that SOS retired the votewa
 ``ExportToExcel`` export to Power BI after the 2018 general — the finding that moved the House
@@ -22,7 +22,14 @@ never landed a wire. Nothing read the source, so it was retired rather than capp
 stay, projected onto the ``usa_wa_sos`` Source row by :mod:`usa_wa_adapter_sos.provisioning`:
 they still say what the feed serves, and that nothing here reads it.
 
-Pure Python. The raw harvest imports the results slug; the bounds' last reader, the Postgres
+**The results archive (#638)** is a third source: one SOS workbook of every legislative
+election 1910–2006, audited in #585. Its claims are per chamber and election type, one served
+claim per dimension so :func:`~clearinghouse_core.source_coverage.claim_for` has one answer on
+each: the House's Position era (1966–) and its at-large era (1914–1964) are two dimensions,
+because a Position read from an at-large year is the bug #230 guards against. There is no
+``partial`` status, so the 1910 Senate general's 4 districts sit in the ``absent`` claim, named.
+
+Pure Python. The raw harvests import the slugs; the bounds' last reader, the Postgres
 harvests, went in #412. :mod:`usa_wa_adapter_sos.provisioning` projects the claims into
 ``clearinghouse_core.source_coverage``, and ``scripts/tests/test_source_slug_literals.py`` holds
 each slug to this one definition.
@@ -42,8 +49,23 @@ SOS_FILINGS_SOURCE_SLUG = "usa_wa_sos"
 #: the ``results.votewa.gov`` platform, #575).
 SOS_RESULTS_SOURCE_SLUG = "usa_wa_sos_results"
 
+#: The results-archive source slug: the SOS *Washington State Elections Results Archive*
+#: workbook, every legislative election 1910–2006 (#585 audit, #638 Phase A).
+SOS_RESULTS_ARCHIVE_SOURCE_SLUG = "usa_wa_sos_results_archive"
+
 #: Cohorts keyed by general-election year — the dimension both SOS feeds publish on.
 ELECTION_YEAR = "election_year"
+
+#: The archive's dimensions (#638), each in election years. Even years only: the odd-year
+#: specials are not claimed, because their Position labels are known-bad (#585 § Defects).
+#: House generals that elect a numbered Position (1966 on).
+HOUSE_GENERAL = "house_general"
+#: House generals of the at-large era: ``Position #1`` is a pool placeholder, not a seat.
+HOUSE_GENERAL_AT_LARGE = "house_general_at_large"
+#: Senate generals.
+SENATE_GENERAL = "senate_general"
+#: Legislative primaries, both chambers: candidacy evidence, never a winner.
+PRIMARY = "primary"
 
 SOS_FILINGS_COVERAGE: tuple[CoverageClaim, ...] = (
     CoverageClaim(
@@ -95,6 +117,89 @@ SOS_RESULTS_COVERAGE: tuple[CoverageClaim, ...] = (
             "cohorts_absent, not a coverage gap. Open-ended: the feed serves the current cycle, "
             "which is why the seat moved here from filings."
         ),
+    ),
+)
+
+#: The #585 audit date: every archive claim was measured against the 2026-11-20 fetch
+#: (sha256 ``6699e1c8…929f986``, unchanged since 2026-11-08).
+_ARCHIVE_AUDITED = date(2026, 11, 20)
+
+
+def _archive_claim(
+    dimension: str, start: str, end: str, status: CoverageStatus, notes: str
+) -> CoverageClaim:
+    return CoverageClaim(
+        source_slug=SOS_RESULTS_ARCHIVE_SOURCE_SLUG,
+        dimension=dimension,
+        range_start=start,
+        range_end=end,
+        status=status,
+        audited_at=_ARCHIVE_AUDITED,
+        notes=notes,
+    )
+
+
+#: A CLOSED archive: every ``range_end`` is fixed, and nothing after 2006 is in the file
+#: (``usa_wa_sos_results`` serves 2008 on; the two never overlap).
+SOS_RESULTS_ARCHIVE_COVERAGE: tuple[CoverageClaim, ...] = (
+    _archive_claim(
+        HOUSE_GENERAL,
+        "1966",
+        "2006",
+        CoverageStatus.verified,
+        "#585: 2,058 of 2,061 House races in the 21 even-year generals carry a Position and "
+        "agree with all 262 comparable published Positions, with 0 ties. Position #3 is LD 42's "
+        "third seat, 1966-1970. Odd-year specials are not claimed: 6 of 16 carry the wrong "
+        "Position.",
+    ),
+    _archive_claim(
+        HOUSE_GENERAL,
+        "1910",
+        "1912",
+        CoverageStatus.absent,
+        "#585: the 1910 and 1912 generals carry no House rows at all.",
+    ),
+    _archive_claim(
+        HOUSE_GENERAL_AT_LARGE,
+        "1914",
+        "1964",
+        CoverageStatus.verified,
+        "#585: every even-year general 1914-1964 is present, but 'Position #1' is an at-large "
+        "pool placeholder, not a seat: candidacy and votes, never a Position (see #230).",
+    ),
+    _archive_claim(
+        SENATE_GENERAL,
+        "1914",
+        "2006",
+        CoverageStatus.verified,
+        "#585: every even-year general 1914-2006; for 1966-2006, 497 of 501 term-openers are "
+        "on the ballot, with no ties. Known defects to guard on read: the 1983 repeat of 1982 "
+        "and the 1996 LD 43 false winner.",
+    ),
+    _archive_claim(
+        SENATE_GENERAL,
+        "1910",
+        "1912",
+        CoverageStatus.absent,
+        "#585: 1912 has no Senate rows. 1910 is partial (10 rows, 4 of 22 districts): there "
+        "is no partial status, and serving it would put the floor on a year that is mostly "
+        "missing.",
+    ),
+    _archive_claim(
+        PRIMARY,
+        "1946",
+        "2006",
+        CoverageStatus.verified,
+        "#585: even-year primaries 1946-2006 for both chambers, as candidacy evidence only "
+        "(the general decides the seat). 1948 is missing (the absent claim). Before 1946 the "
+        "file holds 4 to 12 districts a year, which is not claimed.",
+    ),
+    _archive_claim(
+        PRIMARY,
+        "1948",
+        "1948",
+        CoverageStatus.absent,
+        "#585: the 1948 primary has no legislative rows for either chamber.",
     ),
 )
 
