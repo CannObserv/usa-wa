@@ -26,7 +26,10 @@ from usa_wa_adapter_legislature.leg_documents.provisioning import LEG_DOCUMENTS_
 from usa_wa_adapter_legislature.provisioning import get_or_create_source as wsl_source
 from usa_wa_adapter_legislature.roster_pdf.provisioning import get_or_create_roster_source
 from usa_wa_adapter_pdc.provisioning import get_or_create_source as pdc_source
-from usa_wa_adapter_sos.provisioning import get_or_create_results_source
+from usa_wa_adapter_sos.provisioning import (
+    get_or_create_results_archive_source,
+    get_or_create_results_source,
+)
 from usa_wa_adapter_sos.provisioning import get_or_create_source as sos_filings_source
 from usa_wa_common.jurisdiction import resolve_jurisdiction
 
@@ -42,6 +45,8 @@ PROVISIONERS = (
     pdc_source,
     sos_filings_source,
     get_or_create_results_source,
+    # The 1910-2006 results archive workbook (#638).
+    get_or_create_results_archive_source,
     # The four caucus sources (#647): proposed committee officers, forward capture.
     *CAUCUS_PROVISIONERS,
     # The directories and day-one journals (#648): committee officers, edition presence.

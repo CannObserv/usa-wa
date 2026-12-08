@@ -49,7 +49,11 @@ from usa_wa_adapter_legislature.leg_documents.coverage import (
 )
 from usa_wa_adapter_legislature.roster_pdf.coverage import ROSTER_SOURCE_SLUG
 from usa_wa_adapter_pdc.coverage import PDC_KEY_NAMESPACE, PDC_SOURCE_SLUG
-from usa_wa_adapter_sos.coverage import SOS_FILINGS_SOURCE_SLUG, SOS_RESULTS_SOURCE_SLUG
+from usa_wa_adapter_sos.coverage import (
+    SOS_FILINGS_SOURCE_SLUG,
+    SOS_RESULTS_ARCHIVE_SOURCE_SLUG,
+    SOS_RESULTS_SOURCE_SLUG,
+)
 
 REPO = Path(__file__).parent.parent.parent  # scripts/tests/ → repo
 
@@ -57,7 +61,7 @@ REPO = Path(__file__).parent.parent.parent  # scripts/tests/ → repo
 #: Docstring mentions (````usa_wa_legislature````, ````raw/usa_wa_legislature/````) are prose
 #: and do not match — which is why a leading ``/`` is not accepted.
 SLUG_LITERAL = re.compile(
-    r"""["'](usa_wa_legislature(?:_roster|_directory|_journal)?|usa_wa_pdc|usa_wa_sos(?:_results)?|wa_pdc"""
+    r"""["'](usa_wa_legislature(?:_roster|_directory|_journal)?|usa_wa_pdc|usa_wa_sos(?:_results(?:_archive)?)?|wa_pdc"""
     r"""|usa_wa_caucus_(?:sdc|src|hdc|hrc))(?=["':/])"""
 )
 
@@ -86,7 +90,11 @@ ALLOWED: dict[str, Counter[str]] = {
         {PDC_SOURCE_SLUG: 1, PDC_KEY_NAMESPACE: 1}
     ),
     "packages/usa-wa-adapter-sos/src/usa_wa_adapter_sos/coverage.py": Counter(
-        {SOS_FILINGS_SOURCE_SLUG: 1, SOS_RESULTS_SOURCE_SLUG: 1}
+        {
+            SOS_FILINGS_SOURCE_SLUG: 1,
+            SOS_RESULTS_SOURCE_SLUG: 1,
+            SOS_RESULTS_ARCHIVE_SOURCE_SLUG: 1,
+        }
     ),
     # A different fact that happens to share the spelling: the Legislature *organization's*
     # source id (its registry key is `usa_wa_legislature:usa_wa_legislature`). Renaming the
@@ -131,6 +139,7 @@ def test_the_pattern_matches_every_copy_shape():
         'RawStore(get_raw_root(), "usa_wa_pdc")',
         'RawStore(root, "usa_wa_sos")',
         "Source.slug == 'usa_wa_sos_results'",
+        'RawStore(root, "usa_wa_sos_results_archive")',
         "'wa_pdc:' || p.person_id",
         'f"wa_pdc:{person_id}"',
         'key["key_namespace"] == "wa_pdc"',
@@ -149,6 +158,7 @@ def test_the_pattern_matches_every_copy_shape():
         ["usa_wa_pdc"],
         ["usa_wa_sos"],
         ["usa_wa_sos_results"],
+        ["usa_wa_sos_results_archive"],
         ["wa_pdc"],
         ["wa_pdc"],
         ["wa_pdc"],
