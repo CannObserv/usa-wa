@@ -274,3 +274,26 @@ def test_the_unpositioned_member_bienniums_fall_only_by_name(built) -> None:
         f"newly positioned: verify each, then drop them from UNPOSITIONED and name them "
         f"in the change: {sorted(moved_out.items())}"
     )
+
+
+#: #383's named Era A beneficiaries: WSL members the members PDF seats in the House who
+#: published party roles only, with no House seat, before #140. Each won the 1990 general
+#: at this seat (Miller again in 1992).
+ERA_A = (
+    ("285", "Miller (LD 45)", "ld-45-position-2"),
+    ("226", "King (LD 49)", "ld-49-position-1"),
+    ("103", "Day (LD 3)", "ld-3-position-1"),
+)
+
+
+@pytest.mark.parametrize(("member", "name", "seat"), ERA_A)
+def test_383s_era_a_members_are_seated_from_1991_92(
+    built, member: str, name: str, seat: str
+) -> None:
+    def _seats(rows: list) -> list:
+        return [r for r in _house(rows) if r["member_id"] == member]
+
+    assert not _seats(built["without"]), f"{name} held a House seat before the archive"
+    [tenure] = _seats(built["backfilled"])
+    assert tenure["span_discriminator"] == seat
+    assert tenure["span_start_biennium"] == "1991-92"

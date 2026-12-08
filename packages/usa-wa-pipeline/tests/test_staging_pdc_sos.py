@@ -2,7 +2,10 @@
 
 from datetime import datetime
 
+import duckdb
+
 from clearinghouse_core.rawstore import RawStore
+from usa_wa_pipeline.frames import typed_relation
 from usa_wa_pipeline.staging import pdc, sos
 
 
@@ -147,3 +150,12 @@ def test_the_archive_years_run_from_the_wsl_floors_general_to_the_claims_ceiling
 
 def test_an_empty_archive_store_stages_nothing(tmp_path) -> None:
     assert sos.archive_house_rows(RawStore(tmp_path, "usa_wa_sos_results_archive")) == []
+
+
+def test_archive_house_rows_type_under_their_declared_schema(tmp_path) -> None:
+    """The model binds the rows through ``typed_relation``, which refuses a converting cast:
+    the declared types must be the ones the values infer."""
+    store = _store(tmp_path, "usa_wa_sos_results_archive", {"sos-results-archive:workbook": b"w"})
+    rows = sos.archive_house_rows(store, parse=lambda _wire: [_archive_row(1990)])
+    relation = typed_relation(duckdb.connect(), rows, sos.ARCHIVE_HOUSE_SCHEMA)
+    assert relation.fetchall()[0][:2] == (1990, 1)

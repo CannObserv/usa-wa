@@ -66,8 +66,8 @@ ELECTION_COLUMNS = list(ELECTION_SCHEMA)
 
 #: #140: one row per House candidacy of an archive general, the ballot's own values.
 ARCHIVE_HOUSE_SCHEMA = {
-    "election_year": "INTEGER",
-    "ld": "INTEGER",
+    "election_year": "BIGINT",
+    "ld": "BIGINT",
     "position": "VARCHAR",
     "candidate": "VARCHAR",
     "party": "VARCHAR",

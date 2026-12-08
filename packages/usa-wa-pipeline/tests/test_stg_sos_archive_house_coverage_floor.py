@@ -30,8 +30,7 @@ def _violations(races: dict[int, int]) -> int:
     con = duckdb.connect()
     try:
         con.execute(
-            "create table stg_sos_archive_house"
-            " (election_year integer, ld integer, position varchar)"
+            "create table stg_sos_archive_house (election_year bigint, ld bigint, position varchar)"
         )
         rows = [(year, 1 + i // 2, str(1 + i % 2)) for year, n in races.items() for i in range(n)]
         if rows:
