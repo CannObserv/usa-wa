@@ -55,11 +55,11 @@ citation rows.
   own (``role_for_span`` is a pure function of the seat), so there is nothing
   else honest to cite.
 
-**One stated gap.** The SOS corroboration tier (``stg_sos_results``; the
-``stg_sos_filings`` model retired in #333) is not per-entity addressable — its rows
-carry ballot names and races, never a member id — so a House-Position span corroborated by SOS is
-cited at its WSL evidence only. Under-citing is the safe direction; inventing a
-name match to close the gap is not.
+**One stated gap.** The SOS corroboration tier (``stg_sos_results``, and since #140 the
+results archive's ``stg_sos_archive_house``; the ``stg_sos_filings`` model retired in #333) is
+not per-entity addressable — its rows carry ballot names and races, never a member id — so a
+House-Position span corroborated by SOS is cited at its WSL evidence only. Under-citing is the
+safe direction; inventing a name match to close the gap is not.
 """
 
 from __future__ import annotations

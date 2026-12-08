@@ -162,6 +162,9 @@ def run_coverage(
     if not staging["sos_results"]:
         logger.warning("registry_coverage_empty_sos_rows")
         return JobResult.degraded({"empty_sos_rows": True})
+    if not staging["sos_archive"]:
+        logger.warning("registry_coverage_empty_archive_rows")
+        return JobResult.degraded({"empty_archive_rows": True})
 
     window_counts: Counter = Counter()
     elect_counts: Counter = Counter()

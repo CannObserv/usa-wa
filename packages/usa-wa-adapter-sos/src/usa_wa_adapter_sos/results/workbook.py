@@ -133,6 +133,28 @@ def sheet_names(wire: bytes) -> list[str]:
         ]
 
 
+def sheet_tables(wire: bytes) -> list[tuple[str, list[Row]]]:
+    """Every sheet's name and cell rows, header row first, in workbook order (#140).
+
+    For a reader that locates its own columns: the results archive's one sheet carries none of
+    the platform summary's. Every member passes the same size cap as the summary read. Raises
+    :class:`WorkbookUnreadable` when the wire is no workbook."""
+    try:
+        archive = zipfile.ZipFile(io.BytesIO(wire))
+    except zipfile.BadZipFile as exc:
+        raise WorkbookUnreadable("wire is not a workbook") from exc
+    with archive:
+        strings = _shared_strings(archive)
+        names = [
+            sheet.get("name") or ""
+            for sheet in _read_xml(archive, "xl/workbook.xml").iter(f"{_MAIN}sheet")
+        ]
+        return [
+            (name, _sheet_rows(archive, path, strings))
+            for name, path in zip(names, _sheet_paths(archive), strict=True)
+        ]
+
+
 def _summary_table(wire: bytes) -> tuple[dict[str, int], list[Row]]:
     """The summary sheet's column indexes and its data rows."""
     try:

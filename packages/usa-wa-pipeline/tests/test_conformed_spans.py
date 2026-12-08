@@ -1016,6 +1016,19 @@ def test_current_biennium_defaults_to_today(monkeypatch) -> None:
     assert current_biennium(today=date(2027, 1, 1)) == "2025-26"
 
 
+def _archive_ballot() -> dict:
+    """One results-archive row (#140) — the House family refuses a corpus reaching 1991-92
+    without one."""
+    return {
+        "election_year": 1990,
+        "ld": 49,
+        "position": "1",
+        "candidate": "Somebody Else",
+        "party": "Democratic",
+        "votes": 30000,
+    }
+
+
 def _ballot(district: int = 14) -> dict:
     """One SOS result row — the House family refuses a live sponsor corpus without one."""
     return {
@@ -1285,6 +1298,7 @@ def test_build_families_applies_the_curated_memberships() -> None:
             committee_members=[],
             roster=[_roster("Wilbur Cranston", 1925)],
             sos_results=[_ballot()],
+            sos_archive=[_archive_ballot()],
         ),
         current_biennium=CURRENT,
         as_of=ALL_DUE,

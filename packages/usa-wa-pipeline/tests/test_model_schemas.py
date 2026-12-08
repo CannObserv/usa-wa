@@ -33,7 +33,7 @@ from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal_presiding import PRESIDING_SCHEMA
 from usa_wa_pipeline.staging.pdc import WINNER_SCHEMA
 from usa_wa_pipeline.staging.roster import ROSTER_OFFICER_SCHEMA, ROSTER_SCHEMA
-from usa_wa_pipeline.staging.sos import ELECTION_SCHEMA, RESULT_SCHEMA
+from usa_wa_pipeline.staging.sos import ARCHIVE_HOUSE_SCHEMA, ELECTION_SCHEMA, RESULT_SCHEMA
 from usa_wa_pipeline.staging.wsl import (
     COMMITTEE_MEMBER_SCHEMA,
     COMMITTEE_OFFICER_SCHEMA,
@@ -51,6 +51,7 @@ MODEL_SCHEMAS = {
     "stg_raw_fetches": FETCH_SCHEMA,
     "stg_roster_members": ROSTER_SCHEMA,
     "stg_roster_officers": ROSTER_OFFICER_SCHEMA,
+    "stg_sos_archive_house": ARCHIVE_HOUSE_SCHEMA,
     "stg_sos_election": ELECTION_SCHEMA,
     "stg_sos_results": RESULT_SCHEMA,
     "stg_wsl_committee_members": COMMITTEE_MEMBER_SCHEMA,

@@ -1,12 +1,14 @@
 """Pure #118 back-chain orchestrator — pre-2009 House Position depth from continuous tenure.
 
-The SOS ballot archive floors at the 2008 general (#140), so pre-2009 House members carry no
-Position seat. But a WA rep runs for a *specific* Position and holds it continuously, so a
-ballot-anchored Position propagates **backward** through an uninterrupted same-LD tenure (the
-direct seed), and seeding one seat in an LD lets the #103 within-LD elimination resolve the mate
-(the 1-hop within-biennium cascade). This walks the archived biennia newest→oldest, carrying each
-**ballot-class** member's Position back one biennium at a time and re-projecting so the elimination
-cascades — the reachable window is the 2001-map era's pre-2009 biennia (2003-04→2007-08).
+The results feed floors at the 2008 general, so before #140 pre-2009 House members carried no
+Position seat; since #140 the results archive's 1990–2006 generals are ballots too, and this
+carries a Position back where a mid-biennium arrival has no ballot of their own. A WA rep runs
+for a *specific* Position and holds it continuously, so a ballot-anchored Position propagates
+**backward** through an uninterrupted same-LD tenure (the direct seed), and seeding one seat in
+an LD lets the #103 within-LD elimination resolve the mate (the 1-hop within-biennium cascade).
+This walks the archived biennia newest→oldest, carrying each **ballot-class** member's Position
+back one biennium at a time and re-projecting so the elimination cascades, never across a
+redistricting era break (below).
 
 **Phase 1 (this module).** Only ballot-class positions carry back — a member matched by their own
 ballot, or seeded by their own back-chain (the same seat). A member resolved *only* by
