@@ -41,7 +41,8 @@ _COMMITTEE = re.compile(r"committee|cmte|(?<![a-z])coc(?![a-z])", re.IGNORECASE)
 #: committee one (#704). Caucus-chair statements, caucus leadership posts and daily e-clips
 #: don't match.
 _CHAIR = re.compile(r"\bchair", re.IGNORECASE)
-_ELECT = re.compile(r"\belect", re.IGNORECASE)
+#: ``elect``, ``elected``, ``elects`` (and so ``chair-elect``), never ``election`` (CR 4).
+_ELECT = re.compile(r"\belect(?:ed|s)?\b", re.IGNORECASE)
 _COMMITTEE_WORD = re.compile(r"\bcommittee", re.IGNORECASE)
 _CAUCUS = re.compile(r"\bcaucus", re.IGNORECASE)
 

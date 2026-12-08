@@ -179,6 +179,7 @@ class TestChairPost:
             "Dave Paul elected chair of Postsecondary Education & Workforce Committee",
             "Rep. Ortiz-Self named chair of the Education Committee",
             "Representative Smith unanimously elected chair",
+            "Rep. A named Chair-elect",
             # The 2027-28 cycle's three per-member posts, 2026-12-07 (#704).
             "Rep. Cortes elected to Chair new Business & Economic Development Committee",
             "Rep. Monica Jurado Stonier to chair House Education Committee when the 2027 "
@@ -204,6 +205,8 @@ class TestChairPost:
             "Rep. Street elected Vice Chair of the House Democratic Caucus",
             "House Democrats elect new caucus leadership team",
             "Joint statement from chairs of members of color caucuses on rent stabilization",
+            # "election" is not "elected" (CR 4).
+            "Budget Chair Ormsby statement on election results",
         ],
     )
     def test_other_posts_do_not(self, title: str) -> None:
