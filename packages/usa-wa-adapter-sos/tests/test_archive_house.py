@@ -203,7 +203,8 @@ class TestWinners:
         assert position_for(by_year[1990], 2, "counted", None) is None
 
     def test_the_curated_alias_positions_its_own_race(self) -> None:
-        """Without it Thibaudeau publishes at LD 43 Position 2 for 1993-94, a wrong seat."""
+        """Without it Thibaudeau publishes at LD 43 Position 2 for 1995-96, her 1993-94 seat
+        carried forward, where Chopp sits: a wrong seat."""
         by_year = archive_house_winners(
             _rows(archive_row(1994, 43, 1, "Patricia (Pat) Thibadeau", 29992))
         )
