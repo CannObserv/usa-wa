@@ -25,6 +25,7 @@ from clearinghouse_core.runs import (
     normalize_counters,
     open_run,
     outcome_check_sql,
+    recent_counters,
     record_run,
 )
 
@@ -114,6 +115,31 @@ async def test_job_slug_is_queryable_for_staleness(db_session):
         .all()
     )
     assert [r.id for r in rows] == [first]
+
+
+async def test_recent_counters_reads_a_jobs_finished_runs_newest_first(db_session):
+    """#708: a job reads its own history from the ledger. Only finished rows of its slug
+    count: the run asking is still in flight, and another job's rows are not its history."""
+    t = datetime(2026, 12, 1, 9, 41, tzinfo=UTC)
+    for day, counters in ((1, {"n": 1}), (3, {"n": 3}), (2, {"n": 2})):
+        await record_run(
+            db_session,
+            job_slug="demo-job",
+            started_at=t.replace(day=day),
+            outcome=OUTCOME_OK,
+            counters=counters,
+        )
+    await record_run(
+        db_session, job_slug="other-job", started_at=t.replace(day=4), outcome=OUTCOME_OK
+    )
+    await open_run(db_session, job_slug="demo-job", started_at=t.replace(day=5))
+
+    assert await recent_counters(db_session, "demo-job", limit=2) == [{"n": 3}, {"n": 2}]
+    assert await recent_counters(db_session, "demo-job", limit=10) == [
+        {"n": 3},
+        {"n": 2},
+        {"n": 1},
+    ]
 
 
 # --- counter normalization ---------------------------------------------------
