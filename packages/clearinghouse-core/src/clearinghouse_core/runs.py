@@ -205,3 +205,19 @@ async def record_run(
     session.add(row)
     await session.commit()
     return row.id
+
+
+async def recent_counters(session: AsyncSession, job_slug: str, *, limit: int) -> list[dict]:
+    """The counters of ``job_slug``'s last ``limit`` finished runs, newest first (#708).
+
+    For a job that decides from its own history: the caucus re-check alerts on a run of
+    unreadable days, not on each one. A row still in flight (``finished_at IS NULL``), the
+    asking run's own among them, is not history yet. A row with no counters reads as ``{}``.
+    """
+    rows = await session.execute(
+        select(JobRun.counters)
+        .where(JobRun.job_slug == job_slug, JobRun.finished_at.is_not(None))
+        .order_by(JobRun.started_at.desc())
+        .limit(limit)
+    )
+    return [counters or {} for counters in rows.scalars()]
