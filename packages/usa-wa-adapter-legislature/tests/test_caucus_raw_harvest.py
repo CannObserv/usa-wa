@@ -394,8 +394,26 @@ class TestInternetArchive:
         assert asked == [
             f"{HRC.host}/wp-content/uploads/2026/11/",
             f"{HRC.host}/wp-content/uploads/2026/12/",
-            f"{HRC.host}/wp-content/uploads/2027/01/",
         ]
+
+    @pytest.mark.parametrize(
+        ("today", "last"),
+        [
+            (date(2026, 11, 30), "2026/11"),
+            (date(2026, 12, 31), "2026/12"),
+            (date(2027, 1, 1), "2027/01"),
+        ],
+    )
+    async def test_a_month_that_has_not_started_is_not_asked(
+        self, tmp_path, sites, today, last
+    ) -> None:
+        """#708: WordPress files an upload by the day it was uploaded, so a folder of a month
+        still to come holds nothing. In December, 26 of 101 CDX requests asked for 2027/01."""
+        await _harvest(tmp_path, caucuses=(HRC,), today=today)
+
+        asked = [call.request.url.params["url"] for call in sites.cdx_route.calls]
+        assert asked[-1] == f"{HRC.host}/wp-content/uploads/{last}/"
+        assert asked[0] == f"{HRC.host}/wp-content/uploads/2026/11/"
 
     async def test_captures_from_every_month_are_found(self, tmp_path, sites) -> None:
         january = SRC_DOC.replace("2026/12", "2027/01")
