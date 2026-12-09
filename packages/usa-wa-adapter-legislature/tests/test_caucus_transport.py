@@ -363,10 +363,16 @@ class TestTheArchivesAnswersAreLogged:
                 headers={"retry-after": "30", "server": "nginx", "set-cookie": "s=secret"},
             )
         )
+        slept: list[float] = []
+
+        async def sleep(seconds: float) -> None:
+            slept.append(seconds)
+
         with caplog.at_level(logging.INFO):
-            async with CaucusClient(archive_backoff=(0.0,)) as client:
+            async with CaucusClient(archive_backoff=(0.0,), sleep=sleep) as client:
                 with pytest.raises(httpx.HTTPStatusError):
                     await client.get(CDX, params={"url": "x/2026/12/"})
+        assert slept == [30.0]  # its Retry-After, not the backoff
         first, second = self._records(caplog, "caucus_archive_response")
         assert (first.status, first.attempt, second.attempt) == (503, 1, 2)
         assert first.retry_after == "30"
