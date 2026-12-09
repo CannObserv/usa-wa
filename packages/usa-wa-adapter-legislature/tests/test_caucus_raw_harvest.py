@@ -543,8 +543,8 @@ class TestABusyArchive:
     def _busy(self, sites) -> None:
         sites.cdx_route.side_effect = lambda request: httpx.Response(503)
 
-    def _first_asked(self, sites) -> str:
-        return sites.cdx_route.calls[0].request.url.params["url"].split("/", 1)[0]
+    def _first_asked(self, sites, since: int = 0) -> str:
+        return sites.cdx_route.calls[since].request.url.params["url"].split("/", 1)[0]
 
     async def test_it_is_asked_once_and_both_caucuses_say_why(self, tmp_path, sites) -> None:
         self._busy(sites)
@@ -567,16 +567,16 @@ class TestABusyArchive:
     async def test_the_caucus_longest_unread_is_asked_first(self, tmp_path, sites) -> None:
         """Otherwise a busy first query starves the second caucus every day."""
         for streaks, first in (({"hrc": 2, "src": 1}, HRC.host), ({"src": 2}, SRC.host)):
-            sites.cdx_route.calls.reset()
+            since = sites.cdx_route.call_count
             await _harvest(tmp_path, caucuses=(SRC, HRC), unreadable_streaks=streaks)
-            assert self._first_asked(sites) == first
+            assert self._first_asked(sites, since) == first
 
     async def test_a_tie_takes_turns_by_day(self, tmp_path, sites) -> None:
         firsts = set()
         for day in (date(2026, 12, 1), date(2026, 12, 2)):
-            sites.cdx_route.calls.reset()
+            since = sites.cdx_route.call_count
             await _harvest(tmp_path, caucuses=(SRC, HRC), today=day)
-            firsts.add(self._first_asked(sites))
+            firsts.add(self._first_asked(sites, since))
         assert firsts == {SRC.host, HRC.host}
 
     @pytest.mark.parametrize("prior", range(ALERT_AFTER_UNREADABLE_RUNS - 1))
@@ -905,7 +905,7 @@ class TestCli:
         assert asked[0][0] == JOB_SLUG
 
     def test_a_ledger_that_cannot_be_read_means_an_alert(
-        self, tmp_path, sites, monkeypatch, caplog
+        self, tmp_path, sites, monkeypatch, capfd
     ) -> None:
         patch_job_runtime(monkeypatch)
         monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
@@ -915,9 +915,9 @@ class TestCli:
             raise RuntimeError("the database is down")
 
         monkeypatch.setattr(raw_harvest_module, "recent_counters", broken)
-        with caplog.at_level(logging.WARNING):
-            assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
-        assert [r for r in caplog.records if r.message == "caucus_coc_history_unknown"]
+        assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
+        # run_job configures logging itself, so the record is read where it lands.
+        assert '"message": "caucus_coc_history_unknown"' in capfd.readouterr().out
 
     def test_a_ledger_switched_off_means_an_alert(self, tmp_path, sites, monkeypatch) -> None:
         """With the ledger off, its rows are stale: they can't excuse today."""
