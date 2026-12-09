@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 
 import httpx
 import pytest
@@ -10,15 +11,20 @@ import respx
 
 from usa_wa_adapter_legislature.caucus import transport as transport_module
 from usa_wa_adapter_legislature.caucus.transport import (
+    ARCHIVE_BACKOFF,
     CAUCUS_MIN_INTERVAL_ENV,
     DEFAULT_CAUCUS_MIN_REQUEST_INTERVAL,
     GENERIC_USER_AGENT,
+    ArchiveBusy,
     CaucusClient,
     HostLimiters,
+    is_transient,
 )
 from usa_wa_adapter_legislature.ratelimit import RateLimiter
 
 URL = "https://senatedemocrats.wa.gov/wp-content/uploads/2026/11/a.pdf"
+CDX = "https://web.archive.org/cdx/search/cdx"
+SNAPSHOT = "https://web.archive.org/web/20261212000000id_/https://src.wastateleg.org/a.pdf"
 
 
 class TestUserAgent:
@@ -211,8 +217,196 @@ class TestRetry:
 
 def test_production_clients_retry_by_default() -> None:
     """The suite runs with no retries (conftest); production must not inherit that."""
-    transport_module.configure_caucus_backoff(transport_module.DEFAULT_BACKOFF)
+    transport_module.configure_caucus_backoff(
+        transport_module.DEFAULT_BACKOFF, archive_backoff=ARCHIVE_BACKOFF
+    )
     try:
         assert CaucusClient()._backoff == transport_module.DEFAULT_BACKOFF
+        assert CaucusClient()._archive_backoff == ARCHIVE_BACKOFF
     finally:
         transport_module.configure_caucus_backoff(())
+
+
+def test_the_suite_retries_nothing_at_the_archive_either() -> None:
+    """conftest's ``configure_caucus_backoff(())`` reaches the Archive's backoff too."""
+    assert CaucusClient()._archive_backoff == ()
+
+
+class TestTheArchiveIsAskedLess:
+    """#708: of 101 CDX requests in nine days, 51 failed (43 × 503 in about five seconds:
+    the Archive shedding load). It gets one retry, and after a final busy answer it is
+    asked nothing more that run."""
+
+    def _client(self, slept: list[float] | None = None) -> CaucusClient:
+        async def sleep(seconds: float) -> None:
+            if slept is not None:
+                slept.append(seconds)
+
+        return CaucusClient(backoff=(20.0, 60.0), archive_backoff=(45.0,), sleep=sleep)
+
+    @respx.mock
+    async def test_it_is_retried_once_not_twice(self) -> None:
+        route = respx.get(CDX).mock(return_value=httpx.Response(503))
+        slept: list[float] = []
+        async with self._client(slept) as client:
+            with pytest.raises(httpx.HTTPStatusError):
+                await client.get(CDX)
+        assert route.call_count == 2
+        assert slept == [45.0]
+
+    @respx.mock
+    async def test_other_hosts_keep_their_own_backoff(self) -> None:
+        route = respx.get(URL).mock(return_value=httpx.Response(503))
+        slept: list[float] = []
+        async with self._client(slept) as client:
+            with pytest.raises(httpx.HTTPStatusError):
+                await client.get(URL)
+        assert route.call_count == 3
+        assert slept == [20.0, 60.0]
+
+    @pytest.mark.parametrize(
+        "busy", [httpx.Response(502), httpx.Response(503), httpx.Response(504), "timeout"]
+    )
+    @respx.mock
+    async def test_after_a_busy_answer_the_archive_is_asked_nothing_more(self, busy) -> None:
+        side = httpx.ReadTimeout("slow") if busy == "timeout" else busy
+        cdx = respx.get(CDX).mock(side_effect=side)
+        snapshot = respx.get(SNAPSHOT).mock(return_value=httpx.Response(200, content=b"x"))
+        async with self._client() as client:
+            with pytest.raises(httpx.HTTPError):
+                await client.get(CDX)
+            with pytest.raises(ArchiveBusy, match="busy") as raised:
+                await client.get(SNAPSHOT)
+            with pytest.raises(ArchiveBusy):
+                await client.get(CDX, params={"url": "another/month/"})
+        assert cdx.call_count == 2
+        assert snapshot.call_count == 0
+        assert "not asked" in str(raised.value)
+
+    @respx.mock
+    async def test_a_busy_archive_leaves_the_caucus_sites_alone(self) -> None:
+        respx.get(CDX).mock(return_value=httpx.Response(503))
+        site = respx.get(URL).mock(return_value=httpx.Response(200, content=b"%PDF"))
+        async with self._client() as client:
+            with pytest.raises(httpx.HTTPStatusError):
+                await client.get(CDX)
+            assert (await client.get(URL)).wire == b"%PDF"
+        assert site.call_count == 1
+
+    @respx.mock
+    async def test_a_rescued_query_leaves_the_archive_open(self) -> None:
+        respx.get(CDX).mock(side_effect=[httpx.Response(503), httpx.Response(200, json=[])])
+        snapshot = respx.get(SNAPSHOT).mock(return_value=httpx.Response(200, content=b"x"))
+        async with self._client() as client:
+            await client.get(CDX)
+            await client.get(SNAPSHOT)
+        assert snapshot.call_count == 1
+
+    @respx.mock
+    async def test_a_lasting_refusal_is_not_busy(self) -> None:
+        """A 403 or a 404 is an answer, not weather: the next request still goes."""
+        respx.get(CDX).mock(return_value=httpx.Response(403))
+        snapshot = respx.get(SNAPSHOT).mock(return_value=httpx.Response(200, content=b"x"))
+        async with self._client() as client:
+            with pytest.raises(httpx.HTTPStatusError):
+                await client.get(CDX)
+            await client.get(SNAPSHOT)
+        assert snapshot.call_count == 1
+
+    @respx.mock
+    async def test_a_fresh_client_starts_open(self) -> None:
+        """Busy lasts one run: tomorrow's run asks again."""
+        route = respx.get(CDX).mock(return_value=httpx.Response(503))
+        for _ in range(2):
+            async with self._client() as client:
+                with pytest.raises(httpx.HTTPStatusError):
+                    await client.get(CDX)
+        assert route.call_count == 4
+
+
+class TestIsTransient:
+    def _status_error(self, status: int) -> httpx.HTTPStatusError:
+        request = httpx.Request("GET", CDX)
+        return httpx.HTTPStatusError(
+            "x", request=request, response=httpx.Response(status, request=request)
+        )
+
+    @pytest.mark.parametrize("status", [429, 502, 503, 504])
+    def test_a_busy_status_is_transient(self, status: int) -> None:
+        assert is_transient(self._status_error(status))
+
+    @pytest.mark.parametrize("status", [403, 404, 500])
+    def test_a_lasting_answer_is_not(self, status: int) -> None:
+        assert not is_transient(self._status_error(status))
+
+    def test_a_timeout_and_a_skip_are_transient(self) -> None:
+        assert is_transient(httpx.ReadTimeout("slow"))
+        assert is_transient(ArchiveBusy("not asked"))
+
+    def test_anything_else_is_not(self) -> None:
+        assert not is_transient(ValueError("CDX listing is not JSON"))
+        assert not is_transient(httpx.ConnectError("refused"))
+
+
+class TestTheArchivesAnswersAreLogged:
+    """#708: whether a 503 is aimed at us or at everyone shows only in its headers and its
+    timing, so every non-200 from the Archive is logged with both."""
+
+    def _records(self, caplog, message: str) -> list[logging.LogRecord]:
+        return [r for r in caplog.records if r.message == message]
+
+    @respx.mock
+    async def test_a_busy_answer_is_logged_with_its_headers_and_timing(self, caplog) -> None:
+        respx.get(CDX).mock(
+            return_value=httpx.Response(
+                503,
+                headers={"retry-after": "30", "server": "nginx", "set-cookie": "s=secret"},
+            )
+        )
+        with caplog.at_level(logging.INFO):
+            async with CaucusClient(archive_backoff=(0.0,)) as client:
+                with pytest.raises(httpx.HTTPStatusError):
+                    await client.get(CDX, params={"url": "x/2026/12/"})
+        first, second = self._records(caplog, "caucus_archive_response")
+        assert (first.status, first.attempt, second.attempt) == (503, 1, 2)
+        assert first.retry_after == "30"
+        assert first.headers["server"] == "nginx"
+        assert "set-cookie" not in first.headers
+        assert isinstance(first.elapsed_ms, int)
+        assert first.url.startswith(CDX)
+        assert first.levelno == logging.WARNING
+
+    @respx.mock
+    async def test_a_timeout_is_logged_with_how_long_it_waited(self, caplog) -> None:
+        respx.get(CDX).mock(side_effect=httpx.ReadTimeout("slow"))
+        with caplog.at_level(logging.INFO):
+            async with CaucusClient() as client:
+                with pytest.raises(httpx.ReadTimeout):
+                    await client.get(CDX)
+        [record] = self._records(caplog, "caucus_archive_timeout")
+        assert isinstance(record.elapsed_ms, int)
+        assert record.attempt == 1
+
+    @respx.mock
+    async def test_a_skipped_request_is_logged_once(self, caplog) -> None:
+        respx.get(CDX).mock(return_value=httpx.Response(503))
+        with caplog.at_level(logging.INFO):
+            async with CaucusClient() as client:
+                with pytest.raises(httpx.HTTPStatusError):
+                    await client.get(CDX)
+                for _ in range(3):
+                    with pytest.raises(ArchiveBusy):
+                        await client.get(SNAPSHOT)
+        [record] = self._records(caplog, "caucus_archive_busy")
+        assert record.status == "503"
+
+    @respx.mock
+    async def test_a_200_and_other_hosts_are_not_logged(self, caplog) -> None:
+        respx.get(CDX).mock(return_value=httpx.Response(200, json=[]))
+        respx.get(URL).mock(return_value=httpx.Response(503))
+        with caplog.at_level(logging.INFO):
+            async with CaucusClient() as client:
+                await client.get(CDX)
+                with pytest.raises(httpx.HTTPStatusError):
+                    await client.get(URL)
+        assert not [r for r in caplog.records if r.message.startswith("caucus_archive")]
