@@ -223,7 +223,9 @@ def _json(fetched: Fetched, what: str) -> object:
         raise UnreadableIndex(f"{what} is not JSON") from exc
 
 
-async def _wp_media(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -> list[_Candidate]:
+async def _wp_media(
+    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle, today: date
+) -> list[_Candidate]:
     """SDC: the committee-shaped PDFs uploaded in the window, from the media library."""
     documents = []
     for page in range(1, MAX_MEDIA_PAGES + 1):
@@ -259,7 +261,9 @@ async def _wp_media(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -
     ]
 
 
-async def _wp_feed(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -> list[_Candidate]:
+async def _wp_feed(
+    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle, today: date
+) -> list[_Candidate]:
     """HDC: the chair announcements in the window, walking the feed back to its start."""
     found: dict[str, _Candidate] = {}
     for page in range(1, MAX_FEED_PAGES + 1):
@@ -292,7 +296,7 @@ async def _wp_feed(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) ->
 
 
 async def _internet_archive(
-    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle
+    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle, today: date
 ) -> list[_Candidate]:
     """SRC, HRC: the committee-shaped uploads of the window the Archive has captured.
 
@@ -300,9 +304,14 @@ async def _internet_archive(
     every upload under ``wp-content/uploads/<yyyy>/<mm>/``. The host-wide prefix outran the
     Archive's 60 s gateway three times running on HRC's first prod run (2026-12-01), while a
     single month's folder answered in 10-50 s.
+
+    Only the months up to ``today``'s (#708): WordPress files an upload by the day it was
+    uploaded, so the folder of a month still to come holds nothing to ask about.
     """
     copies = []
     for year, month in cycle.months():
+        if (year, month) > (today.year, today.month):
+            break
         fetched = await client.get(
             CDX_URL,
             params=[
@@ -333,7 +342,7 @@ async def _internet_archive(
     ]
 
 
-_Discover = Callable[[CaucusClient, Caucus, CaptureCycle], Awaitable[list[_Candidate]]]
+_Discover = Callable[[CaucusClient, Caucus, CaptureCycle, date], Awaitable[list[_Candidate]]]
 
 _DISCOVERY: dict[str, _Discover] = {
     ROUTE_WP_MEDIA: _wp_media,
@@ -366,7 +375,7 @@ async def _harvest_one(
     known = _Known.load(store, cycle.biennium)
     outcome = summary.caucuses[caucus.code] = _outcome(known)
     try:
-        candidates = await _DISCOVERY[caucus.route](client, caucus, cycle)
+        candidates = await _DISCOVERY[caucus.route](client, caucus, cycle, today)
     except (ValueError, httpx.HTTPError) as exc:
         # ValueError covers UnreadableIndex and an index entry naming no document (CR 1):
         # either way the index can't be read, and the other caucuses must still run.
