@@ -20,7 +20,7 @@ shape, never by a filename, because the filenames change every cycle:
 |---|---|---|
 | SDC | on-site WordPress media library (`/wp-json/wp/v2/media`) | a PDF uploaded in the window whose filename or title has `committee`, `cmte` or `COC` |
 | HDC | on-site RSS feed (`/feed/?paged=N`), walked back to the window's start. The REST API answers 403. A slate sent only by email comes by [the operator-supplied email](#the-operator-supplied-email) | a post whose title has `chair` plus `committee`, or `chair` plus `elect` and no `caucus` (a caucus officer); or a slate, `committee` plus `leadership` (#704) |
-| SRC, HRC | **Internet Archive only** (CDX over `<host>/wp-content/uploads/<yyyy>/<mm>/`, one query per month of the window, then the `id_` copy). The sites refuse automated clients, and we never impersonate a browser | an upload in the window's months with a committee token |
+| SRC, HRC | **Internet Archive only** (CDX over `<host>/wp-content/uploads/<yyyy>/<mm>/`, one query per month of the window up to the current one, then the `id_` copy). The sites refuse automated clients, and we never impersonate a browser | an upload in the window's months with a committee token |
 
 The window is 2026-11-01 through day one, 2027-01-11 (`CURRENT_CYCLE` in
 `caucus/resources.py`). Requests send a generic `User-Agent` and wait 1.5 s between two calls to
@@ -38,12 +38,32 @@ Exit codes:
   `caucus_coc_new_revision` and counted in `new_revisions`, never mailed.
 - **`4`:** an operator condition, named per caucus in the summary.
   - **`unreadable`:** an index or document came back as an error or in a shape we can't read.
-    A 429/502/503/504 or a timeout counts only after two retries, 30 s and 90 s apart, because the
-    Internet Archive rate-limits and its CDX queries can take a minute.
+    A 429/502/503/504 or a timeout counts only after its retries: two for a caucus site (30 s
+    and 90 s), one for the Internet Archive (60 s; a `Retry-After` wins, up to 120 s).
   - **`vanished`:** discovery found nothing although the store holds what it found before.
   - **`cycle_closed`:** see below.
 - **`1`:** a bug.
 - **`2`:** an incomplete or refused `--from-file` or `--from-email`.
+
+**The Internet Archive is asked less (#708).** In the first nine days (2026-12-01 to 12-09) 51 of
+101 CDX requests failed, 43 of them with a 503 in about five seconds: the Archive shedding load.
+
+- **Busy once, busy for the run.** When an Archive request ends busy (a 429/502/503/504 after its
+  retry, or a timeout), the run sends the Archive nothing more. The other Archive caucus is
+  reported `unreadable` with `ArchiveBusy: not asked`. A 403 or 404 is an answer, not busy.
+- **The caucus unread longest is asked first,** a tie taking turns by day, so a busy first query
+  can't starve the second caucus.
+- **A busy day alerts only as the 3rd in a row** (`ALERT_AFTER_UNREADABLE_RUNS`). Below that,
+  the caucus is `unreadable` with `alert_deferred: true` and its `unreadable_runs`, the run exits
+  `0`, and `caucus_coc_alert_deferred` is logged. The streak is read from the job's own finished
+  runs in the ledger (`clearinghouse_core.job_runs`). With the ledger off
+  (`USA_WA_JOB_LEDGER=0`) or unreadable (`caucus_coc_history_unknown`), nothing is deferred.
+  Anything else unreadable (a 403, a listing that isn't JSON), SDC or HDC unreadable, and every
+  `vanished`, still exit `4` at once.
+- **Every non-200 from the Archive is logged:** `caucus_archive_response` (status, attempt,
+  `Retry-After`, the response headers minus cookies, elapsed ms), `caucus_archive_timeout`, and
+  `caucus_archive_busy` when the run stops asking. Those tell whether a 503 is aimed at us or at
+  everyone.
 
 ## The daily re-check, and its end
 
@@ -51,6 +71,9 @@ Exit codes:
 backup). When its `OnFailure=` email arrives, act on what the summary line names:
 
 - **`unreadable`:** check the page by hand.
+  - For SRC or HRC with `unreadable_runs` at 3, the Archive has been busy three runs running. Read
+    the `caucus_archive_response` records first: a `Retry-After` or a rate-limit header means
+    slow down (`USA_WA_CAUCUS_MIN_REQUEST_INTERVAL`), never retry harder.
   - A transient 5xx or timeout clears on the next run.
   - A changed shape (an HTML page where the feed was, a new CDX header) needs a fix in
     `caucus/discovery.py`, with a test from the new response.
