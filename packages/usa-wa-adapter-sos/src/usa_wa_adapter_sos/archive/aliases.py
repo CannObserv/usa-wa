@@ -9,9 +9,10 @@ Each entry is ``(election year, LD, variant fold) → canonical fold``, measured
 ``stg_wsl_sponsors`` for the House races of the 1990–2006 generals. The canonical fold joins
 the candidacy's name keys; the ballot's own spelling keeps matching too.
 
-The variant matters beyond coverage: without ``thibadeau``, Thibaudeau (who won LD 43 Position 1
-in 1994 and moved to the Senate in 1995) is carried as a mover at Position 2 for 1993-94, a
-wrong seat (#585 § 6).
+The variant matters beyond coverage: without ``thibadeau``, Thibaudeau (who won LD 43 Position 2
+in 1992, Position 1 in 1994, and moved to the Senate in 1995) is carried as a mover from her
+1993-94 seat into 1995-96, at Position 2, beside Chopp, who won it in 1994: a wrong seat
+(#585 § 6).
 
 The Senate variants of the same generals (``Jeserning`` 1990, ``Wojan`` 1996, ``Hochstater``
 1998) belong to the deferred Senate half and are not here.
