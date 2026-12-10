@@ -234,6 +234,29 @@ def test_a_surname_wsl_lengthened_after_the_ballot_keeps_its_member_elect():
     assert counts["unlisted"] == 0
 
 
+def test_a_part_match_is_logged_in_both_chambers(caplog):
+    """CR 2 (#713): a member-elect standing on a surname part means WSL and the ballot
+    disagree on a surname; the operator sees it, never just a quiet ``built``."""
+    caplog.set_level("INFO")
+    results = [*RESULTS, _result(_house(49, 1), "Kim D. Harless", DEM, 41766)]
+    sponsors = [
+        *SPONSORS[:3],
+        _sponsor("28000", "Senate", "Young Ruiz", "R", "26"),
+        _sponsor("36544", "House", "Harless Felix", "D", "49"),
+    ]
+    first_seen = [
+        *FIRST_SEEN,
+        {"biennium": B, "member_id": "36544", "first_seen_at": "2026-11-25T08:03:42Z"},
+    ]
+    _build(sponsors=sponsors, sos_results=results, first_seen=first_seen)
+    logged = {
+        (r.member_id, r.seat)
+        for r in caplog.records
+        if r.getMessage() == "elect_surname_part_match"
+    }
+    assert logged == {("36544", "ld-49-position-1"), ("28000", "26")}
+
+
 def test_a_lengthened_surname_never_takes_a_colleagues_member_elect():
     """#713: "Felix" wins Pos. 2 by her whole surname. "Harless Felix" falling back onto that
     line would make two claims on one seat, and the seat would drop as ambiguous."""

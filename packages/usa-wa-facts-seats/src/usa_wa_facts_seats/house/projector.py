@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from clearinghouse_core.logging import get_logger
 from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
 from clearinghouse_domain_legislative.tenure_spans import Observation
-from usa_wa_common.ballot import HousePosition, matching_candidacies
+from usa_wa_common.ballot import HousePosition, matching_candidacies, whole_surname_misses
 from usa_wa_common.seats import house_span_discriminator
 from usa_wa_facts_seats.house.roster import HouseRosterEntry, listed_surnames
 
@@ -104,7 +104,7 @@ def build_house_seat_observations(
         members += len(entries)
         # Pass 1 — ballot matches (the strongest evidence, always wins), less the members
         # who share a ballot line (#590).
-        resolved, unmatched, shared = _ballot_matches(sos_positions, ld, entries)
+        resolved, unmatched, shared = _ballot_matches(sos_positions, ld, entries, biennium)
         if shared:
             refused += len(shared)
             logger.warning(
@@ -166,7 +166,10 @@ def build_house_seat_observations(
 
 
 def _ballot_matches(
-    sos_positions: dict[int, list[HousePosition]], ld: int, entries: list[HouseRosterEntry]
+    sos_positions: dict[int, list[HousePosition]],
+    ld: int,
+    entries: list[HouseRosterEntry],
+    biennium: str,
 ) -> tuple[list[tuple[HouseRosterEntry, str]], list[HouseRosterEntry], list[HouseRosterEntry]]:
     """Pass 1 for one LD: ``(resolved, unmatched, shared)``.
 
@@ -206,5 +209,18 @@ def _ballot_matches(
         if not candidacies or entry.member_id in shared_ids:
             unmatched.append(entry)
         else:
-            resolved.append((entry, next(iter(candidacies)).qualifier))
+            qualifier = next(iter(candidacies)).qualifier
+            resolved.append((entry, qualifier))
+            if whole_surname_misses(sos_positions, ld, entry.folded_last):
+                logger.info(
+                    "house_ballot_surname_part_match",
+                    extra={
+                        "biennium": biennium,
+                        "ld": ld,
+                        "member_id": entry.member_id,
+                        "wsl_last_name": entry.folded_last,
+                        "surname_parts": list(entry.surname_parts),
+                        "position": qualifier,
+                    },
+                )
     return resolved, unmatched, shared

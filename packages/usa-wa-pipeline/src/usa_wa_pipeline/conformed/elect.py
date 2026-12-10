@@ -45,7 +45,7 @@ from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE_ELECT, KIND_S
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from clearinghouse_domain_legislative.terms import parse_biennium, previous_biennium
 from usa_wa_adapter_sos.results.normalize import build_house_winners, build_senate_winners
-from usa_wa_common.ballot import position_for
+from usa_wa_common.ballot import position_for, whole_surname_misses
 from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_common.names import fold_token, surname_parts
@@ -147,11 +147,12 @@ def _winners(
                 taken=taken,
             )
             if qualifier is not None:
-                claims[(KIND_HOUSE_ELECT, house_span_discriminator(ld, qualifier))].append(
-                    entry.member_id
-                )
+                seat = house_span_discriminator(ld, qualifier)
+                claims[(KIND_HOUSE_ELECT, seat)].append(entry.member_id)
+                if whole_surname_misses(house, ld, entry.folded_last):
+                    _log_part_match(biennium, entry.member_id, seat, entry.folded_last)
     senate = build_senate_winners(wire)
-    named = _senate_named(rows, senate)
+    named = _senate_named(biennium, rows, senate)
     for ld, members in named.items():
         # party breaks a tie, as position_for does for the House; it never refuses the one
         # listed senator the winner's ballot name carries (CR 1)
@@ -174,7 +175,7 @@ def _winners(
 
 
 def _senate_named(
-    rows: list[dict[str, Any]], senate: dict[int, Any]
+    biennium: str, rows: list[dict[str, Any]], senate: dict[int, Any]
 ) -> dict[int, list[tuple[str, str | None]]]:
     """``{LD: [(member_id, party)]}``: the listed senators each won seat's ballot name names.
 
@@ -184,6 +185,7 @@ def _senate_named(
     joined by a colleague's part."""
     whole: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
     by_part: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
+    spelled: dict[str, str] = {}
     for row in rows:
         ld = district_number(row.get("District"))
         last = (row.get("LastName") or "").strip()
@@ -194,7 +196,25 @@ def _senate_named(
             whole[ld].append(member)
         elif set(surname_parts(last)) & senate[ld].name_keys:
             by_part[ld].append(member)
+            spelled[member[0]] = fold_token(last)
+    for ld in sorted(set(by_part) - set(whole)):
+        for member_id, _ in by_part[ld]:
+            _log_part_match(biennium, member_id, str(ld), spelled[member_id])
     return {ld: whole.get(ld) or by_part[ld] for ld in sorted(set(whole) | set(by_part))}
+
+
+def _log_part_match(biennium: str, member_id: str, seat: str, wsl_last_name: str) -> None:
+    """A member-elect resting on a surname part (#713 CR 2): WSL and the ballot disagree on
+    the surname, which the operator sees rather than a quiet ``built``."""
+    logger.info(
+        "elect_surname_part_match",
+        extra={
+            "biennium": biennium,
+            "member_id": member_id,
+            "seat": seat,
+            "wsl_last_name": wsl_last_name,
+        },
+    )
 
 
 def _start_year(biennium: str) -> int | None:

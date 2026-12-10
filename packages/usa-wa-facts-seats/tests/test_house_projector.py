@@ -283,9 +283,11 @@ def test_two_members_on_one_position_by_two_candidacies_are_a_succession():
     assert proj.summary["matched"] == 3
 
 
-def test_a_surname_wsl_lengthened_after_the_ballot_still_resolves():
+def test_a_surname_wsl_lengthened_after_the_ballot_still_resolves(caplog):
     """#713: the ballot printed "Kim D. Harless"; WSL now lists "Harless Felix". With her
-    the LD's only listed member, the #103 elimination cannot place her: the ballot must."""
+    the LD's only listed member, the #103 elimination cannot place her: the ballot must.
+    The part match is logged (CR 2): the two sources disagree on a surname."""
+    caplog.set_level("INFO")
     roster = build_house_roster([_sponsor(36544, 49, "Harless Felix", first="Kim")])
     filings = _house_positions([_filing(49, 1, "Kim D. Harless"), _filing(49, 2, "Pat Ruiz")])
 
@@ -294,6 +296,18 @@ def test_a_surname_wsl_lengthened_after_the_ballot_still_resolves():
     assert proj.observations == [Observation("36544", KIND_HOUSE, "ld-49-position-1", BIENNIUM)]
     assert proj.summary["matched"] == 1
     assert proj.summary["missing_position"] == 0
+    [record] = [r for r in caplog.records if r.getMessage() == "house_ballot_surname_part_match"]
+    assert (record.member_id, record.ld, record.biennium) == ("36544", 49, BIENNIUM)
+    assert record.wsl_last_name == "harlessfelix"
+
+
+def test_a_whole_surname_match_logs_no_part_match(caplog):
+    caplog.set_level("INFO")
+    roster = build_house_roster([_sponsor(100, 5, "Rivers")])
+    build_house_seat_observations(
+        roster, _house_positions([_filing(5, 1, "Ann Rivers")]), biennium=BIENNIUM
+    )
+    assert "house_ballot_surname_part_match" not in caplog.text
 
 
 def test_a_lengthened_surname_never_unseats_a_member_the_whole_surname_places():

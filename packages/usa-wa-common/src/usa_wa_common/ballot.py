@@ -57,6 +57,15 @@ class SenateWinner:
 HousePositionsByLd = dict[int, list[HousePosition]]
 
 
+def whole_surname_misses(
+    positions_by_ld: dict[int, list[HousePosition]], ld: int, folded_last: str
+) -> bool:
+    """True when a member's whole folded surname names no candidacy in the LD: the case
+    :func:`matching_candidacies` falls back on the surname's parts for (#713). A caller that
+    resolved such a member logs it, since the two sources then disagree on a surname."""
+    return not any(folded_last in p.name_keys for p in positions_by_ld.get(ld, []))
+
+
 def matching_candidacies(
     positions_by_ld: dict[int, list[HousePosition]],
     ld: int,
@@ -82,10 +91,11 @@ def matching_candidacies(
     make it shared and refuse the colleague too, so a match the whole surname makes could
     change."""
     candidacies = positions_by_ld.get(ld, [])
-    hits = [p for p in candidacies if folded_last in p.name_keys]
-    if not hits:
+    if whole_surname_misses(positions_by_ld, ld, folded_last):
         keys = set(parts)
         hits = [p for p in candidacies if keys & p.name_keys and not taken & p.name_keys]
+    else:
+        hits = [p for p in candidacies if folded_last in p.name_keys]
     if len({p.qualifier for p in hits}) == 1:
         return frozenset(hits)
     if party_slug is not None:
