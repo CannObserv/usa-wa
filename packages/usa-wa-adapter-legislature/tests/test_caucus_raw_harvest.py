@@ -646,6 +646,17 @@ class TestABusyArchive:
         assert summary.caucuses["src"]["alert_deferred"] is True
         assert not summary.degraded
 
+    async def test_a_refused_snapshot_is_an_alert_at_once(self, tmp_path, sites) -> None:
+        """A lasting answer on the document, not only on the listing, alerts (CR 2)."""
+        sites.cdx[SRC.host] = [["20261212000000", SRC_DOC, "200", "application/pdf", "AAAA"]]
+        sites.document_route.side_effect = lambda request: httpx.Response(403)
+
+        summary = await _harvest(tmp_path, caucuses=(SRC,), unreadable_streaks={"src": 0})
+
+        assert summary.caucuses["src"]["unreadable"]
+        assert summary.caucuses["src"]["alert_deferred"] is False
+        assert summary.degraded
+
     async def test_a_site_the_harvest_reads_itself_alerts_at_once(self, tmp_path, sites) -> None:
         """The streak is for the Archive's weather alone: SDC and HDC are their own sites."""
         sites.media_route.side_effect = lambda request: httpx.Response(503)
