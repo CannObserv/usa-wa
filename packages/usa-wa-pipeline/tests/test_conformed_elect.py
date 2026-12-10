@@ -252,3 +252,24 @@ def test_a_lengthened_surname_never_takes_a_colleagues_member_elect():
     spans = _build(sponsors=sponsors, sos_results=results, first_seen=first_seen)
     assert spans[("101", "chamber-house-elect")].discriminator == "ld-49-position-2"
     assert spans[("36544", "chamber-house-elect")].discriminator == "ld-49-position-1"
+
+
+def test_a_senator_elects_lengthened_surname_keeps_the_member_elect():
+    """CR 1 (#713): the Senate half matched only the whole surname, so a senator-elect WSL
+    renamed after the ballot ("Young" → "Young Ruiz") dropped the same way."""
+    sponsors = [*SPONSORS[:3], _sponsor("28000", "Senate", "Young Ruiz", "R", "26")]
+    spans = _build(sponsors=sponsors)
+    assert spans[("28000", "chamber-senate-elect")].discriminator == "26"
+
+
+def test_a_senators_part_never_overrides_a_whole_surname_claim():
+    """CR 1: a listed senator the whole surname names keeps the seat; a colleague's part
+    is never a second claim on it (one seat per LD is the Senate's ``taken``)."""
+    sponsors = [
+        *SPONSORS[:3],
+        _sponsor("28000", "Senate", "Young", "R", "26"),
+        _sponsor("28001", "Senate", "Young Ruiz", "R", "26"),
+    ]
+    spans = _build(sponsors=sponsors)
+    assert spans[("28000", "chamber-senate-elect")].discriminator == "26"
+    assert ("28001", "chamber-senate-elect") not in spans

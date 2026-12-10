@@ -48,7 +48,7 @@ from usa_wa_adapter_sos.results.normalize import build_house_winners, build_sena
 from usa_wa_common.ballot import position_for
 from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
-from usa_wa_common.names import fold_token
+from usa_wa_common.names import fold_token, surname_parts
 from usa_wa_common.parties import canonicalize_party
 from usa_wa_common.seats import district_number, house_span_discriminator
 from usa_wa_facts_seats.house.roster import build_house_roster, listed_surnames
@@ -151,14 +151,7 @@ def _winners(
                     entry.member_id
                 )
     senate = build_senate_winners(wire)
-    named: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
-    for row in rows:
-        ld = district_number(row.get("District"))
-        last = (row.get("LastName") or "").strip()
-        if row.get("Agency") != "Senate" or ld not in senate or not last:
-            continue
-        if fold_token(last) in senate[ld].name_keys:
-            named[ld].append((str(row["Id"]), canonicalize_party(row.get("Party"))))
+    named = _senate_named(rows, senate)
     for ld, members in named.items():
         # party breaks a tie, as position_for does for the House; it never refuses the one
         # listed senator the winner's ballot name carries (CR 1)
@@ -178,6 +171,30 @@ def _winners(
         out.append((kind, discriminator, members[0]))
     won = sum(len(positions) for positions in house.values()) + len(senate)
     return won, out, ambiguous
+
+
+def _senate_named(
+    rows: list[dict[str, Any]], senate: dict[int, Any]
+) -> dict[int, list[tuple[str, str | None]]]:
+    """``{LD: [(member_id, party)]}``: the listed senators each won seat's ballot name names.
+
+    The whole folded surname first; only in an LD where it names no listed senator do the
+    surname's parts (#713 CR 1: WSL lengthened it after the ballot printed the shorter one).
+    One seat per LD makes the House's ``taken`` rule this: a whole-surname claim is never
+    joined by a colleague's part."""
+    whole: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
+    by_part: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
+    for row in rows:
+        ld = district_number(row.get("District"))
+        last = (row.get("LastName") or "").strip()
+        if row.get("Agency") != "Senate" or ld not in senate or not last:
+            continue
+        member = (str(row["Id"]), canonicalize_party(row.get("Party")))
+        if fold_token(last) in senate[ld].name_keys:
+            whole[ld].append(member)
+        elif set(surname_parts(last)) & senate[ld].name_keys:
+            by_part[ld].append(member)
+    return {ld: whole.get(ld) or by_part[ld] for ld in sorted(set(whole) | set(by_part))}
 
 
 def _start_year(biennium: str) -> int | None:
