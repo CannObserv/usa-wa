@@ -78,7 +78,9 @@ def build_house_seat_observations(
 
     For each rostered member, look up the ballot Position for their ``(LD, folded surname,
     party)`` in the SOS positions (:func:`matching_candidacies` — zero/ambiguous → no match, never
-    guessed; two members on one candidacy → both refused, #590). A resolved position yields one
+    guessed; two members on one candidacy → both refused, #590; a surname WSL lengthened after the
+    ballot falls back on its parts, never onto a colleague's line, and is logged as
+    ``house_ballot_surname_part_match``, #713). A resolved position yields one
     observation keyed on the House span discriminator
     (``ld-{n}-position-{p}``, identical to the retired PDC-built key so the migration is a
     re-point, #101). An LD left with exactly one unmatched member takes the remaining position

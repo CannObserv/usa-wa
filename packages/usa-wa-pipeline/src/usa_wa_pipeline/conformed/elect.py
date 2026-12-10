@@ -9,7 +9,10 @@ a **member-elect** assignment, its own role beside (never instead of) any seat t
 an unrankable count drops the seat): the House per ``(LD, Position)``, the Senate only for the
 LDs whose seat was on that ballot, which leaves holdovers out by construction. A winner becomes
 a person through the **next** biennium's WSL listing, joined the way the House seat already is
-(``position_for``: LD, folded surname, the party tiebreak). A winner WSL hasn't listed has no
+(``position_for``: LD, folded surname, the party tiebreak). A surname WSL lengthened after the
+ballot printed the shorter one matches on its parts, only where the whole names no one and never
+onto a line a colleague's whole surname names (#713; the Senate's twin is ``_senate_named``), and
+the part match is logged (``elect_surname_part_match``). A winner WSL hasn't listed has no
 person yet and gets no member-elect until it does. Two listed members on one won seat is never
 guessed: the seat is dropped and logged.
 
