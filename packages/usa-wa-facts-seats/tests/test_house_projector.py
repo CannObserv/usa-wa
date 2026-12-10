@@ -294,3 +294,25 @@ def test_a_surname_wsl_lengthened_after_the_ballot_still_resolves():
     assert proj.observations == [Observation("36544", KIND_HOUSE, "ld-49-position-1", BIENNIUM)]
     assert proj.summary["matched"] == 1
     assert proj.summary["missing_position"] == 0
+
+
+def test_a_lengthened_surname_never_unseats_a_member_the_whole_surname_places():
+    """#713: "Felix" is placed by her whole surname; "Harless Felix" falling back onto the
+    same line would make it shared and refuse both. The fallback leaves that line alone."""
+    roster = build_house_roster(
+        [_sponsor(36544, 49, "Harless Felix", first="Kim"), _sponsor(101, 49, "Felix", first="Bo")]
+    )
+    filings = _house_positions(
+        [
+            _filing(49, 1, "Kim Harless", party="(Prefers Republican Party)"),
+            _filing(49, 2, "Bo Felix"),
+        ]
+    )
+
+    proj = build_house_seat_observations(roster, filings, biennium=BIENNIUM)
+
+    assert set(proj.observations) == {
+        Observation("36544", KIND_HOUSE, "ld-49-position-1", BIENNIUM),
+        Observation("101", KIND_HOUSE, "ld-49-position-2", BIENNIUM),
+    }
+    assert proj.summary["matched"] == 2

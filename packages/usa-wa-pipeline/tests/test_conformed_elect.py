@@ -232,3 +232,23 @@ def test_a_surname_wsl_lengthened_after_the_ballot_keeps_its_member_elect():
     spans = _build(sponsors=sponsors, sos_results=results, first_seen=first_seen, counts=counts)
     assert spans[("36544", "chamber-house-elect")].discriminator == "ld-49-position-1"
     assert counts["unlisted"] == 0
+
+
+def test_a_lengthened_surname_never_takes_a_colleagues_member_elect():
+    """#713: "Felix" wins Pos. 2 by her whole surname. "Harless Felix" falling back onto that
+    line would make two claims on one seat, and the seat would drop as ambiguous."""
+    results = [
+        _result(_house(49, 1), "Kim Harless", REP, 41766),
+        _result(_house(49, 2), "Bo Felix", DEM, 40000),
+    ]
+    sponsors = [
+        _sponsor("36544", "House", "Harless Felix", "D", "49"),
+        _sponsor("101", "House", "Felix", "D", "49"),
+    ]
+    first_seen = [
+        {"biennium": B, "member_id": m, "first_seen_at": "2026-11-25T08:03:42Z"}
+        for m in ("36544", "101")
+    ]
+    spans = _build(sponsors=sponsors, sos_results=results, first_seen=first_seen)
+    assert spans[("101", "chamber-house-elect")].discriminator == "ld-49-position-2"
+    assert spans[("36544", "chamber-house-elect")].discriminator == "ld-49-position-1"

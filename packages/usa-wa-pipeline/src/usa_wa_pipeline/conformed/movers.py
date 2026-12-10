@@ -55,6 +55,7 @@ from usa_wa_facts_seats.house.roster import (
     HouseRosterEntry,
     build_house_roster,
     house_mover_ids,
+    listed_surnames,
 )
 
 logger = get_logger(__name__)
@@ -297,7 +298,12 @@ def _mover_seat(
         return None, None
     ld, entry = rows[member_id]
     qualifier = position_for(
-        positions, ld, entry.folded_last, entry.party_slug, parts=entry.surname_parts
+        positions,
+        ld,
+        entry.folded_last,
+        entry.party_slug,
+        parts=entry.surname_parts,
+        taken=listed_surnames(roster[ld]),
     )
     return ld, None if qualifier is None else house_span_discriminator(ld, qualifier)
 

@@ -42,7 +42,7 @@ from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
 from clearinghouse_domain_legislative.tenure_spans import Observation
 from usa_wa_common.ballot import HousePosition, matching_candidacies
 from usa_wa_common.seats import house_span_discriminator
-from usa_wa_facts_seats.house.roster import HouseRosterEntry
+from usa_wa_facts_seats.house.roster import HouseRosterEntry, listed_surnames
 
 logger = get_logger(__name__)
 
@@ -177,9 +177,15 @@ def _ballot_matches(
     elimination may still seat them on other evidence. Two members in one Position by
     *distinct* lines are a succession (the seating winner, then the special's) and both
     resolve."""
+    taken = listed_surnames(entries)
     lines = {
         entry.member_id: matching_candidacies(
-            sos_positions, ld, entry.folded_last, entry.party_slug, parts=entry.surname_parts
+            sos_positions,
+            ld,
+            entry.folded_last,
+            entry.party_slug,
+            parts=entry.surname_parts,
+            taken=taken,
         )
         for entry in entries
     }

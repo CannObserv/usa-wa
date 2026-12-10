@@ -35,6 +35,13 @@ class HouseRosterEntry:
     surname_parts: tuple[str, ...] = ()
 
 
+def listed_surnames(entries: list[HouseRosterEntry]) -> frozenset[str]:
+    """The whole folded surnames of one LD's listed members: the ballot lines they name are
+    theirs, never a colleague's surname-part fallback (#713, ``matching_candidacies``'s
+    ``taken``)."""
+    return frozenset(entry.folded_last for entry in entries)
+
+
 def _senate_named_ids(sponsor_members: list[dict[str, Any]]) -> set[str]:
     """Member ids of the fully-named Senate rows in one wire — the mover signal (a House row
     sharing one of these ids is a mid-biennium House→Senate mover). Name-blanked stubs excluded."""

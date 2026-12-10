@@ -94,3 +94,17 @@ def test_parts_that_name_two_positions_still_never_guess() -> None:
     assert matching_candidacies(by_ld, 49, folded, "democratic", parts=parts) == {harless}
     same_party = {49: [harless, _candidacy(2, "Bo Felix", "democratic")]}
     assert matching_candidacies(same_party, 49, folded, "democratic", parts=parts) == frozenset()
+
+
+def test_the_parts_never_take_a_line_another_members_whole_surname_names() -> None:
+    """A fallback must not unseat a member the whole surname places: "Felix" holds Bo Felix's
+    line, so "Harless Felix" may not fall back onto it and make it shared."""
+    harless = _candidacy(1, "Kim Harless", "republican")
+    felix = _candidacy(2, "Bo Felix", "democratic")
+    folded, parts = _member("Harless Felix")
+    by_ld = {49: [harless, felix]}
+    assert matching_candidacies(by_ld, 49, folded, "democratic", parts=parts) == {felix}
+    taken = {fold_token("Felix"), folded}
+    assert matching_candidacies(by_ld, 49, folded, "democratic", parts=parts, taken=taken) == {
+        harless
+    }

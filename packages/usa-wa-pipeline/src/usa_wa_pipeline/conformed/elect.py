@@ -51,7 +51,7 @@ from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_common.names import fold_token
 from usa_wa_common.parties import canonicalize_party
 from usa_wa_common.seats import district_number, house_span_discriminator
-from usa_wa_facts_seats.house.roster import build_house_roster
+from usa_wa_facts_seats.house.roster import build_house_roster, listed_surnames
 from usa_wa_pipeline.conformed.house import sos_result_wires
 from usa_wa_pipeline.conformed.wire import sponsor_wire_rows
 
@@ -136,9 +136,15 @@ def _winners(
     claims: dict[tuple[str, str], list[str]] = defaultdict(list)
     house = build_house_winners(wire)
     for ld, entries in build_house_roster(rows).items():
+        taken = listed_surnames(entries)
         for entry in entries:
             qualifier = position_for(
-                house, ld, entry.folded_last, entry.party_slug, parts=entry.surname_parts
+                house,
+                ld,
+                entry.folded_last,
+                entry.party_slug,
+                parts=entry.surname_parts,
+                taken=taken,
             )
             if qualifier is not None:
                 claims[(KIND_HOUSE_ELECT, house_span_discriminator(ld, qualifier))].append(
