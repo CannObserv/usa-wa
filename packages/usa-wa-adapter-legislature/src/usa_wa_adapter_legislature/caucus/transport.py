@@ -82,6 +82,9 @@ MAX_RETRY_AFTER = 120.0
 
 _TRANSIENT_STATUSES = frozenset({429, 502, 503, 504})
 
+#: The request extension :meth:`CaucusClient._gate` stamps with the send time (CR 4).
+_SENT_AT = "usa_wa_sent_at"
+
 #: The Internet Archive's hosts: asked under the rules of #708 (the module docstring).
 ARCHIVE_HOSTS = frozenset({"web.archive.org", "web-beta.archive.org"})
 
@@ -284,6 +287,9 @@ class CaucusClient:
         """Request hook: wait on the request's host limiter, in a worker thread so the
         event loop isn't stalled by ``time.sleep``."""
         await asyncio.to_thread(self._limiters.acquire, request.url.host)
+        # When the request leaves, after our own spacing: a timeout's wait is measured from
+        # here, as ``response.elapsed`` is (CR 4).
+        request.extensions[_SENT_AT] = time.monotonic()
 
 
 def _log_archive_response(response: httpx.Response, attempt: int) -> None:
@@ -305,7 +311,15 @@ def _log_archive_response(response: httpx.Response, attempt: int) -> None:
     )
 
 
-def _log_archive_timeout(url: str, attempt: int, started: float, exc: Exception) -> None:
+def _log_archive_timeout(
+    url: str, attempt: int, started: float, exc: httpx.TimeoutException
+) -> None:
+    """One Archive timeout, with how long the Archive kept us waiting (#708): from the
+    request's send (:meth:`CaucusClient._gate`), else from ``started``."""
+    try:
+        started = exc.request.extensions.get(_SENT_AT, started)
+    except RuntimeError:  # an exception raised with no request attached
+        pass
     logger.warning(
         "caucus_archive_timeout",
         extra={
