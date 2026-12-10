@@ -137,7 +137,9 @@ def _winners(
     house = build_house_winners(wire)
     for ld, entries in build_house_roster(rows).items():
         for entry in entries:
-            qualifier = position_for(house, ld, entry.folded_last, entry.party_slug)
+            qualifier = position_for(
+                house, ld, entry.folded_last, entry.party_slug, parts=entry.surname_parts
+            )
             if qualifier is not None:
                 claims[(KIND_HOUSE_ELECT, house_span_discriminator(ld, qualifier))].append(
                     entry.member_id

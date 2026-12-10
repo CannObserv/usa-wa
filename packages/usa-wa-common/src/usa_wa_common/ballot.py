@@ -18,6 +18,7 @@ reached into the SOS *target* package for it.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 
@@ -60,6 +61,8 @@ def matching_candidacies(
     ld: int,
     folded_last: str,
     party_slug: str | None,
+    *,
+    parts: Iterable[str] = (),
 ) -> frozenset[HousePosition]:
     """The candidacies a WSL member's :func:`position_for` resolution rests on (#590).
 
@@ -67,8 +70,17 @@ def matching_candidacies(
     agree on one position, all of them are returned; a surname shared across positions is broken
     by party, and only the party's candidacies are returned. Zero-or-ambiguous → empty (never
     guessed). Naming the lines, not just the seat, lets a caller tell two members on one ballot
-    line (ambiguous) from two members in one seat by two lines (a succession)."""
-    hits = [p for p in positions_by_ld.get(ld, []) if folded_last in p.name_keys]
+    line (ambiguous) from two members in one seat by two lines (a succession).
+
+    ``parts`` (:func:`~usa_wa_common.names.surname_parts`) are read **only when the whole
+    surname names no candidacy** (#713): a surname WSL lengthened after the ballot printed the
+    shorter one. Every match the whole surname makes is untouched by them, and the
+    candidacies any part names go through the same position and party rule."""
+    candidacies = positions_by_ld.get(ld, [])
+    hits = [p for p in candidacies if folded_last in p.name_keys]
+    if not hits:
+        keys = set(parts)
+        hits = [p for p in candidacies if keys & p.name_keys]
     if len({p.qualifier for p in hits}) == 1:
         return frozenset(hits)
     if party_slug is not None:
@@ -83,9 +95,11 @@ def position_for(
     ld: int,
     folded_last: str,
     party_slug: str | None,
+    *,
+    parts: Iterable[str] = (),
 ) -> str | None:
     """The ballot ``Position`` qualifier for a WSL member (clean ``folded_last`` + party) in an
     LD, per that election's SOS positions: the one position of :func:`matching_candidacies`.
-    Zero-or-ambiguous → ``None`` (never guessed)."""
-    candidacies = matching_candidacies(positions_by_ld, ld, folded_last, party_slug)
+    Zero-or-ambiguous → ``None`` (never guessed); ``parts`` as there."""
+    candidacies = matching_candidacies(positions_by_ld, ld, folded_last, party_slug, parts=parts)
     return next(iter(candidacies)).qualifier if candidacies else None

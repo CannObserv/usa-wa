@@ -211,6 +211,23 @@ def folded_tokens(full_name: str) -> list[str]:
     return [folded for raw in re.split(r"[\s(),]+", full_name) if (folded := fold_token(raw))]
 
 
+def surname_parts(last_name: str) -> tuple[str, ...]:
+    """The folded parts of a multi-part WSL ``LastName``, split on whitespace **and** hyphens;
+    ``()`` for a one-part surname, whose whole :func:`fold_token` already is its only part.
+
+    The ballot match's fallback (#713), read only when the whole fold names no candidacy: WSL
+    can lengthen a surname after the ballot printed the shorter one (``"Harless"`` on the 2026
+    general, ``"Harless Felix"`` on WSL a month later), and ``harlessfelix`` is no key of
+    ``"Kim D. Harless"``. Single letters are initials, never a surname part.
+
+    Hyphens split here although :func:`folded_tokens` keeps them inside a token: that rule
+    stops the *ballot* side shredding ``"Ortiz-Self"``, and its whole fold still matches first.
+    A part is only ever tried after the whole surname missed."""
+    folded = (fold_token(raw) for raw in re.split(r"[\s\-]+", last_name))
+    parts = [part for part in folded if len(part) > 1]
+    return tuple(parts) if len(parts) > 1 else ()
+
+
 def surname_match_set(full_name: str) -> set[str]:
     """The set of folded name keys an upstream name matches on — atomic folded tokens
     (single words; single-letter initials survive but won't false-match a surname) **plus

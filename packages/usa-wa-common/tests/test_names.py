@@ -13,6 +13,7 @@ from usa_wa_common.names import (
     strip_non_name_parts,
     strip_tenure_notes,
     surname_match_set,
+    surname_parts,
 )
 
 
@@ -54,6 +55,26 @@ def test_surname_match_set_excludes_non_matching_surname() -> None:
     # A concatenation must be *consecutive* — non-adjacent tokens don't join.
     assert fold_token("Peterstrom") not in surname_match_set("Strom Peterson")  # reversed order
     assert fold_token("Barkis") not in surname_match_set("Strom Peterson")
+
+
+@pytest.mark.parametrize(
+    ("wsl_last_name", "expected"),
+    [
+        # #713: a surname WSL lengthened after the ballot printed the shorter one.
+        ("Harless Felix", ("harless", "felix")),
+        ("Harless-Felix", ("harless", "felix")),
+        ("Van De Wege", ("van", "de", "wege")),
+        ("St. Clair", ("st", "clair")),
+        # One part is no fallback: the whole fold already is that part.
+        ("Ortiz", ()),
+        ("O'Brien", ()),
+        # A single letter is an initial, never a surname part.
+        ("Felix J", ()),
+        ("  ", ()),
+    ],
+)
+def test_surname_parts(wsl_last_name, expected) -> None:
+    assert surname_parts(wsl_last_name) == expected
 
 
 # ---------------------------------------------------------------------------

@@ -281,3 +281,16 @@ def test_two_members_on_one_position_by_two_candidacies_are_a_succession():
     }
     assert proj.summary["refused"] == 0
     assert proj.summary["matched"] == 3
+
+
+def test_a_surname_wsl_lengthened_after_the_ballot_still_resolves():
+    """#713: the ballot printed "Kim D. Harless"; WSL now lists "Harless Felix". With her
+    the LD's only listed member, the #103 elimination cannot place her: the ballot must."""
+    roster = build_house_roster([_sponsor(36544, 49, "Harless Felix", first="Kim")])
+    filings = _house_positions([_filing(49, 1, "Kim D. Harless"), _filing(49, 2, "Pat Ruiz")])
+
+    proj = build_house_seat_observations(roster, filings, biennium=BIENNIUM)
+
+    assert proj.observations == [Observation("36544", KIND_HOUSE, "ld-49-position-1", BIENNIUM)]
+    assert proj.summary["matched"] == 1
+    assert proj.summary["missing_position"] == 0

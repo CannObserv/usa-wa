@@ -217,3 +217,18 @@ def test_two_listed_senators_with_the_winner_s_surname_are_split_by_party():
     spans = _build(sponsors=sponsors)
     assert ("28000", "chamber-senate-elect") in spans
     assert ("28001", "chamber-senate-elect") not in spans
+
+
+def test_a_surname_wsl_lengthened_after_the_ballot_keeps_its_member_elect():
+    """#713: WSL renamed LD 49's winner "Harless" to "Harless Felix" after the general printed
+    "Kim D. Harless"; the member-elect must not drop."""
+    results = [
+        _result(_house(49, 1), "Kim D. Harless", DEM, 41766),
+        _result(_house(49, 1), "Sam Rivers", REP, 18224),
+    ]
+    sponsors = [_sponsor("36544", "House", "Harless Felix", "D", "49")]
+    first_seen = [{"biennium": B, "member_id": "36544", "first_seen_at": "2026-11-25T08:03:42Z"}]
+    counts = Counter()
+    spans = _build(sponsors=sponsors, sos_results=results, first_seen=first_seen, counts=counts)
+    assert spans[("36544", "chamber-house-elect")].discriminator == "ld-49-position-1"
+    assert counts["unlisted"] == 0

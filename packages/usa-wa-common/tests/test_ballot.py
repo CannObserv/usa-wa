@@ -8,7 +8,7 @@ ballot line (an ambiguity) from two members in one seat by two lines (a successi
 from __future__ import annotations
 
 from usa_wa_common.ballot import HousePosition, matching_candidacies, position_for
-from usa_wa_common.names import fold_token, surname_match_set
+from usa_wa_common.names import fold_token, surname_match_set, surname_parts
 
 
 def _candidacy(qualifier: int, ballot_name: str, party: str | None = "democratic") -> HousePosition:
@@ -54,3 +54,43 @@ def test_position_for_is_the_qualifier_of_the_named_candidacies() -> None:
     by_ld = {5: [al, bo]}
     assert position_for(by_ld, 5, fold_token("Smith"), "democratic") == "Position 1"
     assert position_for(by_ld, 5, fold_token("Smith"), None) is None
+
+
+def _member(last_name: str) -> tuple[str, tuple[str, ...]]:
+    """A WSL ``LastName`` as the roster carries it: the whole fold and its parts."""
+    return fold_token(last_name), surname_parts(last_name)
+
+
+def test_a_lengthened_surname_matches_on_its_parts() -> None:
+    """#713: WSL renamed LD 49's member-elect "Harless" to "Harless Felix" after the
+    2026 general printed "Kim D. Harless"; the whole fold ``harlessfelix`` is no ballot key."""
+    harless = _candidacy(1, "Kim D. Harless")
+    other = _candidacy(2, "Pat Ruiz")
+    folded, parts = _member("Harless Felix")
+    by_ld = {49: [harless, other]}
+    assert matching_candidacies(by_ld, 49, folded, "democratic") == frozenset()
+    assert matching_candidacies(by_ld, 49, folded, "democratic", parts=parts) == {harless}
+    assert position_for(by_ld, 49, folded, "democratic", parts=parts) == "Position 1"
+
+
+def test_the_parts_never_override_a_whole_surname_match() -> None:
+    """The fallback reads the parts only on a miss: a member the whole surname places keeps
+    exactly that placement, even when a part would name another line too."""
+    whole = _candidacy(1, "Ann Harless Felix")
+    part = _candidacy(2, "Bo Felix")
+    folded, parts = _member("Harless Felix")
+    by_ld = {49: [whole, part]}
+    assert matching_candidacies(by_ld, 49, folded, None, parts=parts) == {whole}
+
+
+def test_parts_that_name_two_positions_still_never_guess() -> None:
+    """The fallback keeps the never-guess rule: parts naming both positions resolve only
+    through the party tiebreak, and otherwise name nothing."""
+    harless = _candidacy(1, "Kim Harless", "democratic")
+    felix = _candidacy(2, "Bo Felix", "republican")
+    folded, parts = _member("Harless Felix")
+    by_ld = {49: [harless, felix]}
+    assert matching_candidacies(by_ld, 49, folded, None, parts=parts) == frozenset()
+    assert matching_candidacies(by_ld, 49, folded, "democratic", parts=parts) == {harless}
+    same_party = {49: [harless, _candidacy(2, "Bo Felix", "democratic")]}
+    assert matching_candidacies(same_party, 49, folded, "democratic", parts=parts) == frozenset()

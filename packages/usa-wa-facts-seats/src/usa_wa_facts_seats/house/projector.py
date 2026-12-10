@@ -179,7 +179,7 @@ def _ballot_matches(
     resolve."""
     lines = {
         entry.member_id: matching_candidacies(
-            sos_positions, ld, entry.folded_last, entry.party_slug
+            sos_positions, ld, entry.folded_last, entry.party_slug, parts=entry.surname_parts
         )
         for entry in entries
     }
