@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import time
 
 import httpx
 import pytest
@@ -392,6 +393,23 @@ class TestTheArchivesAnswersAreLogged:
         [record] = self._records(caplog, "caucus_archive_timeout")
         assert isinstance(record.elapsed_ms, int)
         assert record.attempt == 1
+
+    @respx.mock
+    async def test_a_timeouts_wait_leaves_out_our_own_spacing(self, caplog) -> None:
+        """CR 4: like ``response.elapsed``, from the send, not from before the limiter's
+        wait, so the two records' timings compare."""
+
+        class SlowGate:
+            def acquire(self, host: str) -> None:
+                time.sleep(0.3)
+
+        respx.get(CDX).mock(side_effect=httpx.ReadTimeout("slow"))
+        with caplog.at_level(logging.INFO):
+            async with CaucusClient(limiters=SlowGate()) as client:
+                with pytest.raises(httpx.ReadTimeout):
+                    await client.get(CDX)
+        [record] = self._records(caplog, "caucus_archive_timeout")
+        assert record.elapsed_ms < 300
 
     @respx.mock
     async def test_a_skipped_request_is_logged_once(self, caplog) -> None:
