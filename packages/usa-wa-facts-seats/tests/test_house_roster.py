@@ -107,3 +107,13 @@ def test_build_house_roster_exclude_ids_drops_stale_member():
         [_sponsor(100, 41, "Senn"), _sponsor(200, 41, "Thai")], exclude_ids={"100"}
     )
     assert {e.member_id for e in roster[41]} == {"200"}
+
+
+def test_an_entry_carries_its_surname_parts_for_the_ballot_fallback():
+    """#713: the whole fold matches first; the parts are what a lengthened WSL surname
+    ("Harless Felix" against a ballot's "Harless") falls back on."""
+    roster = build_house_roster([_sponsor(36544, 49, "Harless Felix"), _sponsor(100, 49, "Rivers")])
+    entries = {e.member_id: e for e in roster[49]}
+    assert entries["36544"].folded_last == "harlessfelix"
+    assert entries["36544"].surname_parts == ("harless", "felix")
+    assert entries["100"].surname_parts == ()

@@ -90,6 +90,21 @@ def test_the_move_biennium_ballot_positions_the_mover() -> None:
     assert move.ballot_seat == "ld-38-position-2"
 
 
+def test_a_surname_wsl_lengthened_after_the_ballot_still_positions_the_mover() -> None:
+    """#713: the ballot printed the shorter surname; the mover's House row now carries a
+    longer one, and the ballot must still name the Position."""
+    wires = {
+        MOVE_BIENNIUM: [
+            _wire("18265", "House", last="Robinson Lee"),
+            _wire("18265", "Senate", last="Robinson Lee"),
+            _wire("17373", "House", last="Wicks"),
+        ]
+    }
+    ballot = {MOVE_BIENNIUM: {38: [HousePosition("Position 2", frozenset({"robinson"}), "d")]}}
+    [move] = chamber_moves(wires, [_seated_senate()], positions_by_biennium=ballot)
+    assert move.ballot_seat == "ld-38-position-2"
+
+
 def test_the_earliest_senate_seating_dates_the_move() -> None:
     later = _seated_senate(on=date(2020, 9, 1))
     assert chamber_moves(_mover_wires(), [later, _seated_senate()]) == [MOVE]

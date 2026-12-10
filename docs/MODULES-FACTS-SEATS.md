@@ -37,7 +37,11 @@ packages/
                           own (ballots reach back to 1991-92 since #140); breaks
                           at `REDISTRICTING_ERA_START_BIENNIA`, an LD move or tenure gap, and
                           `MAX_BACKCHAIN_HOPS_DEFAULT` (4)
-        roster.py     —   `HouseRosterEntry`, `build_house_roster` (WSL `GetSponsors` rows →
+        roster.py     —   `HouseRosterEntry` (folded surname, party, and since #713 the
+                          `surname_parts` the ballot match falls back on when the whole
+                          surname misses), `listed_surnames` (#713: the LD's whole surnames,
+                          whose ballot lines a fallback never takes), `build_house_roster`
+                          (WSL `GetSponsors` rows →
                           `{LD: [entry]}`, with the **#105 (a) mover exclusion**: a House row
                           whose `Id` also appears in a named Senate row of the same wire is
                           dropped, so the #103 elimination can seat the appointed replacement)

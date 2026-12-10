@@ -40,9 +40,9 @@ from dataclasses import dataclass, field
 from clearinghouse_core.logging import get_logger
 from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE
 from clearinghouse_domain_legislative.tenure_spans import Observation
-from usa_wa_common.ballot import HousePosition, matching_candidacies
+from usa_wa_common.ballot import HousePosition, matching_candidacies, whole_surname_misses
 from usa_wa_common.seats import house_span_discriminator
-from usa_wa_facts_seats.house.roster import HouseRosterEntry
+from usa_wa_facts_seats.house.roster import HouseRosterEntry, listed_surnames
 
 logger = get_logger(__name__)
 
@@ -78,7 +78,9 @@ def build_house_seat_observations(
 
     For each rostered member, look up the ballot Position for their ``(LD, folded surname,
     party)`` in the SOS positions (:func:`matching_candidacies` — zero/ambiguous → no match, never
-    guessed; two members on one candidacy → both refused, #590). A resolved position yields one
+    guessed; two members on one candidacy → both refused, #590; a surname WSL lengthened after the
+    ballot falls back on its parts, never onto a colleague's line, and is logged as
+    ``house_ballot_surname_part_match``, #713). A resolved position yields one
     observation keyed on the House span discriminator
     (``ld-{n}-position-{p}``, identical to the retired PDC-built key so the migration is a
     re-point, #101). An LD left with exactly one unmatched member takes the remaining position
@@ -104,7 +106,7 @@ def build_house_seat_observations(
         members += len(entries)
         # Pass 1 — ballot matches (the strongest evidence, always wins), less the members
         # who share a ballot line (#590).
-        resolved, unmatched, shared = _ballot_matches(sos_positions, ld, entries)
+        resolved, unmatched, shared = _ballot_matches(sos_positions, ld, entries, biennium)
         if shared:
             refused += len(shared)
             logger.warning(
@@ -166,7 +168,10 @@ def build_house_seat_observations(
 
 
 def _ballot_matches(
-    sos_positions: dict[int, list[HousePosition]], ld: int, entries: list[HouseRosterEntry]
+    sos_positions: dict[int, list[HousePosition]],
+    ld: int,
+    entries: list[HouseRosterEntry],
+    biennium: str,
 ) -> tuple[list[tuple[HouseRosterEntry, str]], list[HouseRosterEntry], list[HouseRosterEntry]]:
     """Pass 1 for one LD: ``(resolved, unmatched, shared)``.
 
@@ -177,9 +182,15 @@ def _ballot_matches(
     elimination may still seat them on other evidence. Two members in one Position by
     *distinct* lines are a succession (the seating winner, then the special's) and both
     resolve."""
+    taken = listed_surnames(entries)
     lines = {
         entry.member_id: matching_candidacies(
-            sos_positions, ld, entry.folded_last, entry.party_slug
+            sos_positions,
+            ld,
+            entry.folded_last,
+            entry.party_slug,
+            parts=entry.surname_parts,
+            taken=taken,
         )
         for entry in entries
     }
@@ -200,5 +211,18 @@ def _ballot_matches(
         if not candidacies or entry.member_id in shared_ids:
             unmatched.append(entry)
         else:
-            resolved.append((entry, next(iter(candidacies)).qualifier))
+            qualifier = next(iter(candidacies)).qualifier
+            resolved.append((entry, qualifier))
+            if whole_surname_misses(sos_positions, ld, entry.folded_last):
+                logger.info(
+                    "house_ballot_surname_part_match",
+                    extra={
+                        "biennium": biennium,
+                        "ld": ld,
+                        "member_id": entry.member_id,
+                        "wsl_last_name": entry.folded_last,
+                        "surname_parts": list(entry.surname_parts),
+                        "position": qualifier,
+                    },
+                )
     return resolved, unmatched, shared

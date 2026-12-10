@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from clearinghouse_core.logging import get_logger
-from usa_wa_common.names import fold_token
+from usa_wa_common.names import fold_token, surname_parts
 from usa_wa_common.parties import canonicalize_party
 from usa_wa_common.seats import district_number
 
@@ -23,11 +23,23 @@ logger = get_logger(__name__)
 @dataclass(frozen=True)
 class HouseRosterEntry:
     """One WSL House member for the within-LD match: the stable member id, the folded
-    surname tested against a ballot name's keys, and the party for a tiebreak."""
+    surname tested against a ballot name's keys, and the party for a tiebreak.
+
+    ``surname_parts`` (:func:`~usa_wa_common.names.surname_parts`) is what the ballot match
+    falls back on when the whole surname names no candidacy (#713). It is ``()`` for a
+    one-part surname."""
 
     member_id: str
     folded_last: str
     party_slug: str | None
+    surname_parts: tuple[str, ...] = ()
+
+
+def listed_surnames(entries: list[HouseRosterEntry]) -> frozenset[str]:
+    """The whole folded surnames of one LD's listed members: the ballot lines they name are
+    theirs, never a colleague's surname-part fallback (#713, ``matching_candidacies``'s
+    ``taken``)."""
+    return frozenset(entry.folded_last for entry in entries)
 
 
 def _senate_named_ids(sponsor_members: list[dict[str, Any]]) -> set[str]:
@@ -118,6 +130,7 @@ def build_house_roster(
                 member_id=str(member["Id"]),
                 folded_last=fold_token(last),
                 party_slug=canonicalize_party(member.get("Party")),
+                surname_parts=surname_parts(last),
             )
         )
     return roster

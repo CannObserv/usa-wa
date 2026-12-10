@@ -217,3 +217,82 @@ def test_two_listed_senators_with_the_winner_s_surname_are_split_by_party():
     spans = _build(sponsors=sponsors)
     assert ("28000", "chamber-senate-elect") in spans
     assert ("28001", "chamber-senate-elect") not in spans
+
+
+def test_a_surname_wsl_lengthened_after_the_ballot_keeps_its_member_elect():
+    """#713: WSL renamed LD 49's winner "Harless" to "Harless Felix" after the general printed
+    "Kim D. Harless"; the member-elect must not drop."""
+    results = [
+        _result(_house(49, 1), "Kim D. Harless", DEM, 41766),
+        _result(_house(49, 1), "Sam Rivers", REP, 18224),
+    ]
+    sponsors = [_sponsor("36544", "House", "Harless Felix", "D", "49")]
+    first_seen = [{"biennium": B, "member_id": "36544", "first_seen_at": "2026-11-25T08:03:42Z"}]
+    counts = Counter()
+    spans = _build(sponsors=sponsors, sos_results=results, first_seen=first_seen, counts=counts)
+    assert spans[("36544", "chamber-house-elect")].discriminator == "ld-49-position-1"
+    assert counts["unlisted"] == 0
+
+
+def test_a_part_match_is_logged_in_both_chambers(caplog):
+    """CR 2 (#713): a member-elect standing on a surname part means WSL and the ballot
+    disagree on a surname; the operator sees it, never just a quiet ``built``."""
+    caplog.set_level("INFO")
+    results = [*RESULTS, _result(_house(49, 1), "Kim D. Harless", DEM, 41766)]
+    sponsors = [
+        *SPONSORS[:3],
+        _sponsor("28000", "Senate", "Young Ruiz", "R", "26"),
+        _sponsor("36544", "House", "Harless Felix", "D", "49"),
+    ]
+    first_seen = [
+        *FIRST_SEEN,
+        {"biennium": B, "member_id": "36544", "first_seen_at": "2026-11-25T08:03:42Z"},
+    ]
+    _build(sponsors=sponsors, sos_results=results, first_seen=first_seen)
+    logged = {
+        (r.member_id, r.seat)
+        for r in caplog.records
+        if r.getMessage() == "elect_surname_part_match"
+    }
+    assert logged == {("36544", "ld-49-position-1"), ("28000", "26")}
+
+
+def test_a_lengthened_surname_never_takes_a_colleagues_member_elect():
+    """#713: "Felix" wins Pos. 2 by her whole surname. "Harless Felix" falling back onto that
+    line would make two claims on one seat, and the seat would drop as ambiguous."""
+    results = [
+        _result(_house(49, 1), "Kim Harless", REP, 41766),
+        _result(_house(49, 2), "Bo Felix", DEM, 40000),
+    ]
+    sponsors = [
+        _sponsor("36544", "House", "Harless Felix", "D", "49"),
+        _sponsor("101", "House", "Felix", "D", "49"),
+    ]
+    first_seen = [
+        {"biennium": B, "member_id": m, "first_seen_at": "2026-11-25T08:03:42Z"}
+        for m in ("36544", "101")
+    ]
+    spans = _build(sponsors=sponsors, sos_results=results, first_seen=first_seen)
+    assert spans[("101", "chamber-house-elect")].discriminator == "ld-49-position-2"
+    assert spans[("36544", "chamber-house-elect")].discriminator == "ld-49-position-1"
+
+
+def test_a_senator_elects_lengthened_surname_keeps_the_member_elect():
+    """CR 1 (#713): the Senate half matched only the whole surname, so a senator-elect WSL
+    renamed after the ballot ("Young" → "Young Ruiz") dropped the same way."""
+    sponsors = [*SPONSORS[:3], _sponsor("28000", "Senate", "Young Ruiz", "R", "26")]
+    spans = _build(sponsors=sponsors)
+    assert spans[("28000", "chamber-senate-elect")].discriminator == "26"
+
+
+def test_a_senators_part_never_overrides_a_whole_surname_claim():
+    """CR 1: a listed senator the whole surname names keeps the seat; a colleague's part
+    is never a second claim on it (one seat per LD is the Senate's ``taken``)."""
+    sponsors = [
+        *SPONSORS[:3],
+        _sponsor("28000", "Senate", "Young", "R", "26"),
+        _sponsor("28001", "Senate", "Young Ruiz", "R", "26"),
+    ]
+    spans = _build(sponsors=sponsors)
+    assert spans[("28000", "chamber-senate-elect")].discriminator == "26"
+    assert ("28001", "chamber-senate-elect") not in spans

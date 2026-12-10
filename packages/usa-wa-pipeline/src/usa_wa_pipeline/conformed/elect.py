@@ -9,7 +9,10 @@ a **member-elect** assignment, its own role beside (never instead of) any seat t
 an unrankable count drops the seat): the House per ``(LD, Position)``, the Senate only for the
 LDs whose seat was on that ballot, which leaves holdovers out by construction. A winner becomes
 a person through the **next** biennium's WSL listing, joined the way the House seat already is
-(``position_for``: LD, folded surname, the party tiebreak). A winner WSL hasn't listed has no
+(``position_for``: LD, folded surname, the party tiebreak). A surname WSL lengthened after the
+ballot printed the shorter one matches on its parts, only where the whole names no one and never
+onto a line a colleague's whole surname names (#713; the Senate's twin is ``_senate_named``), and
+the part match is logged (``elect_surname_part_match``). A winner WSL hasn't listed has no
 person yet and gets no member-elect until it does. Two listed members on one won seat is never
 guessed: the seat is dropped and logged.
 
@@ -45,13 +48,13 @@ from clearinghouse_domain_legislative.span_kinds import KIND_HOUSE_ELECT, KIND_S
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from clearinghouse_domain_legislative.terms import parse_biennium, previous_biennium
 from usa_wa_adapter_sos.results.normalize import build_house_winners, build_senate_winners
-from usa_wa_common.ballot import position_for
+from usa_wa_common.ballot import position_for, whole_surname_misses
 from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
-from usa_wa_common.names import fold_token
+from usa_wa_common.names import fold_token, surname_parts
 from usa_wa_common.parties import canonicalize_party
 from usa_wa_common.seats import district_number, house_span_discriminator
-from usa_wa_facts_seats.house.roster import build_house_roster
+from usa_wa_facts_seats.house.roster import build_house_roster, listed_surnames
 from usa_wa_pipeline.conformed.house import sos_result_wires
 from usa_wa_pipeline.conformed.wire import sponsor_wire_rows
 
@@ -136,21 +139,23 @@ def _winners(
     claims: dict[tuple[str, str], list[str]] = defaultdict(list)
     house = build_house_winners(wire)
     for ld, entries in build_house_roster(rows).items():
+        taken = listed_surnames(entries)
         for entry in entries:
-            qualifier = position_for(house, ld, entry.folded_last, entry.party_slug)
+            qualifier = position_for(
+                house,
+                ld,
+                entry.folded_last,
+                entry.party_slug,
+                parts=entry.surname_parts,
+                taken=taken,
+            )
             if qualifier is not None:
-                claims[(KIND_HOUSE_ELECT, house_span_discriminator(ld, qualifier))].append(
-                    entry.member_id
-                )
+                seat = house_span_discriminator(ld, qualifier)
+                claims[(KIND_HOUSE_ELECT, seat)].append(entry.member_id)
+                if whole_surname_misses(house, ld, entry.folded_last):
+                    _log_part_match(biennium, entry.member_id, seat, entry.folded_last)
     senate = build_senate_winners(wire)
-    named: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
-    for row in rows:
-        ld = district_number(row.get("District"))
-        last = (row.get("LastName") or "").strip()
-        if row.get("Agency") != "Senate" or ld not in senate or not last:
-            continue
-        if fold_token(last) in senate[ld].name_keys:
-            named[ld].append((str(row["Id"]), canonicalize_party(row.get("Party"))))
+    named = _senate_named(biennium, rows, senate)
     for ld, members in named.items():
         # party breaks a tie, as position_for does for the House; it never refuses the one
         # listed senator the winner's ballot name carries (CR 1)
@@ -170,6 +175,49 @@ def _winners(
         out.append((kind, discriminator, members[0]))
     won = sum(len(positions) for positions in house.values()) + len(senate)
     return won, out, ambiguous
+
+
+def _senate_named(
+    biennium: str, rows: list[dict[str, Any]], senate: dict[int, Any]
+) -> dict[int, list[tuple[str, str | None]]]:
+    """``{LD: [(member_id, party)]}``: the listed senators each won seat's ballot name names.
+
+    The whole folded surname first; only in an LD where it names no listed senator do the
+    surname's parts (#713 CR 1: WSL lengthened it after the ballot printed the shorter one).
+    One seat per LD makes the House's ``taken`` rule this: a whole-surname claim is never
+    joined by a colleague's part."""
+    whole: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
+    by_part: dict[int, list[tuple[str, str | None]]] = defaultdict(list)
+    spelled: dict[str, str] = {}
+    for row in rows:
+        ld = district_number(row.get("District"))
+        last = (row.get("LastName") or "").strip()
+        if row.get("Agency") != "Senate" or ld not in senate or not last:
+            continue
+        member = (str(row["Id"]), canonicalize_party(row.get("Party")))
+        if fold_token(last) in senate[ld].name_keys:
+            whole[ld].append(member)
+        elif set(surname_parts(last)) & senate[ld].name_keys:
+            by_part[ld].append(member)
+            spelled[member[0]] = fold_token(last)
+    for ld in sorted(set(by_part) - set(whole)):
+        for member_id, _ in by_part[ld]:
+            _log_part_match(biennium, member_id, str(ld), spelled[member_id])
+    return {ld: whole.get(ld) or by_part[ld] for ld in sorted(set(whole) | set(by_part))}
+
+
+def _log_part_match(biennium: str, member_id: str, seat: str, wsl_last_name: str) -> None:
+    """A member-elect resting on a surname part (#713 CR 2): WSL and the ballot disagree on
+    the surname, which the operator sees rather than a quiet ``built``."""
+    logger.info(
+        "elect_surname_part_match",
+        extra={
+            "biennium": biennium,
+            "member_id": member_id,
+            "seat": seat,
+            "wsl_last_name": wsl_last_name,
+        },
+    )
 
 
 def _start_year(biennium: str) -> int | None:
