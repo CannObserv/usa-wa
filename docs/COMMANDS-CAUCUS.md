@@ -53,7 +53,8 @@ Exit codes:
   reported `unreadable` with `ArchiveBusy: not asked`. A 403 or 404 is an answer, not busy.
 - **The caucus unread longest is asked first,** a tie taking turns by day, so a busy first query
   can't starve the second caucus.
-- **A busy day alerts only as the 3rd in a row** (`ALERT_AFTER_UNREADABLE_RUNS`). Below that,
+- **A busy run alerts only as the 3rd in a row** (`ALERT_AFTER_UNREADABLE_RUNS`). It counts
+  runs, not days: a run by hand, `--dry-run` included, is a ledger row too. Below that,
   the caucus is `unreadable` with `alert_deferred: true` and its `unreadable_runs`, the run exits
   `0`, and `caucus_coc_alert_deferred` is logged. The streak is read from the job's own finished
   runs in the ledger (`clearinghouse_core.job_runs`). With the ledger off

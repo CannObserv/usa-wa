@@ -538,7 +538,7 @@ class TestOperatorConditions:
 
 class TestABusyArchive:
     """#708: once the Archive answers busy, neither Archive caucus asks it again that run,
-    and a busy day is an alert only when it is the third in a row."""
+    and a busy run is an alert only when it is the third in a row."""
 
     def _busy(self, sites) -> None:
         sites.cdx_route.side_effect = lambda request: httpx.Response(503)
@@ -580,7 +580,7 @@ class TestABusyArchive:
         assert firsts == {SRC.host, HRC.host}
 
     @pytest.mark.parametrize("prior", range(ALERT_AFTER_UNREADABLE_RUNS - 1))
-    async def test_a_busy_day_short_of_the_streak_is_no_alert(self, tmp_path, sites, prior) -> None:
+    async def test_a_busy_run_short_of_the_streak_is_no_alert(self, tmp_path, sites, prior) -> None:
         self._busy(sites)
 
         summary = await _harvest(
@@ -592,7 +592,7 @@ class TestABusyArchive:
             assert summary.caucuses[code]["alert_deferred"] is True
         assert not summary.degraded
 
-    async def test_the_third_busy_day_in_a_row_is_an_alert(self, tmp_path, sites) -> None:
+    async def test_the_third_busy_run_in_a_row_is_an_alert(self, tmp_path, sites) -> None:
         self._busy(sites)
         streaks = {"src": 0, "hrc": ALERT_AFTER_UNREADABLE_RUNS - 1}
 
@@ -603,7 +603,7 @@ class TestABusyArchive:
         assert summary.caucuses["src"]["alert_deferred"] is True
         assert summary.degraded
 
-    async def test_without_its_history_a_busy_day_is_an_alert(self, tmp_path, sites) -> None:
+    async def test_without_its_history_a_busy_run_is_an_alert(self, tmp_path, sites) -> None:
         """No ledger, no streak: fail toward the alert, never toward silence."""
         self._busy(sites)
 
@@ -613,7 +613,7 @@ class TestABusyArchive:
         assert summary.caucuses["src"]["alert_deferred"] is False
         assert summary.degraded
 
-    async def test_a_readable_day_ends_the_streak(self, tmp_path, sites) -> None:
+    async def test_a_readable_run_ends_the_streak(self, tmp_path, sites) -> None:
         summary = await _harvest(
             tmp_path, caucuses=(SRC, HRC), unreadable_streaks={"src": 2, "hrc": 2}
         )

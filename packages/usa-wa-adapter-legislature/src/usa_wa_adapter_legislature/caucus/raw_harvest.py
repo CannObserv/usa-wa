@@ -140,10 +140,11 @@ MAX_MEDIA_PAGES = 10
 #: The Internet Archive's capture index.
 CDX_URL = "https://web.archive.org/cdx/search/cdx"
 
-#: The run of busy-Archive days that becomes an alert (#708). Below it, a day unread for
+#: The streak of busy-Archive runs that becomes an alert (#708). Below it, a run unread for
 #: the Archive's weather is logged and counted, never alerted: one or two missed days cost
 #: nothing the Archive won't still hold tomorrow, and a daily alert for its weather teaches
-#: the operator to ignore the alert.
+#: the operator to ignore the alert. The streak counts runs, not days: the daily timer's,
+#: and any run by hand (``--dry-run`` included), since each is a ledger row.
 ALERT_AFTER_UNREADABLE_RUNS = 3
 
 #: How many of the job's finished runs to read the streak from: enough to pass over the
