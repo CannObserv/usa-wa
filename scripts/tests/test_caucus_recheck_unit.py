@@ -70,12 +70,16 @@ def test_the_unit_takes_no_arguments() -> None:
     assert _harvest_argv() == []
 
 
+#: A caucus outcome as ``raw_harvest._outcome`` builds it, settled by ``_judge`` (#708).
+_SETTLED = {"unreadable": None, "vanished": False, "unreadable_runs": 0, "alert_deferred": False}
+
+
 @pytest.mark.parametrize(
     "condition",
     [
         {"cycle_closed": True},
-        {"caucuses": {"src": {"unreadable": "503", "vanished": False}}},
-        {"caucuses": {"sdc": {"unreadable": None, "vanished": True}}},
+        {"caucuses": {"src": {**_SETTLED, "unreadable": "503", "unreadable_runs": 3}}},
+        {"caucuses": {"sdc": {**_SETTLED, "vanished": True}}},
     ],
     ids=["cycle-closed", "unreadable", "vanished"],
 )
@@ -98,7 +102,7 @@ def test_a_new_revision_is_not_an_alert(monkeypatch) -> None:
         return CaucusHarvestSummary(
             biennium="2027-28",
             today="2027-01-08",
-            caucuses={"sdc": {"unreadable": None, "vanished": False, "new_revisions": 1}},
+            caucuses={"sdc": {**_SETTLED, "new_revisions": 1}},
             new_revisions=["coc:2027-28:2027-01-08:abcdefabcdef:x.pdf"],
         )
 

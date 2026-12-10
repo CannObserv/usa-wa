@@ -38,10 +38,12 @@ from clearinghouse_core.testing import patch_job_runtime
 from usa_wa_adapter_legislature.caucus import raw_harvest as raw_harvest_module
 from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES, HDC, HRC, SDC, SRC
 from usa_wa_adapter_legislature.caucus.raw_harvest import (
+    ALERT_AFTER_UNREADABLE_RUNS,
     JOB_SLUG,
     harvest_caucus_raw,
     ingest_caucus_email,
     ingest_caucus_file,
+    unreadable_streaks,
 )
 from usa_wa_adapter_legislature.caucus.resources import parse_coc_resource_id
 
@@ -394,8 +396,26 @@ class TestInternetArchive:
         assert asked == [
             f"{HRC.host}/wp-content/uploads/2026/11/",
             f"{HRC.host}/wp-content/uploads/2026/12/",
-            f"{HRC.host}/wp-content/uploads/2027/01/",
         ]
+
+    @pytest.mark.parametrize(
+        ("today", "last"),
+        [
+            (date(2026, 11, 30), "2026/11"),
+            (date(2026, 12, 31), "2026/12"),
+            (date(2027, 1, 1), "2027/01"),
+        ],
+    )
+    async def test_a_month_that_has_not_started_is_not_asked(
+        self, tmp_path, sites, today, last
+    ) -> None:
+        """#708: WordPress files an upload by the day it was uploaded, so a folder of a month
+        still to come holds nothing. In December, 26 of 101 CDX requests asked for 2027/01."""
+        await _harvest(tmp_path, caucuses=(HRC,), today=today)
+
+        asked = [call.request.url.params["url"] for call in sites.cdx_route.calls]
+        assert asked[-1] == f"{HRC.host}/wp-content/uploads/{last}/"
+        assert asked[0] == f"{HRC.host}/wp-content/uploads/2026/11/"
 
     async def test_captures_from_every_month_are_found(self, tmp_path, sites) -> None:
         january = SRC_DOC.replace("2026/12", "2027/01")
@@ -514,6 +534,175 @@ class TestOperatorConditions:
     async def test_day_one_itself_still_runs(self, tmp_path, sites) -> None:
         summary = await _harvest(tmp_path, today=date(2027, 1, 11))
         assert not summary.cycle_closed
+
+
+class TestABusyArchive:
+    """#708: once the Archive answers busy, neither Archive caucus asks it again that run,
+    and a busy run is an alert only when it is the third in a row."""
+
+    def _busy(self, sites) -> None:
+        sites.cdx_route.side_effect = lambda request: httpx.Response(503)
+
+    def _first_asked(self, sites, since: int = 0) -> str:
+        return sites.cdx_route.calls[since].request.url.params["url"].split("/", 1)[0]
+
+    async def test_it_is_asked_once_and_both_caucuses_say_why(self, tmp_path, sites) -> None:
+        self._busy(sites)
+
+        summary = await _harvest(tmp_path, caucuses=(SRC, HRC), unreadable_streaks={})
+
+        assert sites.cdx_route.call_count == 1
+        asked, skipped = ("src", "hrc") if self._first_asked(sites) == SRC.host else ("hrc", "src")
+        assert "503" in summary.caucuses[asked]["unreadable"]
+        assert "not asked" in summary.caucuses[skipped]["unreadable"]
+
+    async def test_the_other_caucuses_still_run(self, tmp_path, sites) -> None:
+        self._busy(sites)
+
+        await _harvest(tmp_path, caucuses=CAUCUSES, unreadable_streaks={})
+
+        assert sites.media_route.called
+        assert sites.feed_route.called
+
+    async def test_the_caucus_longest_unread_is_asked_first(self, tmp_path, sites) -> None:
+        """Otherwise a busy first query starves the second caucus every day."""
+        for streaks, first in (({"hrc": 2, "src": 1}, HRC.host), ({"src": 2}, SRC.host)):
+            since = sites.cdx_route.call_count
+            await _harvest(tmp_path, caucuses=(SRC, HRC), unreadable_streaks=streaks)
+            assert self._first_asked(sites, since) == first
+
+    async def test_a_tie_takes_turns_by_day(self, tmp_path, sites) -> None:
+        firsts = set()
+        for day in (date(2026, 12, 1), date(2026, 12, 2)):
+            since = sites.cdx_route.call_count
+            await _harvest(tmp_path, caucuses=(SRC, HRC), today=day)
+            firsts.add(self._first_asked(sites, since))
+        assert firsts == {SRC.host, HRC.host}
+
+    @pytest.mark.parametrize("prior", range(ALERT_AFTER_UNREADABLE_RUNS - 1))
+    async def test_a_busy_run_short_of_the_streak_is_no_alert(self, tmp_path, sites, prior) -> None:
+        self._busy(sites)
+
+        summary = await _harvest(
+            tmp_path, caucuses=(SRC, HRC), unreadable_streaks={"src": prior, "hrc": prior}
+        )
+
+        for code in ("src", "hrc"):
+            assert summary.caucuses[code]["unreadable_runs"] == prior + 1
+            assert summary.caucuses[code]["alert_deferred"] is True
+        assert not summary.degraded
+
+    async def test_the_third_busy_run_in_a_row_is_an_alert(self, tmp_path, sites) -> None:
+        self._busy(sites)
+        streaks = {"src": 0, "hrc": ALERT_AFTER_UNREADABLE_RUNS - 1}
+
+        summary = await _harvest(tmp_path, caucuses=(SRC, HRC), unreadable_streaks=streaks)
+
+        assert summary.caucuses["hrc"]["unreadable_runs"] == ALERT_AFTER_UNREADABLE_RUNS
+        assert summary.caucuses["hrc"]["alert_deferred"] is False
+        assert summary.caucuses["src"]["alert_deferred"] is True
+        assert summary.degraded
+
+    async def test_without_its_history_a_busy_run_is_an_alert(self, tmp_path, sites) -> None:
+        """No ledger, no streak: fail toward the alert, never toward silence."""
+        self._busy(sites)
+
+        summary = await _harvest(tmp_path, caucuses=(SRC, HRC))
+
+        assert summary.caucuses["src"]["unreadable_runs"] is None
+        assert summary.caucuses["src"]["alert_deferred"] is False
+        assert summary.degraded
+
+    async def test_a_readable_run_ends_the_streak(self, tmp_path, sites) -> None:
+        summary = await _harvest(
+            tmp_path, caucuses=(SRC, HRC), unreadable_streaks={"src": 2, "hrc": 2}
+        )
+
+        assert summary.caucuses["src"]["unreadable_runs"] == 0
+        assert summary.caucuses["src"]["alert_deferred"] is False
+        assert not summary.degraded
+
+    @pytest.mark.parametrize(
+        "answer",
+        [httpx.Response(403), httpx.Response(200, text="<html>maintenance</html>")],
+        ids=["a refusal", "a listing that is not JSON"],
+    )
+    async def test_a_lasting_answer_is_an_alert_at_once(self, tmp_path, sites, answer) -> None:
+        sites.cdx_route.side_effect = lambda request: answer
+
+        summary = await _harvest(
+            tmp_path, caucuses=(SRC, HRC), unreadable_streaks={"src": 0, "hrc": 0}
+        )
+
+        assert summary.caucuses["src"]["alert_deferred"] is False
+        assert summary.degraded
+
+    async def test_a_busy_snapshot_is_weather_too(self, tmp_path, sites) -> None:
+        sites.cdx[SRC.host] = [["20261212000000", SRC_DOC, "200", "application/pdf", "AAAA"]]
+        sites.document_route.side_effect = lambda request: httpx.Response(503)
+
+        summary = await _harvest(tmp_path, caucuses=(SRC,), unreadable_streaks={"src": 0})
+
+        assert summary.caucuses["src"]["alert_deferred"] is True
+        assert not summary.degraded
+
+    async def test_a_refused_snapshot_is_an_alert_at_once(self, tmp_path, sites) -> None:
+        """A lasting answer on the document, not only on the listing, alerts (CR 2)."""
+        sites.cdx[SRC.host] = [["20261212000000", SRC_DOC, "200", "application/pdf", "AAAA"]]
+        sites.document_route.side_effect = lambda request: httpx.Response(403)
+
+        summary = await _harvest(tmp_path, caucuses=(SRC,), unreadable_streaks={"src": 0})
+
+        assert summary.caucuses["src"]["unreadable"]
+        assert summary.caucuses["src"]["alert_deferred"] is False
+        assert summary.degraded
+
+    async def test_a_site_the_harvest_reads_itself_alerts_at_once(self, tmp_path, sites) -> None:
+        """The streak is for the Archive's weather alone: SDC and HDC are their own sites."""
+        sites.media_route.side_effect = lambda request: httpx.Response(503)
+
+        summary = await _harvest(tmp_path, caucuses=(SDC,), unreadable_streaks={"sdc": 0})
+
+        assert summary.caucuses["sdc"]["alert_deferred"] is False
+        assert summary.degraded
+
+
+class TestUnreadableStreaks:
+    """How many runs in a row, newest first, each caucus went unread (#708)."""
+
+    def _run(self, **unreadable) -> dict:
+        return {
+            "caucuses": {
+                code: {"unreadable": reason, "vanished": False}
+                for code, reason in unreadable.items()
+            }
+        }
+
+    def test_it_counts_back_to_the_last_readable_run(self) -> None:
+        history = [
+            self._run(src="503", hrc=None),
+            self._run(src="503", hrc="503"),
+            self._run(src=None, hrc="503"),
+            self._run(src="503", hrc="503"),
+        ]
+        assert unreadable_streaks(history, ("src", "hrc")) == {"src": 2, "hrc": 0}
+
+    def test_a_run_that_did_not_read_the_caucus_is_passed_over(self) -> None:
+        """An operator file or email run, a one-caucus run, a closed cycle: none of them
+        asked, so none of them breaks or extends the streak."""
+        history = [
+            {"caucus": "hdc", "resource_id": "coc:x", "unchanged": False},
+            self._run(sdc=None),
+            {"caucuses": {}, "cycle_closed": True},
+            self._run(hrc="503"),
+            {},
+            self._run(hrc="503"),
+            self._run(hrc=None),
+        ]
+        assert unreadable_streaks(history, ("hrc",)) == {"hrc": 2}
+
+    def test_no_history_is_no_streak(self) -> None:
+        assert unreadable_streaks([], ("src",)) == {"src": 0}
 
 
 class TestOperatorFile:
@@ -703,6 +892,55 @@ class TestCli:
         patch_job_runtime(monkeypatch)
         monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
         sites.cdx_route.side_effect = lambda request: httpx.Response(503)
+        assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
+
+    def test_a_busy_archive_reads_its_streak_from_the_ledger(
+        self, tmp_path, sites, monkeypatch
+    ) -> None:
+        """#708: the job's own finished runs say how many days in a row it went unread."""
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        sites.cdx_route.side_effect = lambda request: httpx.Response(503)
+        unread = {"caucuses": {"src": {"unreadable": "503"}, "hrc": {"unreadable": "503"}}}
+        asked: list[tuple[str, int]] = []
+
+        async def recent_counters(session, job_slug, *, limit):
+            asked.append((job_slug, limit))
+            return history
+
+        monkeypatch.setattr(raw_harvest_module, "recent_counters", recent_counters)
+        history = [unread] * (ALERT_AFTER_UNREADABLE_RUNS - 2)
+        assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_OK
+        history = [unread] * (ALERT_AFTER_UNREADABLE_RUNS - 1)
+        assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
+        assert asked[0][0] == JOB_SLUG
+
+    def test_a_ledger_that_cannot_be_read_means_an_alert(
+        self, tmp_path, sites, monkeypatch, capfd
+    ) -> None:
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        sites.cdx_route.side_effect = lambda request: httpx.Response(503)
+
+        async def broken(session, job_slug, *, limit):
+            raise RuntimeError("the database is down")
+
+        monkeypatch.setattr(raw_harvest_module, "recent_counters", broken)
+        assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
+        # run_job configures logging itself, so the record is read where it lands.
+        assert '"message": "caucus_coc_history_unknown"' in capfd.readouterr().out
+
+    def test_a_ledger_switched_off_means_an_alert(self, tmp_path, sites, monkeypatch) -> None:
+        """With the ledger off, its rows are stale: they can't excuse today."""
+        patch_job_runtime(monkeypatch)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        monkeypatch.setenv("USA_WA_JOB_LEDGER", "0")
+        sites.cdx_route.side_effect = lambda request: httpx.Response(503)
+
+        async def quiet(session, job_slug, *, limit):
+            return []
+
+        monkeypatch.setattr(raw_harvest_module, "recent_counters", quiet)
         assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
 
     def test_a_closed_cycle_exits_four(self, tmp_path, sites, monkeypatch) -> None:

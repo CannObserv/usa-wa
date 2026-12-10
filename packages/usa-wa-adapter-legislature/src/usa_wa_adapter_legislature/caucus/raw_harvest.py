@@ -33,6 +33,12 @@ arguments. Three outcomes:
   the store already holds what discovery found before (``vanished``), or an index or
   document that can't be read (``unreadable``). Each caucus is contained, so the others still
   run.
+- **Exit 0 on a busy Archive, short of a streak** (#708). An Archive caucus (SRC, HRC)
+  unread only because the Archive was busy is an alert on the
+  :data:`ALERT_AFTER_UNREADABLE_RUNS`-th run in a row, not before
+  (``alert_deferred``). The streak is read from this job's own finished runs in the ledger
+  (:func:`unreadable_streaks`). No ledger, no streak: the alert fires at once. Anything
+  else unreadable, and any caucus read from its own site, alerts at once.
 - **Exit 4 past day one:** the cycle is closed. The timer is then retired, or
   :data:`~usa_wa_adapter_legislature.caucus.resources.CURRENT_CYCLE` rolled, by a person.
   This end date is deliberate.
@@ -61,8 +67,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
-from collections.abc import Awaitable, Callable, Iterable
+from collections.abc import Awaitable, Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -70,7 +77,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from clearinghouse_core.job import EXIT_CONFIG, JobContext, JobResult, run_job
+from clearinghouse_core.job import EXIT_CONFIG, LEDGER_ENV, JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import (
     PROVENANCE_FETCHED,
@@ -82,6 +89,7 @@ from clearinghouse_core.rawstore import (
     ingest_operator_bytes,
     ingest_operator_file,
 )
+from clearinghouse_core.runs import recent_counters
 from usa_wa_adapter_legislature.caucus.coverage import (
     CAUCUS_BY_CODE,
     CAUCUSES,
@@ -114,6 +122,7 @@ from usa_wa_adapter_legislature.caucus.transport import (
     CaucusClient,
     Fetched,
     configure_caucus_rate_limit,
+    is_transient,
 )
 
 logger = get_logger(__name__)
@@ -130,6 +139,17 @@ MAX_MEDIA_PAGES = 10
 
 #: The Internet Archive's capture index.
 CDX_URL = "https://web.archive.org/cdx/search/cdx"
+
+#: The streak of busy-Archive runs that becomes an alert (#708). Below it, a run unread for
+#: the Archive's weather is logged and counted, never alerted: one or two missed days cost
+#: nothing the Archive won't still hold tomorrow, and a daily alert for its weather teaches
+#: the operator to ignore the alert. The streak counts runs, not days: the daily timer's,
+#: and any run by hand (``--dry-run`` included), since each is a ledger row.
+ALERT_AFTER_UNREADABLE_RUNS = 3
+
+#: How many of the job's finished runs to read the streak from: enough to pass over the
+#: operator file and email runs between two re-checks.
+HISTORY_RUNS = 30
 
 _IA_ORIGINAL = re.compile(r"^/web/\d{1,14}(?:[a-z]{2}_)?/(?P<original>.+)$")
 
@@ -198,7 +218,10 @@ class CaucusHarvestSummary:
     ``caucuses[code]`` carries ``discovered`` (documents discovery pointed at),
     ``new_revisions`` (archived this run, or would have been on a dry run), ``unchanged``,
     ``held`` (revisions the store holds for the cycle), ``unreadable`` (why, or ``None``)
-    and ``vanished``.
+    and ``vanished``. #708 adds ``unreadable_runs`` (this run and the ones straight before it
+    that left the caucus unread; ``None`` when that history isn't known) and
+    ``alert_deferred`` (unread for the Archive's weather alone, short of
+    :data:`ALERT_AFTER_UNREADABLE_RUNS`).
     """
 
     biennium: str
@@ -210,10 +233,34 @@ class CaucusHarvestSummary:
 
     @property
     def degraded(self) -> bool:
-        """An operator condition: a closed cycle, or a caucus unreadable or vanished."""
+        """An operator condition: a closed cycle, a caucus vanished, or one unreadable
+        whose alert isn't deferred."""
         return self.cycle_closed or any(
-            outcome["unreadable"] or outcome["vanished"] for outcome in self.caucuses.values()
+            outcome["vanished"] or (outcome["unreadable"] and not outcome["alert_deferred"])
+            for outcome in self.caucuses.values()
         )
+
+
+def unreadable_streaks(history: Sequence[Mapping], codes: Iterable[str]) -> dict[str, int]:
+    """Per caucus, how many runs in a row, newest first, left it unread (#708).
+
+    ``history`` is the job's finished runs' counters, newest first
+    (:func:`clearinghouse_core.runs.recent_counters`). A run that didn't read the caucus (an
+    operator file or email, another ``--caucus``, a closed cycle) neither breaks nor extends
+    its streak.
+    """
+    streaks = {}
+    for code in codes:
+        streak = 0
+        for counters in history:
+            outcome = (counters.get("caucuses") or {}).get(code)
+            if outcome is None:
+                continue
+            if not outcome.get("unreadable"):
+                break
+            streak += 1
+        streaks[code] = streak
+    return streaks
 
 
 def _json(fetched: Fetched, what: str) -> object:
@@ -223,7 +270,9 @@ def _json(fetched: Fetched, what: str) -> object:
         raise UnreadableIndex(f"{what} is not JSON") from exc
 
 
-async def _wp_media(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -> list[_Candidate]:
+async def _wp_media(
+    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle, today: date
+) -> list[_Candidate]:
     """SDC: the committee-shaped PDFs uploaded in the window, from the media library."""
     documents = []
     for page in range(1, MAX_MEDIA_PAGES + 1):
@@ -259,7 +308,9 @@ async def _wp_media(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -
     ]
 
 
-async def _wp_feed(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) -> list[_Candidate]:
+async def _wp_feed(
+    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle, today: date
+) -> list[_Candidate]:
     """HDC: the chair announcements in the window, walking the feed back to its start."""
     found: dict[str, _Candidate] = {}
     for page in range(1, MAX_FEED_PAGES + 1):
@@ -292,7 +343,7 @@ async def _wp_feed(client: CaucusClient, caucus: Caucus, cycle: CaptureCycle) ->
 
 
 async def _internet_archive(
-    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle
+    client: CaucusClient, caucus: Caucus, cycle: CaptureCycle, today: date
 ) -> list[_Candidate]:
     """SRC, HRC: the committee-shaped uploads of the window the Archive has captured.
 
@@ -300,9 +351,14 @@ async def _internet_archive(
     every upload under ``wp-content/uploads/<yyyy>/<mm>/``. The host-wide prefix outran the
     Archive's 60 s gateway three times running on HRC's first prod run (2026-12-01), while a
     single month's folder answered in 10-50 s.
+
+    Only the months up to ``today``'s (#708): WordPress files an upload by the day it was
+    uploaded, so the folder of a month still to come holds nothing to ask about.
     """
     copies = []
     for year, month in cycle.months():
+        if (year, month) > (today.year, today.month):
+            break
         fetched = await client.get(
             CDX_URL,
             params=[
@@ -333,7 +389,7 @@ async def _internet_archive(
     ]
 
 
-_Discover = Callable[[CaucusClient, Caucus, CaptureCycle], Awaitable[list[_Candidate]]]
+_Discover = Callable[[CaucusClient, Caucus, CaptureCycle, date], Awaitable[list[_Candidate]]]
 
 _DISCOVERY: dict[str, _Discover] = {
     ROUTE_WP_MEDIA: _wp_media,
@@ -350,7 +406,50 @@ def _outcome(known: _Known) -> dict:
         "held": known.held,
         "unreadable": None,
         "vanished": False,
+        "unreadable_runs": None,
+        "alert_deferred": False,
     }
+
+
+def _judge(outcome: dict, caucus: Caucus, prior: int | None, lasting: bool) -> None:
+    """Settle ``unreadable_runs`` and ``alert_deferred`` once the caucus is done (#708)."""
+    if not outcome["unreadable"]:
+        outcome["unreadable_runs"] = 0
+        return
+    runs = None if prior is None else prior + 1
+    outcome["unreadable_runs"] = runs
+    outcome["alert_deferred"] = (
+        caucus.route == ROUTE_INTERNET_ARCHIVE
+        and not lasting
+        and runs is not None
+        and runs < ALERT_AFTER_UNREADABLE_RUNS
+    )
+    if outcome["alert_deferred"]:
+        logger.info(
+            "caucus_coc_alert_deferred",
+            extra={
+                "caucus": caucus.code,
+                "unreadable_runs": runs,
+                "alert_after": ALERT_AFTER_UNREADABLE_RUNS,
+            },
+        )
+
+
+def _in_turn(
+    caucuses: Iterable[Caucus], streaks: Mapping[str, int] | None, today: date
+) -> list[Caucus]:
+    """The caucuses in the order to ask them (#708): those read from their own sites first,
+    as given, then the Archive's, the one unread longest first, a tie taking turns by day.
+    Once the Archive answers busy the rest of them are not asked, so without this the
+    second would be starved whenever the first found it busy."""
+    caucuses = list(caucuses)
+    own = [c for c in caucuses if c.route != ROUTE_INTERNET_ARCHIVE]
+    archive = [c for c in caucuses if c.route == ROUTE_INTERNET_ARCHIVE]
+    if archive:
+        turn = today.toordinal() % len(archive)
+        archive = archive[turn:] + archive[:turn]
+        archive.sort(key=lambda c: -(streaks or {}).get(c.code, 0))
+    return own + archive
 
 
 async def _harvest_one(
@@ -360,19 +459,23 @@ async def _harvest_one(
     today: date,
     client: CaucusClient,
     summary: CaucusHarvestSummary,
+    prior: int | None = None,
 ) -> None:
-    """Discover, fetch and archive one caucus's new revisions. Never raises for weather."""
+    """Discover, fetch and archive one caucus's new revisions. Never raises for weather.
+    ``prior`` is how many runs straight before this one left the caucus unread (#708)."""
     store = RawStore(root, caucus.slug)
     known = _Known.load(store, cycle.biennium)
     outcome = summary.caucuses[caucus.code] = _outcome(known)
     try:
-        candidates = await _DISCOVERY[caucus.route](client, caucus, cycle)
+        candidates = await _DISCOVERY[caucus.route](client, caucus, cycle, today)
     except (ValueError, httpx.HTTPError) as exc:
         # ValueError covers UnreadableIndex and an index entry naming no document (CR 1):
         # either way the index can't be read, and the other caucuses must still run.
         outcome["unreadable"] = f"{type(exc).__name__}: {exc}"
         logger.warning("caucus_coc_unreadable", extra={"caucus": caucus.code, "detail": str(exc)})
+        _judge(outcome, caucus, prior, lasting=not is_transient(exc))
         return
+    lasting = False
     outcome["discovered"] = len(candidates)
     if not candidates and known.discovered:
         outcome["vanished"] = True
@@ -391,6 +494,7 @@ async def _harvest_one(
             try:
                 fetched = await client.get(candidate.fetch_url)
             except httpx.HTTPError as exc:
+                lasting = lasting or not is_transient(exc)
                 reason = f"{candidate.fetch_url}: {type(exc).__name__}: {exc}"
                 # Every failure named, not only the last (CR 8).
                 outcome["unreadable"] = "; ".join(filter(None, (outcome["unreadable"], reason)))
@@ -435,6 +539,7 @@ async def _harvest_one(
         if run is not None:
             run.close()
     outcome["held"] = known.held
+    _judge(outcome, caucus, prior, lasting)
 
 
 async def harvest_caucus_raw(
@@ -444,8 +549,13 @@ async def harvest_caucus_raw(
     cycle: CaptureCycle = CURRENT_CYCLE,
     today: date | None = None,
     dry_run: bool = False,
+    unreadable_streaks: Mapping[str, int] | None = None,
 ) -> CaucusHarvestSummary:
-    """Archive every new revision of each caucus's proposal for ``cycle``. Idempotent."""
+    """Archive every new revision of each caucus's proposal for ``cycle``. Idempotent.
+
+    ``unreadable_streaks`` is how many runs straight before this one left each caucus
+    unread (:func:`unreadable_streaks`); ``None`` means unknown, and then no alert is
+    deferred (#708)."""
     root = Path(root)
     today = today or _today()
     summary = CaucusHarvestSummary(
@@ -459,8 +569,9 @@ async def harvest_caucus_raw(
         )
         return summary
     async with CaucusClient() as session:
-        for caucus in caucuses:
-            await _harvest_one(root, caucus, cycle, today, session, summary)
+        for caucus in _in_turn(caucuses, unreadable_streaks, today):
+            prior = None if unreadable_streaks is None else unreadable_streaks.get(caucus.code, 0)
+            await _harvest_one(root, caucus, cycle, today, session, summary, prior)
     logger.info(
         "caucus_coc_harvest_complete",
         extra={
@@ -772,8 +883,35 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
     if args.from_file or args.source_url or args.sha256 or args.seen_on:
         return _file_job(ctx, root)
     caucuses = tuple(CAUCUS_BY_CODE[code] for code in args.caucus) if args.caucus else CAUCUSES
-    summary = await harvest_caucus_raw(root, caucuses=caucuses, today=_today(), dry_run=ctx.dry_run)
+    summary = await harvest_caucus_raw(
+        root,
+        caucuses=caucuses,
+        today=_today(),
+        dry_run=ctx.dry_run,
+        unreadable_streaks=await _streaks(ctx, [c.code for c in caucuses]),
+    )
     return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)
+
+
+async def _streaks(ctx: JobContext, codes: list[str]) -> dict[str, int] | None:
+    """This job's unread streaks, from its own finished runs in the ledger (#708).
+
+    ``None`` (no alert deferred) when the ledger is switched off, since its rows are then
+    stale, or can't be read. Read in a session of its own: a failed query must not poison
+    the job's transaction.
+    """
+    if os.environ.get(LEDGER_ENV) == "0":
+        logger.warning("caucus_coc_history_unknown", extra={"detail": f"{LEDGER_ENV}=0"})
+        return None
+    try:
+        async with ctx.require_session_factory()() as session:
+            history = await recent_counters(session, JOB_SLUG, limit=HISTORY_RUNS)
+    except Exception as exc:  # the ledger is best-effort: unread means alert, never fail
+        logger.warning(
+            "caucus_coc_history_unknown", extra={"detail": f"{type(exc).__name__}: {exc}"}
+        )
+        return None
+    return unreadable_streaks(history, codes)
 
 
 def main(argv: list[str] | None = None) -> int:
