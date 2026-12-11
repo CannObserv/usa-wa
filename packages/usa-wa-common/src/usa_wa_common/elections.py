@@ -21,6 +21,7 @@ A harvest asks only for a general :func:`election_held` says has happened (#715)
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import date, timedelta
 
 from clearinghouse_domain_legislative.terms import parse_biennium
@@ -73,6 +74,12 @@ def election_held(election_year: int, *, today: date) -> bool:
     :func:`election_years_for_biennium` is not asked for, as a 404 or an empty cohort, every
     night until it happens. The era helpers keep it: a consumer still era-matches by them."""
     return today > general_election_day(election_year)
+
+
+def held_election_years(years: Iterable[int], *, today: date) -> list[int]:
+    """``years`` kept to those :func:`election_held` by ``today``, in order (#715 CR 2): the one
+    filter the harvests put an era helper's years through."""
+    return [year for year in years if election_held(year, today=today)]
 
 
 def lookahead_election_year(biennium: str, *, today: date) -> int | None:

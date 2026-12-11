@@ -46,8 +46,8 @@ from usa_wa_adapter_sos.coverage import SOS_RESULTS_SOURCE_SLUG
 from usa_wa_adapter_sos.results.resources import election_resource_id, legresults_resource_id
 from usa_wa_adapter_sos.results.transport import SOSResultsClient, general_election_date
 from usa_wa_common.elections import (
-    election_held,
     election_years_for_biennium,
+    held_election_years,
     lookahead_election_year,
 )
 from usa_wa_common.legislative_calendar import harvest_biennium
@@ -123,7 +123,7 @@ async def harvest_raw(
     lookahead = lookahead_election_year(biennium, today=today)
     years = [
         # an odd-year general no host serves until it is held (#715)
-        *(y for y in election_years_for_biennium(biennium) if election_held(y, today=today)),
+        *held_election_years(election_years_for_biennium(biennium), today=today),
         *([lookahead] if lookahead is not None else []),
     ]
     results_counters = {"fetched": 0, "unchanged": 0, "skipped_fresh": 0, "errors": 0}

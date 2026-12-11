@@ -19,7 +19,7 @@ Raw capture only: ``match_pdc_wsl`` pairs a cohort with the sponsors of the
 biennium it seats, which has none until the rollover.
 
 **Only a held general (#715).** Each House and Senate year is fetched only once
-held (``election_held``), the lookahead's rule: SODA answers the odd-year general
+held (``held_election_years``), the lookahead's rule: SODA answers the odd-year general
 with an empty cohort until then, a request a night that could land nothing.
 """
 
@@ -41,8 +41,8 @@ from usa_wa_adapter_pdc.resources import (
 )
 from usa_wa_adapter_pdc.transport import PDCClient
 from usa_wa_common.elections import (
-    election_held,
     election_years_for_biennium,
+    held_election_years,
     lookahead_election_year,
     senate_election_years_for_biennium,
 )
@@ -80,12 +80,8 @@ async def harvest_raw(
     lookahead = lookahead_election_year(biennium, today=today)
     early = [lookahead] if lookahead is not None else []
     # an odd-year general SODA answers empty until it is held (#715)
-    house_years = [
-        y for y in election_years_for_biennium(biennium) if election_held(y, today=today)
-    ]
-    senate_years = [
-        y for y in senate_election_years_for_biennium(biennium) if election_held(y, today=today)
-    ]
+    house_years = held_election_years(election_years_for_biennium(biennium), today=today)
+    senate_years = held_election_years(senate_election_years_for_biennium(biennium), today=today)
     plan: list[tuple[str, str, Any]] = [
         (f"{HOUSE_WINNERS_RESOURCE_PREFIX}{y}", "house", y) for y in [*house_years, *early]
     ] + [(f"{SENATE_WINNERS_RESOURCE_PREFIX}{y}", "senate", y) for y in [*senate_years, *early]]
