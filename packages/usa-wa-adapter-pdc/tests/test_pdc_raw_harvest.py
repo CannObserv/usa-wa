@@ -1,6 +1,7 @@
 """PDC raw-tier harvest (#304): winner-cohort wires into the file store."""
 
 import json
+import logging
 from dataclasses import dataclass
 from datetime import date
 
@@ -236,3 +237,16 @@ async def test_the_odd_year_general_is_asked_for_from_the_day_after(tmp_path, mo
     await harvest_raw(tmp_path / "after", today=date(2027, 11, 3), pdc_client=FakePDCClient())
     assert _recorded(tmp_path / "on") == HELD_2027_28
     assert _recorded(tmp_path / "after") == set(biennium_resource_ids("2027-28"))
+
+
+async def test_the_completion_log_names_the_fetched_and_pending_years(
+    tmp_path, monkeypatch, caplog
+) -> None:
+    """#715 CR 1: a deferred cohort leaves a trace, per chamber."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    with caplog.at_level(logging.INFO):
+        await harvest_raw(tmp_path, today=date(2026, 12, 11), pdc_client=FakePDCClient())
+    [record] = [r for r in caplog.records if r.message == "pdc_raw_harvest_complete"]
+    assert record.house_years == [2026]
+    assert record.senate_years == [2026, 2024]
+    assert record.pending_years == [2027]

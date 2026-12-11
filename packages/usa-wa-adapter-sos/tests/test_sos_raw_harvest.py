@@ -359,3 +359,16 @@ async def test_the_odd_year_general_is_asked_for_from_the_day_after(tmp_path, mo
     after = await _harvest_on(tmp_path / "after", date(2027, 11, 3))
     assert on_the_day == {legresults_resource_id(2026)}
     assert after == {legresults_resource_id(y) for y in election_years_for_biennium("2027-28")}
+
+
+async def test_the_completion_log_names_the_fetched_and_pending_years(
+    tmp_path, monkeypatch, caplog
+) -> None:
+    """#715 CR 1: a deferred year leaves a trace, so its absence is never just a missing
+    request, and the day it starts to be fetched shows in the journal."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    with caplog.at_level(logging.INFO):
+        await harvest_raw(tmp_path, today=date(2026, 12, 11), results_client=FakeResultsClient())
+    [record] = [r for r in caplog.records if r.message == "sos_raw_harvest_complete"]
+    assert record.years == [2026]
+    assert record.pending_years == [2027]

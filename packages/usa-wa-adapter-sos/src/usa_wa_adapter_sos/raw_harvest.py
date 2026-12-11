@@ -121,11 +121,10 @@ async def harvest_raw(
     today = today or datetime.now(UTC).date()
     results = results_client or SOSResultsClient()
     lookahead = lookahead_election_year(biennium, today=today)
-    years = [
-        # an odd-year general no host serves until it is held (#715)
-        *held_election_years(election_years_for_biennium(biennium), today=today),
-        *([lookahead] if lookahead is not None else []),
-    ]
+    era_years = election_years_for_biennium(biennium)
+    # an odd-year general no host serves until it is held (#715)
+    held = held_election_years(era_years, today=today)
+    years = [*held, *([lookahead] if lookahead is not None else [])]
     results_counters = {"fetched": 0, "unchanged": 0, "skipped_fresh": 0, "errors": 0}
     # from the client actually fetching when it can say (CR 45)
     results_url_source = results if hasattr(results, "export_index_url") else SOSResultsClient()
@@ -158,7 +157,14 @@ async def harvest_raw(
     counters = _summarize(results_counters)
     logger.info(
         "sos_raw_harvest_complete",
-        extra={"biennium": biennium, "lookahead_year": lookahead, "summary": counters},
+        extra={
+            "biennium": biennium,
+            "lookahead_year": lookahead,
+            # what was asked for, and what waits for its November (#715 CR 1)
+            "years": years,
+            "pending_years": [y for y in era_years if y not in held],
+            "summary": counters,
+        },
     )
     return counters
 

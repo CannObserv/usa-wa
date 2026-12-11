@@ -80,11 +80,14 @@ async def harvest_raw(
     lookahead = lookahead_election_year(biennium, today=today)
     early = [lookahead] if lookahead is not None else []
     # an odd-year general SODA answers empty until it is held (#715)
-    house_years = held_election_years(election_years_for_biennium(biennium), today=today)
-    senate_years = held_election_years(senate_election_years_for_biennium(biennium), today=today)
+    house_era = election_years_for_biennium(biennium)
+    senate_era = senate_election_years_for_biennium(biennium)
+    house_years = [*held_election_years(house_era, today=today), *early]
+    senate_years = [*held_election_years(senate_era, today=today), *early]
+    pending_years = sorted({*house_era, *senate_era} - {*house_years, *senate_years})
     plan: list[tuple[str, str, Any]] = [
-        (f"{HOUSE_WINNERS_RESOURCE_PREFIX}{y}", "house", y) for y in [*house_years, *early]
-    ] + [(f"{SENATE_WINNERS_RESOURCE_PREFIX}{y}", "senate", y) for y in [*senate_years, *early]]
+        (f"{HOUSE_WINNERS_RESOURCE_PREFIX}{y}", "house", y) for y in house_years
+    ] + [(f"{SENATE_WINNERS_RESOURCE_PREFIX}{y}", "senate", y) for y in senate_years]
     # from the client actually fetching when it can say (CR 45): a mirror or
     # test host must not record a URL that was never requested
     url_source = client if hasattr(client, "winners_url") else PDCClient()
@@ -120,7 +123,15 @@ async def harvest_raw(
         raise JobFailure(counters) from exc
     logger.info(
         "pdc_raw_harvest_complete",
-        extra={"biennium": biennium, "lookahead_year": lookahead, **counters},
+        extra={
+            "biennium": biennium,
+            "lookahead_year": lookahead,
+            # what was asked for, per chamber, and what waits for its November (#715 CR 1)
+            "house_years": house_years,
+            "senate_years": senate_years,
+            "pending_years": pending_years,
+            **counters,
+        },
     )
     return counters
 
