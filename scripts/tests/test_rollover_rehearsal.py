@@ -157,6 +157,22 @@ def test_the_partial_scenario_builds_from_a_synthesized_roster(rehearse) -> None
     assert "dbt" in stages
 
 
+def test_the_replay_scenario_builds_the_copied_store_and_asks_upstream_nothing(rehearse) -> None:
+    """#451, the owner's network directive (2026-12-04): the store the 08:00 nightly landed is
+    replayed as it stands — no harvest re-fetches it and no synthesized wire replaces it."""
+    code, lines, scratch = rehearse("replay")
+
+    assert code == 0, "\n".join(lines)
+    stages = _stages(lines)
+    assert not [stage for stage in stages if stage.endswith(".raw_harvest")]
+    assert "rehearsal_roster" not in stages
+    assert "dbt" in stages
+    assert "usa_wa_pipeline.publish" in stages
+    env = _env(lines, "dbt")
+    assert env["USA_WA_BIENNIUM"] == "2027-28"
+    assert env["USA_WA_RAW_ROOT"] == f"{scratch}/raw"
+
+
 def test_an_unknown_scenario_is_refused_before_anything_is_copied(rehearse) -> None:
     code, _lines, scratch = rehearse("full")
 
