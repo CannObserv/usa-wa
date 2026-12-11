@@ -149,6 +149,24 @@ async def test_records_a_vacated_defeated_event(db_session, raw):
     assert event.kind == "vacated" and event.reason == "defeated"
 
 
+@pytest.mark.parametrize("reason", ["defeated", "retired"])
+async def test_records_a_departure_at_a_terms_end(db_session, raw, reason):
+    """A legislator who leaves at a term's end — not re-elected (Jacobsen, LD25 2026) or not
+    running (Conway, LD29 2026) — leaves the Legislature, so every span closes: seat, party
+    and committees (#451). ``vacated``/``defeated`` closes only the seat, and WSL's
+    carried-forward roster would keep the rest open into the next term."""
+    await _person(db_session, "100")
+    spec = EventSpec(
+        member_id="100",
+        kind="departed",
+        reason=reason,
+        effective_date=date(2027, 1, 10),
+        evidence_url="https://example.gov/x",
+    )
+    event = await validate_and_record(db_session, spec, raw=raw)
+    assert (event.kind, event.reason) == ("departed", reason)
+
+
 async def test_bad_reason_for_kind_rejected(db_session, raw):
     await _person(db_session, "100")
     bad = EventSpec(
