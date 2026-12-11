@@ -324,12 +324,51 @@ async def test_the_filing_flip_hands_2026_off_without_a_gap(tmp_path, monkeypatc
     monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
     before = await _harvest_on(tmp_path / "before", date(2026, 12, 6))
     after = await _harvest_on(tmp_path / "after", date(2026, 12, 7))
-    assert after == {legresults_resource_id(y) for y in election_years_for_biennium("2027-28")}
+    assert after == {legresults_resource_id(2026)}
     assert legresults_resource_id(2026) in before & after
 
 
 async def test_a_pinned_biennium_looks_ahead_on_its_own_calendar(tmp_path, monkeypatch) -> None:
-    """The rehearsal's pin (#135 item 2): 2027-28's lookahead is 2028, not yet held."""
+    """The rehearsal's pin (#135 item 2): 2027-28's lookahead is 2028, not yet held — nor is
+    its odd-year general (#715)."""
     monkeypatch.setenv("USA_WA_BIENNIUM", "2027-28")
     results = await _harvest_on(tmp_path, date(2026, 12, 1))
-    assert results == {legresults_resource_id(y) for y in election_years_for_biennium("2027-28")}
+    assert results == {legresults_resource_id(2026)}
+
+
+async def test_an_odd_year_general_is_not_asked_for_before_it_is_held(
+    tmp_path, monkeypatch
+) -> None:
+    """#715: neither results host serves 2027-28's odd-year general (2027-11-02) until it is
+    held. Asking for it nightly from the 12-07 flip on logged a 404 as ``errors=1``."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    summary = await harvest_raw(
+        tmp_path,
+        today=date(2026, 12, 11),
+        results_client=FakeResultsClient(fail_years={2027}),
+    )
+    assert summary["errors"] == 0
+    assert _recorded(tmp_path, "usa_wa_sos_results") == {legresults_resource_id(2026)}
+
+
+async def test_the_odd_year_general_is_asked_for_from_the_day_after(tmp_path, monkeypatch) -> None:
+    """#715: the mid-biennium specials (#106) are captured from the day after the odd-year
+    general, the same rule as the lookahead (#135); election day itself still has no results."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    on_the_day = await _harvest_on(tmp_path / "on", date(2027, 11, 2))
+    after = await _harvest_on(tmp_path / "after", date(2027, 11, 3))
+    assert on_the_day == {legresults_resource_id(2026)}
+    assert after == {legresults_resource_id(y) for y in election_years_for_biennium("2027-28")}
+
+
+async def test_the_completion_log_names_the_fetched_and_pending_years(
+    tmp_path, monkeypatch, caplog
+) -> None:
+    """#715 CR 1: a deferred year leaves a trace, so its absence is never just a missing
+    request, and the day it starts to be fetched shows in the journal."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    with caplog.at_level(logging.INFO):
+        await harvest_raw(tmp_path, today=date(2026, 12, 11), results_client=FakeResultsClient())
+    [record] = [r for r in caplog.records if r.message == "sos_raw_harvest_complete"]
+    assert record.years == [2026]
+    assert record.pending_years == [2027]

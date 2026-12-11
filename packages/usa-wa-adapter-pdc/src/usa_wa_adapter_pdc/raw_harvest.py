@@ -17,6 +17,10 @@ general (``start + 1``), its House and Senate cohorts are fetched too, so the
 November winners land when PDC marks them rather than at the Jan 1 rollover.
 Raw capture only: ``match_pdc_wsl`` pairs a cohort with the sponsors of the
 biennium it seats, which has none until the rollover.
+
+**Only a held general (#715).** Each House and Senate year is fetched only once
+held (``held_election_years``), the lookahead's rule: SODA answers the odd-year general
+with an empty cohort until then, a request a night that could land nothing.
 """
 
 from __future__ import annotations
@@ -38,6 +42,7 @@ from usa_wa_adapter_pdc.resources import (
 from usa_wa_adapter_pdc.transport import PDCClient
 from usa_wa_common.elections import (
     election_years_for_biennium,
+    held_election_years,
     lookahead_election_year,
     senate_election_years_for_biennium,
 )
@@ -74,13 +79,15 @@ async def harvest_raw(
 
     lookahead = lookahead_election_year(biennium, today=today)
     early = [lookahead] if lookahead is not None else []
+    # an odd-year general SODA answers empty until it is held (#715)
+    house_era = election_years_for_biennium(biennium)
+    senate_era = senate_election_years_for_biennium(biennium)
+    house_years = [*held_election_years(house_era, today=today), *early]
+    senate_years = [*held_election_years(senate_era, today=today), *early]
+    pending_years = sorted({*house_era, *senate_era} - {*house_years, *senate_years})
     plan: list[tuple[str, str, Any]] = [
-        (f"{HOUSE_WINNERS_RESOURCE_PREFIX}{y}", "house", y)
-        for y in [*election_years_for_biennium(biennium), *early]
-    ] + [
-        (f"{SENATE_WINNERS_RESOURCE_PREFIX}{y}", "senate", y)
-        for y in [*senate_election_years_for_biennium(biennium), *early]
-    ]
+        (f"{HOUSE_WINNERS_RESOURCE_PREFIX}{y}", "house", y) for y in house_years
+    ] + [(f"{SENATE_WINNERS_RESOURCE_PREFIX}{y}", "senate", y) for y in senate_years]
     # from the client actually fetching when it can say (CR 45): a mirror or
     # test host must not record a URL that was never requested
     url_source = client if hasattr(client, "winners_url") else PDCClient()
@@ -116,7 +123,15 @@ async def harvest_raw(
         raise JobFailure(counters) from exc
     logger.info(
         "pdc_raw_harvest_complete",
-        extra={"biennium": biennium, "lookahead_year": lookahead, **counters},
+        extra={
+            "biennium": biennium,
+            "lookahead_year": lookahead,
+            # what was asked for, per chamber, and what waits for its November (#715 CR 1)
+            "house_years": house_years,
+            "senate_years": senate_years,
+            "pending_years": pending_years,
+            **counters,
+        },
     )
     return counters
 

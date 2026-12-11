@@ -25,6 +25,10 @@ the certified export (~early Dec), each land as a new sha256 of the same
 resource rather than waiting for the Jan 1 rollover. Raw capture only: the
 House Position join seats a ballot only through the sponsor roster of the
 biennium it seats, which has none until the rollover.
+
+**Only a held general (#715).** The biennium's odd-year general is fetched from the day after
+it is held, the lookahead's rule: until then neither results host serves it, and asking logged
+a nightly 404 as ``errors=1`` (2026-12-07 to the fix, after #597 moved the harvest onto 2027-28).
 """
 
 from __future__ import annotations
@@ -41,7 +45,11 @@ from clearinghouse_core.rawstore import RawRun, RawStore, get_raw_root, record_f
 from usa_wa_adapter_sos.coverage import SOS_RESULTS_SOURCE_SLUG
 from usa_wa_adapter_sos.results.resources import election_resource_id, legresults_resource_id
 from usa_wa_adapter_sos.results.transport import SOSResultsClient, general_election_date
-from usa_wa_common.elections import election_years_for_biennium, lookahead_election_year
+from usa_wa_common.elections import (
+    election_years_for_biennium,
+    held_election_years,
+    lookahead_election_year,
+)
 from usa_wa_common.legislative_calendar import harvest_biennium
 
 logger = get_logger(__name__)
@@ -113,10 +121,10 @@ async def harvest_raw(
     today = today or datetime.now(UTC).date()
     results = results_client or SOSResultsClient()
     lookahead = lookahead_election_year(biennium, today=today)
-    years = [
-        *election_years_for_biennium(biennium),
-        *([lookahead] if lookahead is not None else []),
-    ]
+    era_years = election_years_for_biennium(biennium)
+    # an odd-year general no host serves until it is held (#715)
+    held = held_election_years(era_years, today=today)
+    years = [*held, *([lookahead] if lookahead is not None else [])]
     results_counters = {"fetched": 0, "unchanged": 0, "skipped_fresh": 0, "errors": 0}
     # from the client actually fetching when it can say (CR 45)
     results_url_source = results if hasattr(results, "export_index_url") else SOSResultsClient()
@@ -149,7 +157,14 @@ async def harvest_raw(
     counters = _summarize(results_counters)
     logger.info(
         "sos_raw_harvest_complete",
-        extra={"biennium": biennium, "lookahead_year": lookahead, "summary": counters},
+        extra={
+            "biennium": biennium,
+            "lookahead_year": lookahead,
+            # what was asked for, and what waits for its November (#715 CR 1)
+            "years": years,
+            "pending_years": [y for y in era_years if y not in held],
+            "summary": counters,
+        },
     )
     return counters
 

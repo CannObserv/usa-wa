@@ -9,8 +9,10 @@ from __future__ import annotations
 from datetime import date
 
 from usa_wa_common.elections import (
+    election_held,
     election_years_for_biennium,
     general_election_day,
+    held_election_years,
     lookahead_election_year,
     senate_election_years_for_biennium,
 )
@@ -39,6 +41,23 @@ def test_general_election_day_is_the_first_tuesday_after_the_first_monday() -> N
     assert general_election_day(2022) == date(2022, 11, 8)
     assert general_election_day(2021) == date(2021, 11, 2)
     assert general_election_day(2012) == date(2012, 11, 6)
+
+
+def test_an_election_is_held_from_the_day_after_election_day() -> None:
+    """#715: a harvest asks only for a general that has been held. Not on election day itself:
+    the nightly runs 08:00 UTC, midnight in WA, before any returns exist."""
+    assert not election_held(2027, today=date(2026, 12, 11))
+    assert not election_held(2027, today=date(2027, 11, 2))
+    assert election_held(2027, today=date(2027, 11, 3))
+    assert election_held(2026, today=date(2026, 12, 11))
+
+
+def test_held_election_years_keeps_order_and_drops_the_unheld() -> None:
+    """#715 CR 2: the one filter both harvests apply to an era helper's years."""
+    senate = senate_election_years_for_biennium("2027-28")
+    assert held_election_years(senate, today=date(2026, 12, 11)) == [2026, 2024]
+    assert held_election_years(senate, today=date(2027, 11, 3)) == [2026, 2024, 2027]
+    assert held_election_years([], today=date(2027, 11, 3)) == []
 
 
 def test_lookahead_is_the_next_bienniums_seating_election_once_held() -> None:
