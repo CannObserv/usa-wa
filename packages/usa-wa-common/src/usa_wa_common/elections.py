@@ -38,7 +38,9 @@ def election_years_for_biennium(biennium: str) -> list[int]:
     The seating year leads, so a consumer archiving in list order writes the even cohort first.
     This is the shared era helper both odd-year sweeps derive from (the SOS raw harvest, #106;
     the PDC raw harvest, #121), so "every general election year" is a property of the layer
-    rather than a per-source patch."""
+    rather than a per-source patch. The harvests put it through :func:`held_election_years`
+    (#715), so the odd year is not fetched before it is held; it stays here, since a consumer
+    era-matches by the full set."""
     start_year, _ = parse_biennium(biennium)
     return [start_year - 1, start_year]
 
