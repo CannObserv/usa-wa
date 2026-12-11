@@ -47,51 +47,72 @@ From the same night, the published `stg_sos_results` carries the 2026 election's
 
 ## November–December
 
-- **Certification (~early Dec).** `sos-legresults:20261103` re-lands as a new sha256, and
-  PDC starts marking `Won in general`, so `house-winners:2026` / `senate-winners:2026` grow
-  from empty to 98 / ~25 rows. Nothing derives from them yet: they seat a biennium with no
-  roster (pinned by `test_match_pdc_wsl`, `test_conformed_house`).
-- **Re-run the rehearsal after #412 closes** (PR F drops the canonical and provenance
-  tables from the database the nightly runs against; the chain itself is unchanged) and after
-  certification, so it runs on the real 2026 ballot:
+- **Certification.** `sos-legresults:20261103` settled on 2026-12-05 (23 bodies from 11-04,
+  none since). `stg_sos_election.is_official_results` was already `true` on 11-27, so the
+  hash settling dates it, not the flag. **PDC has not marked a 2026 winner:**
+  `house-winners:2026` is still the empty 3-byte cohort (2026-12-11). Nothing derives from
+  it before the flip (pinned by `test_match_pdc_wsl`, `test_conformed_house`).
+- **Rehearse the flip on the raw store, not upstream (#451):**
   ```bash
-  scripts/rollover-rehearsal.sh empty      # what upstream serves that day
-  scripts/rollover-rehearsal.sh partial    # a synthesized half-published 2027-28 roster
+  scripts/rollover-rehearsal.sh replay     # the copied raw store, no harvest
   ```
-  **Since 2026-11-24 (#596) only `empty` models anything.** WSL has published 2027-28, and
-  the nightly lands it (#599), so `empty` now rehearses the published case on the real
-  roster. Expect `build_warnings` to exit 1 on the partial roster's vacancy until it turns
-  informational (#599 D3). `partial` overwrites the real `sponsors:2027-28` wire in its
-  scratch copy with a synthesized one, so it no longer rehearses anything real: skip it.
-  (The #452 expectation, `empty` exiting 0 with both acceptance lines, applied only before
-  WSL published.)
-  Not while the 08:00 nightly runs (the wrapper refuses: it would copy a half-written run).
-  Each prints its scratch dir under `~/rehearsal/`; record the outcome lines in the
-  research doc beside the October run. Delete the scratch dirs afterwards (~135 MB each).
+  `replay` copies `raw/` as the 08:00 nightly left it and asks upstream nothing (the owner's
+  network directive, 2026-12-04). Since #599 that nightly lands 2027-28's WSL wires every
+  morning, so the copy is the published case. The `USA_WA_BIENNIUM` pin also sets the build's
+  day: `as_of_date()` is 2027-01-11, the `(current_biennium, as_of)` the unpinned 01-11
+  nightly computes (`test_the_rehearsal_pin_stands_where_the_flip_nightly_does`), so no clock
+  tool is needed. `empty` (live harvests) and `partial` (a synthesized roster that overwrites
+  the real `sponsors:2027-28`, meaningless since 11-24) stay for a rollover WSL has not yet
+  published. Not while the 08:00 nightly runs (the wrapper refuses: it would copy a
+  half-written run). Each prints its scratch dir under `~/rehearsal/`; record the outcome
+  lines in the research doc, then delete the dir (808 MB on 2026-12-11).
   A rehearsal skips the registrar, so a first-seen identity fails `registry_coverage` and
   `parity_citations.unregistered_roles` there (#661): expected in a rehearsal, real in a nightly.
 - **Appointments dated in December** still need their operator `seated` event (#107).
   #282 tracks why an even-year November/December seating can be inert.
 
-## 2027-01-11, the term flip (2027-01-01 before #598)
+## 2027-01-11, the term flip
 
-**Planned (superseded 2026-11-24):** a rollover with nothing published, where the nightly
-accepted the `GetCommittees` fault and the all-closed vacancy warning (#452) and sent no email.
-WSL published first, so neither shape can occur and both acceptances are gone. Any email on
-the night is unaccepted:
+The first nightly of the 2027-28 term: `current_biennium()` and `organizations.active` move,
+2025-26 spans close at 2027-01-10, and operator endings dated 01-10 fall due (#617).
+Rehearsed 2026-12-11 (research doc § Rehearsal 3). What it does turns on WSL's 2027-28
+listing that morning and on four operator events. (The plan before 2026-11-24, a rollover
+with nothing published under the #452 acceptances, never applied: WSL published first, and
+both acceptances are gone. Any email on the night is unaccepted.)
 
+- **Without the events, the 01-11 nightly aborts before publish.** As of 12-11, WSL lists 50
+  senators for 2027-28. Torres (34047) is still under LD15, though she won LD8, beside
+  Dufault, who won LD15. Conway (972), who did not run, is beside Mena, who won LD29. LD8 has
+  no one. `assignments_chamber_excess` (error) fails the conformed build: nothing publishes,
+  the API serves the 01-10 snapshot (2025-26 still current), and every nightly after fails
+  the same way.
+- **The events.** Enter them any day before the 01-11 nightly. Since #617 an ending applies
+  from the nightly after its date, so December nightlies don't change. Commands:
+  [COMMANDS-SUCCESSION.md](COMMANDS-SUCCESSION.md).
+  - Conway 972: `departed`, `retired`, 2027-01-10.
+  - Jacobsen 31528: `departed`, `defeated`, 2027-01-10. The 2026 ballot already closes her
+    LD25 Position 2 at 01-10, and Strickling (36572) holds it from 01-11 with no event. The
+    event closes the party span and the 3 committee memberships WSL carries forward. It
+    replaces the old `vacated`/`defeated` plan, which closed only the seat.
+  - Torres 34047: `vacated`, `moved`, chamber-senate 15, 2027-01-10; then `seated`,
+    `sworn_in`, chamber-senate 8, 2027-01-11.
+
+  With all four (a write-free what-if over the rehearsal's inputs): Senate 49/49, House 98/98.
+  If WSL corrects a listing first, its event still states the same fact; re-run `replay` to
+  confirm. Treat a new excess listing the same way.
+- **Kilduff (20753, LD28).** No seat, but her party span re-opens active (#717), because the
+  stale screen is off while WSL's 2027-28 committee rosters cover under 90% of its sponsors
+  (0.753 on 12-11). It lasts until WSL publishes the organized rosters. Known, not mailed.
+- **Expected, and real:** every committee officer role closes (148 active on 12-11, 0 after)
+  until 2027-28 officers are listed (#676); there is no President span until the day-one
+  Senate Journal is harvested (#695); active committee memberships drop from 473 to ~355, the
+  carried-forward rosters.
 - **The WSL harvest** should be ok. `GetCommittees(2027-28)` has answered since 11-24, so a
-  fault now is an outage.
-- **The vacancy warning** fails `build_warnings` (exit 1) for as long as WSL's 2027-28
-  roster is short of 49 senators and 98 seated House Positions. As of 11-24 it was 44 and 74
-  sponsors. House seats reopen only through the 2026 ballot (below). That email is real: it
-  names the open seats.
-- **LD25 Position 2 (#599).** If WSL still lists Jacobsen (31528) for 2027-28, her
-  `vacated`/`defeated` dated 2027-01-10 is entered at the mid-December re-check, not in the
-  01-10 → 01-11 gap: since #617 an ending applies from the nightly *after* its date. She reads
-  active through the 01-10 nightly; the 01-11 nightly ends her seat at 01-10 and Strickling
-  (36572) holds it from 01-11. Without the event both hold it and `assignments_seat_occupancy`
-  (error) stops the 01-11 publish.
+  fault now is an outage. From 01-11 it stops refreshing 2025-26 (the term flip ends the
+  outgoing pass).
+- **The vacancy warning** fails `build_warnings` (exit 1) only if a chamber is short. The 2026
+  ballot seats all 98 House Positions, and the Senate fills once the events stand. That email
+  is real: it names the open seats.
 - **If no email came,** check that the nightly ran (`GET /health/datasets`,
   `GET /api/v1/health/jobs`).
 
@@ -129,7 +150,8 @@ night until it is removed. The log line's `follow_up` names the cleanup.
 ## Manual steps
 
 - [ ] 2026-11-04: the checklist above (the routine's #135 comment will prompt it)
-- [ ] December: re-run both rehearsals; record them
+- [ ] December: rehearse with `replay`; record it (run 1: 2026-12-11; the final run after #676)
+- [ ] Before the 01-11 nightly: enter the four operator events (§ the term flip)
 - [ ] As each source starts answering: record the date in the research doc (WSL: 2026-11-24)
 - [x] Remove both #452 entries: done 2026-11-24, before they applied (§ When WSL publishes)
 - [ ] After 2027-02-28: `sudo systemctl disable --now usa-wa-wsl-availability-probe.timer`

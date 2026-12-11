@@ -444,8 +444,10 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument(
         "--reason",
-        help="died|resigned|expelled | moved|resigned|defeated | appointed|sworn_in | "
-        "resigned|refused|declined (never_seated)",
+        # Built from the validator's own table (#451 CR 1), so the help cannot drift from it.
+        help="; ".join(
+            f"{kind}: {'|'.join(sorted(reasons))}" for kind, reasons in _REASONS_BY_KIND.items()
+        ),
     )
     parser.add_argument(
         "--seat-kind", help="chamber-senate | chamber-house | committee (seat-scoped)"

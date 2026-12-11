@@ -1,5 +1,6 @@
 """Operator-event CLI (#107) — validation + record + supersede + batch."""
 
+import argparse
 import json
 import threading
 from datetime import UTC, date, datetime
@@ -147,6 +148,24 @@ async def test_records_a_vacated_defeated_event(db_session, raw):
     )
     event = await validate_and_record(db_session, spec, raw=raw)
     assert event.kind == "vacated" and event.reason == "defeated"
+
+
+@pytest.mark.parametrize("reason", ["defeated", "retired"])
+async def test_records_a_departure_at_a_terms_end(db_session, raw, reason):
+    """A legislator who leaves at a term's end — not re-elected (Jacobsen, LD25 2026) or not
+    running (Conway, LD29 2026) — leaves the Legislature, so every span closes: seat, party
+    and committees (#451). ``vacated``/``defeated`` closes only the seat, and WSL's
+    carried-forward roster would keep the rest open into the next term."""
+    await _person(db_session, "100")
+    spec = EventSpec(
+        member_id="100",
+        kind="departed",
+        reason=reason,
+        effective_date=date(2027, 1, 10),
+        evidence_url="https://example.gov/x",
+    )
+    event = await validate_and_record(db_session, spec, raw=raw)
+    assert (event.kind, event.reason) == ("departed", reason)
 
 
 async def test_bad_reason_for_kind_rejected(db_session, raw):
@@ -718,3 +737,14 @@ def test_a_malformed_date_is_a_validation_error_not_a_traceback(over):
     """The job maps only ``OperatorEventError`` onto exit 2 (CR 2)."""
     with pytest.raises(OperatorEventError):
         load_specs([_row(**over)])
+
+
+def test_the_reason_help_names_every_reason_each_kind_allows():
+    """The operator reads ``--help`` to pick a reason (#451 CR 1): a hand-kept list hid
+    ``departed``'s ``defeated`` and ``retired`` the day they were added."""
+    parser = argparse.ArgumentParser()
+    cli._add_args(parser)
+    reason = next(a for a in parser._actions if "--reason" in a.option_strings)
+    for kind, reasons in cli._REASONS_BY_KIND.items():
+        listed = reason.help.split(f"{kind}: ", 1)[1].split(";", 1)[0]
+        assert set(listed.split("|")) == reasons, kind

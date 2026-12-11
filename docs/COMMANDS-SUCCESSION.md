@@ -34,7 +34,8 @@ the weekly integrity sweep covers — its only provenance since #412 PR F droppe
 # Record operator succession events (#107) — the live interjection surface. Three dated
 # kinds split by scope so a chamber move never touches the party span, and one term-scoped:
 #   departed (person-scoped, no seat) — the member stops serving entirely; every open span
-#     (seat + party + committee) closes at the date. Death, full resignation, expulsion.
+#     (seat + party + committee) closes at the date. Death, full resignation, expulsion;
+#     and a term's-end leaver (`defeated` / `retired`, #451) whom WSL lists into the next term.
 #   vacated  (seat-scoped) — ONE named seat's span closes at the date; party + committees
 #     untouched. A chamber move's old seat, or a single-seat resignation.
 #   seated   (seat-scoped) — one named seat's span opens at the date (instead of the

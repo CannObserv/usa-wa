@@ -18,7 +18,10 @@ each result below says whether it held.
 - `USA_WA_JOB_LEDGER=0`.
 
 Production is only **read**: the registry crosswalk and operator events, which the build
-joins. The two scenarios:
+joins. The scenarios:
+- **`replay`** (#451) skips the harvests and builds the copied store as the 08:00 nightly left
+  it. Since #599 that store holds the published `2027-28` wires, so this is the flip on real
+  data, with no request upstream. The pin sets the build's day too: `as_of_date()` = 2027-01-11.
 - **`empty`** harvests live, which shows how upstream answers for `2027-28` that day.
 - **`partial`** skips the harvests and builds from a synthesized `sponsors:2027-28` wire:
   a deterministic 60% of the 2025-26 wire's members (`scripts/rehearsal_roster.py`).
@@ -107,6 +110,62 @@ This is not the December re-run the runbook asks for: the 2026 ballot still does
 Both #452 predictions held. On 2027-01-01, with the certified 2026 export landed, the
 nightly should exit 0 and send no email.
 
+## Rehearsal 3 — 2026-12-11 (#451, `replay`, after certification)
+
+The December run the runbook asked for, on the certified 2026 ballot and WSL's published
+2027-28 roster (`sponsors:2027-28` fetched 08:01:58Z that morning). It runs `replay`, not
+`empty`: the owner's network directive (2026-12-04) put the store first, and the store already
+held what `empty` would fetch. `partial` is obsolete since 11-24. Branch `5a345151` (main
+`5fa78ff1` + the replay scenario). The flip the run stands on: `current_biennium = 2027-28`,
+`as_of = 2027-01-11`. Owner's checkpoint: pin only, replay only, measure before any event.
+
+### Run 1 — exit 1
+
+| Stage | Result |
+|---|---|
+| harvests | skipped (`replay`) |
+| dbt build `registrar_inputs` | PASS=122, WARN=0, ERROR=0 |
+| registrar | skipped (rehearsal) |
+| dbt build `conformed` | **ERROR=1: `assignments_chamber_excess`** (PASS=86, SKIP=26): 50 open Senate occupancies |
+| publish, probes | not reached: the chain aborts before publish |
+
+**Missed by every earlier prediction.** WSL's carried-forward 2027-28 listing seats leavers
+beside winners, and the House is the only chamber a ballot checks:
+
+| Listing | The flip build | Why |
+|---|---|---|
+| House LD25 (Berg, Jacobsen, Strickling) | seats clean with **no event**: Jacobsen's P2 closes 01-10, Strickling holds it from 01-11. Jacobsen's party span and 3 committee memberships stay active | Positions come from the 2026 winners (`merge_positions`); she lost 28,464–28,544. The committee rosters are 2025-26's carried forward |
+| House LD28 (Bronoske, Kilduff, Leavitt) | seats clean. **Kilduff's party span re-opens** (2015-01-12 → open), closed at 2021-01-10 today (#717) | listed every biennium since she left in 2021; the stale screen is off for 2027-28 (coverage 113/150 = 0.753 < 0.9: 28 first listings await committees) |
+| Senate LD15 (Dufault, Torres) | **both active** | Dufault won LD15; Torres won **LD8**, but WSL still lists her in 15 |
+| Senate LD29 (Conway, Mena) | **both active** | Mena won; Conway did not run, WSL carries him forward |
+| Senate LD8 | **empty**, and no LD8 member-elect | Boehnke unlisted; Torres under 15 |
+
+Other counts: House 98/98, party 150 (148 seat-holders + Jacobsen + Kilduff), committees 356
+(473 active today), committee officers 0 (148 today; 2027-28 officers are #676's), President
+0 (#695: the day-one Journal). Scratch: 808 MB, not the 135 MB of October.
+
+**What-if (write-free).** The same inputs through `build_families` at `as_of = 2027-01-11`,
+with production's operator events read-only and candidates appended. Without candidates it
+reproduces the dbt build exactly. With Conway `departed` 01-10, Jacobsen `departed` 01-10 and
+Torres `vacated` senate 15 01-10 + `seated` senate 8 01-11: Senate 49/49, no doubled or empty
+LD, party 148, no committee span without a seat. Kilduff's party span stays: a `departed`
+dated 2021-01-10 does not close the re-opened span (#717).
+
+### Findings
+
+1. **The 01-11 nightly aborts on WSL's carried-forward Senate listing** unless operator
+   events close it. Four events are planned (runbook § the term flip). `departed` had no
+   reason for a term's-end leaver, so #451 adds `defeated` and `retired`.
+2. **The ballot closes the LD25 seat on its own.** The runbook's `vacated`/`defeated` plan,
+   and its warning that `assignments_seat_occupancy` would stop the publish, were wrong about
+   the seat. They were right that an event is needed, for the party and committee spans.
+3. **The stale screen is off for the new term** until WSL's committee rosters cover 90% of its
+   sponsors. A long-gone listing re-opens a party span (#717). Measuring coverage without the
+   first listings would wrongly drop five chamber movers and a district mover, so the floor is
+   the safer failure until a second signal exists.
+4. **No clock tool needed** (the owner's checkpoint): the pin's `as_of_date()` is the 01-11
+   nightly's, pinned by `test_the_rehearsal_pin_stands_where_the_flip_nightly_does`.
+
 ## Source availability for 2027-28
 
 | Source | Operation | First answered | How measured |
@@ -114,9 +173,9 @@ nightly should exit 0 and send no email.
 | WSL | `GetSponsors(2027-28)` has rows | **2026-11-24** (74 House, 44 Senate) | `usa-wa-wsl-availability-probe` (daily; `data/research/wsl-availability.jsonl`) |
 | WSL | `GetCommittees(2027-28)` stops faulting | **2026-11-24** (34 committees) | same |
 | WSL | `GetCommitteeMembers(2027-28, …)` has rows | **2026-11-24** (34 committees, 362 members) | same |
-| PDC | `Won in general` marked for 2026 | — | the nightly's lookahead fetch: first non-empty `house-winners:2026` |
+| PDC | `Won in general` marked for 2026 | — (still empty 2026-12-11) | the nightly's lookahead fetch: first non-empty `house-winners:2026` |
 | SOS | 2026 results (unofficial) | **2026-11-04** (17:27Z, the #575 re-run) | first `ok` fetch of `sos-legresults:20261103` |
-| SOS | 2026 results (certified) | — | that resource's sha256 change around certification |
+| SOS | 2026 results (certified) | **2026-12-05** (settled: the 23rd body since 11-04, none after) | that resource's sha256 settling; `stg_sos_election`'s official flag was already `true` on 11-27 and can't date it |
 
 Baseline, 2026-10-01: GetSponsors empty, GetCommittees faulting, no committee members.
 

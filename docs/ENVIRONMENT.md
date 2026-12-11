@@ -53,7 +53,7 @@ Currently defined:
   (nor the dir itself) lies in `$PWD` or the production checkout, and
   `USA_WA_JOB_LEDGER=0`. Set by `scripts/rollover-rehearsal.sh`; never by a unit.
 - `PIPELINE_NIGHTLY_SKIP` — space-separated stage labels a **rehearsal** leaves out
-  (the partial scenario skips the three harvests). Ignored outside a rehearsal.
+  (the `replay` and `partial` scenarios skip all four harvests). Ignored outside a rehearsal.
 
 ### Rollover rehearsal — `scripts/rollover-rehearsal.sh`
 

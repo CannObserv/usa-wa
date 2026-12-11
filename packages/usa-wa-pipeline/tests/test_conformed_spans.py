@@ -1369,6 +1369,24 @@ def test_as_of_follows_a_pin_to_the_next_term(monkeypatch) -> None:
     assert as_of_date(today=date(2027, 2, 1)) == date(2027, 2, 1)
 
 
+#: What ``scripts/rollover-rehearsal.sh`` builds in December: the 2027-28 pin, read on 12-11.
+REHEARSED_FLIP = ("2027-28", date(2027, 1, 11))
+
+
+def test_the_rehearsal_pin_stands_where_the_flip_nightly_does(monkeypatch) -> None:
+    """#451: the rehearsal sets the clock through the pin alone. A December build pinned to
+    2027-28 reads what the unpinned 2027-01-11 nightly reads, and not what the 01-10 nightly
+    reads — the term flip is the line between them."""
+    monkeypatch.setenv("USA_WA_BIENNIUM", "2027-28")
+    today = date(2026, 12, 11)
+    assert (current_biennium(today=today), as_of_date(today=today)) == REHEARSED_FLIP
+
+    monkeypatch.delenv("USA_WA_BIENNIUM")
+    flip, eve = date(2027, 1, 11), date(2027, 1, 10)
+    assert (current_biennium(today=flip), as_of_date(today=flip)) == REHEARSED_FLIP
+    assert (current_biennium(today=eve), as_of_date(today=eve)) == ("2025-26", eve)
+
+
 def test_as_of_never_runs_behind_today_under_a_pin(monkeypatch) -> None:
     """A pin to a past biennium (a scoped rebuild) does not wind the events back."""
     monkeypatch.setenv("USA_WA_BIENNIUM", "2019-20")

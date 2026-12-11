@@ -2,7 +2,10 @@
 # Biennium-rollover rehearsal (#135 item 2): the REAL nightly chain, run under the next
 # biennium against scratch copies of the production raw store and catalog.
 #
-#   scripts/rollover-rehearsal.sh empty   [keep]   # live harvests: whatever upstream serves today
+#   scripts/rollover-rehearsal.sh replay           # no harvests: the copied raw store as the
+#                                                  # 08:00 nightly left it (#451; the default
+#                                                  # under the network directive, 2026-12-04)
+#   scripts/rollover-rehearsal.sh empty            # live harvests: whatever upstream serves today
 #   scripts/rollover-rehearsal.sh partial [keep]   # no harvests; a synthesized sponsors:<next>
 #                                                  # wire, `keep` (default 0.6) of the outgoing
 #                                                  # biennium's members (scripts/rehearsal_roster.py)
@@ -29,9 +32,9 @@ set -euo pipefail
 scenario=${1:-}
 keep=${2:-0.6}
 case "$scenario" in
-  empty | partial) ;;
+  replay | empty | partial) ;;
   *)
-    echo "usage: rollover-rehearsal.sh empty|partial [keep-fraction]" >&2
+    echo "usage: rollover-rehearsal.sh replay | empty | partial [keep-fraction, partial only]" >&2
     exit 2
     ;;
 esac
@@ -85,11 +88,16 @@ export PIPELINE_NIGHTLY_REHEARSAL="$scratch"
 export PIPELINE_NIGHTLY_ROOT="$code_root"
 
 UV="${PIPELINE_NIGHTLY_UV:-/usr/local/bin/uv run --frozen --no-sync}"
-if [ "$scenario" = partial ]; then
+harvests="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest usa_wa_adapter_legislature.leg_documents.raw_harvest"
+if [ "$scenario" = replay ]; then
+  # Since #599 the nightly lands the next biennium's WSL wires every morning, so the copied
+  # store already is the published case: replaying it asks upstream nothing (#451).
+  export PIPELINE_NIGHTLY_SKIP="$harvests"
+elif [ "$scenario" = partial ]; then
   (cd "$code_root" && $UV python scripts/rehearsal_roster.py \
     --root "$scratch/raw" --from "$outgoing" --to "$biennium" --keep "$keep")
   # A live harvest would re-fetch sponsors:<next> and supersede the synthesized wire.
-  export PIPELINE_NIGHTLY_SKIP="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest usa_wa_adapter_legislature.leg_documents.raw_harvest"
+  export PIPELINE_NIGHTLY_SKIP="$harvests"
 fi
 
 echo "rollover-rehearsal: $scenario under $biennium in $scratch"
