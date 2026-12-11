@@ -1,5 +1,6 @@
 """Operator-event CLI (#107) — validation + record + supersede + batch."""
 
+import argparse
 import json
 import threading
 from datetime import UTC, date, datetime
@@ -736,3 +737,14 @@ def test_a_malformed_date_is_a_validation_error_not_a_traceback(over):
     """The job maps only ``OperatorEventError`` onto exit 2 (CR 2)."""
     with pytest.raises(OperatorEventError):
         load_specs([_row(**over)])
+
+
+def test_the_reason_help_names_every_reason_each_kind_allows():
+    """The operator reads ``--help`` to pick a reason (#451 CR 1): a hand-kept list hid
+    ``departed``'s ``defeated`` and ``retired`` the day they were added."""
+    parser = argparse.ArgumentParser()
+    cli._add_args(parser)
+    reason = next(a for a in parser._actions if "--reason" in a.option_strings)
+    for kind, reasons in cli._REASONS_BY_KIND.items():
+        listed = reason.help.split(f"{kind}: ", 1)[1].split(";", 1)[0]
+        assert set(listed.split("|")) == reasons, kind
