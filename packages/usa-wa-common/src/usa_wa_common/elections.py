@@ -14,6 +14,9 @@ WA holds a general election **every** November, not only in even years:
 - November of ``start + 1`` is deliberately excluded — it seats the *next* biennium. Once it
   has been held, :func:`lookahead_election_year` names it, so its winners are captured before
   the Jan 1 rollover makes it the next biennium's own (#135).
+
+A harvest asks only for a general :func:`election_held` says has happened (#715): the odd
+``start`` November is in a biennium's set from its first day, months before it is held.
 """
 
 from __future__ import annotations
@@ -62,6 +65,16 @@ def general_election_day(election_year: int) -> date:
     return first_monday + timedelta(days=1)
 
 
+def election_held(election_year: int, *, today: date) -> bool:
+    """Whether a year's general has been held by ``today``: from the day **after** election day.
+
+    Not election day itself: the nightly runs 08:00 UTC, midnight in WA, before any returns
+    exist. A harvest filters its years through this (#715), so the odd ``start`` November in
+    :func:`election_years_for_biennium` is not asked for, as a 404 or an empty cohort, every
+    night until it happens. The era helpers keep it: a consumer still era-matches by them."""
+    return today > general_election_day(election_year)
+
+
 def lookahead_election_year(biennium: str, *, today: date) -> int | None:
     """The NEXT biennium's seating election (``start + 1``) once it has been held, else ``None``.
 
@@ -76,4 +89,4 @@ def lookahead_election_year(biennium: str, *, today: date) -> int | None:
     next biennium's own decisive set, so the hand-off needs no switch."""
     start_year, _ = parse_biennium(biennium)
     year = start_year + 1
-    return year if today > general_election_day(year) else None
+    return year if election_held(year, today=today) else None

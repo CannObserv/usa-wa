@@ -17,6 +17,10 @@ general (``start + 1``), its House and Senate cohorts are fetched too, so the
 November winners land when PDC marks them rather than at the Jan 1 rollover.
 Raw capture only: ``match_pdc_wsl`` pairs a cohort with the sponsors of the
 biennium it seats, which has none until the rollover.
+
+**Only a held general (#715).** Each House and Senate year is fetched only once
+held (``election_held``), the lookahead's rule: SODA answers the odd-year general
+with an empty cohort until then, a request a night that could land nothing.
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ from usa_wa_adapter_pdc.resources import (
 )
 from usa_wa_adapter_pdc.transport import PDCClient
 from usa_wa_common.elections import (
+    election_held,
     election_years_for_biennium,
     lookahead_election_year,
     senate_election_years_for_biennium,
@@ -74,13 +79,16 @@ async def harvest_raw(
 
     lookahead = lookahead_election_year(biennium, today=today)
     early = [lookahead] if lookahead is not None else []
-    plan: list[tuple[str, str, Any]] = [
-        (f"{HOUSE_WINNERS_RESOURCE_PREFIX}{y}", "house", y)
-        for y in [*election_years_for_biennium(biennium), *early]
-    ] + [
-        (f"{SENATE_WINNERS_RESOURCE_PREFIX}{y}", "senate", y)
-        for y in [*senate_election_years_for_biennium(biennium), *early]
+    # an odd-year general SODA answers empty until it is held (#715)
+    house_years = [
+        y for y in election_years_for_biennium(biennium) if election_held(y, today=today)
     ]
+    senate_years = [
+        y for y in senate_election_years_for_biennium(biennium) if election_held(y, today=today)
+    ]
+    plan: list[tuple[str, str, Any]] = [
+        (f"{HOUSE_WINNERS_RESOURCE_PREFIX}{y}", "house", y) for y in [*house_years, *early]
+    ] + [(f"{SENATE_WINNERS_RESOURCE_PREFIX}{y}", "senate", y) for y in [*senate_years, *early]]
     # from the client actually fetching when it can say (CR 45): a mirror or
     # test host must not record a URL that was never requested
     url_source = client if hasattr(client, "winners_url") else PDCClient()
