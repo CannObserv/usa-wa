@@ -24,6 +24,10 @@ TODAY = date(2026, 9, 30)
 #: The cohorts the Nov 2026 general decides — they seat 2027-28.
 COHORTS_2026 = {"house-winners:2026", "senate-winners:2026"}
 
+#: 2027-28's cohorts before its odd-year general (2027-11-02) is held (#715): the 2026
+#: seating cohorts plus the Senate's mid-term 2024 one.
+HELD_2027_28 = COHORTS_2026 | {"senate-winners:2024"}
+
 
 def biennium_resource_ids(biennium: str) -> list[str]:
     """Every winner cohort that decides ``biennium``'s membership (#121): both House
@@ -201,12 +205,34 @@ async def test_the_filing_flip_hands_the_2026_cohorts_off_without_a_gap(
     monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
     await harvest_raw(tmp_path / "before", today=date(2026, 12, 6), pdc_client=FakePDCClient())
     await harvest_raw(tmp_path / "after", today=date(2026, 12, 7), pdc_client=FakePDCClient())
-    assert _recorded(tmp_path / "after") == set(biennium_resource_ids("2027-28"))
+    assert _recorded(tmp_path / "after") == HELD_2027_28
     assert COHORTS_2026 <= _recorded(tmp_path / "before") & _recorded(tmp_path / "after")
 
 
 async def test_a_pinned_biennium_looks_ahead_on_its_own_calendar(tmp_path, monkeypatch) -> None:
-    """The rehearsal's pin (#135 item 2): 2027-28's lookahead is 2028, not yet held."""
+    """The rehearsal's pin (#135 item 2): 2027-28's lookahead is 2028, not yet held — nor is
+    its odd-year general (#715)."""
     monkeypatch.setenv("USA_WA_BIENNIUM", "2027-28")
     await harvest_raw(tmp_path, today=date(2026, 12, 1), pdc_client=FakePDCClient())
-    assert _recorded(tmp_path) == set(biennium_resource_ids("2027-28"))
+    assert _recorded(tmp_path) == HELD_2027_28
+
+
+async def test_an_odd_year_general_is_not_asked_for_before_it_is_held(
+    tmp_path, monkeypatch
+) -> None:
+    """#715: SODA answers an unheld year with an empty cohort, so asking cost a request a night
+    and landed nothing. Neither chamber asks for 2027 before 2027-11-02 is held."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    client = FakePDCClient()
+    await harvest_raw(tmp_path, today=date(2026, 12, 11), pdc_client=client)
+    assert all(year != 2027 for _, year in client.calls)
+    assert _recorded(tmp_path) == HELD_2027_28
+
+
+async def test_the_odd_year_general_is_asked_for_from_the_day_after(tmp_path, monkeypatch) -> None:
+    """#715: from the day after the odd-year general, both chambers' specials are captured."""
+    monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    await harvest_raw(tmp_path / "on", today=date(2027, 11, 2), pdc_client=FakePDCClient())
+    await harvest_raw(tmp_path / "after", today=date(2027, 11, 3), pdc_client=FakePDCClient())
+    assert _recorded(tmp_path / "on") == HELD_2027_28
+    assert _recorded(tmp_path / "after") == set(biennium_resource_ids("2027-28"))
