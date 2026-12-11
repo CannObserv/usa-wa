@@ -5,7 +5,7 @@
 #   scripts/rollover-rehearsal.sh replay           # no harvests: the copied raw store as the
 #                                                  # 08:00 nightly left it (#451; the default
 #                                                  # under the network directive, 2026-12-04)
-#   scripts/rollover-rehearsal.sh empty   [keep]   # live harvests: whatever upstream serves today
+#   scripts/rollover-rehearsal.sh empty            # live harvests: whatever upstream serves today
 #   scripts/rollover-rehearsal.sh partial [keep]   # no harvests; a synthesized sponsors:<next>
 #                                                  # wire, `keep` (default 0.6) of the outgoing
 #                                                  # biennium's members (scripts/rehearsal_roster.py)
@@ -34,7 +34,7 @@ keep=${2:-0.6}
 case "$scenario" in
   replay | empty | partial) ;;
   *)
-    echo "usage: rollover-rehearsal.sh replay|empty|partial [keep-fraction]" >&2
+    echo "usage: rollover-rehearsal.sh replay | empty | partial [keep-fraction, partial only]" >&2
     exit 2
     ;;
 esac
