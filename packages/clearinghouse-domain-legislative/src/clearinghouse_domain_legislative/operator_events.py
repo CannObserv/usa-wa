@@ -113,8 +113,11 @@ ENDING_KINDS = frozenset({KIND_DEPARTED, KIND_VACATED})
 #: single-seat ``vacated``; the kind disambiguates. ``defeated`` covers an appointee/incumbent
 #: whose seat ends because voters did not (re-)elect them — the ensuing special or general
 #: election (Grant-Herriot losing the 2009 LD16 special, usa-wa#152/#144); distinct from a
-#: voluntary ``resigned`` or an intra-term chamber ``moved``.
-DEPARTED_REASONS = ("died", "resigned", "expelled")
+#: voluntary ``resigned`` or an intra-term chamber ``moved``. On ``departed`` (usa-wa#451) the
+#: same ``defeated``, and ``retired`` (did not run), date a legislator leaving the Legislature at
+#: a term's end: every span closes, where ``vacated``/``defeated`` closes only the seat — and
+#: WSL's next-term listing can carry a leaver forward (Jacobsen, Conway; 2027-28).
+DEPARTED_REASONS = ("died", "resigned", "expelled", "defeated", "retired")
 VACATED_REASONS = ("moved", "resigned", "defeated")
 SEATED_REASONS = ("appointed", "sworn_in")
 #: ``resigned`` before the term opened (Lovick 2007; Mulligan 1943); ``refused`` — the

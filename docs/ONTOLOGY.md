@@ -265,7 +265,7 @@ kinds, split by scope so a chamber move never touches the party span:
 
 | Kind | Scope | Effect | Reasons |
 |---|---|---|---|
-| `departed` | person | closes *every* open span (seat + party + committee) at the date; carries no seat | `died`, `resigned`, `expelled` |
+| `departed` | person | closes *every* open span (seat + party + committee) at the date; carries no seat | `died`, `resigned`, `expelled`; `defeated`, `retired` at a term's end (#451) |
 | `vacated` | seat | closes *one* named seat's span; party + committees untouched | `moved`, `resigned`, `defeated` |
 | `seated` | seat | opens one named seat's span at the date instead of the biennium floor | `appointed`, `sworn_in` |
 
