@@ -107,3 +107,24 @@ def test_the_president_kind_is_its_own():
     assert KIND_PRESIDENT == "president"
     for kinds in (SINGLE_HOLDER_KINDS, SEAT_KINDS, OFFICER_KINDS, ELECT_KINDS):
         assert KIND_PRESIDENT not in kinds
+
+
+def test_the_projected_officer_kinds_mirror_the_officer_kinds():
+    """#676: a caucus-named officer before day one is a PROJECTED role (Chair-elect, owner
+    2026-12-08), one projected kind per officer title, in the officer kinds' order — never an
+    officer kind itself (the chamber has not voted), never a seat, never single-holder (two
+    vice chairs-elect of one committee hold one role at once)."""
+    from clearinghouse_domain_legislative.span_kinds import (
+        ELECT_KINDS,
+        KIND_PRESIDENT,
+        OFFICER_KINDS,
+        PROJECTED_OFFICER_KIND,
+        PROJECTED_OFFICER_KINDS,
+        SINGLE_HOLDER_KINDS,
+    )
+
+    assert PROJECTED_OFFICER_KINDS == tuple(f"{kind}-elect" for kind in OFFICER_KINDS)
+    assert PROJECTED_OFFICER_KIND == dict(zip(OFFICER_KINDS, PROJECTED_OFFICER_KINDS))
+    for kinds in (SINGLE_HOLDER_KINDS, SEAT_KINDS, OFFICER_KINDS, ELECT_KINDS):
+        assert not set(PROJECTED_OFFICER_KINDS) & set(kinds)
+    assert KIND_PRESIDENT not in PROJECTED_OFFICER_KINDS

@@ -71,6 +71,26 @@ OFFICER_KINDS = (
     KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
 )
 
+#: Projected committee officer spans (usa-wa#676): an officer a caucus's Committee on
+#: Committees names before the session, ahead of the chamber's day-one vote — rendered
+#: *Chair-elect*, *Vice Chair-elect* (owner, 2026-12-08), one kind per officer title, as
+#: #600's elect kinds stand beside the seats. PROJECTED, not adopted: from the caucus
+#: document's first-seen day to the eve of day one, never ``SINGLE_HOLDER_KINDS`` (a
+#: committee's two vice chairs-elect hold one role at once) nor ``SEAT_KINDS``. The
+#: discriminator is the officer kind's: the committee's WSL ``Id``, ``-<qualifier>`` after.
+KIND_COMMITTEE_CHAIR_ELECT = "committee-chair-elect"
+KIND_COMMITTEE_VICE_CHAIR_ELECT = "committee-vice-chair-elect"
+KIND_COMMITTEE_RANKING_MEMBER_ELECT = "committee-ranking-member-elect"
+KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER_ELECT = "committee-assistant-ranking-member-elect"
+PROJECTED_OFFICER_KINDS = (
+    KIND_COMMITTEE_CHAIR_ELECT,
+    KIND_COMMITTEE_VICE_CHAIR_ELECT,
+    KIND_COMMITTEE_RANKING_MEMBER_ELECT,
+    KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER_ELECT,
+)
+#: Each officer kind → its projected kind.
+PROJECTED_OFFICER_KIND = dict(zip(OFFICER_KINDS, PROJECTED_OFFICER_KINDS, strict=True))
+
 #: The President of the Senate (usa-wa#479): the members PDF's *Presidents of the Senate*,
 #: one span per session it prints, on the Senate's own role. OBSERVED from a printed table,
 #: not seated: two holders of one session follow each other (1909, 1919), so it is neither a
