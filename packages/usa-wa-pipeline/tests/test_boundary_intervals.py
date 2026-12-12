@@ -6,7 +6,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from clearinghouse_domain_legislative.span_kinds import OFFICER_KINDS
+from clearinghouse_domain_legislative.span_kinds import OFFICER_KINDS, PROJECTED_OFFICER_KINDS
 from usa_wa_common.legislative_calendar import STATUTORY_TERM_FLOOR
 
 TEST_SQL = (
@@ -171,6 +171,36 @@ def test_a_member_elect_s_window_never_outlasts_it() -> None:
 
 def test_only_a_member_elect_may_carry_an_evidence_window() -> None:
     assert _failures([{**ELECT, "span_kind": "chamber-house"}])
+
+
+#: A Vice Chair-elect (#676) HDC's 12-07 slate named and a 12-20 revision dropped: opened
+#: between election day and 12-07, closed between 12-07 and 12-19.
+PROJECTED = _row(
+    role_key="committee-vice-chair-elect-role:31643",
+    span_kind="committee-vice-chair-elect",
+    span_start_biennium="2027-28",
+    span_end_biennium="2027-28",
+    valid_from="2026-11-03",
+    valid_to="2026-12-19",
+    start_basis="dated",
+    end_basis="dated",
+    valid_from_latest="2026-12-07",
+    valid_to_earliest="2026-12-07",
+)
+
+
+def test_a_projected_officer_is_dated_by_two_windows() -> None:
+    """#676: the caucus vote between the election and the first printing; a drop between
+    the last printing and the eve of the one dropping it."""
+    assert _failures([PROJECTED]) == []
+
+
+def test_only_a_projected_officer_may_carry_a_caucus_window() -> None:
+    assert _failures([{**PROJECTED, "span_kind": "committee-vice-chair"}])
+
+
+def test_a_projected_officer_s_windows_stay_ordered() -> None:
+    assert _failures([{**PROJECTED, "valid_to_earliest": "2026-11-01"}])
 
 
 def test_a_derived_edge_is_never_posed_as_exact() -> None:
@@ -345,5 +375,9 @@ def test_the_gates_officer_kinds_are_the_domain_s() -> None:
     """The SQL restates OFFICER_KINDS twice (6 excludes them, 7 takes them); a fifth title
     must move both, or it would be held to neither rule."""
     lists = re.findall(r"span_kind (?:not )?in \(([^)]*)\)", TEST_SQL.read_text())
-    officer_lists = [set(re.findall(r"'([^']+)'", body)) for body in lists if "committee-" in body]
-    assert officer_lists == [set(OFFICER_KINDS), set(OFFICER_KINDS)]
+    kinds = [set(re.findall(r"'([^']+)'", body)) for body in lists if "committee-" in body]
+    assert [k for k in kinds if k & set(OFFICER_KINDS)] == [set(OFFICER_KINDS), set(OFFICER_KINDS)]
+    projected = [
+        k & set(PROJECTED_OFFICER_KINDS) for k in kinds if k & set(PROJECTED_OFFICER_KINDS)
+    ]
+    assert projected == [set(PROJECTED_OFFICER_KINDS), set(PROJECTED_OFFICER_KINDS)]

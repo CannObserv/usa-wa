@@ -7,8 +7,12 @@ Chair-elect* whatever verb the source uses, until the chamber votes on day one (
 2026-12-08). One span per (member, projected title, committee), on the
 ``committee-*-elect`` kinds, beside (never instead of) the officer roles the chamber adopts.
 
-**When.** ``valid_from`` is the first-seen day of the first revision printing the role,
-``observed``: the archive's day, which the caucus's own vote precedes (HDC's: 2026-12-04).
+**When.** The caucus's vote is the start, and no source dates it (HDC's post says 2026-12-04;
+the slate does not): a ``dated`` window, as #600's member-elect, from general election day —
+no caucus names the chamber's officers before the chamber is elected, and a printing earlier
+still opens on its own day — to the first revision printing the role (``valid_from_latest``).
+A role a later revision adds opens no earlier than the day after the last revision printing
+its committee without it.
 The stage closes at adoption whatever happens to it: a role still standing ends on the eve of
 day one (``dated``; RCW 44.04.021 opens the term), never open and never ``is_active`` — a
 projection serves no one. **A later revision supersedes an earlier one, committee by
@@ -59,7 +63,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from clearinghouse_core.logging import get_logger
-from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED, BASIS_OBSERVED
+from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED
 from clearinghouse_domain_legislative.membership_types import MEMBERSHIP_PRINCIPAL
 from clearinghouse_domain_legislative.span_kinds import PROJECTED_OFFICER_KIND
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
@@ -69,6 +73,7 @@ from usa_wa_adapter_legislature.role_keys import (
     committee_officer_span_discriminator,
     parse_committee_officer_span_discriminator,
 )
+from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_common.names import fold_token, surname_parts
 from usa_wa_pipeline.conformed import printed_names
@@ -284,6 +289,7 @@ class _Stretch:
     dropped it, if one did."""
 
     rows: list[dict[str, Any]]
+    added_after: dict[str, Any] | None = None
     dropped_by: dict[str, Any] | None = None
 
 
@@ -301,14 +307,17 @@ def _stretches(rows: list[dict[str, Any]], report: ProjectedReport) -> dict[Role
     for key, printed in by_role.items():
         order = sorted(printing[key[:4]].values(), key=lambda r: (r["seen_on"], r["resource_id"]))
         stretch: _Stretch | None = None
+        before: dict[str, Any] | None = None
         for revision in order:
             row = printed.get(revision["resource_id"])
             if row is not None and stretch is not None and stretch.dropped_by is not None:
                 report.refuse(row, REFUSAL_REPROJECTED)
             elif row is not None:
-                stretch = stretch or _Stretch(rows=[])
+                stretch = stretch or _Stretch(rows=[], added_after=before)
                 stretch.rows.append(row)
-            elif stretch is not None and stretch.dropped_by is None:
+            elif stretch is None:
+                before = revision
+            elif stretch.dropped_by is None:
                 stretch.dropped_by = revision
         if stretch is not None:
             out[key] = stretch
@@ -318,6 +327,11 @@ def _stretches(rows: list[dict[str, Any]], report: ProjectedReport) -> dict[Role
 def _span(stretch: _Stretch, committee: str, member: str) -> TenureSpan:
     first, last = stretch.rows[0], stretch.rows[-1]
     biennium = str(first["biennium"])
+    first_seen = _day(first["seen_on"])
+    floor = general_election_day(WA_TERMS.start(biennium).year - 1)
+    if stretch.added_after is not None:
+        floor = max(floor, _day(stretch.added_after["seen_on"]) + timedelta(days=1))
+    valid_from = min(floor, first_seen)
     eve = WA_TERMS.start(biennium) - timedelta(days=1)
     end_window: date | None = None
     if stretch.dropped_by is not None:
@@ -333,14 +347,15 @@ def _span(stretch: _Stretch, committee: str, member: str) -> TenureSpan:
         ),
         start_biennium=biennium,
         end_biennium=biennium,
-        valid_from=_day(first["seen_on"]),
+        valid_from=valid_from,
         valid_to=valid_to,
         is_active=False,
-        start_basis=BASIS_OBSERVED,
+        start_basis=BASIS_DATED,
         end_basis=BASIS_DATED,
+        start_window_end=first_seen if first_seen != valid_from else None,
         end_window_start=end_window,
         terms=WA_TERMS,
-        first_sighted=_day(first["seen_on"]),
+        first_sighted=first_seen,
         last_sighted=_day(last["seen_on"]),
         membership_type=_text(last.get("membership_type")) or MEMBERSHIP_PRINCIPAL,
     )

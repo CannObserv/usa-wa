@@ -7,7 +7,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED, BASIS_OBSERVED
+from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE_CHAIR,
     KIND_COMMITTEE_CHAIR_ELECT,
@@ -15,12 +15,14 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE_VICE_CHAIR_ELECT,
 )
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
+from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_pipeline.conformed import projected
 from usa_wa_pipeline.conformed.projected import ProjectedReport, build_projected_spans
 
 B = "2027-28"
 EVE = date(2027, 1, 10)
+ELECTION = date(2026, 11, 3)
 
 _SPONSORS = [
     # (agency, member id, first, last)
@@ -116,11 +118,14 @@ def refusals(report: ProjectedReport) -> list[tuple[str, str]]:
 
 
 class TestTheSpan:
-    def test_a_named_chair_is_a_chair_elect_from_first_seen_to_the_eve_of_day_one(self):
+    def test_a_named_chair_is_a_chair_elect_from_the_election_to_the_eve_of_day_one(self):
+        """The caucus vote is the start, undated: no earlier than the general election that
+        seated the chamber, no later than the first printing that names it (#600's window)."""
         span = one(build([row("Finance", "April Berg")]), "31534")
         assert (span.kind, span.discriminator) == (KIND_COMMITTEE_CHAIR_ELECT, "31643")
         assert (span.start_biennium, span.end_biennium) == (B, B)
-        assert (span.valid_from, span.start_basis) == (date(2026, 12, 7), BASIS_OBSERVED)
+        assert (span.valid_from, span.start_basis) == (ELECTION, BASIS_DATED)
+        assert ELECTION == general_election_day(2026)
         assert (span.valid_to, span.end_basis) == (EVE, BASIS_DATED)
         assert EVE == WA_TERMS.start(B) - timedelta(days=1)
         assert span.is_active is False
@@ -152,8 +157,16 @@ class TestTheSpan:
             row("Finance", "April Berg", seen=date(2026, 12, 9), sha="sitesitesite"),
         ]
         span = one(build(rows), "31534")
-        assert (span.valid_from, span.valid_to) == (date(2026, 12, 7), EVE)
+        assert (span.valid_from, span.valid_from_latest, span.valid_to) == (
+            ELECTION,
+            date(2026, 12, 7),
+            EVE,
+        )
         assert span.last_sighted == date(2026, 12, 9)
+
+    def test_a_printing_before_the_election_opens_on_its_own_day(self):
+        span = one(build([row("Finance", "April Berg", seen=date(2026, 10, 30))]), "31534")
+        assert (span.valid_from, span.valid_from_latest) == (date(2026, 10, 30), date(2026, 10, 30))
 
 
 class TestSupersession:
@@ -173,7 +186,12 @@ class TestSupersession:
         dropped = one(spans, "29092")
         assert (dropped.valid_to, dropped.end_basis) == (date(2026, 12, 19), BASIS_DATED)
         assert dropped.valid_to_earliest == date(2026, 12, 7)
-        assert one(spans, "36559").valid_from == date(2026, 12, 20)
+        added = one(spans, "36559")
+        assert (added.valid_from, added.valid_from_latest) == (
+            date(2026, 12, 8),
+            date(2026, 12, 20),
+        )
+        assert added.start_basis == BASIS_DATED
         kept = one(spans, "31534")
         assert (kept.valid_to, kept.last_sighted) == (EVE, date(2026, 12, 20))
         assert report.counters()["superseded"] == 1
