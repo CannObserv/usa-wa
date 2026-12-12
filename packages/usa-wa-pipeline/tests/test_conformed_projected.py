@@ -356,3 +356,18 @@ class TestConfirmation:
 @pytest.mark.parametrize("reason", projected.REFUSALS)
 def test_every_refusal_is_a_distinct_snake_case_word(reason):
     assert reason == reason.lower() and " " not in reason
+
+
+def test_each_projection_s_wires_are_every_revision_that_printed_it():
+    rows = [
+        row("Finance", "April Berg", sha="emailemail12"),
+        row("Finance", "April Berg", seen=date(2026, 12, 9), sha="sitesitesite"),
+        row("Business & Economic Development", "David Berg"),
+    ]
+    wires = projected.projected_wires(rows, sponsors=SPONSORS, committees=COMMITTEES)
+    assert wires == {
+        ("31534", KIND_COMMITTEE_CHAIR_ELECT, "31643", B): {
+            ("usa_wa_caucus_hdc", rows[0]["resource_id"]),
+            ("usa_wa_caucus_hdc", rows[1]["resource_id"]),
+        }
+    }

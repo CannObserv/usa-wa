@@ -50,6 +50,8 @@ citation rows.
      who left before then has no roster key to join on. Staging keeps only the
      newest revision, so "every roster wire" is a single resource — what is
      lost is which listing attests it, never which document.
+- **projected officer** (#676) — every caucus revision that printed the projection, never
+  the member's listing (it names the member, not the projection).
 - **role** — the union of its assignments' citations: a seat is attested by the
   wires that named someone sitting in it. Roles have no staging rows of their
   own (``role_for_span`` is a pure function of the seat), so there is nothing
@@ -75,6 +77,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_PRESIDENT,
     OFFICER_KINDS,
+    PROJECTED_OFFICER_KINDS,
 )
 from clearinghouse_domain_legislative.terms import bienniums_in_range
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
@@ -119,8 +122,9 @@ _ROSTER_NAMESPACE = ROSTER_SOURCE
 
 @dataclass(frozen=True)
 class CitationInputs:
-    """Everything the join reads: two crosswalks, two dimensions, seven staging sets, and
-    the adoptions joined from an eighth."""
+    """Everything the join reads: two crosswalks, two dimensions, the staging sets, and
+    what the officer builds join from them (adoptions, listings, presiding chairs and the
+    caucus projections, #676)."""
 
     person_crosswalk: list[dict[str, Any]] = field(default_factory=list)
     org_crosswalk: list[dict[str, Any]] = field(default_factory=list)
@@ -149,6 +153,11 @@ class CitationInputs:
     #: #695: ``stg_journal_presiding_officers``, the day-one Senate Journals' presiding
     #: Presidents: a biennium's President span's evidence where the table prints no session.
     journal_presiding: list[dict[str, Any]] = field(default_factory=list)
+    #: #676: ``(member id, kind, discriminator, start biennium) → wires`` of the caucus
+    #: revisions that printed each projected officer (``projected.projected_wires``).
+    projected_wires: dict[tuple[str, str, str, str], set[tuple[str, str]]] = field(
+        default_factory=dict
+    )
 
 
 def _text(value: Any) -> str | None:
@@ -436,6 +445,15 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
                 _text(assignment.get("span_discriminator")) or ""
             )
             wires = set(inputs.presiding_wires.get((committee, start), set()))
+        elif kind in PROJECTED_OFFICER_KINDS:
+            # #676: the caucus revisions that printed the projection, never the listing
+            key = (
+                member or "",
+                kind,
+                _text(assignment.get("span_discriminator")) or "",
+                start,
+            )
+            wires = set(inputs.projected_wires.get(key, set()))
         elif _text(assignment.get("source")) == ROSTER_SOURCE:
             # A roster identity is `<fold>:<first-session-year>`; the fold half
             # is the join. No year filter — see the module docstring.

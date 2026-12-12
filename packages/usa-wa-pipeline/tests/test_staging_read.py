@@ -30,6 +30,8 @@ def test_load_staging_reads_the_tables_the_assignments_model_reads(tmp_path):
     assert staging["roster_officers"] == []
     # #695: the day-one Journals' presiding Presidents, empty with no Journal archived
     assert staging["journal_presiding"] == []
+    # #676: the caucus proposals' projected officers, empty with no proposal archived
+    assert staging["caucus_officers"] == []
 
 
 def test_the_staging_inputs_are_the_models_the_assignments_model_refs():

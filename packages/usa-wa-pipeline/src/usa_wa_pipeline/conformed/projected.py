@@ -65,6 +65,7 @@ from clearinghouse_domain_legislative.span_kinds import PROJECTED_OFFICER_KIND
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES
 from usa_wa_adapter_legislature.role_keys import (
+    committee_officer_role_source_id,
     committee_officer_span_discriminator,
     parse_committee_officer_span_discriminator,
 )
@@ -299,7 +300,6 @@ def _stretches(rows: list[dict[str, Any]], report: ProjectedReport) -> dict[Role
     out: dict[RoleKey, _Stretch] = {}
     for key, printed in by_role.items():
         order = sorted(printing[key[:4]].values(), key=lambda r: (r["seen_on"], r["resource_id"]))
-        started = False
         stretch: _Stretch | None = None
         for revision in order:
             row = printed.get(revision["resource_id"])
@@ -308,8 +308,7 @@ def _stretches(rows: list[dict[str, Any]], report: ProjectedReport) -> dict[Role
             elif row is not None:
                 stretch = stretch or _Stretch(rows=[])
                 stretch.rows.append(row)
-                started = True
-            elif started and stretch is not None and stretch.dropped_by is None:
+            elif stretch is not None and stretch.dropped_by is None:
                 stretch.dropped_by = revision
         if stretch is not None:
             out[key] = stretch
@@ -384,21 +383,17 @@ def _join(
     return committee, member, None, form
 
 
-def build_projected_spans(
+def _built(
     rows: Iterable[dict[str, Any]],
-    *,
     sponsors: Iterable[dict[str, Any]],
     committees: Iterable[dict[str, Any]],
-    report: ProjectedReport | None = None,
-) -> list[TenureSpan]:
-    """Every projected officer span the staged proposals evidence, ordered like the other
-    families. ``report`` (a caller that reports passes one) receives the counts and every
-    refusal by name."""
-    report = report if report is not None else ProjectedReport()
+    report: ProjectedReport,
+) -> list[tuple[TenureSpan, _Stretch]]:
+    """Every projection the rows evidence, each with the stretch of rows it was built from."""
     sponsors = list(sponsors)
     members, table = _members(sponsors), printed_names.member_index(sponsors)
     committee_index = printed_names.committee_index(committees)
-    spans: list[TenureSpan] = []
+    built: list[tuple[TenureSpan, _Stretch]] = []
     for stretch in _stretches(_projectable(rows, report), report).values():
         latest = stretch.rows[-1]
         committee, member, refusal, form = _join(latest, committee_index, members, table)
@@ -429,9 +424,77 @@ def build_projected_spans(
                     "dropped_by": stretch.dropped_by["resource_id"],
                 }
             )
-        spans.append(span)
+        built.append((span, stretch))
+    return built
+
+
+def build_projected_spans(
+    rows: Iterable[dict[str, Any]],
+    *,
+    sponsors: Iterable[dict[str, Any]],
+    committees: Iterable[dict[str, Any]],
+    report: ProjectedReport | None = None,
+) -> list[TenureSpan]:
+    """Every projected officer span the staged proposals evidence, ordered like the other
+    families. ``report`` (a caller that reports passes one) receives the counts and every
+    refusal by name."""
+    report = report if report is not None else ProjectedReport()
+    spans = [span for span, _ in _built(rows, sponsors, committees, report)]
     spans.sort(key=lambda s: (s.member_id, s.kind, s.discriminator, s.start_biennium))
     return spans
+
+
+#: ``(member id, kind, discriminator, start biennium)``: a projected span's identity.
+SpanKey = tuple[str, str, str, str]
+
+
+def projected_wires(
+    rows: Iterable[dict[str, Any]],
+    *,
+    sponsors: Iterable[dict[str, Any]],
+    committees: Iterable[dict[str, Any]],
+) -> dict[SpanKey, set[tuple[str, str]]]:
+    """Each projected span → the ``(source, resource_id)`` of every revision that printed it:
+    its citations (``conformed.citations``), from the same join that built it."""
+    return {
+        (span.member_id, span.kind, span.discriminator, span.start_biennium): {
+            (str(row["source"]), str(row["resource_id"])) for row in stretch.rows
+        }
+        for span, stretch in _built(rows, sponsors, committees, ProjectedReport())
+    }
+
+
+def projected_qualifiers(
+    rows: Iterable[dict[str, Any]], *, committees: Iterable[dict[str, Any]]
+) -> dict[str, tuple[str, str | None]]:
+    """Each qualified projected role's key → ``(qualifier, None)`` as the caucus prints it, so
+    the ``roles`` dimension names it ``Vice Chair-elect, Operating`` (no printed title: the
+    projected name is ours, the qualifier the source's). The latest revision printing it
+    wins; a row whose committee WSL has not listed names nothing."""
+    index = printed_names.committee_index(committees)
+    latest: dict[str, tuple[date, str]] = {}
+    for row in rows:
+        kind, qualifier, slug = (
+            _text(row.get("officer_kind")),
+            _text(row.get("qualifier")),
+            _text(row.get("qualifier_slug")),
+        )
+        if (
+            _text(row.get("refusal"))
+            or kind not in PROJECTED_OFFICER_KIND
+            or not (qualifier and slug)
+        ):
+            continue
+        committee, _ = printed_names.committee_for(row, index, curated={})
+        if committee is None:
+            continue
+        key = committee_officer_role_source_id(
+            PROJECTED_OFFICER_KIND[kind], committee_officer_span_discriminator(committee, slug)
+        )
+        seen = _day(row.get("seen_on")) or date.min
+        if key not in latest or (seen, qualifier) > latest[key]:
+            latest[key] = (seen, qualifier)
+    return {key: (qualifier, None) for key, (_, qualifier) in sorted(latest.items())}
 
 
 def confirm_projections(

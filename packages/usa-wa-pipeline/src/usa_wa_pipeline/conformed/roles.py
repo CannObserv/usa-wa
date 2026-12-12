@@ -34,9 +34,13 @@ from clearinghouse_domain_legislative.membership_types import MEMBERSHIP_ACTING
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER,
+    KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER_ELECT,
     KIND_COMMITTEE_CHAIR,
+    KIND_COMMITTEE_CHAIR_ELECT,
     KIND_COMMITTEE_RANKING_MEMBER,
+    KIND_COMMITTEE_RANKING_MEMBER_ELECT,
     KIND_COMMITTEE_VICE_CHAIR,
+    KIND_COMMITTEE_VICE_CHAIR_ELECT,
     KIND_HOUSE,
     KIND_HOUSE_ELECT,
     KIND_PARTY,
@@ -84,8 +88,9 @@ ROLE_SCHEMA = {
 }
 ROLE_COLUMNS = list(ROLE_SCHEMA)
 
-#: #650: each committee officer kind's ``role_type`` and display name. ``Ranking Member``
-#: stands for the House's ``Ranking Minority Member`` too: one title, two spellings.
+#: #650: each committee officer kind's ``role_type`` and display name, and #676's projected
+#: ones. ``Ranking Member`` stands for the House's ``Ranking Minority Member`` too: one title,
+#: two spellings.
 OFFICER_ROLES = {
     KIND_COMMITTEE_CHAIR: ("committee_chair", "Chair"),
     KIND_COMMITTEE_VICE_CHAIR: ("committee_vice_chair", "Vice Chair"),
@@ -93,6 +98,18 @@ OFFICER_ROLES = {
     KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER: (
         "committee_assistant_ranking_member",
         "Assistant Ranking Member",
+    ),
+    # #676: the projected officers a caucus names before day one (owner, 2026-12-08: rendered
+    # Chair-elect, Vice Chair-elect, whatever verb the source uses)
+    KIND_COMMITTEE_CHAIR_ELECT: ("committee_chair_elect", "Chair-elect"),
+    KIND_COMMITTEE_VICE_CHAIR_ELECT: ("committee_vice_chair_elect", "Vice Chair-elect"),
+    KIND_COMMITTEE_RANKING_MEMBER_ELECT: (
+        "committee_ranking_member_elect",
+        "Ranking Member-elect",
+    ),
+    KIND_COMMITTEE_ASSISTANT_RANKING_MEMBER_ELECT: (
+        "committee_assistant_ranking_member_elect",
+        "Assistant Ranking Member-elect",
     ),
 }
 

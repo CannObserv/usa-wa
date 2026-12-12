@@ -19,6 +19,7 @@ from clearinghouse_domain_legislative.seat_clipping import CapacityPeriod
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_COMMITTEE_CHAIR,
+    KIND_COMMITTEE_CHAIR_ELECT,
     KIND_PARTY,
     KIND_PRESIDENT,
     KIND_SENATE,
@@ -1928,3 +1929,72 @@ def test_a_day_one_journal_opens_the_president_the_table_has_not_printed() -> No
     }
     assert presidents == {("2023-24", "observed", False), (CURRENT, "dated", True)}
     assert report.counters()["presidents"]["journal_built"] == 1
+
+
+# ---- projected officers (#676) -------------------------------------------------------
+
+
+def _proposal(**over) -> dict:
+    """A staged caucus proposal row (``stg_caucus_committee_officers``): names, never ids."""
+    row = {
+        "caucus": "sdc",
+        "chamber": "Senate",
+        "biennium": "2027-28",
+        "seen_on": date(2026, 12, 1),
+        "document": "wp-content/uploads/2026/11/StandingCommitteeMembership2027.pdf",
+        "committee_name": "Ways & Means",
+        "printed_name": "Whitfield",
+        "first_name": None,
+        "surname": "Whitfield",
+        "initials": None,
+        "position": "Chair",
+        "officer_kind": KIND_COMMITTEE_CHAIR,
+        "qualifier": None,
+        "qualifier_slug": None,
+        "membership_type": "principal",
+        "refusal": None,
+        "source": "usa_wa_caucus_sdc",
+        "resource_id": "coc:2027-28:2026-12-01:39866ab3cefc:wp-content/x.pdf",
+    }
+    row.update(over)
+    return row
+
+
+def _projected_inputs(*proposals: dict) -> SpanInputs:
+    """The next biennium listed (sponsors and committees), as #600's member-elects need."""
+    return replace(
+        _inputs(BIENNIUM, CURRENT, "2027-28"),
+        committees=[
+            {
+                "biennium": "2027-28",
+                "agency": "Senate",
+                "committee_id": "500",
+                "name": "Ways & Means",
+            }
+        ],
+        caucus_officers=list(proposals),
+    )
+
+
+def test_a_projected_officer_joins_the_wsl_family_from_the_next_biennium_s_listing() -> None:
+    """Read before the future-biennium guard, as the member-elects are: the proposal names
+    the next biennium's committees and members."""
+    report = OfficerReport()
+    families = build_families(
+        _projected_inputs(_proposal()),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        officer_report=report,
+    )
+    projected = [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR_ELECT]
+    assert [(s.member_id, s.discriminator, s.start_biennium) for s in projected] == [
+        ("1", "500", "2027-28")
+    ]
+    assert report.projected.counters()["built"] == 1
+    assert report.projected.counters()["confirmation"] == {"pending": 1}
+    assert report.counters()["projected"]["built"] == 1
+
+
+def test_no_proposal_builds_no_projected_officer() -> None:
+    families = build_families(_projected_inputs(), current_biennium=CURRENT, as_of=ALL_DUE)
+    assert not [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR_ELECT]

@@ -32,6 +32,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_PRESIDENT,
     KIND_SENATE,
     OFFICER_KINDS,
+    PROJECTED_OFFICER_KINDS,
 )
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
 from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
@@ -290,6 +291,7 @@ def test_the_member_elect_vocabularies_are_accepted() -> None:
         *ELECT_KINDS,
         *OFFICER_KINDS,
         KIND_PRESIDENT,
+        *PROJECTED_OFFICER_KINDS,
     }
     assert {"state_senator_elect", "state_representative_elect"} <= set(
         _accepted_values("roles", "role_type")
