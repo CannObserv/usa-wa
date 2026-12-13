@@ -16,6 +16,7 @@ import logging
 from usa_wa_adapter_legislature.sponsors.roster_hygiene import (
     STALE_MIN_COVERAGE_DEFAULT,
     committee_member_ids_by_biennium,
+    seatless_exclusions,
     stale_exclusions_by_biennium,
     stale_member_ids,
 )
@@ -197,3 +198,86 @@ def test_a_first_listing_in_an_older_biennium_is_still_a_ghost():
     committee_ids = {"2013-14": {"100"}, "2015-16": {"100"}}
     exclusions = stale_exclusions_by_biennium(members, committee_ids, min_coverage=0.5)
     assert exclusions["2013-14"] == {"500"}
+
+
+# --- seatless_exclusions (#717) ------------------------------------------------------------
+
+#: The flip build's shape: 2027-28's committee rosters are 2025-26's carried forward, so the
+#: newcomers sit on none and coverage is under the floor — the stale screen is off.
+FLIP_MEMBERS = {
+    "2025-26": [
+        _member(100),
+        _member(20753, last="Kilduff"),
+        _member(31528, last="Jacobsen"),
+        _member(34047, last="Torres", agency="Senate"),
+        _member(200, last="Corry"),
+    ],
+    "2027-28": [
+        _member(100),
+        _member(20753, last="Kilduff"),
+        _member(31528, last="Jacobsen"),
+        _member(34047, last="Torres", agency="Senate"),
+        _member(200, last="Corry"),
+        _member(35476, last="Pham"),
+        _stub(999),
+    ],
+}
+FLIP_COMMITTEES = {"2025-26": {"100", "31528", "34047", "200"}, "2027-28": {"100", "31528"}}
+
+
+def test_a_listed_member_with_no_house_seat_and_no_committee_is_excluded():
+    """#717: Kilduff left in 2020 and WSL still lists her. At the flip the stale screen is
+    off (coverage 0.753 < 0.9), so her listing re-opened her party span. Off every committee,
+    listed before, House-listed and holding no House seat this term: the seat corroborates
+    what the coverage floor no longer can."""
+    excluded = seatless_exclusions(
+        FLIP_MEMBERS,
+        FLIP_COMMITTEES,
+        biennium="2027-28",
+        house_seated_ids={"100", "31528", "200", "35476"},
+    )
+    assert excluded == {"20753"}
+
+
+def test_a_seated_house_member_off_every_committee_is_kept():
+    """Corry moved districts: off the carried-forward rosters, but the ballot seats him."""
+    excluded = seatless_exclusions(
+        FLIP_MEMBERS, FLIP_COMMITTEES, biennium="2027-28", house_seated_ids={"200"}
+    )
+    assert "200" not in excluded
+
+
+def test_a_senate_listing_is_never_judged_by_the_house_seat():
+    """Torres and the chamber movers are Senate-listed: their row builds its own seat, so a
+    missing House seat says nothing about them."""
+    excluded = seatless_exclusions(
+        FLIP_MEMBERS, FLIP_COMMITTEES, biennium="2027-28", house_seated_ids=set()
+    )
+    assert "34047" not in excluded
+
+
+def test_a_first_listing_and_a_committee_member_are_kept():
+    """A newcomer awaits their committees (#610), and a member a roster names (Jacobsen,
+    carried forward) is no stale candidate: her operator event dates her, not this rule."""
+    excluded = seatless_exclusions(
+        FLIP_MEMBERS, FLIP_COMMITTEES, biennium="2027-28", house_seated_ids=set()
+    )
+    assert excluded == {"20753", "200"}
+    assert {"35476", "31528", "999"}.isdisjoint(excluded)
+
+
+def test_a_biennium_with_no_committee_data_excludes_nothing():
+    """No roster at all is no evidence of absence, as for the stale screen."""
+    committees = {"2025-26": FLIP_COMMITTEES["2025-26"]}
+    assert (
+        seatless_exclusions(FLIP_MEMBERS, committees, biennium="2027-28", house_seated_ids=set())
+        == set()
+    )
+
+
+def test_a_lone_biennium_has_no_earlier_listing_to_judge_by():
+    members = {"2027-28": FLIP_MEMBERS["2027-28"]}
+    assert (
+        seatless_exclusions(members, FLIP_COMMITTEES, biennium="2027-28", house_seated_ids=set())
+        == set()
+    )

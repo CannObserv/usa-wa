@@ -21,6 +21,11 @@ What is imported UNCHANGED, because each guard encodes a production incident:
   ghosts, with its coverage floor and tail rule), the biennium-scoped operator
   exemption (#145) and the curated artifact denylist (#144).
 
+One hygiene step postdates the retired tier: :func:`with_seatless_exclusions`
+(usa-wa#717), which judges the current biennium's stale candidates by the House
+seat where the coverage floor switched the screen off. It joins ``stale``
+between the screen and the #145 exemption.
+
 Only the plumbing is new: staging rows carry the same facts as the wire under
 normalized names, so :func:`sponsor_wire_rows` / :func:`committee_rosters`
 restore the shape the projectors consume, and :func:`build_all_spans` applies
@@ -60,6 +65,7 @@ from clearinghouse_domain_legislative.operator_overlay import (
 from clearinghouse_domain_legislative.seat_clipping import Capacity, clip_seat_families
 from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
+    KIND_HOUSE,
     KIND_PARTY,
     KIND_SENATE,
 )
@@ -92,6 +98,7 @@ from usa_wa_adapter_legislature.sponsors.projector import build_sponsor_observat
 from usa_wa_adapter_legislature.sponsors.roster_hygiene import (
     STALE_MIN_COVERAGE_DEFAULT,
     committee_member_ids_by_biennium,
+    seatless_exclusions,
     stale_exclusions_by_biennium,
 )
 from usa_wa_common.legislative_calendar import WA_TERMS, term_biennium_on
@@ -579,10 +586,10 @@ def build_all_spans(
     # exemption, then the #144 artifact denylist as a hard union — the same
     # order as sponsors/build.py, where each step's rationale lived (git history
     # since #412 PR F).
-    stale = stale_exclusions_by_biennium(
-        roster_map,
-        committee_member_ids_by_biennium(rosters),
-        min_coverage=stale_min_coverage,
+    committee_ids = committee_member_ids_by_biennium(rosters)
+    stale = stale_exclusions_by_biennium(roster_map, committee_ids, min_coverage=stale_min_coverage)
+    stale = with_seatless_exclusions(
+        stale, roster_map, committee_ids, house=house, current_biennium=current_biennium
     )
     latest_event_biennium = latest_event_biennium_by_member(events, terms=WA_TERMS)
     exclusions = {
@@ -613,6 +620,52 @@ def build_all_spans(
     )
     log_departure_misses(events, applied=applied_departures, spans=spans, as_of=as_of)
     return spans
+
+
+def with_seatless_exclusions(
+    stale: dict[str, set[str]],
+    roster_map: dict[str, list[dict[str, Any]]],
+    committee_ids: dict[str, set[str]],
+    *,
+    house: list[TenureSpan],
+    current_biennium: str,
+) -> dict[str, set[str]]:
+    """``stale`` plus the current biennium's seatless House listings (usa-wa#717).
+
+    At the term flip WSL's committee rosters are the outgoing ones carried forward, so the
+    newcomers sit on none and coverage falls under the #105 floor: the stale screen returns
+    nothing, and a long-gone member's listing (Kilduff, 2027-28) re-opened her party span with
+    no seat. ``seatless_exclusions`` judges the same committee-absent candidates by the House
+    seat instead of the floor; the House family is built first, from the ballot, so it is the
+    second signal. The excluded rows join ``stale`` before the #145 exemption, so an
+    operator-touched member keeps their row and the overlay's attestation input (#633 CR 2)
+    sees them as the screen's own.
+
+    **The current biennium only.** In history a seatless House party span is a mid-term
+    appointee the ballot-built family cannot seat (ten since 1991, every one appointed), never
+    a ghost, so no closed term is read. Where the floor clears, the screen already excludes
+    every such row and nothing changes.
+    """
+    term = (WA_TERMS.start(current_biennium), WA_TERMS.end(current_biennium))
+    seated = {
+        s.member_id
+        for s in house
+        if s.kind == KIND_HOUSE
+        and s.valid_from <= term[1]
+        and (s.valid_to is None or s.valid_to >= term[0])
+    }
+    seatless = seatless_exclusions(
+        roster_map, committee_ids, biennium=current_biennium, house_seated_ids=seated
+    )
+    screened = stale.get(current_biennium, set())
+    if not seatless - screened:
+        return stale
+    # only what the floor let through: the screen's own exclusions are logged by the screen
+    logger.info(
+        "stale_exclusion_seatless",
+        extra={"biennium": current_biennium, "member_ids": sorted(seatless - screened)},
+    )
+    return {**stale, current_biennium: screened | seatless}
 
 
 def current_biennium(*, today: date | None = None) -> str:
