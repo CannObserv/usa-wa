@@ -270,7 +270,8 @@ LastName`.
   - Appointments return an empty list.
   - Engrossed versions return **every row twice** (20 of 20 sampled), so dedupe on
     `(Id, Type, Order)`.
-  - `Order` starts at 0 in 2025-26 and at 1 in 1991-92, so treat it as a rank, never an index.
+  - `Order` is 1-based in 1991-92, 1997-98 and 2003-04, and 0-based in 2009-10, 2015-16,
+    2021-22 and 2025-26 (all 172 calls). Treat it as a rank, never an index.
 
 ## Q5: action history
 
