@@ -130,8 +130,10 @@ Per-biennium counts. The `ByYear` lists repeat a bill in both years when it is r
 **The bill lists disagree, and only `GetLegislation` is a superset of both** (2025-26):
 
 - **`ByYear(y1) ∪ ByYear(y2)`** holds exactly the 5,012 versions that have status history.
-- **`IntroducedSince`** adds 340 versions, all `Active=false`, with no status history. Most are
-  substitutes superseded before they moved. It **lacks** 103 Senate resolutions and 12
+- **`IntroducedSince`** adds 340 versions (for example `SHB 1688`, beside `ESHB 1688`). All are
+  `Active=false`, none carries a `Request`, and none has status history. They match the inactive
+  repeats described below. What they represent upstream was not established. It **lacks** 103
+  Senate resolutions and 12
   gubernatorial appointments.
 - **Per-number `GetLegislation`** returned versions that are missing from `ByYear` (for example
   `3SHB 1634`, `SHB 1688`) and others that are missing from `IntroducedSince` (`SR 8686`).
