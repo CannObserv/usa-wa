@@ -59,7 +59,11 @@ Nothing about the span engine is re-implemented. The pure engine
 (`build_tenure_spans`, `apply_operator_events`), the projections, the #105
 roster hygiene, the #145 biennium-scoped exemption and the #144 artifact
 denylist are all **imported unchanged** and applied in the order the retired
-Postgres tier settled — each encodes a production incident. Two structural
+Postgres tier settled — each encodes a production incident. One step postdates
+it: #717's seat check (`with_seatless_exclusions`), which in the current biennium
+only excludes a committee-absent, listed-before House row the House family seats
+nowhere, where the coverage floor has switched the stale screen off (the term
+flip's carried-forward rosters). Two structural
 properties:
 
 - **No DB half.** A stateless transform recomputes everything, so a span the

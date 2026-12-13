@@ -21,6 +21,11 @@ What is imported UNCHANGED, because each guard encodes a production incident:
   ghosts, with its coverage floor and tail rule), the biennium-scoped operator
   exemption (#145) and the curated artifact denylist (#144).
 
+One hygiene step postdates the retired tier: :func:`with_seatless_exclusions`
+(usa-wa#717), which judges the current biennium's stale candidates by the House
+seat where the coverage floor switched the screen off. It joins ``stale``
+between the screen and the #145 exemption.
+
 Only the plumbing is new: staging rows carry the same facts as the wire under
 normalized names, so :func:`sponsor_wire_rows` / :func:`committee_rosters`
 restore the shape the projectors consume, and :func:`build_all_spans` applies
