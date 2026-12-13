@@ -75,7 +75,8 @@ From the same night, the published `stg_sos_results` carries the 2026 election's
 
 The first nightly of the 2027-28 term: `current_biennium()` and `organizations.active` move,
 2025-26 spans close at 2027-01-10, and operator endings dated 01-10 fall due (#617).
-Rehearsed 2026-12-11 (research doc § Rehearsal 3). What it does turns on WSL's 2027-28
+Rehearsed 2026-12-11, finally 2026-12-13 after #676 (research doc § Rehearsal 3): the
+nightly publishes and exits 0, with no email. What it does turns on WSL's 2027-28
 listing that morning and on four operator events. (The plan before 2026-11-24, a rollover
 with nothing published under the #452 acceptances, never applied: WSL published first, and
 both acceptances are gone. Any email on the night is unaccepted.)
@@ -86,8 +87,9 @@ both acceptances are gone. Any email on the night is unaccepted.)
   no one. `assignments_chamber_excess` (error) fails the conformed build: nothing publishes,
   the API serves the 01-10 snapshot (2025-26 still current), and every nightly after fails
   the same way.
-- **The events.** Enter them any day before the 01-11 nightly. Since #617 an ending applies
-  from the nightly after its date, so December nightlies don't change. Commands:
+- **The events (entered 2026-12-11).** Enter them any day before the 01-11 nightly. Since
+  #617 an ending applies from the nightly after its date, so December nightlies don't change.
+  Commands:
   [COMMANDS-SUCCESSION.md](COMMANDS-SUCCESSION.md).
   - Conway 972: `departed`, `retired`, 2027-01-10.
   - Jacobsen 31528: `departed`, `defeated`, 2027-01-10. The 2026 ballot already closes her
@@ -103,10 +105,11 @@ both acceptances are gone. Any email on the night is unaccepted.)
 - **Kilduff (20753, LD28).** No seat, but her party span re-opens active (#717), because the
   stale screen is off while WSL's 2027-28 committee rosters cover under 90% of its sponsors
   (0.753 on 12-11). It lasts until WSL publishes the organized rosters. Known, not mailed.
-- **Expected, and real:** every committee officer role closes (148 active on 12-11, 0 after)
-  until 2027-28 officers are listed (#676); there is no President span until the day-one
+- **Expected, and real:** every committee officer role closes (148 active on 12-13, 0 after),
+  and so do #676's 69 projected (`-elect`) officers, at the eve of day one, until the day-one
+  Journals name the 2027-28 officers; there is no President span until the day-one
   Senate Journal is harvested (#695); active committee memberships drop from 473 to ~355, the
-  carried-forward rosters.
+  carried-forward rosters (353 in the final run).
 - **The WSL harvest** should be ok. `GetCommittees(2027-28)` has answered since 11-24, so a
   fault now is an outage. From 01-11 it stops refreshing 2025-26 (the term flip ends the
   outgoing pass).
@@ -150,8 +153,8 @@ night until it is removed. The log line's `follow_up` names the cleanup.
 ## Manual steps
 
 - [ ] 2026-11-04: the checklist above (the routine's #135 comment will prompt it)
-- [ ] December: rehearse with `replay`; record it (run 1: 2026-12-11; the final run after #676)
-- [ ] Before the 01-11 nightly: enter the four operator events (§ the term flip)
+- [x] December: rehearse with `replay`; record it (run 1: 2026-12-11; final: 2026-12-13, after #676)
+- [x] Before the 01-11 nightly: enter the four operator events (§ the term flip): 2026-12-11
 - [ ] As each source starts answering: record the date in the research doc (WSL: 2026-11-24)
 - [x] Remove both #452 entries: done 2026-11-24, before they applied (§ When WSL publishes)
 - [ ] After 2027-02-28: `sudo systemctl disable --now usa-wa-wsl-availability-probe.timer`

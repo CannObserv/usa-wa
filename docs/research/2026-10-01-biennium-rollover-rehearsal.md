@@ -110,7 +110,7 @@ This is not the December re-run the runbook asks for: the 2026 ballot still does
 Both #452 predictions held. On 2027-01-01, with the certified 2026 export landed, the
 nightly should exit 0 and send no email.
 
-## Rehearsal 3 — 2026-12-11 (#451, `replay`, after certification)
+## Rehearsal 3 — 2026-12-11 and 12-13 (#451, `replay`, after certification)
 
 The December run the runbook asked for, on the certified 2026 ballot and WSL's published
 2027-28 roster (`sponsors:2027-28` fetched 08:01:58Z that morning). It runs `replay`, not
@@ -151,6 +151,50 @@ Torres `vacated` senate 15 01-10 + `seated` senate 8 01-11: Senate 49/49, no dou
 LD, party 148, no committee span without a seat. Kilduff's party span stays: a `departed`
 dated 2021-01-10 does not close the re-opened span (#717).
 
+### Run 1b — 2026-12-11, with the four events, exit 0
+
+The same `replay` after PR #718 (`209e6061`) and the four events were written (2026-12-11,
+archived `raw/usa_wa_operator/runs/20261211T215856-779157.json`). Conformed PASS=112, WARN=1
+(`assignments_seat_occupancy_may`: 21, informational, as in production), publish ok, every
+probe ok. Senate 49/49, House 98/98, party 148, committees 353.
+
+### Final run — 2026-12-13, after #676, exit 0
+
+`replay` on production `main` `8db85b99` (#676 merged and published by the 12-13 08:01Z
+nightly), with the raw store that nightly left. This is the prediction for the 2027-01-11
+nightly, unless WSL or the ballot changes before then.
+
+| Stage | Result |
+|---|---|
+| harvests | skipped (`replay`) |
+| dbt build `registrar_inputs` | PASS=133, WARN=0, ERROR=0 |
+| registrar | skipped (rehearsal) |
+| dbt build `conformed` | PASS=112, **WARN=1** (`assignments_seat_occupancy_may`: 21, informational), ERROR=0 |
+| `build_warnings` | ok, `not_clean=[]`: no email |
+| publish | ok, minted 3 (`assignments`, `citations`, `organizations`), unchanged 20 |
+| `registry_coverage` | unregistered spans 0, roles 0; member-elects won 122, built 120, unlisted 2 |
+| `parity_citations` | clean (orphan 0, uncited 0, unregistered roles 0) |
+| `multi_person_folds`, `chamber_move_departures` | ok, no unaccepted hit |
+
+The flip build, against the 12-13 production `assignments` (11,509 → 11,571 rows: +62 new
+2027-28 spans, 0 removed):
+
+| Active | 12-13 | Flip |
+|---|---|---|
+| House seats | 98 | 98 |
+| Senate seats | 49 | 49 (49 distinct LDs: LD8 Torres, LD15 Dufault, LD29 Mena from 01-11) |
+| party | 147 | 148 (the 147 seat-holders + Kilduff, #717) |
+| committee memberships | 473 | 353 |
+| committee officers | 148 | 0 |
+| President | 1 | 0 |
+
+- **#676's projected officers** (69 spans) all close on 2027-01-10, the eve of day one, as
+  built. Their roles' periods stay open, as the seat-elect roles' do.
+- Conway's, Jacobsen's and Torres's 2025-26 spans close on 2027-01-10, and Strickling holds
+  LD25 Position 2 from 01-11. 15 organizations go inactive.
+- The committee officers stay at 0 until the day-one Journals name the 2027-28 officers, and
+  the President until `sj_27_001` (#695).
+
 ### Findings
 
 1. **The 01-11 nightly aborts on WSL's carried-forward Senate listing** unless operator
@@ -165,6 +209,9 @@ dated 2021-01-10 does not close the re-opened span (#717).
    the safer failure until a second signal exists.
 4. **No clock tool needed** (the owner's checkpoint): the pin's `as_of_date()` is the 01-11
    nightly's, pinned by `test_the_rehearsal_pin_stands_where_the_flip_nightly_does`.
+5. **The firm prediction (final run, 2026-12-13):** the 2027-01-11 nightly publishes and
+   exits 0, with no email. Only a change in WSL's listing or the ballot after 12-13 can move
+   it; re-run `replay` if one lands before then.
 
 ## Source availability for 2027-28
 
