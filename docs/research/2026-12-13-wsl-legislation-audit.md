@@ -210,6 +210,15 @@ rows over 12-10 → 12-13 (the interim). In session it carries a few thousand ro
 re-read of the biennium's status (82 s, 13.6 MB) fits the budget too, but it is the heaviest
 single call measured, so keep it to a weekly or a gap reconcile.
 
+**Two caveats on the bulk shape's sponsor calls.**
+
+- **The peak of 292 counts only versions with status history.** It is each version's first
+  action date. The 340 versions without history (Q1) also appear on some night. All 340 at once
+  would add about 2.8 min, which still fits.
+- **"First seen" never re-asks.** A cosponsor added to a version after its first night would
+  be missed. A weekly re-ask of the versions the week's status window names would catch it, at
+  one call per active version. A checkpoint item.
+
 **Backfill, the 17 closed bienniums (1991-92 → 2023-24).** Computed from the counts and the
 measured times; no backfill was run.
 
@@ -363,7 +372,8 @@ is built before the OK.
 3. **The harvest window:**
    - **Nightly:** the bulk shape in Q3 (about 5 bulk calls, plus `GetSponsors` per version first
      seen, plus `GetLegislation` for the list-only numbers). A weekly full status re-read
-     reconciles the trailing window.
+     reconciles the trailing window. Whether a weekly sponsor re-ask is needed for late
+     cosponsors is a checkpoint item (Q3).
    - **Backfill:** a resumable job like #649's, guarded off the nightly. Run it **after 2027-04-25**
      (about 24 h of wire time cannot finish before 01-11 with the build unmerged). Order: the
      lists, the status ranges, the records, then the sponsors.
