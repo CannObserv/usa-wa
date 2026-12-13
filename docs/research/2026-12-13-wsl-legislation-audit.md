@@ -136,9 +136,19 @@ Per-biennium counts. The `ByYear` lists repeat a bill in both years when it is r
 - **Per-number `GetLegislation`** returned versions that are missing from `ByYear` (for example
   `3SHB 1634`, `SHB 1688`) and others that are missing from `IntroducedSince` (`SR 8686`).
 
-**Duplicate rows are upstream, and exact.** `SB 5007` (2001-02) appears twice in both years'
-lists and twice in `GetLegislation`. The 2023-01-01 `IntroducedSince` call repeats 11 `(biennium, BillId)` pairs.
-One status row of `HB 1217` repeats. Dedupe on the whole row, and never fail on a repeat.
+**Repeated `(biennium, BillId)` rows are upstream, and they are not always identical.**
+
+- `SB 5007` (2001-02) appears twice, byte-identical, in both years' lists and in
+  `GetLegislation`.
+- The 2023-01-01 `IntroducedSince` call repeats 11 pairs, and **10 of the 11 differ**. One copy
+  is the live version. The others are `Active=false` with no `Request`. For example, `ESHB 1688`
+  comes once with `Active=true` and `H-1455.1`, and once inactive with no request.
+- `GetLegislation` returns the same conflicting copies: `SB 5167` three times, `HB 1217` four
+  times.
+- One status row of `HB 1217` repeats exactly.
+
+So dedupe on the key, not the whole row: one row per `(biennium, BillId)`. Prefer `Active=true`,
+then a row that carries a `Request`. Count the conflicts, and never fail on a repeat.
 
 ## Q2: bill identity
 
@@ -150,7 +160,9 @@ request beyond Q1's):
    `2SHB`, `E2SHB`, and so on). Across 1991-92 → 2025-26 the versions number 1.24 (1999-00) to 1.38 (2023-24) per bill.
    `SubstituteVersion` and `EngrossedVersion` encode the version in data, so nothing needs to
    parse the prefix.
-2. **`(Biennium, BillId)` is unique** once exact duplicate rows are dropped. **`Biennium` never
+2. **`(Biennium, BillId)` is the version key**, once repeats are collapsed by the rule above.
+   The `ByYear` lists repeat only `SB 5007`, identically; `GetLegislation` and `IntroducedSince`
+   repeat with conflicting `Active` and `Request` values. **`Biennium` never
    differs** from the biennium asked for: 0 rows in all 36 lists.
 3. **`(Biennium, BillNumber)` is unique across agencies and types, except initiatives.**
    - Every `B`, `CR`, `JM`, `JR`, `R` and `GA` number belongs to exactly one type and one agency.
@@ -341,7 +353,7 @@ is built before the OK.
      resolves is counted and refused, never dropped silently. Carries `rank` from `Order`.
    - `bill_actions`: **there is no upstream id.** Proposed key: `(biennium, bill_id, action_date,
      ordinal)`, where `ordinal` is the row's position within its `(bill_id, action_date)` as
-     served, and exact duplicate rows are dropped first. The alternative, a content hash of the
+     served, after exact duplicate rows are dropped (one in 38,847 in 2025-26). The alternative, a content hash of the
      line, breaks when WSL edits a history line's text. **A checkpoint item.**
    - `bill_companions`: `(biennium, bill_id, companion_bill_id)`, a link and never a merge. Or a
      list column on `bill_versions`.
@@ -360,7 +372,7 @@ is built before the OK.
      `/home/exedev/usa-wa-research/641/` can seed the raw store's current-biennium bulk wires
      without a request, if the build wants them.
 4. **The parser hazards:**
-   - exact duplicate rows in every operation;
+   - repeated `(biennium, BillId)` rows, some with conflicting `Active` and `Request` (Q1);
    - doubled sponsor rows on engrossed versions;
    - the `GetSponsors` fault on `IL26-…` ids;
    - actions dated outside the window asked;
