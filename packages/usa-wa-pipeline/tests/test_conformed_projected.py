@@ -214,6 +214,51 @@ class TestSupersession:
         assert one(spans, "31534").valid_to == date(2026, 12, 14)
         assert ("April Berg", projected.REFUSAL_REPROJECTED) in refusals(report)
 
+    def test_revisions_first_seen_on_one_day_are_one_printing(self):
+        """CR 1: nothing orders two revisions of a day (the id's hash would), so a role either
+        prints stands that day; neither drops what the other prints."""
+        report = ProjectedReport()
+        rows = [
+            row("Finance", "April Berg", sha="ffffffffffff"),
+            row("Finance", "Lisa Callan", "Vice Chair", sha="000000000000"),
+        ]
+        spans = build(rows, report)
+        assert {s.member_id: s.valid_to for s in spans} == {"31534": EVE, "29092": EVE}
+        assert report.counters()["superseded"] == 0
+
+    def test_a_day_that_drops_a_role_counts_from_its_first_revision(self):
+        rows = [
+            row("Finance", "April Berg"),
+            row("Finance", "Lisa Callan", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+            row("Finance", "Lisa Callan", seen=date(2026, 12, 20), sha="cccccccccccc"),
+        ]
+        dropped = one(build(rows), "31534")
+        assert (dropped.valid_to, dropped.valid_to_earliest) == (
+            date(2026, 12, 19),
+            date(2026, 12, 7),
+        )
+
+    def test_a_printing_it_could_not_read_drops_nothing_on_that_committee(self):
+        """CR 2: a row staged with a refusal is a printing unread, not a role left out."""
+        report = ProjectedReport()
+        rows = [
+            row("Finance", "April Berg"),
+            row(
+                "Finance", "Lisa Callan", "Vice Chair", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"
+            ),
+            row(
+                "Finance",
+                "April Berg",
+                "Chiar",
+                seen=date(2026, 12, 20),
+                sha="bbbbbbbbbbbb",
+                officer_kind=None,
+                refusal="title_unrecognized",
+            ),
+        ]
+        assert one(build(rows, report), "31534").valid_to == EVE
+        assert report.counters()["superseded"] == 0
+
     def test_a_revision_seen_on_or_after_day_one_projects_nothing(self):
         report = ProjectedReport()
         spans = build([row("Finance", "April Berg", seen=date(2027, 1, 11))], report)

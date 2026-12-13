@@ -293,32 +293,49 @@ class _Stretch:
     dropped_by: dict[str, Any] | None = None
 
 
-def _stretches(rows: list[dict[str, Any]], report: ProjectedReport) -> dict[RoleKey, _Stretch]:
-    """Each printed role's stretch, committee by committee, revisions in first-seen order. A
-    role printed again after a revision dropped it is refused."""
-    printing: dict[CommitteeKey, dict[str, dict[str, Any]]] = defaultdict(dict)
-    by_role: dict[RoleKey, dict[str, dict[str, Any]]] = defaultdict(dict)
+#: A committee printing on one day: (committee key, first-seen day).
+_Day = tuple[CommitteeKey, date]
+
+
+def _stretches(
+    rows: list[dict[str, Any]], report: ProjectedReport, unread: set[_Day]
+) -> dict[RoleKey, _Stretch]:
+    """Each printed role's stretch, committee by committee, **day by day** (CR 1): nothing
+    orders two revisions first seen on one day, so a role any of them prints stands that day,
+    and a day drops a role only when it prints the committee and none of its revisions names
+    the role. A day holding a row staging refused (``unread``) drops nothing on that
+    committee (CR 2): an unread printing is no omission. A day stands for its first revision
+    by id. A role printed again after a day dropped it is refused."""
+    days: dict[CommitteeKey, dict[date, dict[str, Any]]] = defaultdict(dict)
+    by_role: dict[RoleKey, dict[date, list[dict[str, Any]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
     for row in rows:
         revision = {"resource_id": str(row["resource_id"]), "seen_on": _day(row["seen_on"])}
-        printing[_committee_key(row)].setdefault(revision["resource_id"], revision)
-        if not _text(row.get("refusal")):
-            by_role[_role_key(row)][revision["resource_id"]] = row
+        held = days[_committee_key(row)]
+        first = held.get(revision["seen_on"])
+        if first is None or revision["resource_id"] < first["resource_id"]:
+            held[revision["seen_on"]] = revision
+        by_role[_role_key(row)][revision["seen_on"]].append(row)
     out: dict[RoleKey, _Stretch] = {}
     for key, printed in by_role.items():
-        order = sorted(printing[key[:4]].values(), key=lambda r: (r["seen_on"], r["resource_id"]))
+        committee = key[:4]
         stretch: _Stretch | None = None
         before: dict[str, Any] | None = None
-        for revision in order:
-            row = printed.get(revision["resource_id"])
-            if row is not None and stretch is not None and stretch.dropped_by is not None:
-                report.refuse(row, REFUSAL_REPROJECTED)
-            elif row is not None:
+        for day in sorted(days[committee]):
+            day_rows = sorted(printed.get(day, ()), key=lambda r: str(r["resource_id"]))
+            if day_rows and stretch is not None and stretch.dropped_by is not None:
+                for row in day_rows:
+                    report.refuse(row, REFUSAL_REPROJECTED)
+            elif day_rows:
                 stretch = stretch or _Stretch(rows=[], added_after=before)
-                stretch.rows.append(row)
+                stretch.rows.extend(day_rows)
+            elif (committee, day) in unread:
+                continue
             elif stretch is None:
-                before = revision
+                before = days[committee][day]
             elif stretch.dropped_by is None:
-                stretch.dropped_by = revision
+                stretch.dropped_by = days[committee][day]
         if stretch is not None:
             out[key] = stretch
     return out
@@ -361,10 +378,14 @@ def _span(stretch: _Stretch, committee: str, member: str) -> TenureSpan:
     )
 
 
-def _projectable(rows: Iterable[dict[str, Any]], report: ProjectedReport) -> list[dict[str, Any]]:
-    """The rows a projection can be built from: staged refusals and revisions first seen on
-    or after day one are refused and named."""
+def _projectable(
+    rows: Iterable[dict[str, Any]], report: ProjectedReport
+) -> tuple[list[dict[str, Any]], set[_Day]]:
+    """The rows a projection can be built from, and the committee days a staged refusal
+    leaves unread: staged refusals and revisions first seen on or after day one are refused
+    and named."""
     kept = []
+    unread: set[_Day] = set()
     for row in rows:
         caucus, biennium = str(row["caucus"]), str(row["biennium"])
         report.staged[caucus] += 1
@@ -372,12 +393,13 @@ def _projectable(rows: Iterable[dict[str, Any]], report: ProjectedReport) -> lis
         report.revisions[caucus].add(str(row["resource_id"]))
         if _text(row.get("refusal")):
             report.refuse(row, str(row["refusal"]))
+            unread.add((_committee_key(row), _day(row["seen_on"])))
             continue
         if _day(row["seen_on"]) >= WA_TERMS.start(biennium):
             report.refuse(row, REFUSAL_AFTER_DAY_ONE)
             continue
         kept.append(row)
-    return kept
+    return kept, unread
 
 
 def _join(
@@ -409,7 +431,8 @@ def _built(
     members, table = _members(sponsors), printed_names.member_index(sponsors)
     committee_index = printed_names.committee_index(committees)
     built: list[tuple[TenureSpan, _Stretch]] = []
-    for stretch in _stretches(_projectable(rows, report), report).values():
+    kept, unread = _projectable(rows, report)
+    for stretch in _stretches(kept, report, unread).values():
         latest = stretch.rows[-1]
         committee, member, refusal, form = _join(latest, committee_index, members, table)
         if committee is None or member is None:
