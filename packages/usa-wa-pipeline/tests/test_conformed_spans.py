@@ -2144,3 +2144,23 @@ def test_history_s_seatless_appointee_keeps_its_party_span() -> None:
         stale_min_coverage=0.99,
     )
     assert _party(spans, "21043") == [(date(2013, 1, 14), date(2017, 1, 8))]
+
+
+def test_an_operator_touched_seatless_member_keeps_the_row_their_event_dates(monkeypatch) -> None:
+    """CR 1: the seat's exclusions join ``stale`` BEFORE the #145 exemption. A seatless ghost
+    with an event in the current biennium keeps the row, so the overlay has a span to date:
+    Kilduff's `departed` 2027-02-01 closes her party there instead of at 2021."""
+    monkeypatch.setenv("USA_WA_BIENNIUM", "2027-28")
+    current, as_of = current_biennium(today=date(2027, 3, 1)), as_of_date(today=date(2027, 3, 1))
+    inputs = replace(
+        _flip_inputs(),
+        events=[SuccessionEvent(KILDUFF, "departed", date(2027, 2, 1))],
+    )
+    spans = build_all_spans(
+        without_future_bienniums(inputs, current_biennium=current),
+        current_biennium=current,
+        as_of=as_of,
+        extra_observations=NO_DEEPENING,
+        house_spans=_flip_house(current),
+    )
+    assert _party(spans, KILDUFF)[-1][1] == date(2027, 2, 1)
