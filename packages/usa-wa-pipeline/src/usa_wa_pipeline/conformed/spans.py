@@ -652,9 +652,15 @@ def with_seatless_exclusions(
     seatless = seatless_exclusions(
         roster_map, committee_ids, biennium=current_biennium, house_seated_ids=seated
     )
-    if not seatless:
+    screened = stale.get(current_biennium, set())
+    if not seatless - screened:
         return stale
-    return {**stale, current_biennium: stale.get(current_biennium, set()) | seatless}
+    # only what the floor let through: the screen's own exclusions are logged by the screen
+    logger.info(
+        "stale_exclusion_seatless",
+        extra={"biennium": current_biennium, "member_ids": sorted(seatless - screened)},
+    )
+    return {**stale, current_biennium: screened | seatless}
 
 
 def current_biennium(*, today: date | None = None) -> str:

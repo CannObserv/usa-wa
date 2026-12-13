@@ -225,22 +225,18 @@ FLIP_MEMBERS = {
 FLIP_COMMITTEES = {"2025-26": {"100", "31528", "34047", "200"}, "2027-28": {"100", "31528"}}
 
 
-def test_a_listed_member_with_no_house_seat_and_no_committee_is_excluded(caplog):
+def test_a_listed_member_with_no_house_seat_and_no_committee_is_excluded():
     """#717: Kilduff left in 2020 and WSL still lists her. At the flip the stale screen is
     off (coverage 0.753 < 0.9), so her listing re-opened her party span. Off every committee,
     listed before, House-listed and holding no House seat this term: the seat corroborates
     what the coverage floor no longer can."""
-    with caplog.at_level(logging.INFO):
-        excluded = seatless_exclusions(
-            FLIP_MEMBERS,
-            FLIP_COMMITTEES,
-            biennium="2027-28",
-            house_seated_ids={"100", "31528", "200", "35476"},
-        )
+    excluded = seatless_exclusions(
+        FLIP_MEMBERS,
+        FLIP_COMMITTEES,
+        biennium="2027-28",
+        house_seated_ids={"100", "31528", "200", "35476"},
+    )
     assert excluded == {"20753"}
-    [record] = [r for r in caplog.records if r.getMessage() == "stale_exclusion_seatless"]
-    assert (record.biennium, record.member_ids) == ("2027-28", ["20753"])
-    assert record.levelname == "INFO"
 
 
 def test_a_seated_house_member_off_every_committee_is_kept():

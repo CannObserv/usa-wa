@@ -217,7 +217,8 @@ def seatless_exclusions(
     never judged, because it builds its own seat; a first listing awaits its committees
     (#610); a biennium with no committee data excludes nothing, as for the stale screen.
 
-    Pure. The caller scopes it to the current biennium and applies the #145 exemption, since
+    Pure and quiet: the caller logs only what the stale screen did not already exclude. It
+    scopes this to the current biennium and applies the #145 exemption, since
     a seatless House party span in history is an appointee, not a ghost (#717's ten)."""
     committee_active = committee_ids_by_biennium.get(biennium, set())
     if not committee_active:
@@ -230,7 +231,7 @@ def seatless_exclusions(
         if is_person(m)
     }
     named = _named_members(members_by_biennium.get(biennium, []))
-    excluded = {
+    return {
         member_id
         for member_id, row in named.items()
         if row.get("Agency") == "House"
@@ -238,9 +239,3 @@ def seatless_exclusions(
         and member_id in listed_before
         and member_id not in house_seated_ids
     }
-    if excluded:
-        logger.info(
-            "stale_exclusion_seatless",
-            extra={"biennium": biennium, "member_ids": sorted(excluded)},
-        )
-    return excluded

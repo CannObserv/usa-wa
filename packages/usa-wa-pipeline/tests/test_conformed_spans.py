@@ -2102,15 +2102,20 @@ def test_the_flip_build_publishes_no_active_party_span_without_a_seat(monkeypatc
     with caplog.at_level("INFO"):
         spans = _pinned_build(monkeypatch, pin="2027-28", today=date(2026, 12, 13))
     assert any(r.getMessage() == "stale_exclusion_skipped_low_coverage" for r in caplog.records)
+    [record] = [r for r in caplog.records if r.getMessage() == "stale_exclusion_seatless"]
+    assert (record.biennium, record.member_ids, record.levelname) == ("2027-28", [KILDUFF], "INFO")
     assert _seatless_active_party(spans) == set()
     assert _party(spans, KILDUFF) == [(date(2019, 1, 14), date(2021, 1, 10))]
     assert sum(1 for s in spans if s.kind == KIND_PARTY and s.is_active) == 19 + 5 + 1
 
 
-def test_the_eve_of_the_flip_builds_what_it_did(monkeypatch) -> None:
+def test_the_eve_of_the_flip_builds_what_it_did(monkeypatch, caplog) -> None:
     """The 01-10 nightly (2025-26, coverage clears the floor): the stale screen already drops
-    Kilduff, so the seat signal adds nothing and every span is the one it was."""
-    spans = _pinned_build(monkeypatch, pin=None, today=EVE)
+    Kilduff, so the seat signal adds nothing, logs nothing (CR 3: the line names only what
+    the seat excluded and the floor let through), and every span is the one it was."""
+    with caplog.at_level("INFO"):
+        spans = _pinned_build(monkeypatch, pin=None, today=EVE)
+    assert not any(r.getMessage() == "stale_exclusion_seatless" for r in caplog.records)
     monkeypatch.setattr(spans_module, "seatless_exclusions", lambda *a, **k: set())
     assert _pinned_build(monkeypatch, pin=None, today=EVE) == spans
     assert _party(spans, KILDUFF) == [(date(2019, 1, 14), date(2021, 1, 10))]
