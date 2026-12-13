@@ -148,9 +148,10 @@ Per-biennium counts. The `ByYear` lists repeat a bill in both years when it is r
   comes once with `Active=true` and `H-1455.1`, and once inactive with no request.
 - `GetLegislation` returns the same conflicting copies: `SB 5167` three times, `HB 1217` four
   times.
-- One status row of `HB 1217` repeats exactly.
+- Status rows repeat too: 40 of the 38,847 in 2025-26 are byte-identical to another, one of
+  them `HB 1217`'s (see `bill_actions` under [Recommendation for #28](#recommendation-for-28)).
 
-So dedupe on the key, not the whole row: one row per `(biennium, BillId)`. Prefer `Active=true`,
+So dedupe versions on the key, not the whole row: one row per `(biennium, BillId)`. Prefer `Active=true`,
 then a row that carries a `Request`. Count the conflicts, and never fail on a repeat.
 
 ## Q2: bill identity
@@ -366,8 +367,12 @@ is built before the OK.
      resolves is counted and refused, never dropped silently. Carries `rank` from `Order`.
    - `bill_actions`: **there is no upstream id.** Proposed key: `(biennium, bill_id, action_date,
      ordinal)`, where `ordinal` is the row's position within its `(bill_id, action_date)` as
-     served, after exact duplicate rows are dropped (one in 38,847 in 2025-26). The alternative, a content hash of the
-     line, breaks when WSL edits a history line's text. **A checkpoint item.**
+     served. The ordinal carries real weight: in 2025-26, 21,037 of 38,847 rows (7,533 groups)
+     share a `(bill_id, action_date)` with another row. 40 rows are byte-identical repeats of
+     another. The wire cannot tell a double-served row from an action really taken twice in a
+     day, so keep them and let the ordinal separate them, rather than drop them. The alternative,
+     a content hash of the line, breaks when WSL edits a history line's text. **A checkpoint
+     item.**
    - `bill_companions`: `(biennium, bill_id, companion_bill_id)`, a link and never a merge. Or a
      list column on `bill_versions`.
    - Roll calls are parked (Q6).
