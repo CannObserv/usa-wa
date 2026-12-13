@@ -228,10 +228,11 @@ Speaker's Rules chair is projected.
 |---|---|
 | start | `dated`, a window: general election day (or the day after the last revision printing the committee without the officer) to the first revision naming it; a printing before the election opens on its own day |
 | end, still standing | the eve of day one (`dated`): the stage closes at adoption |
-| end, dropped | a later revision of the same caucus prints the committee without it: a window from the last revision naming it to the eve of that revision (`dated`) |
+| end, dropped | a later day's revisions of the same caucus print the committee without it: a window from the last day naming it to the eve of that day (`dated`) |
 
-Never `is_active`, never open. A revision ends only roles on committees it prints, so a partial
-revision ends nothing it omits; a role printed again after a drop is refused `reprojected`; a
+Never `is_active`, never open. Revisions first seen on one day are one printing (nothing orders
+them), and a day holding a row staging refused drops nothing on that committee. A revision ends
+only roles on committees it prints, so a partial revision ends nothing it omits; a role printed again after a drop is refused `reprojected`; a
 revision first seen on or after day one is refused `after_day_one`. Every revision printing a
 span is cited. `registry_coverage` reports all of it under `committee_officers.projected`, per
 caucus, with the caucuses no revision is held for (`without_revision`) — counted, never gated.

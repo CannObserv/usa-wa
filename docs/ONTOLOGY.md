@@ -145,8 +145,7 @@ a cross-layer test in `usa-wa-facts-seats/tests/test_span_kinds_guard.py`.
 | `KIND_HOUSE` | `chamber-house` | `ld-{n}-position-{p}` | the House family (`conformed.house`, WSL × SOS) |
 | `KIND_COMMITTEE` | `committee` | the committee's stable WSL `Id` | the WSL committee-membership family |
 | `KIND_SENATE_ELECT` / `KIND_HOUSE_ELECT` | `chamber-senate-elect` / `chamber-house-elect` | the seat's own | the member-elects (`conformed.elect`, #600), in the WSL family |
-| `OFFICER_KINDS` | `committee-chair` / `committee-vice-chair` / `committee-ranking-member` / `committee-assistant-ranking-member` | the committee's WSL `Id`, then `-<qualifier slug>` for a qualified title (`4024-operating`) | the committee officers (`conformed.officers`, #650), in the WSL family; the President's ex-officio Rules chair (`conformed.presidents`, #479), in the holder's family |
-| `PROJECTED_OFFICER_KINDS` | `committee-chair-elect` / `committee-vice-chair-elect` / `committee-ranking-member-elect` / `committee-assistant-ranking-member-elect` | as `OFFICER_KINDS` | the caucuses' projected officers (`conformed.projected`, #676), in the WSL family |
+| `OFFICER_KINDS` | `committee-chair` / `committee-vice-chair` / `committee-ranking-member` / `committee-assistant-ranking-member` | the committee's WSL `Id`, then `-<qualifier slug>` for a qualified title (`4024-operating`) | the committee officers (`conformed.officers`, #650), in the WSL family (#676: `-elect`); the President's ex-officio Rules chair (`conformed.presidents`, #479), in the holder's family |
 | `KIND_PRESIDENT` | `president` | the chamber org's source id (`usa_wa_senate`) | the Presidents of the Senate (`conformed.presidents`, #479), in the holder's family |
 
 **Member-elects (#600)** are elected and not yet seated: from the seating general's election day
@@ -171,13 +170,6 @@ sightings, never a second, and the only evidence of an officer who signs nothing
 telephone directory edition lists the holders in its biennium, never a day (#678): it confirms a
 sighted or adopted span and moves nothing, or, where it is the only witness, builds the term's
 span, clamped to the membership (before 1999-00, the holder's service).
-
-**Projected committee officers (#676)** are what a caucus proposes before day one: roles of
-their own (`committee-chair-elect-role:<id>`), never the officer role they project, never
-`is_active`. Dated windows on both edges: opened between general election day and the first
-revision naming the officer, closed on the eve of day one, or inside the window before a later
-revision of the same caucus that drops it. The chamber's adoption is the officer span above;
-nothing links the two but the committee and the member.
 
 **The President of the Senate (#479)**: one span per session of the members PDF's officers
 table (1889 on), on `president-role:usa_wa_senate`, never merged: one row, one citation. In no
