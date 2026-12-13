@@ -243,7 +243,7 @@ LastName`.
 
 | Sample | Calls | Rows | Person (`person_crosswalk`) | Committee (`org_crosswalk`) | Unmatched |
 |---|---|---|---|---|---|
-| 2025-26 | 112 (2 faulted) | 542 | 491 | 51 | **0** |
+| 2025-26 | 112 calls, 110 answered | 542 | 491 | 51 | **0** |
 | 1991-92, 1997-98, 2003-04, 2009-10, 2015-16, 2021-22 | 60 | 297 | 288 | 9 | **0** |
 
 - **The id spaces are disjoint.** No value is both a member id in `person_crosswalk` and a
