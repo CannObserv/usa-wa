@@ -1,0 +1,111 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislativeStatusChangesByBillNumber
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2003-04</biennium><billNumber>1001</billNumber><beginDate>2003-01-01T00:00:00</beginDate><endDate>2004-12-31T00:00:00</endDate></GetLegislativeStatusChangesByBillNumber></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '409'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislativeStatusChangesByBillNumber"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislativeStatusChangesByBillNumberResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislativeStatusChangesByBillNumberResult><LegislativeStatus><BillId>HB
+        1001</BillId><HistoryLine>First reading, referred to Judiciary.</HistoryLine><ActionDate>2003-01-13T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1001</BillId><HistoryLine>JUDI
+        - Executive action taken by committee.</HistoryLine><ActionDate>2003-01-17T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1001</BillId><HistoryLine>JUDI
+        - Majority; 1st substitute bill be substituted, do pass.</HistoryLine><ActionDate>2003-01-20T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1001</BillId><HistoryLine>Passed
+        to Rules Committee for second reading.</HistoryLine><ActionDate>2003-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1001</BillId><HistoryLine>Rules
+        suspended.</HistoryLine><ActionDate>2003-02-04T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1001</BillId><HistoryLine>Rules
+        Committee relieved of further consideration.  Placed on second reading.</HistoryLine><ActionDate>2003-02-04T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1001</BillId><HistoryLine>1st
+        substitute bill substituted.</HistoryLine><ActionDate>2003-02-05T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB 1001</BillId><HistoryLine>JUDI
+        - Majority; 1st substitute bill be substituted, do pass.</HistoryLine><ActionDate>2003-01-20T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Passed to Rules Committee for second reading.</HistoryLine><ActionDate>2003-01-21T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Rules suspended.</HistoryLine><ActionDate>2003-02-04T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Rules Committee relieved of further consideration.  Placed
+        on second reading.</HistoryLine><ActionDate>2003-02-04T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>1st substitute bill substituted.</HistoryLine><ActionDate>2003-02-05T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Floor amendment(s) adopted.</HistoryLine><ActionDate>2003-02-05T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Rules suspended.  Placed on Third Reading.</HistoryLine><ActionDate>2003-02-05T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Third reading, passed;  yeas, 96; nays, 0; absent,
+        0; excused, 2.</HistoryLine><ActionDate>2003-02-05T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>First reading, referred to Judiciary.</HistoryLine><ActionDate>2003-02-06T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>JUD - Majority; do pass with amendment(s).</HistoryLine><ActionDate>2003-04-16T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Rules suspended.</HistoryLine><ActionDate>2003-04-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Placed on second reading.</HistoryLine><ActionDate>2003-04-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Committee amendment adopted with no other amendments.</HistoryLine><ActionDate>2003-04-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Rules suspended.  Placed on Third Reading.</HistoryLine><ActionDate>2003-04-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Third reading, passed;  yeas, 48; nays, 0; absent,
+        1; excused, 0.</HistoryLine><ActionDate>2003-04-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>House concurred in Senate amendments.</HistoryLine><ActionDate>2003-04-22T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Passed final passage;  yeas, 97; nays, 0; absent,
+        0; excused, 1.</HistoryLine><ActionDate>2003-04-22T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Speaker signed.</HistoryLine><ActionDate>2003-04-25T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>President signed.</HistoryLine><ActionDate>2003-04-26T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Delivered to Governor.</HistoryLine><ActionDate>2003-04-27T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Governor signed.</HistoryLine><ActionDate>2003-05-12T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Chapter 213, 2003 Laws.</HistoryLine><ActionDate>2003-05-12T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus><LegislativeStatus><BillId>ESHB
+        1001</BillId><HistoryLine>Effective date 5/12/2003.</HistoryLine><ActionDate>2003-05-12T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        213 L 03     </Status></LegislativeStatus></GetLegislativeStatusChangesByBillNumberResult></GetLegislativeStatusChangesByBillNumberResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '10897'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:21 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="3313dca73d947a70342491d84d7929e3", dtSInfo;desc="0", dtRpid;desc="854374224"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

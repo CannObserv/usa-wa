@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>1997-98</biennium><billId>HB
+      1142</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>630</Id><Name>Dunshee</Name><LongName>Representative
+        Dunshee</LongName><Agency>House</Agency><Acronym>DUNS</Acronym><Type>Primary</Type><Order>1</Order><Phone>(360)
+        786-7804</Phone><Email>DUNSHEE_HA@leg.wa.gov</Email><FirstName>Hans</FirstName><LastName>Dunshee</LastName></Sponsor><Sponsor><Id>2296</Id><Name>Blalock</Name><LongName>Representative
+        Blalock</LongName><Agency>House</Agency><Acronym>BLAL</Acronym><Type>Secondary</Type><Order>3</Order><Phone
+        /><Email>BLALOCK_RO@leg.wa.gov</Email><FirstName>John</FirstName><LastName>Blalock</LastName></Sponsor><Sponsor><Id>2149</Id><Name>O'Brien</Name><LongName>Representative
+        O'Brien</LongName><Agency>House</Agency><Acronym>OBRI</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7928</Phone><Email>OBRIEN_AL@leg.wa.gov</Email><FirstName>Al</FirstName><LastName>O'Brien</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1238'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:54 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="981e2206a4610ded070e527d8b664369", dtSInfo;desc="0", dtRpid;desc="-1451442773"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

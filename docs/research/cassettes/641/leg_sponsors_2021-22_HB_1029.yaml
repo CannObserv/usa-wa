@@ -1,0 +1,66 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2021-22</biennium><billId>HB
+      1029</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>27181</Id><Name>Walsh</Name><LongName>Representative
+        Walsh</LongName><Agency>House</Agency><Acronym>WALJ</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        485-0547</Phone><Email>jim.walsh@leg.wa.gov</Email><FirstName>Jim</FirstName><LastName>Walsh</LastName></Sponsor><Sponsor><Id>14207</Id><Name>Klippert</Name><LongName>Representative
+        Klippert</LongName><Agency>House</Agency><Acronym>KLIP</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7882</Phone><Email>brad.klippert@leg.wa.gov</Email><FirstName>Brad</FirstName><LastName>Klippert</LastName></Sponsor><Sponsor><Id>29094</Id><Name>Boehnke</Name><LongName>Representative
+        Boehnke</LongName><Agency>House</Agency><Acronym>BOEH</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(509)
+        315-2315</Phone><Email>BOEHNKE_MA@leg.wa.gov</Email><FirstName>Matt</FirstName><LastName>Boehnke</LastName></Sponsor><Sponsor><Id>27988</Id><Name>Eslick</Name><LongName>Representative
+        Eslick</LongName><Agency>House</Agency><Acronym>ESLI</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7816</Phone><Email>ESLICK_CA@leg.wa.gov</Email><FirstName>Carolyn</FirstName><LastName>Eslick</LastName></Sponsor><Sponsor><Id>18516</Id><Name>Young</Name><LongName>Representative
+        Young</LongName><Agency>House</Agency><Acronym>YOUN</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7964</Phone><Email>Jesse.Young@leg.wa.gov</Email><FirstName>Jesse</FirstName><LastName>Young</LastName></Sponsor><Sponsor><Id>29093</Id><Name>Graham</Name><LongName>Representative
+        Graham</LongName><Agency>House</Agency><Acronym>GRAH</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(509)
+        960-5393</Phone><Email>GRAHAM_JE@leg.wa.gov</Email><FirstName>Jenny</FirstName><LastName>Graham</LastName></Sponsor><Sponsor><Id>26173</Id><Name>Kraft</Name><LongName>Representative
+        Kraft</LongName><Agency>House</Agency><Acronym>KRAF</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7994</Phone><Email>vicki.kraft@leg.wa.gov</Email><FirstName>Vicki</FirstName><LastName>Kraft</LastName></Sponsor><Sponsor><Id>24075</Id><Name>Barkis</Name><LongName>Representative
+        Barkis</LongName><Agency>House</Agency><Acronym>BARK</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        584-9846</Phone><Email>andrew.barkis@leg.wa.gov</Email><FirstName>Andrew</FirstName><LastName>Barkis</LastName></Sponsor><Sponsor><Id>29105</Id><Name>Sutherland</Name><LongName>Representative
+        Sutherland</LongName><Agency>House</Agency><Acronym>SUTH</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7967</Phone><Email>SUTHERLA_RO@leg.wa.gov</Email><FirstName>Robert</FirstName><LastName>Sutherland</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3059'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:13 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="946813beb2654e729cbc3d955ca90cb5", dtSInfo;desc="0", dtRpid;desc="-1104390514"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

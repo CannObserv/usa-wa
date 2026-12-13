@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2009-10</biennium><billId>SB
+      6491</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>12067</Id><Name>Oemig</Name><LongName>Senator
+        Oemig</LongName><Agency>Senate</Agency><Acronym>OEMI</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7672</Phone><Email>Eric.Oemig@leg.wa.gov</Email><FirstName>Eric</FirstName><LastName>Oemig</LastName></Sponsor><Sponsor><Id>564</Id><Name>McAuliffe</Name><LongName>Senator
+        McAuliffe</LongName><Agency>Senate</Agency><Acronym>MCAU</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7600</Phone><Email>Rosemary.McAuliffe@leg.wa.gov</Email><FirstName>Rosemary</FirstName><LastName>McAuliffe</LastName></Sponsor><Sponsor><Id>12073</Id><Name>Kauffman</Name><LongName>Senator
+        Kauffman</LongName><Agency>Senate</Agency><Acronym>KAUF</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7692</Phone><Email>Claudia.Kauffman@leg.wa.gov</Email><FirstName>Claudia</FirstName><LastName>Kauffman</LastName></Sponsor><Sponsor><Id>655</Id><Name>Shin</Name><LongName>Senator
+        Shin</LongName><Agency>Senate</Agency><Acronym>SHIN</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7640</Phone><Email>Paull.Shin@leg.wa.gov</Email><FirstName>Paull</FirstName><LastName>Shin</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1552'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:03 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="4e1f553bae47fd55bcbeec7787a46bb0", dtSInfo;desc="0", dtRpid;desc="-1401108566"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

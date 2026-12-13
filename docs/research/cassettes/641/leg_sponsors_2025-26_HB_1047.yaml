@@ -1,0 +1,70 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HB
+      1047</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>20761</Id><Name>Dent</Name><LongName>Representative
+        Dent</LongName><Agency>House</Agency><Acronym>DENT</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7932</Phone><Email>tom.dent@leg.wa.gov</Email><FirstName>Tom</FirstName><LastName>Dent</LastName></Sponsor><Sponsor><Id>20752</Id><Name>Griffey</Name><LongName>Representative
+        Griffey</LongName><Agency>House</Agency><Acronym>GRIF</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7966</Phone><Email>dan.griffey@leg.wa.gov</Email><FirstName>Dan</FirstName><LastName>Griffey</LastName></Sponsor><Sponsor><Id>34031</Id><Name>Low</Name><LongName>Representative
+        Low</LongName><Agency>House</Agency><Acronym>LOW</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7967</Phone><Email>Sam.Low@leg.wa.gov</Email><FirstName>Sam</FirstName><LastName>Low</LastName></Sponsor><Sponsor><Id>34050</Id><Name>Shavers</Name><LongName>Representative
+        Shavers</LongName><Agency>House</Agency><Acronym>SHAV</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7884</Phone><Email>Clyde.Shavers@leg.wa.gov</Email><FirstName>Clyde</FirstName><LastName>Shavers</LastName></Sponsor><Sponsor><Id>27988</Id><Name>Eslick</Name><LongName>Representative
+        Eslick</LongName><Agency>House</Agency><Acronym>ESLI</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7816</Phone><Email>carolyn.eslick@leg.wa.gov</Email><FirstName>Carolyn</FirstName><LastName>Eslick</LastName></Sponsor><Sponsor><Id>7635</Id><Name>Orcutt</Name><LongName>Representative
+        Orcutt</LongName><Agency>House</Agency><Acronym>ORCU</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7990</Phone><Email>ed.orcutt@leg.wa.gov</Email><FirstName>Ed</FirstName><LastName>Orcutt</LastName></Sponsor><Sponsor><Id>31529</Id><Name>Bronoske</Name><LongName>Representative
+        Bronoske</LongName><Agency>House</Agency><Acronym>BRON</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7958</Phone><Email>Dan.Bronoske@leg.wa.gov</Email><FirstName>Dan</FirstName><LastName>Bronoske</LastName></Sponsor><Sponsor><Id>34037</Id><Name>Timmons</Name><LongName>Representative
+        Timmons</LongName><Agency>House</Agency><Acronym>TIMM</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7854</Phone><Email>Joe.Timmons@leg.wa.gov</Email><FirstName>Joe</FirstName><LastName>Timmons</LastName></Sponsor><Sponsor><Id>31533</Id><Name>Rule</Name><LongName>Representative
+        Rule</LongName><Agency>House</Agency><Acronym>RULE</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7980</Phone><Email>Alicia.Rule@leg.wa.gov</Email><FirstName>Alicia</FirstName><LastName>Rule</LastName></Sponsor><Sponsor><Id>34760</Id><Name>Nance</Name><LongName>Representative
+        Nance</LongName><Agency>House</Agency><Acronym>NANC</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7842</Phone><Email>Greg.Nance@leg.wa.gov</Email><FirstName>Greg</FirstName><LastName>Nance</LastName></Sponsor><Sponsor><Id>29104</Id><Name>Davis</Name><LongName>Representative
+        Davis</LongName><Agency>House</Agency><Acronym>DAVI</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7910</Phone><Email>Lauren.Davis@leg.wa.gov</Email><FirstName>Lauren</FirstName><LastName>Davis</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3620'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:07 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="b0c66341ef4a1c554b74f82c13979488", dtSInfo;desc="0", dtRpid;desc="1532150189"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

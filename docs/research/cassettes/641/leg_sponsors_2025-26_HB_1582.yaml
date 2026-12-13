@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HB
+      1582</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>20760</Id><Name>Valdez</Name><LongName>Representative
+        Valdez</LongName><Agency>House</Agency><Acronym>VALM</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7802</Phone><Email>Michelle.Valdez@leg.wa.gov</Email><FirstName>Michelle</FirstName><LastName>Valdez</LastName></Sponsor><Sponsor><Id>20893</Id><Name>Richards</Name><LongName>Representative
+        Richards</LongName><Agency>House</Agency><Acronym>RICH</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7964</Phone><Email>RICHARDS_AD@leg.wa.gov</Email><FirstName>Adison</FirstName><LastName>Richards</LastName></Sponsor><Sponsor><Id>27988</Id><Name>Eslick</Name><LongName>Representative
+        Eslick</LongName><Agency>House</Agency><Acronym>ESLI</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7816</Phone><Email>carolyn.eslick@leg.wa.gov</Email><FirstName>Carolyn</FirstName><LastName>Eslick</LastName></Sponsor><Sponsor><Id>34760</Id><Name>Nance</Name><LongName>Representative
+        Nance</LongName><Agency>House</Agency><Acronym>NANC</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7842</Phone><Email>Greg.Nance@leg.wa.gov</Email><FirstName>Greg</FirstName><LastName>Nance</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1574'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:08 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="79715a42dfca71446e77e789056bdce2", dtSInfo;desc="0", dtRpid;desc="-1112822932"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

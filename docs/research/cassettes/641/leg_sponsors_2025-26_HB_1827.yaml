@@ -1,0 +1,60 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HB
+      1827</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>29092</Id><Name>Callan</Name><LongName>Representative
+        Callan</LongName><Agency>House</Agency><Acronym>CALL</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7876</Phone><Email>Lisa.Callan@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Callan</LastName></Sponsor><Sponsor><Id>31525</Id><Name>McEntire</Name><LongName>Representative
+        McEntire</LongName><Agency>House</Agency><Acronym>MCEN</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7870</Phone><Email>Joel.McEntire@leg.wa.gov</Email><FirstName>Joel</FirstName><LastName>McEntire</LastName></Sponsor><Sponsor><Id>26175</Id><Name>Doglio</Name><LongName>Representative
+        Doglio</LongName><Agency>House</Agency><Acronym>DOGL</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7940</Phone><Email>beth.doglio@leg.wa.gov</Email><FirstName>Beth</FirstName><LastName>Doglio</LastName></Sponsor><Sponsor><Id>11999</Id><Name>Goodman</Name><LongName>Representative
+        Goodman</LongName><Agency>House</Agency><Acronym>GOOD</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7878</Phone><Email>roger.goodman@leg.wa.gov</Email><FirstName>Roger</FirstName><LastName>Goodman</LastName></Sponsor><Sponsor><Id>27988</Id><Name>Eslick</Name><LongName>Representative
+        Eslick</LongName><Agency>House</Agency><Acronym>ESLI</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7816</Phone><Email>carolyn.eslick@leg.wa.gov</Email><FirstName>Carolyn</FirstName><LastName>Eslick</LastName></Sponsor><Sponsor><Id>29102</Id><Name>Leavitt</Name><LongName>Representative
+        Leavitt</LongName><Agency>House</Agency><Acronym>LEAV</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7890</Phone><Email>mari.leavitt@leg.wa.gov</Email><FirstName>Mari</FirstName><LastName>Leavitt</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2174'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:59 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="7666b2bc5c815c4e718e4e9024ba53cb", dtSInfo;desc="0", dtRpid;desc="-1521838782"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

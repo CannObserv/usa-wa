@@ -1,0 +1,352 @@
+name	op	args	status	bytes	elapsed_s	fetched_utc
+leg_types	GetLegislationTypes	{}	200	1374	0.129	2026-12-13T22:26:15.202858Z
+leg_by_year_2027	GetLegislationByYear	"{""year"": ""2027""}"	200	379	0.183	2026-12-13T22:26:25.359755Z
+leg_by_year_2026	GetLegislationByYear	"{""year"": ""2026""}"	200	1552287	0.630	2026-12-13T22:26:26.306901Z
+leg_by_year_2025	GetLegislationByYear	"{""year"": ""2025""}"	200	1324251	0.360	2026-12-13T22:26:26.710113Z
+leg_by_year_2024	GetLegislationByYear	"{""year"": ""2024""}"	200	1421461	0.426	2026-12-13T22:26:27.275842Z
+leg_by_year_2023	GetLegislationByYear	"{""year"": ""2023""}"	200	1301931	0.400	2026-12-13T22:26:27.749599Z
+leg_by_year_2022	GetLegislationByYear	"{""year"": ""2022""}"	200	1161177	0.375	2026-12-13T22:26:28.225182Z
+leg_by_year_2021	GetLegislationByYear	"{""year"": ""2021""}"	200	891585	2.291	2026-12-13T22:26:30.640719Z
+leg_by_year_2020	GetLegislationByYear	"{""year"": ""2020""}"	200	1876511	4.535	2026-12-13T22:26:35.197911Z
+leg_by_year_2019	GetLegislationByYear	"{""year"": ""2019""}"	200	1505217	1.087	2026-12-13T22:26:36.328458Z
+leg_by_year_2018	GetLegislationByYear	"{""year"": ""2018""}"	200	1863788	5.647	2026-12-13T22:26:42.010901Z
+leg_by_year_2017	GetLegislationByYear	"{""year"": ""2017""}"	200	1441285	1.084	2026-12-13T22:26:43.138392Z
+leg_by_year_2016	GetLegislationByYear	"{""year"": ""2016""}"	200	1826417	0.803	2026-12-13T22:26:44.015160Z
+leg_by_year_2015	GetLegislationByYear	"{""year"": ""2015""}"	200	1478041	0.744	2026-12-13T22:26:44.804910Z
+leg_by_year_2014	GetLegislationByYear	"{""year"": ""2014""}"	200	1674329	4.639	2026-12-13T22:26:49.478224Z
+leg_by_year_2013	GetLegislationByYear	"{""year"": ""2013""}"	200	1293795	3.185	2026-12-13T22:26:52.707044Z
+leg_by_year_2012	GetLegislationByYear	"{""year"": ""2012""}"	200	1684780	4.239	2026-12-13T22:26:56.981259Z
+leg_by_year_2011	GetLegislationByYear	"{""year"": ""2011""}"	200	1377302	1.036	2026-12-13T22:26:58.061433Z
+leg_by_year_2010	GetLegislationByYear	"{""year"": ""2010""}"	200	1941855	3.890	2026-12-13T22:27:01.985755Z
+leg_by_year_2009	GetLegislationByYear	"{""year"": ""2009""}"	200	1591930	4.492	2026-12-13T22:27:06.558082Z
+leg_by_year_2008	GetLegislationByYear	"{""year"": ""2008""}"	200	2134061	1.386	2026-12-13T22:27:07.981908Z
+leg_by_year_2007	GetLegislationByYear	"{""year"": ""2007""}"	200	1690045	1.053	2026-12-13T22:27:09.090751Z
+leg_by_year_2006	GetLegislationByYear	"{""year"": ""2006""}"	200	2125536	6.682	2026-12-13T22:27:15.815498Z
+leg_by_year_2005	GetLegislationByYear	"{""year"": ""2005""}"	200	1619304	5.169	2026-12-13T22:27:21.034676Z
+leg_by_year_2004	GetLegislationByYear	"{""year"": ""2004""}"	200	1921174	5.648	2026-12-13T22:27:26.722279Z
+leg_by_year_2003	GetLegislationByYear	"{""year"": ""2003""}"	200	1466910	1.206	2026-12-13T22:27:27.974870Z
+leg_by_year_2002	GetLegislationByYear	"{""year"": ""2002""}"	200	1877469	0.938	2026-12-13T22:27:28.950459Z
+leg_by_year_2001	GetLegislationByYear	"{""year"": ""2001""}"	200	1474474	0.849	2026-12-13T22:27:29.843602Z
+leg_by_year_2000	GetLegislationByYear	"{""year"": ""2000""}"	200	1903763	0.857	2026-12-13T22:27:30.733247Z
+leg_by_year_1999	GetLegislationByYear	"{""year"": ""1999""}"	200	1451986	4.473	2026-12-13T22:27:35.289174Z
+leg_by_year_1998	GetLegislationByYear	"{""year"": ""1998""}"	200	1798949	5.701	2026-12-13T22:27:41.030361Z
+leg_by_year_1997	GetLegislationByYear	"{""year"": ""1997""}"	200	1519598	1.159	2026-12-13T22:27:42.232753Z
+leg_by_year_1996	GetLegislationByYear	"{""year"": ""1996""}"	200	1775007	4.591	2026-12-13T22:27:46.861632Z
+leg_by_year_1995	GetLegislationByYear	"{""year"": ""1995""}"	200	1401202	4.904	2026-12-13T22:27:51.807169Z
+leg_by_year_1994	GetLegislationByYear	"{""year"": ""1994""}"	200	1620040	1.125	2026-12-13T22:27:52.966891Z
+leg_by_year_1993	GetLegislationByYear	"{""year"": ""1993""}"	200	1367440	0.987	2026-12-13T22:27:54.045230Z
+leg_by_year_1992	GetLegislationByYear	"{""year"": ""1992""}"	200	1656736	0.706	2026-12-13T22:27:54.781631Z
+leg_by_year_1991	GetLegislationByYear	"{""year"": ""1991""}"	200	1414160	3.120	2026-12-13T22:27:57.946785Z
+leg_by_year_1990	GetLegislationByYear	"{""year"": ""1990""}"	500	519	0.108	2026-12-13T22:27:58.102282Z
+leg_by_year_1989	GetLegislationByYear	"{""year"": ""1989""}"	500	519	0.100	2026-12-13T22:27:58.594509Z
+leg_get_2025-26_1001	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1001""}"	200	1877	0.109	2026-12-13T22:27:59.103823Z
+leg_get_2023-24_1001	GetLegislation	"{""biennium"": ""2023-24"", ""billNumber"": ""1001""}"	200	1968	0.104	2026-12-13T22:27:59.598787Z
+leg_get_2021-22_1001	GetLegislation	"{""biennium"": ""2021-22"", ""billNumber"": ""1001""}"	200	1865	0.114	2026-12-13T22:28:00.108897Z
+leg_get_2019-20_1001	GetLegislation	"{""biennium"": ""2019-20"", ""billNumber"": ""1001""}"	200	1881	0.111	2026-12-13T22:28:00.605231Z
+leg_get_2017-18_1001	GetLegislation	"{""biennium"": ""2017-18"", ""billNumber"": ""1001""}"	200	1811	0.103	2026-12-13T22:28:01.097186Z
+leg_get_2015-16_1001	GetLegislation	"{""biennium"": ""2015-16"", ""billNumber"": ""1001""}"	200	1786	0.111	2026-12-13T22:28:01.605174Z
+leg_get_2013-14_1001	GetLegislation	"{""biennium"": ""2013-14"", ""billNumber"": ""1001""}"	200	3312	0.111	2026-12-13T22:28:02.105790Z
+leg_get_2011-12_1001	GetLegislation	"{""biennium"": ""2011-12"", ""billNumber"": ""1001""}"	200	3365	0.101	2026-12-13T22:28:02.595491Z
+leg_get_2009-10_1001	GetLegislation	"{""biennium"": ""2009-10"", ""billNumber"": ""1001""}"	200	3264	0.106	2026-12-13T22:28:03.100790Z
+leg_get_2007-08_1001	GetLegislation	"{""biennium"": ""2007-08"", ""billNumber"": ""1001""}"	200	5893	0.104	2026-12-13T22:28:03.598344Z
+leg_get_2005-06_1001	GetLegislation	"{""biennium"": ""2005-06"", ""billNumber"": ""1001""}"	200	1916	0.103	2026-12-13T22:28:04.098023Z
+leg_get_2003-04_1001	GetLegislation	"{""biennium"": ""2003-04"", ""billNumber"": ""1001""}"	200	3076	0.102	2026-12-13T22:28:04.596408Z
+leg_get_2001-02_1001	GetLegislation	"{""biennium"": ""2001-02"", ""billNumber"": ""1001""}"	200	3299	0.095	2026-12-13T22:28:05.089938Z
+leg_get_1999-00_1001	GetLegislation	"{""biennium"": ""1999-00"", ""billNumber"": ""1001""}"	200	1840	0.110	2026-12-13T22:28:05.605017Z
+leg_get_1997-98_1001	GetLegislation	"{""biennium"": ""1997-98"", ""billNumber"": ""1001""}"	200	1704	0.104	2026-12-13T22:28:06.098737Z
+leg_get_1995-96_1001	GetLegislation	"{""biennium"": ""1995-96"", ""billNumber"": ""1001""}"	200	3092	0.105	2026-12-13T22:28:06.599212Z
+leg_get_1993-94_1001	GetLegislation	"{""biennium"": ""1993-94"", ""billNumber"": ""1001""}"	200	1753	0.101	2026-12-13T22:28:07.095124Z
+leg_get_1991-92_1001	GetLegislation	"{""biennium"": ""1991-92"", ""billNumber"": ""1001""}"	200	3161	0.101	2026-12-13T22:28:07.595709Z
+leg_get_1989-90_1001	GetLegislation	"{""biennium"": ""1989-90"", ""billNumber"": ""1001""}"	500	534	0.097	2026-12-13T22:28:08.091135Z
+leg_get_1987-88_1001	GetLegislation	"{""biennium"": ""1987-88"", ""billNumber"": ""1001""}"	500	534	0.105	2026-12-13T22:28:08.599422Z
+leg_status_range_2025-26_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2025-26"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2025-01-31T00:00:00""}"	200	1009418	0.865	2026-12-13T22:28:09.859868Z
+leg_status_range_2023-24_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2023-24"", ""beginDate"": ""2023-01-01T00:00:00"", ""endDate"": ""2023-01-31T00:00:00""}"	200	1241870	0.715	2026-12-13T22:28:10.603145Z
+leg_status_range_2021-22_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2021-22"", ""beginDate"": ""2021-01-01T00:00:00"", ""endDate"": ""2021-01-31T00:00:00""}"	200	662140	0.735	2026-12-13T22:28:11.376225Z
+leg_status_range_2019-20_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2019-20"", ""beginDate"": ""2019-01-01T00:00:00"", ""endDate"": ""2019-01-31T00:00:00""}"	200	1119604	3.537	2026-12-13T22:28:14.934825Z
+leg_status_range_2017-18_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2017-18"", ""beginDate"": ""2017-01-01T00:00:00"", ""endDate"": ""2017-01-31T00:00:00""}"	200	861862	3.811	2026-12-13T22:28:18.776282Z
+leg_status_range_2015-16_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2015-16"", ""beginDate"": ""2015-01-01T00:00:00"", ""endDate"": ""2015-01-31T00:00:00""}"	200	986887	3.977	2026-12-13T22:28:22.777682Z
+leg_status_range_2013-14_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2013-14"", ""beginDate"": ""2013-01-01T00:00:00"", ""endDate"": ""2013-01-31T00:00:00""}"	200	561317	2.923	2026-12-13T22:28:25.724936Z
+leg_status_range_2011-12_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2011-12"", ""beginDate"": ""2011-01-01T00:00:00"", ""endDate"": ""2011-01-31T00:00:00""}"	200	719501	2.414	2026-12-13T22:28:28.159616Z
+leg_status_range_2009-10_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2009-10"", ""beginDate"": ""2009-01-01T00:00:00"", ""endDate"": ""2009-01-31T00:00:00""}"	200	894163	0.794	2026-12-13T22:28:28.975602Z
+leg_status_range_2007-08_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2007-08"", ""beginDate"": ""2007-01-01T00:00:00"", ""endDate"": ""2007-01-31T00:00:00""}"	200	1099540	0.668	2026-12-13T22:28:29.668804Z
+leg_status_range_2005-06_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2005-06"", ""beginDate"": ""2005-01-01T00:00:00"", ""endDate"": ""2005-01-31T00:00:00""}"	200	602269	0.430	2026-12-13T22:28:30.127032Z
+leg_status_range_2003-04_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2003-04"", ""beginDate"": ""2003-01-01T00:00:00"", ""endDate"": ""2003-01-31T00:00:00""}"	200	655169	0.431	2026-12-13T22:28:30.627428Z
+leg_status_range_2001-02_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2001-02"", ""beginDate"": ""2001-01-01T00:00:00"", ""endDate"": ""2001-01-31T00:00:00""}"	200	665446	0.429	2026-12-13T22:28:31.125779Z
+leg_status_range_1999-00_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""1999-00"", ""beginDate"": ""1999-01-01T00:00:00"", ""endDate"": ""1999-01-31T00:00:00""}"	200	433	0.113	2026-12-13T22:28:31.310132Z
+leg_status_range_1997-98_jan	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""1997-98"", ""beginDate"": ""1997-01-01T00:00:00"", ""endDate"": ""1997-01-31T00:00:00""}"	200	433	0.115	2026-12-13T22:28:31.811835Z
+leg_introduced_since_2026-12-01	GetLegislationIntroducedSince	"{""sinceDate"": ""2026-12-01T00:00:00""}"	200	406	0.379	2026-12-13T22:28:32.575639Z
+leg_introduced_since_2025-01-01	GetLegislationIntroducedSince	"{""sinceDate"": ""2025-01-01T00:00:00""}"	200	7930608	2.035	2026-12-13T22:28:34.732019Z
+leg_introduced_since_2023-01-01	GetLegislationIntroducedSince	"{""sinceDate"": ""2023-01-01T00:00:00""}"	200	15149966	2.710	2026-12-13T22:28:37.630129Z
+amd_get_amendments_2026	GetAmendments	"{""year"": ""2026""}"	200	1290736	4.954	2026-12-13T22:28:42.887016Z
+amd_get_amendments_2025	GetAmendments	"{""year"": ""2025""}"	200	1551370	9.313	2026-12-13T22:28:52.230408Z
+amd_get_amendments_2024	GetAmendments	"{""year"": ""2024""}"	200	792510	3.620	2026-12-13T22:28:55.886894Z
+amd_get_amendments_2023	GetAmendments	"{""year"": ""2023""}"	200	1129140	6.553	2026-12-13T22:29:02.461364Z
+amd_get_amendments_2022	GetAmendments	"{""year"": ""2022""}"	200	976592	10.127	2026-12-13T22:29:12.616822Z
+amd_get_amendments_2021	GetAmendments	"{""year"": ""2021""}"	200	1371645	6.377	2026-12-13T22:29:19.018696Z
+amd_get_amendments_2020	GetAmendments	"{""year"": ""2020""}"	200	1355238	8.813	2026-12-13T22:29:27.864420Z
+amd_get_amendments_2019	GetAmendments	"{""year"": ""2019""}"	200	1579459	9.734	2026-12-13T22:29:37.629453Z
+amd_get_amendments_2018	GetAmendments	"{""year"": ""2018""}"	200	1158956	9.488	2026-12-13T22:29:47.151434Z
+amd_get_amendments_2017	GetAmendments	"{""year"": ""2017""}"	200	840397	3.324	2026-12-13T22:29:50.506568Z
+amd_get_amendments_2016	GetAmendments	"{""year"": ""2016""}"	200	580768	2.342	2026-12-13T22:29:52.871625Z
+amd_get_amendments_2015	GetAmendments	"{""year"": ""2015""}"	200	940283	3.464	2026-12-13T22:29:56.352273Z
+amd_get_amendments_2014	GetAmendments	"{""year"": ""2014""}"	200	574636	3.891	2026-12-13T22:30:00.268491Z
+amd_get_amendments_2013	GetAmendments	"{""year"": ""2013""}"	200	859432	13.431	2026-12-13T22:30:13.717077Z
+amd_get_amendments_2012	GetAmendments	"{""year"": ""2012""}"	200	734555	5.238	2026-12-13T22:30:18.980278Z
+amd_get_amendments_2011	GetAmendments	"{""year"": ""2011""}"	200	1156904	4.956	2026-12-13T22:30:23.956734Z
+amd_get_amendments_2010	GetAmendments	"{""year"": ""2010""}"	200	1019909	6.763	2026-12-13T22:30:30.747736Z
+amd_get_amendments_2009	GetAmendments	"{""year"": ""2009""}"	200	1326561	5.796	2026-12-13T22:30:36.591498Z
+amd_get_amendments_2008	GetAmendments	"{""year"": ""2008""}"	200	882206	8.304	2026-12-13T22:30:44.924982Z
+amd_get_amendments_2007	GetAmendments	"{""year"": ""2007""}"	200	1265461	7.884	2026-12-13T22:30:52.836535Z
+amd_get_amendments_2006	GetAmendments	"{""year"": ""2006""}"	200	831828	5.227	2026-12-13T22:30:58.092361Z
+amd_get_amendments_2005	GetAmendments	"{""year"": ""2005""}"	200	1098098	7.989	2026-12-13T22:31:06.104414Z
+amd_get_amendments_2004	GetAmendments	"{""year"": ""2004""}"	200	657458	10.249	2026-12-13T22:31:16.380021Z
+amd_get_amendments_2003	GetAmendments	"{""year"": ""2003""}"	200	920286	4.402	2026-12-13T22:31:20.800932Z
+amd_get_amendments_2002	GetAmendments	"{""year"": ""2002""}"	200	358	0.111	2026-12-13T22:31:20.938227Z
+amd_get_amendments_2001	GetAmendments	"{""year"": ""2001""}"	200	358	0.115	2026-12-13T22:31:21.441441Z
+leg_get_2025-26_1149	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1149""}"	200	4592	0.111	2026-12-13T22:33:32.713623Z
+leg_get_2025-26_1217	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1217""}"	200	13442	0.388	2026-12-13T22:33:33.491346Z
+leg_get_2025-26_1491	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1491""}"	200	6150	0.095	2026-12-13T22:33:33.698616Z
+leg_get_2025-26_1589	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1589""}"	200	7851	0.113	2026-12-13T22:33:34.215709Z
+leg_get_2025-26_1607	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1607""}"	200	6115	0.102	2026-12-13T22:33:34.705408Z
+leg_get_2025-26_1634	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1634""}"	200	8592	0.113	2026-12-13T22:33:35.216563Z
+leg_get_2025-26_1662	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1662""}"	200	8539	0.117	2026-12-13T22:33:35.720314Z
+leg_get_2025-26_1688	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1688""}"	200	5845	0.094	2026-12-13T22:33:36.197002Z
+leg_get_2025-26_1710	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1710""}"	200	7598	0.111	2026-12-13T22:33:36.714550Z
+leg_get_2025-26_1834	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1834""}"	200	6073	0.098	2026-12-13T22:33:37.200752Z
+leg_get_2025-26_1960	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""1960""}"	200	7896	0.108	2026-12-13T22:33:37.710691Z
+leg_get_2025-26_2607	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""2607""}"	200	1779	0.108	2026-12-13T22:33:38.210827Z
+leg_get_2025-26_2676	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""2676""}"	200	1963	0.112	2026-12-13T22:33:38.714874Z
+leg_get_2025-26_2701	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""2701""}"	200	1775	0.104	2026-12-13T22:33:39.206780Z
+leg_get_2025-26_5042	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""5042""}"	200	1867	0.104	2026-12-13T22:33:39.707136Z
+leg_get_2025-26_5071	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""5071""}"	200	4878	0.102	2026-12-13T22:33:40.205618Z
+leg_get_2025-26_5167	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""5167""}"	200	5989	0.110	2026-12-13T22:33:40.713026Z
+leg_get_2025-26_5641	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""5641""}"	200	1948	0.104	2026-12-13T22:33:41.206768Z
+leg_get_2025-26_6151	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""6151""}"	200	2003	0.107	2026-12-13T22:33:41.710036Z
+leg_get_2025-26_6306	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""6306""}"	200	1842	0.108	2026-12-13T22:33:42.211019Z
+leg_get_2025-26_8012	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""8012""}"	200	1801	0.111	2026-12-13T22:33:42.713709Z
+leg_get_2025-26_8205	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""8205""}"	200	1877	0.095	2026-12-13T22:33:43.198486Z
+leg_get_2025-26_8402	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""8402""}"	200	1800	0.099	2026-12-13T22:33:43.701847Z
+leg_get_2025-26_8686	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""8686""}"	200	1712	0.103	2026-12-13T22:33:44.206527Z
+leg_get_2025-26_8698	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""8698""}"	200	1679	0.350	2026-12-13T22:33:44.952785Z
+leg_get_2025-26_9036	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""9036""}"	200	1671	0.093	2026-12-13T22:33:45.195880Z
+leg_get_2025-26_9219	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""9219""}"	200	1680	0.094	2026-12-13T22:33:45.696743Z
+leg_get_2025-26_9298	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""9298""}"	200	1695	0.103	2026-12-13T22:33:46.205730Z
+leg_get_2025-26_26001	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""26001""}"	200	3145	0.095	2026-12-13T22:33:46.698012Z
+leg_get_2025-26_26638	GetLegislation	"{""biennium"": ""2025-26"", ""billNumber"": ""26638""}"	200	3165	0.112	2026-12-13T22:33:47.214738Z
+leg_get_2023-24_2109	GetLegislation	"{""biennium"": ""2023-24"", ""billNumber"": ""2109""}"	200	7303	0.102	2026-12-13T22:33:47.704986Z
+leg_get_2023-24_2081	GetLegislation	"{""biennium"": ""2023-24"", ""billNumber"": ""2081""}"	200	6207	0.103	2026-12-13T22:33:48.206028Z
+leg_get_2019-20_1000	GetLegislation	"{""biennium"": ""2019-20"", ""billNumber"": ""1000""}"	200	4606	0.102	2026-12-13T22:33:48.704906Z
+leg_get_2001-02_5007	GetLegislation	"{""biennium"": ""2001-02"", ""billNumber"": ""5007""}"	200	3362	0.110	2026-12-13T22:33:49.213386Z
+leg_get_1991-92_119	GetLegislation	"{""biennium"": ""1991-92"", ""billNumber"": ""119""}"	200	3094	0.102	2026-12-13T22:33:49.705382Z
+leg_get_1995-96_1010	GetLegislation	"{""biennium"": ""1995-96"", ""billNumber"": ""1010""}"	200	3138	0.108	2026-12-13T22:33:50.210856Z
+leg_get_2005-06_1128	GetLegislation	"{""biennium"": ""2005-06"", ""billNumber"": ""1128""}"	200	2055	0.104	2026-12-13T22:33:50.707563Z
+leg_get_2013-14_1009	GetLegislation	"{""biennium"": ""2013-14"", ""billNumber"": ""1009""}"	200	3301	0.095	2026-12-13T22:33:51.198583Z
+leg_get_2017-18_1100	GetLegislation	"{""biennium"": ""2017-18"", ""billNumber"": ""1100""}"	200	3263	0.354	2026-12-13T22:33:51.957569Z
+leg_get_2021-22_1091	GetLegislation	"{""biennium"": ""2021-22"", ""billNumber"": ""1091""}"	200	6569	0.097	2026-12-13T22:33:52.199887Z
+leg_sponsors_2025-26_SB_6122	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 6122""}"	200	655	0.122	2026-12-13T22:33:52.724934Z
+leg_sponsors_2025-26_HB_1748	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1748""}"	200	6643	0.128	2026-12-13T22:33:53.231111Z
+leg_sponsors_2025-26_SB_5078	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5078""}"	200	960	0.097	2026-12-13T22:33:53.700265Z
+leg_sponsors_2025-26_SB_5291	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5291""}"	200	2751	0.112	2026-12-13T22:33:54.214674Z
+leg_sponsors_2025-26_SB_5489	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5489""}"	200	670	0.107	2026-12-13T22:33:54.710231Z
+leg_sponsors_2025-26_SB_6097	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 6097""}"	200	3636	0.125	2026-12-13T22:33:55.228517Z
+leg_sponsors_2025-26_SB_5593	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5593""}"	200	3072	0.108	2026-12-13T22:33:55.710775Z
+leg_sponsors_2025-26_HB_1812	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1812""}"	200	3653	0.184	2026-12-13T22:33:56.287181Z
+leg_sponsors_2025-26_HB_2550	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2550""}"	200	3676	0.105	2026-12-13T22:33:56.707988Z
+leg_sponsors_2025-26_HB_2650	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2650""}"	200	673	0.326	2026-12-13T22:33:57.429502Z
+leg_sponsors_2025-26_HB_1209	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1209""}"	200	4237	0.113	2026-12-13T22:33:57.715702Z
+leg_sponsors_2025-26_HB_1820	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1820""}"	200	1265	0.097	2026-12-13T22:33:58.199803Z
+leg_sponsors_2025-26_HB_1084	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1084""}"	200	1862	0.108	2026-12-13T22:33:58.711543Z
+leg_sponsors_2025-26_SB_5965	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5965""}"	200	1269	0.097	2026-12-13T22:33:59.200040Z
+leg_sponsors_2025-26_SB_5655	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5655""}"	200	1580	0.114	2026-12-13T22:33:59.716918Z
+leg_sponsors_2025-26_HB_1827	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1827""}"	200	2174	0.102	2026-12-13T22:34:00.205077Z
+leg_sponsors_2025-26_HB_1063	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1063""}"	200	2770	0.110	2026-12-13T22:34:00.713583Z
+leg_sponsors_2025-26_HB_1176	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1176""}"	200	1871	0.104	2026-12-13T22:34:01.206811Z
+leg_sponsors_2025-26_SB_5853	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5853""}"	200	4780	0.373	2026-12-13T22:34:01.975807Z
+leg_sponsors_2025-26_HB_2589	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2589""}"	200	669	0.105	2026-12-13T22:34:02.207995Z
+leg_sponsors_2025-26_SB_6164	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 6164""}"	200	960	0.116	2026-12-13T22:34:02.719235Z
+leg_sponsors_2025-26_HB_2311	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2311""}"	200	1562	0.104	2026-12-13T22:34:03.207030Z
+leg_sponsors_2025-26_HB_1828	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1828""}"	200	1887	0.111	2026-12-13T22:34:03.713698Z
+leg_sponsors_2025-26_SB_6059	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 6059""}"	200	960	0.357	2026-12-13T22:34:04.459755Z
+leg_sponsors_2025-26_SB_5502	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5502""}"	200	1571	0.117	2026-12-13T22:34:04.720493Z
+leg_sponsors_2025-26_SB_5221	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5221""}"	200	1261	0.113	2026-12-13T22:34:05.216361Z
+leg_sponsors_2025-26_SB_6089	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 6089""}"	200	1560	0.116	2026-12-13T22:34:05.719247Z
+leg_sponsors_2025-26_HB_1493	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1493""}"	200	2453	0.107	2026-12-13T22:34:06.209771Z
+leg_sponsors_2025-26_HB_1055	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1055""}"	200	2159	0.116	2026-12-13T22:34:06.718828Z
+leg_sponsors_2025-26_HB_2416	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2416""}"	200	3371	0.118	2026-12-13T22:34:07.220966Z
+leg_sponsors_2025-26_HB_1047	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1047""}"	200	3620	0.137	2026-12-13T22:34:07.740317Z
+leg_sponsors_2025-26_HB_1340	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1340""}"	200	3418	0.117	2026-12-13T22:34:08.220063Z
+leg_sponsors_2025-26_HB_1582	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1582""}"	200	1574	0.111	2026-12-13T22:34:08.714194Z
+leg_sponsors_2025-26_SB_5406	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5406""}"	200	1865	0.107	2026-12-13T22:34:09.210195Z
+leg_sponsors_2025-26_SB_5810	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5810""}"	200	3923	0.121	2026-12-13T22:34:09.724614Z
+leg_sponsors_2025-26_SB_5367	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5367""}"	200	1247	0.103	2026-12-13T22:34:10.205681Z
+leg_sponsors_2025-26_SB_5168	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5168""}"	200	962	0.104	2026-12-13T22:34:10.707528Z
+leg_sponsors_2025-26_HB_1733	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1733""}"	200	3653	0.109	2026-12-13T22:34:11.212664Z
+leg_sponsors_2025-26_HB_2654	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2654""}"	200	1273	0.359	2026-12-13T22:34:11.962228Z
+leg_sponsors_2025-26_HB_2275	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2275""}"	200	1893	0.622	2026-12-13T22:34:12.725488Z
+leg_sponsors_2025-26_HB_2403	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 2403""}"	200	1257	0.102	2026-12-13T22:34:12.835109Z
+leg_sponsors_2025-26_HB_1013	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1013""}"	200	1564	0.131	2026-12-13T22:34:13.364367Z
+leg_sponsors_2025-26_SB_5631	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5631""}"	200	1552	0.127	2026-12-13T22:34:13.859956Z
+leg_sponsors_2025-26_SB_5624	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5624""}"	200	3600	0.118	2026-12-13T22:34:14.351334Z
+leg_sponsors_2025-26_HB_1220	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1220""}"	200	3657	0.106	2026-12-13T22:34:14.838909Z
+leg_sponsors_2025-26_SB_6017	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 6017""}"	200	1552	0.143	2026-12-13T22:34:15.376559Z
+leg_sponsors_2025-26_SB_5028	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 5028""}"	200	1262	0.106	2026-12-13T22:34:15.839038Z
+leg_sponsors_2025-26_HB_1880	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1880""}"	200	965	0.101	2026-12-13T22:34:16.334329Z
+leg_sponsors_2025-26_SB_6235	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SB 6235""}"	200	3016	0.107	2026-12-13T22:34:16.840571Z
+leg_sponsors_2025-26_HB_1995	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HB 1995""}"	200	666	0.108	2026-12-13T22:34:17.341506Z
+leg_sponsors_2025-26_SHB_2244	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2244""}"	200	639	0.327	2026-12-13T22:34:18.060151Z
+leg_sponsors_2025-26_SSB_5155	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5155""}"	200	593	0.105	2026-12-13T22:34:18.338254Z
+leg_sponsors_2025-26_SHB_2472	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2472""}"	200	623	0.106	2026-12-13T22:34:18.839388Z
+leg_sponsors_2025-26_2SSB_5609	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""2SSB 5609""}"	200	590	0.098	2026-12-13T22:34:19.330727Z
+leg_sponsors_2025-26_ESHB_1604	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESHB 1604""}"	200	812	0.109	2026-12-13T22:34:19.842509Z
+leg_sponsors_2025-26_SHB_2161	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2161""}"	200	616	0.110	2026-12-13T22:34:20.342818Z
+leg_sponsors_2025-26_ESSB_5719	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESSB 5719""}"	200	816	0.110	2026-12-13T22:34:20.843435Z
+leg_sponsors_2025-26_E2SHB_1784	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""E2SHB 1784""}"	200	854	0.638	2026-12-13T22:34:21.871385Z
+leg_sponsors_2025-26_SHB_2325	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2325""}"	200	657	0.103	2026-12-13T22:34:21.983281Z
+leg_sponsors_2025-26_SSB_5496	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5496""}"	200	575	0.107	2026-12-13T22:34:22.486592Z
+leg_sponsors_2025-26_SHB_2544	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2544""}"	200	631	0.097	2026-12-13T22:34:22.976821Z
+leg_sponsors_2025-26_E2SHB_1232	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""E2SHB 1232""}"	200	806	0.110	2026-12-13T22:34:23.490398Z
+leg_sponsors_2025-26_2SHB_2590	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""2SHB 2590""}"	200	574	0.103	2026-12-13T22:34:23.982617Z
+leg_sponsors_2025-26_SSB_5827	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5827""}"	200	658	0.101	2026-12-13T22:34:24.481337Z
+leg_sponsors_2025-26_SSB_6248	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 6248""}"	200	645	0.108	2026-12-13T22:34:24.988585Z
+leg_sponsors_2025-26_SSB_5191	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5191""}"	200	600	0.125	2026-12-13T22:34:25.505161Z
+leg_sponsors_2025-26_SHB_1406	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 1406""}"	200	588	0.095	2026-12-13T22:34:25.975407Z
+leg_sponsors_2025-26_ESSB_5837	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESSB 5837""}"	200	820	0.098	2026-12-13T22:34:26.478316Z
+leg_sponsors_2025-26_2SSB_5969	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""2SSB 5969""}"	200	590	0.096	2026-12-13T22:34:26.976479Z
+leg_sponsors_2025-26_SHB_2132	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2132""}"	200	638	0.104	2026-12-13T22:34:27.484197Z
+leg_sponsors_2025-26_ESHB_2015	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESHB 2015""}"	200	806	0.095	2026-12-13T22:34:27.974708Z
+leg_sponsors_2025-26_SHB_1927	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 1927""}"	200	575	0.097	2026-12-13T22:34:28.476843Z
+leg_sponsors_2025-26_SSB_5943	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5943""}"	200	631	0.335	2026-12-13T22:34:29.215112Z
+leg_sponsors_2025-26_SHB_1079	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 1079""}"	200	577	0.098	2026-12-13T22:34:29.478170Z
+leg_sponsors_2025-26_SSB_6089	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 6089""}"	200	631	0.109	2026-12-13T22:34:29.988894Z
+leg_sponsors_2025-26_SSB_5949	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5949""}"	200	590	0.111	2026-12-13T22:34:30.491346Z
+leg_sponsors_2025-26_SHB_1344	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 1344""}"	200	631	0.103	2026-12-13T22:34:30.983164Z
+leg_sponsors_2025-26_2SSB_5186	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""2SSB 5186""}"	200	590	0.103	2026-12-13T22:34:31.483203Z
+leg_sponsors_2025-26_ESSB_5552	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESSB 5552""}"	200	1039	0.102	2026-12-13T22:34:31.981967Z
+leg_sponsors_2025-26_SSB_5523	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5523""}"	200	650	0.098	2026-12-13T22:34:32.477887Z
+leg_sponsors_2025-26_SHB_2182	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2182""}"	200	612	0.099	2026-12-13T22:34:32.979534Z
+leg_sponsors_2025-26_SSB_5510	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5510""}"	200	590	0.116	2026-12-13T22:34:33.496138Z
+leg_sponsors_2025-26_SHB_2416	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2416""}"	200	609	0.106	2026-12-13T22:34:33.985920Z
+leg_sponsors_2025-26_ESSB_5975	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESSB 5975""}"	200	898	0.115	2026-12-13T22:34:34.494970Z
+leg_sponsors_2025-26_SSB_5973	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5973""}"	200	658	0.098	2026-12-13T22:34:34.977598Z
+leg_sponsors_2025-26_SSB_5387	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SSB 5387""}"	200	616	0.106	2026-12-13T22:34:35.486271Z
+leg_sponsors_2025-26_ESHB_1717	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESHB 1717""}"	200	778	0.105	2026-12-13T22:34:35.984634Z
+leg_sponsors_2025-26_E2SSB_5651	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""E2SSB 5651""}"	200	810	0.106	2026-12-13T22:34:36.486474Z
+leg_sponsors_2025-26_2SHB_2429	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""2SHB 2429""}"	200	588	0.097	2026-12-13T22:34:36.976829Z
+leg_sponsors_2025-26_SHB_2384	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SHB 2384""}"	200	612	0.113	2026-12-13T22:34:37.493086Z
+leg_sponsors_2025-26_ESB_5559	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 5559""}"	200	2148	0.120	2026-12-13T22:34:37.999953Z
+leg_sponsors_2025-26_ESB_6058	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 6058""}"	200	3920	0.112	2026-12-13T22:34:38.492145Z
+leg_sponsors_2025-26_ESB_5947	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 5947""}"	200	3948	0.108	2026-12-13T22:34:38.988484Z
+leg_sponsors_2025-26_ESB_5775	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 5775""}"	200	968	0.105	2026-12-13T22:34:39.484678Z
+leg_sponsors_2025-26_ESB_5235	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 5235""}"	200	3338	0.101	2026-12-13T22:34:39.980630Z
+leg_sponsors_2025-26_ESB_5081	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 5081""}"	200	2758	0.100	2026-12-13T22:34:40.480185Z
+leg_sponsors_2025-26_ESB_5797	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 5797""}"	200	9290	0.141	2026-12-13T22:34:41.020705Z
+leg_sponsors_2025-26_EHB_1014	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""EHB 1014""}"	200	3912	0.109	2026-12-13T22:34:41.489197Z
+leg_sponsors_2025-26_ESB_6024	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""ESB 6024""}"	200	3942	0.104	2026-12-13T22:34:41.984194Z
+leg_sponsors_2025-26_EHB_1106	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""EHB 1106""}"	200	8874	0.125	2026-12-13T22:34:42.505042Z
+leg_sponsors_2025-26_SGA_9148	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SGA 9148""}"	200	352	0.102	2026-12-13T22:34:42.981592Z
+leg_sponsors_2025-26_SGA_9012	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SGA 9012""}"	200	352	0.389	2026-12-13T22:34:43.769127Z
+leg_sponsors_2025-26_SGA_9005	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SGA 9005""}"	200	352	0.092	2026-12-13T22:34:43.972095Z
+leg_sponsors_2025-26_SGA_9236	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SGA 9236""}"	200	352	0.094	2026-12-13T22:34:44.474441Z
+leg_sponsors_2025-26_SGA_9077	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SGA 9077""}"	200	352	0.104	2026-12-13T22:34:44.984414Z
+leg_sponsors_2025-26_HR_4614	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HR 4614""}"	200	4517	0.112	2026-12-13T22:34:45.491733Z
+leg_sponsors_2025-26_SR_8643	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SR 8643""}"	200	671	0.096	2026-12-13T22:34:45.976307Z
+leg_sponsors_2025-26_SCR_8401	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SCR 8401""}"	200	1255	0.097	2026-12-13T22:34:46.477053Z
+leg_sponsors_2025-26_HJM_4014	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HJM 4014""}"	200	4598	0.108	2026-12-13T22:34:46.988032Z
+leg_sponsors_2025-26_SJR_8200	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SJR 8200""}"	200	7247	0.378	2026-12-13T22:34:47.758299Z
+leg_sponsors_2025-26_SI_IL26-001	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""SI IL26-001""}"	500	383	0.103	2026-12-13T22:34:47.983439Z
+leg_sponsors_2025-26_HI_IL26-638	GetSponsors	"{""biennium"": ""2025-26"", ""billId"": ""HI IL26-638""}"	500	383	0.114	2026-12-13T22:34:48.494390Z
+leg_sponsors_1991-92_SB_6457	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SB 6457""}"	200	632	0.114	2026-12-13T22:34:48.994462Z
+leg_sponsors_1991-92_SB_5784	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SB 5784""}"	200	645	0.342	2026-12-13T22:34:49.721799Z
+leg_sponsors_1991-92_SB_6038	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SB 6038""}"	200	1193	0.098	2026-12-13T22:34:49.977638Z
+leg_sponsors_1991-92_HB_1303	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""HB 1303""}"	200	7933	0.116	2026-12-13T22:34:50.496108Z
+leg_sponsors_1991-92_HB_2817	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""HB 2817""}"	200	8212	0.113	2026-12-13T22:34:50.992860Z
+leg_sponsors_1991-92_SB_6477	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SB 6477""}"	200	641	0.096	2026-12-13T22:34:51.476555Z
+leg_sponsors_1991-92_SSB_6228	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SSB 6228""}"	200	352	0.093	2026-12-13T22:34:51.973451Z
+leg_sponsors_1991-92_SHB_1473	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SHB 1473""}"	200	352	0.104	2026-12-13T22:34:52.483776Z
+leg_sponsors_1991-92_SSB_5185	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SSB 5185""}"	200	352	0.095	2026-12-13T22:34:52.975269Z
+leg_sponsors_1991-92_SSB_6372	GetSponsors	"{""biennium"": ""1991-92"", ""billId"": ""SSB 6372""}"	200	588	0.096	2026-12-13T22:34:53.476031Z
+leg_sponsors_1997-98_SB_5177	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""SB 5177""}"	200	2055	0.101	2026-12-13T22:34:53.981457Z
+leg_sponsors_1997-98_HB_1142	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""HB 1142""}"	200	1238	0.114	2026-12-13T22:34:54.494099Z
+leg_sponsors_1997-98_SB_6683	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""SB 6683""}"	200	1798	0.108	2026-12-13T22:34:54.988435Z
+leg_sponsors_1997-98_SB_5821	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""SB 5821""}"	200	937	0.096	2026-12-13T22:34:55.476561Z
+leg_sponsors_1997-98_SB_6209	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""SB 6209""}"	200	935	0.103	2026-12-13T22:34:55.982899Z
+leg_sponsors_1997-98_HB_1956	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""HB 1956""}"	200	672	0.097	2026-12-13T22:34:56.477532Z
+leg_sponsors_1997-98_ESHB_1344	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""ESHB 1344""}"	200	352	0.104	2026-12-13T22:34:56.983637Z
+leg_sponsors_1997-98_ESHB_2069	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""ESHB 2069""}"	200	587	0.351	2026-12-13T22:34:57.730968Z
+leg_sponsors_1997-98_SSB_5868	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""SSB 5868""}"	200	590	0.098	2026-12-13T22:34:57.977863Z
+leg_sponsors_1997-98_SHB_1006	GetSponsors	"{""biennium"": ""1997-98"", ""billId"": ""SHB 1006""}"	200	352	0.095	2026-12-13T22:34:58.475455Z
+leg_sponsors_2003-04_HB_3207	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""HB 3207""}"	200	11038	0.123	2026-12-13T22:34:59.003204Z
+leg_sponsors_2003-04_SB_6208	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""SB 6208""}"	200	1235	0.098	2026-12-13T22:34:59.477681Z
+leg_sponsors_2003-04_HB_2801	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""HB 2801""}"	200	8382	0.127	2026-12-13T22:35:00.007036Z
+leg_sponsors_2003-04_SB_5144	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""SB 5144""}"	200	928	0.384	2026-12-13T22:35:00.764574Z
+leg_sponsors_2003-04_SB_6564	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""SB 6564""}"	200	4444	0.111	2026-12-13T22:35:00.991212Z
+leg_sponsors_2003-04_HB_2794	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""HB 2794""}"	200	956	0.103	2026-12-13T22:35:01.483268Z
+leg_sponsors_2003-04_ESHB_2736	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""ESHB 2736""}"	200	352	0.106	2026-12-13T22:35:01.985755Z
+leg_sponsors_2003-04_SHB_1571	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""SHB 1571""}"	200	352	0.095	2026-12-13T22:35:02.475060Z
+leg_sponsors_2003-04_SSB_5714	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""SSB 5714""}"	200	352	0.104	2026-12-13T22:35:02.983796Z
+leg_sponsors_2003-04_SSB_5978	GetSponsors	"{""biennium"": ""2003-04"", ""billId"": ""SSB 5978""}"	200	352	0.110	2026-12-13T22:35:03.490266Z
+leg_sponsors_2009-10_HB_1393	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""HB 1393""}"	200	3399	0.385	2026-12-13T22:35:04.264943Z
+leg_sponsors_2009-10_SB_6491	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""SB 6491""}"	200	1552	0.102	2026-12-13T22:35:04.481954Z
+leg_sponsors_2009-10_HB_2591	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""HB 2591""}"	200	962	0.109	2026-12-13T22:35:04.988998Z
+leg_sponsors_2009-10_SB_6402	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""SB 6402""}"	200	663	0.104	2026-12-13T22:35:05.484581Z
+leg_sponsors_2009-10_HB_2615	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""HB 2615""}"	200	2174	0.113	2026-12-13T22:35:05.992867Z
+leg_sponsors_2009-10_SB_6692	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""SB 6692""}"	200	1569	0.104	2026-12-13T22:35:06.483596Z
+leg_sponsors_2009-10_2SHB_1666	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""2SHB 1666""}"	200	352	0.097	2026-12-13T22:35:06.977497Z
+leg_sponsors_2009-10_SHB_2010	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""SHB 2010""}"	200	352	0.093	2026-12-13T22:35:07.472921Z
+leg_sponsors_2009-10_SSB_5719	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""SSB 5719""}"	200	588	0.111	2026-12-13T22:35:07.991159Z
+leg_sponsors_2009-10_SSB_6408	GetSponsors	"{""biennium"": ""2009-10"", ""billId"": ""SSB 6408""}"	200	352	0.094	2026-12-13T22:35:08.474098Z
+leg_sponsors_2015-16_HB_1975	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""HB 1975""}"	200	1263	0.102	2026-12-13T22:35:08.981680Z
+leg_sponsors_2015-16_HB_1410	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""HB 1410""}"	200	2764	0.111	2026-12-13T22:35:09.490674Z
+leg_sponsors_2015-16_HB_2291	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""HB 2291""}"	200	1567	0.123	2026-12-13T22:35:10.003351Z
+leg_sponsors_2015-16_SB_6552	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""SB 6552""}"	200	1563	0.099	2026-12-13T22:35:10.478970Z
+leg_sponsors_2015-16_SB_5474	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""SB 5474""}"	200	1526	0.139	2026-12-13T22:35:11.019385Z
+leg_sponsors_2015-16_SB_5606	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""SB 5606""}"	200	2143	0.335	2026-12-13T22:35:11.715342Z
+leg_sponsors_2015-16_SSB_5257	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""SSB 5257""}"	200	590	0.106	2026-12-13T22:35:11.985677Z
+leg_sponsors_2015-16_SHB_1857	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""SHB 1857""}"	200	352	0.117	2026-12-13T22:35:12.497256Z
+leg_sponsors_2015-16_SHB_1178	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""SHB 1178""}"	200	352	0.097	2026-12-13T22:35:12.977516Z
+leg_sponsors_2015-16_SHB_2341	GetSponsors	"{""biennium"": ""2015-16"", ""billId"": ""SHB 2341""}"	200	352	0.098	2026-12-13T22:35:13.478348Z
+leg_sponsors_2021-22_HB_1029	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""HB 1029""}"	200	3059	0.105	2026-12-13T22:35:13.985510Z
+leg_sponsors_2021-22_HB_1514	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""HB 1514""}"	200	1291	0.099	2026-12-13T22:35:14.479484Z
+leg_sponsors_2021-22_HB_1725	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""HB 1725""}"	200	4907	0.132	2026-12-13T22:35:15.012514Z
+leg_sponsors_2021-22_HB_1370	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""HB 1370""}"	200	5452	0.635	2026-12-13T22:35:16.015355Z
+leg_sponsors_2021-22_HB_1257	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""HB 1257""}"	200	1247	0.098	2026-12-13T22:35:16.121783Z
+leg_sponsors_2021-22_SB_5766	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""SB 5766""}"	200	6591	0.118	2026-12-13T22:35:16.641441Z
+leg_sponsors_2021-22_SHB_1663	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""SHB 1663""}"	200	609	0.097	2026-12-13T22:35:17.121069Z
+leg_sponsors_2021-22_SSB_5271	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""SSB 5271""}"	200	595	0.106	2026-12-13T22:35:17.629595Z
+leg_sponsors_2021-22_SHB_1919	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""SHB 1919""}"	200	639	0.096	2026-12-13T22:35:18.119473Z
+leg_sponsors_2021-22_SHB_1865	GetSponsors	"{""biennium"": ""2021-22"", ""billId"": ""SHB 1865""}"	200	612	0.098	2026-12-13T22:35:18.621376Z
+leg_status_bill_2025-26_1491	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2025-26"", ""billNumber"": ""1491"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2026-12-31T00:00:00""}"	200	26474	0.345	2026-12-13T22:35:19.369096Z
+leg_status_bill_2025-26_1589	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2025-26"", ""billNumber"": ""1589"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2026-12-31T00:00:00""}"	200	17781	0.115	2026-12-13T22:35:19.638911Z
+leg_status_bill_2025-26_1217	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2025-26"", ""billNumber"": ""1217"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2026-12-31T00:00:00""}"	200	25999	0.392	2026-12-13T22:35:20.415235Z
+leg_status_bill_2025-26_26638	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2025-26"", ""billNumber"": ""26638"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2026-12-31T00:00:00""}"	200	1206	0.322	2026-12-13T22:35:20.845613Z
+leg_status_bill_2021-22_1091	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2021-22"", ""billNumber"": ""1091"", ""beginDate"": ""2021-01-01T00:00:00"", ""endDate"": ""2022-12-31T00:00:00""}"	200	30617	0.380	2026-12-13T22:35:21.403556Z
+leg_status_bill_2015-16_1001	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2015-16"", ""billNumber"": ""1001"", ""beginDate"": ""2015-01-01T00:00:00"", ""endDate"": ""2016-12-31T00:00:00""}"	200	2740	0.092	2026-12-13T22:35:21.616081Z
+leg_status_bill_2009-10_1001	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2009-10"", ""billNumber"": ""1001"", ""beginDate"": ""2009-01-01T00:00:00"", ""endDate"": ""2010-12-31T00:00:00""}"	200	6910	0.115	2026-12-13T22:35:22.138265Z
+leg_status_bill_2003-04_1001	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2003-04"", ""billNumber"": ""1001"", ""beginDate"": ""2003-01-01T00:00:00"", ""endDate"": ""2004-12-31T00:00:00""}"	200	10897	0.095	2026-12-13T22:35:22.618924Z
+leg_status_bill_2001-02_1001	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""2001-02"", ""billNumber"": ""1001"", ""beginDate"": ""2001-01-01T00:00:00"", ""endDate"": ""2002-12-31T00:00:00""}"	200	9510	0.101	2026-12-13T22:35:23.124849Z
+leg_status_bill_1995-96_1010	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""1995-96"", ""billNumber"": ""1010"", ""beginDate"": ""1995-01-01T00:00:00"", ""endDate"": ""1996-12-31T00:00:00""}"	200	436	0.091	2026-12-13T22:35:23.615055Z
+leg_status_bill_1991-92_1001	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""1991-92"", ""billNumber"": ""1001"", ""beginDate"": ""1991-01-01T00:00:00"", ""endDate"": ""1992-12-31T00:00:00""}"	200	436	0.316	2026-12-13T22:35:24.339487Z
+leg_status_bill_1991-92_5001	GetLegislativeStatusChangesByBillNumber	"{""biennium"": ""1991-92"", ""billNumber"": ""5001"", ""beginDate"": ""1991-01-01T00:00:00"", ""endDate"": ""1992-12-31T00:00:00""}"	200	436	0.092	2026-12-13T22:35:24.615251Z
+leg_status_billid_2025-26_2SHB_1491	GetLegislativeStatusChangesByBillId	"{""biennium"": ""2025-26"", ""billId"": ""2SHB 1491"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2026-12-31T00:00:00""}"	200	3967	0.129	2026-12-13T22:35:25.152646Z
+leg_status_billid_2025-26_SHB_1491	GetLegislativeStatusChangesByBillId	"{""biennium"": ""2025-26"", ""billId"": ""SHB 1491"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2026-12-31T00:00:00""}"	200	6375	0.369	2026-12-13T22:35:25.892493Z
+leg_status_range_2025-26_full	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2025-26"", ""beginDate"": ""2025-01-01T00:00:00"", ""endDate"": ""2026-12-31T00:00:00""}"	200	13574753	82.450	2026-12-13T22:36:48.473440Z
+leg_status_range_2025-26_trailing3	GetLegislativeStatusChangesByDateRange	"{""biennium"": ""2025-26"", ""beginDate"": ""2026-12-10T00:00:00"", ""endDate"": ""2026-12-13T00:00:00""}"	200	433	0.095	2026-12-13T22:36:48.896853Z
+leg_GetLegislativeBillListFeatureData	GetLegislativeBillListFeatureData	{}	500	3457	30.329	2026-12-13T22:37:19.631561Z
+leg_GetPreFiledLegislationInfo	GetPreFiledLegislationInfo	{}	200	59641	0.591	2026-12-13T22:37:20.228989Z
+leg_passed_legislature_2025-26	GetLegislationPassedLegislature	"{""biennium"": ""2025-26""}"	200	304855	0.506	2026-12-13T22:37:20.742278Z
+leg_rollcalls_2025-26_2179	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""2179""}"	200	22145	0.130	2026-12-13T22:37:20.889380Z
+leg_rollcalls_2025-26_5219	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""5219""}"	200	22821	0.144	2026-12-13T22:37:21.404356Z
+leg_rollcalls_2025-26_2385	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""2385""}"	200	13576	0.127	2026-12-13T22:37:21.887219Z
+leg_rollcalls_2025-26_6066	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""6066""}"	200	18173	0.122	2026-12-13T22:37:22.382162Z
+leg_rollcalls_2025-26_5334	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""5334""}"	200	13541	0.118	2026-12-13T22:37:22.878382Z
+leg_rollcalls_2025-26_1351	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""1351""}"	200	22135	0.122	2026-12-13T22:37:23.382108Z
+leg_rollcalls_2025-26_2338	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""2338""}"	200	13566	0.121	2026-12-13T22:37:23.881186Z
+leg_rollcalls_2025-26_1615	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""1615""}"	200	13537	0.135	2026-12-13T22:37:24.394666Z
+leg_rollcalls_2025-26_1119	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""1119""}"	200	13503	0.118	2026-12-13T22:37:24.878139Z
+leg_rollcalls_2025-26_6137	GetRollCalls	"{""biennium"": ""2025-26"", ""billNumber"": ""6137""}"	200	18165	0.121	2026-12-13T22:37:25.380644Z
+leg_rollcalls_1991-92_1001	GetRollCalls	"{""biennium"": ""1991-92"", ""billNumber"": ""1001""}"	200	8840	0.367	2026-12-13T22:37:26.126603Z
+leg_rollcalls_1997-98_1001	GetRollCalls	"{""biennium"": ""1997-98"", ""billNumber"": ""1001""}"	200	355	0.092	2026-12-13T22:37:26.352300Z
+leg_rollcalls_2003-04_1001	GetRollCalls	"{""biennium"": ""2003-04"", ""billNumber"": ""1001""}"	200	26583	0.125	2026-12-13T22:37:26.885039Z
+leg_rollcalls_2009-10_1001	GetRollCalls	"{""biennium"": ""2009-10"", ""billNumber"": ""1001""}"	200	8828	0.117	2026-12-13T22:37:27.376798Z
+leg_rollcalls_2015-16_1001	GetRollCalls	"{""biennium"": ""2015-16"", ""billNumber"": ""1001""}"	200	355	0.093	2026-12-13T22:37:27.853316Z
+leg_rollcalls_2021-22_1001	GetRollCalls	"{""biennium"": ""2021-22"", ""billNumber"": ""1001""}"	200	13521	0.797	2026-12-13T22:37:29.056984Z

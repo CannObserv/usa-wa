@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2015-16</biennium><billId>SB
+      6552</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>564</Id><Name>McAuliffe</Name><LongName>Senator
+        McAuliffe</LongName><Agency>Senate</Agency><Acronym>MCAU</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7600</Phone><Email>Rosemary.McAuliffe@leg.wa.gov</Email><FirstName>Rosemary</FirstName><LastName>McAuliffe</LastName></Sponsor><Sponsor><Id>1407</Id><Name>Chase</Name><LongName>Senator
+        Chase</LongName><Agency>Senate</Agency><Acronym>CHAS</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7662</Phone><Email>Maralyn.Chase@leg.wa.gov</Email><FirstName>Maralyn</FirstName><LastName>Chase</LastName></Sponsor><Sponsor><Id>14209</Id><Name>Dammeier</Name><LongName>Senator
+        Dammeier</LongName><Agency>Senate</Agency><Acronym>DAMM</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7648</Phone><Email>Bruce.Dammeier@leg.wa.gov</Email><FirstName>Bruce</FirstName><LastName>Dammeier</LastName></Sponsor><Sponsor><Id>15821</Id><Name>Frockt</Name><LongName>Senator
+        Frockt</LongName><Agency>Senate</Agency><Acronym>FROC</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7690</Phone><Email>David.Frockt@leg.wa.gov</Email><FirstName>David</FirstName><LastName>Frockt</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1563'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:09 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="aa8cd23c095e06970c1841e8b66cb514", dtSInfo;desc="0", dtRpid;desc="-1697554488"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

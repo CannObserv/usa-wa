@@ -1,0 +1,68 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>ESB
+      5235</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '269'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"
+        xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><soap:Body><GetSponsorsResponse
+        xmlns=\"http://WSLWebServices.leg.wa.gov/\"><GetSponsorsResult><Sponsor><Id>27211</Id><Name>Wellman</Name><LongName>Senator
+        Wellman</LongName><Agency>Senate</Agency><Acronym>WELL</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7641</Phone><Email>lisa.wellman@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Wellman</LastName></Sponsor><Sponsor><Id>27211</Id><Name>Wellman</Name><LongName>Senator
+        Wellman</LongName><Agency>Senate</Agency><Acronym>WELL</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7641</Phone><Email>lisa.wellman@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Wellman</LastName></Sponsor><Sponsor><Id>15813</Id><Name>Harris</Name><LongName>Senator
+        Harris</LongName><Agency>Senate</Agency><Acronym>HARR</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7632</Phone><Email>paul.harris@leg.wa.gov</Email><FirstName>Paul</FirstName><LastName>Harris</LastName></Sponsor><Sponsor><Id>15813</Id><Name>Harris</Name><LongName>Senator
+        Harris</LongName><Agency>Senate</Agency><Acronym>HARR</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7632</Phone><Email>paul.harris@leg.wa.gov</Email><FirstName>Paul</FirstName><LastName>Harris</LastName></Sponsor><Sponsor><Id>31536</Id><Name>Nobles</Name><LongName>Senator
+        Nobles</LongName><Agency>Senate</Agency><Acronym>NOBL</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7654</Phone><Email>T'wina.Nobles@leg.wa.gov</Email><FirstName>T'wina</FirstName><LastName>Nobles</LastName></Sponsor><Sponsor><Id>31536</Id><Name>Nobles</Name><LongName>Senator
+        Nobles</LongName><Agency>Senate</Agency><Acronym>NOBL</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7654</Phone><Email>T'wina.Nobles@leg.wa.gov</Email><FirstName>T'wina</FirstName><LastName>Nobles</LastName></Sponsor><Sponsor><Id>27290</Id><Name>Salda\xF1a</Name><LongName>Senator
+        Salda\xF1a</LongName><Agency>Senate</Agency><Acronym>SALD</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7688</Phone><Email>rebecca.saldana@leg.wa.gov</Email><FirstName>Rebecca</FirstName><LastName>Salda\xF1a</LastName></Sponsor><Sponsor><Id>27290</Id><Name>Salda\xF1a</Name><LongName>Senator
+        Salda\xF1a</LongName><Agency>Senate</Agency><Acronym>SALD</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7688</Phone><Email>rebecca.saldana@leg.wa.gov</Email><FirstName>Rebecca</FirstName><LastName>Salda\xF1a</LastName></Sponsor><Sponsor><Id>29090</Id><Name>C.
+        Wilson</Name><LongName>Senator C. Wilson</LongName><Agency>Senate</Agency><Acronym>WICL</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7658</Phone><Email>claire.wilson@leg.wa.gov</Email><FirstName>Claire</FirstName><LastName>Wilson</LastName></Sponsor><Sponsor><Id>29090</Id><Name>C.
+        Wilson</Name><LongName>Senator C. Wilson</LongName><Agency>Senate</Agency><Acronym>WICL</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7658</Phone><Email>claire.wilson@leg.wa.gov</Email><FirstName>Claire</FirstName><LastName>Wilson</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>"
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3338'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:39 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="0417ae846836bed2c547f8b98f89f169", dtSInfo;desc="0", dtRpid;desc="1378678590"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

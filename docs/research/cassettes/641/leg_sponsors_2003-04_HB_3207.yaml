@@ -1,0 +1,120 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2003-04</biennium><billId>HB
+      3207</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"
+        xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><soap:Body><GetSponsorsResponse
+        xmlns=\"http://WSLWebServices.leg.wa.gov/\"><GetSponsorsResult><Sponsor><Id>1586</Id><Name>Carrell</Name><LongName>Representative
+        Carrell</LongName><Agency>House</Agency><Acronym>CARR</Acronym><Type>Primary</Type><Order>1</Order><Phone>(360)
+        786-7958</Phone><Email>carrell_mi@leg.wa.gov</Email><FirstName>Mike</FirstName><LastName>Carrell</LastName></Sponsor><Sponsor><Id>8238</Id><Name>Bailey</Name><LongName>Representative
+        Bailey</LongName><Agency>House</Agency><Acronym>BAIL</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7914</Phone><Email>BAILEY_BA@leg.wa.gov</Email><FirstName>Barbara</FirstName><LastName>Bailey</LastName></Sponsor><Sponsor><Id>1648</Id><Name>McMahan</Name><LongName>Representative
+        McMahan</LongName><Agency>House</Agency><Acronym>MCMA</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7802</Phone><Email>MCMAHAN_LO@leg.wa.gov</Email><FirstName>Lois</FirstName><LastName>McMahan</LastName></Sponsor><Sponsor><Id>2158</Id><Name>Bush</Name><LongName>Representative
+        Bush</LongName><Agency>House</Agency><Acronym>BUSH</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7824</Phone><Email>bush_ro@leg.wa.gov</Email><FirstName>Roger</FirstName><LastName>Bush</LastName></Sponsor><Sponsor><Id>8240</Id><Name>Hinkle</Name><LongName>Representative
+        Hinkle</LongName><Agency>House</Agency><Acronym>HINK</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7808</Phone><Email>HINKLE_BI@leg.wa.gov</Email><FirstName>Bill</FirstName><LastName>Hinkle</LastName></Sponsor><Sponsor><Id>1572</Id><Name>Cairnes</Name><LongName>Representative
+        Cairnes</LongName><Agency>House</Agency><Acronym>CAIR</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7858</Phone><Email>cairnes_ja@LEG.WA.GOV</Email><FirstName>Jack</FirstName><LastName>Cairnes</LastName></Sponsor><Sponsor><Id>8235</Id><Name>Kristiansen</Name><LongName>Representative
+        Kristiansen</LongName><Agency>House</Agency><Acronym>KRIS</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7967</Phone><Email>KRISTIAN_DA@leg.wa.gov</Email><FirstName>Dan</FirstName><LastName>Kristiansen</LastName></Sponsor><Sponsor><Id>658</Id><Name>Talcott</Name><LongName>Representative
+        Talcott</LongName><Agency>House</Agency><Acronym>TALC</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7890</Phone><Email>talcott_gi@leg.wa.gov</Email><FirstName>Gigi</FirstName><LastName>Talcott</LastName></Sponsor><Sponsor><Id>1573</Id><Name>Crouse</Name><LongName>Representative
+        Crouse</LongName><Agency>House</Agency><Acronym>CROU</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7820</Phone><Email>crouse_la@leg.wa.gov</Email><FirstName>Larry</FirstName><LastName>Crouse</LastName></Sponsor><Sponsor><Id>1574</Id><Name>Delvin</Name><LongName>Representative
+        Delvin</LongName><Agency>House</Agency><Acronym>DELV</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7986</Phone><Email>delvin_je@leg.wa.gov</Email><FirstName>Jerome</FirstName><LastName>Delvin</LastName></Sponsor><Sponsor><Id>7635</Id><Name>Orcutt</Name><LongName>Representative
+        Orcutt</LongName><Agency>House</Agency><Acronym>ORCU</Acronym><Type>Secondary</Type><Order>11</Order><Phone>(360)
+        786-7812</Phone><Email>orcutt_ed@leg.wa.gov</Email><FirstName>Ed</FirstName><LastName>Orcutt</LastName></Sponsor><Sponsor><Id>2160</Id><Name>Sump</Name><LongName>Representative
+        Sump</LongName><Agency>House</Agency><Acronym>SUMP</Acronym><Type>Secondary</Type><Order>12</Order><Phone>(360)
+        786-7908</Phone><Email>SUMP_RO@leg.wa.gov</Email><FirstName>Bob</FirstName><LastName>Sump</LastName></Sponsor><Sponsor><Id>5163</Id><Name>Pearson</Name><LongName>Representative
+        Pearson</LongName><Agency>House</Agency><Acronym>PEAR</Acronym><Type>Secondary</Type><Order>13</Order><Phone>(360)
+        786-7816</Phone><Email>pearson_ki@leg.wa.gov</Email><FirstName>Kirk</FirstName><LastName>Pearson</LastName></Sponsor><Sponsor><Id>2172</Id><Name>Mielke</Name><LongName>Representative
+        Mielke</LongName><Agency>House</Agency><Acronym>MIEL</Acronym><Type>Secondary</Type><Order>14</Order><Phone>(360)
+        786-7850</Phone><Email>mielke_th@leg.wa.gov</Email><FirstName>Tom</FirstName><LastName>Mielke</LastName></Sponsor><Sponsor><Id>8237</Id><Name>Condotta</Name><LongName>Representative
+        Condotta</LongName><Agency>House</Agency><Acronym>COND</Acronym><Type>Secondary</Type><Order>15</Order><Phone>(360)
+        786-7954</Phone><Email>CONDOTTA_CA@leg.wa.gov</Email><FirstName>Cary</FirstName><LastName>Condotta</LastName></Sponsor><Sponsor><Id>2167</Id><Name>Benson</Name><LongName>Representative
+        Benson</LongName><Agency>House</Agency><Acronym>BENS</Acronym><Type>Secondary</Type><Order>16</Order><Phone>(360)
+        786-7610</Phone><Email>benson_br@leg.wa.gov</Email><FirstName>Brad</FirstName><LastName>Benson</LastName></Sponsor><Sponsor><Id>5164</Id><Name>Roach</Name><LongName>Representative
+        Roach</LongName><Agency>House</Agency><Acronym>ROAD</Acronym><Type>Secondary</Type><Order>17</Order><Phone>(360)
+        786-7846</Phone><Email>ROACH_DA@leg.wa.gov</Email><FirstName>Dan</FirstName><LastName>Roach</LastName></Sponsor><Sponsor><Id>1584</Id><Name>Boldt</Name><LongName>Representative
+        Boldt</LongName><Agency>House</Agency><Acronym>BOLD</Acronym><Type>Secondary</Type><Order>18</Order><Phone>(360)
+        786-7994</Phone><Email>boldt_ma@leg.wa.gov</Email><FirstName>Marc</FirstName><LastName>Boldt</LastName></Sponsor><Sponsor><Id>8213</Id><Name>Shabro</Name><LongName>Representative
+        Shabro</LongName><Agency>House</Agency><Acronym>SHAB</Acronym><Type>Secondary</Type><Order>19</Order><Phone>(360)
+        786-7866</Phone><Email>SHABRO_JA@leg.wa.gov</Email><FirstName>Jan</FirstName><LastName>Shabro</LastName></Sponsor><Sponsor><Id>8236</Id><Name>Newhouse</Name><LongName>Representative
+        Newhouse</LongName><Agency>House</Agency><Acronym>NEWH</Acronym><Type>Secondary</Type><Order>20</Order><Phone>(360)
+        786-7874</Phone><Email>NEWHOUSE_DA@leg.wa.gov</Email><FirstName>Daniel</FirstName><LastName>Newhouse</LastName></Sponsor><Sponsor><Id>3430</Id><Name>Holmquist</Name><LongName>Representative
+        Holmquist</LongName><Agency>House</Agency><Acronym>HOLJ</Acronym><Type>Secondary</Type><Order>21</Order><Phone>(360)
+        786-7932</Phone><Email>holmquis_ja@leg.wa.gov</Email><FirstName>Jan\xE9a</FirstName><LastName>Holmquist</LastName></Sponsor><Sponsor><Id>8297</Id><Name>Priest</Name><LongName>Representative
+        Priest</LongName><Agency>House</Agency><Acronym>PRIE</Acronym><Type>Secondary</Type><Order>22</Order><Phone>(360)
+        786-7830</Phone><Email>PRIEST_SK@leg.wa.gov</Email><FirstName>Skip</FirstName><LastName>Priest</LastName></Sponsor><Sponsor><Id>5159</Id><Name>Ahern</Name><LongName>Representative
+        Ahern</LongName><Agency>House</Agency><Acronym>AHER</Acronym><Type>Secondary</Type><Order>23</Order><Phone>(360)
+        786-7962</Phone><Email>ahern_jo@leg.wa.gov</Email><FirstName>John</FirstName><LastName>Ahern</LastName></Sponsor><Sponsor><Id>2157</Id><Name>Alexander</Name><LongName>Representative
+        Alexander</LongName><Agency>House</Agency><Acronym>ALEX</Acronym><Type>Secondary</Type><Order>24</Order><Phone>(360)
+        786-7990</Phone><Email>alexande_ga@leg.wa.gov</Email><FirstName>Gary</FirstName><LastName>Alexander</LastName></Sponsor><Sponsor><Id>3469</Id><Name>Chandler</Name><LongName>Representative
+        Chandler</LongName><Agency>House</Agency><Acronym>CHAB</Acronym><Type>Secondary</Type><Order>25</Order><Phone>(360)
+        786-7960</Phone><Email>chandler_br@leg.wa.gov</Email><FirstName>Bruce</FirstName><LastName>Chandler</LastName></Sponsor><Sponsor><Id>5161</Id><Name>Armstrong</Name><LongName>Representative
+        Armstrong</LongName><Agency>House</Agency><Acronym>ARMS</Acronym><Type>Secondary</Type><Order>26</Order><Phone>(360)
+        786-7832</Phone><Email>armstron_mi@leg.wa.gov</Email><FirstName>Mike</FirstName><LastName>Armstrong</LastName></Sponsor><Sponsor><Id>1587</Id><Name>Clements</Name><LongName>Representative
+        Clements</LongName><Agency>House</Agency><Acronym>CLEM</Acronym><Type>Secondary</Type><Order>27</Order><Phone
+        /><Email>CLEMENTS_JI@leg.wa.gov</Email><FirstName>Jim</FirstName><LastName>Clements</LastName></Sponsor><Sponsor><Id>1609</Id><Name>Skinner</Name><LongName>Representative
+        Skinner</LongName><Agency>House</Agency><Acronym>SKIN</Acronym><Type>Secondary</Type><Order>28</Order><Phone>(360)
+        786-7810</Phone><Email>skinner_ma@leg.wa.gov</Email><FirstName>Mary</FirstName><LastName>Skinner</LastName></Sponsor><Sponsor><Id>1585</Id><Name>Buck</Name><LongName>Representative
+        Buck</LongName><Agency>House</Agency><Acronym>BUCK</Acronym><Type>Secondary</Type><Order>29</Order><Phone>(360)
+        786-7916</Phone><Email>buck_ji@leg.wa.gov</Email><FirstName>Jim</FirstName><LastName>Buck</LastName></Sponsor><Sponsor><Id>4563</Id><Name>Woods</Name><LongName>Representative
+        Woods</LongName><Agency>House</Agency><Acronym>WOOB</Acronym><Type>Secondary</Type><Order>30</Order><Phone>(360)
+        786-7842</Phone><Email>woods_be@leg.wa.gov</Email><FirstName>Beverly</FirstName><LastName>Woods</LastName></Sponsor><Sponsor><Id>7671</Id><Name>Nixon</Name><LongName>Representative
+        Nixon</LongName><Agency>House</Agency><Acronym>NIXO</Acronym><Type>Secondary</Type><Order>31</Order><Phone>(360)
+        786-7878</Phone><Email>nixon_to@leg.wa.gov</Email><FirstName>Toby</FirstName><LastName>Nixon</LastName></Sponsor><Sponsor><Id>1887</Id><Name>McDonald</Name><LongName>Representative
+        McDonald</LongName><Agency>House</Agency><Acronym>MCDO</Acronym><Type>Secondary</Type><Order>32</Order><Phone>(360)
+        786-7948</Phone><Email>mcdonald_jo@leg.wa.gov</Email><FirstName>Joyce</FirstName><LastName>McDonald</LastName></Sponsor><Sponsor><Id>3972</Id><Name>Cox</Name><LongName>Representative
+        Cox</LongName><Agency>House</Agency><Acronym>COX </Acronym><Type>Secondary</Type><Order>33</Order><Phone>(360)
+        786-7942</Phone><Email>cox_do@leg.wa.gov</Email><FirstName>Don</FirstName><LastName>Cox</LastName></Sponsor><Sponsor><Id>3249</Id><Name>Schindler</Name><LongName>Representative
+        Schindler</LongName><Agency>House</Agency><Acronym>SCHI</Acronym><Type>Secondary</Type><Order>34</Order><Phone>(360)
+        786-7984</Phone><Email>schindle_ly@leg.wa.gov</Email><FirstName>Lynn</FirstName><LastName>Schindler</LastName></Sponsor><Sponsor><Id>652</Id><Name>Schoesler</Name><LongName>Representative
+        Schoesler</LongName><Agency>House</Agency><Acronym>SCHO</Acronym><Type>Secondary</Type><Order>35</Order><Phone>(360)
+        786-7844</Phone><Email>schoesle_ma@leg.wa.gov</Email><FirstName>Mark</FirstName><LastName>Schoesler</LastName></Sponsor><Sponsor><Id>9710</Id><Name>Rodne</Name><LongName>Representative
+        Rodne</LongName><Agency>House</Agency><Acronym>RODN</Acronym><Type>Secondary</Type><Order>36</Order><Phone>(360)
+        786-7852</Phone><Email>RODNE_JA@leg.wa.gov</Email><FirstName>Jay</FirstName><LastName>Rodne</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>"
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '11038'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:58 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="2e2ce64fe211213f2de589cd4e0101b1", dtSInfo;desc="0", dtRpid;desc="-1086641164"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

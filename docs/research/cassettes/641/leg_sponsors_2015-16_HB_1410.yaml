@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2015-16</biennium><billId>HB
+      1410</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>10249</Id><Name>Takko</Name><LongName>Representative
+        Takko</LongName><Agency>House</Agency><Acronym>TAKK</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7806</Phone><Email>Dean.Takko@leg.wa.gov</Email><FirstName>Dean</FirstName><LastName>Takko</LastName></Sponsor><Sponsor><Id>18038</Id><Name>Muri</Name><LongName>Representative
+        Muri</LongName><Agency>House</Agency><Acronym>MURI</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7890</Phone><Email>Dick.Muri@leg.wa.gov</Email><FirstName>Dick</FirstName><LastName>Muri</LastName></Sponsor><Sponsor><Id>20753</Id><Name>Kilduff</Name><LongName>Representative
+        Kilduff</LongName><Agency>House</Agency><Acronym>KILD</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7958</Phone><Email>Christine.Kilduff@leg.wa.gov</Email><FirstName>Christine</FirstName><LastName>Kilduff</LastName></Sponsor><Sponsor><Id>4006</Id><Name>Zeiger</Name><LongName>Representative
+        Zeiger</LongName><Agency>House</Agency><Acronym>ZEIG</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7968</Phone><Email>Hans.Zeiger@leg.wa.gov</Email><FirstName>Hans</FirstName><LastName>Zeiger</LastName></Sponsor><Sponsor><Id>17213</Id><Name>Manweller</Name><LongName>Representative
+        Manweller</LongName><Agency>House</Agency><Acronym>MANW</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7808</Phone><Email>Matt.Manweller@leg.wa.gov</Email><FirstName>Matt</FirstName><LastName>Manweller</LastName></Sponsor><Sponsor><Id>17158</Id><Name>Pike</Name><LongName>Representative
+        Pike</LongName><Agency>House</Agency><Acronym>PIKE</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7812</Phone><Email>Liz.Pike@leg.wa.gov</Email><FirstName>Liz</FirstName><LastName>Pike</LastName></Sponsor><Sponsor><Id>15809</Id><Name>Stanford</Name><LongName>Representative
+        Stanford</LongName><Agency>House</Agency><Acronym>STAN</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7928</Phone><Email>Derek.Stanford@leg.wa.gov</Email><FirstName>Derek</FirstName><LastName>Stanford</LastName></Sponsor><Sponsor><Id>8237</Id><Name>Condotta</Name><LongName>Representative
+        Condotta</LongName><Agency>House</Agency><Acronym>COND</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7954</Phone><Email>Cary.Condotta@leg.wa.gov</Email><FirstName>Cary</FirstName><LastName>Condotta</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2764'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:08 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="2ba30d9abb2934f16691aea3a1cc38ec", dtSInfo;desc="0", dtRpid;desc="-657980091"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

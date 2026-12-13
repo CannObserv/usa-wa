@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>SB
+      5367</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>14205</Id><Name>Orwall</Name><LongName>Senator
+        Orwall</LongName><Agency>Senate</Agency><Acronym>ORWA</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7664</Phone><Email>tina.orwall@leg.wa.gov</Email><FirstName>Tina</FirstName><LastName>Orwall</LastName></Sponsor><Sponsor><Id>972</Id><Name>Conway</Name><LongName>Senator
+        Conway</LongName><Agency>Senate</Agency><Acronym>CONW</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7656</Phone><Email>steve.conway@leg.wa.gov</Email><FirstName>Steve</FirstName><LastName>Conway</LastName></Sponsor><Sponsor><Id>10030</Id><Name>Hasegawa</Name><LongName>Senator
+        Hasegawa</LongName><Agency>Senate</Agency><Acronym>HASE</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7616</Phone><Email>bob.hasegawa@leg.wa.gov</Email><FirstName>Bob</FirstName><LastName>Hasegawa</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1247'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:09 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="60f5ad199647833a73477d30581f853a", dtSInfo;desc="0", dtRpid;desc="-9289165"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
