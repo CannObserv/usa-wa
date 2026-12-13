@@ -20,6 +20,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_COMMITTEE,
     KIND_COMMITTEE_CHAIR,
     KIND_COMMITTEE_CHAIR_ELECT,
+    KIND_HOUSE,
     KIND_PARTY,
     KIND_PRESIDENT,
     KIND_SENATE,
@@ -45,6 +46,7 @@ from usa_wa_pipeline.conformed.spans import (
     entity_index,
     roster_records,
     roster_resolution,
+    without_future_bienniums,
 )
 from usa_wa_pipeline.conformed.wire import committee_rosters, sponsor_wire_rows
 
@@ -1998,3 +2000,147 @@ def test_a_projected_officer_joins_the_wsl_family_from_the_next_biennium_s_listi
 def test_no_proposal_builds_no_projected_officer() -> None:
     families = build_families(_projected_inputs(), current_biennium=CURRENT, as_of=ALL_DUE)
     assert not [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR_ELECT]
+
+
+# --- #717: the flip's seatless ghost ------------------------------------------------------
+
+KILDUFF, JACOBSEN, TORRES = "20753", "31528", "34047"
+SITTING = [str(n) for n in range(1, 20)]
+NEWCOMERS = [f"9{n}" for n in range(5)]
+FLIP_BIENNIUMS = ("2019-20", "2021-22", "2023-24", "2025-26", "2027-28")
+EVE = date(2027, 1, 10)
+
+
+def _house_row(member_id: str, biennium: str, **over) -> dict:
+    return _sponsor(member_id, biennium, agency="House", district="28", **over)
+
+
+def _house_seat(member_id: str, frm: date, to: date | None, *, current: str) -> TenureSpan:
+    return TenureSpan(
+        member_id=member_id,
+        kind=KIND_HOUSE,
+        discriminator="ld-28-position-1",
+        start_biennium=term_biennium_on(frm),
+        end_biennium=term_biennium_on(to) if to else current,
+        valid_from=frm,
+        valid_to=to,
+        is_active=to is None,
+        terms=WA_TERMS,
+    )
+
+
+def _flip_inputs() -> SpanInputs:
+    """The 2027-28 flip as #451 rehearsed it, in miniature. WSL's 2027-28 committee rosters are
+    2025-26's carried forward, so the newcomers sit on none: coverage 20/27 = 0.74, under the
+    floor, while 2025-26 clears it (21/22). Kilduff left in 2020 and is listed every biennium
+    since; Jacobsen lost in 2026 and is carried forward on her committees; Torres is a senator
+    off the carried-forward rosters (her LD8 seat is an operator event, out of this frame)."""
+    sponsors, committees = [], []
+    for b in FLIP_BIENNIUMS:
+        for m in [*SITTING, JACOBSEN]:
+            sponsors.append(_house_row(m, b))
+            committees.append(_committee_member(m, b))
+        sponsors.append(_house_row(KILDUFF, b))
+        sponsors.append(_sponsor(TORRES, b, district="15", party="R"))
+        if b <= "2025-26":
+            committees.append(_committee_member(TORRES, b))
+    committees.append(_committee_member(KILDUFF, "2019-20"))
+    sponsors += [_house_row(m, "2027-28") for m in NEWCOMERS]
+    return SpanInputs(
+        sponsors=sponsors,
+        committee_members=committees,
+        events=[SuccessionEvent(JACOBSEN, "departed", EVE)],
+    )
+
+
+def _flip_house(current: str) -> list[TenureSpan]:
+    """The House family as the ballot builds it: no seat for Kilduff after 2020, Jacobsen's
+    closing at the flip, the newcomers' opening on it."""
+    first, flip = date(2019, 1, 14), date(2027, 1, 11)
+    after = current == "2027-28"
+    return [
+        *(_house_seat(m, first, None, current=current) for m in SITTING),
+        _house_seat(KILDUFF, first, date(2021, 1, 10), current=current),
+        _house_seat(JACOBSEN, first, EVE if after else None, current=current),
+        *((_house_seat(m, flip, None, current=current) for m in NEWCOMERS) if after else ()),
+    ]
+
+
+def _pinned_build(monkeypatch, *, pin: str | None, today: date) -> list[TenureSpan]:
+    if pin:
+        monkeypatch.setenv("USA_WA_BIENNIUM", pin)
+    else:
+        monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
+    current, as_of = current_biennium(today=today), as_of_date(today=today)
+    return build_all_spans(
+        without_future_bienniums(_flip_inputs(), current_biennium=current),
+        current_biennium=current,
+        as_of=as_of,
+        extra_observations=NO_DEEPENING,
+        house_spans=_flip_house(current),
+    )
+
+
+def _party(spans: list[TenureSpan], member_id: str) -> list[tuple]:
+    return [
+        (s.valid_from, s.valid_to)
+        for s in spans
+        if s.member_id == member_id and s.kind == KIND_PARTY
+    ]
+
+
+def _seatless_active_party(spans: list[TenureSpan]) -> set[str]:
+    seated = {s.member_id for s in spans if s.kind in (KIND_HOUSE, KIND_SENATE) and s.is_active}
+    return {s.member_id for s in spans if s.kind == KIND_PARTY and s.is_active} - seated
+
+
+def test_the_flip_build_publishes_no_active_party_span_without_a_seat(monkeypatch, caplog) -> None:
+    """#717: under the 2027-28 pin the stale screen is off (coverage under the floor), and
+    Kilduff's 2027-28 listing re-opened her 2015 party span with no seat. The House family
+    seats her nowhere that term, so the row is dropped and her span ends where production
+    ends it today, at the 2019-20 term's last day."""
+    with caplog.at_level("INFO"):
+        spans = _pinned_build(monkeypatch, pin="2027-28", today=date(2026, 12, 13))
+    assert any(r.getMessage() == "stale_exclusion_skipped_low_coverage" for r in caplog.records)
+    assert _seatless_active_party(spans) == set()
+    assert _party(spans, KILDUFF) == [(date(2019, 1, 14), date(2021, 1, 10))]
+    assert sum(1 for s in spans if s.kind == KIND_PARTY and s.is_active) == 19 + 5 + 1
+
+
+def test_the_eve_of_the_flip_builds_what_it_did(monkeypatch) -> None:
+    """The 01-10 nightly (2025-26, coverage clears the floor): the stale screen already drops
+    Kilduff, so the seat signal adds nothing and every span is the one it was."""
+    spans = _pinned_build(monkeypatch, pin=None, today=EVE)
+    monkeypatch.setattr(spans_module, "seatless_exclusions", lambda *a, **k: set())
+    assert _pinned_build(monkeypatch, pin=None, today=EVE) == spans
+    assert _party(spans, KILDUFF) == [(date(2019, 1, 14), date(2021, 1, 10))]
+    assert _party(spans, JACOBSEN) == [(date(2019, 1, 14), None)]
+
+
+def test_the_flip_keeps_the_hazards_spans(monkeypatch) -> None:
+    """Jacobsen is on the carried-forward committees, so the rule never reaches her: her
+    `departed` closes her once, at the flip. Torres is Senate-listed: her row is her seat,
+    and a missing House seat says nothing about her party."""
+    spans = _pinned_build(monkeypatch, pin="2027-28", today=date(2026, 12, 13))
+    assert _party(spans, JACOBSEN) == [(date(2019, 1, 14), EVE)]
+    assert _party(spans, TORRES) == [(date(2019, 1, 14), None)]
+    assert {s.member_id for s in spans if s.kind == KIND_SENATE and s.is_active} == {TORRES}
+
+
+def test_history_s_seatless_appointee_keeps_its_party_span() -> None:
+    """The scope is the current biennium. In history a House listing with no House seat and
+    no committee is a mid-term appointee the ballot-built family can't seat (#717's ten,
+    Carol Gregory 2015-16 among them), not a ghost: their party span stays."""
+    sponsors = [_house_row(m, b) for m in SITTING for b in ("2013-14", "2015-16", CURRENT)]
+    sponsors += [_house_row("21043", "2013-14"), _house_row("21043", "2015-16")]
+    committees = [_committee_member(m, b) for m in SITTING for b in ("2013-14", "2015-16", CURRENT)]
+    committees.append(_committee_member("21043", "2013-14"))
+    spans = build_all_spans(
+        SpanInputs(sponsors=sponsors, committee_members=committees, events=[]),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+        extra_observations=NO_DEEPENING,
+        house_spans=NO_HOUSE,
+        stale_min_coverage=0.99,
+    )
+    assert _party(spans, "21043") == [(date(2013, 1, 14), date(2017, 1, 8))]

@@ -32,6 +32,14 @@ committee-active (verified against 1999-00→2025-26; the Speaker sits on Rules)
   ``departed`` dates it, as for any departure; the precise signal (on a committee roster
   once, then off) needs committee-roster history staging doesn't keep.
 
+- **The seat, where the floor is off** (#717, :func:`seatless_exclusions`): in the current
+  biennium a stale candidate is also excluded, whatever the coverage, when the House family
+  seats them nowhere that term. At the term flip WSL's committee rosters are the outgoing
+  ones carried forward, so coverage sits under the floor until session organizes them, and
+  a long-gone member's listing (Kilduff, 2027-28) re-opened her party span. The caller
+  supplies the seats and scopes it: never history, where a seatless House party span is a
+  mid-term appointee the ballot-built House family has no seat for.
+
 The sibling mover exclusion (#105 (a)) needs no external data and lives in
 ``usa_wa_facts_seats.house.roster.build_house_roster``.
 """
@@ -191,3 +199,48 @@ def stale_exclusions_by_biennium(
         _log_exclusions(named, stale, biennium)
         exclusions[biennium] = stale
     return exclusions
+
+
+def seatless_exclusions(
+    members_by_biennium: dict[str, list[dict[str, Any]]],
+    committee_ids_by_biennium: dict[str, set[str]],
+    *,
+    biennium: str,
+    house_seated_ids: set[str],
+) -> set[str]:
+    """The ``biennium`` rows to exclude because the House seat corroborates their absence (#717).
+
+    A row is excluded when its member is named, House-listed, absent from every one of the
+    biennium's committee rosters, listed in an earlier biennium, and not in
+    ``house_seated_ids`` (the members the House family seats in that term). The coverage floor
+    is not consulted: the seat is the second signal that stands in for it. A Senate row is
+    never judged, because it builds its own seat; a first listing awaits its committees
+    (#610); a biennium with no committee data excludes nothing, as for the stale screen.
+
+    Pure. The caller scopes it to the current biennium and applies the #145 exemption, since
+    a seatless House party span in history is an appointee, not a ghost (#717's ten)."""
+    committee_active = committee_ids_by_biennium.get(biennium, set())
+    if not committee_active:
+        return set()
+    listed_before = {
+        str(m["Id"])
+        for earlier, members in members_by_biennium.items()
+        if earlier < biennium
+        for m in members
+        if is_person(m)
+    }
+    named = _named_members(members_by_biennium.get(biennium, []))
+    excluded = {
+        member_id
+        for member_id, row in named.items()
+        if row.get("Agency") == "House"
+        and member_id not in committee_active
+        and member_id in listed_before
+        and member_id not in house_seated_ids
+    }
+    if excluded:
+        logger.info(
+            "stale_exclusion_seatless",
+            extra={"biennium": biennium, "member_ids": sorted(excluded)},
+        )
+    return excluded
