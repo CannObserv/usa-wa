@@ -132,8 +132,8 @@ Per-biennium counts. The `ByYear` lists repeat a bill in both years when it is r
 
 - **`ByYear(y1) ∪ ByYear(y2)`** holds exactly the 5,012 versions that have status history.
 - **`IntroducedSince`** adds 340 versions (for example `SHB 1688`, beside `ESHB 1688`). All are
-  `Active=false`, none carries a `Request`, and none has status history. They match the inactive
-  repeats described below. What they represent upstream was not established. It **lacks** 103
+  `Active=false`, none carries a `Request`, none has status history, and each carries the
+  `0001-01-01` sentinel described below. What they represent upstream was not established. It **lacks** 103
   Senate resolutions and 12
   gubernatorial appointments.
 - **Per-number `GetLegislation`** returned versions that are missing from `ByYear` (for example
@@ -144,15 +144,23 @@ Per-biennium counts. The `ByYear` lists repeat a bill in both years when it is r
 - `SB 5007` (2001-02) appears twice, byte-identical, in both years' lists and in
   `GetLegislation`.
 - The 2023-01-01 `IntroducedSince` call repeats 11 pairs, and **10 of the 11 differ**. One copy
-  is the live version. The others are `Active=false` with no `Request`. For example, `ESHB 1688`
-  comes once with `Active=true` and `H-1455.1`, and once inactive with no request.
-- `GetLegislation` returns the same conflicting copies: `SB 5167` three times, `HB 1217` four
-  times.
+  carries the version's `Request` (and `Active=true` when it is the current version). The extra
+  copies are `Active=false` with no `Request`. For example, `ESHB 1688` comes once with
+  `Active=true` and `H-1455.1`, and once inactive with no request.
+- `GetLegislation` returns the same copies. `SB 5167` comes three times: once with `Z-0237.1`,
+  twice without. `HB 1217` comes three times, differing only in `CurrentStatus.Status`.
+- **The extra copies share one shape.** In the 2025-01-01 `IntroducedSince` call, 348 of 5,245
+  rows are `Active=false` with no `Request`. Every one of them, and no other row, carries
+  `CurrentStatus.ActionDate = 0001-01-01`, the .NET minimum date. That is 340 versions only that
+  call returns, plus 8 repeat copies. Read that date as null.
 - Status rows repeat too: 40 of the 38,847 in 2025-26 are byte-identical to another, one of
   them `HB 1217`'s (see `bill_actions` under [Recommendation for #28](#recommendation-for-28)).
 
-So dedupe versions on the key, not the whole row: one row per `(biennium, BillId)`. Prefer `Active=true`,
-then a row that carries a `Request`. Count the conflicts, and never fail on a repeat.
+So dedupe versions on the key, not the whole row: one row per `(biennium, BillId)`. Prefer
+`Active=true`, then a row that carries a `Request`, then a row whose `CurrentStatus` date is
+real. Among sentinel-only copies (`HB 1217`), take the first served, and take the version's
+status from the status-history feed, never from a sentinel `CurrentStatus`. Count the conflicts,
+and never fail on a repeat.
 
 ## Q2: bill identity
 
@@ -392,6 +400,7 @@ is built before the OK.
      without a request, if the build wants them, while that unbacked copy survives.
 4. **The parser hazards:**
    - repeated `(biennium, BillId)` rows, some with conflicting `Active` and `Request` (Q1);
+   - `CurrentStatus.ActionDate = 0001-01-01` on inactive, `Request`-less rows: a null, not a date;
    - doubled sponsor rows on engrossed versions;
    - the `GetSponsors` fault on `IL26-…` ids;
    - actions dated outside the window asked;
