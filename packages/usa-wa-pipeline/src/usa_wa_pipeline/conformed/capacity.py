@@ -38,6 +38,7 @@ from clearinghouse_domain_legislative.seat_clipping import Capacity, CapacityPer
 from clearinghouse_domain_legislative.span_kinds import (
     ELECT_KINDS,
     KIND_SENATE,
+    PROJECTED_OFFICER_KINDS,
     SINGLE_HOLDER_KINDS,
 )
 from clearinghouse_domain_legislative.terms import biennium_for_date
@@ -45,7 +46,7 @@ from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_common.names import strip_tenure_notes
 
 #: The seat kind's own rule: one per Senate seat or House Position, one member-elect per
-#: seat-elect role (#600), no limit for a party or committee.
+#: seat-elect role (#600), no limit for a party, a committee or a projected officer (#676).
 MAX_HOLDERS_KIND = "kind"
 
 #: Counted from the roster's bare multi-row listing (the 1889 Senate).
@@ -145,12 +146,15 @@ def role_period_rows(
         # still inside a period, so `role_periods_tiled` never sees it uncovered.
         floor = WA_TERMS.start(WA_TERMS.biennium_on(first[role_key]))
         kind, discriminator = seat[role_key]
-        if kind in ELECT_KINDS:
-            # #600: from the first election day, which lies before the term it is won for. A
-            # dbt frame hands a Timestamp; the column is DATE.
+        if kind in ELECT_KINDS or kind in PROJECTED_OFFICER_KINDS:
+            # #600: from the first election day, which lies before the term it is won for;
+            # #676: a projected officer, from the day a caucus proposal was first seen, with
+            # no limit (a committee's vice chairs-elect are several). A dbt frame hands a
+            # Timestamp; the column is DATE.
             day = first[role_key]
             day = day.date() if isinstance(day, datetime) else day
-            out.append(_row(role_key, day, None, 1, MAX_HOLDERS_KIND))
+            holders = 1 if kind in ELECT_KINDS else None
+            out.append(_row(role_key, day, None, holders, MAX_HOLDERS_KIND))
             continue
         if kind not in SINGLE_HOLDER_KINDS:
             out.append(_row(role_key, floor, None, None, MAX_HOLDERS_KIND))

@@ -11,7 +11,11 @@ from __future__ import annotations
 
 import re
 
-from clearinghouse_domain_legislative.span_kinds import KIND_PRESIDENT, OFFICER_KINDS
+from clearinghouse_domain_legislative.span_kinds import (
+    KIND_PRESIDENT,
+    OFFICER_KINDS,
+    PROJECTED_OFFICER_KINDS,
+)
 from usa_wa_common.orgs import STRUCTURAL_ORGS
 
 
@@ -56,9 +60,12 @@ def parse_committee_officer_span_discriminator(discriminator: str) -> tuple[str,
 def committee_officer_role_source_id(kind: str, discriminator: str) -> str:
     """Deterministic ``source_id`` for a committee officer Role (#650): the span kind names the
     title, the discriminator the committee and qualifier — ``committee-chair-role:902``,
-    ``committee-vice-chair-role:4024:operating``."""
-    if kind not in OFFICER_KINDS:
-        raise ValueError(f"{kind!r} is not a committee officer kind {OFFICER_KINDS}")
+    ``committee-vice-chair-role:4024:operating``. A projected officer (#676) keys the same
+    way under its own kind: ``committee-chair-elect-role:31649``."""
+    if kind not in OFFICER_KINDS + PROJECTED_OFFICER_KINDS:
+        raise ValueError(
+            f"{kind!r} is not a committee officer kind {OFFICER_KINDS + PROJECTED_OFFICER_KINDS}"
+        )
     committee_source_id, slug = parse_committee_officer_span_discriminator(discriminator)
     key = f"{kind}-role:{committee_source_id}"
     return key if slug is None else f"{key}:{slug}"

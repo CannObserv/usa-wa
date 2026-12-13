@@ -16,6 +16,11 @@
 --                     A member-elect (#600) opens on election day, dated, and its window
 --                     closes on its first evidence, which no column carries: `unordered`
 --                     (3) is what bounds it, by its own end.
+--                     A projected officer (#676, `committee-*-elect`) is dated by two such
+--                     windows: it opens between election day (or the day after the last
+--                     caucus revision printing its committee without it) and the first that
+--                     names it, and a role a later revision drops closes between the last
+--                     revision naming it and the eve of the one dropping it. (3) bounds both.
 --                     The window's width IS the precision; there is no column for it.
 --   interval       6. otherwise the interval is the D6 table's: a start no later
 --                     than its biennium's last day, an end no earlier than its
@@ -98,7 +103,11 @@ where (
             )
         )
         and valid_from_latest <> least(start_ceiling, coalesce(valid_to, start_ceiling))
-        and span_kind not in ('chamber-senate-elect', 'chamber-house-elect')
+        and span_kind not in (
+            'chamber-senate-elect', 'chamber-house-elect',
+            'committee-chair-elect', 'committee-vice-chair-elect',
+            'committee-ranking-member-elect', 'committee-assistant-ranking-member-elect'
+        )
     )
    or (
         end_basis = 'dated'
@@ -110,6 +119,10 @@ where (
         and not (
             month(valid_to) = 12 and day(valid_to) = 31
             and valid_to_earliest = greatest(make_date(year(valid_to), 1, 1), valid_from)
+        )
+        and span_kind not in (
+            'committee-chair-elect', 'committee-vice-chair-elect',
+            'committee-ranking-member-elect', 'committee-assistant-ranking-member-elect'
         )
     )
 union all

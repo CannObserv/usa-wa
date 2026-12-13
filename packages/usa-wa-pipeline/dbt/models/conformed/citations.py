@@ -14,6 +14,7 @@ from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA, CitationInputs, citation_rows
 from usa_wa_pipeline.conformed.listed import list_officers
 from usa_wa_pipeline.conformed.presidents import presiding_wires
+from usa_wa_pipeline.conformed.projected import projected_wires
 from usa_wa_pipeline.frames import typed_relation
 
 
@@ -56,6 +57,12 @@ def model(dbt, session):
             presiding_wires=presiding_wires(
                 dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
                 dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
+                committees=committees,
+            ),
+            # #676: the caucus revisions that printed each projected officer
+            projected_wires=projected_wires(
+                dbt.ref("stg_caucus_committee_officers").df().to_dict("records"),
+                sponsors=sponsors,
                 committees=committees,
             ),
         )

@@ -32,10 +32,12 @@ from clearinghouse_domain_legislative.span_kinds import (
     KIND_PRESIDENT,
     KIND_SENATE,
     OFFICER_KINDS,
+    PROJECTED_OFFICER_KINDS,
 )
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
 from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
 from usa_wa_pipeline.publish import PUBLISHED_DATASETS
+from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 
@@ -237,19 +239,23 @@ def test_the_release_versions() -> None:
     The Presidents of the Senate (#479) move four, each a minor: nine persons who never sat,
     a span kind and its role type, the first ex_officio rows, an uncapped period. A day-one
     Journal's presiding President (#695) opens a biennium no members PDF prints yet:
-    assignments alone moves, on semantics, and its staging is internal, as the table's is."""
+    assignments alone moves, on semantics, and its staging is internal, as the table's is.
+    The caucuses' projected officers (#676) move three, each a minor: four projected kinds,
+    their role types and periods, no field moved; their staging publishes, as the
+    Journals' and directories' do."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.2.0",
-        "1.15.0",
-        "1.5.0",
+        "1.16.0",
+        "1.6.0",
     )
     assert "stg_journal_presiding_officers" not in versions
     assert "stg_roster_officers" not in versions
-    assert versions["roles"] == "1.6.0"
+    assert versions["roles"] == "1.7.0"
     assert versions["stg_wsl_committee_officers"] == "1.0.0"
     assert versions["stg_journal_committee_officers"] == "1.0.0"
     assert versions["stg_directory_committee_officers"] == "1.0.0"
+    assert versions["stg_caucus_committee_officers"] == "1.0.0"
 
 
 def test_the_journal_staging_release_is_the_models_columns() -> None:
@@ -260,6 +266,26 @@ def test_the_journal_staging_release_is_the_models_columns() -> None:
 def test_the_directory_staging_release_is_the_models_columns() -> None:
     """#678: the published field list is the staging schema, in its order."""
     assert _dataset("stg_directory_committee_officers").columns == tuple(DIRECTORY_OFFICER_SCHEMA)
+
+
+def test_the_caucus_staging_release_is_the_models_columns() -> None:
+    """#676: the published field list is the staging schema, in its order."""
+    caucus = _dataset("stg_caucus_committee_officers")
+    assert caucus.columns == tuple(CAUCUS_OFFICER_SCHEMA)
+    assert caucus.tier == "staging"
+
+
+def test_the_projected_officer_vocabularies_are_accepted_and_described() -> None:
+    """#676: the four projected kinds and their role types, accepted by dbt and named by the
+    field docs; not datapackage enums, so no contract hash moves."""
+    kinds = _dataset("assignments").fields["span_kind"].description
+    assert all(kind in kinds for kind in PROJECTED_OFFICER_KINDS)
+    projected = {t for k, (t, _) in OFFICER_ROLES.items() if k in PROJECTED_OFFICER_KINDS}
+    assert len(projected) == len(PROJECTED_OFFICER_KINDS)
+    assert projected <= set(_accepted_values("roles", "role_type"))
+    role_types = _dataset("roles").fields["role_type"].description
+    assert all(role_type in role_types for role_type in projected)
+    assert "Chair-elect" in _dataset("roles").fields["name"].description
 
 
 def test_a_dated_officer_start_is_described() -> None:
@@ -290,6 +316,7 @@ def test_the_member_elect_vocabularies_are_accepted() -> None:
         *ELECT_KINDS,
         *OFFICER_KINDS,
         KIND_PRESIDENT,
+        *PROJECTED_OFFICER_KINDS,
     }
     assert {"state_senator_elect", "state_representative_elect"} <= set(
         _accepted_values("roles", "role_type")

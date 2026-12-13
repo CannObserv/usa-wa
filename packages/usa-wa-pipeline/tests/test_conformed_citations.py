@@ -937,3 +937,33 @@ def test_a_president_a_day_one_journal_opens_is_cited_by_that_journal() -> None:
     }
     assert JOURNAL_WIRE in _cited(rows, "person", PERSON_A)
     assert counters["uncited_assignments"] == 0
+
+
+# ---- projected officers (#676) -------------------------------------------------------
+
+
+def test_a_projected_officer_span_cites_every_revision_that_printed_it() -> None:
+    """A Chair-elect is attested by the caucus documents that named them, never by the
+    member's listing: that names the member, not the projection."""
+    slate = ("usa_wa_caucus_hdc", "coc:2027-28:2026-12-07:7704e150407a:email/b60ee96c3e91cfd6")
+    post = ("usa_wa_caucus_hdc", "coc:2027-28:2026-12-09:0f0b932d8bac:blog/x")
+    key = ("100", "committee-chair-elect", "31643", "2027-28")
+    rows, counters = citation_rows(
+        _inputs(
+            assignments=[
+                _assignment(
+                    role_key="committee-chair-elect-role:31643",
+                    span_kind="committee-chair-elect",
+                    span_discriminator="31643",
+                    span_start_biennium="2027-28",
+                    span_end_biennium="2027-28",
+                    valid_from="2026-12-07",
+                    valid_to="2027-01-10",
+                )
+            ],
+            sponsors=[_sponsor("100", "2027-28")],
+            projected_wires={key: {slate, post}},
+        )
+    )
+    assert _cited(rows, "assignment", "100:committee-chair-elect:31643:2027-28") == {slate, post}
+    assert counters["uncited_assignments"] == 0

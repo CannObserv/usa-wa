@@ -42,13 +42,15 @@ ROUTE_INTERNET_ARCHIVE = "internet-archive"
 
 @dataclass(frozen=True)
 class Caucus:
-    """One caucus as a source: its slug, its site, and the route its documents take."""
+    """One caucus as a source: its slug, its site, the route its documents take, and the
+    chamber whose committees its proposal names (#676)."""
 
     code: str
     slug: str
     name: str
     site: str
     route: str
+    chamber: str
 
     @property
     def host(self) -> str:
@@ -62,6 +64,7 @@ SDC = Caucus(
     "Senate Democratic Caucus",
     "https://senatedemocrats.wa.gov",
     ROUTE_WP_MEDIA,
+    "Senate",
 )
 SRC = Caucus(
     "src",
@@ -69,6 +72,7 @@ SRC = Caucus(
     "Senate Republican Caucus",
     "https://src.wastateleg.org",
     ROUTE_INTERNET_ARCHIVE,
+    "Senate",
 )
 HDC = Caucus(
     "hdc",
@@ -76,6 +80,7 @@ HDC = Caucus(
     "House Democratic Caucus",
     "https://housedemocrats.wa.gov",
     ROUTE_WP_FEED,
+    "House",
 )
 HRC = Caucus(
     "hrc",
@@ -83,6 +88,7 @@ HRC = Caucus(
     "House Republican Caucus",
     "https://houserepublicans.wa.gov",
     ROUTE_INTERNET_ARCHIVE,
+    "House",
 )
 
 #: Every caucus, in the order a run visits them.

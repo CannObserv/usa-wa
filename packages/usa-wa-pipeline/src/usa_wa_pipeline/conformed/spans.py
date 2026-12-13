@@ -112,6 +112,7 @@ from usa_wa_pipeline.conformed.presidents import (
     build_ex_officio_chair_spans,
     build_president_spans,
 )
+from usa_wa_pipeline.conformed.projected import build_projected_spans, confirm_projections
 from usa_wa_pipeline.conformed.roles import role_for_span
 from usa_wa_pipeline.conformed.span_key import span_key
 from usa_wa_pipeline.conformed.windows import apply_windows, edge_windows
@@ -206,6 +207,10 @@ class SpanInputs:
     #: #695's presiding Presidents (``stg_journal_presiding_officers``): one per day-one
     #: Senate Journal, opening a biennium the table prints no session of (H1).
     journal_presiding: list[dict[str, Any]] = field(default_factory=list)
+    #: #676's projected officers (``stg_caucus_committee_officers``): what each caucus
+    #: Committee-on-Committees revision prints, names only, joined inside the build to the
+    #: next biennium's listing. Empty builds no projected officer.
+    caucus_officers: list[dict[str, Any]] = field(default_factory=list)
 
 
 def seatings_from_sponsors(rows: list[dict[str, Any]]) -> list[Seating]:
@@ -796,6 +801,12 @@ def build_families(
     Journals' adoptions (``conformed.adopted``, #675) are joined to ids here and folded into
     the same build, so an adoption and the sightings of one tenure are one span.
 
+    The projected officers (``conformed.projected``, #676) are read, like the member-elects,
+    BEFORE the future-biennium guard: a caucus proposal names the next biennium's committees
+    and members. They join the WSL family after the officers, each matched to the officer
+    role its chamber adopts once a day-one Journal is read (``confirm_projections``), and are
+    dated, so no window, membership or clip moves them.
+
     The Presidents of the Senate (``conformed.presidents``, #479) join last, each in the
     family their person is keyed in, with the Senate Rules chair they hold ex officio in each
     biennium a directory or a day-one Journal prints it. Their sessions are the members PDF's,
@@ -826,6 +837,13 @@ def build_families(
         elections=inputs.elections,
         events=inputs.events,
         counts=elect_counts,
+    )
+    officer_report = officer_report if officer_report is not None else OfficerReport()
+    projected = build_projected_spans(
+        inputs.caucus_officers,
+        sponsors=inputs.sponsors,
+        committees=inputs.committees,
+        report=officer_report.projected,
     )
     inputs = without_future_bienniums(inputs, current_biennium=current_biennium)
     inputs = without_non_legislator_committee_rows(inputs)
@@ -871,7 +889,6 @@ def build_families(
         )
     if never_seated_stale is not None:
         never_seated_stale.extend(stale)
-    officer_report = officer_report if officer_report is not None else OfficerReport()
     officers = build_officer_spans(
         inputs.committee_officers,
         sponsors=inputs.sponsors,
@@ -892,7 +909,8 @@ def build_families(
         ),
         report=officer_report,
     )
-    families[SOURCE] = [*families[SOURCE], *elect, *officers]
+    confirm_projections(projected, officers=officers, report=officer_report.projected)
+    families[SOURCE] = [*families[SOURCE], *elect, *officers, *projected]
     # #479: the Presidents, each in the family their person is keyed in, and the Rules chair
     # they hold ex officio where a listing prints it (the rows `list_officers` refuses).
     presidents = build_president_spans(

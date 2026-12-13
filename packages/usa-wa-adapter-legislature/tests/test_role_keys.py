@@ -104,3 +104,22 @@ def test_a_chamber_officer_key_refuses_an_unknown_kind_or_org():
         chamber_officer_role_source_id("presdent", "usa_wa_senate")
     with pytest.raises(ValueError):
         chamber_officer_role_source_id("president", "usa_wa_senat")
+
+
+def test_a_projected_officer_keys_like_its_officer_under_its_own_kind():
+    """#676: ``committee-chair-elect-role:<committee id>[:<qualifier>]`` — the officer key's
+    shape under the projected kind, so a Chair-elect and the Chair the chamber adopts are two
+    roles on one committee, and a consumer pairs them by committee and title."""
+    from clearinghouse_domain_legislative.span_kinds import (
+        KIND_COMMITTEE_CHAIR_ELECT,
+        KIND_COMMITTEE_VICE_CHAIR_ELECT,
+    )
+
+    assert (
+        committee_officer_role_source_id(KIND_COMMITTEE_CHAIR_ELECT, "31649")
+        == "committee-chair-elect-role:31649"
+    )
+    assert (
+        committee_officer_role_source_id(KIND_COMMITTEE_VICE_CHAIR_ELECT, "456-operating")
+        == "committee-vice-chair-elect-role:456:operating"
+    )

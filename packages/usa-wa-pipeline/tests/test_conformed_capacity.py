@@ -206,3 +206,28 @@ def test_a_seat_elect_period_from_a_dbt_frame_is_a_date() -> None:
     )
     assert type(row["valid_from"]) is date
     assert row["valid_from"] == date(2026, 11, 3)
+
+
+def test_a_projected_officer_role_opens_on_its_first_day_with_no_limit() -> None:
+    """#676: a Chair-elect role is first held in December, before the term it projects into;
+    flooring it at the term that holds that day (2025-01-13) would assert the role for two
+    years it never existed. A committee's vice chairs-elect are several: no limit."""
+    [row] = role_period_rows(
+        [
+            _assignment(
+                "committee-vice-chair-elect-role:31649",
+                "committee-vice-chair-elect",
+                "31649",
+                pd.Timestamp("2026-12-07"),
+                pd.Timestamp("2027-01-10"),
+            )
+        ],
+        [],
+    )
+    assert row == {
+        "role_key": "committee-vice-chair-elect-role:31649",
+        "valid_from": date(2026, 12, 7),
+        "valid_to": None,
+        "max_holders": None,
+        "max_holders_basis": "kind",
+    }

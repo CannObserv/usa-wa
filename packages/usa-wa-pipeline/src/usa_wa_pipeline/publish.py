@@ -287,7 +287,13 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "holder's service); or (#479) president: the President of the Senate, one span per "
         "session of the members PDF's table, 1889 on, discriminated by the Senate org. The "
         "President also holds committee-chair on Senate Rules ex officio (membership_type), "
-        "in each biennium from 1991-92 a directory or day-one Journal lists it."
+        "in each biennium from 1991-92 a directory or day-one Journal lists it. Or, from "
+        "the 2027-28 caucus slates (#676), committee-chair-elect / committee-vice-chair-elect "
+        "/ committee-ranking-member-elect / committee-assistant-ranking-member-elect: an "
+        "officer a caucus proposes before the chamber adopts it on day one, never active; "
+        "its start a dated window from general election day to the first caucus revision "
+        "naming it, its end the eve of day one, or, when a later revision of the same "
+        "caucus drops it, a dated window before that revision."
     ),
     "span_discriminator": FieldDoc("What the span is scoped to: an LD, a position, a committee."),
     "span_start_biennium": FieldDoc(
@@ -363,11 +369,16 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
         "seat-elect: role a member-elect holds before the term opens; or (#650) "
         "committee_chair, committee_vice_chair, committee_ranking_member or "
         "committee_assistant_ranking_member, a committee officer role on the committee org; "
-        "or (#479) president_of_the_senate, president-role:usa_wa_senate on the Senate org."
+        "or (#479) president_of_the_senate, president-role:usa_wa_senate on the Senate org; "
+        "or (#676) committee_chair_elect, committee_vice_chair_elect, "
+        "committee_ranking_member_elect or committee_assistant_ranking_member_elect, the "
+        "projected officer role a caucus proposes on the committee org before day one."
     ),
     "name": FieldDoc(
         "A display name for the slot; a qualified committee officer role is named by the "
-        "title WSL prints (Vice Chair, Operating; Co-Chair; 2nd Vice Chair)."
+        "title WSL prints (Vice Chair, Operating; Co-Chair; 2nd Vice Chair); a projected "
+        "one (#676) by its title -elect, as the caucus prints it (Chair-elect; Vice "
+        "Chair-elect, Operating)."
     ),
     "span_kind": FieldDoc("The span_kind of the tenures that fill it."),
     "span_discriminator": FieldDoc("The span_discriminator of the tenures that fill it."),
@@ -633,6 +644,45 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
             ),
         ),
         min_rows=4027,  # ~95% of the first build's 4,239 (2026-12-04), the #472 rule
+    ),
+    PublishedDataset(
+        "stg_caucus_committee_officers",
+        "staging",
+        (
+            ContractRelease(
+                "1.0.0",
+                (
+                    "caucus",
+                    "chamber",
+                    "biennium",
+                    "seen_on",
+                    "document",
+                    "committee_name",
+                    "printed_name",
+                    "honorific",
+                    "member_elect",
+                    "first_name",
+                    "surname",
+                    "initials",
+                    "party",
+                    "city",
+                    "position",
+                    "officer_kind",
+                    "qualifier",
+                    "qualifier_slug",
+                    "membership_type",
+                    "refusal",
+                    "source",
+                    "resource_id",
+                ),
+                "#676: first release — one row per committee officer each held caucus "
+                "revision proposes (2027-28 on; SDC's proposal PDF, HDC's slate, each copy a "
+                "revision of its own): names and titles as printed, the day the revision was "
+                "first seen; a row the readers cannot place stages with refusal set. Names "
+                "only: the projected spans join them to members and committees",
+            ),
+        ),
+        min_rows=128,  # ~95% of the first build's 135 (2026-12-12 scratch build), the #472 rule
     ),
     PublishedDataset(
         "stg_wsl_meetings",
@@ -1155,6 +1205,34 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "session, the table's span stands alone (observed at the term's edges, cited "
                 "to the edition). No field moved, so contract_hash holds",
             ),
+            ContractRelease(
+                "1.16.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#676: the committee officers a caucus proposes before day one, from each "
+                "caucus revision held (2027-28 on; SDC's proposal PDF, HDC's slate): four "
+                "projected kinds (committee-*-elect), never active, dated from general election "
+                "day to the first revision naming the officer and ending on the eve of day one "
+                "or before the revision that drops it; cited to every revision printing it. No "
+                "field moved, so contract_hash holds",
+            ),
         ),
         min_rows=7950,
         fields=ASSIGNMENT_FIELDS,
@@ -1208,6 +1286,13 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "basis kind) from 1889: its 1909 and 1919 holders follow each other inside a "
                 "dated month. committee-chair-role:209 gains a period from 1991-92. No field "
                 "moved",
+            ),
+            ContractRelease(
+                "1.6.0",
+                ("role_key", "valid_from", "valid_to", "max_holders", "max_holders_basis"),
+                "#676: each projected officer role (committee-*-elect-role) gains a period "
+                "from its earliest span, open and uncapped (max_holders null, basis kind), as "
+                "the officer roles' are. No field moved",
             ),
         ),
         min_rows=300,
@@ -1288,6 +1373,27 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "#479: president-role:usa_wa_senate, role type president_of_the_senate, on "
                 "the Senate org; and committee-chair-role:209, Senate Rules' chair, which the "
                 "President holds ex officio. No field moved, so contract_hash holds",
+            ),
+            ContractRelease(
+                "1.7.0",
+                (
+                    "entity_id",
+                    "role_key",
+                    "role_type",
+                    "name",
+                    "span_kind",
+                    "span_discriminator",
+                    "org_source_id",
+                    "org_entity_id",
+                    "district",
+                    "qualifier",
+                ),
+                "#676: the projected officer roles a caucus proposes, keyed "
+                "committee-<title>-elect-role:<committee id>[:<qualifier>], role types "
+                "committee_chair_elect / committee_vice_chair_elect / "
+                "committee_ranking_member_elect / committee_assistant_ranking_member_elect, "
+                "named by the title -elect on the committee org. No field moved, so "
+                "contract_hash holds",
             ),
         ),
         min_rows=295,

@@ -52,6 +52,8 @@ def model(dbt, session):
             # #695: the day-one Senate Journals' presiding Presidents, for a biennium the
             # table prints no session of
             journal_presiding=dbt.ref("stg_journal_presiding_officers").df().to_dict("records"),
+            # #676: the caucus proposals' projected officers (Chair-elect, Vice Chair-elect)
+            caucus_officers=dbt.ref("stg_caucus_committee_officers").df().to_dict("records"),
             events=operator_events(),
         ),
         # USA_WA_BIENNIUM pins a scoped rebuild; shared with both probes

@@ -30,6 +30,7 @@ STAGING_INPUTS = {
     "directory_officers": "stg_directory_committee_officers",
     "roster_officers": "stg_roster_officers",
     "journal_presiding": "stg_journal_presiding_officers",
+    "caucus_officers": "stg_caucus_committee_officers",
 }
 
 

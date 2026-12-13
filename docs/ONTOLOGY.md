@@ -145,7 +145,7 @@ a cross-layer test in `usa-wa-facts-seats/tests/test_span_kinds_guard.py`.
 | `KIND_HOUSE` | `chamber-house` | `ld-{n}-position-{p}` | the House family (`conformed.house`, WSL × SOS) |
 | `KIND_COMMITTEE` | `committee` | the committee's stable WSL `Id` | the WSL committee-membership family |
 | `KIND_SENATE_ELECT` / `KIND_HOUSE_ELECT` | `chamber-senate-elect` / `chamber-house-elect` | the seat's own | the member-elects (`conformed.elect`, #600), in the WSL family |
-| `OFFICER_KINDS` | `committee-chair` / `committee-vice-chair` / `committee-ranking-member` / `committee-assistant-ranking-member` | the committee's WSL `Id`, then `-<qualifier slug>` for a qualified title (`4024-operating`) | the committee officers (`conformed.officers`, #650), in the WSL family; the President's ex-officio Rules chair (`conformed.presidents`, #479), in the holder's family |
+| `OFFICER_KINDS` | `committee-chair` / `committee-vice-chair` / `committee-ranking-member` / `committee-assistant-ranking-member` | the committee's WSL `Id`, then `-<qualifier slug>` for a qualified title (`4024-operating`) | the committee officers (`conformed.officers`, #650), in the WSL family (#676: `-elect`); the President's ex-officio Rules chair (`conformed.presidents`, #479), in the holder's family |
 | `KIND_PRESIDENT` | `president` | the chamber org's source id (`usa_wa_senate`) | the Presidents of the Senate (`conformed.presidents`, #479), in the holder's family |
 
 **Member-elects (#600)** are elected and not yet seated: from the seating general's election day

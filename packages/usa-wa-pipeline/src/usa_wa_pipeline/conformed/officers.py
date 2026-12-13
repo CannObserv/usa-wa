@@ -108,6 +108,7 @@ from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
 from usa_wa_pipeline.conformed.listed import ListingReport
 from usa_wa_pipeline.conformed.presidents import PresidentReport
+from usa_wa_pipeline.conformed.projected import ProjectedReport
 
 REFUSAL_TITLE_UNRECOGNIZED = "title_unrecognized"
 REFUSAL_MEMBER_NOT_LISTED = "member_not_listed"
@@ -147,6 +148,8 @@ class OfficerReport:
     listing: ListingReport = field(default_factory=ListingReport)
     #: #479: the Presidents of the Senate and the ex-officio Rules chair they hold.
     presidents: PresidentReport = field(default_factory=PresidentReport)
+    #: #676: the projected officers the caucus proposals name, and their confirmation.
+    projected: ProjectedReport = field(default_factory=ProjectedReport)
 
     def refuse(self, row: dict[str, Any], reason: str) -> None:
         biennium = str(row["biennium"])
@@ -185,6 +188,7 @@ class OfficerReport:
             "adopted": self.adoption.counters(sample=sample),
             "listed": self.listing.counters(sample=sample),
             "presidents": self.presidents.counters(),
+            "projected": self.projected.counters(sample=sample),
         }
 
 

@@ -9,6 +9,7 @@ registry; only the organization it belongs to is registry-joined.
 from clearinghouse_core.registry import KIND_ORG, KIND_ROLE
 from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.listed import list_officers
+from usa_wa_pipeline.conformed.projected import projected_qualifiers
 from usa_wa_pipeline.conformed.roles import ROLE_SCHEMA, officer_qualifiers, role_rows
 from usa_wa_pipeline.conformed.spans import entity_index
 from usa_wa_pipeline.frames import typed_relation
@@ -29,19 +30,26 @@ def model(dbt, session):
         # #650: a qualified officer role shows the qualifier as WSL prints it; #675: one
         # only a day-one Journal names, as the Journal prints it; #678: one only a directory
         # names, as the edition prints it
-        qualifiers=officer_qualifiers(
-            dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
-            adopted=adopt_officers(
-                dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
-                sponsors=sponsors,
+        qualifiers={
+            # #676: a qualified projected role shows the qualifier as the caucus prints it
+            **projected_qualifiers(
+                dbt.ref("stg_caucus_committee_officers").df().to_dict("records"),
                 committees=committees,
             ),
-            listed=list_officers(
-                dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
-                sponsors=sponsors,
-                committees=committees,
+            **officer_qualifiers(
+                dbt.ref("stg_wsl_committee_officers").df().to_dict("records"),
+                adopted=adopt_officers(
+                    dbt.ref("stg_journal_committee_officers").df().to_dict("records"),
+                    sponsors=sponsors,
+                    committees=committees,
+                ),
+                listed=list_officers(
+                    dbt.ref("stg_directory_committee_officers").df().to_dict("records"),
+                    sponsors=sponsors,
+                    committees=committees,
+                ),
             ),
-        ),
+        },
     )
     # `district` is null for party/committee roles, and a plain int64 column
     # cannot hold that — pandas widens to float64, and without the declared

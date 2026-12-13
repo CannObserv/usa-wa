@@ -59,3 +59,13 @@ def test_hdc_names_its_slate_a_proposal_audited_on_its_own_date() -> None:
     assert "no 2027-28 chair announcement" not in hdc.notes
     others = [c for slug, (c,) in CAUCUS_COVERAGE.items() if slug != "usa_wa_caucus_hdc"]
     assert {c.audited_at for c in others} == {date(2026, 12, 1)}
+
+
+def test_each_caucus_names_its_chamber():
+    """#676: a proposal names a chamber's committees, and the caucus says which chamber."""
+    assert {c.code: c.chamber for c in CAUCUSES} == {
+        "sdc": "Senate",
+        "src": "Senate",
+        "hdc": "House",
+        "hrc": "House",
+    }
