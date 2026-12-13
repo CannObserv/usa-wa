@@ -86,7 +86,8 @@ the WSDLs #643 recorded. It made no raw-store or database write. It refetched no
 the amendment years) are listed by digest in [`OVERSIZE.tsv`](cassettes/641/OVERSIZE.tsv), per
 #643's convention. Their full recordings, and the probe scripts, are kept outside git at
 `/home/exedev/usa-wa-research/641/` (131 MB), so the build can replay them rather than ask WSL
-again.
+again. That copy is **not backed up**: the #434 backup covers the database and the raw-store
+mirror only (see [Known limits](#known-limits)).
 
 ## Q1: coverage floor per operation
 
@@ -383,7 +384,7 @@ is built before the OK.
      `bill-sponsors:<biennium>:<bill id>`. Each must clear `test_no_prefix_is_a_prefix_of_another`,
      and the per-bill sponsor prefix cannot start with `sponsors`. The full recordings in
      `/home/exedev/usa-wa-research/641/` can seed the raw store's current-biennium bulk wires
-     without a request, if the build wants them.
+     without a request, if the build wants them, while that unbacked copy survives.
 4. **The parser hazards:**
    - repeated `(biennium, BillId)` rows, some with conflicting `Active` and `Request` (Q1);
    - doubled sponsor rows on engrossed versions;
@@ -447,6 +448,9 @@ is built before the OK.
 - **The sponsor match rates use the published crosswalks:** `person_crosswalk` of 2026-12-09 and
   `org_crosswalk` of 2026-09-24. A member or committee registered after those would read as
   unmatched.
+- **The oversize recordings live only on this host,** at `/home/exedev/usa-wa-research/641/`,
+  outside git and outside the #434 backup. If the host is lost, `OVERSIZE.tsv`'s digests still
+  verify a re-fetch, but the re-fetch costs the 77 calls again (about 7 min, 130 MB).
 - **No cassette went into the test tree** (#396). They earn a place there only when #28's
   transport calls these operations.
 
