@@ -178,6 +178,17 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   a telephone directory edition that lists an officer adds a span only where nothing above
   does (#678: every officer before 2003-04, Rules before 2025): the term, `observed`, clamped
   to the membership (before 1999-00 the holder's service), and nothing sighted.
+- **Projected committee officers (#676)** — `span_kind` `committee-chair-elect |
+  committee-vice-chair-elect | committee-ranking-member-elect |
+  committee-assistant-ranking-member-elect` on a role of the committee org (`role_type`
+  `committee_chair_elect` …, `role_key` `committee-chair-elect-role:<committee id>[:<qualifier>]`,
+  `name` the title `-elect`: `Vice Chair-elect, Operating`): an officer a caucus proposes before
+  the chamber adopts it on day one, 2027-28 on. Never `is_active`. The start is `dated`, a
+  window from general election day to the first caucus revision naming it
+  (`valid_from_latest`); the end is the eve of day one (`dated`), or, when a later revision of
+  the same caucus drops it from a committee that revision prints, a window from the last revision
+  naming it to the eve of the one dropping it. The adopted officer, from day one, is the
+  `committee-chair` span above: a separate role, joined by committee and member.
 - **The President of the Senate (#479)** — `span_kind` `president` on
   `president-role:usa_wa_senate` (`role_type` `president_of_the_senate`, the Senate org): one
   span per session the members PDF's *Presidents of the Senate* table prints, 1889 on, the term's

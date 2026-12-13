@@ -17,7 +17,9 @@ into [`PIPELINE-CONFORMED-ENTITIES.md`](PIPELINE-CONFORMED-ENTITIES.md).
 (`party`, `chamber-senate`, `committee`, `chamber-house`), plus the member-elects
 (`chamber-senate-elect` / `chamber-house-elect`, `conformed.elect`, #600: built from the
 inputs before the future-biennium guard, since the listing that names one is the next
-biennium's; `registry_coverage` reports their `member_elects` counts), joined to the person
+biennium's; `registry_coverage` reports their `member_elects` counts), and the projected
+committee officers (`committee-*-elect`, `conformed.projected`, #676, built at the same point
+for the same reason), joined to the person
 crosswalk. The span `source_id`'s parts become real columns
 (`span_kind` / `span_discriminator` / `span_start_biennium`), retiring the
 string-splitting workaround `docs/API.md` documents.
@@ -208,6 +210,33 @@ never gated. The join runs inside `build_families`, from staging, so the registr
 coverage probe rebuild the same spans. A qualified role only a Journal names takes the
 Journal's printing; CAS names any role both print. **A new biennium's Journals plug in with
 no code change**; a renamed committee or member is refused by name until curated.
+
+**A caucus proposes, the chamber adopts** (#676, `conformed/projected.py`; owner 2026-12-08).
+`stg_caucus_committee_officers` stages what each held caucus revision prints, names only. Each
+officer it names is a *projected* role, `committee-<title>-elect-role:<committee id>[:<qualifier>]`
+(`Chair-elect`, `Vice Chair-elect`), beside the officer role the chamber adopts on day one,
+never instead of it. The joins are `printed_names`', exact or refused, inside the revision's
+chamber and biennium: the committee by its folded name (`committee_not_listed`: a committee WSL
+has not listed, #722); a table row (SDC prints surnames) by surname plus initial; a slate row
+by first name **and** surname, where a first name that is only the first word of WSL's
+(`Monica Jurado Stonier`) or a surname that is one part of a compound (#713) matches, logged
+`projected_name_form_match`, and one curated alias (`PROJECTED_NAME_ALIASES`) names what the
+slate prints otherwise (`Shelly Kloba`). The Lt. Governor is refused `presiding_officer`; the
+Speaker's Rules chair is projected.
+
+| Edge | Value |
+|---|---|
+| start | `dated`, a window: general election day (or the day after the last revision printing the committee without the officer) to the first revision naming it; a printing before the election opens on its own day |
+| end, still standing | the eve of day one (`dated`): the stage closes at adoption |
+| end, dropped | a later revision of the same caucus prints the committee without it: a window from the last revision naming it to the eve of that revision (`dated`) |
+
+Never `is_active`, never open. A revision ends only roles on committees it prints, so a partial
+revision ends nothing it omits; a role printed again after a drop is refused `reprojected`; a
+revision first seen on or after day one is refused `after_day_one`. Every revision printing a
+span is cited. `registry_coverage` reports all of it under `committee_officers.projected`, per
+caucus, with the caucuses no revision is held for (`without_revision`) — counted, never gated.
+After day one, `confirmation` counts each span against the adopted officers (`confirmed`,
+`qualifier_differs`, `unconfirmed`), named, never gated.
 
 **The President of the Senate is the members PDF's table, curated** (#479,
 `conformed/presidents.py`). `stg_roster_officers` stages the *Presidents of the Senate* table of
