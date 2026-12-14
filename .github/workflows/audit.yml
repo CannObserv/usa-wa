@@ -26,8 +26,10 @@ on:
 permissions:
   contents: read
 
+# A schedule and a manual run each get their own group, as in ci.yml: GitHub
+# keeps one pending run per group, so a push to main could cancel the weekly run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'schedule' || github.event_name == 'workflow_dispatch' && 'dispatch' || github.head_ref || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

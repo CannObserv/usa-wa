@@ -176,6 +176,15 @@ def test_the_audit_workflow_runs_on_changes_and_weekly_on_the_untouched_lock():
     assert cron.split()[2:4] == ["*", "*"] and cron.split()[4] != "*", "weekly"
 
 
+def test_the_weekly_run_has_its_own_concurrency_group():
+    """GitHub keeps one pending run per group and cancels the older, whatever
+    cancel-in-progress says: a push to main sharing the schedule's group could
+    cancel the one run that reads the untouched lock."""
+    concurrency = _workflow()["concurrency"]
+    assert "'schedule'" in concurrency["group"] and "'dispatch'" in concurrency["group"]
+    assert concurrency["cancel-in-progress"] == "${{ github.event_name == 'pull_request' }}"
+
+
 def test_the_audit_workflow_is_report_only_bounded_and_read_only():
     workflow = _workflow()
     assert workflow["permissions"] == {"contents": "read"}
