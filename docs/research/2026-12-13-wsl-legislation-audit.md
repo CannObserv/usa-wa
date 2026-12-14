@@ -6,7 +6,8 @@ anything is built on it
 It is step 1 of #28 and the first child of epic #642's legislation domain. It answers the six
 questions of [#641](https://github.com/CannObserv/usa-wa/issues/641), read with the
 [corrections](https://github.com/CannObserv/usa-wa/issues/641#issuecomment-7681510432) posted
-before the probe. It closes with a recommendation for #28's shape. No production code, and no
+before the probe. It closes with a recommendation for #28's shape, with the owner's checkpoint
+decisions of 2026-12-14 folded in and marked. No production code, and no
 `coverage.py` claim, came out of it. The [claims](#coverageclaim-ready-statements) below are
 written to be pasted in by the build.
 
@@ -29,8 +30,9 @@ the WSDLs #643 recorded. It made no raw-store or database write. It refetched no
 
   Since 2025-26, WSL numbers initiatives `IL26-nnn` → `26nnn`, so the clash stops, but the history
   keeps it. **Recommendation:** two key namespaces, `bill:<biennium>:<number>` and
-  `initiative:<biennium>:<number>`, and no registry ULIDs (see
-  [Recommendation for #28](#recommendation-for-28)).
+  `initiative:<biennium>:<number>`. **Owner decision (2026-12-14):** the bill keys stay
+  structural, and the registry mints one ULID per version, `(biennium, BillId)`, the only ULID
+  legislation needs (see [Recommendation for #28](#recommendation-for-28)).
 - **A nightly full pull fits only as a bulk pull.** One call,
   `GetLegislationIntroducedSince(<biennium start>)`, returns every version of the biennium with
   its current status, prime sponsor and companions: 5,245 rows, 7.9 MB, 2.0 s. A per-bill pull
@@ -38,8 +40,11 @@ the WSDLs #643 recorded. It made no raw-store or database write. It refetched no
   `usa-wa-pipeline.service`'s 1,800 s timeout. The per-bill rolling window breaks too: on
   2026-01-12, 2,249 bills were reintroduced in one day.
 - **The backfill is about 173,000 calls, about 24 hours of wire time at 0.5 s**, over the 17
-  closed bienniums. The cost is per-number records and per-version sponsors. It must run outside
-  the session window (2027-01-11 → 04-25), resumable and chunked as #649's was.
+  closed bienniums: 6,500–12,100 calls (0.9–1.7 h) a biennium. The cost is per-number records
+  and per-version sponsors. 2023-24 needs only about 5,000, because a recording already holds
+  its records. **Owner decision (2026-12-14):** the backfill comes second to readiness for the
+  session. It runs nightly, newest biennium first, from before 2027-01-11, over weeks. Every
+  response lands in the raw store (#728), and a closed biennium is never asked for twice.
 - **Sponsorship joins cleanly.** 839 sponsor rows across 7 bienniums gave **0 unmatched ids**:
   - person sponsors resolve through `person_crosswalk`;
   - committee sponsors resolve through `org_crosswalk`;
@@ -47,6 +52,12 @@ the WSDLs #643 recorded. It made no raw-store or database write. It refetched no
 
   Committees sponsor substitute versions. That holds in all 40 of 40 sampled in 2025-26, but in
   only 9 of 24 before 2023; the other 15 return an empty list.
+- **Sponsorship settles in 24 hours (owner, 2026-12-14).** In WA, cosponsors may sign on for 24
+  hours after a bill is introduced, and the list does not change after that. In session the build
+  keeps two observations of each version's list: as first seen, and settled once the window has
+  closed. The difference between the two is worth publishing. A closed biennium needs only the
+  settled list. The rule is WA's, not a general one: it belongs in `usa-wa-common`, not the
+  framework.
 - **Full action history is recoverable per bill, but only from 2001-02.** Before that, both the
   date-range and per-bill operations return empty, not a fault. A status row carries no chamber
   and no upstream id.
@@ -87,7 +98,8 @@ the amendment years) are listed by digest in [`OVERSIZE.tsv`](cassettes/641/OVER
 #643's convention. Their full recordings, and the probe scripts, are kept outside git at
 `/home/exedev/usa-wa-research/641/` (131 MB), so the build can replay them rather than ask WSL
 again. That copy is **not backed up**: the #434 backup covers the database and the raw-store
-mirror only (see [Known limits](#known-limits)).
+mirror only (see [Known limits](#known-limits)). #728 imports it into the raw store, which is
+backed up nightly and which the harvests read.
 
 ## Q1: coverage floor per operation
 
@@ -212,7 +224,7 @@ request beyond Q1's):
 |---|---|---|---|
 | Per bill: `GetLegislation` per number + `GetSponsors` per version | 3,757 + 5,012 ≈ **8,770** | about 73 min | **no** |
 | Rolling per bill: every number the trailing status window names | up to **2,432** in a 3-day window (2,249 on 2026-01-12, the reintroduction day) | about 20 min at peak | no margin |
-| **Bulk** (recommended): `IntroducedSince(biennium start)` + `ByYear(y1)` + `ByYear(y2)` + `StatusChangesByDateRange(trailing 7 days)` + `GetLegislation` for the list-only numbers + `GetSponsors` for each version first seen | about 5 bulk calls, plus at most **292** new versions (2025-01-13, the busiest day) | ≤ 3–4 min at peak, under 30 s most nights | **yes** |
+| **Bulk** (recommended): `IntroducedSince(biennium start)` + `ByYear(y1)` + `ByYear(y2)` + `StatusChangesByDateRange(trailing 7 days)` + `GetLegislation` for the list-only numbers + `GetSponsors` twice per version (first seen, then settled) | about 5 bulk calls, plus at most **292** new versions (2025-01-13, the busiest day), each asked twice | about 6 min at peak, under 30 s most nights | **yes** |
 
 The bulk shape's largest pieces were measured: `IntroducedSince` returned 7.9 MB in 2.0 s at
 the biennium's end, and `ByYear` 1.3–1.6 MB in 0.36–0.63 s per year. The trailing window was 0
@@ -220,14 +232,22 @@ rows over 12-10 → 12-13 (the interim). In session it carries a few thousand ro
 re-read of the biennium's status (82 s, 13.6 MB) fits the budget too, but it is the heaviest
 single call measured, so keep it to a weekly or a gap reconcile.
 
-**Two caveats on the bulk shape's sponsor calls.**
+**Three notes on the bulk shape's sponsor calls.**
 
 - **The peak of 292 counts only versions with status history.** It is each version's first
   action date. The 340 versions without history (Q1) also appear on some night. All 340 at once
   would add about 2.8 min, which still fits.
-- **"First seen" never re-asks.** A cosponsor added to a version after its first night would
-  be missed. A weekly re-ask of the versions the week's status window names would catch it, at
-  one call per active version. A checkpoint item.
+- **Two asks per version, by the 24-hour rule (Q4).** The first, on the first night a version
+  is seen, records its list as first seen. The second records the settled list, on the first
+  nightly run at least two calendar days after `IntroducedDate`. That date carries no time of
+  day (all 5,245 rows read `T00:00:00`), so the second day is the earliest point sure to be past
+  the window. No ask after that, and no weekly re-ask. A busy night is at most 2 × 292 calls,
+  about 5 min.
+- **"First seen" is the first nightly read, not the moment of publication.** The 08:00Z run is
+  midnight Pacific, so a version introduced during the day is read some hours into its window,
+  and the cosponsors who signed in those hours are already in its first list. Reading closer to
+  publication would need a daytime poll in session: one `IntroducedSince(today)` call, then
+  `GetSponsors` per new version. **Open for #28.**
 
 **Backfill, the 17 closed bienniums (1991-92 → 2023-24).** Computed from the counts and the
 measured times; no backfill was run.
@@ -243,6 +263,23 @@ measured times; no backfill was run.
 For scale, #649's per-bill sweep took 2,367 s for 4,730 bills. The faster route to the records
 would be a single `GetLegislationIntroducedSince(1991-01-01)`. Extrapolated, it is about 135 MB in
 one response; it was not tried ([Known limits](#known-limits)).
+
+**Order and pace (owner, 2026-12-14).** The backfill comes second to readiness for the session.
+It runs nightly, newest biennium first, from before 2027-01-11, and pauses 01-11 → 04-25 under
+the session rule.
+
+- **2023-24 first, and mostly held.** The `IntroducedSince(2023-01-01)` recording carries 4,801
+  of its version records (3,452 numbers). Only the 89 numbers it lacks need `GetLegislation`.
+  With the 4,881 sponsor calls, that is about 5,000 calls, or 41 minutes.
+- **Each older biennium is 6,500–12,100 calls (0.9–1.7 h).** In a 30-minute nightly slot that is
+  2–4 nights a biennium, and about 48 slots for all 17. It needs its own unit and slot, outside
+  `usa-wa-pipeline.service`'s 1,800 s timeout and clear of the 08:00Z and ~09:22Z runs.
+- **Ask every version's sponsors.** Engrossed versions are 6% of the total (6,287 of 98,255).
+  Skipping them would rest on an assumption this audit did not test, that an engrossed version
+  repeats its predecessor's list, and would save only about 53 minutes.
+- **Nothing is asked twice.** Each response lands in the raw store as fetched (#728), which is
+  backed up nightly. A resumed run skips every resource id the store already holds, as #649's
+  did.
 
 ## Q4: sponsorship shape
 
@@ -274,6 +311,9 @@ LastName`.
   - 785 are blank, all `GA` appointments.
   - 16 are id `5592`, the initiatives' "People of the State of Washington", which is not a person.
   - **Unmatched member ids: 0.**
+- **The 24-hour window is the owner's knowledge of WA practice, not measured here.** Each
+  version was asked once, so the recordings cannot show a list changing inside the window. The
+  first session's two observations per version will measure it.
 - **Gaps:**
   - `GetSponsors` faults on the new initiative ids (`HI IL26-638`: "Input string was not in a
     correct format").
@@ -342,15 +382,17 @@ are proposals for #28 to settle.
 
 ## Recommendation for #28
 
-**This is for the owner's checkpoint.** Identity and the dataset contracts are proposals. Nothing
-is built before the OK.
+**The owner's checkpoint (2026-12-14) settled identity, scope (gubernatorial appointments), the
+sponsorship cycle and the backfill's order; those are marked.** The rest are proposals for #28:
+the dataset contracts, the `bill_actions` ordinal, a daytime poll for new versions in session, and
+a `bill_lineage` link.
 
-1. **Identity: structural keys, not registered ULIDs.**
-   - **Why structural:**
+1. **Identity: structural bill keys, and one registry ULID per version (owner, 2026-12-14).**
+   - **Why structural for the bill:**
      - WSL's own `(biennium, number)` is unique, stable through both years, and the key every
        neighbour already carries (#649's resource ids, #719's `BillNumber`, the roll calls).
-     - No cross-biennium identity exists to adjudicate, so a registry would only mirror the
-       structural key.
+     - No cross-biennium identity exists to adjudicate, so a registry entry for the bill would
+       only mirror the structural key.
      - A merge or rename lifecycle never happens to a bill.
    - **The keys:**
      - `bill:<biennium>:<number>` for types `B`, `CR`, `JM`, `JR`, `R` and `GA`;
@@ -358,19 +400,30 @@ is built before the OK.
        versions of one measure.
    - **The type → namespace map is a typed vocabulary over `GetLegislationTypes`' codes**,
      pinned by a test, not a string match.
-   - **Open for the checkpoint:**
-     - whether gubernatorial appointments (`GA`, about 260–450 a biennium, no sponsors, Senate
-       only) belong in `bills` at all, or in a later appointments dataset;
-     - whether a `bill_lineage` link (same request, next biennium) is wanted. It would be an
-       adjudicated fact, not a key.
+   - **The version is the registered entity.** The registry mints one ULID per
+     `(biennium, BillId)`, as #313 does for roles: a stable public handle, so that no published id
+     is an upstream string. It is the only ULID legislation needs. `bill_key` stays structural,
+     with no registry entry.
+     - Mint after the Q1 dedupe, so a repeated row never mints twice. Every distinct version
+       mints, the history-less ones (2025-26: 340) included.
+     - About 3,700–6,900 a biennium, about 104,000 across 1991-92 → 2025-26.
+     - The registry kind's name (for example `bill_version`) is #28's to settle.
+   - **Gubernatorial appointments are in (owner, 2026-12-14).** A `GA` has its own lifecycle
+     (Senate confirmation, no sponsors), but it is handled and shown like a bill all session. It
+     takes a `bill:` key and a row in `bills`.
+   - **Open:** whether a `bill_lineage` link (same request, next biennium) is wanted. It would be
+     an adjudicated fact, not a key.
 2. **Datasets and their keys:**
    - `bills`: `bill_key`. Biennium, number, type, original agency, active flag, and the latest
      version's titles.
-   - `bill_versions`: `(biennium, bill_id)`, with `bill_key`. `bill_id` is an opaque WSL id here,
-     never parsed. Carries substitute and engrossed version, introduced date, `request`, the
+   - `bill_versions`: `(biennium, bill_id)`, with the registry's `entity_id` and `bill_key`.
+     `bill_id` is an opaque WSL id here, never parsed. Carries substitute and engrossed version, introduced date, `request`, the
      fiscal and requester flags, current status, and `prime_sponsor_entity_id` through
      `person_crosswalk` (with the WSL id beside it).
-   - `bill_sponsorships`: `(biennium, bill_id, sponsor_wsl_id, sponsor_type)`. `sponsor_kind`
+   - `bill_sponsorships`: `(biennium, bill_id, observation, sponsor_wsl_id, sponsor_type)`.
+     `observation` is `first_seen` or `settled` (Q3, Q4), each carrying its fetch time from the
+     raw manifest, so a reader can tell how far into the window the first list was read. A closed
+     biennium carries `settled` only. `sponsor_kind`
      (`person` or `committee`) is decided by which crosswalk resolves the id; an id neither
      resolves is counted and refused, never dropped silently. Carries `rank` from `Order`.
    - `bill_actions`: **there is no upstream id.** Proposed key: `(biennium, bill_id, action_date,
@@ -379,25 +432,28 @@ is built before the OK.
      share a `(bill_id, action_date)` with another row. 40 rows are byte-identical repeats of
      another. The wire cannot tell a double-served row from an action really taken twice in a
      day, so keep them and let the ordinal separate them, rather than drop them. The alternative,
-     a content hash of the line, breaks when WSL edits a history line's text. **A checkpoint
-     item.**
+     a content hash of the line, breaks when WSL edits a history line's text. **Open for #28.**
    - `bill_companions`: `(biennium, bill_id, companion_bill_id)`, a link and never a merge. Or a
      list column on `bill_versions`.
    - Roll calls are parked (Q6).
 3. **The harvest window:**
    - **Nightly:** the bulk shape in Q3 (about 5 bulk calls, plus `GetSponsors` per version first
-     seen, plus `GetLegislation` for the list-only numbers). A weekly full status re-read
-     reconciles the trailing window. Whether a weekly sponsor re-ask is needed for late
-     cosponsors is a checkpoint item (Q3).
-   - **Backfill:** a resumable job like #649's, guarded off the nightly. Run it **after 2027-04-25**
-     (about 24 h of wire time cannot finish before 01-11 with the build unmerged). Order: the
-     lists, the status ranges, the records, then the sponsors.
+     seen and once settled, plus `GetLegislation` for the list-only numbers). A weekly full
+     status re-read reconciles the trailing window. No weekly sponsor re-ask: the list settles
+     in 24 hours.
+   - **Backfill:** a resumable job like #649's, guarded off the nightly, in its own unit and
+     slot. Owner, 2026-12-14: nightly from before 2027-01-11, newest biennium first, paused
+     01-11 → 04-25 (Q3). Within a biennium: the lists, the status ranges, the records, then the
+     sponsors.
    - **Resource ids:** `legislation:<biennium>:<number>`, then `legislation-list:<year>`,
      `legislation-since:<date>`, `legislation-status:<biennium>:<begin>:<end>` and
      `bill-sponsors:<biennium>:<bill id>`. Each must clear `test_no_prefix_is_a_prefix_of_another`,
-     and the per-bill sponsor prefix cannot start with `sponsors`. The full recordings in
-     `/home/exedev/usa-wa-research/641/` can seed the raw store's current-biennium bulk wires
-     without a request, if the build wants them, while that unbacked copy survives.
+     and the per-bill sponsor prefix cannot start with `sponsors`. In session `bill-sponsors:` is
+     fetched twice per version; the raw store keeps each fetch with its own `fetched_at`, and
+     staging tells `first_seen` from `settled` by it.
+   - **This audit's recordings seed the store.** #728 imports them into the raw store, so the
+     build adopts every biennium's `ByYear` lists, both bulk `IntroducedSince` calls and the
+     status ranges rather than asking for them again.
 4. **The parser hazards:**
    - repeated `(biennium, BillId)` rows, some with conflicting `Active` and `Request` (Q1);
    - `CurrentStatus.ActionDate = 0001-01-01` on inactive, `Request`-less rows: a null, not a date;
@@ -417,8 +473,11 @@ is built before the OK.
 - The prime sponsor needs no per-bill call: the bulk `IntroducedSince` row carries
   `PrimeSponsorID`. Per-version `GetSponsors` is needed only for cosponsors and committee
   sponsors.
-- Gubernatorial appointments (`SGA 9xxx`) are in the `ByYear` lists. Decide whether they belong
-  before the first build.
+- Gubernatorial appointments (`SGA 9xxx`) are in the `ByYear` lists, and they are in scope
+  (owner, 2026-12-14). Expect no sponsors (785 blank `PrimeSponsorID`s, an empty `GetSponsors`)
+  and a confirmation lifecycle rather than a bill's.
+- Sponsorship is two observations per version in session and one for a closed biennium (Q3, Q4).
+  The 24-hour window is a WA fact for `usa-wa-common`.
 
 ## For #719
 
@@ -448,8 +507,11 @@ is built before the OK.
 
 ## Known limits
 
-- **`GetLegislativeBillListFeatureData` was not measured.** WSL faulted with a server-side SQL
-  timeout after 30 s, and the probe does not retry.
+- **`GetLegislativeBillListFeatureData` was not measured.** Its WSDL describes it as "a .net
+  DataTable for the LegislativeBillList SharePoint Feature": it takes no parameters, and its
+  response has no fixed schema. WSL faulted with a server-side SQL timeout after 30 s, and the
+  probe does not retry. The documented list operations cover the same ground, so nothing should
+  be built on it.
 - **`IntroducedSince` with a date before 2023 was not tried.** The single-call backfill route, an
   estimated 135 MB, is unmeasured. If it is wanted, test a mid-size date (for example 2015-01-01)
   after 04-25.
@@ -462,10 +524,11 @@ is built before the OK.
 - **The sponsor match rates use the published crosswalks:** `person_crosswalk` of 2026-12-09 and
   `org_crosswalk` of 2026-09-24. A member or committee registered after those would read as
   unmatched.
-- **The oversize recordings live only on this host,** at `/home/exedev/usa-wa-research/641/`,
-  outside git and outside the #434 backup. If the host is lost, `OVERSIZE.tsv`'s digests still
-  verify a re-fetch, but the re-fetch costs the 77 calls again (about 7 min, 130 MB).
+- **The oversize recordings live only on this host until #728 lands,** at
+  `/home/exedev/usa-wa-research/641/`, outside git and outside the #434 backup. If the host is
+  lost first, `OVERSIZE.tsv`'s digests still verify a re-fetch, but the re-fetch costs the 77
+  calls again (about 7 min, 130 MB).
+- **"First seen" is measured at nightly resolution.** Whether a daytime poll is wanted in
+  session is open (Q3).
 - **No cassette went into the test tree** (#396). They earn a place there only when #28's
   transport calls these operations.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
