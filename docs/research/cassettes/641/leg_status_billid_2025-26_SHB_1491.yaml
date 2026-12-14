@@ -1,0 +1,83 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislativeStatusChangesByBillId
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>SHB
+      1491</billId><beginDate>2025-01-01T00:00:00</beginDate><endDate>2026-12-31T00:00:00</endDate></GetLegislativeStatusChangesByBillId></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '397'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislativeStatusChangesByBillId"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislativeStatusChangesByBillIdResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislativeStatusChangesByBillIdResult><LegislativeStatus><BillId>SHB
+        1491</BillId><HistoryLine>HOUS - Majority; 1st substitute bill be substituted,
+        do pass.</HistoryLine><ActionDate>2025-02-11T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2025-02-11T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2025-02-11T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Referred
+        to Appropriations.</HistoryLine><ActionDate>2025-02-17T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Committee
+        relieved of further consideration.</HistoryLine><ActionDate>2025-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Referred
+        to Capital Budget.</HistoryLine><ActionDate>2025-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>CB
+        - Executive action taken by committee.</HistoryLine><ActionDate>2025-02-26T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>CB
+        - Majority; 2nd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2025-02-26T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2025-02-26T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Referred
+        to Appropriations.</HistoryLine><ActionDate>2025-02-27T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>APP
+        - Executive action taken by committee.</HistoryLine><ActionDate>2025-02-28T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>APP
+        - Majority; 3rd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2025-02-28T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2025-02-28T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2025-02-28T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Referred
+        to Rules 2 Review.</HistoryLine><ActionDate>2025-02-28T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>Rules
+        Committee relieved of further consideration.  Placed on second reading.</HistoryLine><ActionDate>2025-03-04T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1491</BillId><HistoryLine>3rd
+        substitute bill substituted.</HistoryLine><ActionDate>2025-03-05T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus></GetLegislativeStatusChangesByBillIdResult></GetLegislativeStatusChangesByBillIdResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '6375'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:24 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="df8ced1db842e14fa571b052b8ca0ae7", dtSInfo;desc="0", dtRpid;desc="1232965691"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

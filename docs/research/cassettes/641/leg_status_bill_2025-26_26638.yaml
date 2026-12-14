@@ -1,0 +1,50 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislativeStatusChangesByBillNumber
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>26638</billNumber><beginDate>2025-01-01T00:00:00</beginDate><endDate>2026-12-31T00:00:00</endDate></GetLegislativeStatusChangesByBillNumber></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '410'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislativeStatusChangesByBillNumber"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislativeStatusChangesByBillNumberResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislativeStatusChangesByBillNumberResult><LegislativeStatus><BillId>HI
+        IL26-638</BillId><HistoryLine>First reading, referred to Education.</HistoryLine><ActionDate>2026-01-28T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>HEducation     </Status></LegislativeStatus><LegislativeStatus><BillId>SI
+        IL26-638</BillId><HistoryLine>First reading, referred to Early Learning &amp;
+        K-12 Education.</HistoryLine><ActionDate>2026-01-23T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>SEL/K-12       </Status></LegislativeStatus></GetLegislativeStatusChangesByBillNumberResult></GetLegislativeStatusChangesByBillNumberResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1206'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:20 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="eb00123c7378c23a6244a9293e2f013a", dtSInfo;desc="0", dtRpid;desc="-452811344"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,60 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2015-16</biennium><billId>SB
+      5606</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>20751</Id><Name>Jayapal</Name><LongName>Senator
+        Jayapal</LongName><Agency>Senate</Agency><Acronym>JAYA</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7688</Phone><Email>Pramila.Jayapal@leg.wa.gov</Email><FirstName>Pramila</FirstName><LastName>Jayapal</LastName></Sponsor><Sponsor><Id>15814</Id><Name>Rivers</Name><LongName>Senator
+        Rivers</LongName><Agency>Senate</Agency><Acronym>RIVE</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7634</Phone><Email>Ann.Rivers@leg.wa.gov</Email><FirstName>Ann</FirstName><LastName>Rivers</LastName></Sponsor><Sponsor><Id>15821</Id><Name>Frockt</Name><LongName>Senator
+        Frockt</LongName><Agency>Senate</Agency><Acronym>FROC</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7690</Phone><Email>David.Frockt@leg.wa.gov</Email><FirstName>David</FirstName><LastName>Frockt</LastName></Sponsor><Sponsor><Id>13199</Id><Name>King</Name><LongName>Senator
+        King</LongName><Agency>Senate</Agency><Acronym>KING</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7626</Phone><Email>Curtis.King@leg.wa.gov</Email><FirstName>Curtis</FirstName><LastName>King</LastName></Sponsor><Sponsor><Id>1950</Id><Name>Keiser</Name><LongName>Senator
+        Keiser</LongName><Agency>Senate</Agency><Acronym>KEIS</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7664</Phone><Email>Karen.Keiser@leg.wa.gov</Email><FirstName>Karen</FirstName><LastName>Keiser</LastName></Sponsor><Sponsor><Id>644</Id><Name>Kohl-Welles</Name><LongName>Senator
+        Kohl-Welles</LongName><Agency>Senate</Agency><Acronym>KOHL</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7670</Phone><Email>Jeanne.Kohl-Welles@leg.wa.gov</Email><FirstName>Jeanne</FirstName><LastName>Kohl-Welles</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2143'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:11 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="28151251726eb514395cb04a3079454e", dtSInfo;desc="0", dtRpid;desc="-1373791408"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

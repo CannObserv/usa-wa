@@ -1,0 +1,230 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislativeStatusChangesByBillNumber
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2021-22</biennium><billNumber>1091</billNumber><beginDate>2021-01-01T00:00:00</beginDate><endDate>2022-12-31T00:00:00</endDate></GetLegislativeStatusChangesByBillNumber></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '409'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislativeStatusChangesByBillNumber"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislativeStatusChangesByBillNumberResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislativeStatusChangesByBillNumberResult><LegislativeStatus><BillId>HB
+        1091</BillId><HistoryLine>Prefiled for introduction.</HistoryLine><ActionDate>2021-01-06T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>First
+        reading, referred to Environment &amp; Energy.</HistoryLine><ActionDate>2021-01-11T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>ENVI
+        - Executive action taken by committee.</HistoryLine><ActionDate>2021-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>ENVI
+        - Majority; 1st substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Referred
+        to Appropriations.</HistoryLine><ActionDate>2021-01-26T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>APP
+        - Executive action taken by committee.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>APP
+        - Majority; 2nd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Referred
+        to Transportation.</HistoryLine><ActionDate>2021-02-11T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>TR
+        - Executive action taken by committee.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>TR
+        - Majority; 3rd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Referred
+        to Rules 2 Review.</HistoryLine><ActionDate>2021-02-22T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>Rules
+        Committee relieved of further consideration.  Placed on second reading.</HistoryLine><ActionDate>2021-02-23T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>HB 1091</BillId><HistoryLine>3rd
+        substitute bill substituted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>ENVI
+        - Majority; 1st substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-01-21T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Referred
+        to Appropriations.</HistoryLine><ActionDate>2021-01-26T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>APP
+        - Executive action taken by committee.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>APP
+        - Majority; 2nd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Referred
+        to Transportation.</HistoryLine><ActionDate>2021-02-11T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>TR
+        - Executive action taken by committee.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>TR
+        - Majority; 3rd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Referred
+        to Rules 2 Review.</HistoryLine><ActionDate>2021-02-22T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>Rules
+        Committee relieved of further consideration.  Placed on second reading.</HistoryLine><ActionDate>2021-02-23T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>SHB 1091</BillId><HistoryLine>3rd
+        substitute bill substituted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>APP
+        - Majority; 2nd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-02-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>Referred
+        to Transportation.</HistoryLine><ActionDate>2021-02-11T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>TR
+        - Executive action taken by committee.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>TR
+        - Majority; 3rd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>Minority;
+        do not pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>Minority;
+        without recommendation.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>Referred
+        to Rules 2 Review.</HistoryLine><ActionDate>2021-02-22T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>Rules
+        Committee relieved of further consideration.  Placed on second reading.</HistoryLine><ActionDate>2021-02-23T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>2SHB 1091</BillId><HistoryLine>3rd
+        substitute bill substituted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Hsubst
+        for     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB 1091</BillId><HistoryLine>TR
+        - Majority; 3rd substitute bill be substituted, do pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Minority; do not pass.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Minority; without recommendation.</HistoryLine><ActionDate>2021-02-19T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Referred to Rules 2 Review.</HistoryLine><ActionDate>2021-02-22T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Rules Committee relieved of further consideration.  Placed
+        on second reading.</HistoryLine><ActionDate>2021-02-23T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Floor amendment(s) adopted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Rules suspended.  Placed on Third Reading.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Third reading, passed; yeas, 52; nays, 46; absent,
+        0; excused, 0.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>First reading, referred to Environment, Energy &amp;
+        Technology.</HistoryLine><ActionDate>2021-03-02T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>ENET - Majority; do pass with amendment(s).</HistoryLine><ActionDate>2021-03-16T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Minority; do not pass.</HistoryLine><ActionDate>2021-03-16T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Minority; without recommendation.</HistoryLine><ActionDate>2021-03-16T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>And refer to Ways &amp; Means.</HistoryLine><ActionDate>2021-03-16T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Referred to Ways &amp; Means.</HistoryLine><ActionDate>2021-03-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>WM - Majority; do pass with amendment(s).</HistoryLine><ActionDate>2021-04-01T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Minority; do not pass.</HistoryLine><ActionDate>2021-04-01T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Passed to Rules Committee for second reading.</HistoryLine><ActionDate>2021-04-02T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Placed on second reading by Rules Committee.</HistoryLine><ActionDate>2021-04-06T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Committee amendment(s) adopted as amended.</HistoryLine><ActionDate>2021-04-08T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Rules suspended.  Placed on Third Reading.</HistoryLine><ActionDate>2021-04-08T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Third reading, passed; yeas, 27; nays, 20; absent,
+        0; excused, 2.</HistoryLine><ActionDate>2021-04-08T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>House refuses to concur in Senate amendments.  Asks
+        Senate to recede from amendments.</HistoryLine><ActionDate>2021-04-20T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Senate insists on its position and asks House for
+        a conference.</HistoryLine><ActionDate>2021-04-23T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Conference committee appointed.  Senators Carlyle,
+        Mullet, King.</HistoryLine><ActionDate>2021-04-23T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Conference committee request granted.</HistoryLine><ActionDate>2021-04-23T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Conference committee appointed.  Representatives
+        Dye, Fitzgibbon, Slatter.</HistoryLine><ActionDate>2021-04-23T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Conference committee report; received 2:10 PM 4/24/2021.</HistoryLine><ActionDate>2021-04-24T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Signed by Senators Carlyle, Mullet; Representatives
+        Fitzgibbon, Slatter.</HistoryLine><ActionDate>2021-04-24T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Conference committee report; received 2:11 PM 4/24/2021.</HistoryLine><ActionDate>2021-04-24T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Conference committee report adopted.</HistoryLine><ActionDate>2021-04-25T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Passed final passage as recommended by conference
+        committee; yeas, 26; nays, 23; absent, 0; excused, 0.</HistoryLine><ActionDate>2021-04-25T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Conference committee report adopted.</HistoryLine><ActionDate>2021-04-25T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Passed final passage as recommended by conference
+        committee; yeas, 54; nays, 43; absent, 0; excused, 1.</HistoryLine><ActionDate>2021-04-25T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Speaker signed.</HistoryLine><ActionDate>2021-04-25T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>President signed.</HistoryLine><ActionDate>2021-04-25T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Delivered to Governor.</HistoryLine><ActionDate>2021-04-26T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Governor partially vetoed.</HistoryLine><ActionDate>2021-05-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Chapter 317, 2021 Laws.</HistoryLine><ActionDate>2021-05-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus><LegislativeStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Effective date 7/25/2021.</HistoryLine><ActionDate>2021-05-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21     </Status></LegislativeStatus></GetLegislativeStatusChangesByBillNumberResult></GetLegislativeStatusChangesByBillNumberResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '30617'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:20 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="7a005310d069a0039d75f9de6fe0f43a", dtSInfo;desc="0", dtRpid;desc="993695969"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

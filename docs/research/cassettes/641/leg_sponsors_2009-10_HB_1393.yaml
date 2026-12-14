@@ -1,0 +1,70 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2009-10</biennium><billId>HB
+      1393</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>10039</Id><Name>Springer</Name><LongName>Representative
+        Springer</LongName><Agency>House</Agency><Acronym>SPRI</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7822</Phone><Email>Larry.Springer@leg.wa.gov</Email><FirstName>Larry</FirstName><LastName>Springer</LastName></Sponsor><Sponsor><Id>643</Id><Name>Kessler</Name><LongName>Representative
+        Kessler</LongName><Agency>House</Agency><Acronym>KESS</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7904</Phone><Email>Lynn.Kessler@leg.wa.gov</Email><FirstName>Lynn</FirstName><LastName>Kessler</LastName></Sponsor><Sponsor><Id>11997</Id><Name>Eddy</Name><LongName>Representative
+        Eddy</LongName><Agency>House</Agency><Acronym>EDDY</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7848</Phone><Email>Deborah.Eddy@leg.wa.gov</Email><FirstName>Deb</FirstName><LastName>Eddy</LastName></Sponsor><Sponsor><Id>9207</Id><Name>Ormsby</Name><LongName>Representative
+        Ormsby</LongName><Agency>House</Agency><Acronym>ORMS</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7946</Phone><Email>Timm.Ormsby@leg.wa.gov</Email><FirstName>Timm</FirstName><LastName>Ormsby</LastName></Sponsor><Sponsor><Id>12003</Id><Name>Van
+        De Wege</Name><LongName>Representative Van De Wege</LongName><Agency>House</Agency><Acronym>VAND</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7916</Phone><Email>Kevin.VanDeWege@leg.wa.gov</Email><FirstName>Kevin</FirstName><LastName>Van
+        De Wege</LastName></Sponsor><Sponsor><Id>13546</Id><Name>Liias</Name><LongName>Representative
+        Liias</LongName><Agency>House</Agency><Acronym>LIIA</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7972</Phone><Email>Marko.Liias@leg.wa.gov</Email><FirstName>Marko</FirstName><LastName>Liias</LastName></Sponsor><Sponsor><Id>8208</Id><Name>Morrell</Name><LongName>Representative
+        Morrell</LongName><Agency>House</Agency><Acronym>MORE</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7968</Phone><Email>Dawn.Morrell@leg.wa.gov</Email><FirstName>Dawn</FirstName><LastName>Morrell</LastName></Sponsor><Sponsor><Id>10058</Id><Name>Roberts</Name><LongName>Representative
+        Roberts</LongName><Agency>House</Agency><Acronym>ROBE</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7950</Phone><Email>MaryHelen.Roberts@leg.wa.gov</Email><FirstName>Mary
+        Helen</FirstName><LastName>Roberts</LastName></Sponsor><Sponsor><Id>1712</Id><Name>Upthegrove</Name><LongName>Representative
+        Upthegrove</LongName><Agency>House</Agency><Acronym>UPTH</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7868</Phone><Email>Dave.Upthegrove@leg.wa.gov</Email><FirstName>Dave</FirstName><LastName>Upthegrove</LastName></Sponsor><Sponsor><Id>1218</Id><Name>Sullivan</Name><LongName>Representative
+        Sullivan</LongName><Agency>House</Agency><Acronym>SULP</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7858</Phone><Email>Pat.Sullivan@leg.wa.gov</Email><FirstName>Pat</FirstName><LastName>Sullivan</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3399'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:03 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="291113970278ca2615b49160d57bf214", dtSInfo;desc="0", dtRpid;desc="-739092128"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

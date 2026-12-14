@@ -1,0 +1,61 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2001-02</biennium><billNumber>1001</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2001-02</Biennium><BillId>HB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>true</RequestedByOther><ShortDescription>Public
+        works board projects</ShortDescription><Request>Z-0268.1</Request><IntroducedDate>2001-01-08T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1001</BillId><HistoryLine>1st substitute bill substituted.</HistoryLine><ActionDate>2001-02-20T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Alexander)</Sponsor><PrimeSponsorID>2157</PrimeSponsorID><LongDescription>Authorizing
+        projects recommended by the public works board.</LongDescription><LegalTitle>AN
+        ACT Relating to authorization for projects recommended by the public works
+        board;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2001-02</Biennium><BillId>SHB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>true</RequestedByOther><ShortDescription>Public
+        works board projects</ShortDescription><Request>H-1409.1</Request><IntroducedDate>2001-02-01T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1001</BillId><HistoryLine>Effective date 5/2/2001.</HistoryLine><ActionDate>2001-05-02T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>C
+        132 L 01     </Status></CurrentStatus><Sponsor>(Alexander)</Sponsor><PrimeSponsorID>2157</PrimeSponsorID><LongDescription>Authorizing
+        projects recommended by the public works board.</LongDescription><LegalTitle>AN
+        ACT Relating to authorization for projects recommended by the public works
+        board;</LegalTitle><Companions /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3299'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:28:04 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="6f6f2c098c7affe157d7be3b9d977cca", dtSInfo;desc="0", dtRpid;desc="-625011893"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

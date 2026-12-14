@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2015-16</biennium><billId>HB
+      1975</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>8317</Id><Name>Blake</Name><LongName>Representative
+        Blake</LongName><Agency>House</Agency><Acronym>BLAK</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7870</Phone><Email>Brian.Blake@leg.wa.gov</Email><FirstName>Brian</FirstName><LastName>Blake</LastName></Sponsor><Sponsor><Id>3486</Id><Name>Hurst</Name><LongName>Representative
+        Hurst</LongName><Agency>House</Agency><Acronym>HURS</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7866</Phone><Email>christopher.hurst@leg.wa.gov</Email><FirstName>Christopher</FirstName><LastName>Hurst</LastName></Sponsor><Sponsor><Id>17218</Id><Name>Vick</Name><LongName>Representative
+        Vick</LongName><Agency>House</Agency><Acronym>VICK</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7850</Phone><Email>Brandon.Vick@leg.wa.gov</Email><FirstName>Brandon</FirstName><LastName>Vick</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1263'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:08 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="943d9de3303b1c4b5b2460924aeb27c9", dtSInfo;desc="0", dtRpid;desc="1810157054"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,72 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>1491</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2025-26</Biennium><BillId>HB
+        1491</BillId><BillNumber>1491</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transit-oriented
+        housing dev</ShortDescription><Request>H-0580.3</Request><IntroducedDate>2025-01-21T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1491</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2025-03-05T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Reed)</Sponsor><PrimeSponsorID>34033</PrimeSponsorID><LongDescription>Promoting
+        transit-oriented housing development.</LongDescription><LegalTitle>AN ACT
+        Relating to promoting community and transit-oriented housing development;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>SHB 1491</BillId><BillNumber>1491</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transit-oriented
+        housing dev</ShortDescription><Request>H-1377.1</Request><IntroducedDate>2025-02-11T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1491</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2025-03-05T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>HOUS(Reed)</Sponsor><PrimeSponsorID>34033</PrimeSponsorID><LongDescription>Promoting
+        transit-oriented housing development.</LongDescription><LegalTitle>AN ACT
+        Relating to promoting community and transit-oriented housing development;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>2SHB 1491</BillId><BillNumber>1491</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transit-oriented
+        housing dev</ShortDescription><Request>H-1736.1</Request><IntroducedDate>2025-02-26T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        1491</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2025-03-05T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>CB(Reed)</Sponsor><PrimeSponsorID>34033</PrimeSponsorID><LongDescription>Promoting
+        transit-oriented housing development.</LongDescription><LegalTitle>AN ACT
+        Relating to promoting community and transit-oriented housing development;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>3SHB 1491</BillId><BillNumber>1491</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transit-oriented
+        housing dev</ShortDescription><Request>H-1817.1</Request><IntroducedDate>2025-02-28T00:00:00</IntroducedDate><CurrentStatus><BillId>3SHB
+        1491</BillId><HistoryLine>Effective date 7/27/2025.</HistoryLine><ActionDate>2025-05-13T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        267 L 25</Status></CurrentStatus><Sponsor>APP(Reed)</Sponsor><PrimeSponsorID>34033</PrimeSponsorID><LongDescription>Promoting
+        transit-oriented housing development.</LongDescription><LegalTitle>AN ACT
+        Relating to promoting community and transit-oriented housing development;</LegalTitle><Companions
+        /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '6150'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:32 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="6230e61b3a69c77ddf6644fee22182d4", dtSInfo;desc="0", dtRpid;desc="-1843552654"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,63 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HB
+      1493</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>29095</Id><Name>Paul</Name><LongName>Representative
+        Paul</LongName><Agency>House</Agency><Acronym>PAUL</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7914</Phone><Email>dave.paul@leg.wa.gov</Email><FirstName>Dave</FirstName><LastName>Paul</LastName></Sponsor><Sponsor><Id>35416</Id><Name>Penner</Name><LongName>Representative
+        Penner</LongName><Agency>House</Agency><Acronym>PENN</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7866</Phone><Email>Joshua.Penner@leg.wa.gov</Email><FirstName>Joshua</FirstName><LastName>Penner</LastName></Sponsor><Sponsor><Id>34033</Id><Name>Reed</Name><LongName>Representative
+        Reed</LongName><Agency>House</Agency><Acronym>REED</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7814</Phone><Email>Julia.Reed@leg.wa.gov</Email><FirstName>Julia</FirstName><LastName>Reed</LastName></Sponsor><Sponsor><Id>34760</Id><Name>Nance</Name><LongName>Representative
+        Nance</LongName><Agency>House</Agency><Acronym>NANC</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7842</Phone><Email>Greg.Nance@leg.wa.gov</Email><FirstName>Greg</FirstName><LastName>Nance</LastName></Sponsor><Sponsor><Id>34028</Id><Name>Cortes</Name><LongName>Representative
+        Cortes</LongName><Agency>House</Agency><Acronym>CORT</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7840</Phone><Email>Julio.Cortes@leg.wa.gov</Email><FirstName>Julio</FirstName><LastName>Cortes</LastName></Sponsor><Sponsor><Id>3483</Id><Name>Santos</Name><LongName>Representative
+        Santos</LongName><Agency>House</Agency><Acronym>SANT</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7944</Phone><Email>sharontomiko.santos@leg.wa.gov</Email><FirstName>Sharon
+        Tomiko</FirstName><LastName>Santos</LastName></Sponsor><Sponsor><Id>16596</Id><Name>Pollet</Name><LongName>Representative
+        Pollet</LongName><Agency>House</Agency><Acronym>POLL</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7886</Phone><Email>gerry.pollet@leg.wa.gov</Email><FirstName>Gerry</FirstName><LastName>Pollet</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2453'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:06 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="cd70f3b19fd5e0840e2b4b0e6a7b829c", dtSInfo;desc="0", dtRpid;desc="-149100001"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

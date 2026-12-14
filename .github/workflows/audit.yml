@@ -1,0 +1,47 @@
+name: audit
+
+# uv.lock against OSV (#726, owner 2026-12-14), ported from CannObserv/broker's
+# audit.yml. Report-only: scripts/audit-lock.sh always exits 0, and a finding
+# is a warning annotation plus the job summary. A red check here would turn
+# main red on someone else's disclosure date and block every later merge
+# (CannObserv/broker#86, #79). Push and PR runs read the lock a change ships;
+# the weekly run reads the lock nobody touched, since disclosures arrive
+# without commits. pre-ship runs the same script (#499).
+#
+# Never a required check. `uv audit --frozen` reads uv.lock as committed, so
+# there is no `uv sync` and no UV_LOCKED (uv ignores it beside --frozen).
+# Pinned by scripts/tests/test_audit_lock.py.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Monday, before the week's patching window (.skills/patching-hosts) and
+  # beside Dependabot's run.
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A schedule and a manual run each get their own group, as in ci.yml: GitHub
+# keeps one pending run per group, so a push to main could cancel the weekly run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'schedule' || github.event_name == 'workflow_dispatch' && 'dispatch' || github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The uv ci.yml pins, the host's. --frozen downloads no package, so
+      # there is nothing to cache.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.5"
+          enable-cache: false
+      - run: bash scripts/audit-lock.sh

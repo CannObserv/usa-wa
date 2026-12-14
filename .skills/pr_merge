@@ -1,0 +1,7 @@
+# A pr-mode ship merges its PR once every check on the pushed head is green,
+# then runs the post-merge pass in the same invocation: the primary checkout
+# (production) pulls the merge (gregoryfoster/skills#760). Owner, #726
+# (2026-12-14), beside .github/workflows/ci.yml; docs/DEPLOYMENT.md § Landing a
+# change. Read from the primary checkout by shipping-work's pr-merge.sh. One
+# word: review or on-green. Absent: review.
+on-green

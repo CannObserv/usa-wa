@@ -288,9 +288,10 @@ landing. Since #572 every specifier carries an upper bound
 `increase-if-necessary` must widen the cap to admit it, as #504 did with
 `pytest-cov<7` → `<8`.
 
-**Landing the week's PR.** No CI runs on it, and the uv updater has open bugs on
-this layout (a virtual root over `packages/*`), so it is gated by hand, in a worktree —
-never the prod checkout (#87):
+**Landing the week's PR.** CI runs `gate` and `test` on it ([CI.md](CI.md), #726),
+but the uv updater has open bugs on this layout (a virtual root over `packages/*`),
+and CI neither reads the lock diff nor runs the integration tier, so it is still
+gated by hand, in a worktree — never the prod checkout (#87):
 
 ```bash
 git fetch origin && gh pr list --author app/dependabot   # its branch name
@@ -307,7 +308,7 @@ bash scripts/audit-lock.sh    # each package still listed: uv lock --upgrade-pac
 #   prod venv's pre-commit on cached hook envs, so gate the hooks on this lock, fresh
 #   (ruff's hooks fix in place: commit what they rewrite, then rerun until green):
 (h=$(mktemp -d); trap 'rm -rf "$h"' EXIT; PRE_COMMIT_HOME=$h uv run --frozen --no-sync pre-commit run --all-files)
-bash scripts/pre-ship.sh      # the PR's only gate
+bash scripts/pre-ship.sh      # the VM's gate, beside CI's
 git push                      # the PR head must be the tree pre-ship gated
 ```
 

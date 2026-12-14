@@ -1,0 +1,74 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2023-24</biennium><billNumber>2081</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2023-24</Biennium><BillId>HB
+        2081</BillId><BillNumber>2081</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Home
+        equity sharing</ShortDescription><Request>H-2286.1</Request><IntroducedDate>2024-01-08T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        2081</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2024-02-20T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>(Hackney)</Sponsor><PrimeSponsorID>31523</PrimeSponsorID><LongDescription>Regulating
+        home equity sharing agreements under the consumer loan act.</LongDescription><LegalTitle>AN
+        ACT Relating to regulating home equity sharing agreements under the consumer
+        loan act;</LegalTitle><Companions><Companion><Biennium>2023-24</Biennium><BillId>SB
+        5968</BillId><Status>Ssubst for</Status></Companion></Companions></Legislation><Legislation><Biennium>2023-24</Biennium><BillId>SHB
+        2081</BillId><BillNumber>2081</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Home
+        equity sharing</ShortDescription><Request>H-3067.1</Request><IntroducedDate>2024-01-31T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        2081</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2024-02-20T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>CPB(Hackney)</Sponsor><PrimeSponsorID>31523</PrimeSponsorID><LongDescription>Regulating
+        home equity sharing agreements under the consumer loan act.</LongDescription><LegalTitle>AN
+        ACT Relating to regulating home equity sharing agreements under the consumer
+        loan act;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2023-24</Biennium><BillId>HI
+        2081</BillId><BillNumber>2081</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>I</ShortLegislationType><LongLegislationType>Initiative</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Parental
+        rights/schools</ShortDescription><Request>I-4773.1</Request><IntroducedDate>2024-01-22T00:00:00</IntroducedDate><CurrentStatus><BillId>HI
+        2081</BillId><HistoryLine>Effective date 6/6/2024.</HistoryLine><ActionDate>2024-03-05T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>C
+        4 L 24</Status></CurrentStatus><Sponsor>(People of the State of Washington)</Sponsor><PrimeSponsorID>5592</PrimeSponsorID><LongDescription>Concerning
+        parental rights relating to their children's public school education.</LongDescription><LegalTitle
+        /><Companions /></Legislation><Legislation><Biennium>2023-24</Biennium><BillId>SI
+        2081</BillId><BillNumber>2081</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>I</ShortLegislationType><LongLegislationType>Initiative</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Parental
+        rights/schools</ShortDescription><Request>I-4773.1</Request><IntroducedDate>2024-01-19T00:00:00</IntroducedDate><CurrentStatus><BillId>SI
+        2081</BillId><HistoryLine>Effective date 6/6/2024.</HistoryLine><ActionDate>2024-03-05T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>C
+        4 L 24</Status></CurrentStatus><Sponsor>(People of the State of Washington)</Sponsor><PrimeSponsorID>5592</PrimeSponsorID><LongDescription>Concerning
+        parental rights relating to their children's public school education.</LongDescription><LegalTitle
+        /><Companions /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '6207'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:47 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="dd5c3e448d7d44d7a50f9752cb1c94a5", dtSInfo;desc="0", dtRpid;desc="524797156"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

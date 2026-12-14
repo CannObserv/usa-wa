@@ -1,0 +1,51 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislationTypes
+      xmlns="http://WSLWebServices.leg.wa.gov/"></GetLegislationTypes></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '232'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislationTypes"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationTypesResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationTypesResult><LegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></LegislationType><LegislationType><ShortLegislationType>CR</ShortLegislationType><LongLegislationType>Concurrent
+        Resolution</LongLegislationType></LegislationType><LegislationType><ShortLegislationType>JM</ShortLegislationType><LongLegislationType>Joint
+        Memorial</LongLegislationType></LegislationType><LegislationType><ShortLegislationType>JR</ShortLegislationType><LongLegislationType>Joint
+        Resolution</LongLegislationType></LegislationType><LegislationType><ShortLegislationType>R</ShortLegislationType><LongLegislationType>Resolution</LongLegislationType></LegislationType><LegislationType><ShortLegislationType>GA</ShortLegislationType><LongLegislationType>Gubernatorial
+        Appointment</LongLegislationType></LegislationType><LegislationType><ShortLegislationType>I</ShortLegislationType><LongLegislationType>Initiative</LongLegislationType></LegislationType></GetLegislationTypesResult></GetLegislationTypesResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1374'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:26:14 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="88f0673cea5ff3ee63f9a32809752c0a", dtSInfo;desc="0", dtRpid;desc="-891307966"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

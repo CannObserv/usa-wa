@@ -1,0 +1,70 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>SB
+      5624</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>31537</Id><Name>J.
+        Wilson</Name><LongName>Senator J. Wilson</LongName><Agency>Senate</Agency><Acronym>WILJ</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7636</Phone><Email>Jeff.Wilson@leg.wa.gov</Email><FirstName>Jeff</FirstName><LastName>Wilson</LastName></Sponsor><Sponsor><Id>3474</Id><Name>Fortunato</Name><LongName>Senator
+        Fortunato</LongName><Agency>Senate</Agency><Acronym>FORT</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7660</Phone><Email>phil.fortunato@leg.wa.gov</Email><FirstName>Phil</FirstName><LastName>Fortunato</LastName></Sponsor><Sponsor><Id>17223</Id><Name>Holy</Name><LongName>Senator
+        Holy</LongName><Agency>Senate</Agency><Acronym>HOLY</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7610</Phone><Email>jeff.holy@leg.wa.gov</Email><FirstName>Jeff</FirstName><LastName>Holy</LastName></Sponsor><Sponsor><Id>31535</Id><Name>Dozier</Name><LongName>Senator
+        Dozier</LongName><Agency>Senate</Agency><Acronym>DOZI</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7630</Phone><Email>Perry.Dozier@leg.wa.gov</Email><FirstName>Perry</FirstName><LastName>Dozier</LastName></Sponsor><Sponsor><Id>2584</Id><Name>McCune</Name><LongName>Senator
+        McCune</LongName><Agency>Senate</Agency><Acronym>MCCU</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7602</Phone><Email>jim.mccune@leg.wa.gov</Email><FirstName>Jim</FirstName><LastName>McCune</LastName></Sponsor><Sponsor><Id>29101</Id><Name>Gildon</Name><LongName>Senator
+        Gildon</LongName><Agency>Senate</Agency><Acronym>GILD</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7648</Phone><Email>chris.gildon@leg.wa.gov</Email><FirstName>Chris</FirstName><LastName>Gildon</LastName></Sponsor><Sponsor><Id>34047</Id><Name>Torres</Name><LongName>Senator
+        Torres</LongName><Agency>Senate</Agency><Acronym>TORR</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7684</Phone><Email>Nikki.Torres@leg.wa.gov</Email><FirstName>Nikki</FirstName><LastName>Torres</LastName></Sponsor><Sponsor><Id>29096</Id><Name>Goehner</Name><LongName>Senator
+        Goehner</LongName><Agency>Senate</Agency><Acronym>GOEH</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7622</Phone><Email>keith.goehner@leg.wa.gov</Email><FirstName>Keith</FirstName><LastName>Goehner</LastName></Sponsor><Sponsor><Id>11952</Id><Name>Short</Name><LongName>Senator
+        Short</LongName><Agency>Senate</Agency><Acronym>SHOR</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7612</Phone><Email>shelly.short@leg.wa.gov</Email><FirstName>Shelly</FirstName><LastName>Short</LastName></Sponsor><Sponsor><Id>12084</Id><Name>Warnick</Name><LongName>Senator
+        Warnick</LongName><Agency>Senate</Agency><Acronym>WARN</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7624</Phone><Email>judith.warnick@leg.wa.gov</Email><FirstName>Judy</FirstName><LastName>Warnick</LastName></Sponsor><Sponsor><Id>28317</Id><Name>Wagoner</Name><LongName>Senator
+        Wagoner</LongName><Agency>Senate</Agency><Acronym>WAGO</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7676</Phone><Email>keith.wagoner@leg.wa.gov</Email><FirstName>Keith</FirstName><LastName>Wagoner</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3600'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:13 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="d333491119fd14b5c4ad00a5124f6215", dtSInfo;desc="0", dtRpid;desc="-1273566789"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

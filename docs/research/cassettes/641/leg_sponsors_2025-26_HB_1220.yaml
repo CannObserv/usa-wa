@@ -1,0 +1,70 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HB
+      1220</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>34030</Id><Name>Farivar</Name><LongName>Representative
+        Farivar</LongName><Agency>House</Agency><Acronym>FARI</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7818</Phone><Email>Darya.Farivar@leg.wa.gov</Email><FirstName>Darya</FirstName><LastName>Farivar</LastName></Sponsor><Sponsor><Id>26178</Id><Name>Macri</Name><LongName>Representative
+        Macri</LongName><Agency>House</Agency><Acronym>MACR</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7826</Phone><Email>nicole.macri@leg.wa.gov</Email><FirstName>Nicole</FirstName><LastName>Macri</LastName></Sponsor><Sponsor><Id>34033</Id><Name>Reed</Name><LongName>Representative
+        Reed</LongName><Agency>House</Agency><Acronym>REED</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7814</Phone><Email>Julia.Reed@leg.wa.gov</Email><FirstName>Julia</FirstName><LastName>Reed</LastName></Sponsor><Sponsor><Id>35464</Id><Name>Obras</Name><LongName>Representative
+        Obras</LongName><Agency>House</Agency><Acronym>OBRA</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7834</Phone><Email>Edwin.Obras@leg.wa.gov</Email><FirstName>Edwin</FirstName><LastName>Obras</LastName></Sponsor><Sponsor><Id>26175</Id><Name>Doglio</Name><LongName>Representative
+        Doglio</LongName><Agency>House</Agency><Acronym>DOGL</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7940</Phone><Email>beth.doglio@leg.wa.gov</Email><FirstName>Beth</FirstName><LastName>Doglio</LastName></Sponsor><Sponsor><Id>31527</Id><Name>Simmons</Name><LongName>Representative
+        Simmons</LongName><Agency>House</Agency><Acronym>SIMM</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7934</Phone><Email>Tarra.Simmons@leg.wa.gov</Email><FirstName>Tarra</FirstName><LastName>Simmons</LastName></Sponsor><Sponsor><Id>16596</Id><Name>Pollet</Name><LongName>Representative
+        Pollet</LongName><Agency>House</Agency><Acronym>POLL</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7886</Phone><Email>gerry.pollet@leg.wa.gov</Email><FirstName>Gerry</FirstName><LastName>Pollet</LastName></Sponsor><Sponsor><Id>29104</Id><Name>Davis</Name><LongName>Representative
+        Davis</LongName><Agency>House</Agency><Acronym>DAVI</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7910</Phone><Email>Lauren.Davis@leg.wa.gov</Email><FirstName>Lauren</FirstName><LastName>Davis</LastName></Sponsor><Sponsor><Id>9207</Id><Name>Ormsby</Name><LongName>Representative
+        Ormsby</LongName><Agency>House</Agency><Acronym>ORMS</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7946</Phone><Email>timm.ormsby@leg.wa.gov</Email><FirstName>Timm</FirstName><LastName>Ormsby</LastName></Sponsor><Sponsor><Id>35655</Id><Name>Salahuddin</Name><LongName>Representative
+        Salahuddin</LongName><Agency>House</Agency><Acronym>SALA</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7936</Phone><Email>Osman.Salahuddin@leg.wa.gov</Email><FirstName>Osman</FirstName><LastName>Salahuddin</LastName></Sponsor><Sponsor><Id>35429</Id><Name>Hill</Name><LongName>Representative
+        Hill</LongName><Agency>House</Agency><Acronym>HILL</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7888</Phone><Email>Natasha.Hill@leg.wa.gov</Email><FirstName>Natasha</FirstName><LastName>Hill</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3657'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:14 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="cf6267a2f760f5fa08cec6dea990ac39", dtSInfo;desc="0", dtRpid;desc="1244699182"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

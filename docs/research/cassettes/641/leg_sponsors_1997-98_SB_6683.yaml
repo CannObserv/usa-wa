@@ -1,0 +1,58 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>1997-98</biennium><billId>SB
+      6683</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>361</Id><Name>Roach</Name><LongName>Senator
+        Roach</LongName><Agency>Senate</Agency><Acronym>ROAC</Acronym><Type>Primary</Type><Order>1</Order><Phone>(360)
+        786-7660</Phone><Email>ROACH_PA@leg.wa.gov</Email><FirstName>Pam</FirstName><LastName>Roach</LastName></Sponsor><Sponsor><Id>1603</Id><Name>Fairley</Name><LongName>Senator
+        Fairley</LongName><Agency>Senate</Agency><Acronym>FAIR</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7662</Phone><Email>FAIRLEY_DA@leg.wa.gov</Email><FirstName>Darlene</FirstName><LastName>Fairley</LastName></Sponsor><Sponsor><Id>337</Id><Name>Prentice</Name><LongName>Senator
+        Prentice</LongName><Agency>Senate</Agency><Acronym>PREN</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7616</Phone><Email>PRENTICE_MA@leg.wa.gov</Email><FirstName>Margarita</FirstName><LastName>Prentice</LastName></Sponsor><Sponsor><Id>1352</Id><Name>Schow</Name><LongName>Senator
+        Schow</LongName><Agency>Senate</Agency><Acronym>SCHO</Acronym><Type>Secondary</Type><Order>4</Order><Phone
+        /><Email>SCHOW_RA@leg.wa.gov</Email><FirstName>Ray</FirstName><LastName>Schow</LastName></Sponsor><Sponsor><Id>1938</Id><Name>Goings</Name><LongName>Senator
+        Goings</LongName><Agency>Senate</Agency><Acronym>GOIN</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7648</Phone><Email>GOINGS_CA@leg.wa.gov</Email><FirstName>Calvin</FirstName><LastName>Goings</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1798'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:54 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="546e73403c46c07d322a64f94b7bafdb", dtSInfo;desc="0", dtRpid;desc="-1483022538"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

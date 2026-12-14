@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>SB
+      5655</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>35470</Id><Name>Krishnadasan</Name><LongName>Senator
+        Krishnadasan</LongName><Agency>Senate</Agency><Acronym>KRIS</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7650</Phone><Email>Deborah.Krishnadasan@leg.wa.gov</Email><FirstName>Deborah</FirstName><LastName>Krishnadasan</LastName></Sponsor><Sponsor><Id>31536</Id><Name>Nobles</Name><LongName>Senator
+        Nobles</LongName><Agency>Senate</Agency><Acronym>NOBL</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7654</Phone><Email>T'wina.Nobles@leg.wa.gov</Email><FirstName>T'wina</FirstName><LastName>Nobles</LastName></Sponsor><Sponsor><Id>27504</Id><Name>Slatter</Name><LongName>Senator
+        Slatter</LongName><Agency>Senate</Agency><Acronym>SLAT</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7694</Phone><Email>vandana.slatter@leg.wa.gov</Email><FirstName>Vandana</FirstName><LastName>Slatter</LastName></Sponsor><Sponsor><Id>27211</Id><Name>Wellman</Name><LongName>Senator
+        Wellman</LongName><Agency>Senate</Agency><Acronym>WELL</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7641</Phone><Email>lisa.wellman@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Wellman</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1580'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:59 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="2bf09dbfd28baab08052f8e057a3920f", dtSInfo;desc="0", dtRpid;desc="1781478307"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

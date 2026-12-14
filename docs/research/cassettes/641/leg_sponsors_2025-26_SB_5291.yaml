@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>SB
+      5291</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"
+        xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><soap:Body><GetSponsorsResponse
+        xmlns=\"http://WSLWebServices.leg.wa.gov/\"><GetSponsorsResult><Sponsor><Id>972</Id><Name>Conway</Name><LongName>Senator
+        Conway</LongName><Agency>Senate</Agency><Acronym>CONW</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7656</Phone><Email>steve.conway@leg.wa.gov</Email><FirstName>Steve</FirstName><LastName>Conway</LastName></Sponsor><Sponsor><Id>27290</Id><Name>Salda\xF1a</Name><LongName>Senator
+        Salda\xF1a</LongName><Agency>Senate</Agency><Acronym>SALD</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7688</Phone><Email>rebecca.saldana@leg.wa.gov</Email><FirstName>Rebecca</FirstName><LastName>Salda\xF1a</LastName></Sponsor><Sponsor><Id>17294</Id><Name>Cleveland</Name><LongName>Senator
+        Cleveland</LongName><Agency>Senate</Agency><Acronym>CLEV</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7696</Phone><Email>Annette.Cleveland@leg.wa.gov</Email><FirstName>Annette</FirstName><LastName>Cleveland</LastName></Sponsor><Sponsor><Id>23902</Id><Name>Frame</Name><LongName>Senator
+        Frame</LongName><Agency>Senate</Agency><Acronym>FRAM</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7670</Phone><Email>noel.frame@leg.wa.gov</Email><FirstName>Noel</FirstName><LastName>Frame</LastName></Sponsor><Sponsor><Id>31536</Id><Name>Nobles</Name><LongName>Senator
+        Nobles</LongName><Agency>Senate</Agency><Acronym>NOBL</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7654</Phone><Email>T'wina.Nobles@leg.wa.gov</Email><FirstName>T'wina</FirstName><LastName>Nobles</LastName></Sponsor><Sponsor><Id>15809</Id><Name>Stanford</Name><LongName>Senator
+        Stanford</LongName><Agency>Senate</Agency><Acronym>STAN</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7600</Phone><Email>derek.stanford@leg.wa.gov</Email><FirstName>Derek</FirstName><LastName>Stanford</LastName></Sponsor><Sponsor><Id>27975</Id><Name>Valdez</Name><LongName>Senator
+        Valdez</LongName><Agency>Senate</Agency><Acronym>VALD</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7690</Phone><Email>javier.valdez@leg.wa.gov</Email><FirstName>Javier</FirstName><LastName>Valdez</LastName></Sponsor><Sponsor><Id>29090</Id><Name>C.
+        Wilson</Name><LongName>Senator C. Wilson</LongName><Agency>Senate</Agency><Acronym>WICL</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7658</Phone><Email>claire.wilson@leg.wa.gov</Email><FirstName>Claire</FirstName><LastName>Wilson</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>"
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2751'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:54 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="a3628a36e615ac10c68fb3a4255b96c3", dtSInfo;desc="0", dtRpid;desc="-1478095617"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

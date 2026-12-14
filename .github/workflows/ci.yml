@@ -1,0 +1,125 @@
+# The clean-runner gate (#726), ported from CannObserv/address-validator#470.
+# main is PR-only (ruleset 28297175); `gate` and `test` are its required checks
+# once green (owner, 2026-12-14). CI is a gate, never a deploy: the VM deploys
+# by `git pull --ff-only` on main, on the owner's OK (#593). No secret, no
+# write permission. What runs where, and what only the VM runs: docs/CI.md.
+#
+# Guarded by scripts/tests/test_gate_workflow.py (job shape, provisioning,
+# the layout step, the lock, the host's uv, triggers, the test tier).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  # The backstop: both jobs on main's tip at least daily, whatever merged.
+  schedule:
+    - cron: "37 9 * * *"
+
+# A schedule and a manual run each get their own group. GitHub keeps one
+# pending run per group and cancels the older, whatever cancel-in-progress
+# says, so a push queued behind one would cancel its run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'schedule' || github.event_name == 'workflow_dispatch' && 'dispatch' || github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+# Every job on ubuntu-24.04, the host's release, never ubuntu-latest: its
+# PostgreSQL 16 client matches the server, for the backup tests' real pg_dump.
+env:
+  # Every uv call asserts uv.lock matches pyproject.toml: a stale lock fails
+  # here, never silently re-resolved. The hooks' own `uv run --frozen` ignores
+  # it (a warning); the `uv sync` before them is the assertion.
+  UV_LOCKED: "1"
+
+jobs:
+  # pre-commit's own definition over every file, the one every commit runs:
+  # ruff, ruff format, import-linter, the transport bans, hook registration,
+  # systemd-analyze verify of deploy/, the dbt model imports and dbt build.
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # Submodules: the hook-registration hook and the suite read the vendored
+      # skills; both are public.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+      # uv pinned to the host's: it writes uv.lock (scripts/tests guard).
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.5"
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync
+      # systemd-verify-units verifies deploy/ as the VM runs it, and
+      # `systemd-analyze verify` fails a unit whose Exec program is missing:
+      # the checkout's scripts and venv at /home/exedev/usa-wa, and
+      # /usr/local/bin/uv. Lay them out so the hook checks the units for real.
+      # Absent User= and EnvironmentFile= don't fail verify.
+      - name: Lay out the VM's paths for systemd-analyze verify
+        run: |
+          sudo mkdir -p /home/exedev
+          sudo ln -sfn "$GITHUB_WORKSPACE" /home/exedev/usa-wa
+          sudo ln -sfn "$(command -v uv)" /usr/local/bin/uv
+      - run: uv run pre-commit run --all-files --show-diff-on-failure
+
+  # The default tier (addopts: the integration tier deselected, VM-only) and
+  # the coverage floor, under the #684 network guard, against Postgres 16.
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    # Google's mirror of the official image: an anonymous Docker Hub pull is
+    # rate-limited on shared runners (CannObserv/processor#43). The host runs 16.
+    services:
+      postgres:
+        image: mirror.gcr.io/library/postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Throwaway credentials for a container that dies with the job.
+      TEST_DATABASE_URL: postgresql+asyncpg://usa_wa_test_owner:usa_wa_test_owner@localhost:5432/usa_wa_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.5"
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync
+      # As on the host: the test database owned by a role that is neither
+      # superuser nor createdb, so a privilege the host lacks fails here too.
+      - name: Create the test role and database, as on the host
+        env:
+          PGPASSWORD: postgres
+        run: >-
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1
+          -c "CREATE ROLE usa_wa_test_owner LOGIN PASSWORD 'usa_wa_test_owner'"
+          -c "CREATE DATABASE usa_wa_test OWNER usa_wa_test_owner"
+      # The suite builds its schema with create_all, so this is the only replay
+      # of the migration chain from empty; `alembic check` then fails on a model
+      # change with no migration. alembic/env.py prefers DATABASE_URL_OWNER.
+      - name: Replay the migrations from empty
+        run: uv run alembic upgrade head
+        env:
+          DATABASE_URL_OWNER: ${{ env.TEST_DATABASE_URL }}
+      - name: Check the models against the migrations
+        run: uv run alembic check
+        env:
+          DATABASE_URL_OWNER: ${{ env.TEST_DATABASE_URL }}
+      # -rs: the skip reasons, so a host-only test is never read as covered.
+      - run: uv run pytest -rs

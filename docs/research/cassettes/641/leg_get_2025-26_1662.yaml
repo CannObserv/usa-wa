@@ -1,0 +1,104 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>1662</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2025-26</Biennium><BillId>HB
+        1662</BillId><BillNumber>1662</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Education
+        agencies/OSPI</ShortDescription><Request>H-0872.1</Request><IntroducedDate>2025-01-28T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1662</BillId><HistoryLine>Referred to Appropriations.</HistoryLine><ActionDate>2026-01-30T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Approps</Status></CurrentStatus><Sponsor>(Santos)</Sponsor><PrimeSponsorID>3483</PrimeSponsorID><LongDescription>Removing
+        the requirement for certain education agencies to reside in the office of
+        the superintendent of public instruction for administrative purposes and by
+        making other necessary changes to support independent administration of each
+        agency.</LongDescription><LegalTitle>AN ACT Relating to promoting the efficiency
+        and effectiveness of education agencies by removing the requirement for the
+        state board of education, the Washington professional educator standards board,
+        the Washington state charter school commission, and the financial education
+        public-private partnership to reside in the office of the superintendent of
+        public instruction for administrative purposes and by making other necessary
+        changes to support independent administration of each agency;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>SHB 1662</BillId><BillNumber>1662</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Education
+        agencies/OSPI</ShortDescription><Request>H-1475.2</Request><IntroducedDate>2025-02-18T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1662</BillId><HistoryLine>Referred to Appropriations.</HistoryLine><ActionDate>2026-01-30T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Approps</Status></CurrentStatus><Sponsor>ED(Santos)</Sponsor><PrimeSponsorID>3483</PrimeSponsorID><LongDescription>Removing
+        the requirement for certain education agencies to reside in the office of
+        the superintendent of public instruction for administrative purposes and by
+        making other necessary changes to support independent administration of each
+        agency.</LongDescription><LegalTitle>AN ACT Relating to promoting the efficiency
+        and effectiveness of education agencies by removing the requirement for the
+        state board of education, the Washington professional educator standards board,
+        the Washington state charter school commission, and the financial education
+        public-private partnership to reside in the office of the superintendent of
+        public instruction for administrative purposes and by making other necessary
+        changes to support independent administration of each agency;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>2SHB 1662</BillId><BillNumber>1662</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Education
+        agencies/OSPI</ShortDescription><Request>H-1813.1</Request><IntroducedDate>2025-02-28T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        1662</BillId><HistoryLine>Referred to Appropriations.</HistoryLine><ActionDate>2026-01-30T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Approps</Status></CurrentStatus><Sponsor>APP(Santos)</Sponsor><PrimeSponsorID>3483</PrimeSponsorID><LongDescription>Removing
+        the requirement for certain education agencies to reside in the office of
+        the superintendent of public instruction for administrative purposes and by
+        making other necessary changes to support independent administration of each
+        agency.</LongDescription><LegalTitle>AN ACT Relating to promoting the efficiency
+        and effectiveness of education agencies by removing the requirement for the
+        state board of education, the Washington professional educator standards board,
+        the Washington state charter school commission, and the financial education
+        public-private partnership to reside in the office of the superintendent of
+        public instruction for administrative purposes and by making other necessary
+        changes to support independent administration of each agency;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>3SHB 1662</BillId><BillNumber>1662</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Education
+        agencies/OSPI</ShortDescription><Request>H-2928.1</Request><IntroducedDate>2026-01-27T00:00:00</IntroducedDate><CurrentStatus><BillId>3SHB
+        1662</BillId><HistoryLine>Referred to Appropriations.</HistoryLine><ActionDate>2026-01-30T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Approps</Status></CurrentStatus><Sponsor>ED(Santos)</Sponsor><PrimeSponsorID>3483</PrimeSponsorID><LongDescription>Removing
+        the requirement for certain education agencies to reside in the office of
+        the superintendent of public instruction for administrative purposes and by
+        making other necessary changes to support independent administration of each
+        agency.</LongDescription><LegalTitle>AN ACT Relating to promoting the efficiency
+        and effectiveness of education agencies by removing the requirement for the
+        state board of education, the Washington professional educator standards board,
+        the Washington state charter school commission, and the financial education
+        public-private partnership to reside in the office of the superintendent of
+        public instruction for administrative purposes and by making other necessary
+        changes to support independent administration of each agency;</LegalTitle><Companions
+        /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '8539'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:35 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="3dd146fc5e7f4cc8b7315034f1f65d3e", dtSInfo;desc="0", dtRpid;desc="-510103173"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

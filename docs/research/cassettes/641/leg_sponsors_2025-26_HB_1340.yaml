@@ -1,0 +1,68 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HB
+      1340</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>35412</Id><Name>Manjarrez</Name><LongName>Representative
+        Manjarrez</LongName><Agency>House</Agency><Acronym>MANJ</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7856</Phone><Email>Deb.Manjarrez@leg.wa.gov</Email><FirstName>Deb</FirstName><LastName>Manjarrez</LastName></Sponsor><Sponsor><Id>34027</Id><Name>Connors</Name><LongName>Representative
+        Connors</LongName><Agency>House</Agency><Acronym>CONN</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7882</Phone><Email>April.Connors@leg.wa.gov</Email><FirstName>April</FirstName><LastName>Connors</LastName></Sponsor><Sponsor><Id>31528</Id><Name>Jacobsen</Name><LongName>Representative
+        Jacobsen</LongName><Agency>House</Agency><Acronym>JACO</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7968</Phone><Email>Cyndy.Jacobsen@leg.wa.gov</Email><FirstName>Cyndy</FirstName><LastName>Jacobsen</LastName></Sponsor><Sponsor><Id>34029</Id><Name>Couture</Name><LongName>Representative
+        Couture</LongName><Agency>House</Agency><Acronym>COUT</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7902</Phone><Email>Travis.Couture@leg.wa.gov</Email><FirstName>Travis</FirstName><LastName>Couture</LastName></Sponsor><Sponsor><Id>31524</Id><Name>Klicker</Name><LongName>Representative
+        Klicker</LongName><Agency>House</Agency><Acronym>KLIC</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7836</Phone><Email>Mark.Klicker@leg.wa.gov</Email><FirstName>Mark</FirstName><LastName>Klicker</LastName></Sponsor><Sponsor><Id>34050</Id><Name>Shavers</Name><LongName>Representative
+        Shavers</LongName><Agency>House</Agency><Acronym>SHAV</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7884</Phone><Email>Clyde.Shavers@leg.wa.gov</Email><FirstName>Clyde</FirstName><LastName>Shavers</LastName></Sponsor><Sponsor><Id>35413</Id><Name>Marshall</Name><LongName>Representative
+        Marshall</LongName><Agency>House</Agency><Acronym>MARS</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7912</Phone><Email>Matt.Marshall@leg.wa.gov</Email><FirstName>Matt</FirstName><LastName>Marshall</LastName></Sponsor><Sponsor><Id>24075</Id><Name>Barkis</Name><LongName>Representative
+        Barkis</LongName><Agency>House</Agency><Acronym>BARK</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7824</Phone><Email>andrew.barkis@leg.wa.gov</Email><FirstName>Andrew</FirstName><LastName>Barkis</LastName></Sponsor><Sponsor><Id>34025</Id><Name>Barnard</Name><LongName>Representative
+        Barnard</LongName><Agency>House</Agency><Acronym>BARN</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7986</Phone><Email>Stephanie.Barnard@leg.wa.gov</Email><FirstName>Stephanie</FirstName><LastName>Barnard</LastName></Sponsor><Sponsor><Id>34035</Id><Name>Schmidt</Name><LongName>Representative
+        Schmidt</LongName><Agency>House</Agency><Acronym>SCHM</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7820</Phone><Email>Suzanne.Schmidt@leg.wa.gov</Email><FirstName>Suzanne</FirstName><LastName>Schmidt</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3418'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:07 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="71a266943829a4c9eb1200c29b40c0d8", dtSInfo;desc="0", dtRpid;desc="-2080808628"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,76 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2003-04</biennium><billId>SB
+      6564</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>2304</Id><Name>Kline</Name><LongName>Senator
+        Kline</LongName><Agency>Senate</Agency><Acronym>KLIN</Acronym><Type>Primary</Type><Order>1</Order><Phone>(360)
+        786-7688</Phone><Email>kline_ad@leg.wa.gov</Email><FirstName>Adam</FirstName><LastName>Kline</LastName></Sponsor><Sponsor><Id>3472</Id><Name>Esser</Name><LongName>Senator
+        Esser</LongName><Agency>Senate</Agency><Acronym>ESSE</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7694</Phone><Email>esser_lu@leg.wa.gov</Email><FirstName>Luke</FirstName><LastName>Esser</LastName></Sponsor><Sponsor><Id>142</Id><Name>Franklin</Name><LongName>Senator
+        Franklin</LongName><Agency>Senate</Agency><Acronym>FRAN</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7656</Phone><Email>franklin_ro@leg.wa.gov</Email><FirstName>Rosa</FirstName><LastName>Franklin</LastName></Sponsor><Sponsor><Id>361</Id><Name>Roach</Name><LongName>Senator
+        Roach</LongName><Agency>Senate</Agency><Acronym>ROAC</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7660</Phone><Email>roach_pa@leg.wa.gov</Email><FirstName>Pam</FirstName><LastName>Roach</LastName></Sponsor><Sponsor><Id>6765</Id><Name>Berkey</Name><LongName>Senator
+        Berkey</LongName><Agency>Senate</Agency><Acronym>BERK</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7674</Phone><Email>berkey_je@leg.wa.gov</Email><FirstName>Jean</FirstName><LastName>Berkey</LastName></Sponsor><Sponsor><Id>655</Id><Name>Shin</Name><LongName>Senator
+        Shin</LongName><Agency>Senate</Agency><Acronym>SHIN</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7640</Phone><Email>shin_pa@leg.wa.gov</Email><FirstName>Paull</FirstName><LastName>Shin</LastName></Sponsor><Sponsor><Id>2168</Id><Name>Kastama</Name><LongName>Senator
+        Kastama</LongName><Agency>Senate</Agency><Acronym>KAST</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7648</Phone><Email>kastama_ja@leg.wa.gov</Email><FirstName>Jim</FirstName><LastName>Kastama</LastName></Sponsor><Sponsor><Id>337</Id><Name>Prentice</Name><LongName>Senator
+        Prentice</LongName><Agency>Senate</Agency><Acronym>PREN</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7616</Phone><Email>prentice_ma@leg.wa.gov</Email><FirstName>Margarita</FirstName><LastName>Prentice</LastName></Sponsor><Sponsor><Id>8159</Id><Name>Brandland</Name><LongName>Senator
+        Brandland</LongName><Agency>Senate</Agency><Acronym>BRAN</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7682</Phone><Email>BRANDLAN_DA@leg.wa.gov</Email><FirstName>Dale</FirstName><LastName>Brandland</LastName></Sponsor><Sponsor><Id>1595</Id><Name>Regala</Name><LongName>Senator
+        Regala</LongName><Agency>Senate</Agency><Acronym>REGA</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7652</Phone><Email>regala_de@leg.wa.gov</Email><FirstName>Debbie</FirstName><LastName>Regala</LastName></Sponsor><Sponsor><Id>1602</Id><Name>Johnson</Name><LongName>Senator
+        Johnson</LongName><Agency>Senate</Agency><Acronym>JOHS</Acronym><Type>Secondary</Type><Order>11</Order><Phone>(360)
+        786-7692</Phone><Email>johnson_st@leg.wa.gov</Email><FirstName>Stephen</FirstName><LastName>Johnson</LastName></Sponsor><Sponsor><Id>1950</Id><Name>Keiser</Name><LongName>Senator
+        Keiser</LongName><Agency>Senate</Agency><Acronym>KEIS</Acronym><Type>Secondary</Type><Order>12</Order><Phone>(360)
+        786-7664</Phone><Email>keiser_ka@leg.wa.gov</Email><FirstName>Karen</FirstName><LastName>Keiser</LastName></Sponsor><Sponsor><Id>659</Id><Name>Thibaudeau</Name><LongName>Senator
+        Thibaudeau</LongName><Agency>Senate</Agency><Acronym>THIB</Acronym><Type>Secondary</Type><Order>13</Order><Phone>(360)
+        786-7628</Phone><Email>thibaude_pa@leg.wa.gov</Email><FirstName>Pat</FirstName><LastName>Thibaudeau</LastName></Sponsor><Sponsor><Id>475</Id><Name>Winsley</Name><LongName>Senator
+        Winsley</LongName><Agency>Senate</Agency><Acronym>WINS</Acronym><Type>Secondary</Type><Order>14</Order><Phone>(360)
+        786-7654</Phone><Email>winsley_sh@leg.wa.gov</Email><FirstName>Shirley</FirstName><LastName>Winsley</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '4444'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:00 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="3b5f4337de4f5911970ef8800e672157", dtSInfo;desc="0", dtRpid;desc="-560741946"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

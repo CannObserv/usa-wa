@@ -1,0 +1,77 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2021-22</biennium><billNumber>1091</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2021-22</Biennium><BillId>HB
+        1091</BillId><BillNumber>1091</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>true</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transportation
+        fuel/carbon</ShortDescription><Request>Z-0179.1</Request><IntroducedDate>2021-01-11T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1091</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Fitzgibbon)</Sponsor><PrimeSponsorID>13198</PrimeSponsorID><LongDescription>Reducing
+        greenhouse gas emissions by reducing the carbon intensity of transportation
+        fuel.</LongDescription><LegalTitle>AN ACT Relating to reducing greenhouse
+        gas emissions by reducing the carbon intensity of transportation fuel;</LegalTitle><Companions><Companion><Biennium>2021-22</Biennium><BillId>SB
+        5231</BillId><Status>SEnvironment, E</Status></Companion></Companions></Legislation><Legislation><Biennium>2021-22</Biennium><BillId>SHB
+        1091</BillId><BillNumber>1091</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>true</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transportation
+        fuel/carbon</ShortDescription><Request>H-0434.2</Request><IntroducedDate>2021-01-21T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1091</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>ENVI(Fitzgibbon)</Sponsor><PrimeSponsorID>13198</PrimeSponsorID><LongDescription>Reducing
+        greenhouse gas emissions by reducing the carbon intensity of transportation
+        fuel.</LongDescription><LegalTitle>AN ACT Relating to reducing greenhouse
+        gas emissions by reducing the carbon intensity of transportation fuel;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2021-22</Biennium><BillId>2SHB 1091</BillId><BillNumber>1091</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>true</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transportation
+        fuel/carbon</ShortDescription><Request>H-0820.1</Request><IntroducedDate>2021-02-09T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        1091</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2021-02-27T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>APP(Fitzgibbon)</Sponsor><PrimeSponsorID>13198</PrimeSponsorID><LongDescription>Reducing
+        greenhouse gas emissions by reducing the carbon intensity of transportation
+        fuel.</LongDescription><LegalTitle>AN ACT Relating to reducing greenhouse
+        gas emissions by reducing the carbon intensity of transportation fuel;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2021-22</Biennium><BillId>E3SHB 1091</BillId><BillNumber>1091</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>1</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>true</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Transportation
+        fuel/carbon</ShortDescription><Request>H-1086.1</Request><IntroducedDate>2021-02-19T00:00:00</IntroducedDate><CurrentStatus><BillId>E3SHB
+        1091</BillId><HistoryLine>Effective date 7/25/2021.</HistoryLine><ActionDate>2021-05-17T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        317 L 21</Status></CurrentStatus><Sponsor>TR(Fitzgibbon)</Sponsor><PrimeSponsorID>13198</PrimeSponsorID><LongDescription>Reducing
+        greenhouse gas emissions by reducing the carbon intensity of transportation
+        fuel.</LongDescription><LegalTitle>AN ACT Relating to reducing greenhouse
+        gas emissions by reducing the carbon intensity of transportation fuel;</LegalTitle><Companions
+        /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '6569'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:51 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="74b6d126a71e083b6400cda3a37b96af", dtSInfo;desc="0", dtRpid;desc="-673787376"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
