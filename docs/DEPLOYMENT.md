@@ -99,8 +99,12 @@ DDL and DML rights are split across roles so a misconfigured DSN can't migrate/d
 
 `.skills/merge_mode` holds `pr`, so every change reaches `main` by pull request,
 and a push to `main` is a deploy no one reviewed. Agents push a branch and open a
-PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
-`git pull`, takes the owner's explicit OK.
+PR (`shipping-work`'s PR pass), and never push `main`. CI checks every PR head and
+every merge on a clean runner ([CI.md](CI.md), #726). `.skills/pr_merge` =
+`on-green` (owner, 2026-12-14): a ship merges its PR once every check on the
+pushed head is green, then pulls the merge into the prod checkout in the same
+invocation. Without the knob, or where the vendored `pr-merge.sh` is absent (until
+#721), each merge and each prod `git pull` takes the owner's explicit OK.
 
 - **The ruleset on `main`**, the cohort's (CannObserv/address-validator#426), set
   by the owner (checklist on #593; until then nothing enforces this): target the
@@ -110,8 +114,8 @@ PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
 - **Merge commits, not fast-forwards.** No GitHub merge method keeps a PR's SHAs
   but a merge commit, and a ruleset allowing only `merge` refuses a fast-forward push of a PR's head
   (GH013, measured on address-validator#426). So `main` is not linear: the merge
-  commit's second parent is the head `scripts/pre-ship.sh` gated (there is no PR
-  CI). Merge pinned to that head: `gh pr merge <n> --merge --match-head-commit <sha>`.
+  commit's second parent is the head `scripts/pre-ship.sh` and CI gated; CI's push
+  run on `main` then checks the merge commit itself. Merge pinned to that head: `gh pr merge <n> --merge --match-head-commit <sha>`.
   If `main` moved since the gate, merge `origin/main` into the branch and gate
   again first, so the tree that lands is a tree that was gated.
 - **After the merge,** in `/home/exedev/usa-wa`: `git switch main && git pull
@@ -121,7 +125,8 @@ PR (`shipping-work`'s PR pass), and never push `main`. Each merge, and each prod
   `skills/submodule-refresh`, with the repo `.env`'s `GH_TOKEN` (`.skills/doctor.sh`
   warns without one, #576); the cadence job one from `context/weekly-measurement`
   (above); Dependabot a lock PR and an action-pin PR each week ([`DEPLOYMENT-HOST.md` § Dependency
-  updates](DEPLOYMENT-HOST.md#dependency-updates-499)). Someone merges each. The
+  updates](DEPLOYMENT-HOST.md#dependency-updates-499)). CI checks each; someone
+  merges each. The
   ruleset targets `main` alone, so those branches stay pushable.
 
 ## Deploy convention: units never sync the venv (issue #30)

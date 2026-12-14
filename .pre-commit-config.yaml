@@ -73,10 +73,11 @@ repos:
         always_run: true
 
   # Static validation of deploy/ systemd units (issue #51). Assumes the VM's
-  # env: verify resolves absolute ExecStart paths (/usr/local/bin/uv) and
-  # User=exedev against the local box, so OFF-VM it can false-FAIL (not just
-  # no-op) even with systemd-analyze present. No-ops only where systemd-analyze
-  # is absent. The gate that matters runs on the single VM.
+  # env: verify resolves absolute Exec paths (/home/exedev/usa-wa/...,
+  # /usr/local/bin/uv) against the local box, so OFF-VM it false-FAILs (not just
+  # no-ops) even with systemd-analyze present; absent User= and EnvironmentFile=
+  # don't fail it. No-ops only where systemd-analyze is absent. CI's `gate`
+  # lays those paths out first (#726, docs/CI.md), so it runs there for real.
   - repo: local
     hooks:
       - id: systemd-verify-units
@@ -88,9 +89,9 @@ repos:
   # dbt model import gate (issue #551). The models sit outside `src/`, so the
   # import-linter hook above never sees them; #535's tests graft them into the
   # graph (every contract) and scan their imports (declared dependencies), and
-  # until #551 ran only in the suite — with no PR CI, a model edit committed
-  # without pre-ship landed unchecked. Scoped to what can change those tests'
-  # verdict on a model: the models, `model-paths`, the contracts (root
+  # until #551 ran only in the suite — with no PR CI then (#726 added it), a
+  # model edit committed without pre-ship landed unchecked. Scoped to what can
+  # change those tests' verdict on a model: the models, `model-paths`, the contracts (root
   # pyproject), any package's declarations, and the gate's own modules and
   # conftest. `src/` stays import-linter's for contracts and the suite's for
   # declarations. Measured ~2.7 s wall under pre-commit (#551) beside

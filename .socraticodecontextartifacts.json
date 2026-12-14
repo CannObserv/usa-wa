@@ -136,6 +136,11 @@
       "description": "Deployment reference \u2014 systemd unit table, the OnFailure alerting chain, the owner/app/test DB role split, the never-sync-the-venv convention, the restart and lifecycle table, and the verify-units gate."
     },
     {
+      "name": "ci",
+      "path": "./docs/CI.md",
+      "description": "The clean-runner gate (#726) \u2014 ci.yml's gate (pre-commit --all-files) and test (Postgres 16, migration replay + alembic check, the default tier and coverage floor) and audit.yml's report-only lock audit: what runs where, how the runner mirrors the host (ubuntu-24.04, uv 0.13.5, the systemd path layout, the non-superuser test owner), what only the VM runs (integration tier, host-coupled skips), dispatching a run, merge on green, and the guards."
+    },
+    {
       "name": "deployment-host",
       "path": "./docs/DEPLOYMENT-HOST.md",
       "description": "Host hazards that break correct units \u2014 the assert-main-checkout gate that keeps the prod checkout on main (#87), the shared-venv integrity guard (#279), memory-pressure protection (MemoryLow, OOMScoreAdjust, earlyoom, #389), and the canonical disk GC host-maintenance commands (#394, #508)."
