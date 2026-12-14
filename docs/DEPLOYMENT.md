@@ -115,8 +115,8 @@ invocation. Without the knob, or where the vendored `pr-merge.sh` is absent (unt
   but a merge commit, and a ruleset allowing only `merge` refuses a fast-forward push of a PR's head
   (GH013, measured on address-validator#426). So `main` is not linear: the merge
   commit's second parent is the head `scripts/pre-ship.sh` and CI gated; CI's push
-  run on `main` then checks the merge commit itself. Merge pinned to that head: `gh pr merge <n> --merge --match-head-commit <sha>`.
-  If `main` moved since the gate, merge `origin/main` into the branch and gate
+  run on `main` then checks the merge commit itself. Merge pinned to that head:
+  `gh pr merge <n> --merge --match-head-commit <sha>`. If `main` moved since the gate, merge `origin/main` into the branch and gate
   again first, so the tree that lands is a tree that was gated.
 - **After the merge,** in `/home/exedev/usa-wa`: `git switch main && git pull
   --ff-only`, then [§ Deploy convention](#deploy-convention-units-never-sync-the-venv-issue-30)
@@ -126,8 +126,7 @@ invocation. Without the knob, or where the vendored `pr-merge.sh` is absent (unt
   warns without one, #576); the cadence job one from `context/weekly-measurement`
   (above); Dependabot a lock PR and an action-pin PR each week ([`DEPLOYMENT-HOST.md` § Dependency
   updates](DEPLOYMENT-HOST.md#dependency-updates-499)). CI checks each; someone
-  merges each. The
-  ruleset targets `main` alone, so those branches stay pushable.
+  merges each. The ruleset targets `main` alone, so those branches stay pushable.
 
 ## Deploy convention: units never sync the venv (issue #30)
 
