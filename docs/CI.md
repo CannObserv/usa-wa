@@ -29,6 +29,9 @@ on the #726 PR and on `main` (owner, 2026-12-14). `audit` never does.
 - **uv 0.13.5**, the host's: it writes `uv.lock` (revision 5). `UV_LOCKED: "1"`
   makes `uv sync` fail on a stale lock. The hooks' own `uv run --frozen` ignores
   the variable, with a warning, so the sync step is where the lock is checked.
+  `test_uv_is_the_hosts` compares the pin to the uv on the machine running it. So
+  after a host uv upgrade (`exeuntu update`), the suite is red on the VM until
+  `version:` moves in both `ci.yml` and `audit.yml`. Move them in their own PR.
 - **`submodules: recursive`**: `hook-registration` and the suite read
   `skills-vendor/`. A shallow checkout is enough: no test reads history.
 - **Action pins** are `<sha> # vX.Y.Z` (`scripts/tests/test_dependabot.py`), and
