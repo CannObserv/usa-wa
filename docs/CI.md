@@ -55,18 +55,22 @@ on the #726 PR and on `main` (owner, 2026-12-14). `audit` never does.
 A green `test` does not cover the following.
 
 - **The integration tier**: `addopts` deselects it.
-- **The host-coupled tests**, which skip on a runner and are named in its `-rs`
-  summary:
-  - `scripts/tests/test_socraticode_config.py`: the host-local settings channels
-    (`~/.claude`, VS Code's machine settings, `.claude/settings.local.json`);
-  - `scripts/tests/test_canonical_disk_gc.py` and
-    `scripts/tests/test_patching_hosts_knob.py`: the canonical disk GC isn't
+- **The host-coupled tests**: 8 skips on a runner, measured on #726's PR run
+  (`49383650271`: 98.19% coverage against the host's 98.18%). Its `-rs` summary
+  names each one:
+  - `scripts/tests/test_socraticode_config.py` (4): the host-local settings
+    channels (`~/.claude`, VS Code's machine settings, `.claude/settings.local.json`
+    in the primary checkout and in the tree);
+  - `scripts/tests/test_canonical_disk_gc.py` (2) and
+    `scripts/tests/test_patching_hosts_knob.py` (1): the canonical disk GC isn't
     installed;
   - `scripts/tests/test_assert_venv_integrity.py::test_the_production_venv_is_intact`:
     there's no production checkout.
 
   The `/etc/...` and `/home/exedev/...` paths in the other unit and backup tests
-  are literals checked against `deploy/` and `scripts/`. They run on the runner.
+  are literals checked against `deploy/` and `scripts/`. They run on the runner,
+  as a user other than the host's uid 1000: that is how the runner caught a test
+  that held only for exedev (#726).
 - **The installed units and the live database.** CI verifies the files under
   `deploy/` only, never what `systemctl` has loaded.
 
