@@ -39,12 +39,13 @@ the WSDLs #643 recorded. It made no raw-store or database write. It refetched no
   needs about 8,770 calls (about 73 minutes at 0.5 s), against about 23 minutes of headroom under
   `usa-wa-pipeline.service`'s 1,800 s timeout. The per-bill rolling window breaks too: on
   2026-01-12, 2,249 bills were reintroduced in one day.
-- **The backfill is about 173,000 calls, about 24 hours of wire time at 0.5 s**, over the 17
-  closed bienniums: 6,500–12,100 calls (0.9–1.7 h) a biennium. The cost is per-number records
-  and per-version sponsors. 2023-24 needs only about 5,000, because a recording already holds
-  its records. **Owner decision (2026-12-14):** the backfill comes second to readiness for the
-  session. It runs nightly, newest biennium first, from before 2027-01-11, over weeks. Every
-  response lands in the raw store (#728), and a closed biennium is never asked for twice.
+- **The backfill is about 166,800 calls, about 23.5 hours of wire time at 0.5 s**, over the 17
+  closed bienniums: 6,200–11,700 calls (0.9–1.6 h) a biennium. The cost is per-number records and
+  per-version sponsors, engrossed versions skipped. 2023-24 needs only about 4,600, because a
+  recording already holds its records. **Owner decision (2026-12-14):** the backfill comes second to
+  readiness for the session. It runs nightly, newest biennium first, from before 2027-01-11 and in
+  quiet gaps during the session, over weeks. Every response lands in the raw store (#728), and a
+  closed biennium is never asked for twice.
 - **Sponsorship joins cleanly.** 839 sponsor rows across 7 bienniums gave **0 unmatched ids**:
   - person sponsors resolve through `person_crosswalk`;
   - committee sponsors resolve through `org_crosswalk`;
@@ -237,11 +238,11 @@ single call measured, so keep it to a weekly or a gap reconcile.
 - **The peak of 292 counts only versions with status history.** It is each version's first
   action date. The 340 versions without history (Q1) also appear on some night. All 340 at once
   would add about 2.8 min, which still fits.
-- **Two asks per version, by the 24-hour rule (Q4).** The first, on the first night a version
-  is seen, records its list as first seen. The second records the settled list, on the first
-  nightly run at least two calendar days after `IntroducedDate`. That date carries no time of
-  day (all 5,245 rows read `T00:00:00`), so the second day is the earliest point sure to be past
-  the window. No ask after that, and no weekly re-ask. A busy night is at most 2 × 292 calls,
+- **Two asks per non-engrossed version, by the 24-hour rule (Q4).** The first, on the first night a
+  version is seen, records its list as first seen. The second records the settled list, on the first
+  nightly run at least two calendar days after `IntroducedDate`. That date carries no time of day
+  (all 5,245 rows read `T00:00:00`), so the second day is the earliest point sure to be past the
+  window. No ask after that, and no weekly re-ask. A busy night is at most 2 × 292 calls,
   about 5 min.
 - **"First seen" is the first nightly read, not the moment of publication.** The 08:00Z run is
   midnight Pacific, so a version introduced during the day is read some hours into its window,
@@ -256,27 +257,26 @@ measured times; no backfill was run.
 |---|---|---|
 | `ByYear` lists | 34 | about 1 min (55 MB) |
 | `GetLegislation` per bill number | 74,790 | about 10.4 h |
-| `GetSponsors` per version | 98,255 | about 13.6 h |
+| `GetSponsors` per version, engrossed versions skipped (Q4) | 91,968 of 98,255 | about 12.8 h |
 | Status history, 2001-02 → 2023-24, by date range | 12 whole-biennium calls (about 82 s and 13.6 MB each), or 288 monthly windows | about 16 min |
-| **Total, roll calls excluded** | **≈ 173,100** | **≈ 24 h** |
+| **Total, roll calls excluded** | **≈ 166,800** | **≈ 23.5 h** |
 
 For scale, #649's per-bill sweep took 2,367 s for 4,730 bills. The faster route to the records
 would be a single `GetLegislationIntroducedSince(1991-01-01)`. Extrapolated, it is about 135 MB in
 one response; it was not tried ([Known limits](#known-limits)).
 
 **Order and pace (owner, 2026-12-14).** The backfill comes second to readiness for the session.
-It runs nightly, newest biennium first, from before 2027-01-11, and pauses 01-11 → 04-25 under
-the session rule.
+It runs nightly, newest biennium first, from before 2027-01-11. From 01-11 to 04-25 it keeps
+running in the session's quiet gaps, never ahead of the current biennium's harvest.
 
 - **2023-24 first, and mostly held.** The `IntroducedSince(2023-01-01)` recording carries 4,801
   of its version records (3,452 numbers). Only the 89 numbers it lacks need `GetLegislation`.
-  With the 4,881 sponsor calls, that is about 5,000 calls, or 41 minutes.
-- **Each older biennium is 6,500–12,100 calls (0.9–1.7 h).** In a 30-minute nightly slot that is
-  2–4 nights a biennium, and about 48 slots for all 17. It needs its own unit and slot, outside
+  With the 4,539 sponsor calls, that is about 4,600 calls, or 39 minutes.
+- **Each older biennium is 6,200–11,700 calls (0.9–1.6 h).** In a 30-minute nightly slot that is
+  2–4 nights a biennium, and about 47 slots for all 17. It needs its own unit and slot, outside
   `usa-wa-pipeline.service`'s 1,800 s timeout and clear of the 08:00Z and ~09:22Z runs.
-- **Ask every version's sponsors.** Engrossed versions are 6% of the total (6,287 of 98,255).
-  Skipping them would rest on an assumption this audit did not test, that an engrossed version
-  repeats its predecessor's list, and would save only about 53 minutes.
+- **Engrossed versions are not asked (owner, 2026-12-14: engrossing never changes the list).**
+  They are 6% of the versions (6,287 of 98,255), about 53 minutes saved.
 - **Nothing is asked twice.** Each response lands in the raw store as fetched (#728), which is
   backed up nightly. A resumed run skips every resource id the store already holds, as #649's
   did.
@@ -318,7 +318,10 @@ LastName`.
   - `GetSponsors` faults on the new initiative ids (`HI IL26-638`: "Input string was not in a
     correct format").
   - Appointments return an empty list.
-  - Engrossed versions return **every row twice** (20 of 20 sampled), so dedupe on
+  - Engrossed versions return **every row twice** (20 of 20 sampled). **The owner (2026-12-14):
+    engrossing never changes the list, so engrossed versions are not asked.** An engrossed
+    version takes the list of the version with its number and `SubstituteVersion` and
+    `EngrossedVersion = 0`. Where that version is missing, ask the engrossed one and dedupe on
     `(Id, Type, Order)`.
   - `Order` is 1-based in 1991-92, 1997-98 and 2003-04, and 0-based in 2009-10, 2015-16,
     2021-22 and 2025-26 (all 172 calls). Treat it as a rank, never an index.
@@ -437,14 +440,14 @@ a `bill_lineage` link.
      list column on `bill_versions`.
    - Roll calls are parked (Q6).
 3. **The harvest window:**
-   - **Nightly:** the bulk shape in Q3 (about 5 bulk calls, plus `GetSponsors` per version first
-     seen and once settled, plus `GetLegislation` for the list-only numbers). A weekly full
-     status re-read reconciles the trailing window. No weekly sponsor re-ask: the list settles
+   - **Nightly:** the bulk shape in Q3 (about 5 bulk calls, plus `GetSponsors` per non-engrossed
+     version first seen and once settled, plus `GetLegislation` for the list-only numbers). A weekly
+     full status re-read reconciles the trailing window. No weekly sponsor re-ask: the list settles
      in 24 hours.
    - **Backfill:** a resumable job like #649's, guarded off the nightly, in its own unit and
-     slot. Owner, 2026-12-14: nightly from before 2027-01-11, newest biennium first, paused
-     01-11 → 04-25 (Q3). Within a biennium: the lists, the status ranges, the records, then the
-     sponsors.
+     slot. Owner, 2026-12-14: nightly from before 2027-01-11, newest biennium first, and in the
+     session's quiet gaps from 01-11 to 04-25 (Q3). Within a biennium: the lists, the status
+     ranges, the records, then the sponsors.
    - **Resource ids:** `legislation:<biennium>:<number>`, then `legislation-list:<year>`,
      `legislation-since:<date>`, `legislation-status:<biennium>:<begin>:<end>` and
      `bill-sponsors:<biennium>:<bill id>`. Each must clear `test_no_prefix_is_a_prefix_of_another`,
@@ -457,7 +460,7 @@ a `bill_lineage` link.
 4. **The parser hazards:**
    - repeated `(biennium, BillId)` rows, some with conflicting `Active` and `Request` (Q1);
    - `CurrentStatus.ActionDate = 0001-01-01` on inactive, `Request`-less rows: a null, not a date;
-   - doubled sponsor rows on engrossed versions;
+   - doubled sponsor rows on engrossed versions, if one is ever asked (Q4);
    - the `GetSponsors` fault on `IL26-…` ids;
    - actions dated outside the window asked;
    - `Order` starting at 0 or 1;
@@ -476,7 +479,8 @@ a `bill_lineage` link.
 - Gubernatorial appointments (`SGA 9xxx`) are in the `ByYear` lists, and they are in scope
   (owner, 2026-12-14). Expect no sponsors (785 blank `PrimeSponsorID`s, an empty `GetSponsors`)
   and a confirmation lifecycle rather than a bill's.
-- Sponsorship is two observations per version in session and one for a closed biennium (Q3, Q4).
+- Sponsorship is two observations per non-engrossed version in session and one for a closed
+  biennium (Q3, Q4). Engrossed versions are never asked.
   The 24-hour window is a WA fact for `usa-wa-common`.
 
 ## For #719
