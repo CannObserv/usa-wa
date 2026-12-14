@@ -32,9 +32,10 @@ The same guard pins README's fresh-host provisioning block.
 
 ## Scheduled work outside systemd (#221)
 
-One scheduled job runs off this VM: the weekly context cadence, a GitHub Actions workflow.
-What it does, how its row reaches `main`, and what a red run means:
+Three scheduled GitHub Actions jobs run off this VM. The weekly context cadence: what
+it does, how its row reaches `main`, what a red run means:
 [MODULES-DEPLOYMENT.md](MODULES-DEPLOYMENT.md#scheduled-work-outside-systemd-221).
+CI's daily backstop and the weekly lock audit (#726): [CI.md](CI.md).
 
 ## Failure alerting (#49)
 
