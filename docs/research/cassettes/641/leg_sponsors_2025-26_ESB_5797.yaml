@@ -1,0 +1,108 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>ESB
+      5797</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '269'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>23902</Id><Name>Frame</Name><LongName>Senator
+        Frame</LongName><Agency>Senate</Agency><Acronym>FRAM</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7670</Phone><Email>noel.frame@leg.wa.gov</Email><FirstName>Noel</FirstName><LastName>Frame</LastName></Sponsor><Sponsor><Id>23902</Id><Name>Frame</Name><LongName>Senator
+        Frame</LongName><Agency>Senate</Agency><Acronym>FRAM</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7670</Phone><Email>noel.frame@leg.wa.gov</Email><FirstName>Noel</FirstName><LastName>Frame</LastName></Sponsor><Sponsor><Id>28022</Id><Name>Dhingra</Name><LongName>Senator
+        Dhingra</LongName><Agency>Senate</Agency><Acronym>DHIN</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7672</Phone><Email>manka.dhingra@leg.wa.gov</Email><FirstName>Manka</FirstName><LastName>Dhingra</LastName></Sponsor><Sponsor><Id>28022</Id><Name>Dhingra</Name><LongName>Senator
+        Dhingra</LongName><Agency>Senate</Agency><Acronym>DHIN</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7672</Phone><Email>manka.dhingra@leg.wa.gov</Email><FirstName>Manka</FirstName><LastName>Dhingra</LastName></Sponsor><Sponsor><Id>34024</Id><Name>Alvarado</Name><LongName>Senator
+        Alvarado</LongName><Agency>Senate</Agency><Acronym>ALVA</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7667</Phone><Email>Emily.Alvarado@leg.wa.gov</Email><FirstName>Emily</FirstName><LastName>Alvarado</LastName></Sponsor><Sponsor><Id>34024</Id><Name>Alvarado</Name><LongName>Senator
+        Alvarado</LongName><Agency>Senate</Agency><Acronym>ALVA</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7667</Phone><Email>Emily.Alvarado@leg.wa.gov</Email><FirstName>Emily</FirstName><LastName>Alvarado</LastName></Sponsor><Sponsor><Id>17117</Id><Name>Bateman</Name><LongName>Senator
+        Bateman</LongName><Agency>Senate</Agency><Acronym>BATE</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7642</Phone><Email>jessica.bateman@leg.wa.gov</Email><FirstName>Jessica</FirstName><LastName>Bateman</LastName></Sponsor><Sponsor><Id>17117</Id><Name>Bateman</Name><LongName>Senator
+        Bateman</LongName><Agency>Senate</Agency><Acronym>BATE</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7642</Phone><Email>jessica.bateman@leg.wa.gov</Email><FirstName>Jessica</FirstName><LastName>Bateman</LastName></Sponsor><Sponsor><Id>10030</Id><Name>Hasegawa</Name><LongName>Senator
+        Hasegawa</LongName><Agency>Senate</Agency><Acronym>HASE</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7616</Phone><Email>bob.hasegawa@leg.wa.gov</Email><FirstName>Bob</FirstName><LastName>Hasegawa</LastName></Sponsor><Sponsor><Id>10030</Id><Name>Hasegawa</Name><LongName>Senator
+        Hasegawa</LongName><Agency>Senate</Agency><Acronym>HASE</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7616</Phone><Email>bob.hasegawa@leg.wa.gov</Email><FirstName>Bob</FirstName><LastName>Hasegawa</LastName></Sponsor><Sponsor><Id>29548</Id><Name>Lovelett</Name><LongName>Senator
+        Lovelett</LongName><Agency>Senate</Agency><Acronym>LOVE</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7678</Phone><Email>liz.lovelett@leg.wa.gov</Email><FirstName>Liz</FirstName><LastName>Lovelett</LastName></Sponsor><Sponsor><Id>29548</Id><Name>Lovelett</Name><LongName>Senator
+        Lovelett</LongName><Agency>Senate</Agency><Acronym>LOVE</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7678</Phone><Email>liz.lovelett@leg.wa.gov</Email><FirstName>Liz</FirstName><LastName>Lovelett</LastName></Sponsor><Sponsor><Id>31536</Id><Name>Nobles</Name><LongName>Senator
+        Nobles</LongName><Agency>Senate</Agency><Acronym>NOBL</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7654</Phone><Email>T'wina.Nobles@leg.wa.gov</Email><FirstName>T'wina</FirstName><LastName>Nobles</LastName></Sponsor><Sponsor><Id>31536</Id><Name>Nobles</Name><LongName>Senator
+        Nobles</LongName><Agency>Senate</Agency><Acronym>NOBL</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7654</Phone><Email>T'wina.Nobles@leg.wa.gov</Email><FirstName>T'wina</FirstName><LastName>Nobles</LastName></Sponsor><Sponsor><Id>12002</Id><Name>Pedersen</Name><LongName>Senator
+        Pedersen</LongName><Agency>Senate</Agency><Acronym>PEDE</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7628</Phone><Email>jamie.pedersen@leg.wa.gov</Email><FirstName>Jamie</FirstName><LastName>Pedersen</LastName></Sponsor><Sponsor><Id>12002</Id><Name>Pedersen</Name><LongName>Senator
+        Pedersen</LongName><Agency>Senate</Agency><Acronym>PEDE</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7628</Phone><Email>jamie.pedersen@leg.wa.gov</Email><FirstName>Jamie</FirstName><LastName>Pedersen</LastName></Sponsor><Sponsor><Id>29091</Id><Name>Ramos</Name><LongName>Senator
+        Ramos</LongName><Agency>Senate</Agency><Acronym>RAMO</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7608</Phone><Email>bill.ramos@leg.wa.gov</Email><FirstName>Bill</FirstName><LastName>Ramos</LastName></Sponsor><Sponsor><Id>29091</Id><Name>Ramos</Name><LongName>Senator
+        Ramos</LongName><Agency>Senate</Agency><Acronym>RAMO</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7608</Phone><Email>bill.ramos@leg.wa.gov</Email><FirstName>Bill</FirstName><LastName>Ramos</LastName></Sponsor><Sponsor><Id>15706</Id><Name>Riccelli</Name><LongName>Senator
+        Riccelli</LongName><Agency>Senate</Agency><Acronym>RICC</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7604</Phone><Email>marcus.riccelli@leg.wa.gov</Email><FirstName>Marcus</FirstName><LastName>Riccelli</LastName></Sponsor><Sponsor><Id>15706</Id><Name>Riccelli</Name><LongName>Senator
+        Riccelli</LongName><Agency>Senate</Agency><Acronym>RICC</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7604</Phone><Email>marcus.riccelli@leg.wa.gov</Email><FirstName>Marcus</FirstName><LastName>Riccelli</LastName></Sponsor><Sponsor><Id>15809</Id><Name>Stanford</Name><LongName>Senator
+        Stanford</LongName><Agency>Senate</Agency><Acronym>STAN</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7600</Phone><Email>derek.stanford@leg.wa.gov</Email><FirstName>Derek</FirstName><LastName>Stanford</LastName></Sponsor><Sponsor><Id>15809</Id><Name>Stanford</Name><LongName>Senator
+        Stanford</LongName><Agency>Senate</Agency><Acronym>STAN</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7600</Phone><Email>derek.stanford@leg.wa.gov</Email><FirstName>Derek</FirstName><LastName>Stanford</LastName></Sponsor><Sponsor><Id>20732</Id><Name>Trudeau</Name><LongName>Senator
+        Trudeau</LongName><Agency>Senate</Agency><Acronym>TRUD</Acronym><Type>Secondary</Type><Order>11</Order><Phone>(360)
+        786-7652</Phone><Email>yasmin.trudeau@leg.wa.gov</Email><FirstName>Yasmin</FirstName><LastName>Trudeau</LastName></Sponsor><Sponsor><Id>20732</Id><Name>Trudeau</Name><LongName>Senator
+        Trudeau</LongName><Agency>Senate</Agency><Acronym>TRUD</Acronym><Type>Secondary</Type><Order>11</Order><Phone>(360)
+        786-7652</Phone><Email>yasmin.trudeau@leg.wa.gov</Email><FirstName>Yasmin</FirstName><LastName>Trudeau</LastName></Sponsor><Sponsor><Id>27975</Id><Name>Valdez</Name><LongName>Senator
+        Valdez</LongName><Agency>Senate</Agency><Acronym>VALD</Acronym><Type>Secondary</Type><Order>12</Order><Phone>(360)
+        786-7690</Phone><Email>javier.valdez@leg.wa.gov</Email><FirstName>Javier</FirstName><LastName>Valdez</LastName></Sponsor><Sponsor><Id>27975</Id><Name>Valdez</Name><LongName>Senator
+        Valdez</LongName><Agency>Senate</Agency><Acronym>VALD</Acronym><Type>Secondary</Type><Order>12</Order><Phone>(360)
+        786-7690</Phone><Email>javier.valdez@leg.wa.gov</Email><FirstName>Javier</FirstName><LastName>Valdez</LastName></Sponsor><Sponsor><Id>27211</Id><Name>Wellman</Name><LongName>Senator
+        Wellman</LongName><Agency>Senate</Agency><Acronym>WELL</Acronym><Type>Secondary</Type><Order>13</Order><Phone>(360)
+        786-7641</Phone><Email>lisa.wellman@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Wellman</LastName></Sponsor><Sponsor><Id>27211</Id><Name>Wellman</Name><LongName>Senator
+        Wellman</LongName><Agency>Senate</Agency><Acronym>WELL</Acronym><Type>Secondary</Type><Order>13</Order><Phone>(360)
+        786-7641</Phone><Email>lisa.wellman@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Wellman</LastName></Sponsor><Sponsor><Id>29090</Id><Name>C.
+        Wilson</Name><LongName>Senator C. Wilson</LongName><Agency>Senate</Agency><Acronym>WICL</Acronym><Type>Secondary</Type><Order>14</Order><Phone>(360)
+        786-7658</Phone><Email>claire.wilson@leg.wa.gov</Email><FirstName>Claire</FirstName><LastName>Wilson</LastName></Sponsor><Sponsor><Id>29090</Id><Name>C.
+        Wilson</Name><LongName>Senator C. Wilson</LongName><Agency>Senate</Agency><Acronym>WICL</Acronym><Type>Secondary</Type><Order>14</Order><Phone>(360)
+        786-7658</Phone><Email>claire.wilson@leg.wa.gov</Email><FirstName>Claire</FirstName><LastName>Wilson</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '9290'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:40 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="6ab121d814c1f6f372429c76cd934a29", dtSInfo;desc="0", dtRpid;desc="-1237970405"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

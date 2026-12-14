@@ -1,0 +1,93 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>1634</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2025-26</Biennium><BillId>HB
+        1634</BillId><BillNumber>1634</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Behavioral
+        health/schools</ShortDescription><Request>H-0778.1</Request><IntroducedDate>2025-01-28T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1634</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2026-02-17T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Thai)</Sponsor><PrimeSponsorID>29107</PrimeSponsorID><LongDescription>Providing
+        school districts and public schools with assistance to coordinate comprehensive
+        behavioral health supports for students.</LongDescription><LegalTitle>AN ACT
+        Relating to providing school districts and public schools with the assistance,
+        resources, and training necessary to coordinate comprehensive supports across
+        the behavioral health continuum for their students;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>SHB 1634</BillId><BillNumber>1634</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Behavioral
+        health/schools</ShortDescription><Request>H-1610.1</Request><IntroducedDate>2025-02-20T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1634</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2026-02-17T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>ED(Thai)</Sponsor><PrimeSponsorID>29107</PrimeSponsorID><LongDescription>Providing
+        school districts and public schools with assistance to coordinate comprehensive
+        behavioral health supports for students.</LongDescription><LegalTitle>AN ACT
+        Relating to providing school districts and public schools with the assistance,
+        resources, and training necessary to coordinate comprehensive supports across
+        the behavioral health continuum for their students;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>2SHB 1634</BillId><BillNumber>1634</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Behavioral
+        health/schools</ShortDescription><Request>H-3108.1</Request><IntroducedDate>2026-01-22T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        1634</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2026-02-17T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>ED(Thai)</Sponsor><PrimeSponsorID>29107</PrimeSponsorID><LongDescription>Providing
+        school districts and public schools with assistance to coordinate comprehensive
+        behavioral health supports for students.</LongDescription><LegalTitle>AN ACT
+        Relating to providing school districts and public schools with the assistance,
+        resources, and training necessary to coordinate comprehensive supports across
+        the behavioral health continuum for their students;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>E3SHB 1634</BillId><BillNumber>1634</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>1</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Behavioral
+        health/schools</ShortDescription><Request>H-3518.1</Request><IntroducedDate>2026-02-09T00:00:00</IntroducedDate><CurrentStatus><BillId>E3SHB
+        1634</BillId><HistoryLine>Effective date 6/11/2026.</HistoryLine><ActionDate>2026-03-23T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        129 L 26</Status></CurrentStatus><Sponsor>APP(Thai)</Sponsor><PrimeSponsorID>29107</PrimeSponsorID><LongDescription>Providing
+        school districts and public schools with assistance to coordinate comprehensive
+        behavioral health supports for students.</LongDescription><LegalTitle>AN ACT
+        Relating to providing school districts and public schools with the assistance,
+        resources, and training necessary to coordinate comprehensive supports across
+        the behavioral health continuum for their students;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>3SHB 1634</BillId><BillNumber>1634</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Behavioral
+        health/schools</ShortDescription><IntroducedDate>2026-02-09T00:00:00</IntroducedDate><CurrentStatus><BillId>3SHB
+        1634</BillId><ActionDate>0001-01-01T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>APP(Thai)</Sponsor><PrimeSponsorID>29107</PrimeSponsorID><LongDescription>Providing
+        school districts and public schools with assistance to coordinate comprehensive
+        behavioral health supports for students.</LongDescription><LegalTitle>AN ACT
+        Relating to providing school districts and public schools with the assistance,
+        resources, and training necessary to coordinate comprehensive supports across
+        the behavioral health continuum for their students;</LegalTitle><Companions
+        /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '8592'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:35 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="b48dbb8249bb6138d244449fce0e5564", dtSInfo;desc="0", dtRpid;desc="9844052"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

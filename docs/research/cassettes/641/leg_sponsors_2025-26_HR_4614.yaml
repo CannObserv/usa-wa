@@ -1,0 +1,76 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HR
+      4614</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>35736</Id><Name>Zahn</Name><LongName>Representative
+        Zahn</LongName><Agency>House</Agency><Acronym>ZAHN</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7894</Phone><Email>Janice.Zahn@leg.wa.gov</Email><FirstName>Janice</FirstName><LastName>Zahn</LastName></Sponsor><Sponsor><Id>29102</Id><Name>Leavitt</Name><LongName>Representative
+        Leavitt</LongName><Agency>House</Agency><Acronym>LEAV</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7890</Phone><Email>mari.leavitt@leg.wa.gov</Email><FirstName>Mari</FirstName><LastName>Leavitt</LastName></Sponsor><Sponsor><Id>31527</Id><Name>Simmons</Name><LongName>Representative
+        Simmons</LongName><Agency>House</Agency><Acronym>SIMM</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7934</Phone><Email>Tarra.Simmons@leg.wa.gov</Email><FirstName>Tarra</FirstName><LastName>Simmons</LastName></Sponsor><Sponsor><Id>29092</Id><Name>Callan</Name><LongName>Representative
+        Callan</LongName><Agency>House</Agency><Acronym>CALL</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7876</Phone><Email>Lisa.Callan@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Callan</LastName></Sponsor><Sponsor><Id>29107</Id><Name>Thai</Name><LongName>Representative
+        Thai</LongName><Agency>House</Agency><Acronym>THAI</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7926</Phone><Email>my-linh.thai@leg.wa.gov</Email><FirstName>My-Linh</FirstName><LastName>Thai</LastName></Sponsor><Sponsor><Id>29109</Id><Name>Walen</Name><LongName>Representative
+        Walen</LongName><Agency>House</Agency><Acronym>WALE</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7848</Phone><Email>amy.walen@leg.wa.gov</Email><FirstName>Amy</FirstName><LastName>Walen</LastName></Sponsor><Sponsor><Id>15736</Id><Name>Ryu</Name><LongName>Representative
+        Ryu</LongName><Agency>House</Agency><Acronym>RYUC</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7880</Phone><Email>cindy.ryu@leg.wa.gov</Email><FirstName>Cindy</FirstName><LastName>Ryu</LastName></Sponsor><Sponsor><Id>31534</Id><Name>Berg</Name><LongName>Representative
+        Berg</LongName><Agency>House</Agency><Acronym>BER</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7892</Phone><Email>April.Berg@leg.wa.gov</Email><FirstName>April</FirstName><LastName>Berg</LastName></Sponsor><Sponsor><Id>35415</Id><Name>Parshley</Name><LongName>Representative
+        Parshley</LongName><Agency>House</Agency><Acronym>PARS</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7992</Phone><Email>Lisa.Parshley@leg.wa.gov</Email><FirstName>Lisa</FirstName><LastName>Parshley</LastName></Sponsor><Sponsor><Id>31542</Id><Name>Fosse</Name><LongName>Representative
+        Fosse</LongName><Agency>House</Agency><Acronym>FOSS</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(360)
+        786-7864</Phone><Email>Mary.Fosse@leg.wa.gov</Email><FirstName>Mary</FirstName><LastName>Fosse</LastName></Sponsor><Sponsor><Id>35408</Id><Name>Burnett</Name><LongName>Representative
+        Burnett</LongName><Agency>House</Agency><Acronym>BURN</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(360)
+        786-7954</Phone><Email>Brian.Burnett@leg.wa.gov</Email><FirstName>Brian</FirstName><LastName>Burnett</LastName></Sponsor><Sponsor><Id>29877</Id><Name>Duerr</Name><LongName>Representative
+        Duerr</LongName><Agency>House</Agency><Acronym>DUER</Acronym><Type>Secondary</Type><Order>11</Order><Phone>(360)
+        786-7928</Phone><Email>davina.duerr@leg.wa.gov</Email><FirstName>Davina</FirstName><LastName>Duerr</LastName></Sponsor><Sponsor><Id>34760</Id><Name>Nance</Name><LongName>Representative
+        Nance</LongName><Agency>House</Agency><Acronym>NANC</Acronym><Type>Secondary</Type><Order>12</Order><Phone>(360)
+        786-7842</Phone><Email>Greg.Nance@leg.wa.gov</Email><FirstName>Greg</FirstName><LastName>Nance</LastName></Sponsor><Sponsor><Id>26178</Id><Name>Macri</Name><LongName>Representative
+        Macri</LongName><Agency>House</Agency><Acronym>MACR</Acronym><Type>Secondary</Type><Order>13</Order><Phone>(360)
+        786-7826</Phone><Email>nicole.macri@leg.wa.gov</Email><FirstName>Nicole</FirstName><LastName>Macri</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '4517'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:45 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="17eb2f80a7a57d0969e5c340f4a3b48c", dtSInfo;desc="0", dtRpid;desc="1389643489"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

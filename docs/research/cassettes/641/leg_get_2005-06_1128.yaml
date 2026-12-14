@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2005-06</biennium><billNumber>1128</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: '<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2005-06</Biennium><BillId>HB
+        1128</BillId><BillNumber>1128</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Definition
+        of conviction</ShortDescription><Request>H-0343.1</Request><IntroducedDate>2005-01-17T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1128</BillId><HistoryLine>Effective date 7/24/2005.</HistoryLine><ActionDate>2005-05-09T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        321 L 05     </Status></CurrentStatus><Sponsor>(Nixon)</Sponsor><PrimeSponsorID>7671</PrimeSponsorID><LongDescription>Modifying
+        the definition of "conviction" for chapter 77.15 RCW.  (REVISED FOR PASSED
+        LEGISLATURE:  Concerning the revocation and suspension of hunting and fishing
+        privileges.)</LongDescription><LegalTitle>AN ACT Relating to the definition
+        of the term "conviction" in chapter 77.15 RCW;</LegalTitle><Companions><Companion><Biennium>2005-06</Biennium><BillId>SB
+        5231</BillId><Status>SJudiciary</Status></Companion></Companions></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>'
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2055'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:49 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="df85515ca639aca9f0b7839e0832096f", dtSInfo;desc="0", dtRpid;desc="1210006718"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

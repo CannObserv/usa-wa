@@ -1,0 +1,72 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>EHB
+      1014</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '269'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>34035</Id><Name>Schmidt</Name><LongName>Representative
+        Schmidt</LongName><Agency>House</Agency><Acronym>SCHM</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7820</Phone><Email>Suzanne.Schmidt@leg.wa.gov</Email><FirstName>Suzanne</FirstName><LastName>Schmidt</LastName></Sponsor><Sponsor><Id>34035</Id><Name>Schmidt</Name><LongName>Representative
+        Schmidt</LongName><Agency>House</Agency><Acronym>SCHM</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7820</Phone><Email>Suzanne.Schmidt@leg.wa.gov</Email><FirstName>Suzanne</FirstName><LastName>Schmidt</LastName></Sponsor><Sponsor><Id>29109</Id><Name>Walen</Name><LongName>Representative
+        Walen</LongName><Agency>House</Agency><Acronym>WALE</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7848</Phone><Email>amy.walen@leg.wa.gov</Email><FirstName>Amy</FirstName><LastName>Walen</LastName></Sponsor><Sponsor><Id>29109</Id><Name>Walen</Name><LongName>Representative
+        Walen</LongName><Agency>House</Agency><Acronym>WALE</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7848</Phone><Email>amy.walen@leg.wa.gov</Email><FirstName>Amy</FirstName><LastName>Walen</LastName></Sponsor><Sponsor><Id>34037</Id><Name>Timmons</Name><LongName>Representative
+        Timmons</LongName><Agency>House</Agency><Acronym>TIMM</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7854</Phone><Email>Joe.Timmons@leg.wa.gov</Email><FirstName>Joe</FirstName><LastName>Timmons</LastName></Sponsor><Sponsor><Id>34037</Id><Name>Timmons</Name><LongName>Representative
+        Timmons</LongName><Agency>House</Agency><Acronym>TIMM</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7854</Phone><Email>Joe.Timmons@leg.wa.gov</Email><FirstName>Joe</FirstName><LastName>Timmons</LastName></Sponsor><Sponsor><Id>17241</Id><Name>Fey</Name><LongName>Representative
+        Fey</LongName><Agency>House</Agency><Acronym>FEYJ</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7974</Phone><Email>jake.fey@leg.wa.gov</Email><FirstName>Jake</FirstName><LastName>Fey</LastName></Sponsor><Sponsor><Id>17241</Id><Name>Fey</Name><LongName>Representative
+        Fey</LongName><Agency>House</Agency><Acronym>FEYJ</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7974</Phone><Email>jake.fey@leg.wa.gov</Email><FirstName>Jake</FirstName><LastName>Fey</LastName></Sponsor><Sponsor><Id>9207</Id><Name>Ormsby</Name><LongName>Representative
+        Ormsby</LongName><Agency>House</Agency><Acronym>ORMS</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7946</Phone><Email>timm.ormsby@leg.wa.gov</Email><FirstName>Timm</FirstName><LastName>Ormsby</LastName></Sponsor><Sponsor><Id>9207</Id><Name>Ormsby</Name><LongName>Representative
+        Ormsby</LongName><Agency>House</Agency><Acronym>ORMS</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7946</Phone><Email>timm.ormsby@leg.wa.gov</Email><FirstName>Timm</FirstName><LastName>Ormsby</LastName></Sponsor><Sponsor><Id>35429</Id><Name>Hill</Name><LongName>Representative
+        Hill</LongName><Agency>House</Agency><Acronym>HILL</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7888</Phone><Email>Natasha.Hill@leg.wa.gov</Email><FirstName>Natasha</FirstName><LastName>Hill</LastName></Sponsor><Sponsor><Id>35429</Id><Name>Hill</Name><LongName>Representative
+        Hill</LongName><Agency>House</Agency><Acronym>HILL</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7888</Phone><Email>Natasha.Hill@leg.wa.gov</Email><FirstName>Natasha</FirstName><LastName>Hill</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3912'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:40 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="0ba6043abbc37db31d174892728598ff", dtSInfo;desc="0", dtRpid;desc="1702291227"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HB
+      1063</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>27182</Id><Name>Reeves</Name><LongName>Representative
+        Reeves</LongName><Agency>House</Agency><Acronym>REEV</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7830</Phone><Email>kristine.reeves@leg.wa.gov</Email><FirstName>Kristine</FirstName><LastName>Reeves</LastName></Sponsor><Sponsor><Id>34032</Id><Name>McClintock</Name><LongName>Representative
+        McClintock</LongName><Agency>House</Agency><Acronym>MCCL</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7850</Phone><Email>Stephanie.McClintock@leg.wa.gov</Email><FirstName>Stephanie</FirstName><LastName>McClintock</LastName></Sponsor><Sponsor><Id>29109</Id><Name>Walen</Name><LongName>Representative
+        Walen</LongName><Agency>House</Agency><Acronym>WALE</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7848</Phone><Email>amy.walen@leg.wa.gov</Email><FirstName>Amy</FirstName><LastName>Walen</LastName></Sponsor><Sponsor><Id>34027</Id><Name>Connors</Name><LongName>Representative
+        Connors</LongName><Agency>House</Agency><Acronym>CONN</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7882</Phone><Email>April.Connors@leg.wa.gov</Email><FirstName>April</FirstName><LastName>Connors</LastName></Sponsor><Sponsor><Id>15736</Id><Name>Ryu</Name><LongName>Representative
+        Ryu</LongName><Agency>House</Agency><Acronym>RYUC</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(360)
+        786-7880</Phone><Email>cindy.ryu@leg.wa.gov</Email><FirstName>Cindy</FirstName><LastName>Ryu</LastName></Sponsor><Sponsor><Id>29097</Id><Name>Corry</Name><LongName>Representative
+        Corry</LongName><Agency>House</Agency><Acronym>CORR</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        786-7810</Phone><Email>chris.corry@leg.wa.gov</Email><FirstName>Chris</FirstName><LastName>Corry</LastName></Sponsor><Sponsor><Id>34033</Id><Name>Reed</Name><LongName>Representative
+        Reed</LongName><Agency>House</Agency><Acronym>REED</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(360)
+        786-7814</Phone><Email>Julia.Reed@leg.wa.gov</Email><FirstName>Julia</FirstName><LastName>Reed</LastName></Sponsor><Sponsor><Id>18264</Id><Name>Gregerson</Name><LongName>Representative
+        Gregerson</LongName><Agency>House</Agency><Acronym>GREG</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(360)
+        786-7868</Phone><Email>mia.gregerson@leg.wa.gov</Email><FirstName>Mia</FirstName><LastName>Gregerson</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2770'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:00 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="2a040791925eac9b397275a3f3997e8b", dtSInfo;desc="0", dtRpid;desc="-2049033395"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

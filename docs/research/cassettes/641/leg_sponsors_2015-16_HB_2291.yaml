@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2015-16</biennium><billId>HB
+      2291</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>17221</Id><Name>MacEwen</Name><LongName>Representative
+        MacEwen</LongName><Agency>House</Agency><Acronym>MACE</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7902</Phone><Email>Drew.MacEwen@leg.wa.gov</Email><FirstName>Drew</FirstName><LastName>MacEwen</LastName></Sponsor><Sponsor><Id>9996</Id><Name>Haler</Name><LongName>Representative
+        Haler</LongName><Agency>House</Agency><Acronym>HALE</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7986</Phone><Email>Larry.Haler@leg.wa.gov</Email><FirstName>Larry</FirstName><LastName>Haler</LastName></Sponsor><Sponsor><Id>15820</Id><Name>Buys</Name><LongName>Representative
+        Buys</LongName><Agency>House</Agency><Acronym>BUYS</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7854</Phone><Email>Vincent.Buys@leg.wa.gov</Email><FirstName>Vincent</FirstName><LastName>Buys</LastName></Sponsor><Sponsor><Id>17220</Id><Name>Magendanz</Name><LongName>Representative
+        Magendanz</LongName><Agency>House</Agency><Acronym>MAGE</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7876</Phone><Email>Chad.Magendanz@leg.wa.gov</Email><FirstName>Chad</FirstName><LastName>Magendanz</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1567'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:09 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="ab017716549164ad51d8bf9b4724f36d", dtSInfo;desc="0", dtRpid;desc="-510283125"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

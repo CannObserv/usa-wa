@@ -1,0 +1,62 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetRollCalls
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2009-10</biennium><billNumber>1001</billNumber></GetRollCalls></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '275'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetRollCalls"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetRollCallsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetRollCallsResult><RollCall><Agency>House</Agency><BillId>SHB
+        1001</BillId><Biennium>2009-10</Biennium><Motion>Final Passage</Motion><SequenceNumber>4</SequenceNumber><VoteDate>2009-02-13T00:00:00</VoteDate><YeaVotes><Count>95</Count><MembersVoting>Alexander,
+        Anderson, Angel, Appleton, Armstrong, Bailey, Blake, Carlyle, Chandler, Chase,
+        Chopp, Clibborn, Cody, Condotta, Conway, Cox, Crouse, Dammeier, Darneille,
+        DeBolt, Dickerson, Driscoll, Dunshee, Eddy, Ericks, Ericksen, Finn, Flannigan,
+        Goodman, Green, Haigh, Haler, Hasegawa, Herrera, Hinkle, Hope, Hudgins, Hunt,
+        Hunter, Hurst, Jacks, Johnson, Kagi, Kelley, Kenney, Kessler, Kirby, Klippert,
+        Kretz, Kristiansen, Liias, Linville, Maxwell, McCoy, McCune, Miloscia, Moeller,
+        Morrell, Morris, Nelson, Newhouse, O'Brien, Orcutt, Ormsby, Orwall, Parker,
+        Pearson, Pedersen, Pettigrew, Priest, Probst, Quall, Roach, Roberts, Rodne,
+        Rolfes, Ross, Santos, Schmick, Seaquist, Sells, Shea, Short, Simpson, Smith,
+        Springer, Sullivan, Takko, Upthegrove, Wallace, Walsh, Warnick, White, Williams,
+        Wood</MembersVoting></YeaVotes><NayVotes><Count>0</Count><MembersVoting /></NayVotes><AbsentVotes><Count>0</Count><MembersVoting
+        /></AbsentVotes><ExcusedVotes><Count>2</Count><MembersVoting>Campbell, Van
+        De Wege</MembersVoting></ExcusedVotes><Votes><Vote><MemberId>2157</MemberId><Name>Alexander</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5160</MemberId><Name>Anderson</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14208</MemberId><Name>Angel</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10031</MemberId><Name>Appleton</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5161</MemberId><Name>Armstrong</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8238</MemberId><Name>Bailey</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8317</MemberId><Name>Blake</Name><VOte>Yea</VOte></Vote><Vote><MemberId>619</MemberId><Name>Campbell</Name><VOte>Excused</VOte></Vote><Vote><MemberId>14325</MemberId><Name>Carlyle</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3469</MemberId><Name>Chandler</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1407</MemberId><Name>Chase</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1659</MemberId><Name>Chopp</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8209</MemberId><Name>Clibborn</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1543</MemberId><Name>Cody</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8237</MemberId><Name>Condotta</Name><VOte>Yea</VOte></Vote><Vote><MemberId>972</MemberId><Name>Conway</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3972</MemberId><Name>Cox</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1573</MemberId><Name>Crouse</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14209</MemberId><Name>Dammeier</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5156</MemberId><Name>Darneille</Name><VOte>Yea</VOte></Vote><Vote><MemberId>2143</MemberId><Name>DeBolt</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1570</MemberId><Name>Dickerson</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14256</MemberId><Name>Driscoll</Name><VOte>Yea</VOte></Vote><Vote><MemberId>630</MemberId><Name>Dunshee</Name><VOte>Yea</VOte></Vote><Vote><MemberId>11997</MemberId><Name>Eddy</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10032</MemberId><Name>Ericks</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3473</MemberId><Name>Ericksen</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14203</MemberId><Name>Finn</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8412</MemberId><Name>Flannigan</Name><VOte>Yea</VOte></Vote><Vote><MemberId>11999</MemberId><Name>Goodman</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10021</MemberId><Name>Green</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3475</MemberId><Name>Haigh</Name><VOte>Yea</VOte></Vote><Vote><MemberId>9996</MemberId><Name>Haler</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10030</MemberId><Name>Hasegawa</Name><VOte>Yea</VOte></Vote><Vote><MemberId>9550</MemberId><Name>Herrera</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8240</MemberId><Name>Hinkle</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14276</MemberId><Name>Hope</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8215</MemberId><Name>Hudgins</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5155</MemberId><Name>Hunt</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8222</MemberId><Name>Hunter</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3486</MemberId><Name>Hurst</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14210</MemberId><Name>Jacks</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14211</MemberId><Name>Johnson</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3487</MemberId><Name>Kagi</Name><VOte>Yea</VOte></Vote><Vote><MemberId>12001</MemberId><Name>Kelley</Name><VOte>Yea</VOte></Vote><Vote><MemberId>2314</MemberId><Name>Kenney</Name><VOte>Yea</VOte></Vote><Vote><MemberId>643</MemberId><Name>Kessler</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5154</MemberId><Name>Kirby</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14207</MemberId><Name>Klippert</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10041</MemberId><Name>Kretz</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8235</MemberId><Name>Kristiansen</Name><VOte>Yea</VOte></Vote><Vote><MemberId>13546</MemberId><Name>Liias</Name><VOte>Yea</VOte></Vote><Vote><MemberId>646</MemberId><Name>Linville</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14204</MemberId><Name>Maxwell</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8211</MemberId><Name>McCoy</Name><VOte>Yea</VOte></Vote><Vote><MemberId>2584</MemberId><Name>McCune</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3478</MemberId><Name>Miloscia</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8212</MemberId><Name>Moeller</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8208</MemberId><Name>Morrell</Name><VOte>Yea</VOte></Vote><Vote><MemberId>2144</MemberId><Name>Morris</Name><VOte>Yea</VOte></Vote><Vote><MemberId>13161</MemberId><Name>Nelson</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8236</MemberId><Name>Newhouse</Name><VOte>Yea</VOte></Vote><Vote><MemberId>2149</MemberId><Name>O'Brien</Name><VOte>Yea</VOte></Vote><Vote><MemberId>7635</MemberId><Name>Orcutt</Name><VOte>Yea</VOte></Vote><Vote><MemberId>9207</MemberId><Name>Ormsby</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14205</MemberId><Name>Orwall</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14186</MemberId><Name>Parker</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5163</MemberId><Name>Pearson</Name><VOte>Yea</VOte></Vote><Vote><MemberId>12002</MemberId><Name>Pedersen</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8286</MemberId><Name>Pettigrew</Name><VOte>Yea</VOte></Vote><Vote><MemberId>8297</MemberId><Name>Priest</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14201</MemberId><Name>Probst</Name><VOte>Yea</VOte></Vote><Vote><MemberId>649</MemberId><Name>Quall</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5164</MemberId><Name>Roach</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10058</MemberId><Name>Roberts</Name><VOte>Yea</VOte></Vote><Vote><MemberId>9710</MemberId><Name>Rodne</Name><VOte>Yea</VOte></Vote><Vote><MemberId>11998</MemberId><Name>Rolfes</Name><VOte>Yea</VOte></Vote><Vote><MemberId>12082</MemberId><Name>Ross</Name><VOte>Yea</VOte></Vote><Vote><MemberId>3483</MemberId><Name>Santos</Name><VOte>Yea</VOte></Vote><Vote><MemberId>13209</MemberId><Name>Schmick</Name><VOte>Yea</VOte></Vote><Vote><MemberId>12068</MemberId><Name>Seaquist</Name><VOte>Yea</VOte></Vote><Vote><MemberId>9997</MemberId><Name>Sells</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14202</MemberId><Name>Shea</Name><VOte>Yea</VOte></Vote><Vote><MemberId>11952</MemberId><Name>Short</Name><VOte>Yea</VOte></Vote><Vote><MemberId>5157</MemberId><Name>Simpson</Name><VOte>Yea</VOte></Vote><Vote><MemberId>13577</MemberId><Name>Smith</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10039</MemberId><Name>Springer</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1218</MemberId><Name>Sullivan</Name><VOte>Yea</VOte></Vote><Vote><MemberId>10249</MemberId><Name>Takko</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1712</MemberId><Name>Upthegrove</Name><VOte>Yea</VOte></Vote><Vote><MemberId>12003</MemberId><Name>Van
+        De Wege</Name><VOte>Excused</VOte></Vote><Vote><MemberId>8420</MemberId><Name>Wallace</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1232</MemberId><Name>Walsh</Name><VOte>Yea</VOte></Vote><Vote><MemberId>12084</MemberId><Name>Warnick</Name><VOte>Yea</VOte></Vote><Vote><MemberId>14206</MemberId><Name>White</Name><VOte>Yea</VOte></Vote><Vote><MemberId>1611</MemberId><Name>Williams</Name><VOte>Yea</VOte></Vote><Vote><MemberId>2166</MemberId><Name>Wood</Name><VOte>Yea</VOte></Vote></Votes></RollCall></GetRollCallsResult></GetRollCallsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '8828'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:37:27 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="de3d5d09f93ecd83028176c194ce3ad8", dtSInfo;desc="0", dtRpid;desc="-271510255"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

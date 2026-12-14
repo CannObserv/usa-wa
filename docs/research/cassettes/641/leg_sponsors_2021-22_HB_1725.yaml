@@ -1,0 +1,79 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2021-22</biennium><billId>HB
+      1725</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>29106</Id><Name>Lekanoff</Name><LongName>Representative
+        Lekanoff</LongName><Agency>House</Agency><Acronym>LEKA</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7800</Phone><Email>LEKANOFF_DE@leg.wa.gov</Email><FirstName>Debra</FirstName><LastName>Lekanoff</LastName></Sponsor><Sponsor><Id>11999</Id><Name>Goodman</Name><LongName>Representative
+        Goodman</LongName><Agency>House</Agency><Acronym>GOOD</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(425)
+        278-4047</Phone><Email>roger.goodman@leg.wa.gov</Email><FirstName>Roger</FirstName><LastName>Goodman</LastName></Sponsor><Sponsor><Id>31531</Id><Name>Berry</Name><LongName>Representative
+        Berry</LongName><Agency>House</Agency><Acronym>BERR</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(206)
+        709-5260</Phone><Email>Liz.Berry@leg.wa.gov</Email><FirstName>Liz</FirstName><LastName>Berry</LastName></Sponsor><Sponsor><Id>31530</Id><Name>Taylor</Name><LongName>Representative
+        Taylor</LongName><Agency>House</Agency><Acronym>TAYL</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        868-6290</Phone><Email>Jamila.Taylor@leg.wa.gov</Email><FirstName>Jamila</FirstName><LastName>Taylor</LastName></Sponsor><Sponsor><Id>27975</Id><Name>Valdez</Name><LongName>Representative
+        Valdez</LongName><Agency>House</Agency><Acronym>VALD</Acronym><Type>Secondary</Type><Order>4</Order><Phone>(206)
+        905-8739</Phone><Email>javier.valdez@leg.wa.gov</Email><FirstName>Javier</FirstName><LastName>Valdez</LastName></Sponsor><Sponsor><Id>17117</Id><Name>Bateman</Name><LongName>Representative
+        Bateman</LongName><Agency>House</Agency><Acronym>BATE</Acronym><Type>Secondary</Type><Order>5</Order><Phone>(360)
+        545-9513</Phone><Email>jessica.bateman@leg.wa.gov</Email><FirstName>Jessica</FirstName><LastName>Bateman</LastName></Sponsor><Sponsor><Id>26178</Id><Name>Macri</Name><LongName>Representative
+        Macri</LongName><Agency>House</Agency><Acronym>MACR</Acronym><Type>Secondary</Type><Order>6</Order><Phone>(206)
+        333-4228</Phone><Email>nicole.macri@leg.wa.gov</Email><FirstName>Nicole</FirstName><LastName>Macri</LastName></Sponsor><Sponsor><Id>20755</Id><Name>Peterson</Name><LongName>Representative
+        Peterson</LongName><Agency>House</Agency><Acronym>PETE</Acronym><Type>Secondary</Type><Order>7</Order><Phone>(564)
+        888-2336</Phone><Email>strom.peterson@leg.wa.gov</Email><FirstName>Strom</FirstName><LastName>Peterson</LastName></Sponsor><Sponsor><Id>30127</Id><Name>Ramel</Name><LongName>Representative
+        Ramel</LongName><Agency>House</Agency><Acronym>RAME</Acronym><Type>Secondary</Type><Order>8</Order><Phone>(360)
+        786-7970</Phone><Email>alex.ramel@leg.wa.gov</Email><FirstName>Alex</FirstName><LastName>Ramel</LastName></Sponsor><Sponsor><Id>31527</Id><Name>Simmons</Name><LongName>Representative
+        Simmons</LongName><Agency>House</Agency><Acronym>SIMM</Acronym><Type>Secondary</Type><Order>9</Order><Phone>(564)
+        888-2476</Phone><Email>Tarra.Simmons@leg.wa.gov</Email><FirstName>Tarra</FirstName><LastName>Simmons</LastName></Sponsor><Sponsor><Id>14205</Id><Name>Orwall</Name><LongName>Representative
+        Orwall</LongName><Agency>House</Agency><Acronym>ORWA</Acronym><Type>Secondary</Type><Order>10</Order><Phone>(253)
+        656-5265</Phone><Email>tina.orwall@leg.wa.gov</Email><FirstName>Tina</FirstName><LastName>Orwall</LastName></Sponsor><Sponsor><Id>1659</Id><Name>Chopp</Name><LongName>Representative
+        Chopp</LongName><Agency>House</Agency><Acronym>CHOP</Acronym><Type>Secondary</Type><Order>11</Order><Phone>(206)
+        905-6681</Phone><Email>frank.chopp@leg.wa.gov</Email><FirstName>Frank</FirstName><LastName>Chopp</LastName></Sponsor><Sponsor><Id>17279</Id><Name>Stonier</Name><LongName>Representative
+        Stonier</LongName><Agency>House</Agency><Acronym>STON</Acronym><Type>Secondary</Type><Order>12</Order><Phone>(360)
+        786-7872</Phone><Email>monica.stonier@leg.wa.gov</Email><FirstName>Monica
+        Jurado</FirstName><LastName>Stonier</LastName></Sponsor><Sponsor><Id>31532</Id><Name>Harris-Talley</Name><LongName>Representative
+        Harris-Talley</LongName><Agency>House</Agency><Acronym>HATA</Acronym><Type>Secondary</Type><Order>13</Order><Phone>(206)
+        971-1222</Phone><Email>Kirsten.Harris-Talley@leg.wa.gov</Email><FirstName>Kirsten</FirstName><LastName>Harris-Talley</LastName></Sponsor><Sponsor><Id>23902</Id><Name>Frame</Name><LongName>Representative
+        Frame</LongName><Agency>House</Agency><Acronym>FRAM</Acronym><Type>Secondary</Type><Order>14</Order><Phone>(206)
+        962-5098</Phone><Email>noel.frame@leg.wa.gov</Email><FirstName>Noel</FirstName><LastName>Frame</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '4907'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:35:14 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="36cb65103bebfd9a72bce696407c7505", dtSInfo;desc="0", dtRpid;desc="-1318123998"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

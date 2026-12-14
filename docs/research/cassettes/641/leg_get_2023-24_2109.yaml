@@ -1,0 +1,77 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2023-24</biennium><billNumber>2109</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2023-24</Biennium><BillId>HB
+        2109</BillId><BillNumber>2109</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Permanent
+        cosmetics</ShortDescription><Request>H-2324.1</Request><IntroducedDate>2024-01-08T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        2109</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2024-02-20T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>(Ryu)</Sponsor><PrimeSponsorID>15736</PrimeSponsorID><LongDescription>Regulating
+        permanent cosmetics.</LongDescription><LegalTitle>AN ACT Relating to the regulation
+        of permanent cosmetics;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2023-24</Biennium><BillId>SHB
+        2109</BillId><BillNumber>2109</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Permanent
+        cosmetics</ShortDescription><Request>H-2842.1</Request><IntroducedDate>2024-01-24T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        2109</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2024-02-20T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>CPB(Ryu)</Sponsor><PrimeSponsorID>15736</PrimeSponsorID><LongDescription>Regulating
+        permanent cosmetics.</LongDescription><LegalTitle>AN ACT Relating to the regulation
+        of permanent cosmetics;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2023-24</Biennium><BillId>2SHB
+        2109</BillId><BillNumber>2109</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Permanent
+        cosmetics</ShortDescription><Request>H-3165.1</Request><IntroducedDate>2024-02-05T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        2109</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2024-02-20T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>APP(Ryu)</Sponsor><PrimeSponsorID>15736</PrimeSponsorID><LongDescription>Regulating
+        permanent cosmetics.</LongDescription><LegalTitle>AN ACT Relating to the regulation
+        of permanent cosmetics;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2023-24</Biennium><BillId>HI
+        2109</BillId><BillNumber>2109</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>I</ShortLegislationType><LongLegislationType>Initiative</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Capital
+        gains tax repeal</ShortDescription><Request>I-4808.1</Request><IntroducedDate>2024-01-24T00:00:00</IntroducedDate><CurrentStatus><BillId>HI
+        2109</BillId><HistoryLine>First reading, referred to Finance.</HistoryLine><ActionDate>2024-01-24T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Finance</Status></CurrentStatus><Sponsor>(People of the State of Washington)</Sponsor><PrimeSponsorID>5592</PrimeSponsorID><LongDescription>Concerning
+        taxes on long-term capital assets.</LongDescription><LegalTitle /><Companions
+        /></Legislation><Legislation><Biennium>2023-24</Biennium><BillId>SI 2109</BillId><BillNumber>2109</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>I</ShortLegislationType><LongLegislationType>Initiative</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Capital
+        gains tax repeal</ShortDescription><Request>I-4808.1</Request><IntroducedDate>2024-01-24T00:00:00</IntroducedDate><CurrentStatus><BillId>SI
+        2109</BillId><HistoryLine>First reading, referred to Ways &amp; Means.</HistoryLine><ActionDate>2024-01-24T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>S
+        Ways &amp; Means</Status></CurrentStatus><Sponsor>(People of the State of
+        Washington)</Sponsor><PrimeSponsorID>5592</PrimeSponsorID><LongDescription>Concerning
+        taxes on long-term capital assets.</LongDescription><LegalTitle /><Companions
+        /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '7303'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:46 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="5060c56a2e9f6d45434e2d15a86beae5", dtSInfo;desc="0", dtRpid;desc="428473232"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

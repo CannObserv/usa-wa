@@ -1,0 +1,72 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>1834</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2025-26</Biennium><BillId>HB
+        1834</BillId><BillNumber>1834</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Online
+        services/minors</ShortDescription><Request>Z-0344.2</Request><IntroducedDate>2025-02-04T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1834</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2026-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>(Callan)</Sponsor><PrimeSponsorID>29092</PrimeSponsorID><LongDescription>Protecting
+        Washington children online.</LongDescription><LegalTitle>AN ACT Relating to
+        protecting Washington children online;</LegalTitle><Companions><Companion><Biennium>2025-26</Biennium><BillId>SB
+        5708</BillId><Status>Ssubst for</Status></Companion></Companions></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>SHB
+        1834</BillId><BillNumber>1834</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Online
+        services/minors</ShortDescription><Request>H-1641.1</Request><IntroducedDate>2025-02-21T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1834</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2026-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>CPB(Callan)</Sponsor><PrimeSponsorID>29092</PrimeSponsorID><LongDescription>Protecting
+        Washington children online.</LongDescription><LegalTitle>AN ACT Relating to
+        protecting Washington children online;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>2SHB
+        1834</BillId><BillNumber>1834</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Online
+        services/minors</ShortDescription><Request>H-1818.1</Request><IntroducedDate>2025-02-28T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        1834</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2026-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>APP(Callan)</Sponsor><PrimeSponsorID>29092</PrimeSponsorID><LongDescription>Protecting
+        Washington children online.</LongDescription><LegalTitle>AN ACT Relating to
+        protecting Washington children online;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>3SHB
+        1834</BillId><BillNumber>1834</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Online
+        services/minors</ShortDescription><Request>H-3132.1</Request><IntroducedDate>2026-02-02T00:00:00</IntroducedDate><CurrentStatus><BillId>3SHB
+        1834</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2026-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>APP(Callan)</Sponsor><PrimeSponsorID>29092</PrimeSponsorID><LongDescription>Protecting
+        Washington children online.</LongDescription><LegalTitle>AN ACT Relating to
+        protecting Washington children online;</LegalTitle><Companions /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '6073'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:37 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="7ff063eeae05b5a80ee0071c99beed1c", dtSInfo;desc="0", dtRpid;desc="-887156342"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

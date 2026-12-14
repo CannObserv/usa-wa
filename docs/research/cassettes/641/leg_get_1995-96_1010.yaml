@@ -1,0 +1,59 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>1995-96</biennium><billNumber>1010</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>1995-96</Biennium><BillId>HB
+        1010</BillId><BillNumber>1010</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Regulatory
+        reform           </ShortDescription><IntroducedDate>1995-01-09T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1010</BillId><HistoryLine>1st substitute bill substituted.</HistoryLine><ActionDate>1995-01-30T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Reams)</Sponsor><PrimeSponsorID>650</PrimeSponsorID><LongDescription>Implementing
+        regulatory reform.</LongDescription><LegalTitle /><Companions><Companion><Biennium>1995-96</Biennium><BillId>SB
+        5132</BillId><Status>SGovt Oper</Status></Companion></Companions></Legislation><Legislation><Biennium>1995-96</Biennium><BillId>ESHB
+        1010</BillId><BillNumber>1010</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>1</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Regulatory
+        reform           </ShortDescription><IntroducedDate>1995-01-17T00:00:00</IntroducedDate><CurrentStatus><BillId>ESHB
+        1010</BillId><HistoryLine>Passed these sections notwithstanding the Governor's
+        veto.</HistoryLine><ActionDate>1995-05-18T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>Veto
+        override  </Status></CurrentStatus><Sponsor>(Reams)</Sponsor><PrimeSponsorID>650</PrimeSponsorID><LongDescription>Implementing
+        regulatory reform.</LongDescription><LegalTitle /><Companions /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3138'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:49 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="8fea1ba407a52c5d67b0ed95ff7da973", dtSInfo;desc="0", dtRpid;desc="-1739184664"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

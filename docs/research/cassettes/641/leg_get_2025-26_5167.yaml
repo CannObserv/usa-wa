@@ -1,0 +1,73 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>5167</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2025-26</Biennium><BillId>SB
+        5167</BillId><BillNumber>5167</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>false</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Operating
+        budget</ShortDescription><Request>Z-0237.1</Request><IntroducedDate>2025-01-13T00:00:00</IntroducedDate><CurrentStatus><BillId>SB
+        5167</BillId><HistoryLine>1st substitute bill substituted.</HistoryLine><ActionDate>2025-03-29T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>S
+        subst for</Status></CurrentStatus><Sponsor>(Robinson)</Sponsor><PrimeSponsorID>18265</PrimeSponsorID><LongDescription>Making
+        2025-2027 fiscal biennium operating appropriations.</LongDescription><LegalTitle>AN
+        ACT Relating to fiscal matters;</LegalTitle><Companions><Companion><Biennium>2025-26</Biennium><BillId>HB
+        1198</BillId><Status>HRules X</Status></Companion></Companions></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>ESSB
+        5167</BillId><BillNumber>5167</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>1</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Operating
+        budget</ShortDescription><Request>S-2541.2</Request><IntroducedDate>2025-03-27T00:00:00</IntroducedDate><CurrentStatus><BillId>ESSB
+        5167</BillId><HistoryLine>Effective date 5/20/2025*.</HistoryLine><ActionDate>2025-05-20T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>true</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        424 L 25</Status></CurrentStatus><Sponsor>WM(Robinson)</Sponsor><PrimeSponsorID>18265</PrimeSponsorID><LongDescription>Making
+        2025-2027 fiscal biennium operating appropriations and 2023-2025 fiscal biennium
+        second supplemental operating appropriations.</LongDescription><LegalTitle>AN
+        ACT Relating to fiscal matters;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>SB
+        5167</BillId><BillNumber>5167</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>false</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Operating
+        budget</ShortDescription><IntroducedDate>2025-01-13T00:00:00</IntroducedDate><CurrentStatus><BillId>SB
+        5167</BillId><ActionDate>0001-01-01T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>S
+        2nd Reading</Status></CurrentStatus><Sponsor>(Robinson)</Sponsor><PrimeSponsorID>18265</PrimeSponsorID><LongDescription>Making
+        2025-2027 fiscal biennium operating appropriations.</LongDescription><LegalTitle>AN
+        ACT Relating to fiscal matters;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>SB
+        5167</BillId><BillNumber>5167</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>false</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>true</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Operating
+        budget</ShortDescription><IntroducedDate>2025-01-13T00:00:00</IntroducedDate><CurrentStatus><BillId>SB
+        5167</BillId><ActionDate>0001-01-01T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>S
+        subst for</Status></CurrentStatus><Sponsor>(Robinson)</Sponsor><PrimeSponsorID>18265</PrimeSponsorID><LongDescription>Making
+        2025-2027 fiscal biennium operating appropriations.</LongDescription><LegalTitle>AN
+        ACT Relating to fiscal matters;</LegalTitle><Companions /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '5989'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:40 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="285e88f9c23f25334e090fee47cecbb5", dtSInfo;desc="0", dtRpid;desc="-1379312489"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

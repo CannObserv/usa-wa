@@ -1,0 +1,69 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2007-08</biennium><billNumber>1001</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2007-08</Biennium><BillId>HB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Auto
+        theft</ShortDescription><Request>H-0146.5</Request><IntroducedDate>2007-01-08T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1001</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2007-03-13T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Lovick)</Sponsor><PrimeSponsorID>3476</PrimeSponsorID><LongDescription>Combating
+        auto theft.</LongDescription><LegalTitle>AN ACT Relating to auto theft;</LegalTitle><Companions><Companion><Biennium>2007-08</Biennium><BillId>SB
+        5038</BillId><Status>SJudiciary</Status></Companion></Companions></Legislation><Legislation><Biennium>2007-08</Biennium><BillId>SHB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Auto
+        theft</ShortDescription><Request>H-0981.6</Request><IntroducedDate>2007-02-01T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1001</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2007-03-13T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Lovick)</Sponsor><PrimeSponsorID>3476</PrimeSponsorID><LongDescription>Combating
+        auto theft.</LongDescription><LegalTitle>AN ACT Relating to auto theft;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2007-08</Biennium><BillId>2SHB 1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Auto
+        theft</ShortDescription><Request>H-2433.1</Request><IntroducedDate>2007-02-22T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        1001</BillId><HistoryLine>3rd substitute bill substituted.</HistoryLine><ActionDate>2007-03-13T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Lovick)</Sponsor><PrimeSponsorID>3476</PrimeSponsorID><LongDescription>Combating
+        auto theft.</LongDescription><LegalTitle>AN ACT Relating to auto theft;</LegalTitle><Companions
+        /></Legislation><Legislation><Biennium>2007-08</Biennium><BillId>E3SHB 1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>1</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>true</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Auto
+        theft</ShortDescription><Request>H-2780.1</Request><IntroducedDate>2007-03-03T00:00:00</IntroducedDate><CurrentStatus><BillId>E3SHB
+        1001</BillId><HistoryLine>Effective date 7/22/2007.</HistoryLine><ActionDate>2007-04-27T00:00:00</ActionDate><AmendedByOppositeBody>true</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>C
+        199 L 07     </Status></CurrentStatus><Sponsor>WAYS(Lovick)</Sponsor><PrimeSponsorID>3476</PrimeSponsorID><LongDescription>Combating
+        auto theft.</LongDescription><LegalTitle>AN ACT Relating to auto theft;</LegalTitle><Companions
+        /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '5893'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:28:02 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="98259c32c7dfccfa01864fe972638de4", dtSInfo;desc="0", dtRpid;desc="1202447115"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

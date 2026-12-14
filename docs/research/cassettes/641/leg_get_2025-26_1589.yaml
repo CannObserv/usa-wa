@@ -1,0 +1,83 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billNumber>1589</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '279'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislationResult><Legislation><Biennium>2025-26</Biennium><BillId>HB
+        1589</BillId><BillNumber>1589</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Health
+        carriers &amp; providers</ShortDescription><Request>H-0680.2</Request><IntroducedDate>2025-01-24T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1589</BillId><HistoryLine>2nd substitute bill substituted.</HistoryLine><ActionDate>2025-03-08T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>(Bronoske)</Sponsor><PrimeSponsorID>31529</PrimeSponsorID><LongDescription>Concerning
+        the relationships between health carriers and contracting providers.</LongDescription><LegalTitle>AN
+        ACT Relating to the relationships between health carriers and contracting
+        providers;</LegalTitle><Companions><Companion><Biennium>2025-26</Biennium><BillId>SB
+        5588</BillId><Status>SHealth &amp; Long-</Status></Companion></Companions></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>SHB
+        1589</BillId><BillNumber>1589</BillNumber><SubstituteVersion>1</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Health
+        carriers &amp; providers</ShortDescription><Request>H-1508.2</Request><IntroducedDate>2025-02-21T00:00:00</IntroducedDate><CurrentStatus><BillId>SHB
+        1589</BillId><HistoryLine>2nd substitute bill substituted.</HistoryLine><ActionDate>2025-03-08T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>HCW(Bronoske)</Sponsor><PrimeSponsorID>31529</PrimeSponsorID><LongDescription>Concerning
+        the relationships between health carriers and contracting providers.</LongDescription><LegalTitle>AN
+        ACT Relating to the relationships between health carriers and contracting
+        providers;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>E2SHB
+        1589</BillId><BillNumber>1589</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>1</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Health
+        carriers &amp; providers</ShortDescription><Request>H-1788.1</Request><IntroducedDate>2025-02-27T00:00:00</IntroducedDate><CurrentStatus><BillId>E2SHB
+        1589</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2026-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>APP(Bronoske)</Sponsor><PrimeSponsorID>31529</PrimeSponsorID><LongDescription>Concerning
+        the relationships between health carriers and contracting providers.</LongDescription><LegalTitle>AN
+        ACT Relating to the relationships between health carriers and contracting
+        providers;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>2SHB
+        1589</BillId><BillNumber>1589</BillNumber><SubstituteVersion>2</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>false</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Health
+        carriers &amp; providers</ShortDescription><IntroducedDate>2025-02-27T00:00:00</IntroducedDate><CurrentStatus><BillId>2SHB
+        1589</BillId><ActionDate>0001-01-01T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        subst for</Status></CurrentStatus><Sponsor>APP(Bronoske)</Sponsor><PrimeSponsorID>31529</PrimeSponsorID><LongDescription>Concerning
+        the relationships between health carriers and contracting providers.</LongDescription><LegalTitle>AN
+        ACT Relating to the relationships between health carriers and contracting
+        providers;</LegalTitle><Companions /></Legislation><Legislation><Biennium>2025-26</Biennium><BillId>3SHB
+        1589</BillId><BillNumber>1589</BillNumber><SubstituteVersion>3</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>true</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Health
+        carriers &amp; providers</ShortDescription><Request>H-3359.2</Request><IntroducedDate>2026-02-04T00:00:00</IntroducedDate><CurrentStatus><BillId>3SHB
+        1589</BillId><HistoryLine>House Rules "X" file.</HistoryLine><ActionDate>2026-02-19T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>true</AmendmentsExist><Status>H
+        Rules X</Status></CurrentStatus><Sponsor>HCW(Bronoske)</Sponsor><PrimeSponsorID>31529</PrimeSponsorID><LongDescription>Concerning
+        the relationships between health carriers and contracting providers.</LongDescription><LegalTitle>AN
+        ACT Relating to the relationships between health carriers and contracting
+        providers;</LegalTitle><Companions /></Legislation></GetLegislationResult></GetLegislationResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '7851'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:33:33 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="cbec4c0bd9b301a483673a03164392d5", dtSInfo;desc="0", dtRpid;desc="154854622"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

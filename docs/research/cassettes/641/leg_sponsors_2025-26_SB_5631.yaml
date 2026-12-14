@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>SB
+      5631</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>29096</Id><Name>Goehner</Name><LongName>Senator
+        Goehner</LongName><Agency>Senate</Agency><Acronym>GOEH</Acronym><Type>Primary</Type><Order>0</Order><Phone>(360)
+        786-7622</Phone><Email>keith.goehner@leg.wa.gov</Email><FirstName>Keith</FirstName><LastName>Goehner</LastName></Sponsor><Sponsor><Id>28317</Id><Name>Wagoner</Name><LongName>Senator
+        Wagoner</LongName><Agency>Senate</Agency><Acronym>WAGO</Acronym><Type>Secondary</Type><Order>1</Order><Phone>(360)
+        786-7676</Phone><Email>keith.wagoner@leg.wa.gov</Email><FirstName>Keith</FirstName><LastName>Wagoner</LastName></Sponsor><Sponsor><Id>31535</Id><Name>Dozier</Name><LongName>Senator
+        Dozier</LongName><Agency>Senate</Agency><Acronym>DOZI</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7630</Phone><Email>Perry.Dozier@leg.wa.gov</Email><FirstName>Perry</FirstName><LastName>Dozier</LastName></Sponsor><Sponsor><Id>10030</Id><Name>Hasegawa</Name><LongName>Senator
+        Hasegawa</LongName><Agency>Senate</Agency><Acronym>HASE</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7616</Phone><Email>bob.hasegawa@leg.wa.gov</Email><FirstName>Bob</FirstName><LastName>Hasegawa</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1552'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:13 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="5213021429d5d8e0b1d48a11d0baf003", dtSInfo;desc="0", dtRpid;desc="1706644653"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

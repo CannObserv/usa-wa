@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2003-04</biennium><billId>SB
+      6208</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '268'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>361</Id><Name>Roach</Name><LongName>Senator
+        Roach</LongName><Agency>Senate</Agency><Acronym>ROAC</Acronym><Type>Primary</Type><Order>1</Order><Phone>(360)
+        786-7660</Phone><Email>roach_pa@leg.wa.gov</Email><FirstName>Pam</FirstName><LastName>Roach</LastName></Sponsor><Sponsor><Id>2168</Id><Name>Kastama</Name><LongName>Senator
+        Kastama</LongName><Agency>Senate</Agency><Acronym>KAST</Acronym><Type>Secondary</Type><Order>2</Order><Phone>(360)
+        786-7648</Phone><Email>kastama_ja@leg.wa.gov</Email><FirstName>Jim</FirstName><LastName>Kastama</LastName></Sponsor><Sponsor><Id>268</Id><Name>McCaslin</Name><LongName>Senator
+        McCaslin</LongName><Agency>Senate</Agency><Acronym>MCCA</Acronym><Type>Secondary</Type><Order>3</Order><Phone>(360)
+        786-7606</Phone><Email>mccaslin_bo@leg.wa.gov</Email><FirstName>Bob</FirstName><LastName>McCaslin</LastName></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1235'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Sun, 13 Dec 2026 22:34:59 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="75c506830d7b26731e8895d3990914cb", dtSInfo;desc="0", dtRpid;desc="-1364095703"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
