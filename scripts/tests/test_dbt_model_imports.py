@@ -19,8 +19,9 @@ The fix runs ``import-linter`` itself over the models rather than restating its 
   import-linter's, applied exactly as ``lint-imports`` applies them to ``src/``.
 
 **Run at commit too (#551)**, by the ``dbt-model-imports`` pre-commit hook: the
-``import-linter`` hook beside ruff cannot see the models, and the repo has no PR CI, so
-until #551 a model edit committed without pre-ship waited for the next suite run.
+``import-linter`` hook beside ruff cannot see the models, and the repo had no PR CI
+(#726 added it), so until #551 a model edit committed without pre-ship waited for the
+next suite run.
 
 The cost is a dependency on ``importlinter.application`` internals (``use_cases``,
 ``app_config.settings``, ``ports.building``). A version that moves them fails here

@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import subprocess
 import uuid
 from datetime import UTC, datetime
@@ -387,10 +388,16 @@ class TestMain:
         assert runner.calls == []
 
     def test_into_as_a_non_root_operator_may_omit_run_as(self, wired, monkeypatch, tmp_path):
-        """An operator whose own role can load needs no privilege drop."""
+        """An operator whose own role can load needs no privilege drop.
+
+        The patched ``os`` is the module every caller shares, so ``private_dir``'s
+        ownership check reads the same uid: patch in the real one, never a literal
+        that only the host's exedev (1000) matches (#726: the runner is 1001)."""
+        uid = os.geteuid()
+        assert uid != 0, "run as a non-root user: the test stands in for one"
         bucket, _ = wired
         ship(bucket, "db/usa-wa/20261001T101703Z.dump")
-        monkeypatch.setattr(restore.os, "geteuid", lambda: 1000)
+        monkeypatch.setattr(restore.os, "geteuid", lambda: uid)
         argv = [
             "--latest",
             "--prefix",
