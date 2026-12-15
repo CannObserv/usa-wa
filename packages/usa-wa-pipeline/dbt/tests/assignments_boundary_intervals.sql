@@ -21,6 +21,8 @@
 --                     caucus revision printing its committee without it) and the first that
 --                     names it, and a role a later revision drops closes between the last
 --                     revision naming it and the eve of the one dropping it. (3) bounds both.
+--                     Where a curated caucus decision dates it (#727, `CAUCUS_DECISIONS`:
+--                     HDC 2027-28), it opens exactly on the vote: valid_from_latest = valid_from.
 --                     The window's width IS the precision; there is no column for it.
 --   interval       6. otherwise the interval is the D6 table's: a start no later
 --                     than its biennium's last day, an end no earlier than its

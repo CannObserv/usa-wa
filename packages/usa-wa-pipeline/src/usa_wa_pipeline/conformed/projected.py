@@ -15,8 +15,10 @@ from general election day — no caucus names the chamber's officers before the 
 elected, and a printing earlier still opens on its own day — to the first revision printing
 the role (``valid_from_latest``, the field a consumer that stores one date takes). A role a
 later revision adds opens no earlier than the day after the last revision printing its
-committee without it. A decision dates only a role whose window holds it: a role added after
-it, or printed before it, keeps its window.
+committee without it. A decision dates the slate the caucus first printed, so it dates only
+a role that slate names, whose window holds the day: a role first read in a later revision
+(added, on a committee first printed or first read later) or printed before the decision
+keeps its window.
 The stage closes at adoption whatever happens to it: a role still standing ends on the eve of
 day one (``dated``; RCW 44.04.021 opens the term), never open and never ``is_active`` — a
 projection serves no one. **A later revision supersedes an earlier one, committee by
@@ -71,7 +73,7 @@ from clearinghouse_domain_legislative.boundary_basis import BASIS_DATED
 from clearinghouse_domain_legislative.membership_types import MEMBERSHIP_PRINCIPAL
 from clearinghouse_domain_legislative.span_kinds import PROJECTED_OFFICER_KIND
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
-from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES
+from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES, HDC
 from usa_wa_adapter_legislature.role_keys import (
     committee_officer_role_source_id,
     committee_officer_span_discriminator,
@@ -131,7 +133,8 @@ PROJECTED_NAME_ALIASES: dict[tuple[str, str, str], str] = {
 @dataclass(frozen=True)
 class CaucusDecision:
     """A caucus's Committee-on-Committees vote, dated by a source that states it: the day,
-    and the ``(source, resource_id)`` of the raw-store resource that states it."""
+    and the ``(source, resource_id)`` of the raw-store resource that states it. It dates the
+    slate the caucus first printed, and nothing a later revision adds."""
 
     decided: date
     source: str
@@ -152,9 +155,9 @@ class CaucusDecision:
 #:   rows) is dated "December 7, 2026", a Monday, and says "Last Friday, the House elected
 #:   chairs and vice-chairs for the 2027 legislative session". Neither slate prints a date.
 CAUCUS_DECISIONS: dict[tuple[str, str], CaucusDecision] = {
-    ("hdc", "2027-28"): CaucusDecision(
+    (HDC.code, "2027-28"): CaucusDecision(
         date(2026, 12, 4),
-        "usa_wa_caucus_hdc",
+        HDC.slug,
         "coc:2027-28:2026-12-08:e8f820e7f6df:blog/2026/12/07/"
         "rep-cortes-elected-to-chair-new-business-economic-development-committee",
     ),
@@ -393,12 +396,33 @@ def _floor(stretch: _Stretch) -> date:
     return floor
 
 
-def _decision(stretch: _Stretch, decisions: Decisions) -> CaucusDecision | None:
-    """The curated decision dating this role, where its window holds the day: none for a
-    role added after it, or printed before it."""
+#: A caucus's slate in one biennium: (caucus, biennium).
+_Slate = tuple[str, str]
+
+
+def _first_printings(rows: list[dict[str, Any]], unread: set[_Day]) -> dict[_Slate, date]:
+    """Each caucus's first printing day per biennium, read or not."""
+    days = [(str(r["caucus"]), str(r["biennium"]), _day(r["seen_on"])) for r in rows]
+    days += [(committee[0], committee[1], day) for committee, day in unread]
+    first: dict[_Slate, date] = {}
+    for caucus, biennium, day in days:
+        if (caucus, biennium) not in first or day < first[(caucus, biennium)]:
+            first[(caucus, biennium)] = day
+    return first
+
+
+def _decision(
+    stretch: _Stretch, decisions: Decisions, first_printed: dict[_Slate, date]
+) -> CaucusDecision | None:
+    """The curated decision dating this role: only where the caucus's first printing names
+    it (CR 1: a role first read later may have been voted later) and its window holds the
+    day (a role printed before it keeps its window)."""
     first = stretch.rows[0]
-    decision = decisions.get((str(first["caucus"]), str(first["biennium"])))
-    if decision is None or not _floor(stretch) <= decision.decided <= _day(first["seen_on"]):
+    slate = (str(first["caucus"]), str(first["biennium"]))
+    decision, first_seen = decisions.get(slate), _day(first["seen_on"])
+    if decision is None or first_seen != first_printed.get(slate):
+        return None
+    if not _floor(stretch) <= decision.decided <= first_seen:
         return None
     return decision
 
@@ -495,6 +519,7 @@ def _built(
     committee_index = printed_names.committee_index(committees)
     built: list[tuple[TenureSpan, _Stretch, CaucusDecision | None]] = []
     kept, unread = _projectable(rows, report)
+    first_printed = _first_printings(kept, unread)
     for stretch in _stretches(kept, report, unread).values():
         latest = stretch.rows[-1]
         committee, member, refusal, form = _join(latest, committee_index, members, table)
@@ -513,7 +538,7 @@ def _built(
                     "resource_id": _text(latest.get("resource_id")),
                 },
             )
-        decision = _decision(stretch, decisions)
+        decision = _decision(stretch, decisions, first_printed)
         span = _span(stretch, committee, member, decision)
         report.built[str(latest["caucus"])] += 1
         if decision is not None:

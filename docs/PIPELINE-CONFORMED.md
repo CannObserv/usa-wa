@@ -230,7 +230,7 @@ Speaker's Rules chair is projected.
 
 | Edge | Value |
 |---|---|
-| start | `dated`: the caucus's vote, to the day, where a curated entry dates it (#727, `CAUCUS_DECISIONS`, cited; HDC 2027-28: 2026-12-04) and the role's window holds that day; else a window: general election day (or the day after the last revision printing the committee without the officer) to the first revision naming it; a printing before the election opens on its own day |
+| start | `dated`: the caucus's vote, to the day, where a curated entry dates it (#727, `CAUCUS_DECISIONS`, cited; HDC 2027-28: 2026-12-04), the caucus's first printing names the role and its window holds that day; else a window: general election day (or the day after the last revision printing the committee without the officer) to the first revision naming it; a printing before the election opens on its own day |
 | end, still standing | the eve of day one (`dated`): the stage closes at adoption |
 | end, dropped | a later day's revisions of the same caucus print the committee without it: a window from the last day naming it to the eve of that day (`dated`) |
 

@@ -130,6 +130,7 @@ def build(rows, report=None, decisions=None):
 
 
 def decided(rows, report=None, decision: CaucusDecision = DECIDED):
+    """Spans built with one curated decision, HDC 2027-28's unless a test states another."""
     return build(rows, report, decisions={("hdc", B): decision})
 
 
@@ -299,7 +300,7 @@ class TestTheDecision:
     def test_hdc_2027_28_decided_on_2026_12_04_by_the_cortes_release(self):
         """The release is dated December 7, 2026 (a Monday): "Last Friday, the House elected
         chairs and vice-chairs for the 2027 legislative session" — 2026-12-04."""
-        assert CAUCUS_DECISIONS == {("hdc", B): DECIDED}
+        assert CAUCUS_DECISIONS[("hdc", B)] == DECIDED
         assert DECIDED.decided.weekday() == 4  # a Friday
 
     def test_a_dated_decision_starts_the_span_on_its_day(self):
@@ -357,6 +358,34 @@ class TestTheDecision:
             date(2026, 12, 20),
         )
         assert one(spans, "31534").valid_from == date(2026, 12, 4)
+
+    def test_a_committee_first_printed_in_a_later_revision_keeps_its_window(self):
+        """CR 1: the decision dates the slate the caucus first printed; a committee a later
+        revision prints first (new, or renamed) may have been voted after it."""
+        rows = [
+            row("Finance", "April Berg"),
+            row("Education", "David Berg", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+        ]
+        spans = decided(rows)
+        later = one(spans, "36559")
+        assert (later.valid_from, later.valid_from_latest) == (ELECTION, date(2026, 12, 20))
+        assert one(spans, "31534").valid_from == date(2026, 12, 4)
+
+    def test_a_role_its_first_printing_left_unread_keeps_its_window(self):
+        """CR 1: an unread first printing is no evidence the decision named the role."""
+        rows = [
+            row("Education", "David Berg"),
+            row(
+                "Finance",
+                "April Berg",
+                "Chiar",
+                officer_kind=None,
+                refusal="title_unrecognized",
+            ),
+            row("Finance", "April Berg", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+        ]
+        span = one(decided(rows), "31534")
+        assert (span.valid_from, span.valid_from_latest) == (ELECTION, date(2026, 12, 20))
 
     def test_the_decision_moves_no_end(self):
         """The dropped role's end window and the eve of day one stand."""

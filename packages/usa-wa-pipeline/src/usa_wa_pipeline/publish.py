@@ -338,11 +338,13 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "The latest the true start can be: [valid_from, valid_from_latest] holds it. Equal "
         "to valid_from when dated to the day; the attested term's last day, clamped by "
         "valid_to, when observed or derived; no later than the first sighting where one is "
-        "recorded (#650: the first report a committee officer signed under the title). A "
-        "consumer that stores one start date takes valid_from_latest where start_basis is "
-        "dated and it differs from valid_from (#727): the first evidence the tenure had "
-        "begun (a member-elect's first listing, a projected officer's first caucus "
-        "revision). Never for observed or derived, where it is the term's last day."
+        "recorded (#650: the first report a committee officer signed under the title). "
+        "For an -elect span_kind (#600's member-elects, #676's projected officers), whose "
+        "dated start is a window an election opens, a consumer that stores one start date "
+        "takes valid_from_latest where it differs from valid_from (#727): the first "
+        "evidence the tenure had begun. Every other span keeps valid_from: a dated month or "
+        "year window, or an observed or derived start, ends far later than the tenure "
+        "began."
     ),
     "valid_to_earliest": FieldDoc(
         "The earliest the true end can be: [valid_to_earliest, valid_to] holds it. Equal to "
