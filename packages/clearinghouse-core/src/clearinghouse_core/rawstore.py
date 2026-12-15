@@ -54,6 +54,15 @@ PROVENANCE_INTERNET_ARCHIVE = "internet-archive"
 #: ``url`` is where the operator *says* they came from, which nothing here verified.
 PROVENANCE_OPERATOR_SUPPLIED = "operator-supplied"
 
+#: A source audit's own client fetched the bytes and recorded them (vcrpy), and the
+#: recording was imported later (#728): the entry's ``url`` and ``fetched_at`` are the
+#: recording's, not the import's.
+PROVENANCE_RESEARCH_RECORDING = "research-recording"
+
+#: Every imported recording's resource id begins with this (#728). No staging model selects
+#: it, and a harvest that adopts a recording adds its own id for the same object.
+RESEARCH_RESOURCE_PREFIX = "research:"
+
 #: The fields every manifest entry carries. ``extra`` may add keys beside them, never
 #: replace one: a forged ``sha256`` or ``url`` would mis-cite the stored bytes (#647 CR 2).
 ENTRY_FIELDS = frozenset(
@@ -407,6 +416,103 @@ def ingest_operator_bytes(
     )
     run.close()
     return fetch
+
+
+def research_resource_id(issue: int | str, name: str) -> str:
+    """The resource id of one research recording: ``research:<issue>:<cassette name>``."""
+    return f"{RESEARCH_RESOURCE_PREFIX}{issue}:{name}"
+
+
+@dataclass(frozen=True)
+class Recording:
+    """One recorded response, read off disk, to be imported as :func:`ingest_recordings` does."""
+
+    resource_id: str
+    body: bytes
+    url: str
+    fetched_at: datetime
+    content_type: str | None
+    expected_sha256: str
+
+
+@dataclass
+class RecordingImport:
+    """What one :func:`ingest_recordings` call did (or, on a dry run, would do)."""
+
+    imported: list[str] = field(default_factory=list)
+    already: list[str] = field(default_factory=list)
+    bytes: int = 0
+
+
+def _check_recording(recording: Recording, held: dict | None) -> bool:
+    """Refuse a recording the store must not take; ``True`` when it is already held."""
+    rid = recording.resource_id
+    if not rid.startswith(RESEARCH_RESOURCE_PREFIX):
+        raise ValueError(f"{rid}: a recording's id must begin {RESEARCH_RESOURCE_PREFIX!r}")
+    if not recording.url.lower().startswith(("http://", "https://")):
+        raise ValueError(f"{rid}: the recorded url must be http(s), got {recording.url!r}")
+    if recording.fetched_at.tzinfo is None:
+        raise ValueError(f"{rid}: fetched_at has no time zone")
+    if not recording.body:
+        raise ValueError(f"{rid}: the recorded body is empty")
+    actual = hashlib.sha256(recording.body).hexdigest()
+    if recording.expected_sha256.strip().lower() != actual:
+        raise ValueError(
+            f"{rid}: the body's sha256 is {actual}, not the recorded {recording.expected_sha256}"
+        )
+    if held is None:
+        return False
+    if held["sha256"] != actual:
+        raise ValueError(f"{rid}: already imported with sha256 {held['sha256']}, not {actual}")
+    return True
+
+
+def ingest_recordings(
+    store: RawStore, recordings: list[Recording], *, dry_run: bool = False
+) -> RecordingImport:
+    """Import a source audit's recorded responses into ``store``, in one run (#728).
+
+    A recording is evidence a client of ours already fetched, so the raw store keeps it as the
+    recording of record: the bytes under their sha256, an entry carrying the recording's own
+    ``url`` and ``fetched_at`` (never the import time) and :data:`PROVENANCE_RESEARCH_RECORDING`.
+    The ids live under :data:`RESEARCH_RESOURCE_PREFIX`; a harvest that adopts one records its
+    own id against the same object, which content addressing makes free.
+
+    Every recording is checked before the first byte is written, so a refusal leaves the store
+    as it was: ``ValueError`` on an id outside the prefix or given twice, a non-http(s) url, a
+    naive ``fetched_at``, an empty body, a digest mismatch, or an id already imported with
+    other bytes. An id already imported with the same bytes is skipped (listed in
+    ``already``), so a re-run writes nothing. ``dry_run`` makes every check and writes nothing.
+    No request is made: the bytes are the caller's.
+    """
+    held = store.latest()
+    seen: set[str] = set()
+    fresh: list[Recording] = []
+    result = RecordingImport()
+    for recording in recordings:
+        if recording.resource_id in seen:
+            raise ValueError(f"{recording.resource_id}: given twice in one import")
+        seen.add(recording.resource_id)
+        if _check_recording(recording, held.get(recording.resource_id)):
+            result.already.append(recording.resource_id)
+        else:
+            fresh.append(recording)
+    result.imported = [r.resource_id for r in fresh]
+    result.bytes = sum(len(r.body) for r in fresh)
+    if dry_run or not fresh:
+        return result
+    run = store.open_run()
+    for recording in fresh:
+        run.record(
+            recording.resource_id,
+            recording.body,
+            url=recording.url,
+            content_type=recording.content_type,
+            fetched_at=recording.fetched_at,
+            extra={PROVENANCE_KEY: PROVENANCE_RESEARCH_RECORDING},
+        )
+    run.close()
+    return result
 
 
 async def record_fetch(

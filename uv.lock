@@ -383,6 +383,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "python-json-logger" },
     { name = "python-ulid" },
+    { name = "pyyaml" },
     { name = "sqlalchemy" },
 ]
 
@@ -393,6 +394,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.16.2,<3" },
     { name = "python-json-logger", specifier = ">=4.0.0,<5" },
     { name = "python-ulid", specifier = ">=3.0,<4" },
+    { name = "pyyaml", specifier = ">=6.0.4,<7" },
     { name = "sqlalchemy", specifier = ">=2.1.10,<3" },
 ]
 
