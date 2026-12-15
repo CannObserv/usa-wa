@@ -218,12 +218,43 @@ CANONICAL_MODELS = {
     "clearinghouse_domain_legislative.pdc",
 }
 
+#: Every module of the retired Postgres tier that the tier contract once named outright:
+#: the write path, the one-shot migrations, the cohort providers and the models, all
+#: deleted in #412 PR F. The contract kept them as tombstones until import-linter 2.17
+#: refused an exact module missing from the graph (#707). Held here instead, and more
+#: strictly: the name may not come back at all, imported or not.
+RETIRED_MODULES = CANONICAL_MODELS | {
+    "clearinghouse_core.adapter",
+    "clearinghouse_core.runner",
+    "clearinghouse_domain_legislative.span_emit",
+    "usa_wa_adapter_legislature.adapter",
+    "usa_wa_adapter_legislature.bootstrap",
+    "usa_wa_adapter_legislature.refresh",
+    "usa_wa_adapter_pdc.adapter",
+    "usa_wa_adapter_pdc.harvest",
+    "usa_wa_adapter_pdc.archive_refresh",
+    "usa_wa_adapter_legislature.migrate_role_types",
+    "usa_wa_adapter_legislature.committees.migrate_fetch_baseline",
+    "usa_wa_facts_seats.house.migrate",
+    "usa_wa_facts_seats.pdc.migrate_pdc_spans",
+    "usa_wa_adapter_legislature.cohorts",
+    "usa_wa_adapter_pdc.cohort",
+}
 
-def test_the_tier_contract_tombstones_the_canonical_models():
-    """A missing forbidden module is vacuously kept, so the entries cost nothing now and
-    refuse the import the day any of those names comes back."""
+
+def test_no_retired_module_comes_back():
+    """A retired name is refused the day it reappears, which is what the contract's
+    tombstones did before #707 moved them here."""
+    revived = RETIRED_MODULES & workspace_modules(REPO / "packages")
+    assert not revived, f"retired Postgres-tier modules are back: {sorted(revived)}"
+
+
+def test_the_retired_modules_are_the_tier_contracts_former_tombstones():
+    """The list stays whole: each name is one the contract can no longer hold, and none
+    has slipped back into the contract as an exact entry."""
+    assert len(RETIRED_MODULES) == 22
     contract = next(c for c in _contracts() if c["name"] == TIER_CONTRACT)
-    assert CANONICAL_MODELS <= set(contract["forbidden_modules"])
+    assert not RETIRED_MODULES & set(contract["forbidden_modules"])
 
 
 def workspace_modules(packages: Path) -> set[str]:

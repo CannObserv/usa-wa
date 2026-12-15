@@ -341,9 +341,13 @@ forbidden_modules = [
 # from those modules (resource ids, role keys, pure span functions) lives in pure modules.
 # Indirect imports count: that is the whole point.
 #
-# Since PR F most entries are tombstones: a missing module is vacuously kept, and the day
-# one of those names comes back the import is refused. The two operator stores are the
-# live entries — attestation writers the pipeline reads through SQL, never imports.
+# The two operator stores are the live exact entries — attestation writers the pipeline
+# reads through SQL, never imports. The wildcards stay as tombstones: one that matches
+# nothing is kept vacuously, and it refuses the import the day a matching module comes
+# back. The exact names PR F deleted cannot stay here: import-linter 2.17 refuses an
+# exact module missing from the graph (#707), and `**` never matches zero levels, so no
+# wildcard stands in for one. `RETIRED_MODULES` in `scripts/tests/test_import_contracts.py`
+# keeps them deleted instead.
 name = "The pipeline, the API and the raw harvests never import the retired Postgres tier"
 type = "forbidden"
 source_modules = [
@@ -360,44 +364,19 @@ source_modules = [
     "usa_wa_adapter_legislature.committee_actions",
 ]
 forbidden_modules = [
-    "clearinghouse_core.adapter",
-    "clearinghouse_core.runner",
-    "clearinghouse_domain_legislative.span_emit",
-    "usa_wa_adapter_legislature.adapter",
-    "usa_wa_adapter_legislature.bootstrap",
-    "usa_wa_adapter_legislature.refresh",
     "usa_wa_adapter_legislature.operators.store",
     "usa_wa_adapter_legislature.committees.succession_store",
     "usa_wa_adapter_legislature.**.adapter",
     "usa_wa_adapter_legislature.**.build",
     "usa_wa_adapter_legislature.**.harvest",
     "usa_wa_adapter_legislature.**.backfill",
-    "usa_wa_adapter_pdc.adapter",
-    "usa_wa_adapter_pdc.harvest",
-    "usa_wa_adapter_pdc.archive_refresh",
     "usa_wa_adapter_sos.**.adapter",
     "usa_wa_adapter_sos.**.harvest",
     "usa_wa_adapter_sos.**.archive_refresh",
     "usa_wa_facts_seats.**.build",
     "usa_wa_facts_seats.**.refresh",
-    # One-shot Postgres migrations: they reach none of the modules above.
-    "usa_wa_adapter_legislature.migrate_role_types",
-    "usa_wa_adapter_legislature.committees.migrate_fetch_baseline",
-    "usa_wa_facts_seats.house.migrate",
-    "usa_wa_facts_seats.pdc.migrate_pdc_spans",
     # The archive side: every cohort provider read Postgres `raw_payloads`, which PR F
     # dropped.
-    "usa_wa_adapter_legislature.cohorts",
     "usa_wa_adapter_legislature.**.cohort",
-    "usa_wa_adapter_pdc.cohort",
     "usa_wa_adapter_sos.**.cohort",
-    # The tier's models (PR F): PR D could not list them while the parity probes and
-    # `registry_seed` imported them.
-    "clearinghouse_core.provenance",
-    "clearinghouse_domain_legislative.identity",
-    "clearinghouse_domain_legislative.bills",
-    "clearinghouse_domain_legislative.sessions",
-    "clearinghouse_domain_legislative.votes",
-    "clearinghouse_domain_legislative.statutes",
-    "clearinghouse_domain_legislative.pdc",
 ]
