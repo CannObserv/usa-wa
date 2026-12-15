@@ -58,6 +58,8 @@ class RecordedResponse:
     body: bytes
     status: int
     content_type: str | None
+    #: The request URI the recorder saw, checked against the row's ``url`` (CR 1).
+    request_uri: str
 
 
 def read_recorded_response(path: Path) -> RecordedResponse:
@@ -83,7 +85,9 @@ def read_recorded_response(path: Path) -> RecordedResponse:
         (v[0] for k, v in response.get("headers", {}).items() if k.lower() == "content-type" and v),
         None,
     )
-    return RecordedResponse(body, int(response["status"]["code"]), content_type)
+    return RecordedResponse(
+        body, int(response["status"]["code"]), content_type, interactions[0]["request"]["uri"]
+    )
 
 
 def _parse_utc(value: str) -> datetime:
@@ -110,6 +114,10 @@ def _recording(issue: int, row: dict[str, str], cassettes: Path) -> Recording:
     response = read_recorded_response(path)
     if response.status != _OK_STATUS:
         raise ValueError(f"{name}: the recording's status is {response.status}")
+    if row["url"].split("#", 1)[0] != response.request_uri:
+        # CR 1: the row's url becomes the manifest's provenance; a fragment may name the SOAP
+        # operation, but the address must be the one the recording asked.
+        raise ValueError(f"{name}: url {row['url']!r} is not the recorded {response.request_uri!r}")
     if len(response.body) != int(row["bytes"]):
         raise ValueError(f"{name}: {len(response.body)} bytes recorded, {row['bytes']} listed")
     return Recording(

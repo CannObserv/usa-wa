@@ -140,6 +140,13 @@ class TestPlanImport:
         with pytest.raises(ValueError, match="gone"):
             plan_import(641, oversize, cassettes)
 
+    def test_a_url_the_cassette_did_not_request_is_refused(self, tmp_path, audit) -> None:
+        """CR 1: the manifest's url is provenance; the row's must be what was recorded."""
+        cassettes, _ = audit
+        oversize = _oversize(tmp_path, [_row(url="https://example.org/Other.asmx#GetX")])
+        with pytest.raises(ValueError, match="url"):
+            plan_import(641, oversize, cassettes)
+
     def test_a_stated_resource_id_must_be_the_one_computed(self, tmp_path, audit) -> None:
         cassettes, _ = audit
         oversize = _oversize(tmp_path, [_row(resource_id="research:999:leg_by_year_1989")])
