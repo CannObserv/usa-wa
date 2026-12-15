@@ -40,9 +40,11 @@ pipeline's dbt Python models sit outside `src/`, where `lint-imports` never look
   independence is the separate contract in the first bullet, and every such group must have one
   (pinned in `test_import_contracts.py`)
 - *The pipeline, the API and the raw harvests never import the retired Postgres tier* — by
-  any chain. Since #412 PR F most of its entries are tombstones that refuse a deleted module's
-  name if it ever returns; the live ones are the two operator stores, which the pipeline reads
-  through SQL and never imports
+  any chain. Its live exact entries are the two operator stores, which the pipeline reads
+  through SQL and never imports; its wildcards are tombstones for modules #412 PR F deleted.
+  The deleted exact names sit in `RETIRED_MODULES` (`test_import_contracts.py`) instead, which
+  refuses the name itself if it returns: import-linter 2.17 rejects a contract naming a missing
+  module (#707)
 
 **Declare what you import** (#527). Every third-party import under `packages/<p>/src`, and in
 the pipeline's dbt models (#535), is declared in that package's own `[project].dependencies`,
