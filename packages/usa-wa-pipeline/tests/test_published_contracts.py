@@ -242,12 +242,13 @@ def test_the_release_versions() -> None:
     assignments alone moves, on semantics, and its staging is internal, as the table's is.
     The caucuses' projected officers (#676) move three, each a minor: four projected kinds,
     their role types and periods, no field moved; their staging publishes, as the
-    Journals' and directories' do."""
+    Journals' and directories' do. A caucus decision a source dates (#727) moves two, each a
+    minor: a projected officer's start and its role's period, no field moved."""
     versions = {d.name: d.schema_version for d in PUBLISHED_DATASETS}
     assert (versions["persons"], versions["assignments"], versions["role_periods"]) == (
         "2.2.0",
-        "1.16.0",
-        "1.6.0",
+        "1.17.0",
+        "1.7.0",
     )
     assert "stg_journal_presiding_officers" not in versions
     assert "stg_roster_officers" not in versions
