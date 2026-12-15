@@ -51,7 +51,8 @@ citation rows.
      newest revision, so "every roster wire" is a single resource — what is
      lost is which listing attests it, never which document.
 - **projected officer** (#676) — every caucus revision that printed the projection, never
-  the member's listing (it names the member, not the projection).
+  the member's listing (it names the member, not the projection); and, where a curated
+  decision dates its start (#727, ``projected.CAUCUS_DECISIONS``), the source that dates it.
 - **role** — the union of its assignments' citations: a seat is attested by the
   wires that named someone sitting in it. Roles have no staging rows of their
   own (``role_for_span`` is a pure function of the seat), so there is nothing

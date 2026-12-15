@@ -291,7 +291,8 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "the 2027-28 caucus slates (#676), committee-chair-elect / committee-vice-chair-elect "
         "/ committee-ranking-member-elect / committee-assistant-ranking-member-elect: an "
         "officer a caucus proposes before the chamber adopts it on day one, never active; "
-        "its start a dated window from general election day to the first caucus revision "
+        "its start the caucus's vote where a source dates it (#727; HDC 2027-28), else a "
+        "dated window from general election day to the first caucus revision "
         "naming it, its end the eve of day one, or, when a later revision of the same "
         "caucus drops it, a dated window before that revision."
     ),
@@ -337,7 +338,11 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "The latest the true start can be: [valid_from, valid_from_latest] holds it. Equal "
         "to valid_from when dated to the day; the attested term's last day, clamped by "
         "valid_to, when observed or derived; no later than the first sighting where one is "
-        "recorded (#650: the first report a committee officer signed under the title)."
+        "recorded (#650: the first report a committee officer signed under the title). A "
+        "consumer that stores one start date takes valid_from_latest where start_basis is "
+        "dated and it differs from valid_from (#727): the first evidence the tenure had "
+        "begun (a member-elect's first listing, a projected officer's first caucus "
+        "revision). Never for observed or derived, where it is the term's last day."
     ),
     "valid_to_earliest": FieldDoc(
         "The earliest the true end can be: [valid_to_earliest, valid_to] holds it. Equal to "
@@ -1233,6 +1238,34 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "or before the revision that drops it; cited to every revision printing it. No "
                 "field moved, so contract_hash holds",
             ),
+            ContractRelease(
+                "1.17.0",
+                (
+                    "entity_id",
+                    "member_id",
+                    "source",
+                    "role_key",
+                    "span_kind",
+                    "span_discriminator",
+                    "span_start_biennium",
+                    "span_end_biennium",
+                    "valid_from",
+                    "valid_to",
+                    "is_active",
+                    "span_key",
+                    "start_basis",
+                    "end_basis",
+                    "valid_from_latest",
+                    "valid_to_earliest",
+                    "membership_type",
+                ),
+                "#727: a projected committee officer whose caucus's vote a source dates starts "
+                "on that day (dated, valid_from_latest = valid_from), cited to that source "
+                "beside every revision printing it: HDC's 2027-28 officers, 2026-12-04. A "
+                "caucus no source dates keeps the window from general election day, and a "
+                "consumer that stores one date takes valid_from_latest. No field moved, so "
+                "contract_hash holds",
+            ),
         ),
         min_rows=7950,
         fields=ASSIGNMENT_FIELDS,
@@ -1293,6 +1326,13 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "#676: each projected officer role (committee-*-elect-role) gains a period "
                 "from its earliest span, open and uncapped (max_holders null, basis kind), as "
                 "the officer roles' are. No field moved",
+            ),
+            ContractRelease(
+                "1.7.0",
+                ("role_key", "valid_from", "valid_to", "max_holders", "max_holders_basis"),
+                "#727: a projected officer role whose caucus's vote a source dates opens on "
+                "that day (HDC 2027-28: 2026-12-04), its earliest span's start; a role no "
+                "source dates still opens on general election day. No field moved",
             ),
         ),
         min_rows=300,

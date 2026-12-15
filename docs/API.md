@@ -183,9 +183,10 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   committee-assistant-ranking-member-elect` on a role of the committee org (`role_type`
   `committee_chair_elect` …, `role_key` `committee-chair-elect-role:<committee id>[:<qualifier>]`,
   `name` the title `-elect`: `Vice Chair-elect, Operating`): an officer a caucus proposes before
-  the chamber adopts it on day one, 2027-28 on. Never `is_active`. The start is `dated`, a
-  window from general election day to the first caucus revision naming it
-  (`valid_from_latest`); the end is the eve of day one (`dated`), or, when a later revision of
+  the chamber adopts it on day one, 2027-28 on. Never `is_active`. The start is `dated`: the
+  caucus's vote, to the day, where a source dates it (#727; HDC 2027-28: 2026-12-04, cited to
+  the source), else a window from general election day to the first caucus revision naming it
+  (`valid_from_latest`, the field a consumer that stores one date takes); the end is the eve of day one (`dated`), or, when a later revision of
   the same caucus drops it from a committee that revision prints, a window from the last revision
   naming it to the eve of the one dropping it. The adopted officer, from day one, is the
   `committee-chair` span above: a separate role, joined by committee and member.

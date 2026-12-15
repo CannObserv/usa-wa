@@ -7,12 +7,16 @@ Chair-elect* whatever verb the source uses, until the chamber votes on day one (
 2026-12-08). One span per (member, projected title, committee), on the
 ``committee-*-elect`` kinds, beside (never instead of) the officer roles the chamber adopts.
 
-**When.** The caucus's vote is the start, and no source dates it (HDC's post says 2026-12-04;
-the slate does not): a ``dated`` window, as #600's member-elect, from general election day —
-no caucus names the chamber's officers before the chamber is elected, and a printing earlier
-still opens on its own day — to the first revision printing the role (``valid_from_latest``).
-A role a later revision adds opens no earlier than the day after the last revision printing
-its committee without it.
+**When.** The caucus's vote is the start. Where a source dates it (#727), the span opens on
+that day, ``dated`` to the day and cited to the source: a curated entry
+(:data:`CAUCUS_DECISIONS`), never a date parsed off the source's prose. Elsewhere — no slate
+prints its date, and SDC's proposal prints none — a ``dated`` window, as #600's member-elect,
+from general election day — no caucus names the chamber's officers before the chamber is
+elected, and a printing earlier still opens on its own day — to the first revision printing
+the role (``valid_from_latest``, the field a consumer that stores one date takes). A role a
+later revision adds opens no earlier than the day after the last revision printing its
+committee without it. A decision dates only a role whose window holds it: a role added after
+it, or printed before it, keeps its window.
 The stage closes at adoption whatever happens to it: a role still standing ends on the eve of
 day one (``dated``; RCW 44.04.021 opens the term), never open and never ``is_active`` — a
 projection serves no one. **A later revision supersedes an earlier one, committee by
@@ -57,7 +61,7 @@ biennium with no adopted officer yet is ``pending``.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Any
@@ -123,6 +127,41 @@ PROJECTED_NAME_ALIASES: dict[tuple[str, str, str], str] = {
     ("2027-28", "House", "shelly kloba"): "26168",
 }
 
+
+@dataclass(frozen=True)
+class CaucusDecision:
+    """A caucus's Committee-on-Committees vote, dated by a source that states it: the day,
+    and the ``(source, resource_id)`` of the raw-store resource that states it."""
+
+    decided: date
+    source: str
+    resource_id: str
+
+    @property
+    def wire(self) -> tuple[str, str]:
+        """The citation the spans it dates carry."""
+        return (self.source, self.resource_id)
+
+
+#: Curated (#727): ``(caucus, biennium) → the decision``, where a captured source dates it.
+#: Never a rule and never parsed (AGENTS.md: no parser keyed on an exact upstream string);
+#: each one read and checked. A re-dated or replaced slate changes nothing until an operator
+#: curates a new entry, so the start holds night to night.
+#:
+#: - **HDC 2027-28, 2026-12-04.** The per-member release (captured 2026-12-08, stages no
+#:   rows) is dated "December 7, 2026", a Monday, and says "Last Friday, the House elected
+#:   chairs and vice-chairs for the 2027 legislative session". Neither slate prints a date.
+CAUCUS_DECISIONS: dict[tuple[str, str], CaucusDecision] = {
+    ("hdc", "2027-28"): CaucusDecision(
+        date(2026, 12, 4),
+        "usa_wa_caucus_hdc",
+        "coc:2027-28:2026-12-08:e8f820e7f6df:blog/2026/12/07/"
+        "rep-cortes-elected-to-chair-new-business-economic-development-committee",
+    ),
+}
+#: The decisions table's shape, as a build reads it.
+Decisions = Mapping[tuple[str, str], CaucusDecision]
+
 #: Each projected kind → the officer kind the chamber adopts.
 _ADOPTED_KIND = {projected: officer for officer, projected in PROJECTED_OFFICER_KIND.items()}
 
@@ -137,12 +176,14 @@ _Members = dict[tuple[str, str], dict[str, tuple[str, str, str, str]]]
 @dataclass
 class ProjectedReport:
     """What the build did with each staged proposed officer: per caucus, the revisions read,
-    rows staged, spans built and rows refused (by reason, each by name); the slate names
+    rows staged, spans built (and dated by a curated decision) and rows refused (by reason,
+    each by name); the slate names
     that joined by a logged form; the roles a later revision dropped; and, once the day-one
     Journals are read, each projection's confirmation."""
 
     staged: Counter = field(default_factory=Counter)
     built: Counter = field(default_factory=Counter)
+    decided: Counter = field(default_factory=Counter)
     revisions: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     bienniums: set[str] = field(default_factory=set)
     refused: dict[str, Counter] = field(default_factory=lambda: defaultdict(Counter))
@@ -181,6 +222,7 @@ class ProjectedReport:
         return {
             "staged": sum(self.staged.values()),
             "built": sum(self.built.values()),
+            "decided": dict(sorted(self.decided.items())),
             "refused": len(self.refusals),
             "superseded": len(self.superseded),
             "name_forms": dict(sorted(self.name_forms.items())),
@@ -341,14 +383,33 @@ def _stretches(
     return out
 
 
-def _span(stretch: _Stretch, committee: str, member: str) -> TenureSpan:
-    first, last = stretch.rows[0], stretch.rows[-1]
-    biennium = str(first["biennium"])
-    first_seen = _day(first["seen_on"])
+def _floor(stretch: _Stretch) -> date:
+    """The earliest the caucus can have voted the role: general election day, or the day
+    after the last revision printing its committee without it."""
+    biennium = str(stretch.rows[0]["biennium"])
     floor = general_election_day(WA_TERMS.start(biennium).year - 1)
     if stretch.added_after is not None:
         floor = max(floor, _day(stretch.added_after["seen_on"]) + timedelta(days=1))
-    valid_from = min(floor, first_seen)
+    return floor
+
+
+def _decision(stretch: _Stretch, decisions: Decisions) -> CaucusDecision | None:
+    """The curated decision dating this role, where its window holds the day: none for a
+    role added after it, or printed before it."""
+    first = stretch.rows[0]
+    decision = decisions.get((str(first["caucus"]), str(first["biennium"])))
+    if decision is None or not _floor(stretch) <= decision.decided <= _day(first["seen_on"]):
+        return None
+    return decision
+
+
+def _span(
+    stretch: _Stretch, committee: str, member: str, decision: CaucusDecision | None
+) -> TenureSpan:
+    first, last = stretch.rows[0], stretch.rows[-1]
+    biennium = str(first["biennium"])
+    first_seen = _day(first["seen_on"])
+    valid_from = decision.decided if decision else min(_floor(stretch), first_seen)
     eve = WA_TERMS.start(biennium) - timedelta(days=1)
     end_window: date | None = None
     if stretch.dropped_by is not None:
@@ -369,7 +430,7 @@ def _span(stretch: _Stretch, committee: str, member: str) -> TenureSpan:
         is_active=False,
         start_basis=BASIS_DATED,
         end_basis=BASIS_DATED,
-        start_window_end=first_seen if first_seen != valid_from else None,
+        start_window_end=first_seen if not decision and first_seen != valid_from else None,
         end_window_start=end_window,
         terms=WA_TERMS,
         first_sighted=first_seen,
@@ -425,12 +486,14 @@ def _built(
     sponsors: Iterable[dict[str, Any]],
     committees: Iterable[dict[str, Any]],
     report: ProjectedReport,
-) -> list[tuple[TenureSpan, _Stretch]]:
-    """Every projection the rows evidence, each with the stretch of rows it was built from."""
+    decisions: Decisions,
+) -> list[tuple[TenureSpan, _Stretch, CaucusDecision | None]]:
+    """Every projection the rows evidence, each with the stretch of rows it was built from
+    and the curated decision that dates it, if one does."""
     sponsors = list(sponsors)
     members, table = _members(sponsors), printed_names.member_index(sponsors)
     committee_index = printed_names.committee_index(committees)
-    built: list[tuple[TenureSpan, _Stretch]] = []
+    built: list[tuple[TenureSpan, _Stretch, CaucusDecision | None]] = []
     kept, unread = _projectable(rows, report)
     for stretch in _stretches(kept, report, unread).values():
         latest = stretch.rows[-1]
@@ -450,8 +513,11 @@ def _built(
                     "resource_id": _text(latest.get("resource_id")),
                 },
             )
-        span = _span(stretch, committee, member)
+        decision = _decision(stretch, decisions)
+        span = _span(stretch, committee, member, decision)
         report.built[str(latest["caucus"])] += 1
+        if decision is not None:
+            report.decided[str(latest["caucus"])] += 1
         if stretch.dropped_by is not None:
             report.superseded.append(
                 {
@@ -462,7 +528,7 @@ def _built(
                     "dropped_by": stretch.dropped_by["resource_id"],
                 }
             )
-        built.append((span, stretch))
+        built.append((span, stretch, decision))
     return built
 
 
@@ -472,12 +538,14 @@ def build_projected_spans(
     sponsors: Iterable[dict[str, Any]],
     committees: Iterable[dict[str, Any]],
     report: ProjectedReport | None = None,
+    decisions: Decisions | None = None,
 ) -> list[TenureSpan]:
     """Every projected officer span the staged proposals evidence, ordered like the other
     families. ``report`` (a caller that reports passes one) receives the counts and every
-    refusal by name."""
+    refusal by name; ``decisions`` defaults to :data:`CAUCUS_DECISIONS`."""
     report = report if report is not None else ProjectedReport()
-    spans = [span for span, _ in _built(rows, sponsors, committees, report)]
+    decisions = CAUCUS_DECISIONS if decisions is None else decisions
+    spans = [span for span, _, _ in _built(rows, sponsors, committees, report, decisions)]
     spans.sort(key=lambda s: (s.member_id, s.kind, s.discriminator, s.start_biennium))
     return spans
 
@@ -491,14 +559,19 @@ def projected_wires(
     *,
     sponsors: Iterable[dict[str, Any]],
     committees: Iterable[dict[str, Any]],
+    decisions: Decisions | None = None,
 ) -> dict[SpanKey, set[tuple[str, str]]]:
-    """Each projected span → the ``(source, resource_id)`` of every revision that printed it:
-    its citations (``conformed.citations``), from the same join that built it."""
+    """Each projected span → the ``(source, resource_id)`` of every revision that printed it,
+    and of the decision that dates it (#727): its citations (``conformed.citations``), from
+    the same join that built it."""
+    decisions = CAUCUS_DECISIONS if decisions is None else decisions
+    built = _built(rows, sponsors, committees, ProjectedReport(), decisions)
     return {
         (span.member_id, span.kind, span.discriminator, span.start_biennium): {
             (str(row["source"]), str(row["resource_id"])) for row in stretch.rows
         }
-        for span, stretch in _built(rows, sponsors, committees, ProjectedReport())
+        | ({decision.wire} if decision is not None else set())
+        for span, stretch, decision in built
     }
 
 

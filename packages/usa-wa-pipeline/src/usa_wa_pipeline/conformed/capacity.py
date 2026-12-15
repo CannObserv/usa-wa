@@ -148,8 +148,9 @@ def role_period_rows(
         kind, discriminator = seat[role_key]
         if kind in ELECT_KINDS or kind in PROJECTED_OFFICER_KINDS:
             # #600: from the first election day, which lies before the term it is won for;
-            # #676: a projected officer, from the day a caucus proposal was first seen, with
-            # no limit (a committee's vice chairs-elect are several). A dbt frame hands a
+            # #676: a projected officer, from its earliest span's start (#727: the caucus's
+            # vote where a source dates it, else general election day), with no limit (a
+            # committee's vice chairs-elect are several). A dbt frame hands a
             # Timestamp; the column is DATE.
             day = first[role_key]
             day = day.date() if isinstance(day, datetime) else day
