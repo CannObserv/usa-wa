@@ -41,6 +41,7 @@ no ledger row.
 | `python -m usa_wa_adapter_pdc.raw_harvest` | Winner-cohort wires into the raw file store (#304); exit 4 = whole-source outage |
 | `python -m usa_wa_adapter_sos.raw_harvest` | Legislative results wires into the raw file store (#304); the filings source retired in #333. Exit 4 = a source landed nothing, **unless it is named in `ACCEPTED_OUTAGES`** — a known upstream outage exits 0 while still logging `sos_raw_harvest_accepted_outage` with its issue. An accepted source that RECOVERS exits 4 as `stale_acceptances`, which is what forces the entry's removal (#333) |
 | `python -m clearinghouse_core.raw_integrity` | Raw-store integrity sweep — re-hash file objects vs manifests, rolling byte-slice + cursor (#304; weekly since #412); exit 1 = corruption, and with `--expect-objects` (the unit's) exit 4 = a missing or empty store |
+| `python -m clearinghouse_core.research_import` | Import a source audit's oversize research recordings into the raw store (#728): each `OVERSIZE.tsv` row's cassette body checked against its status (200 only), bytes and SHA-256, then written in one run under `research:<issue>:<name>` with the recording's own URL and fetch time (`provenance: research-recording`); never makes a request, writes nothing on any refusal, skips what is already held; `--dry-run` checks only; exit 1 = refused |
 | `python -m usa_wa_common.seed_jurisdictions` | Assert the locally-owned WA jurisdiction vocabulary into the table (#310); idempotent; strangers reported, never deleted |
 | `python -m usa_wa_pipeline.registrar` | Cluster `proposed_links` (union-find) and apply the registry decision table (#308); also registers every staged WSL sponsor (#403), orgs (staged committees + meeting refs + structural orgs) and roles (every slot a span names, rebuilt from staging like `registry_coverage`, #313 #655) as singleton clusters; `--dry-run` previews; exit 4 = conflicts or malformed sponsor ids to triage |
 | `python -m usa_wa_pipeline.adjudicate` | Merge/unmerge entities / move a key / register a new roster-only person (#514), `--note` mandatory, recorded in `registry.adjudications` (#308) |
@@ -224,15 +225,28 @@ for good, whatever the working tree holds.
   file, the 256 K ceiling, and no credential header. A
   response over the ceiling is not committed: its URL, byte count and SHA-256
   go in that directory's `OVERSIZE.tsv`, and a re-fetch is compared by digest.
+  Its body is **imported, not dropped** (#728): `python -m
+  clearinghouse_core.research_import --source <audited slug> --issue <N>
+  --oversize docs/research/cassettes/<N>/OVERSIZE.tsv --cassettes <host dir>`
+  writes every row's body to the raw store under `research:<N>:<name>`, keeping
+  the recording's URL and `fetched_utc`, and the nightly #434 backup mirrors it.
+  The row's seventh column, `resource_id`, names that id (empty for #333, #643
+  and #644, whose bodies were lost first; `test_cassette_policy.py` checks it).
+  Import into the slug the audited harvest writes, so a harvest adopts a
+  recording by adding its own resource id for the same object, with no copy and
+  no request. Delete the host copy only after the import is verified and a
+  backup run has mirrored it. The import's entries publish in `stg_raw_fetches`,
+  which discovers every resource; no other model selects `research:`.
   Recorder settings: `record_mode='once'`, `decode_compressed_response=True`,
   and the legislature conftest's match keys for SOAP (`method, scheme, host,
   port, path`, so two operations on one path never share a file; `query` added
   for GETs). Strip `Cookie`, `Authorization` and every `*set-cookie*` response
   header (the Internet Archive replays the origin's as
   `x-archive-orig-set-cookie`). Never keep a 5xx: delete it and re-fetch. Send
-  a generic `User-Agent` that names neither the project nor a person. They are
-  evidence, not the raw store: a source the audit recommends is archived into
-  `raw/` by its own Phase A.
+  a generic `User-Agent` that names neither the project nor a person. A
+  committed recording is evidence, not the raw store: a source the audit
+  recommends is archived into `raw/` by its own Phase A, which adopts an
+  imported oversize body rather than asking again.
 
 ## Database migrations
 
