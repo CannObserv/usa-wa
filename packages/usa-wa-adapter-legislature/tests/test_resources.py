@@ -9,6 +9,7 @@ from datetime import date
 
 import pytest
 
+from clearinghouse_core.rawstore import RESEARCH_RESOURCE_PREFIX
 from usa_wa_adapter_legislature.meetings.windows import COMMITTEE_MEETINGS_RESOURCE_PREFIX
 from usa_wa_adapter_legislature.resources import (
     COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX,
@@ -71,6 +72,8 @@ def test_no_prefix_is_a_prefix_of_another() -> None:
         COMMITTEE_MEETINGS_RESOURCE_PREFIX,
         COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX,
         COMMITTEE_REPORTED_RESOURCE_PREFIX,
+        # #728: imported research recordings share this slug and must stay out of every model.
+        RESEARCH_RESOURCE_PREFIX,
     ]
     for a in prefixes:
         for b in prefixes:
