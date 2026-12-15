@@ -226,6 +226,48 @@ def test_the_tier_contract_tombstones_the_canonical_models():
     assert CANONICAL_MODELS <= set(contract["forbidden_modules"])
 
 
+def workspace_modules(packages: Path) -> set[str]:
+    """Every module a ``packages/*/src`` tree defines: the graph ``lint-imports`` builds."""
+    return {module_name(src, path) for src in packages.glob("*/src") for path in src.rglob("*.py")}
+
+
+def exact_contract_modules(contracts: list[dict]) -> set[str]:
+    """Every module a contract names outright, wildcard expressions aside."""
+    names: list[str] = []
+    for contract in contracts:
+        for key in ("source_modules", "forbidden_modules", "modules"):
+            names += contract.get(key, [])
+        for layer in contract.get("layers", []):
+            names += [part.strip(" ()") for part in re.split(r"[:|]", layer)]
+        for ignored in contract.get("ignore_imports", []):
+            names += [part.strip() for part in ignored.split("->")]
+    return {name for name in names if "*" not in name}
+
+
+def test_the_contract_scan_reads_every_module_slot(tmp_path):
+    """Sources, forbidden modules, independence members, layer siblings and both sides of
+    an ignored import all count; a wildcard expression does not."""
+    contracts = [
+        {"source_modules": ["a"], "forbidden_modules": ["b", "b.**.c"]},
+        {"modules": ["d", "e"]},
+        {"layers": ["f", "(g) | h : i"], "ignore_imports": ["j.k -> l"]},
+    ]
+    assert exact_contract_modules(contracts) == set("abdefghil") | {"j.k"}
+    (tmp_path / "pkg-a/src/pkg_a/sub").mkdir(parents=True)
+    (tmp_path / "pkg-a/src/pkg_a/__init__.py").write_text("")
+    (tmp_path / "pkg-a/src/pkg_a/sub/mod.py").write_text("")
+    (tmp_path / "pkg-a/tests").mkdir()
+    (tmp_path / "pkg-a/tests/test_x.py").write_text("")
+    assert workspace_modules(tmp_path) == {"pkg_a", "pkg_a.sub.mod"}
+
+
+def test_every_contract_names_only_modules_that_exist():
+    """import-linter 2.17 refuses a contract naming a module that is not in the graph
+    (#707), where 2.16 kept it vacuously. Held here too, so no linter version decides it."""
+    missing = exact_contract_modules(_contracts()) - workspace_modules(REPO / "packages")
+    assert not missing, f"contracts name modules that do not exist: {sorted(missing)}"
+
+
 def test_every_workspace_package_is_a_root_package():
     """A package missing from `root_packages` is invisible to every contract — the same
     silent-omission failure mode `test_workspace_registries.py` exists for."""
