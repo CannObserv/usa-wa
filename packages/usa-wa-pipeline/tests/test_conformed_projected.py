@@ -18,7 +18,13 @@ from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_pipeline.conformed import projected
-from usa_wa_pipeline.conformed.projected import ProjectedReport, build_projected_spans
+from usa_wa_pipeline.conformed.capacity import role_period_rows
+from usa_wa_pipeline.conformed.projected import (
+    CAUCUS_DECISIONS,
+    CaucusDecision,
+    ProjectedReport,
+    build_projected_spans,
+)
 
 B = "2027-28"
 EVE = date(2027, 1, 10)
@@ -102,10 +108,29 @@ def row(
     return {**base, **kw}
 
 
-def build(rows, report=None):
+#: #727: the Cortes release, HDC's dated decision (captured 2026-12-08, stages no rows).
+CORTES = (
+    "coc:2027-28:2026-12-08:e8f820e7f6df:blog/2026/12/07/"
+    "rep-cortes-elected-to-chair-new-business-economic-development-committee"
+)
+#: A decision a test states, HDC's 2027-28 by default.
+DECIDED = CaucusDecision(date(2026, 12, 4), "usa_wa_caucus_hdc", CORTES)
+
+
+def build(rows, report=None, decisions=None):
+    """Spans with no curated decision unless a test states one: the window rule's tests
+    stand for every caucus no source dates."""
     return build_projected_spans(
-        rows, sponsors=SPONSORS, committees=COMMITTEES, report=report or ProjectedReport()
+        rows,
+        sponsors=SPONSORS,
+        committees=COMMITTEES,
+        report=report or ProjectedReport(),
+        decisions=decisions or {},
     )
+
+
+def decided(rows, report=None, decision: CaucusDecision = DECIDED):
+    return build(rows, report, decisions={("hdc", B): decision})
 
 
 def one(spans, member_id: str) -> TenureSpan:
@@ -264,6 +289,154 @@ class TestSupersession:
         spans = build([row("Finance", "April Berg", seen=date(2027, 1, 11))], report)
         assert spans == []
         assert refusals(report) == [("April Berg", projected.REFUSAL_AFTER_DAY_ONE)]
+
+
+class TestTheDecision:
+    """#727 (power-map#1011): a caucus decision a source dates starts the span on that day;
+    a curated, cited entry, never a parsed "Last Friday" (AGENTS.md: no parser keyed on an
+    exact upstream string). A caucus no source dates keeps the window."""
+
+    def test_hdc_2027_28_decided_on_2026_12_04_by_the_cortes_release(self):
+        """The release is dated December 7, 2026 (a Monday): "Last Friday, the House elected
+        chairs and vice-chairs for the 2027 legislative session" — 2026-12-04."""
+        assert CAUCUS_DECISIONS == {("hdc", B): DECIDED}
+        assert DECIDED.decided.weekday() == 4  # a Friday
+
+    def test_a_dated_decision_starts_the_span_on_its_day(self):
+        span = one(decided([row("Finance", "April Berg")]), "31534")
+        assert (span.valid_from, span.valid_from_latest, span.start_basis) == (
+            date(2026, 12, 4),
+            date(2026, 12, 4),
+            BASIS_DATED,
+        )
+        assert (span.valid_to, span.end_basis) == (EVE, BASIS_DATED)
+        assert (span.first_sighted, span.last_sighted) == (date(2026, 12, 7), date(2026, 12, 7))
+
+    def test_the_curated_table_is_the_default(self):
+        span = one(
+            build_projected_spans(
+                [row("Finance", "April Berg")], sponsors=SPONSORS, committees=COMMITTEES
+            ),
+            "31534",
+        )
+        assert span.valid_from == date(2026, 12, 4)
+
+    def test_a_later_copy_of_the_slate_keeps_the_start(self):
+        """Ask 4: nightly re-publishes see one update, not churn — a later revision printing
+        the same role moves only the last sighting."""
+        rows = [
+            row("Finance", "April Berg", sha="emailemail12"),
+            row("Finance", "April Berg", seen=date(2026, 12, 9), sha="sitesitesite"),
+        ]
+        span = one(decided(rows), "31534")
+        assert (span.valid_from, span.valid_from_latest) == (date(2026, 12, 4), date(2026, 12, 4))
+        assert span.last_sighted == date(2026, 12, 9)
+
+    def test_a_caucus_no_source_dates_keeps_the_window(self):
+        """SDC's proposal prints no date: election day to the first printing, and a consumer
+        that stores one date reads ``valid_from_latest``."""
+        span = one(
+            decided([row("Ways & Means", "Stanford", caucus="sdc", seen=date(2026, 12, 1))]),
+            "15809",
+        )
+        assert (span.valid_from, span.valid_from_latest) == (ELECTION, date(2026, 12, 1))
+
+    def test_a_role_added_after_the_decision_keeps_its_window(self):
+        """The added-later rule survives: a role a later revision adds was decided after the
+        revision that omitted it, so the earlier decision does not date it."""
+        rows = [
+            row("Finance", "April Berg"),
+            row("Finance", "Lisa Callan", "Vice Chair"),
+            row("Finance", "April Berg", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+            row("Finance", "David Berg", "Vice Chair", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+        ]
+        spans = decided(rows)
+        added = one(spans, "36559")
+        assert (added.valid_from, added.valid_from_latest) == (
+            date(2026, 12, 8),
+            date(2026, 12, 20),
+        )
+        assert one(spans, "31534").valid_from == date(2026, 12, 4)
+
+    def test_the_decision_moves_no_end(self):
+        """The dropped role's end window and the eve of day one stand."""
+        rows = [
+            row("Finance", "April Berg"),
+            row("Finance", "Lisa Callan", "Vice Chair"),
+            row("Finance", "April Berg", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+        ]
+        spans = decided(rows)
+        dropped = one(spans, "29092")
+        assert (dropped.valid_from, dropped.valid_to, dropped.valid_to_earliest) == (
+            date(2026, 12, 4),
+            date(2026, 12, 19),
+            date(2026, 12, 7),
+        )
+        assert one(spans, "31534").valid_to == EVE
+
+    def test_a_decision_after_the_first_printing_dates_nothing(self):
+        """A caucus prints a slate after deciding it: a curated date later than the first
+        printing contradicts the printing, and the window stands."""
+        late = CaucusDecision(date(2026, 12, 10), "usa_wa_caucus_hdc", CORTES)
+        span = one(decided([row("Finance", "April Berg")], decision=late), "31534")
+        assert (span.valid_from, span.valid_from_latest) == (ELECTION, date(2026, 12, 7))
+
+    def test_a_decision_before_the_floor_dates_nothing(self):
+        """A printing before the election opens on its own day; a decision earlier still
+        does not reach back past it."""
+        early = CaucusDecision(date(2026, 10, 1), "usa_wa_caucus_hdc", CORTES)
+        span = one(
+            decided([row("Finance", "April Berg", seen=date(2026, 10, 30))], decision=early),
+            "31534",
+        )
+        assert (span.valid_from, span.valid_from_latest) == (date(2026, 10, 30), date(2026, 10, 30))
+
+    def test_the_report_counts_the_spans_a_decision_dates(self):
+        report = ProjectedReport()
+        decided(
+            [
+                row("Finance", "April Berg"),
+                row("Ways & Means", "Stanford", caucus="sdc", seen=date(2026, 12, 1)),
+            ],
+            report,
+        )
+        assert report.counters()["decided"] == {"hdc": 1}
+
+    def test_a_dated_span_cites_the_decision_and_every_printing(self):
+        rows = [
+            row("Finance", "April Berg"),
+            row("Finance", "Lisa Callan", "Vice Chair"),
+            row("Finance", "April Berg", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+            row("Finance", "David Berg", "Vice Chair", seen=date(2026, 12, 20), sha="bbbbbbbbbbbb"),
+        ]
+        wires = projected.projected_wires(
+            rows, sponsors=SPONSORS, committees=COMMITTEES, decisions={("hdc", B): DECIDED}
+        )
+        cortes = ("usa_wa_caucus_hdc", CORTES)
+        assert wires[("31534", KIND_COMMITTEE_CHAIR_ELECT, "31643", B)] == {
+            ("usa_wa_caucus_hdc", rows[0]["resource_id"]),
+            ("usa_wa_caucus_hdc", rows[2]["resource_id"]),
+            cortes,
+        }
+        assert cortes in wires[("29092", KIND_COMMITTEE_VICE_CHAIR_ELECT, "31643", B)]
+        assert cortes not in wires[("36559", KIND_COMMITTEE_VICE_CHAIR_ELECT, "31643", B)]
+
+    def test_the_role_period_opens_on_the_decision(self):
+        """Ask 3: ``role_periods`` opens a projected role on its earliest start, with no code
+        of its own."""
+        spans = decided([row("Finance", "April Berg", "Vice Chair")])
+        assignments = [
+            {
+                "role_key": f"committee-vice-chair-elect-role:{s.discriminator}",
+                "span_kind": s.kind,
+                "span_discriminator": s.discriminator,
+                "valid_from": s.valid_from,
+                "valid_to": s.valid_to,
+            }
+            for s in spans
+        ]
+        [period] = role_period_rows(assignments, [])
+        assert (period["valid_from"], period["valid_to"]) == (date(2026, 12, 4), None)
 
 
 class TestTheMember:
@@ -427,7 +600,7 @@ def test_each_projection_s_wires_are_every_revision_that_printed_it():
         row("Finance", "April Berg", seen=date(2026, 12, 9), sha="sitesitesite"),
         row("Business & Economic Development", "David Berg"),
     ]
-    wires = projected.projected_wires(rows, sponsors=SPONSORS, committees=COMMITTEES)
+    wires = projected.projected_wires(rows, sponsors=SPONSORS, committees=COMMITTEES, decisions={})
     assert wires == {
         ("31534", KIND_COMMITTEE_CHAIR_ELECT, "31643", B): {
             ("usa_wa_caucus_hdc", rows[0]["resource_id"]),
