@@ -73,21 +73,26 @@ def read_recorded_response(path: Path) -> RecordedResponse:
     # Python time), else the pure SafeLoader: a safe loader either way, which S506 cannot see.
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     document = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)  # noqa: S506
-    interactions = document["interactions"]
-    if len(interactions) != 1:
-        raise ValueError(
-            f"{path.name}: holds {len(interactions)} interactions, not one interaction"
-        )
-    response = interactions[0]["response"]
-    raw = response["body"]["string"]
+    try:
+        interactions = document["interactions"]
+        if len(interactions) != 1:
+            raise ValueError(
+                f"{path.name}: holds {len(interactions)} interactions, not one interaction"
+            )
+        request, response = interactions[0]["request"], interactions[0]["response"]
+        raw = response["body"]["string"]
+        status = int(response["status"]["code"])
+        request_uri = request["uri"]
+        headers = response.get("headers") or {}
+    except (KeyError, TypeError, IndexError) as exc:
+        # CR 2: a refusal that names the file, not a traceback that names a key.
+        raise ValueError(f"{path.name}: not a vcrpy cassette ({exc!r})") from exc
     body = raw if isinstance(raw, bytes) else (raw or "").encode("utf-8")
     content_type = next(
-        (v[0] for k, v in response.get("headers", {}).items() if k.lower() == "content-type" and v),
+        (v[0] for k, v in headers.items() if k.lower() == "content-type" and v),
         None,
     )
-    return RecordedResponse(
-        body, int(response["status"]["code"]), content_type, interactions[0]["request"]["uri"]
-    )
+    return RecordedResponse(body, status, content_type, request_uri)
 
 
 def _parse_utc(value: str) -> datetime:
@@ -101,7 +106,11 @@ def _parse_utc(value: str) -> datetime:
 
 def _recording(issue: int, row: dict[str, str], cassettes: Path) -> Recording:
     """One ``OVERSIZE.tsv`` row and its cassette, checked against each other."""
-    name = row["name"]
+    name = row.get("name") or ""
+    missing = [f for f in OVERSIZE_FIELDS if not row.get(f)]
+    if missing:
+        # CR 2: a short row (DictReader fills absent cells with None) is refused by name.
+        raise ValueError(f"{name or row}: OVERSIZE.tsv row has no {missing}")
     resource_id = research_resource_id(issue, name)
     stated = (row.get("resource_id") or "").strip()
     if stated and stated != resource_id:

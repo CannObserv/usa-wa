@@ -92,6 +92,13 @@ class TestReadRecordedResponse:
         response = read_recorded_response(_cassette(tmp_path / "a.yaml", body=b"\x89PNG\x00"))
         assert response.body == b"\x89PNG\x00"
 
+    def test_a_malformed_cassette_is_refused_by_name(self, tmp_path) -> None:
+        """CR 2: a refusal, naming the file, not a KeyError traceback."""
+        path = tmp_path / "broken.yaml"
+        path.write_text(yaml.safe_dump({"interactions": [{"request": {}}], "version": 1}))
+        with pytest.raises(ValueError, match="broken.yaml"):
+            read_recorded_response(path)
+
     def test_more_than_one_interaction_is_refused(self, tmp_path) -> None:
         with pytest.raises(ValueError, match="one interaction"):
             read_recorded_response(_cassette(tmp_path / "a.yaml", count=2))
@@ -145,6 +152,13 @@ class TestPlanImport:
         cassettes, _ = audit
         oversize = _oversize(tmp_path, [_row(url="https://example.org/Other.asmx#GetX")])
         with pytest.raises(ValueError, match="url"):
+            plan_import(641, oversize, cassettes)
+
+    def test_a_short_row_is_refused_by_name(self, tmp_path, audit) -> None:
+        cassettes, _ = audit
+        oversize = tmp_path / "OVERSIZE.tsv"
+        oversize.write_text("\t".join(OVERSIZE_FIELDS) + "\nleg_by_year_1989\n")
+        with pytest.raises(ValueError, match="leg_by_year_1989"):
             plan_import(641, oversize, cassettes)
 
     def test_a_stated_resource_id_must_be_the_one_computed(self, tmp_path, audit) -> None:
