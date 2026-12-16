@@ -63,6 +63,10 @@ PROVENANCE_RESEARCH_RECORDING = "research-recording"
 #: it, and a harvest that adopts a recording adds its own id for the same object.
 RESEARCH_RESOURCE_PREFIX = "research:"
 
+#: Manifest-entry key naming the recording a harvest adopted (#28): the research id whose
+#: object the entry cites under the harvest's own resource id.
+ADOPTED_FROM_KEY = "adopted_from"
+
 #: The fields every manifest entry carries. ``extra`` may add keys beside them, never
 #: replace one: a forged ``sha256`` or ``url`` would mis-cite the stored bytes (#647 CR 2).
 ENTRY_FIELDS = frozenset(
@@ -513,6 +517,48 @@ def ingest_recordings(
         )
     run.close()
     return result
+
+
+def adopt_recording(run: RawRun, research_id: str, resource_id: str) -> RawFetch:
+    """Cite an imported recording under a harvest's own ``resource_id``, instead of asking the
+    publisher for the same bytes again (#28; #728's import made the recording).
+
+    The entry carries the recording's ``url``, ``content_type`` and ``fetched_at`` (when our
+    client fetched the bytes, not now), :data:`PROVENANCE_RESEARCH_RECORDING`, and
+    :data:`ADOPTED_FROM_KEY`. Content addressing makes it free: the object is already stored.
+    Its bytes are re-read and checked against their name first, so a corrupted object is
+    refused rather than cited again.
+
+    ``ValueError`` on an adoption outside the rule: ``research_id`` not a recording or not
+    held, or ``resource_id`` itself under :data:`RESEARCH_RESOURCE_PREFIX`. The entry joins
+    ``run``'s manifest when the caller closes it."""
+    store = run.store
+    if not research_id.startswith(RESEARCH_RESOURCE_PREFIX):
+        raise ValueError(f"{research_id}: only a research recording is adopted")
+    if resource_id.startswith(RESEARCH_RESOURCE_PREFIX):
+        raise ValueError(f"{resource_id}: an adoption names the harvest's own id")
+    held = store.latest().get(research_id)
+    if held is None:
+        raise ValueError(f"{research_id}: no such recording in the store")
+    manifest = json.loads((store.runs_dir / f"{held['run_id']}.json").read_text())
+    [entry] = [
+        e
+        for e in manifest["entries"]
+        if e["resource_id"] == research_id and e["sha256"] == held["sha256"]
+    ]
+    body = store.object_path(held["sha256"]).read_bytes()
+    if hashlib.sha256(body).hexdigest() != held["sha256"]:
+        raise ValueError(f"{research_id}: the held object's bytes do not match its sha256")
+    return run.record(
+        resource_id,
+        body,
+        url=entry["url"],
+        content_type=entry["content_type"],
+        fetched_at=datetime.strptime(entry["fetched_at"], "%Y-%m-%dT%H:%M:%S.%fZ").replace(
+            tzinfo=UTC
+        ),
+        extra={PROVENANCE_KEY: PROVENANCE_RESEARCH_RECORDING, ADOPTED_FROM_KEY: research_id},
+    )
 
 
 async def record_fetch(
