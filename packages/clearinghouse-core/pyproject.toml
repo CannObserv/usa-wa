@@ -13,6 +13,8 @@ dependencies = [
     "pydantic-settings>=2.16.2,<3",
     "python-json-logger>=4.0.0,<5",
     "python-ulid>=3.0,<4",
+    # research_import (#728) reads vcrpy cassettes in production, not only in tests.
+    "pyyaml>=6.0.4,<7",
 ]
 
 [build-system]

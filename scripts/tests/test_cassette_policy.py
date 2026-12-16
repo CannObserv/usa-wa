@@ -14,14 +14,23 @@ re-record, not here. A test cassette added since (#649 onward) is held to the ru
 Pure file parse: no network, no DB.
 """
 
+import csv
 from pathlib import Path
 
 import yaml
+
+from clearinghouse_core.rawstore import research_resource_id
 
 REPO = Path(__file__).resolve().parents[2]
 CEILING = 256 * 1024
 TEST_CASSETTES = sorted(REPO.glob("packages/*/tests/cassettes/*.yaml"))
 RESEARCH_CASSETTES = sorted(REPO.glob("docs/research/cassettes/*/*.yaml"))
+OVERSIZE = sorted(REPO.glob("docs/research/cassettes/*/OVERSIZE.tsv"))
+#: The columns of an ``OVERSIZE.tsv``: #643's six, then the raw resource id its body is
+#: imported under (#728), empty where the body was lost before the import existed.
+OVERSIZE_COLUMNS = ["name", "url", "status", "bytes", "sha256", "fetched_utc", "resource_id"]
+#: The audits whose every oversize body was imported (#728). #333, #643 and #644 lost theirs.
+IMPORTED_AUDITS = frozenset({"641"})
 #: A header whose name contains one of these carries a credential.
 CREDENTIAL_HEADER_PARTS = ("cookie", "authorization")
 #: The test cassettes recorded before #643's rule; each leaves this list at its re-record.
@@ -129,3 +138,25 @@ def test_the_credential_check_has_teeth(tmp_path: Path) -> None:
 
 def test_the_interaction_count_has_teeth(tmp_path: Path) -> None:
     assert len(interactions(_write(tmp_path / "two.yaml", {}, count=2))) == 2
+
+
+def _oversize_rows(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+    with path.open(newline="") as fh:
+        reader = csv.DictReader(fh, delimiter="\t")
+        return list(reader.fieldnames or []), list(reader)
+
+
+def test_every_oversize_list_names_its_raw_resource_id() -> None:
+    """#728: an oversize body is imported into the raw store, not dropped, and its row says
+    under which id. The id is the import's own (``research:<issue>:<name>``) or empty."""
+    assert len(OVERSIZE) >= 4
+    for path in OVERSIZE:
+        issue = path.parent.name
+        columns, rows = _oversize_rows(path)
+        assert columns == OVERSIZE_COLUMNS, path
+        for row in rows:
+            expected = research_resource_id(issue, row["name"])
+            if issue in IMPORTED_AUDITS:
+                assert row["resource_id"] == expected, (issue, row["name"])
+            else:
+                assert row["resource_id"] in ("", expected), (issue, row["name"])

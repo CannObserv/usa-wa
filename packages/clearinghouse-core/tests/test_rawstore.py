@@ -6,6 +6,7 @@ run, a ``latest.json`` index for freshness decisions, and re-verification of byt
 names for the integrity sweep.
 """
 
+import dataclasses
 import fcntl
 import hashlib
 import json
@@ -17,10 +18,15 @@ import pytest
 from clearinghouse_core.rawstore import (
     PROVENANCE_KEY,
     PROVENANCE_OPERATOR_SUPPLIED,
+    PROVENANCE_RESEARCH_RECORDING,
+    RESEARCH_RESOURCE_PREFIX,
     RawStore,
+    Recording,
     ingest_operator_bytes,
     ingest_operator_file,
+    ingest_recordings,
     record_fetch,
+    research_resource_id,
     verify_store,
 )
 
@@ -534,3 +540,133 @@ def test_a_refused_handover_is_refused_before_the_file_is_read(store: RawStore, 
         )
     with pytest.raises(ValueError, match="stated_url"):
         ingest_operator_file(store, "doc:1", missing, stated_url="file:///x")
+
+
+RECORDED_AT = datetime(2026, 12, 13, 22, 31, 20, tzinfo=UTC)
+
+
+def _recording(
+    name: str = "leg_by_year_1989", body: bytes = BODY, *, sha256: str | None = None
+) -> Recording:
+    return Recording(
+        resource_id=research_resource_id(641, name),
+        body=body,
+        url="https://wslwebservices.leg.wa.gov/LegislationService.asmx#GetLegislationByYear",
+        fetched_at=RECORDED_AT,
+        content_type="text/xml; charset=utf-8",
+        expected_sha256=hashlib.sha256(body).hexdigest() if sha256 is None else sha256,
+    )
+
+
+class TestIngestRecordings:
+    """#728: a source audit's recordings enter the raw store as the recording of record —
+    the bytes under their digest, the recording's own URL and fetch time, one run per import."""
+
+    def test_the_research_id_names_the_issue_and_the_recording(self) -> None:
+        assert research_resource_id(641, "amd_get_amendments_2003") == (
+            "research:641:amd_get_amendments_2003"
+        )
+        assert research_resource_id(641, "x").startswith(RESEARCH_RESOURCE_PREFIX)
+
+    def test_bytes_land_under_their_digest_with_research_provenance(self, store: RawStore) -> None:
+        result = ingest_recordings(store, [_recording()])
+
+        assert result.imported == ["research:641:leg_by_year_1989"]
+        assert result.bytes == len(BODY)
+        assert store.object_path(SHA).read_bytes() == BODY
+        [manifest] = store.manifest_paths()
+        [entry] = json.loads(manifest.read_text())["entries"]
+        assert entry["resource_id"] == "research:641:leg_by_year_1989"
+        assert entry["status"] == "ok"
+        assert entry["bytes"] == len(BODY)
+        assert entry["url"].endswith("#GetLegislationByYear")
+        assert entry["content_type"] == "text/xml; charset=utf-8"
+        assert entry[PROVENANCE_KEY] == PROVENANCE_RESEARCH_RECORDING
+
+    def test_the_recordings_own_fetch_time_is_kept(self, store: RawStore) -> None:
+        """Not the import time: the acceptance's "keeps the original fetched_at"."""
+        ingest_recordings(store, [_recording()])
+
+        [manifest] = store.manifest_paths()
+        [entry] = json.loads(manifest.read_text())["entries"]
+        assert entry["fetched_at"] == "2026-12-13T22:31:20.000000Z"
+        assert store.latest()["research:641:leg_by_year_1989"]["fetched_at"] == (
+            "2026-12-13T22:31:20.000000Z"
+        )
+
+    def test_one_import_is_one_run(self, store: RawStore) -> None:
+        ingest_recordings(store, [_recording("a", b"<a/>"), _recording("b", b"<b/>")])
+
+        [manifest] = store.manifest_paths()
+        entries = json.loads(manifest.read_text())["entries"]
+        assert [e["resource_id"] for e in entries] == ["research:641:a", "research:641:b"]
+
+    def test_a_digest_mismatch_writes_nothing(self, store: RawStore) -> None:
+        """Every recording is checked before the first byte is written, so one bad digest
+        leaves the store as it was — not a half-imported audit."""
+        with pytest.raises(ValueError, match="sha256"):
+            ingest_recordings(
+                store, [_recording("a", b"<a/>"), _recording("b", b"<b/>", sha256="0" * 64)]
+            )
+        assert store.manifest_paths() == []
+        assert not store.objects_dir.exists()
+
+    def test_an_empty_body_is_refused(self, store: RawStore) -> None:
+        with pytest.raises(ValueError, match="empty"):
+            ingest_recordings(store, [_recording(body=b"")])
+        assert store.manifest_paths() == []
+
+    def test_a_non_http_url_is_refused(self, store: RawStore) -> None:
+        bad = dataclasses.replace(_recording(), url="file:///home/x/cassettes/a.yaml")
+        with pytest.raises(ValueError, match="url"):
+            ingest_recordings(store, [bad])
+        assert store.manifest_paths() == []
+
+    def test_a_naive_fetch_time_is_refused(self, store: RawStore) -> None:
+        """A timestamp with no zone would be read as the host's local time: refuse it."""
+        bad = dataclasses.replace(_recording(), fetched_at=datetime(2026, 12, 13, 22, 31, 20))
+        with pytest.raises(ValueError, match="fetched_at"):
+            ingest_recordings(store, [bad])
+
+    def test_an_id_outside_the_research_prefix_is_refused(self, store: RawStore) -> None:
+        """The import never writes a harvest's own ids: adoption is the harvest's act."""
+        bad = dataclasses.replace(_recording(), resource_id="committees:2025-26")
+        with pytest.raises(ValueError, match="research:"):
+            ingest_recordings(store, [bad])
+
+    def test_one_id_twice_in_one_import_is_refused(self, store: RawStore) -> None:
+        with pytest.raises(ValueError, match="twice"):
+            ingest_recordings(store, [_recording(), _recording()])
+
+    def test_a_rerun_skips_what_is_already_imported(self, store: RawStore) -> None:
+        ingest_recordings(store, [_recording()])
+
+        again = ingest_recordings(store, [_recording()])
+
+        assert again.imported == []
+        assert again.already == ["research:641:leg_by_year_1989"]
+        assert len(store.manifest_paths()) == 1
+
+    def test_a_different_body_under_an_imported_id_is_refused(self, store: RawStore) -> None:
+        ingest_recordings(store, [_recording()])
+
+        with pytest.raises(ValueError, match="already"):
+            ingest_recordings(store, [_recording(body=b"<other/>")])
+        assert len(store.manifest_paths()) == 1
+
+    def test_a_dry_run_checks_everything_and_writes_nothing(self, store: RawStore) -> None:
+        result = ingest_recordings(store, [_recording()], dry_run=True)
+
+        assert result.imported == ["research:641:leg_by_year_1989"]
+        assert store.manifest_paths() == []
+        assert not store.objects_dir.exists()
+        with pytest.raises(ValueError, match="sha256"):
+            ingest_recordings(store, [_recording(sha256="0" * 64)], dry_run=True)
+
+    def test_the_integrity_sweep_reads_an_import_like_any_fetch(self, store: RawStore) -> None:
+        ingest_recordings(store, [_recording("a", b"<a/>"), _recording("b", b"<b/>")])
+
+        result = verify_store(store.root, store.source)
+
+        assert result.clean
+        assert result.objects_verified == 2
