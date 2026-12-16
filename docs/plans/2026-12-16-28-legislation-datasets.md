@@ -29,6 +29,19 @@ Legislation is the mission's core, and none of it is harvested. The audit found:
 
 Each decision has a recommendation, in **bold**. The settled 12-14 decisions are not reopened.
 
+**Owner, 2026-12-16:**
+
+| Decision | Outcome |
+|---|---|
+| D1 | agreed |
+| D1b | **open.** S1 is rejected: files must be labelled stably, and "current" moves every biennium. Gzip is split out to #739 |
+| D2 | agreed |
+| D3 | agreed, with new-legislation monitoring added (below) |
+| D4 | agreed, follow-up #740 |
+| D5 | agreed |
+| D6 | agreed |
+| D7 | agreed, newest first: 2025-26, then 2023-24, then down to 1991-92 |
+
 ### D1. Dataset contracts
 
 Five datasets, conformed tier, each at `1.0.0`, with a `FieldDoc` on every column and enums
@@ -96,13 +109,19 @@ not assumed.
   heaviest introduction day.
 - After two session weeks, the share of versions whose `first_seen` and `settled` lists differ
   shows what the nightly resolution loses.
+- **Owner, 12-16: monitoring for new legislation as well.** The poll must also catch
+  legislation introduced throughout the session, and most of all in the run-up to the house of
+  origin cutoff (about mid-session, set by the session calendar). So the cadence varies over the
+  session: sparse early, dense before the cutoff, sparse after. The cutoff dates are a WA
+  calendar fact for `usa-wa-common`, which does not model them yet. That poll is the same
+  follow-up as below, decided by about 01-25.
 - If the share is material, the poll is a small follow-up: `IntroducedSince(today)` plus
   `GetSponsors` per new version, hourly 16:00–01:00Z on session days, in its own unit.
   That unit is another host write.
 
 ### D4. `bill_lineage`
 
-**Recommend not in #28.** The only candidate link, the drafting `Request` number, is
+**Owner: not in #28; follow-up #740.** The only candidate link, the drafting `Request` number, is
 unverified (Q2.5). A same-proposal link would be an adjudicated fact, which needs an audit of
 its own. A parked follow-up issue, if you want one.
 
