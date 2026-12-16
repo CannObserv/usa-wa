@@ -148,7 +148,7 @@ counted at about 2 a second.
 **Recommend `usa-wa-legislation-backfill.timer` at 11:00Z daily (03:00 PST), 60 minutes:**
 
 - **The stop:** `--budget-minutes 55` stops cleanly at a chunk edge (C9), and
-  `RuntimeMaxSec=3900` is only the backstop.
+  `TimeoutStartSec=3900` is only the backstop (as built: a oneshot ignores `RuntimeMaxSec=`).
 - **The pace** is the nightly's, sustained for an hour at the quietest hour.
 - **In session it keeps the same slot,** with one guard added: it starts only if today's nightly
   legislation stage has landed its bulk wire (a raw-store fact), so it never runs ahead of the
@@ -194,26 +194,36 @@ recording, through the paced client.
 
    All eight are added to `test_no_prefix_is_a_prefix_of_another`.
 3. **The settled rule, in `usa-wa-common`.** The 24-hour cosponsor window, and
-   `sponsors_settle_on(introduced_date, session_start)` = max of the two + 2 days (C10).
+   `sponsors_settled_on(introduced_date)` = introduced + 2 days. As built: the C10
+   session-start fallback is not needed — the recorded `GetPrefiledLegislation()` (12-16) shows
+   every prefiled bill's `IntroducedDate` is the `0001-01-01` sentinel, so a prefiled version is
+   asked once on first sight and settled from its real introduced date when the session gives it one.
 4. **Adoption.**
    - `clearinghouse_core.rawstore.adopt_recording(run, store, research_id, resource_id)`
      records the held object under the harvest's id. It copies nothing, keeps the recording's
      `fetched_at`, and stamps `provenance: research-recording` and `adopted_from`.
-   - **An explicit table of the 39 mappings** (C2), each pinned by a test to `LEDGER.tsv`'s
-     arguments.
-   - **The harvest and the backfill adopt before they ask.** A held recording is never fetched,
-     and no separate one-shot is needed.
+   - **An explicit table of the 52 mappings** (C2, revised), each pinned by a test to
+     `LEDGER.tsv`'s arguments: 36 `ByYear`, the two `IntroducedSince`, 2025-26's whole status
+     range, and the 13 January windows — adoptable once status windows went monthly (step 5).
+   - **The backfill adopts before it asks.** A held recording is never fetched, and no
+     separate one-shot is needed. (As built: only the backfill; every mapping is a closed
+     biennium's, which the nightly never asks.)
 5. **The nightly stage, as its own job.** `usa_wa_adapter_legislature.legislation.raw_harvest`
    (ledger slug `wsl-legislation`) joins the harvest loop in `pipeline-nightly.sh`, so a
    failure is contained. Each night, for the filing biennium:
    - `legislation-types:`, the `ByYear` list of each year up to the current one, and
      `IntroducedSince(since)`;
    - `GetPrefiledLegislation()` until the session starts;
-   - the trailing 7-day status window, and the whole biennium's on Sundays;
+   - the trailing 7-day status window, and on Sundays every month since the filing window
+     opened (as built: **monthly windows**, here and in the backfill — #641's January windows
+     took 0.4–4 s and 2025-26's whole range 82 s, against the 30 s per-read bound, #669);
    - `GetLegislation` for numbers listed only by `ByYear`, when the number is new or shows
      trailing status activity;
    - `bill-sponsors:` for each new non-engrossed version, and `bill-sponsors-settled:` once
-     `sponsors_settle_on` has passed.
+     `sponsors_settled_on` has passed. As built: never for the sponsorless types, `GA`
+     appointments and `I` initiatives.
+   - The since-date (C6, settled by the one recorded call): the filing window's first Monday,
+     2026-12-07 for 2027-28.
 
    A per-night cap on sponsor asks (default 1,500, about 12.5 min) carries the remainder to the
    next night, so a surprise cannot breach 1,800 s.
@@ -224,7 +234,8 @@ recording, through the paced client.
    - the session guard (D6);
    - the D7 order.
 
-   Within a biennium it asks the lists, then the whole status range (2001-02 on), then
+   Within a biennium it asks the lists, then the monthly status windows no held window covers
+   (2001-02 on), then
    `GetLegislation` (per number, or only the list-only numbers where a bulk recording is held),
    then the settled sponsors for non-engrossed versions.
 7. **Units and docs.**
@@ -279,8 +290,10 @@ timer each need your explicit OK.
 
 ## Known limits
 
-- **The 13 January status windows and the passed-legislature recording are not adopted.** Each
-  window is a subset of a whole-biennium range that the backfill must ask anyway (C2).
+- **The passed-legislature recording is not adopted** (no harvest asks that operation). The 13
+  January windows are, since the windows went monthly.
+- **The nightly harvest and the backfill are separate jobs; the nightly lands nothing for a
+  closed biennium.** 2025-26 is the backfill's first, from the first 11:00Z run after deploy.
 - **#641's 274 small cassettes are not imported into the raw store.** About 172 `GetSponsors`
   and 100 `GetLegislation` samples, about 2 min of wire, are asked again by the backfill. They
   serve as test fixtures only.
