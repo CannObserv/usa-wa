@@ -344,11 +344,12 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "the first caucus revision naming it, a consumer that stores one start date takes "
         "valid_from_latest where it differs from valid_from (#727): the first evidence the "
         "caucus had decided. A member-elect (chamber-house-elect, chamber-senate-elect, "
-        "#600) starts on general election day, the valid_from a consumer that stores one "
-        "start date keeps; its valid_from_latest is the first evidence of the result, which "
-        "a late listing only widens, not a decision still to come. Every other span keeps "
-        "valid_from too: a dated month or year window, or an observed or derived start, "
-        "ends far later than the tenure began."
+        "#600) is dated from general election day: the race's call lies between it and "
+        "valid_from_latest, the first evidence of the result (a late listing only moves it "
+        "later), never a decision still to come. A consumer that stores one start date keeps "
+        "a member-elect's valid_from. Every other span keeps valid_from too: a dated month "
+        "or year window, or an observed or derived start, ends far later than the tenure "
+        "began."
     ),
     "valid_to_earliest": FieldDoc(
         "The earliest the true end can be: [valid_to_earliest, valid_to] holds it. Equal to "
