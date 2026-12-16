@@ -34,7 +34,7 @@ Each decision has a recommendation, in **bold**. The settled 12-14 decisions are
 | Decision | Outcome |
 |---|---|
 | D1 | agreed |
-| D1b | **open.** S1 is rejected: files must be labelled stably, and "current" moves every biennium. Gzip is split out to #739 |
+| D1b | **S2**: one dataset, one `data-<biennium>.csv` resource per biennium, unchanged files hard-linked into each new version. S1 is rejected: "current" moves every biennium, and labels must be stable. Gzip is split out to #739. PR B aims to publish before 01-08 anyway: the freeze is not assumed |
 | D2 | agreed |
 | D3 | agreed, with new-legislation monitoring added (below) |
 | D4 | agreed, follow-up #740 |
