@@ -19,7 +19,7 @@ import functools
 import hashlib
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal
 
@@ -751,3 +751,165 @@ class WSLClient:
                 f"parse_committees requires service='CommitteeService', got {self.service!r}"
             )
         return await asyncio.to_thread(self._parse_committees_sync, wire)
+
+    # --- LegislationService (#28) ---------------------------------------------------------
+    #
+    # One archival fetch and one offline parse per operation the legislation harvest calls.
+    # ``GetSponsors`` here is the per-**version** list, ``(biennium, billId)``; the member
+    # roster of the same name is ``SponsorService``'s, and the service guard keeps the two
+    # apart. A fault (a biennium below the 1991-92 floor, an ``IL26-…`` initiative id handed
+    # to ``GetSponsors``) propagates: the harvest contains and counts it.
+
+    def _require_legislation(self, method: str) -> None:
+        if self.service != "LegislationService":
+            raise ValueError(
+                f"{method} requires service='LegislationService', got {self.service!r}"
+            )
+
+    def _archived(self, result: Any) -> WireFetch:
+        """The just-returned operation's derived rows plus the wire it came from."""
+        serialized = serialize_object(result, dict)
+        return WireFetch(
+            records=list(serialized) if serialized is not None else [],
+            wire=self._transport.last_wire or b"",
+            content_type=self._transport.last_content_type or "text/xml",
+        )
+
+    def _status_changes_operation(self) -> Any:
+        """The binding's ``GetLegislativeStatusChanges``, refused unless it is the
+        ``ByDateRange`` overload (#28 C5): zeep keeps one of the three under the shared name,
+        and a different choice would send a date range to a per-bill operation."""
+        operation = self._ensure_client().service._binding.get("GetLegislativeStatusChanges")
+        if not operation.soapaction.endswith("/GetLegislativeStatusChangesByDateRange"):
+            raise RuntimeError(
+                f"zeep bound GetLegislativeStatusChanges to {operation.soapaction!r}, "
+                "not the ByDateRange overload"
+            )
+        return operation
+
+    def _fetch_legislation_types_sync(self) -> WireFetch:
+        return self._archived(self._ensure_client().service.GetLegislationTypes())
+
+    def _fetch_legislation_by_year_sync(self, year: int) -> WireFetch:
+        return self._archived(self._ensure_client().service.GetLegislationByYear(year=year))
+
+    def _fetch_legislation_sync(self, biennium: str, bill_number: int) -> WireFetch:
+        return self._archived(
+            self._ensure_client().service.GetLegislation(biennium=biennium, billNumber=bill_number)
+        )
+
+    def _fetch_legislation_introduced_since_sync(self, since: date) -> WireFetch:
+        return self._archived(
+            self._ensure_client().service.GetLegislationIntroducedSince(
+                sinceDate=datetime(since.year, since.month, since.day)
+            )
+        )
+
+    def _fetch_prefiled_legislation_sync(self) -> WireFetch:
+        return self._archived(self._ensure_client().service.GetPrefiledLegislation())
+
+    def _fetch_legislative_status_changes_sync(
+        self, biennium: str, begin: date, end: date
+    ) -> WireFetch:
+        self._status_changes_operation()
+        return self._archived(
+            self._ensure_client().service.GetLegislativeStatusChanges(
+                biennium=biennium,
+                beginDate=datetime(begin.year, begin.month, begin.day),
+                endDate=datetime(end.year, end.month, end.day),
+            )
+        )
+
+    def _fetch_bill_sponsors_sync(self, biennium: str, bill_id: str) -> WireFetch:
+        return self._archived(
+            self._ensure_client().service.GetSponsors(biennium=biennium, billId=bill_id)
+        )
+
+    async def fetch_legislation_types(self) -> WireFetch:
+        """``GetLegislationTypes()``: the type vocabulary (seven codes on 2026-12-13)."""
+        self._require_legislation("fetch_legislation_types")
+        return await asyncio.to_thread(self._fetch_legislation_types_sync)
+
+    async def fetch_legislation_by_year(self, year: int) -> WireFetch:
+        """``GetLegislationByYear(year)``: the ``LegislationInfo`` of every version with status
+        history in ``year`` (#641 Q1: from 1991; inactive versions are missing)."""
+        self._require_legislation("fetch_legislation_by_year")
+        return await asyncio.to_thread(self._fetch_legislation_by_year_sync, year)
+
+    async def fetch_legislation(self, biennium: str, bill_number: int) -> WireFetch:
+        """``GetLegislation(biennium, billNumber)``: every version of one number, both
+        measures where an initiative shares a House bill's number (#641 Q2.3)."""
+        self._require_legislation("fetch_legislation")
+        return await asyncio.to_thread(self._fetch_legislation_sync, biennium, bill_number)
+
+    async def fetch_legislation_introduced_since(self, since: date) -> WireFetch:
+        """``GetLegislationIntroducedSince(sinceDate)``: the bulk ``Legislation`` records of
+        every version introduced on or after ``since``, across bienniums (#641 Q1)."""
+        self._require_legislation("fetch_legislation_introduced_since")
+        return await asyncio.to_thread(self._fetch_legislation_introduced_since_sync, since)
+
+    async def fetch_prefiled_legislation(self) -> WireFetch:
+        """``GetPrefiledLegislation()``: the coming biennium's prefiled ``Legislation`` records,
+        the only list of them before the session opens (#28 C6). ``IntroducedDate`` is the
+        0001-01-01 sentinel until a bill is introduced (the 2026-12-16 recording)."""
+        self._require_legislation("fetch_prefiled_legislation")
+        return await asyncio.to_thread(self._fetch_prefiled_legislation_sync)
+
+    async def fetch_legislative_status_changes(
+        self, biennium: str, begin: date, end: date
+    ) -> WireFetch:
+        """``GetLegislativeStatusChangesByDateRange(biennium, beginDate, endDate)``: the
+        ``LegislativeStatus`` rows of ``biennium`` dated in ``[begin, end]``, loosely (#641 Q5:
+        a row outside the window can come back). Complete from 2001-02; empty before."""
+        self._require_legislation("fetch_legislative_status_changes")
+        return await asyncio.to_thread(
+            self._fetch_legislative_status_changes_sync, biennium, begin, end
+        )
+
+    async def fetch_bill_sponsors(self, biennium: str, bill_id: str) -> WireFetch:
+        """``LegislationService.GetSponsors(biennium, billId)``: one version's sponsor list."""
+        self._require_legislation("fetch_bill_sponsors")
+        return await asyncio.to_thread(self._fetch_bill_sponsors_sync, biennium, bill_id)
+
+    async def _parse_legislation_wire(self, method: str, operation: str, wire: bytes) -> list:
+        self._require_legislation(method)
+        return await asyncio.to_thread(self._replay, operation, wire)
+
+    async def parse_legislation_types(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``GetLegislationTypes`` envelope offline."""
+        return await self._parse_legislation_wire(
+            "parse_legislation_types", "GetLegislationTypes", wire
+        )
+
+    async def parse_legislation_by_year(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``GetLegislationByYear`` envelope offline."""
+        return await self._parse_legislation_wire(
+            "parse_legislation_by_year", "GetLegislationByYear", wire
+        )
+
+    async def parse_legislation(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``GetLegislation`` envelope offline."""
+        return await self._parse_legislation_wire("parse_legislation", "GetLegislation", wire)
+
+    async def parse_legislation_introduced_since(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``GetLegislationIntroducedSince`` envelope offline."""
+        return await self._parse_legislation_wire(
+            "parse_legislation_introduced_since", "GetLegislationIntroducedSince", wire
+        )
+
+    async def parse_prefiled_legislation(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``GetPrefiledLegislation`` envelope offline."""
+        return await self._parse_legislation_wire(
+            "parse_prefiled_legislation", "GetPrefiledLegislation", wire
+        )
+
+    async def parse_legislative_status_changes(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``…ByDateRange`` envelope offline, through the collapsed
+        ``GetLegislativeStatusChanges`` operation (pinned to that overload by a test)."""
+        return await self._parse_legislation_wire(
+            "parse_legislative_status_changes", "GetLegislativeStatusChanges", wire
+        )
+
+    async def parse_bill_sponsors(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``LegislationService.GetSponsors`` envelope offline."""
+        return await self._parse_legislation_wire("parse_bill_sponsors", "GetSponsors", wire)

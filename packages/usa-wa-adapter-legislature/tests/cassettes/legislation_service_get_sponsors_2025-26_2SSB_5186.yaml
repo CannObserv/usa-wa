@@ -1,0 +1,48 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>2SSB
+      5186</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '270'
+      content-type:
+      - text/xml; charset=utf-8
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetSponsorsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetSponsorsResult><Sponsor><Id>456</Id><Name>Ways
+        &amp; Means</Name><LongName>Ways &amp; Means</LongName><Agency>Senate</Agency><Acronym>WM</Acronym><Type>Primary</Type><Order>0</Order><Phone
+        /><Email /><FirstName /><LastName /></Sponsor></GetSponsorsResult></GetSponsorsResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '590'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Sun, 13 Dec 2026 22:34:31 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="8cdd18febe9898a892a4a8237de96d13", dtSInfo;desc="0", dtRpid;desc="-708497307"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

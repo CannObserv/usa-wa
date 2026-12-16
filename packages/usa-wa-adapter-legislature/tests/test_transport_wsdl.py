@@ -86,13 +86,14 @@ def test_every_service_the_seam_parses_is_vendored() -> None:
         "CommitteeMeetingService",
         "SponsorService",
         "CommitteeActionService",
+        "LegislationService",
     ):
         assert vendored_wsdl(service).is_file()
 
 
 def test_an_unvendored_service_refuses_rather_than_falling_back_live() -> None:
     with pytest.raises(FileNotFoundError):
-        WSLClient.offline("LegislationService")
+        WSLClient.offline("AmendmentService")
 
 
 @pytest.mark.parametrize(("service", "cassette"), _wsdl_cassettes())
@@ -150,6 +151,7 @@ def test_the_cassette_scan_finds_every_vendored_service() -> None:
         "CommitteeMeetingService",
         "SponsorService",
         "CommitteeActionService",
+        "LegislationService",
     }
 
 

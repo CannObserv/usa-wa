@@ -1,0 +1,46 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetSponsors
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium><billId>HI
+      IL26-638</billId></GetSponsors></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '272'
+      content-type:
+      - text/xml; charset=utf-8
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetSponsors"'
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><soap:Fault><faultcode>soap:Server</faultcode><faultstring>Input
+        string was not in a correct format.</faultstring><detail /></soap:Fault></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private
+      content-length:
+      - '383'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Sun, 13 Dec 2026 22:34:47 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="6c9101b298b1aa6ec3b326bd1a6faaec", dtSInfo;desc="0", dtRpid;desc="-1808886646"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 500
+      message: Internal Server Error
+version: 1
