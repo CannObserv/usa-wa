@@ -79,7 +79,8 @@ STATUS_FLOOR = "2001-02"
 NIGHTLY_STATUS_DAYS = 7
 
 #: Sponsor asks a night at most, about 12.5 minutes at the 0.5 s courtesy rate: #641 Q3's
-#: busiest day is 292 new versions, each asked twice. The rest wait for the next night.
+#: busiest day is 292 new versions, each asked twice. The rest wait for the next night. Pinned
+#: to half the nightly unit's bound by scripts/tests/test_legislation_backfill_unit.py.
 SPONSOR_ASKS_PER_NIGHT = 1500
 
 SERVICE_URL = f"{WSL_BASE_URL}/LegislationService.asmx"

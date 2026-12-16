@@ -16,7 +16,11 @@ from clearinghouse_core.job import EXIT_DEGRADED, EXIT_OK
 from clearinghouse_core.testing import patch_job_runtime
 from usa_wa_adapter_legislature.committee_actions.passes import GUARD_SECONDS
 from usa_wa_adapter_legislature.legislation import raw_backfill as backfill_module
-from usa_wa_adapter_legislature.transport import DEFAULT_WSL_OPERATION_TIMEOUT
+from usa_wa_adapter_legislature.legislation.passes import SPONSOR_ASKS_PER_NIGHT
+from usa_wa_adapter_legislature.transport import (
+    DEFAULT_WSL_MIN_REQUEST_INTERVAL,
+    DEFAULT_WSL_OPERATION_TIMEOUT,
+)
 
 SERVICE = DEPLOY / "usa-wa-legislation-backfill.service"
 TIMER = DEPLOY / "usa-wa-legislation-backfill.timer"
@@ -79,3 +83,14 @@ def test_the_timeout_outlasts_the_budget_and_one_slow_stretch() -> None:
     budget = 55 * 60
     timeout = parse_seconds(unit_value(SERVICE, "Service", "TimeoutStartSec"))
     assert budget + GUARD_SECONDS + DEFAULT_WSL_OPERATION_TIMEOUT <= timeout
+
+
+PIPELINE = DEPLOY / "usa-wa-pipeline.service"
+
+
+def test_the_nightly_sponsor_cap_fits_half_the_pipeline_timeout() -> None:
+    """CR 3: the cap is what keeps a heavy session night inside the nightly's bound. At the
+    limiter's pace its asks take at most half the unit's ``TimeoutStartSec``, leaving the other
+    half for the rest of the stage, the other harvests and the build (about 7 min, 12-16)."""
+    timeout = parse_seconds(unit_value(PIPELINE, "Service", "TimeoutStartSec"))
+    assert SPONSOR_ASKS_PER_NIGHT * DEFAULT_WSL_MIN_REQUEST_INTERVAL <= timeout / 2
