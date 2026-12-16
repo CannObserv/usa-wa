@@ -19,7 +19,7 @@ from clearinghouse_core.rawstore import (
     research_resource_id,
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
-from usa_wa_adapter_legislature.legislation.adoption import ADOPTIONS, adopt_held
+from usa_wa_adapter_legislature.legislation.adoption import ADOPTIONS, adopt_held, adoptable
 from usa_wa_adapter_legislature.resources import (
     parse_legislation_list_resource_id,
     parse_legislation_since_resource_id,
@@ -105,3 +105,13 @@ def test_a_harvest_id_already_fetched_is_not_overwritten(tmp_path) -> None:
     run.close()
     entries = [e for p in store.manifest_paths() for e in json.loads(p.read_text())["entries"]]
     assert not any(e.get(ADOPTED_FROM_KEY) for e in entries)
+
+
+def test_adoptable_names_only_what_a_run_would_adopt(tmp_path) -> None:
+    """So a backfill opens no empty run (a manifest of nothing) on the nights after the first."""
+    store = _store_holding(tmp_path, ["leg_by_year_2023"])
+    assert adoptable(store.latest()) == [("leg_by_year_2023", "legislation-list:2023")]
+    run = store.open_run()
+    adopt_held(run, store.latest())
+    run.close()
+    assert adoptable(store.latest()) == []

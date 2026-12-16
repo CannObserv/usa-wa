@@ -30,12 +30,12 @@ def test_a_lost_fetch_degrades() -> None:
 
 
 def test_a_night_that_landed_nothing_degrades() -> None:
-    assert job_outcome(_counters(fetched=0, unchanged=0)).outcome == "degraded"
+    assert job_outcome(_counters(fetched=0)).outcome == "degraded"
 
 
 def test_an_unchanged_night_is_ok() -> None:
-    """The interim: every wire answers as it did yesterday."""
-    assert job_outcome(_counters(fetched=0, unchanged=6)).outcome == "ok"
+    """The interim: every wire answers as it did yesterday (``unchanged`` ⊂ ``fetched``)."""
+    assert job_outcome(_counters(fetched=6, unchanged=6)).outcome == "ok"
 
 
 def test_a_drifted_or_unchecked_binding_degrades() -> None:

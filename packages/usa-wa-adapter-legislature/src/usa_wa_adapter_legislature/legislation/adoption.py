@@ -48,16 +48,23 @@ ADOPTIONS: tuple[tuple[str, str], ...] = (
 )
 
 
+def adoptable(landed: dict[str, dict]) -> list[tuple[str, str]]:
+    """The mappings ``landed`` (the store's ``latest()``) holds the recording of and not yet the
+    harvest id: what :func:`adopt_held` would adopt now."""
+    return [
+        (name, target)
+        for name, target in ADOPTIONS
+        if target not in landed and research_resource_id(RESEARCH_ISSUE, name) in landed
+    ]
+
+
 def adopt_held(run: RawRun, landed: dict[str, dict]) -> list[str]:
     """Adopt every mapped recording ``landed`` (the store's ``latest()``) holds and whose
     harvest id it does not; returns the harvest ids adopted. A harvest id already present —
     adopted earlier, or fetched — is left alone, so this is safe to run every time."""
     adopted = []
-    for name, target in ADOPTIONS:
-        source = research_resource_id(RESEARCH_ISSUE, name)
-        if target in landed or source not in landed:
-            continue
-        adopt_recording(run, source, target)
+    for name, target in adoptable(landed):
+        adopt_recording(run, research_resource_id(RESEARCH_ISSUE, name), target)
         adopted.append(target)
     if adopted:
         logger.info("wsl_legislation_adopted", extra={"adopted": len(adopted)})

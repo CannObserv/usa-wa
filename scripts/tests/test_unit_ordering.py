@@ -139,6 +139,14 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
         "Before": set(),
         "OnFailure": NOTIFY,
     },
+    # The daily legislation backfill (#28, D6): egress to wslwebservices.leg.wa.gov, so
+    # network-online; the job ledger's row, so Postgres + migrate. Exit 4 on a failed fetch,
+    # exit 1 on a held lock → notify handler; a pause exits 0.
+    "usa-wa-legislation-backfill.service": {
+        "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
+        "Before": set(),
+        "OnFailure": NOTIFY,
+    },
     # The notify handler is itself a oneshot; it carries no ordering and must NOT
     # set OnFailure on itself (a failed alert send must not recurse).
     "usa-wa-notify-failure@.service": {"After": set(), "Before": set(), "OnFailure": set()},
@@ -150,6 +158,7 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
     "usa-wa-caucus-coc-recheck.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-leg-documents-recheck.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-wsl-availability-probe.timer": {"After": set(), "Before": set(), "OnFailure": set()},
+    "usa-wa-legislation-backfill.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-sos-results-archive-recheck.timer": {
         "After": set(),
         "Before": set(),

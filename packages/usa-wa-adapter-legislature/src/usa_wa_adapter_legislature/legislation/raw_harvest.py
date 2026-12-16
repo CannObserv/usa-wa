@@ -10,7 +10,7 @@ stay its own.
 
 Outcome: ``degraded`` when a fetch failed, when the night landed nothing at all, or when the
 ``LegislationService`` binding drifted from the vendored WSDL (#563) or the check crashed;
-else ``ok``. An unchanged night (the interim) is ``ok``.
+else ``ok``. An unchanged night (the interim: every wire as the store holds it) is ``ok``.
 """
 
 from __future__ import annotations
@@ -40,10 +40,9 @@ def _site_today() -> date:
 
 def job_outcome(counters: dict[str, Any]) -> JobResult:
     """``degraded`` on a lost fetch, an empty night, or a drifted or unchecked binding."""
-    landed_nothing = not counters.get("fetched") and not counters.get("unchanged")
     if (
         counters.get("errors")
-        or landed_nothing
+        or not counters.get("fetched")
         or counters.get("wsdl_drift")
         or counters.get("wsdl_check_failed")
     ):
