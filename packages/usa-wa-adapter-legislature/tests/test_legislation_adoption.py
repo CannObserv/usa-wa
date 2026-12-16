@@ -37,11 +37,11 @@ def _ledger() -> dict[str, tuple[str, dict]]:
         }
 
 
-def test_thirty_nine_recordings_stand_in_for_a_request() -> None:
-    """36 ``ByYear`` lists, the two bulk ``IntroducedSince`` calls and 2025-26's whole status
-    range. The 13 January windows are subsets of ranges the backfill asks anyway (C2)."""
-    assert len(ADOPTIONS) == 39
-    assert len({target for _, target in ADOPTIONS}) == 39
+def test_fifty_two_recordings_stand_in_for_a_request() -> None:
+    """36 ``ByYear`` lists, the two bulk ``IntroducedSince`` calls, 2025-26's whole status range,
+    and the 13 January windows, each exactly a month the backfill would ask."""
+    assert len(ADOPTIONS) == 52
+    assert len({target for _, target in ADOPTIONS}) == 52
 
 
 @pytest.mark.parametrize(("name", "target"), ADOPTIONS)
