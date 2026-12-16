@@ -190,7 +190,9 @@ report_failures() {
   done
 }
 
-for job in usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest; do
+# #28: legislation is its own job beside the WSL roster harvest (not inside it), so a
+# LegislationService failure is contained and named on its own (#331).
+for job in usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_legislature.legislation.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest; do
   skipped "$job" && continue
   if ! run_stage "$job" $UV python -m "$job"; then
     echo "pipeline-nightly: harvest failed (contained): $job" >&2

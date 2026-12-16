@@ -437,6 +437,8 @@ SHARED_STATE_WRITERS = (
 )
 HARVESTS = (
     "usa_wa_adapter_legislature.raw_harvest",
+    # #28: legislation, its own job beside the roster harvest
+    "usa_wa_adapter_legislature.legislation.raw_harvest",
     "usa_wa_adapter_pdc.raw_harvest",
     "usa_wa_adapter_sos.raw_harvest",
     # #695: the day-one Journals, nightly
@@ -656,3 +658,23 @@ def test_a_failed_journal_capture_is_counted_and_the_build_still_runs(run_nightl
     assert code == 1
     assert DBT_CONFORMED in _stages(lines)
     assert lines[-1].startswith(f"pipeline-nightly: failed stage: {JOURNALS} (exit 4)")
+
+
+LEGISLATION = "usa_wa_adapter_legislature.legislation.raw_harvest"
+
+
+def test_legislation_is_harvested_beside_the_roster_before_the_first_build(run_nightly):
+    """#28: its own stage after the WSL roster harvest, so a legislation failure is contained
+    and named on its own, and tonight's bills reach tonight's build."""
+    code, lines = run_nightly()
+    assert code == 0
+    stages = _stages(lines)
+    assert stages.index(LEGISLATION) == stages.index("usa_wa_adapter_legislature.raw_harvest") + 1
+    assert stages.index(LEGISLATION) < stages.index(DBT_INPUTS)
+
+
+def test_a_failed_legislation_harvest_is_counted_and_the_build_still_runs(run_nightly):
+    code, lines = run_nightly(STUB_FAIL=LEGISLATION)
+    assert code == 1
+    assert DBT_CONFORMED in _stages(lines)
+    assert lines[-1].startswith(f"pipeline-nightly: failed stage: {LEGISLATION} (exit 1)")
