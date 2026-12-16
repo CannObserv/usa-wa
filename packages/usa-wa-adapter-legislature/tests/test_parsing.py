@@ -15,11 +15,18 @@ import yaml
 
 from usa_wa_adapter_legislature import parsing
 from usa_wa_adapter_legislature.parsing import (
+    parse_bill_sponsors,
     parse_committee_executive_actions,
     parse_committee_meetings,
     parse_committee_members,
     parse_committees,
+    parse_legislation,
+    parse_legislation_by_year,
+    parse_legislation_introduced_since,
     parse_legislation_reported_out_of_committee,
+    parse_legislation_types,
+    parse_legislative_status_changes,
+    parse_prefiled_legislation,
     parse_sponsors,
 )
 from usa_wa_adapter_legislature.transport import WSLClient
@@ -75,6 +82,61 @@ PARSE_CASES = [
 ]
 
 
+FIXTURES = Path(__file__).parent / "fixtures" / "legislation"
+
+#: #28's ``LegislationService`` parsers: (parser, a stored wire's source, a field every row has).
+#: The vendored binding is the live one (``test_transport_wsdl``'s one-fact test over the
+#: ``…_types`` cassette), so these pin the seam's offline parse of real wires.
+LEGISLATION_PARSERS = (
+    parse_legislation_types,
+    parse_legislation_by_year,
+    parse_legislation,
+    parse_legislation_introduced_since,
+    parse_prefiled_legislation,
+    parse_legislative_status_changes,
+    parse_bill_sponsors,
+)
+LEGISLATION_CASES = [
+    (
+        parse_legislation_types,
+        "cassette",
+        "legislation_service_get_legislation_types.yaml",
+        "ShortLegislationType",
+    ),
+    (parse_legislation_by_year, "fixture", "by_year_2025_sample.xml", "BillId"),
+    (
+        parse_legislation,
+        "cassette",
+        "legislation_service_get_legislation_2025-26_1217.yaml",
+        "BillId",
+    ),
+    (
+        parse_legislation_introduced_since,
+        "fixture",
+        "introduced_since_2025-01-01_sample.xml",
+        "PrimeSponsorID",
+    ),
+    (
+        parse_prefiled_legislation,
+        "cassette",
+        "legislation_service_get_prefiled_legislation_2026-12-16.yaml",
+        "IntroducedDate",
+    ),
+    (
+        parse_legislative_status_changes,
+        "fixture",
+        "status_2025-26_hb1217_sga9061.xml",
+        "HistoryLine",
+    ),
+    (
+        parse_bill_sponsors,
+        "cassette",
+        "legislation_service_get_sponsors_2025-26_2SSB_5186.yaml",
+        "Order",
+    ),
+]
+
+
 def _stored_envelope(cassette: str) -> bytes:
     """The recorded operation response — the wire the raw store archives."""
     interactions = yaml.safe_load((CASSETTE_DIR / cassette).read_text())["interactions"]
@@ -91,6 +153,7 @@ def cold_parse_clients(monkeypatch: pytest.MonkeyPatch) -> None:
         parsing._meeting_client,
         parsing._sponsor_client,
         parsing._action_client,
+        parsing._legislation_client,
     ):
         monkeypatch.setattr(client, "_client", None)
 
@@ -102,6 +165,8 @@ def test_empty_wire_parses_to_empty_list_offline() -> None:
     assert parse_committee_meetings(b"") == []
     assert parse_committee_executive_actions(b"") == []
     assert parse_legislation_reported_out_of_committee(b"") == []
+    for parse in LEGISLATION_PARSERS:
+        assert parse(b"") == []
 
 
 @pytest.mark.parametrize(("parse", "live_parse", "service", "cassette"), PARSE_CASES)
@@ -122,3 +187,19 @@ def test_parses_stored_envelope_with_network_blocked(
     request.getfixturevalue("cold_parse_clients")
     request.getfixturevalue("no_network")
     assert parse(wire) == expected
+
+
+@pytest.mark.parametrize(("parse", "kind", "source", "field"), LEGISLATION_CASES)
+def test_legislation_wires_parse_with_network_blocked(
+    request: pytest.FixtureRequest,
+    parse: Callable[[bytes], list[dict[str, Any]]],
+    kind: str,
+    source: str,
+    field: str,
+) -> None:
+    wire = _stored_envelope(source) if kind == "cassette" else (FIXTURES / source).read_bytes()
+    request.getfixturevalue("cold_parse_clients")
+    request.getfixturevalue("no_network")
+    rows = parse(wire)
+    assert rows
+    assert all(field in row for row in rows)
