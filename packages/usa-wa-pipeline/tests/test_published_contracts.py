@@ -289,6 +289,23 @@ def test_the_projected_officer_vocabularies_are_accepted_and_described() -> None
     assert "Chair-elect" in _dataset("roles").fields["name"].description
 
 
+def test_the_one_date_rule_is_scoped_to_projected_committee_officers() -> None:
+    """#736: the one-date reading (#727) is for ``committee-*-elect`` alone. A member-elect
+    (#600) starts on election day, and its ``valid_from_latest`` is the first evidence, not a
+    decision still to come: a consumer that took the rule for every ``-elect`` kind would re-date
+    the member-elects."""
+    sentences = _dataset("assignments").fields["valid_from_latest"].description.split(". ")
+    one_date = [s for s in sentences if "takes valid_from_latest" in s]
+    assert len(one_date) == 1
+    assert "committee-*-elect" in one_date[0]
+    assert "member-elect" not in one_date[0]
+    member_elect = [s for s in sentences if "member-elect" in s]
+    assert len(member_elect) == 1
+    assert all(kind in member_elect[0] for kind in ELECT_KINDS)
+    assert "election day" in member_elect[0]
+    assert "first evidence" in member_elect[0]
+
+
 def test_a_dated_officer_start_is_described() -> None:
     """#675: start_basis says where an officer's dated start comes from."""
     assert "Journal" in _dataset("assignments").fields["start_basis"].description
