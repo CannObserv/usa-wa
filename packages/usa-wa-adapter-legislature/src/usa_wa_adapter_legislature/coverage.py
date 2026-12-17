@@ -39,6 +39,33 @@ COMMITTEE_MEMBERSHIP = "committee_membership"
 #: committee-officer sightings (#649 archives them, #650 builds officer roles from them).
 COMMITTEE_OFFICERS = "committee_officers"
 
+#: LegislationService (#28), the #641 audit's dimensions (audited 2026-12-13): the by-year
+#: version listing, the per-number record, the bulk introduced-since list, the status history,
+#: the per-version sponsor list, and the committee a substitute names as its sponsor.
+LEGISLATION_LIST = "legislation_list"
+LEGISLATION_RECORD = "legislation_record"
+LEGISLATION_BULK_SINCE = "legislation_bulk_since"
+LEGISLATION_STATUS_HISTORY = "legislation_status_history"
+BILL_SPONSORS = "bill_sponsors"
+BILL_COMMITTEE_SPONSORS = "bill_committee_sponsors"
+
+_LEGISLATION_AUDIT = date(2026, 12, 13)
+
+
+def _legislation(
+    dimension: str, start: str, end: str | None, status: CoverageStatus, notes: str
+) -> CoverageClaim:
+    return CoverageClaim(
+        source_slug=WSL_SOURCE_SLUG,
+        dimension=dimension,
+        range_start=start,
+        range_end=end,
+        status=status,
+        audited_at=_LEGISLATION_AUDIT,
+        notes=notes,
+    )
+
+
 WSL_COVERAGE: tuple[CoverageClaim, ...] = (
     CoverageClaim(
         source_slug=WSL_SOURCE_SLUG,
@@ -85,6 +112,74 @@ WSL_COVERAGE: tuple[CoverageClaim, ...] = (
             "(Senate and House Rules) has none."
         ),
     ),
+    # #641's CoverageClaim table (docs/research/2026-12-13-wsl-legislation-audit.md).
+    _legislation(
+        LEGISLATION_LIST,
+        "1991-92",
+        None,
+        CoverageStatus.verified,
+        "GetLegislationByYear answers from 1991; 1990 and 1989 fault. 2 calls per biennium. "
+        "Lists only versions with status history: inactive versions are missing (2025-26: "
+        "340), so it is not the complete version set.",
+    ),
+    _legislation(
+        LEGISLATION_RECORD,
+        "1991-92",
+        None,
+        CoverageStatus.verified,
+        "GetLegislation(biennium, billNumber) returns every version of the number, both "
+        "measures where an initiative and a House bill share one. 1989-90 faults.",
+    ),
+    _legislation(
+        LEGISLATION_BULK_SINCE,
+        "2023-24",
+        None,
+        CoverageStatus.verified,
+        "GetLegislationIntroducedSince(date) has no upper bound and spans bienniums "
+        "(2023-01-01: 10,046 rows). It lacks Senate resolutions and some appointments. Earlier "
+        "since-dates were not tried.",
+    ),
+    _legislation(
+        LEGISLATION_STATUS_HISTORY,
+        "2001-02",
+        None,
+        CoverageStatus.verified,
+        "The date-range and per-bill operations agree exactly. Complete per bill, not a "
+        "window; WSL applies a date window loosely (rows dated outside it).",
+    ),
+    _legislation(
+        LEGISLATION_STATUS_HISTORY,
+        "1991-92",
+        "1999-00",
+        CoverageStatus.absent,
+        "Empty, not a fault, for 1997-98 and 1999-00 (date range) and for 1991-92 and 1995-96 "
+        "(per bill).",
+    ),
+    _legislation(
+        BILL_SPONSORS,
+        "1991-92",
+        None,
+        CoverageStatus.verified,
+        "Per-version GetSponsors: 172 sampled calls, 0 unmatched ids. Faults on IL26-... "
+        "initiative ids. Engrossed versions duplicate every row. Order starts at 0 or 1 by era.",
+    ),
+    _legislation(
+        BILL_COMMITTEE_SPONSORS,
+        "2025-26",
+        None,
+        CoverageStatus.verified,
+        "40 of 40 sampled 2025-26 substitutes name the reporting committee. The start is a "
+        "bound from the sample, not a measured edge.",
+    ),
+    _legislation(
+        BILL_COMMITTEE_SPONSORS,
+        "1991-92",
+        "2023-24",
+        CoverageStatus.assumed,
+        "Served but incomplete: 9 of 24 sampled substitutes (1991-92 to 2021-22) name a "
+        "committee, 15 are empty. 2023-24 was not sampled. CoverageStatus has no partial, so "
+        "the rate lives here.",
+    ),
 )
 """Every coverage claim the WSL source makes. Seeded by ``provisioning.get_or_create_source``."""
 
@@ -98,3 +193,9 @@ COMMITTEE_MEMBERSHIP_COVERAGE = claim_for(WSL_COVERAGE, COMMITTEE_MEMBERSHIP)
 
 #: The committee-officer claim — the floor ``stg_wsl_committee_officers`` is tested against.
 COMMITTEE_OFFICERS_COVERAGE = claim_for(WSL_COVERAGE, COMMITTEE_OFFICERS)
+
+#: The legislation record's claim: the backfill's floor (#28).
+LEGISLATION_RECORD_COVERAGE = claim_for(WSL_COVERAGE, LEGISLATION_RECORD)
+
+#: The status history's served claim: the floor the backfill asks status windows from.
+LEGISLATION_STATUS_COVERAGE = claim_for(WSL_COVERAGE, LEGISLATION_STATUS_HISTORY)

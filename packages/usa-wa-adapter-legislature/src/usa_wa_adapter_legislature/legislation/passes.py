@@ -38,6 +38,10 @@ from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import RawRun, RawStore, record_fetch
 from clearinghouse_domain_legislative.terms import biennium_start_year, parse_biennium
 from usa_wa_adapter_legislature.committee_actions.passes import Paused, RunRoller
+from usa_wa_adapter_legislature.coverage import (
+    LEGISLATION_RECORD_COVERAGE,
+    LEGISLATION_STATUS_COVERAGE,
+)
 from usa_wa_adapter_legislature.legislation.versions import (
     bill_numbers,
     sponsor_versions,
@@ -70,10 +74,10 @@ from usa_wa_common.legislative_calendar import filing_window
 logger = get_logger(__name__)
 
 #: ``GetLegislation`` and ``GetLegislationByYear`` answer from 1991-92; 1989-90 faults (#641 Q1).
-LEGISLATION_FLOOR = "1991-92"
+LEGISLATION_FLOOR = LEGISLATION_RECORD_COVERAGE.range_start
 
 #: Status history is complete from 2001-02 and empty, not a fault, before it (#641 Q5).
-STATUS_FLOOR = "2001-02"
+STATUS_FLOOR = LEGISLATION_STATUS_COVERAGE.range_start
 
 #: The nightly's trailing status window, today included: a missed night or two is re-read.
 NIGHTLY_STATUS_DAYS = 7
