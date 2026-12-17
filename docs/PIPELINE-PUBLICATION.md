@@ -142,7 +142,9 @@ sweep finishes a crashed prune and no reader ever sees a half-removed version.
 
 **Trigger, not mechanism.** Open a pruner issue when `data/datasets/` passes
 **1 G** (211 M on 2026-12-03, about 5 M/day; #649's backfill adds ~28k rows at 352 B each to
-every daily `stg_raw_fetches` version, ~15 M/day after it, so late January 2027), or
+every daily `stg_raw_fetches` version, ~15 M/day after it, so late January 2027; an upper
+bound since that ledger's 3.0.0 split by fetch month, which re-writes only the months a night
+touched, and `du` counts a hard-linked month once), or
 when the #394 headroom sensor alerts and this tree is among the causes. The sensor
 alerts at 85% of `/` used, about 3.75 G free of 25 G (`alert_at_percent` in
 `/etc/cannobserv/disk-gc/disk-gc.conf`). Nothing watches the 1 G figure.
