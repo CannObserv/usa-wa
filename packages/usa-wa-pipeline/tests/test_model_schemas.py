@@ -32,6 +32,13 @@ from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.fetches import FETCH_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal_presiding import PRESIDING_SCHEMA
+from usa_wa_pipeline.staging.legislation import (
+    ACTION_SCHEMA,
+    BILL_SPONSOR_SCHEMA,
+    COMPANION_SCHEMA,
+    LEGISLATION_SCHEMA,
+    LEGISLATION_TYPE_SCHEMA,
+)
 from usa_wa_pipeline.staging.pdc import WINNER_SCHEMA
 from usa_wa_pipeline.staging.roster import ROSTER_OFFICER_SCHEMA, ROSTER_SCHEMA
 from usa_wa_pipeline.staging.sos import ARCHIVE_HOUSE_SCHEMA, ELECTION_SCHEMA, RESULT_SCHEMA
@@ -56,10 +63,15 @@ MODEL_SCHEMAS = {
     "stg_sos_archive_house": ARCHIVE_HOUSE_SCHEMA,
     "stg_sos_election": ELECTION_SCHEMA,
     "stg_sos_results": RESULT_SCHEMA,
+    "stg_wsl_bill_actions": ACTION_SCHEMA,
+    "stg_wsl_bill_companions": COMPANION_SCHEMA,
+    "stg_wsl_bill_sponsors": BILL_SPONSOR_SCHEMA,
     "stg_wsl_committee_members": COMMITTEE_MEMBER_SCHEMA,
     "stg_wsl_committee_officers": COMMITTEE_OFFICER_SCHEMA,
     "stg_wsl_committees": COMMITTEE_SCHEMA,
     "stg_wsl_first_seen": FIRST_SEEN_SCHEMA,
+    "stg_wsl_legislation": LEGISLATION_SCHEMA,
+    "stg_wsl_legislation_types": LEGISLATION_TYPE_SCHEMA,
     "stg_wsl_meetings": MEETING_SCHEMA,
     "stg_wsl_sponsors": SPONSOR_SCHEMA,
     "match_roster_wsl": LINK_SCHEMA,
