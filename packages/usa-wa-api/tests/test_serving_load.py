@@ -22,6 +22,7 @@ from usa_wa_api.serving.load import (
     catalog_entries,
     coerce_row,
     create_serving_tables,
+    datapackage_resources,
     dataset_rows,
     ensure_serving_schema,
     load_serving,
@@ -29,6 +30,7 @@ from usa_wa_api.serving.load import (
     verify_contract,
     verify_header,
     verify_payload,
+    verify_resources,
 )
 from usa_wa_api.serving.schema import SCHEMA, SERVING_TABLES, Assignment, LoadState, Person
 
@@ -475,3 +477,124 @@ async def test_an_undrifted_table_is_left_alone(db_session) -> None:
 
     rows = await connection.exec_driver_sql(f'select role_key from "{SCHEMA}".roles')
     assert [row[0] for row in rows] == ["canary"]
+
+
+# --- #28 D1 (owner, 12-17): stg_raw_fetches publishes one file per fetch month ---
+
+
+def _fetch_row(resource_id: str, fetched_at: str) -> dict:
+    return {
+        "source": "usa_wa_legislature",
+        "resource_id": resource_id,
+        "sha256": "abc123",
+        "fetched_at": fetched_at,
+        "run_id": "20261217T110000-000000",
+        "url": "https://wslwebservices.leg.wa.gov/",
+        "bytes": 10,
+        "content_type": "text/xml",
+    }
+
+
+def _publish_months(root: Path, version: str, months: dict[str, list[dict]]) -> dict:
+    """Write ``stg_raw_fetches`` the way a month-partitioned publish does; its catalog entry."""
+    name = "stg_raw_fetches"
+    version_dir = root / name / version
+    version_dir.mkdir(parents=True)
+    header = [field["name"] for field in RAW_FETCH_FIELDS]
+    resources = []
+    for month, rows in months.items():
+        lines = [",".join(header)]
+        lines += [",".join(str(row[k]) for k in header) for row in rows]
+        payload = "\n".join(lines) + "\n"
+        path = f"data-{month}.csv"
+        (version_dir / path).write_text(payload)
+        resources.append(
+            {
+                "name": f"{name}-{month}",
+                "path": path,
+                "hash": "sha256:" + hashlib.sha256(payload.encode()).hexdigest(),
+                "rows": len(rows),
+                "schema": {"fields": RAW_FETCH_FIELDS},
+            }
+        )
+    (version_dir / "datapackage.json").write_text(
+        json.dumps({"name": name, "version": version, "resources": resources})
+    )
+    entry = {
+        "name": name,
+        "tier": "staging",
+        "latest_version": version,
+        "rows": sum(len(rows) for rows in months.values()),
+        "hash": "sha256:" + "d" * 64,
+        "partition_by": "fetched_at",
+        "partition_grain": "month",
+    }
+    (root / "catalog.json").write_text(json.dumps({"datasets": [entry]}))
+    return entry
+
+
+MONTHS = {
+    "2026-11": [_fetch_row("a", "2026-11-03T08:00:00.000000Z")],
+    "2026-12": [
+        _fetch_row("b", "2026-12-01T08:00:00.000000Z"),
+        _fetch_row("c", "2026-12-17T08:00:00.000000Z"),
+    ],
+}
+
+
+def test_every_partition_is_read(tmp_path) -> None:
+    _publish_months(tmp_path, "v1", MONTHS)
+    resources = datapackage_resources(tmp_path, "stg_raw_fetches", "v1")
+    assert [r["path"] for r in resources] == ["data-2026-11.csv", "data-2026-12.csv"]
+    _header, rows = read_dataset(tmp_path, "stg_raw_fetches", "v1", resources[1]["path"])
+    assert [row["resource_id"] for row in rows] == ["b", "c"]
+
+
+def test_each_partition_is_verified_against_its_own_digest(tmp_path) -> None:
+    _publish_months(tmp_path, "v1", MONTHS)
+    path = tmp_path / "stg_raw_fetches" / "v1" / "data-2026-11.csv"
+    path.write_text(path.read_text().replace("abc123", "forged"))
+    resources = datapackage_resources(tmp_path, "stg_raw_fetches", "v1")
+    problems = verify_payload(tmp_path, "stg_raw_fetches", "v1", resources[0])
+    assert problems and "data-2026-11.csv" in problems[0] and "sha256" in problems[0]
+    assert verify_payload(tmp_path, "stg_raw_fetches", "v1", resources[1]) == []
+
+
+@pytest.mark.parametrize("path", ["../data.csv", "sub/data.csv", ""])
+def test_a_resource_path_must_be_a_file_in_its_version(tmp_path, path) -> None:
+    _publish_months(tmp_path, "v1", MONTHS)
+    resource = {**datapackage_resources(tmp_path, "stg_raw_fetches", "v1")[0], "path": path}
+    problems = verify_payload(tmp_path, "stg_raw_fetches", "v1", resource)
+    assert problems and "path" in problems[0]
+
+
+def test_partitions_that_disagree_on_the_schema_are_named() -> None:
+    dropped = [f for f in RAW_FETCH_FIELDS if f["name"] != "url"]
+    resources = [
+        {"path": "data-2026-11.csv", "schema": {"fields": RAW_FETCH_FIELDS}},
+        {"path": "data-2026-12.csv", "schema": {"fields": dropped}},
+    ]
+    [problem] = verify_resources("stg_raw_fetches", resources)
+    assert "data-2026-12.csv" in problem
+
+
+@pytest.mark.db
+async def test_a_month_partitioned_dataset_loads_every_file(serving_schema, tmp_path) -> None:
+    entry = _publish_months(tmp_path, "v1", MONTHS)
+    counters = await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))
+    assert counters == {"stg_raw_fetches": 3}
+    fetches = SERVING_TABLES["stg_raw_fetches"]
+    ids = (await serving_schema.execute(select(fetches.c.resource_id))).scalars().all()
+    assert sorted(ids) == ["a", "b", "c"]
+    state = (await serving_schema.execute(select(LoadState))).scalars().one()
+    # Several files have no one digest: the catalog's dataset digest names what was loaded.
+    assert (state.rows, state.sha256) == (3, entry["hash"])
+
+
+@pytest.mark.db
+async def test_a_bad_partition_loads_nothing(serving_schema, tmp_path) -> None:
+    _publish_months(tmp_path, "v1", MONTHS)
+    path = tmp_path / "stg_raw_fetches" / "v1" / "data-2026-12.csv"
+    path.write_text("\n".join(path.read_text().splitlines()[:2]) + "\n")
+    with pytest.raises(ContractMismatch, match="data-2026-12.csv"):
+        await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))
