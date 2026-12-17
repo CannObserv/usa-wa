@@ -155,6 +155,10 @@ class FieldDoc:
     enum: tuple[str, ...] | None = None
 
 
+#: The grains a dataset may declare beside ``None`` (the value itself).
+PARTITION_GRAINS = ("month",)
+
+
 @dataclass(frozen=True)
 class PublishedDataset:
     """A dataset the publisher asserts, and the history of its contract (#385).
@@ -187,6 +191,10 @@ class PublishedDataset:
     #: hard-link a partition whose bytes did not move from the version before, so a quiet
     #: closed biennium costs a new version no bytes. ``None`` is the one ``data.csv``.
     partition_by: str | None = None
+    #: #28 D1 (owner, 12-17): how a value of ``partition_by`` names its file. ``None`` is the
+    #: value itself; ``"month"`` is the ``YYYY-MM`` its ISO-8601 text starts with, for a ledger
+    #: keyed on a time that only advances (``stg_raw_fetches``: a resource's newest fetch).
+    partition_grain: str | None = None
 
     def __post_init__(self) -> None:
         if unknown := sorted(set(self.fields) - set(self.columns)):
@@ -194,6 +202,13 @@ class PublishedDataset:
         if self.partition_by is not None and self.partition_by not in self.columns:
             raise ValueError(
                 f"{self.name}: partition column {self.partition_by!r} is not in its release"
+            )
+        if self.partition_grain is not None and (
+            self.partition_by is None or self.partition_grain not in PARTITION_GRAINS
+        ):
+            raise ValueError(
+                f"{self.name}: partition grain {self.partition_grain!r} needs a partition "
+                f"column and one of {PARTITION_GRAINS}"
             )
 
     @property
@@ -214,6 +229,7 @@ def contract_fingerprint(
     fields: Sequence[dict[str, str]],
     dialect: dict[str, object] | None = None,
     partition_by: str | None = None,
+    partition_grain: str | None = None,
 ) -> str:
     """Hash the published contract of one dataset (#385).
 
@@ -238,6 +254,7 @@ def contract_fingerprint(
 
     ``partition_by`` (#28 D1b) is the file layout, which a consumer reads by: in the payload
     only when set, so no unpartitioned dataset's hash moved when it was added.
+    ``partition_grain`` likewise: a month's file names a month, not a value.
     """
     payload = {
         "name": name,
@@ -253,6 +270,7 @@ def contract_fingerprint(
             for f in fields
         ],
         **({"partition_by": partition_by} if partition_by is not None else {}),
+        **({"partition_grain": partition_grain} if partition_grain is not None else {}),
     }
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
@@ -1885,26 +1903,38 @@ def _shrink_baseline(history: Sequence[int], max_shrink: float) -> int:
 _PARTITION_VALUE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 
+#: A month grain's file name (#28 D1): exactly ``YYYY-MM``.
+_PARTITION_MONTH = re.compile(r"^[0-9]{4}-[0-9]{2}$")
+
+
 def _partition_file(value: str) -> str:
     return f"data-{value}.csv"
+
+
+def _partition_key(dataset: PublishedDataset) -> str:
+    """The SQL expression a row's partition is: its column's text, or that text's month."""
+    text = f'cast("{dataset.partition_by}" as varchar)'
+    return f"substr({text}, 1, 7)" if dataset.partition_grain == "month" else text
 
 
 def _partition_counts(con: duckdb.DuckDBPyConnection, dataset: PublishedDataset) -> dict[str, int]:
     """Each partition value of ``dataset`` → its rows. Refuses a value that names no safe file,
     NULL among them: a row with nowhere to be written must not be dropped silently."""
     column = dataset.partition_by
+    month = dataset.partition_grain == "month"
+    pattern, what = (
+        (_PARTITION_MONTH, "month (YYYY-MM)") if month else (_PARTITION_VALUE, "safe file")
+    )
     counts = con.execute(
-        f'select "{column}", count(*) from "{dataset.name}" group by 1'  # noqa: S608
+        f'select {_partition_key(dataset)}, count(*) from "{dataset.name}" group by 1'  # noqa: S608
     ).fetchall()
     unsafe = sorted(
-        repr(value)
-        for value, _ in counts
-        if value is None or not _PARTITION_VALUE.match(str(value))
+        repr(value) for value, _ in counts if value is None or not pattern.match(str(value))
     )
     if unsafe:
         raise PublishRefused(
             f"dataset {dataset.name!r}: partition column {column!r} holds values that name no "
-            f"safe file: {', '.join(unsafe)}"
+            f"{what}: {', '.join(unsafe)}"
         )
     return {str(value): rows for value, rows in sorted(counts, key=lambda c: str(c[0]))}
 
@@ -1950,7 +1980,7 @@ def _export(
         path = tmp_dir / _partition_file(value)
         query = (
             f'select * from "{name}" '  # noqa: S608
-            f"where cast(\"{dataset.partition_by}\" as varchar) = '{value}' order by all"
+            f"where {_partition_key(dataset)} = '{value}' order by all"
         )
         digest = _copy_csv(con, query, path)
         held = prior_resources.get(path.name)
@@ -2047,7 +2077,11 @@ def publish(
                 for col in columns
             ]
             fingerprint = contract_fingerprint(
-                name=name, tier=dataset.tier, fields=fields, partition_by=dataset.partition_by
+                name=name,
+                tier=dataset.tier,
+                fields=fields,
+                partition_by=dataset.partition_by,
+                partition_grain=dataset.partition_grain,
             )
             # The gate (#385): this dataset's published contract changed and its
             # version did not. Enforced ONE WAY — a change implies a bump — and
@@ -2097,10 +2131,12 @@ def publish(
             # version's files, which an unchanged partition is hard-linked from.
             partitions = _partition_counts(con, dataset) if dataset.partition_by else None
             held = _prior_resources(out_root, prior)
-            if partitions is not None:
+            if partitions is not None and dataset.partition_grain != "month":
                 # Retraction is absence (#472): a partition the listed version had and this
                 # build lacks is a degraded build until shown otherwise, however small its
-                # share of the rows. The same deliberate override lifts it.
+                # share of the rows. The same deliberate override lifts it. Not a month
+                # grain's (#28 D1): its key only advances, so a month every row of which was
+                # fetched again has moved forward, and the dataset-wide gates hold the rest.
                 gone = sorted(
                     path
                     for path in held[1]
@@ -2223,6 +2259,11 @@ def publish(
                 **(
                     {"partition_by": item["dataset"].partition_by}
                     if item["dataset"].partition_by
+                    else {}
+                ),
+                **(
+                    {"partition_grain": item["dataset"].partition_grain}
+                    if item["dataset"].partition_grain
                     else {}
                 ),
             }
