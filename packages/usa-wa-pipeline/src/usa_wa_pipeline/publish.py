@@ -4,7 +4,10 @@
 
 Materializes each published dataset as an immutable versioned directory —
 ``<out>/<name>/<version>/data.csv + datapackage.json`` — and flips a thin
-``catalog.json`` last (spec § Publication contract):
+``catalog.json`` last (spec § Publication contract). A dataset declared with
+``partition_by`` (#28 D1b, S2) writes one ``data-<value>.csv`` resource per value
+instead, hard-linking each partition whose bytes did not move from the listed
+version, and refuses a run that would drop a published partition:
 
 - **Atomic**: a version dir is staged under a dot-tmp name and renamed into
   place; the catalog is written via tmp+rename only after every dataset
@@ -64,6 +67,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import secrets
 import shutil
 from collections.abc import Mapping, Sequence
@@ -179,10 +183,18 @@ class PublishedDataset:
     min_rows: int | None = None
     #: Column → what it means, published on the datapackage field (#501 D8).
     fields: Mapping[str, FieldDoc] = field(default_factory=dict)
+    #: #28 D1b (S2): publish one ``data-<value>.csv`` resource per value of this column, and
+    #: hard-link a partition whose bytes did not move from the version before, so a quiet
+    #: closed biennium costs a new version no bytes. ``None`` is the one ``data.csv``.
+    partition_by: str | None = None
 
     def __post_init__(self) -> None:
         if unknown := sorted(set(self.fields) - set(self.columns)):
             raise ValueError(f"{self.name}: documents columns its release lacks: {unknown}")
+        if self.partition_by is not None and self.partition_by not in self.columns:
+            raise ValueError(
+                f"{self.name}: partition column {self.partition_by!r} is not in its release"
+            )
 
     @property
     def schema_version(self) -> str:
@@ -201,6 +213,7 @@ def contract_fingerprint(
     tier: str,
     fields: Sequence[dict[str, str]],
     dialect: dict[str, object] | None = None,
+    partition_by: str | None = None,
 ) -> str:
     """Hash the published contract of one dataset (#385).
 
@@ -222,6 +235,9 @@ def contract_fingerprint(
     It ships as ``contract_hash`` beside ``schema_version``, because the question
     a consumer actually asks is "is this the shape I validated?" — a hash answers
     it and cannot lie, where a major can and did.
+
+    ``partition_by`` (#28 D1b) is the file layout, which a consumer reads by: in the payload
+    only when set, so no unpartitioned dataset's hash moved when it was added.
     """
     payload = {
         "name": name,
@@ -236,6 +252,7 @@ def contract_fingerprint(
             }
             for f in fields
         ],
+        **({"partition_by": partition_by} if partition_by is not None else {}),
     }
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
@@ -1634,7 +1651,7 @@ def _row_history(out_root: Path, prior: dict | None) -> list[int]:
         for path in (out_root / prior["name"]).glob("v*/datapackage.json")
     ]
     listed = sorted(
-        (package["generated_at"], package["resources"][0]["rows"])
+        (package["generated_at"], sum(resource["rows"] for resource in package["resources"]))
         for package in packages
         if package["generated_at"] <= prior["generated_at"]
     )
@@ -1661,6 +1678,109 @@ def _shrink_baseline(history: Sequence[int], max_shrink: float) -> int:
         if window and _shrinks(max(window), rows, max_shrink):
             start = i
     return max(history[max(start, len(history) - SHRINK_WINDOW) :], default=0)
+
+
+#: A partition value becomes a file name (#28 D1b): letters, digits, dot, dash and underscore,
+#: never a leading dot — ``2025-26`` passes, a path or a blank never does.
+_PARTITION_VALUE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+def _partition_file(value: str) -> str:
+    return f"data-{value}.csv"
+
+
+def _partition_counts(con: duckdb.DuckDBPyConnection, dataset: PublishedDataset) -> dict[str, int]:
+    """Each partition value of ``dataset`` → its rows. Refuses a value that names no safe file,
+    NULL among them: a row with nowhere to be written must not be dropped silently."""
+    column = dataset.partition_by
+    counts = con.execute(
+        f'select "{column}", count(*) from "{dataset.name}" group by 1'  # noqa: S608
+    ).fetchall()
+    unsafe = sorted(
+        repr(value)
+        for value, _ in counts
+        if value is None or not _PARTITION_VALUE.match(str(value))
+    )
+    if unsafe:
+        raise PublishRefused(
+            f"dataset {dataset.name!r}: partition column {column!r} holds values that name no "
+            f"safe file: {', '.join(unsafe)}"
+        )
+    return {str(value): rows for value, rows in sorted(counts, key=lambda c: str(c[0]))}
+
+
+def _prior_resources(out_root: Path, prior: dict | None) -> tuple[Path | None, dict[str, dict]]:
+    """The listed version's dir and its resources by path; nothing when it is gone."""
+    if not prior:
+        return None, {}
+    version_dir = out_root / prior["name"] / prior["latest_version"]
+    package = version_dir / "datapackage.json"
+    if not package.is_file():
+        return None, {}
+    return version_dir, {r["path"]: r for r in json.loads(package.read_text())["resources"]}
+
+
+def _copy_csv(con: duckdb.DuckDBPyConnection, query: str, path: Path) -> str:
+    """``COPY`` ``query`` to ``path`` in the declared dialect; the file's sha256."""
+    con.execute(f"copy ({query}) to '{path}' (header, delimiter ',')")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _export(
+    con: duckdb.DuckDBPyConnection,
+    dataset: PublishedDataset,
+    tmp_dir: Path,
+    partitions: dict[str, int] | None,
+    rows: int,
+    prior: tuple[Path | None, dict[str, dict]],
+) -> list[dict[str, Any]]:
+    """Write the dataset's files into ``tmp_dir``; one resource record each (no schema yet).
+
+    Every file is ``order by all`` (#302 CR: the skip-if-unchanged hash must not churn on
+    identical data). A partition whose bytes equal the listed version's is replaced by a hard
+    link to that file (#28 D1b): the new version reads the same, and costs no bytes."""
+    name = dataset.name
+    if partitions is None:
+        path = tmp_dir / "data.csv"
+        digest = _copy_csv(con, f'select * from "{name}" order by all', path)  # noqa: S608
+        return [{"name": name, "path": path.name, "hash": digest, "rows": rows, "file": path}]
+    prior_dir, prior_resources = prior
+    resources = []
+    for value, count in partitions.items():
+        path = tmp_dir / _partition_file(value)
+        query = (
+            f'select * from "{name}" '  # noqa: S608
+            f"where cast(\"{dataset.partition_by}\" as varchar) = '{value}' order by all"
+        )
+        digest = _copy_csv(con, query, path)
+        held = prior_resources.get(path.name)
+        if (
+            prior_dir is not None
+            and held is not None
+            and held["hash"] == f"sha256:{digest}"
+            and (prior_dir / path.name).is_file()
+        ):
+            path.unlink()
+            os.link(prior_dir / path.name, path)
+        resources.append(
+            {
+                "name": f"{name}-{value}",
+                "path": path.name,
+                "hash": digest,
+                "rows": count,
+                "file": path,
+            }
+        )
+    return resources
+
+
+def _dataset_digest(resources: Sequence[dict[str, Any]]) -> str:
+    """One resource: its file's sha256, as before partitions. Several: a sha256 over each
+    partition's path and digest, so the dataset's ``hash`` still says whether any byte moved."""
+    if len(resources) == 1 and resources[0]["path"] == "data.csv":
+        return resources[0]["hash"]
+    listing = "\n".join(f"{r['path']} {r['hash']}" for r in resources)
+    return hashlib.sha256(listing.encode()).hexdigest()
 
 
 def publish(
@@ -1726,7 +1846,9 @@ def publish(
                 _field(col[0], _TYPE_MAP.get(col[1].split("(")[0], "string"), dataset)
                 for col in columns
             ]
-            fingerprint = contract_fingerprint(name=name, tier=dataset.tier, fields=fields)
+            fingerprint = contract_fingerprint(
+                name=name, tier=dataset.tier, fields=fields, partition_by=dataset.partition_by
+            )
             # The gate (#385): this dataset's published contract changed and its
             # version did not. Enforced ONE WAY — a change implies a bump — and
             # not as the "if and only if" the issue asks for, because the reverse
@@ -1771,16 +1893,31 @@ def publish(
                         "refusing this dataset — restore the release history "
                         "rather than lowering the number"
                     )
+            # #28 D1b: a partitioned dataset's values, each a file name, and the listed
+            # version's files, which an unchanged partition is hard-linked from.
+            partitions = _partition_counts(con, dataset) if dataset.partition_by else None
+            held = _prior_resources(out_root, prior)
+            if partitions is not None:
+                # Retraction is absence (#472): a partition the listed version had and this
+                # build lacks is a degraded build until shown otherwise, however small its
+                # share of the rows. The same deliberate override lifts it.
+                gone = sorted(
+                    path
+                    for path in held[1]
+                    if path.startswith("data-") and path not in map(_partition_file, partitions)
+                )
+                if gone and max_shrink < 1.0:
+                    raise PublishRefused(
+                        f"dataset {name!r}: partitions {', '.join(gone)} are published and "
+                        "missing from this build; a degraded build must not ship as mass "
+                        "retraction — override with --max-shrink 1.0 only for a verified "
+                        "real contraction"
+                    )
             tmp_dir = out_root / f".tmp-{name}-{secrets.token_hex(4)}"
             tmp_dir.mkdir(parents=True)
-            csv_path = tmp_dir / "data.csv"
-            # order by all: duckdb guarantees no row order across rebuilds, and
-            # the skip-if-unchanged hash must not churn on identical data (#302 CR)
-            con.execute(
-                f'copy (select * from "{name}" order by all) '  # noqa: S608
-                f"to '{csv_path}' (header, delimiter ',')"
-            )
-            digest = hashlib.sha256(csv_path.read_bytes()).hexdigest()
+            resources = _export(con, dataset, tmp_dir, partitions, rows, held)
+            for resource in resources:
+                resource["bytes"] = resource.pop("file").stat().st_size
             staged.append(
                 {
                     "dataset": dataset,
@@ -1788,8 +1925,9 @@ def publish(
                     "tier": dataset.tier,
                     "tmp_dir": tmp_dir,
                     "rows": rows,
-                    "hash": digest,
-                    "bytes": csv_path.stat().st_size,
+                    "hash": _dataset_digest(resources),
+                    "bytes": sum(resource["bytes"] for resource in resources),
+                    "resources": resources,
                     "fields": fields,
                     "contract_hash": fingerprint,
                     "prior": prior,
@@ -1853,15 +1991,16 @@ def publish(
             "generated_at": run_stamp,
             "resources": [
                 {
-                    "name": item["name"],
-                    "path": "data.csv",
+                    "name": resource["name"],
+                    "path": resource["path"],
                     "format": "csv",
-                    "hash": f"sha256:{item['hash']}",
-                    "bytes": item["bytes"],
-                    "rows": item["rows"],
+                    "hash": f"sha256:{resource['hash']}",
+                    "bytes": resource["bytes"],
+                    "rows": resource["rows"],
                     "dialect": CSV_DIALECT,
                     "schema": {"fields": item["fields"]},
                 }
+                for resource in item["resources"]
             ],
         }
         (item["tmp_dir"] / "datapackage.json").write_text(json.dumps(package, indent=2) + "\n")
@@ -1881,6 +2020,11 @@ def publish(
                 "bytes": item["bytes"],
                 "hash": f"sha256:{item['hash']}",
                 "generated_at": run_stamp,
+                **(
+                    {"partition_by": item["dataset"].partition_by}
+                    if item["dataset"].partition_by
+                    else {}
+                ),
             }
         )
     # The heartbeat (#386): written on every run that reaches here, mint or no
