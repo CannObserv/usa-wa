@@ -13,6 +13,9 @@ it**, and gates three counters at zero:
 - ``unregistered_orgs`` / ``unregistered_roles`` — role-dimension rows whose
   org or role key is unbound. ``roles.org_entity_id`` is untested and
   ``roles.entity_id`` is only ``unique``, so a null publishes.
+- ``unregistered_bill_versions`` (#28) — staged legislation versions with no
+  ``bill_version`` key. ``bill_versions`` inner-joins the crosswalk, so these
+  drop from every legislation dataset silently.
 
 **Split out of ``parity_spans``,** which compared against the canonical oracle
 and retired with it in PR E. These three never needed that oracle, and they are
@@ -55,7 +58,7 @@ from typing import Any
 
 from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
-from clearinghouse_core.registry import KIND_ORG, KIND_PERSON, KIND_ROLE
+from clearinghouse_core.registry import KIND_BILL_VERSION, KIND_ORG, KIND_PERSON, KIND_ROLE
 from clearinghouse_domain_legislative.seat_clipping import Capacity
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_pipeline.conformed.capacity import seat_capacity
@@ -71,6 +74,7 @@ from usa_wa_pipeline.conformed.spans import (
     entity_index,
 )
 from usa_wa_pipeline.operator_read import operator_event_rows
+from usa_wa_pipeline.registrar import load_bill_version_keys
 from usa_wa_pipeline.registry_read import crosswalk_rows
 from usa_wa_pipeline.staging_read import load_staging
 
@@ -83,7 +87,12 @@ _DEFAULT_DB = "data/pipeline.duckdb"
 
 #: Counters that must be ZERO. The exit code is the alert (#49): a counter that
 #: only reaches journald tells nobody.
-GATED_COUNTERS = ("unregistered_spans", "unregistered_orgs", "unregistered_roles")
+GATED_COUNTERS = (
+    "unregistered_spans",
+    "unregistered_orgs",
+    "unregistered_roles",
+    "unregistered_bill_versions",
+)
 
 #: How many unbound keys of each kind a report names.
 _SAMPLE = 20
@@ -146,6 +155,8 @@ def run_coverage(
     persons: dict[str, str],
     orgs: dict[str, str],
     roles: dict[str, str],
+    bill_version_keys: list[str],
+    bill_versions: dict[str, str],
     current_biennium: str,
     as_of: date,
 ) -> JobResult:
@@ -194,6 +205,10 @@ def run_coverage(
     # #650: the committee officers' per-biennium join rate and every refusal by name —
     # reported, never gated: a title the build can't place is a finding, not a failed night
     counters["committee_officers"] = officer_report.counters(sample=_SAMPLE)
+    unbound_versions = sorted(key for key in bill_version_keys if key not in bill_versions)
+    counters["bill_versions"] = len(bill_version_keys)
+    counters["unregistered_bill_versions"] = len(unbound_versions)
+    counters["unregistered_sample"]["bill_versions"] = unbound_versions[:_SAMPLE]
     counters["integrity_failures"] = [name for name in GATED_COUNTERS if counters[name]]
     clean = not counters["integrity_failures"]
     (logger.info if clean else logger.error)(
@@ -222,6 +237,8 @@ async def _coverage_job(ctx: JobContext) -> JobResult:
         persons=entity_index(await crosswalk_rows(session, KIND_PERSON)),
         orgs=entity_index(await crosswalk_rows(session, KIND_ORG)),
         roles=entity_index(await crosswalk_rows(session, KIND_ROLE)),
+        bill_version_keys=load_bill_version_keys(db_path),
+        bill_versions=entity_index(await crosswalk_rows(session, KIND_BILL_VERSION)),
         current_biennium=current_biennium(),
         as_of=as_of_date(),
     )

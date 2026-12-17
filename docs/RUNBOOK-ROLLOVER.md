@@ -68,6 +68,9 @@ From the same night, the published `stg_sos_results` carries the 2026 election's
   lines in the research doc, then delete the dir (808 MB on 2026-12-11).
   A rehearsal skips the registrar, so a first-seen identity fails `registry_coverage` and
   `parity_citations.unregistered_roles` there (#661): expected in a rehearsal, real in a nightly.
+  Likewise the legislation datasets (#28): `bill_versions` joins the live registry, so a
+  rehearsal run before any nightly has minted the `bill_version` keys builds it empty and its
+  floor refuses the publish. Rehearse after the first nightly that follows #28's merge.
 - **Appointments dated in December** still need their operator `seated` event (#107).
   #282 tracks why an even-year November/December seating can be inert.
 

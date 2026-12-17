@@ -19,7 +19,8 @@ Orgs and roles have no matching problem, so they register as singleton
 clusters instead — mint once, no-op every run after. Orgs come from the staged
 committees; roles from every span the build derives, rebuilt from its staging
 the way ``registry_coverage`` rebuilds them (#655), so a first-seen person's
-first-seen seat registers in the same run as the person.
+first-seen seat registers in the same run as the person. Legislation versions
+(#28 D5) come from ``stg_wsl_legislation``, one singleton per version.
 
 Runs after ``dbt build`` in the nightly chain; idempotent (a re-run of the
 same proposals no-ops through the decision table).
@@ -37,6 +38,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.registry import (
+    KIND_BILL_VERSION,
     KIND_ORG,
     KIND_PERSON,
     KIND_ROLE,
@@ -46,6 +48,7 @@ from clearinghouse_core.registry import (
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_pipeline.conformed.legislation import bill_version_natural_key
 from usa_wa_pipeline.conformed.roles import role_natural_keys
 from usa_wa_pipeline.conformed.spans import (
     SpanInputs,
@@ -239,6 +242,17 @@ def load_org_keys(db_path: str) -> list[str]:
     return [f"{ORG_SOURCE}:{source_id}" for source_id in sorted(source_ids)]
 
 
+def load_bill_version_keys(db_path: str) -> list[str]:
+    """Version natural keys (#28 D5): every version ``stg_wsl_legislation`` stages, a type
+    refusal included — a version's identity does not hang on its type's namespace."""
+    con = duckdb.connect(db_path, read_only=True)
+    try:
+        rows = con.execute("select biennium, bill_id from stg_wsl_legislation").fetchall()
+    finally:
+        con.close()
+    return sorted({bill_version_natural_key(biennium, bill_id) for biennium, bill_id in rows})
+
+
 def load_role_keys(db_path: str, events: Sequence[EventRow]) -> list[str]:
     """Role natural keys for every slot a span names, rebuilt from the build's staging.
 
@@ -303,14 +317,15 @@ async def _registrar_job(ctx: JobContext) -> JobResult:
     # singleton joins its component — the clusters are otherwise unchanged.
     pairs = load_pairs(db_path) + singleton_pairs(load_sponsor_keys(db_path))
     summary = await run_registrar(session, KIND_PERSON, pairs=pairs)
-    # Orgs and roles (#313) register as singletons rather than from
-    # proposed_links — orgs from the built staging, roles from every span (#655);
-    # see `load_org_keys` / `load_role_keys`. Counters are
+    # Orgs, roles (#313) and legislation versions (#28) register as singletons
+    # rather than from proposed_links — orgs and versions from the built staging,
+    # roles from every span (#655); see the `load_*_keys` readers. Counters are
     # namespaced so an org or role mint is never read as a person mint;
     # conflicts fold into the one triage signal.
     for prefix, kind, keys in (
         ("org", KIND_ORG, load_org_keys(db_path)),
         ("role", KIND_ROLE, role_keys),
+        ("bill_version", KIND_BILL_VERSION, load_bill_version_keys(db_path)),
     ):
         kind_summary = await run_registrar(session, kind, pairs=singleton_pairs(keys))
         summary.update({f"{prefix}_{name}": value for name, value in kind_summary.items()})

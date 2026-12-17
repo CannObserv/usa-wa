@@ -36,8 +36,8 @@ def _lists(biennium: str = B) -> dict[int, list[dict]]:
         y1: [version("HB 1001", 1001, biennium), version("SGA 9001", 9001, biennium, type_="GA")],
         y1 + 1: [
             version("HB 1001", 1001, biennium),
-            version("SSB 5002", 5002, biennium),
-            version("ESSB 5002", 5002, biennium, eng=1),
+            version("SSB 5002", 5002, biennium, sub=1),
+            version("ESSB 5002", 5002, biennium, sub=1, eng=1),
         ],
     }
 
@@ -48,8 +48,8 @@ def _records(biennium: str = B) -> dict[tuple[str, int], list[dict]]:
         (biennium, 9001): [version("SGA 9001", 9001, biennium, type_="GA")],
         (biennium, 5002): [
             version("SB 5002", 5002, biennium),  # inactive original, missing from the lists
-            version("SSB 5002", 5002, biennium),
-            version("ESSB 5002", 5002, biennium, eng=1),
+            version("SSB 5002", 5002, biennium, sub=1),
+            version("ESSB 5002", 5002, biennium, sub=1, eng=1),
         ],
     }
 
@@ -119,7 +119,7 @@ class TestBackfillBiennium:
             {
                 "legislation-since:2023-01-01": [
                     version("HB 1001", 1001, b, introduced="2023-01-09"),
-                    version("SSB 5002", 5002, b, introduced="2023-02-01"),
+                    version("SSB 5002", 5002, b, sub=1, introduced="2023-02-01"),
                     version("HB 1001", 1001, "2025-26", introduced="2025-01-13"),
                 ],
             },

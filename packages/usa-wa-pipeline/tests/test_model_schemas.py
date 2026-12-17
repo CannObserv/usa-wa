@@ -15,6 +15,13 @@ import usa_wa_pipeline
 from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA
 from usa_wa_pipeline.conformed.entities import ORG_SCHEMA, PERSON_SCHEMA
+from usa_wa_pipeline.conformed.legislation import (
+    BILL_ACTION_SCHEMA,
+    BILL_COMPANION_SCHEMA,
+    BILL_SCHEMA,
+    BILL_SPONSORSHIP_SCHEMA,
+    BILL_VERSION_SCHEMA,
+)
 from usa_wa_pipeline.conformed.lineage import CYCLE_SCHEMA, LINEAGE_SCHEMA
 from usa_wa_pipeline.conformed.namesakes import (
     COLLISION_SCHEMA,
@@ -32,6 +39,13 @@ from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.fetches import FETCH_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal_presiding import PRESIDING_SCHEMA
+from usa_wa_pipeline.staging.legislation import (
+    ACTION_SCHEMA,
+    BILL_SPONSOR_SCHEMA,
+    COMPANION_SCHEMA,
+    LEGISLATION_SCHEMA,
+    LEGISLATION_TYPE_SCHEMA,
+)
 from usa_wa_pipeline.staging.pdc import WINNER_SCHEMA
 from usa_wa_pipeline.staging.roster import ROSTER_OFFICER_SCHEMA, ROSTER_SCHEMA
 from usa_wa_pipeline.staging.sos import ARCHIVE_HOUSE_SCHEMA, ELECTION_SCHEMA, RESULT_SCHEMA
@@ -56,14 +70,24 @@ MODEL_SCHEMAS = {
     "stg_sos_archive_house": ARCHIVE_HOUSE_SCHEMA,
     "stg_sos_election": ELECTION_SCHEMA,
     "stg_sos_results": RESULT_SCHEMA,
+    "stg_wsl_bill_actions": ACTION_SCHEMA,
+    "stg_wsl_bill_companions": COMPANION_SCHEMA,
+    "stg_wsl_bill_sponsors": BILL_SPONSOR_SCHEMA,
     "stg_wsl_committee_members": COMMITTEE_MEMBER_SCHEMA,
     "stg_wsl_committee_officers": COMMITTEE_OFFICER_SCHEMA,
     "stg_wsl_committees": COMMITTEE_SCHEMA,
     "stg_wsl_first_seen": FIRST_SEEN_SCHEMA,
+    "stg_wsl_legislation": LEGISLATION_SCHEMA,
+    "stg_wsl_legislation_types": LEGISLATION_TYPE_SCHEMA,
     "stg_wsl_meetings": MEETING_SCHEMA,
     "stg_wsl_sponsors": SPONSOR_SCHEMA,
     "match_roster_wsl": LINK_SCHEMA,
     "assignments": ASSIGNMENT_SCHEMA,
+    "bill_actions": BILL_ACTION_SCHEMA,
+    "bill_companions": BILL_COMPANION_SCHEMA,
+    "bill_sponsorships": BILL_SPONSORSHIP_SCHEMA,
+    "bill_versions": BILL_VERSION_SCHEMA,
+    "bills": BILL_SCHEMA,
     "citations": CITATION_SCHEMA,
     "org_crosswalk": CROSSWALK_SCHEMA,
     "organizations": ORG_SCHEMA,

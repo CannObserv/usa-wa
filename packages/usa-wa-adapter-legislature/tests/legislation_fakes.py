@@ -19,6 +19,7 @@ def version(
     biennium: str,
     *,
     type_: str = "B",
+    sub: int = 0,
     eng: int = 0,
     introduced: str | None = None,
 ) -> dict[str, Any]:
@@ -28,6 +29,7 @@ def version(
         "Biennium": biennium,
         "BillId": bill_id,
         "BillNumber": number,
+        "SubstituteVersion": sub,
         "EngrossedVersion": eng,
         "ShortLegislationType": {"ShortLegislationType": type_},
         "IntroducedDate": introduced or "0001-01-01",

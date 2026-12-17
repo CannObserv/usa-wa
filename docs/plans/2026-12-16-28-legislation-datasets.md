@@ -249,33 +249,51 @@ recording, through the paced client.
 review, then CI's `gate` and `test`. The PR body says "Refs #28". Merge, `git pull` and the
 timer each need your explicit OK.
 
-## PR B: models and datasets
+## PR B: models and datasets (as built)
 
-1. **Staging:**
-   - `stg_wsl_legislation` (the versions): dedupe on the key by the Q1 preference, with the
-     sentinel read as null. Rows are attributed by the row's own `Biennium`, and across
-     overlapping wires the newest fetch wins.
-   - `stg_wsl_bill_actions` (D2), `stg_wsl_bill_sponsors` (the two prefixes → `observation`),
-     and `stg_wsl_legislation_types`.
-   - The parser hazards in the audit's § Recommendation 4, each with a test.
-   - The type → namespace map is a typed vocabulary over the codes, pinned by a test, with a
-     dbt `accepted_values` test against the harvested types.
-2. **Registry:**
-   - `KIND_BILL_VERSION`, and a registrar pass over singleton keys;
-   - `registry_coverage` extended to the new kind.
-3. **Conformed:** the D1 datasets, split by D1b; sponsor joins through `person_crosswalk` and
-   `org_crosswalk`; `_history` gated on backfill completeness.
-4. **Publish:**
-   - `PUBLISHED_DATASETS` entries with their `min_rows` floors;
-   - the audit's `CoverageClaim` table into `coverage.py`.
-5. **Measured before merge, on scratch copies, never prod:**
-   - the registrar's time and the `pg_dump` size, with 2025-26 and 2023-24 minted;
-   - the staging time, and the dataset sizes.
+Branch `28-legislation-b`, from `415aa75d` (PR A merged).
 
-   A miss means the plan comes back to you. Options include a per-night mint cap, or the C8
-   sha256 parse cache.
-6. **A power-map notice,** drafted for your consent. It lists the new datasets, their keys, the
-   current/history union and the `bill_version` ULIDs.
+1. **The publisher, S2 (D1b):** `PublishedDataset.partition_by` publishes one
+   `data-<value>.csv` resource per value, and hard-links a file whose bytes match the prior
+   version's. The gates sum every file; a vanished value refuses the run unless
+   `--max-shrink 1.0`; an unsafe or null value refuses it; `partition_by` enters the contract
+   fingerprint. PIPELINE-PUBLICATION.md § Partitioned datasets.
+2. **Vocabulary and identity:** `usa_wa_common.legislation.LEGISLATION_NAMESPACES` and
+   `bill_key()`, which refuses an unknown type (`UnknownLegislationType`).
+   `clearinghouse_core.registry.KIND_BILL_VERSION`.
+3. **Staging** (`staging/legislation.py`, five internal models):
+   - `stg_wsl_legislation`: Q1 within a wire, then a full row over a listing, then the
+     newest fetch. `copies` and `conflicting` measure the repeats.
+   - `stg_wsl_bill_companions`.
+   - `stg_wsl_bill_actions`: D2.
+   - `stg_wsl_bill_sponsors`: the `(Id, Type, Order)` dedupe and the `Order` rank.
+   - `stg_wsl_legislation_types`.
+   - An unknown type stages refused and warns.
+4. **Registry:** `registrar.load_bill_version_keys`, a singleton pass. `registry_coverage`
+   gates `unregistered_bill_versions`.
+5. **Conformed** (`conformed/legislation.py`): the five D1 datasets.
+   - `sponsor_kind` comes from the person crosswalk, else the org crosswalk.
+   - An unresolved sponsor publishes and warns.
+   - Beyond D1, `bill_versions` carries `listed_only`: only a listing carries the version
+     yet, so its descriptive fields are null mid-backfill.
+6. **Publish:** five `conformed` entries at 1.0.0, `partition_by="biennium"`, a `FieldDoc` on
+   every column, four enums. Floors are about 95% of the 12-17 build. The audit's
+   `CoverageClaim` table is in `coverage.py`; `LEGISLATION_FLOOR` and `STATUS_FLOOR` derive
+   from it.
+7. **Fixes found on real wires:**
+   - An engrossed version with no un-engrossed sibling (`ESSB 5167` in 2025-26, 342 in
+     2023-24) was never asked for sponsors. Now the lowest engrossed one is asked
+     (`sponsor_list_versions`), and `bill_versions.sponsor_list_bill_id` reads the same rule.
+   - A `PrimeSponsorID` of 0 (every appointment's) stages as no sponsor.
+8. **Measured 2026-12-17, never on prod** (103,838 staged versions, 2023-24 partial):
+   - **Registrar:** on a scratch transaction it mints 2025-26 in 2.4 s and the lot in 42 s,
+     then takes 0.8 s a night.
+   - **Registry and dump:** the registry grows 45 M on disk; the compressed dump grows about
+     3.7 M.
+   - **Staging:** about 30 s.
+   - **Datasets:** 57 M now, about 240 M at the end of the backfill.
+9. **A power-map notice,** drafted for your consent. It lists the five datasets, their keys,
+   the per-biennium files and the `bill_version` ULIDs.
 
 ## For #N
 
@@ -304,3 +322,17 @@ timer each need your explicit OK.
 - **No `chamber` on an action** (D1).
 - **`IntroducedSince(<pre-2023>)`,** a possible single-call backfill route, stays untried until
   after 04-25.
+- **PR B: no `bill_version_crosswalk` dataset.** `bill_versions` carries each version's
+  `entity_id` beside its key, and no version has merged, so there is no tombstone to publish.
+  The backup restore check covers the person and org crosswalks only, so it does not verify
+  the `bill_version` rows either.
+- **PR B: mid-backfill, most old versions are `listed_only`** (93,374 of 103,838 on 12-17).
+  Their descriptive fields fill as the backfill reads each biennium, so those bienniums'
+  files re-mint nightly until about 01-04.
+- **PR B: `current_status` comes from the status feed only from 2001-02.** Earlier versions
+  carry their own `CurrentStatus` where it is dated.
+- **PR B: roll calls and amendments claim no coverage here.** Their dimensions belong to the
+  child that builds them (#719 for amendments).
+- **PR B: `stg_wsl_legislation` and `stg_wsl_bill_companions` each parse the version wires**
+  (about 11 s each on 12-17). A shared parse is worth adding only if the staging time grows
+  past the budget once the backfill completes.

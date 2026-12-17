@@ -18,6 +18,7 @@ from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal import JOURNAL_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.journal_presiding import PRESIDING_SCHEMA
+from usa_wa_pipeline.staging.legislation import LEGISLATION_SCHEMA
 from usa_wa_pipeline.staging.roster import ROSTER_OFFICER_SCHEMA, ROSTER_SCHEMA
 from usa_wa_pipeline.staging.sos import ARCHIVE_HOUSE_SCHEMA, ELECTION_SCHEMA, RESULT_SCHEMA
 from usa_wa_pipeline.staging.wsl import (
@@ -114,8 +115,10 @@ def write_staging_db(
     archive: Iterable[Mapping[str, Any]] = (),
     committees: Iterable[Mapping[str, Any]] = (),
     roster_officers: Iterable[Mapping[str, Any]] = (),
+    legislation: Iterable[Mapping[str, Any]] = (),
 ) -> str:
-    """Write the fourteen staging tables the span build reads into ``db_path``."""
+    """Write the fourteen staging tables the span build reads into ``db_path``, plus the
+    staged legislation versions the registrar's ``bill_version`` pass reads (#28)."""
     con = duckdb.connect(db_path)
     try:
         for table, schema, rows in (
@@ -133,6 +136,7 @@ def write_staging_db(
             ("stg_roster_officers", ROSTER_OFFICER_SCHEMA, roster_officers),
             ("stg_journal_presiding_officers", PRESIDING_SCHEMA, ()),
             ("stg_caucus_committee_officers", CAUCUS_OFFICER_SCHEMA, ()),
+            ("stg_wsl_legislation", LEGISLATION_SCHEMA, legislation),
         ):
             _create(con, table, schema, rows)
     finally:

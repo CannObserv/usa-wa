@@ -44,7 +44,7 @@ tier is published rather than inferred:
 | Tier | Datasets | Contract |
 |---|---|---|
 | `staging` | `stg_*` | The triage/lineage surface — one row per wire, source coordinates attached |
-| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks | The subscriber contract; schema-stable, semver'd |
+| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28) | The subscriber contract; schema-stable, semver'd |
 | `internal` | `citations` | Published bytes, no stability promise; its columns follow the API, not consumers |
 
 A fourth tier, `cutover`, held one dataset — `pm_anchors`, the PM crosswalk
@@ -62,6 +62,31 @@ the day the `pm_*` columns went.
 
 That removal took the old catalog-wide `SCHEMA_VERSION` to **2.0.0** — and
 produced the defect #385 filed. See § Schema versions are per-dataset below.
+
+## Partitioned datasets (#28 D1b)
+
+A dataset declared with `partition_by` publishes **one resource per value** of that column,
+`data-<value>.csv`, instead of one `data.csv`: the five legislation datasets, one file per
+biennium (`bills/<version>/data-2025-26.csv`). Each file is a full resource in
+`datapackage.json` (name `<dataset>-<value>`, its own `hash`, `bytes`, `rows`, `dialect` and
+`schema`), and the catalog entry names `partition_by`. The labels are stable: a biennium's
+file keeps its name forever, never "current" or "history".
+
+- **A new version re-writes only what changed.** A file whose bytes match the prior
+  version's is hard-linked into the new version directory, so a closed biennium costs a
+  nightly mint no disk. Skip-if-unchanged still holds for the dataset as a whole.
+- **The dataset's digest** is the sha256 over its resources' `path hash` lines, so a
+  partitioned dataset re-mints when any one file changes. An unpartitioned dataset's digest
+  is its `data.csv`'s hash, as before.
+- **The gates count every file.** The floor and the shrink window sum rows across files.
+  A value that vanishes (a biennium's file in the prior version and not in this one) refuses
+  the run, as a mass retraction would; `--max-shrink 1.0` lifts it for one run.
+- **A value must be filename-safe** (`[A-Za-z0-9][A-Za-z0-9._-]*`), and never null: the
+  publisher refuses the run, with nothing minted, rather than name a file it cannot.
+- **The layout is contract.** `partition_by` enters the contract fingerprint, so moving a
+  dataset into or out of partitions is a version bump, never a silent re-shape.
+- The serving load reads only its fixed `SERVED_DATASETS`, none of them partitioned, and
+  `/datasets/*` serves every file by path.
 
 ## Retention (#396)
 
@@ -115,6 +140,12 @@ citations +0.7 M, roles and role_periods +0.1 M, `stg_wsl_committee_officers` 0.
 session only the staging dataset re-mints nightly, since an open officer span cites its
 first sighting and publishes no last one; the conformed ones move when an officer first
 appears.
+The legislation backfill (#28) adds about 170k raw resources by early January 2027, so each
+daily `stg_raw_fetches` version grows from 9.5 M (2026-12-17) to about 66 M, about 2 G a
+month: the trigger arrives within days of that. That dataset's layout is the owner's call
+(#28, 2026-12-17). The
+legislation datasets themselves re-mint only the bienniums that changed (§ Partitioned
+datasets).
 
 ## Schema versions are per-dataset (#385)
 

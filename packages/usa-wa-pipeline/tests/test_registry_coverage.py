@@ -87,7 +87,8 @@ def test_the_unclipped_count_reads_the_builds_capacity():
 
 def test_a_fully_registered_build_counts_zero():
     counters = _counters({SOURCE: [_span("100")], ROSTER_SOURCE: []})
-    assert {name: counters[name] for name in GATED_COUNTERS} == dict.fromkeys(GATED_COUNTERS, 0)
+    span_gates = ("unregistered_spans", "unregistered_orgs", "unregistered_roles")
+    assert {name: counters[name] for name in span_gates} == dict.fromkeys(span_gates, 0)
     assert (counters["spans"], counters["registered_spans"], counters["roles"]) == (1, 1, 1)
 
 
@@ -131,8 +132,13 @@ def test_an_unregistered_role_is_counted():
     assert counters["unregistered_roles"] == 1
 
 
-def test_the_gated_counters_are_the_three_split_out_of_parity_spans():
-    assert GATED_COUNTERS == ("unregistered_spans", "unregistered_orgs", "unregistered_roles")
+def test_the_gated_counters_are_the_three_split_out_of_parity_spans_and_the_versions():
+    assert GATED_COUNTERS == (
+        "unregistered_spans",
+        "unregistered_orgs",
+        "unregistered_roles",
+        "unregistered_bill_versions",
+    )
 
 
 # --- the gate ------------------------------------------------------------------
@@ -150,13 +156,18 @@ def _staging(**over) -> dict:
     return staging
 
 
-def _run(staging, *, persons=None, orgs=None, roles=None):
+VERSION_KEYS = ["usa_wa_legislature:2025-26:HB 1000"]
+
+
+def _run(staging, *, persons=None, orgs=None, roles=None, bill_versions=None, version_keys=None):
     return run_coverage(
         staging,
         events=[],
         persons=persons if persons is not None else {},
         orgs=orgs if orgs is not None else {},
         roles=roles if roles is not None else {},
+        bill_version_keys=VERSION_KEYS if version_keys is None else version_keys,
+        bill_versions=bill_versions if bill_versions is not None else {},
         current_biennium=CURRENT,
         as_of=ALL_DUE,
     )
@@ -181,9 +192,23 @@ def test_a_registry_binding_everything_passes():
         persons=dict.fromkeys(keys["persons"], "01P"),
         orgs=dict.fromkeys(keys["orgs"], "01O"),
         roles=dict.fromkeys(keys["roles"], "01R"),
+        bill_versions=dict.fromkeys(keys["bill_versions"], "01V"),
     )
     assert result.outcome == OUTCOME_OK, result.counters
     assert result.counters["integrity_failures"] == []
+
+
+def test_an_unregistered_bill_version_is_counted_and_named():
+    """#28: a staged version the registrar left unbound drops out of bill_versions'
+    entity join; only this probe sees it."""
+    result = _run(_staging(), version_keys=VERSION_KEYS + ["usa_wa_legislature:2025-26:SHB 1000"])
+    assert result.counters["bill_versions"] == 2
+    assert result.counters["unregistered_bill_versions"] == 2
+    assert result.counters["unregistered_sample"]["bill_versions"] == [
+        "usa_wa_legislature:2025-26:HB 1000",
+        "usa_wa_legislature:2025-26:SHB 1000",
+    ]
+    assert "unregistered_bill_versions" in result.counters["integrity_failures"]
 
 
 @pytest.mark.parametrize(

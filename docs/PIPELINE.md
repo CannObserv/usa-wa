@@ -124,8 +124,8 @@ raw/<source-slug>/
 
 ## Staging: legislature (#306)
 
-Eight models under `models/staging/`, each a thin adapter over a pytest-covered
-row-builder in `usa_wa_pipeline.staging` (wsl.py / roster.py); the offline SOAP
+The models under `models/staging/`, each a thin adapter over a pytest-covered
+row-builder in `usa_wa_pipeline.staging` (wsl.py, legislation.py, roster.py and the rest); the offline SOAP
 parse goes through `usa_wa_adapter_legislature.parsing` (same operation
 bindings as the live pulls, built from the adapter's vendored WSDLs — no network, so a
 WSL outage cannot fail the build, #563; only a wire the vendored copy rejects re-parses
@@ -143,6 +143,11 @@ live, MODULES-LEGISLATURE.md § Vendored WSDLs):
 | `stg_directory_committee_officers` | (edition, chamber, committee_name, printed_name, title, unplaced_line) | #678; each telephone directory edition's printed committee officers, names only (ids join in `conformed/listed.py`): the printed year and its biennium, never a day. Lays out only the list pages (pdfium finds each page with a block head, pdfplumber reads it and the page after); a block's names must number its printed size or it is refused whole. Star legends and the OCR's readings of the stars are curated per edition (`LEGENDS`, `OCR_STARS`). Refused rows keep `refusal`. Floor 1991-92 (#681 reads earlier editions). ~25 s for the 32 editions (2026-12-04) |
 | `stg_caucus_committee_officers` | (resource_id, committee_name, printed_name, title, qualifier_slug) | #676; each held caucus revision's proposed committee officers (every `coc:` revision of the four caucuses, `caucus/proposals.py`), names only (ids join in `conformed/projected.py`): the revision's `seen_on`, the printed honorific, first name, surname or initials, party and city. A name printed twice under one title is refused `listed_twice`; the readers' refusals keep `refusal`. Floor 2027-28 |
 | `stg_wsl_meetings` | none (raw refs) | all agencies kept; Joint/`Other` filter is downstream policy |
+| `stg_wsl_legislation` | (biennium, bill_id) | #28; every legislation version, from the by-year listing, per-number `GetLegislation`, `IntroducedSince` and the prefile list (`staging/legislation.py`). A row's own `Biennium` attributes it. Within a wire the #641 Q1 preference picks among repeated copies (active, a `Request`, a dated status, first served; `copies`/`conflicting` measure them); across wires a full row outranks a listing, then the newest fetch wins. `0001-01-01` is null; a `PrimeSponsorID` of 0 is no sponsor. A type `LEGISLATION_NAMESPACES` lacks stages `refusal` `type_unknown` with no `bill_key` and warns (`stg_wsl_legislation_type_unknown`). `listed_only`: only a listing carries it yet. Internal: no published dataset |
+| `stg_wsl_bill_companions` | (biennium, bill_id, companion_biennium, companion_bill_id) | #28; the chosen version copy's `Companions` (a lone one comes as a dict). Internal |
+| `stg_wsl_bill_actions` | (biennium, bill_id, action_date, ordinal) | #28 D2; `legislation-status:*` rows. A day's rows come from the one wire authoritative for it: the newest whose window covers the day, else (WSL applies windows loosely) the newest that returned rows for it (`in_window` false). `ordinal` is the row's place among its version's rows that day, so repeats survive. The biennium is the request's. An undated row stages nothing. Internal |
+| `stg_wsl_bill_sponsors` | (biennium, bill_id, observation, sponsor_wsl_id, sponsor_type) | #28; `bill-sponsors:*` is `first_seen`, `bill-sponsors-settled:*` is `settled`, `observed_at` the wire's fetch time. Deduped on (Id, Type, Order) (an engrossed version doubles every row) and ranked by `Order`, which starts at 0 or 1 by era. Internal |
+| `stg_wsl_legislation_types` | (legislation_type) | #28; `GetLegislationTypes`, each code with its namespace; a code with none warns. Internal |
 | `stg_roster_members` | (year, chamber, district, order, name) | order is seat-lineage order (#229): a successor inherits it |
 | `stg_roster_officers` | (year, order) | #479; the same edition's *Presidents of the Senate* table, a session's successor at `order` 2 (1909, 1919). An unplaceable line fails the model. Floor: every odd year from 1889 (`stg_roster_officers_coverage_floor`). Internal: no published dataset |
 | `stg_pdc_winners` | (chamber, election_year, filer_id) | #307; `person_id` is the `wa_pdc` link value |
@@ -204,7 +209,11 @@ registry's row counts.
 over every staged committee id (`stg_wsl_committees` ∪ `stg_wsl_meetings`) plus
 `STRUCTURAL_ORGS`. **Roles too** (`registrar.load_role_keys`, #655): one per
 slot any span names, rebuilt from staging the way `registry-coverage` rebuilds
-it, so a new member's only seat registers in the member's run. It runs between
+it, so a new member's only seat registers in the member's run. **Legislation
+versions too** (`registrar.load_bill_version_keys`, #28 D5): one `bill_version` per
+staged `(biennium, bill_id)`, keyed `usa_wa_legislature:<biennium>:<bill_id>`, so a version
+first seen tonight publishes tonight (`registry-coverage` gates `unregistered_bill_versions`).
+It runs between
 the nightly's two builds (#661, `selectors.yml`), so the conformed tier joins a
 registry that already holds that night's first-seen identities.
 

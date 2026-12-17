@@ -4,7 +4,10 @@
 
 Materializes each published dataset as an immutable versioned directory —
 ``<out>/<name>/<version>/data.csv + datapackage.json`` — and flips a thin
-``catalog.json`` last (spec § Publication contract):
+``catalog.json`` last (spec § Publication contract). A dataset declared with
+``partition_by`` (#28 D1b, S2) writes one ``data-<value>.csv`` resource per value
+instead, hard-linking each partition whose bytes did not move from the listed
+version, and refuses a run that would drop a published partition:
 
 - **Atomic**: a version dir is staged under a dot-tmp name and renamed into
   place; the catalog is written via tmp+rename only after every dataset
@@ -64,6 +67,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import secrets
 import shutil
 from collections.abc import Mapping, Sequence
@@ -179,10 +183,18 @@ class PublishedDataset:
     min_rows: int | None = None
     #: Column → what it means, published on the datapackage field (#501 D8).
     fields: Mapping[str, FieldDoc] = field(default_factory=dict)
+    #: #28 D1b (S2): publish one ``data-<value>.csv`` resource per value of this column, and
+    #: hard-link a partition whose bytes did not move from the version before, so a quiet
+    #: closed biennium costs a new version no bytes. ``None`` is the one ``data.csv``.
+    partition_by: str | None = None
 
     def __post_init__(self) -> None:
         if unknown := sorted(set(self.fields) - set(self.columns)):
             raise ValueError(f"{self.name}: documents columns its release lacks: {unknown}")
+        if self.partition_by is not None and self.partition_by not in self.columns:
+            raise ValueError(
+                f"{self.name}: partition column {self.partition_by!r} is not in its release"
+            )
 
     @property
     def schema_version(self) -> str:
@@ -201,6 +213,7 @@ def contract_fingerprint(
     tier: str,
     fields: Sequence[dict[str, str]],
     dialect: dict[str, object] | None = None,
+    partition_by: str | None = None,
 ) -> str:
     """Hash the published contract of one dataset (#385).
 
@@ -222,6 +235,9 @@ def contract_fingerprint(
     It ships as ``contract_hash`` beside ``schema_version``, because the question
     a consumer actually asks is "is this the shape I validated?" — a hash answers
     it and cannot lie, where a major can and did.
+
+    ``partition_by`` (#28 D1b) is the file layout, which a consumer reads by: in the payload
+    only when set, so no unpartitioned dataset's hash moved when it was added.
     """
     payload = {
         "name": name,
@@ -236,6 +252,7 @@ def contract_fingerprint(
             }
             for f in fields
         ],
+        **({"partition_by": partition_by} if partition_by is not None else {}),
     }
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
@@ -430,6 +447,163 @@ ROLE_PERIOD_FIELDS: dict[str, FieldDoc] = {
         enum=("kind", "roster"),
     ),
 }
+
+#: Provenance, on every legislation dataset (#28 D1): the raw wire a row was read from.
+_LEGISLATION_PROVENANCE: dict[str, FieldDoc] = {
+    "source": FieldDoc("The raw-store source the row was read from: the WSL SOAP source."),
+    "resource_id": FieldDoc(
+        "The raw resource the row was read from; joins stg_raw_fetches for its sha256, fetch "
+        "time and URL."
+    ),
+}
+
+#: A version's identity, shared by every per-version dataset (#28 D1).
+_VERSION_KEY: dict[str, FieldDoc] = {
+    "biennium": FieldDoc("The biennium, YYYY-YY (2025-26). Each biennium is its own file."),
+    "bill_id": FieldDoc(
+        "WSL's id for the version (HB 1000, ESSB 5167): opaque, never parsed. With biennium, "
+        "the version's key."
+    ),
+}
+
+BILL_FIELDS: dict[str, FieldDoc] = {
+    "bill_key": FieldDoc(
+        "The bill: <namespace>:<biennium>:<number> (bill:2025-26:1000). Structural, not a "
+        "registry entity; every version of the bill shares it."
+    ),
+    "namespace": FieldDoc(
+        "bill for a bill, resolution, memorial or appointment (their numbers never collide "
+        "within a biennium); initiative for an initiative.",
+        enum=("bill", "initiative"),
+    ),
+    "biennium": FieldDoc("The biennium, YYYY-YY. Each biennium is its own file."),
+    "bill_number": FieldDoc("The bill's number within its biennium."),
+    "legislation_type": FieldDoc(
+        "WSL's legislation type code (B, CR, GA, I, JM, JR, R), from GetLegislationTypes."
+    ),
+    "original_agency": FieldDoc(
+        "The chamber of origin, House or Senate; null for an initiative filed in both."
+    ),
+    "active": FieldDoc("Whether any version of the bill is active."),
+    "current_bill_id": FieldDoc(
+        "The current version: the latest active one (older listings flag every version "
+        "active). Null when no version is active."
+    ),
+    "short_description": FieldDoc("The current version's short description (else the latest's)."),
+    "long_description": FieldDoc("The current version's long description (else the latest's)."),
+    "legal_title": FieldDoc("The current version's legal title (else the latest's)."),
+    "first_introduced_date": FieldDoc(
+        "The earliest introduced date among the bill's versions; null when none has one."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_VERSION_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "entity_id": FieldDoc(
+        "The version's registry ULID (kind bill_version), keyed "
+        "<WSL source>:<biennium>:<bill_id>. Stable across re-reads."
+    ),
+    "bill_key": FieldDoc("The bill this version is a version of; joins bills."),
+    "bill_number": FieldDoc("The bill's number within its biennium."),
+    "substitute_version": FieldDoc("0 for the original, 1 for the first substitute (S), 2 (2S)."),
+    "engrossed_version": FieldDoc("0 unless engrossed: 1 (E), 2 (2E), and so on."),
+    "legislation_type": FieldDoc("WSL's legislation type code (B, CR, GA, I, JM, JR, R)."),
+    "original_agency": FieldDoc("The chamber of origin, House or Senate."),
+    "active": FieldDoc("WSL's Active flag for the version."),
+    "introduced_date": FieldDoc(
+        "The day the version was introduced; null where WSL gives none (its 0001-01-01)."
+    ),
+    "request": FieldDoc("The drafting request number (H-0113.1); null where WSL gives none."),
+    "state_fiscal_note": FieldDoc("Whether a state fiscal note is attached."),
+    "local_fiscal_note": FieldDoc("Whether a local fiscal note is attached."),
+    "appropriations": FieldDoc("Whether the version carries appropriations."),
+    "requested_by_governor": FieldDoc("Whether the Governor requested it."),
+    "requested_by_budget_committee": FieldDoc("Whether a budget committee requested it."),
+    "requested_by_department": FieldDoc("Whether a state agency requested it."),
+    "requested_by_other": FieldDoc("Whether another party requested it."),
+    "short_description": FieldDoc("WSL's short description."),
+    "long_description": FieldDoc("WSL's long description."),
+    "legal_title": FieldDoc("The legal title (AN ACT Relating to ...)."),
+    "current_status": FieldDoc(
+        "The status code of the newest action (bill_actions), else of the version's own dated "
+        "status; opaque, trimmed."
+    ),
+    "current_status_date": FieldDoc("The day current_status was reached."),
+    "prime_sponsor_wsl_id": FieldDoc(
+        "WSL's id for the prime sponsor; null for none (an appointment). 5592 is the People, "
+        "an initiative's sponsor."
+    ),
+    "prime_sponsor_entity_id": FieldDoc(
+        "The prime sponsor's person ULID (person_crosswalk); null where none resolves (the People)."
+    ),
+    "sponsor_list_bill_id": FieldDoc(
+        "The version whose sponsor list (bill_sponsorships) this one takes: itself, or for an "
+        "engrossed version its un-engrossed sibling (engrossing never changes the list). Null "
+        "for a type with no sponsors (appointments, initiatives)."
+    ),
+    "listed_only": FieldDoc(
+        "Only WSL's by-year listing carries the version so far, so its descriptive fields are "
+        "null; true for a biennium the backfill has yet to read in detail."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_SPONSORSHIP_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "observation": FieldDoc(
+        "first_seen: the list on the version's first night; settled: after WA's 24-hour "
+        "window (a closed biennium has only this one).",
+        enum=("first_seen", "settled"),
+    ),
+    "observed_at": FieldDoc("When the list was read: the wire's fetch time, UTC."),
+    "sponsor_wsl_id": FieldDoc("WSL's id for the sponsor: a member or a committee."),
+    "sponsor_kind": FieldDoc(
+        "person or committee: which crosswalk resolves the id. Null where neither does (a "
+        "build warning names each).",
+        enum=("person", "committee"),
+    ),
+    "sponsor_entity_id": FieldDoc(
+        "The sponsor's ULID: a person (person_crosswalk) or a committee (org_crosswalk)."
+    ),
+    "sponsor_type": FieldDoc(
+        "primary or secondary, as WSL lists it.", enum=("primary", "secondary")
+    ),
+    "rank": FieldDoc(
+        "The sponsor's place in the list, from 1. WSL's Order starts at 0 or 1 by era, so it "
+        "is read as a rank, never an index."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_ACTION_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "action_date": FieldDoc("The day of the action."),
+    "ordinal": FieldDoc(
+        "The action's 1-based place among the version's actions that day, in the one status "
+        "read authoritative for the day. With biennium, bill_id and action_date, the key: "
+        "repeats of one line are kept, told apart."
+    ),
+    "bill_key": FieldDoc("The bill; null for a version bill_versions does not carry."),
+    "history_line": FieldDoc("WSL's history line, as printed."),
+    "status_code": FieldDoc("The status code the action left the version in; opaque, trimmed."),
+    "amended_by_opposite_body": FieldDoc("WSL's AmendedByOppositeBody flag."),
+    "partial_veto": FieldDoc("WSL's PartialVeto flag."),
+    "veto": FieldDoc("WSL's Veto flag."),
+    "amendments_exist": FieldDoc("WSL's AmendmentsExist flag."),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_COMPANION_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "companion_biennium": FieldDoc("The companion's biennium."),
+    "companion_bill_id": FieldDoc("The companion version's WSL id: a link, never a merge."),
+    "companion_status": FieldDoc("The companion's status code as WSL gives it; opaque, trimmed."),
+    **_LEGISLATION_PROVENANCE,
+}
+
+#: Why the legislation datasets' first release exists.
+_LEGISLATION_NOTE = "#28: first release — WSL LegislationService, 1991-92 on, one file per biennium"
 
 #: What gets published, and the contract each dataset publishes under (#385).
 #:
@@ -1476,6 +1650,49 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         ),
         min_rows=30800,
     ),
+    # The legislation datasets (#28 D1): one `data-<biennium>.csv` resource per biennium
+    # (D1b S2), an unchanged biennium hard-linked into each new version. Floors at about 95%
+    # of the 2026-12-17 build, mid-backfill (#472's rule).
+    PublishedDataset(
+        "bills",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=74800,
+        fields=BILL_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_versions",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_VERSION_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=98600,
+        fields=BILL_VERSION_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_sponsorships",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_SPONSORSHIP_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=43300,
+        fields=BILL_SPONSORSHIP_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_actions",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_ACTION_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=99800,
+        fields=BILL_ACTION_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_companions",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_COMPANION_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=2080,
+        fields=BILL_COMPANION_FIELDS,
+        partition_by="biennium",
+    ),
     # The `cutover` tier is EMPTY, and `test_the_cutover_tier_is_empty` keeps it
     # that way (#314). It carried exactly one dataset for its whole life:
     # `pm_anchors` (#354, power-map#495), the PM crosswalk seed, materialized
@@ -1634,7 +1851,7 @@ def _row_history(out_root: Path, prior: dict | None) -> list[int]:
         for path in (out_root / prior["name"]).glob("v*/datapackage.json")
     ]
     listed = sorted(
-        (package["generated_at"], package["resources"][0]["rows"])
+        (package["generated_at"], sum(resource["rows"] for resource in package["resources"]))
         for package in packages
         if package["generated_at"] <= prior["generated_at"]
     )
@@ -1661,6 +1878,109 @@ def _shrink_baseline(history: Sequence[int], max_shrink: float) -> int:
         if window and _shrinks(max(window), rows, max_shrink):
             start = i
     return max(history[max(start, len(history) - SHRINK_WINDOW) :], default=0)
+
+
+#: A partition value becomes a file name (#28 D1b): letters, digits, dot, dash and underscore,
+#: never a leading dot — ``2025-26`` passes, a path or a blank never does.
+_PARTITION_VALUE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+def _partition_file(value: str) -> str:
+    return f"data-{value}.csv"
+
+
+def _partition_counts(con: duckdb.DuckDBPyConnection, dataset: PublishedDataset) -> dict[str, int]:
+    """Each partition value of ``dataset`` → its rows. Refuses a value that names no safe file,
+    NULL among them: a row with nowhere to be written must not be dropped silently."""
+    column = dataset.partition_by
+    counts = con.execute(
+        f'select "{column}", count(*) from "{dataset.name}" group by 1'  # noqa: S608
+    ).fetchall()
+    unsafe = sorted(
+        repr(value)
+        for value, _ in counts
+        if value is None or not _PARTITION_VALUE.match(str(value))
+    )
+    if unsafe:
+        raise PublishRefused(
+            f"dataset {dataset.name!r}: partition column {column!r} holds values that name no "
+            f"safe file: {', '.join(unsafe)}"
+        )
+    return {str(value): rows for value, rows in sorted(counts, key=lambda c: str(c[0]))}
+
+
+def _prior_resources(out_root: Path, prior: dict | None) -> tuple[Path | None, dict[str, dict]]:
+    """The listed version's dir and its resources by path; nothing when it is gone."""
+    if not prior:
+        return None, {}
+    version_dir = out_root / prior["name"] / prior["latest_version"]
+    package = version_dir / "datapackage.json"
+    if not package.is_file():
+        return None, {}
+    return version_dir, {r["path"]: r for r in json.loads(package.read_text())["resources"]}
+
+
+def _copy_csv(con: duckdb.DuckDBPyConnection, query: str, path: Path) -> str:
+    """``COPY`` ``query`` to ``path`` in the declared dialect; the file's sha256."""
+    con.execute(f"copy ({query}) to '{path}' (header, delimiter ',')")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _export(
+    con: duckdb.DuckDBPyConnection,
+    dataset: PublishedDataset,
+    tmp_dir: Path,
+    partitions: dict[str, int] | None,
+    rows: int,
+    prior: tuple[Path | None, dict[str, dict]],
+) -> list[dict[str, Any]]:
+    """Write the dataset's files into ``tmp_dir``; one resource record each (no schema yet).
+
+    Every file is ``order by all`` (#302 CR: the skip-if-unchanged hash must not churn on
+    identical data). A partition whose bytes equal the listed version's is replaced by a hard
+    link to that file (#28 D1b): the new version reads the same, and costs no bytes."""
+    name = dataset.name
+    if partitions is None:
+        path = tmp_dir / "data.csv"
+        digest = _copy_csv(con, f'select * from "{name}" order by all', path)  # noqa: S608
+        return [{"name": name, "path": path.name, "hash": digest, "rows": rows, "file": path}]
+    prior_dir, prior_resources = prior
+    resources = []
+    for value, count in partitions.items():
+        path = tmp_dir / _partition_file(value)
+        query = (
+            f'select * from "{name}" '  # noqa: S608
+            f"where cast(\"{dataset.partition_by}\" as varchar) = '{value}' order by all"
+        )
+        digest = _copy_csv(con, query, path)
+        held = prior_resources.get(path.name)
+        if (
+            prior_dir is not None
+            and held is not None
+            and held["hash"] == f"sha256:{digest}"
+            and (prior_dir / path.name).is_file()
+        ):
+            path.unlink()
+            os.link(prior_dir / path.name, path)
+        resources.append(
+            {
+                "name": f"{name}-{value}",
+                "path": path.name,
+                "hash": digest,
+                "rows": count,
+                "file": path,
+            }
+        )
+    return resources
+
+
+def _dataset_digest(resources: Sequence[dict[str, Any]]) -> str:
+    """One resource: its file's sha256, as before partitions. Several: a sha256 over each
+    partition's path and digest, so the dataset's ``hash`` still says whether any byte moved."""
+    if len(resources) == 1 and resources[0]["path"] == "data.csv":
+        return resources[0]["hash"]
+    listing = "\n".join(f"{r['path']} {r['hash']}" for r in resources)
+    return hashlib.sha256(listing.encode()).hexdigest()
 
 
 def publish(
@@ -1726,7 +2046,9 @@ def publish(
                 _field(col[0], _TYPE_MAP.get(col[1].split("(")[0], "string"), dataset)
                 for col in columns
             ]
-            fingerprint = contract_fingerprint(name=name, tier=dataset.tier, fields=fields)
+            fingerprint = contract_fingerprint(
+                name=name, tier=dataset.tier, fields=fields, partition_by=dataset.partition_by
+            )
             # The gate (#385): this dataset's published contract changed and its
             # version did not. Enforced ONE WAY — a change implies a bump — and
             # not as the "if and only if" the issue asks for, because the reverse
@@ -1771,16 +2093,31 @@ def publish(
                         "refusing this dataset — restore the release history "
                         "rather than lowering the number"
                     )
+            # #28 D1b: a partitioned dataset's values, each a file name, and the listed
+            # version's files, which an unchanged partition is hard-linked from.
+            partitions = _partition_counts(con, dataset) if dataset.partition_by else None
+            held = _prior_resources(out_root, prior)
+            if partitions is not None:
+                # Retraction is absence (#472): a partition the listed version had and this
+                # build lacks is a degraded build until shown otherwise, however small its
+                # share of the rows. The same deliberate override lifts it.
+                gone = sorted(
+                    path
+                    for path in held[1]
+                    if path.startswith("data-") and path not in map(_partition_file, partitions)
+                )
+                if gone and max_shrink < 1.0:
+                    raise PublishRefused(
+                        f"dataset {name!r}: partitions {', '.join(gone)} are published and "
+                        "missing from this build; a degraded build must not ship as mass "
+                        "retraction — override with --max-shrink 1.0 only for a verified "
+                        "real contraction"
+                    )
             tmp_dir = out_root / f".tmp-{name}-{secrets.token_hex(4)}"
             tmp_dir.mkdir(parents=True)
-            csv_path = tmp_dir / "data.csv"
-            # order by all: duckdb guarantees no row order across rebuilds, and
-            # the skip-if-unchanged hash must not churn on identical data (#302 CR)
-            con.execute(
-                f'copy (select * from "{name}" order by all) '  # noqa: S608
-                f"to '{csv_path}' (header, delimiter ',')"
-            )
-            digest = hashlib.sha256(csv_path.read_bytes()).hexdigest()
+            resources = _export(con, dataset, tmp_dir, partitions, rows, held)
+            for resource in resources:
+                resource["bytes"] = resource.pop("file").stat().st_size
             staged.append(
                 {
                     "dataset": dataset,
@@ -1788,8 +2125,9 @@ def publish(
                     "tier": dataset.tier,
                     "tmp_dir": tmp_dir,
                     "rows": rows,
-                    "hash": digest,
-                    "bytes": csv_path.stat().st_size,
+                    "hash": _dataset_digest(resources),
+                    "bytes": sum(resource["bytes"] for resource in resources),
+                    "resources": resources,
                     "fields": fields,
                     "contract_hash": fingerprint,
                     "prior": prior,
@@ -1853,15 +2191,16 @@ def publish(
             "generated_at": run_stamp,
             "resources": [
                 {
-                    "name": item["name"],
-                    "path": "data.csv",
+                    "name": resource["name"],
+                    "path": resource["path"],
                     "format": "csv",
-                    "hash": f"sha256:{item['hash']}",
-                    "bytes": item["bytes"],
-                    "rows": item["rows"],
+                    "hash": f"sha256:{resource['hash']}",
+                    "bytes": resource["bytes"],
+                    "rows": resource["rows"],
                     "dialect": CSV_DIALECT,
                     "schema": {"fields": item["fields"]},
                 }
+                for resource in item["resources"]
             ],
         }
         (item["tmp_dir"] / "datapackage.json").write_text(json.dumps(package, indent=2) + "\n")
@@ -1881,6 +2220,11 @@ def publish(
                 "bytes": item["bytes"],
                 "hash": f"sha256:{item['hash']}",
                 "generated_at": run_stamp,
+                **(
+                    {"partition_by": item["dataset"].partition_by}
+                    if item["dataset"].partition_by
+                    else {}
+                ),
             }
         )
     # The heartbeat (#386): written on every run that reaches here, mint or no
