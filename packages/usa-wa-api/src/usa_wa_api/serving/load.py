@@ -91,13 +91,6 @@ def catalog_entries(root: Path) -> dict[str, dict[str, Any]]:
     return {entry["name"]: entry for entry in catalog.get("datasets", [])}
 
 
-def datapackage_fields(root: Path, name: str, version: str) -> list[dict[str, Any]]:
-    """The declared schema fields of one published version."""
-    path = Path(root) / name / version / "datapackage.json"
-    descriptor = json.loads(path.read_text())
-    return list(descriptor["resources"][0]["schema"]["fields"])
-
-
 def datapackage_resources(root: Path, name: str, version: str) -> list[dict[str, Any]]:
     """Every resource of one published version: one ``data.csv``, or one file per partition
     (#28: ``stg_raw_fetches`` publishes one ``data-<YYYY-MM>.csv`` per fetch month)."""
