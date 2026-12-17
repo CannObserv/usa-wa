@@ -33,19 +33,44 @@ def type_code(row: dict[str, Any]) -> str | None:
 
 
 def asks_sponsors(row: dict[str, Any]) -> bool:
-    """Whether the version's sponsor list is asked for: not engrossed (owner, 2026-12-14:
-    engrossing never changes the list) and not a sponsorless type."""
-    return not row.get("EngrossedVersion") and type_code(row) not in SPONSORLESS_TYPES
+    """Whether the version's type has a sponsor list to ask for."""
+    return type_code(row) not in SPONSORLESS_TYPES
+
+
+def sponsor_list_versions(rows: Iterable[dict[str, Any]], biennium: str) -> dict[str, str]:
+    """``BillId`` → the ``BillId`` whose sponsor list it takes, for ``biennium``'s versions.
+
+    Owner, 2026-12-14: engrossing never changes the list, so an engrossed version takes the
+    list of the version with its number, type and ``SubstituteVersion`` and
+    ``EngrossedVersion = 0``. Where WSL lists no such version (``ESSB 5167`` in 2025-26, a few
+    hundred in 2023-24) the lowest engrossed one stands in and is itself asked (#641 Q4). A
+    substitute's list is its own."""
+    groups: dict[tuple[Any, Any, Any], set[tuple[int, str]]] = {}
+    for row in rows:
+        if row.get("Biennium") != biennium:
+            continue
+        key = (row.get("BillNumber"), row.get("SubstituteVersion"), type_code(row))
+        groups.setdefault(key, set()).add((row.get("EngrossedVersion") or 0, row["BillId"]))
+    lists = {}
+    for members in groups.values():
+        source = min(members)[1]
+        lists.update({bill_id: source for _, bill_id in members})
+    return lists
 
 
 def sponsor_versions(rows: Iterable[dict[str, Any]], biennium: str) -> dict[str, date | None]:
-    """``BillId`` → introduced date for ``biennium``'s versions that are asked for sponsors.
+    """``BillId`` → introduced date for ``biennium``'s versions that are asked for sponsors:
+    each version whose list is its own (:func:`sponsor_list_versions`), of a type that has one.
 
     Rows may span bienniums and repeat a version (#641 Q1); a copy's real ``IntroducedDate``
     wins over a sentinel copy's, whichever comes first."""
+    rows = list(rows)
+    lists = sponsor_list_versions(rows, biennium)
     versions: dict[str, date | None] = {}
     for row in rows:
         if row.get("Biennium") != biennium or not asks_sponsors(row):
+            continue
+        if lists[row["BillId"]] != row["BillId"]:
             continue
         introduced = real_date(row.get("IntroducedDate"))
         if versions.get(row["BillId"]) is None:
