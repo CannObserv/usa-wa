@@ -635,3 +635,13 @@ async def test_a_missing_partition_file_refuses_the_load(serving_schema, tmp_pat
     (tmp_path / "stg_raw_fetches" / "v1" / "data-2026-12.csv").unlink()
     with pytest.raises(ContractMismatch, match="data-2026-12.csv"):
         await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))
+
+
+def test_the_row_count_is_checked_against_rows_already_read(tmp_path) -> None:
+    """CR 7: the loader parses each file once and hands verify_payload what it read."""
+    _publish_months(tmp_path, "v1", MONTHS)
+    resource = datapackage_resources(tmp_path, "stg_raw_fetches", "v1")[1]
+    _header, rows = read_dataset(tmp_path, "stg_raw_fetches", "v1", resource["path"])
+    assert verify_payload(tmp_path, "stg_raw_fetches", "v1", resource, rows) == []
+    [problem] = verify_payload(tmp_path, "stg_raw_fetches", "v1", resource, rows[:1])
+    assert "holds 1 rows" in problem

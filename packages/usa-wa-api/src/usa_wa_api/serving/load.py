@@ -140,7 +140,13 @@ def dataset_rows(root: Path, name: str, version: str) -> list[dict[str, str]]:
     return read_dataset(root, name, version)[1]
 
 
-def verify_payload(root: Path, name: str, version: str, resource: dict[str, Any]) -> list[str]:
+def verify_payload(
+    root: Path,
+    name: str,
+    version: str,
+    resource: dict[str, Any],
+    rows: list[dict[str, str]] | None = None,
+) -> list[str]:
     """The published bytes against the digest and row count that describe them.
 
     The datapackage carries a ``sha256`` of ``data.csv`` for exactly this, and a
@@ -169,7 +175,8 @@ def verify_payload(root: Path, name: str, version: str, resource: dict[str, Any]
             )
     declared_rows = resource.get("rows")
     if declared_rows is not None:
-        actual = len(read_dataset(root, name, version, file)[1])
+        # CR 7: the loader passes the rows it already parsed rather than parse them twice.
+        actual = len(rows if rows is not None else read_dataset(root, name, version, file)[1])
         if actual != declared_rows:
             problems.append(
                 f"{name}: {file} holds {actual} rows, datapackage declares {declared_rows}"
@@ -303,11 +310,12 @@ async def load_serving(
         types = {field["name"]: field["type"] for field in fields}
         rows: list[dict[str, Any]] = []
         for resource in resources:
-            problems.extend(verify_payload(root, name, version, resource))
             file = _resource_path(resource)
             if not _readable(root, name, version, file):
+                problems.extend(verify_payload(root, name, version, resource))
                 continue
             header, raw_rows = read_dataset(root, name, version, file)
+            problems.extend(verify_payload(root, name, version, resource, raw_rows))
             problems.extend(verify_header(name, header, fields, file))
             rows.extend(coerce_row(row, types) for row in raw_rows)
         staged[name] = _Staged(
