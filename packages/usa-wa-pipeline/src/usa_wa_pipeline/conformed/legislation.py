@@ -25,8 +25,13 @@ from usa_wa_adapter_legislature.legislation.versions import (
     SPONSORLESS_TYPES,
     sponsor_list_versions,
 )
+from usa_wa_common.legislation import NAMESPACE_BILL, NAMESPACE_INITIATIVE
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA
-from usa_wa_pipeline.staging.legislation import COMPANION_SCHEMA
+from usa_wa_pipeline.staging.legislation import (
+    COMPANION_SCHEMA,
+    OBSERVATION_FIRST_SEEN,
+    OBSERVATION_SETTLED,
+)
 
 #: The source a version's natural key is asserted under.
 BILL_VERSION_SOURCE = WSL_SOURCE_SLUG
@@ -36,6 +41,13 @@ SPONSOR_SOURCE = WSL_SOURCE_SLUG
 
 SPONSOR_KIND_PERSON = "person"
 SPONSOR_KIND_COMMITTEE = "committee"
+
+#: The closed vocabularies the datasets publish, each also a dbt ``accepted_values`` and a
+#: ``FieldDoc`` enum (``test_each_enum_is_one_vocabulary_in_three_places``).
+BILL_NAMESPACES = (NAMESPACE_BILL, NAMESPACE_INITIATIVE)
+SPONSOR_OBSERVATIONS = (OBSERVATION_FIRST_SEEN, OBSERVATION_SETTLED)
+SPONSOR_TYPES = ("primary", "secondary")
+SPONSOR_KINDS = (SPONSOR_KIND_PERSON, SPONSOR_KIND_COMMITTEE)
 
 BILL_SCHEMA = {
     "bill_key": "VARCHAR",

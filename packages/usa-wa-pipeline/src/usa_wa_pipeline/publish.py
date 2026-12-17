@@ -448,6 +448,163 @@ ROLE_PERIOD_FIELDS: dict[str, FieldDoc] = {
     ),
 }
 
+#: Provenance, on every legislation dataset (#28 D1): the raw wire a row was read from.
+_LEGISLATION_PROVENANCE: dict[str, FieldDoc] = {
+    "source": FieldDoc("The raw-store source the row was read from: usa_wa_legislature."),
+    "resource_id": FieldDoc(
+        "The raw resource the row was read from; joins stg_raw_fetches for its sha256, fetch "
+        "time and URL."
+    ),
+}
+
+#: A version's identity, shared by every per-version dataset (#28 D1).
+_VERSION_KEY: dict[str, FieldDoc] = {
+    "biennium": FieldDoc("The biennium, YYYY-YY (2025-26). Each biennium is its own file."),
+    "bill_id": FieldDoc(
+        "WSL's id for the version (HB 1000, ESSB 5167): opaque, never parsed. With biennium, "
+        "the version's key."
+    ),
+}
+
+BILL_FIELDS: dict[str, FieldDoc] = {
+    "bill_key": FieldDoc(
+        "The bill: <namespace>:<biennium>:<number> (bill:2025-26:1000). Structural, not a "
+        "registry entity; every version of the bill shares it."
+    ),
+    "namespace": FieldDoc(
+        "bill for a bill, resolution, memorial or appointment (their numbers never collide "
+        "within a biennium); initiative for an initiative.",
+        enum=("bill", "initiative"),
+    ),
+    "biennium": FieldDoc("The biennium, YYYY-YY. Each biennium is its own file."),
+    "bill_number": FieldDoc("The bill's number within its biennium."),
+    "legislation_type": FieldDoc(
+        "WSL's legislation type code (B, CR, GA, I, JM, JR, R), from GetLegislationTypes."
+    ),
+    "original_agency": FieldDoc(
+        "The chamber of origin, House or Senate; null for an initiative filed in both."
+    ),
+    "active": FieldDoc("Whether any version of the bill is active."),
+    "current_bill_id": FieldDoc(
+        "The current version: the latest active one (older listings flag every version "
+        "active). Null when no version is active."
+    ),
+    "short_description": FieldDoc("The current version's short description (else the latest's)."),
+    "long_description": FieldDoc("The current version's long description (else the latest's)."),
+    "legal_title": FieldDoc("The current version's legal title (else the latest's)."),
+    "first_introduced_date": FieldDoc(
+        "The earliest introduced date among the bill's versions; null when none has one."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_VERSION_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "entity_id": FieldDoc(
+        "The version's registry ULID (kind bill_version), keyed "
+        "usa_wa_legislature:<biennium>:<bill_id>. Stable across re-reads."
+    ),
+    "bill_key": FieldDoc("The bill this version is a version of; joins bills."),
+    "bill_number": FieldDoc("The bill's number within its biennium."),
+    "substitute_version": FieldDoc("0 for the original, 1 for the first substitute (S), 2 (2S)."),
+    "engrossed_version": FieldDoc("0 unless engrossed: 1 (E), 2 (2E), and so on."),
+    "legislation_type": FieldDoc("WSL's legislation type code (B, CR, GA, I, JM, JR, R)."),
+    "original_agency": FieldDoc("The chamber of origin, House or Senate."),
+    "active": FieldDoc("WSL's Active flag for the version."),
+    "introduced_date": FieldDoc(
+        "The day the version was introduced; null where WSL gives none (its 0001-01-01)."
+    ),
+    "request": FieldDoc("The drafting request number (H-0113.1); null where WSL gives none."),
+    "state_fiscal_note": FieldDoc("Whether a state fiscal note is attached."),
+    "local_fiscal_note": FieldDoc("Whether a local fiscal note is attached."),
+    "appropriations": FieldDoc("Whether the version carries appropriations."),
+    "requested_by_governor": FieldDoc("Whether the Governor requested it."),
+    "requested_by_budget_committee": FieldDoc("Whether a budget committee requested it."),
+    "requested_by_department": FieldDoc("Whether a state agency requested it."),
+    "requested_by_other": FieldDoc("Whether another party requested it."),
+    "short_description": FieldDoc("WSL's short description."),
+    "long_description": FieldDoc("WSL's long description."),
+    "legal_title": FieldDoc("The legal title (AN ACT Relating to ...)."),
+    "current_status": FieldDoc(
+        "The status code of the newest action (bill_actions), else of the version's own dated "
+        "status; opaque, trimmed."
+    ),
+    "current_status_date": FieldDoc("The day current_status was reached."),
+    "prime_sponsor_wsl_id": FieldDoc(
+        "WSL's id for the prime sponsor; null for none (an appointment). 5592 is the People, "
+        "an initiative's sponsor."
+    ),
+    "prime_sponsor_entity_id": FieldDoc(
+        "The prime sponsor's person ULID (person_crosswalk); null where none resolves (the People)."
+    ),
+    "sponsor_list_bill_id": FieldDoc(
+        "The version whose sponsor list (bill_sponsorships) this one takes: itself, or for an "
+        "engrossed version its un-engrossed sibling (engrossing never changes the list). Null "
+        "for a type with no sponsors (appointments, initiatives)."
+    ),
+    "listed_only": FieldDoc(
+        "Only WSL's by-year listing carries the version so far, so its descriptive fields are "
+        "null; true for a biennium the backfill has yet to read in detail."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_SPONSORSHIP_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "observation": FieldDoc(
+        "first_seen: the list on the version's first night; settled: after WA's 24-hour "
+        "window (a closed biennium has only this one).",
+        enum=("first_seen", "settled"),
+    ),
+    "observed_at": FieldDoc("When the list was read: the wire's fetch time, UTC."),
+    "sponsor_wsl_id": FieldDoc("WSL's id for the sponsor: a member or a committee."),
+    "sponsor_kind": FieldDoc(
+        "person or committee: which crosswalk resolves the id. Null where neither does (a "
+        "build warning names each).",
+        enum=("person", "committee"),
+    ),
+    "sponsor_entity_id": FieldDoc(
+        "The sponsor's ULID: a person (person_crosswalk) or a committee (org_crosswalk)."
+    ),
+    "sponsor_type": FieldDoc(
+        "primary or secondary, as WSL lists it.", enum=("primary", "secondary")
+    ),
+    "rank": FieldDoc(
+        "The sponsor's place in the list, from 1. WSL's Order starts at 0 or 1 by era, so it "
+        "is read as a rank, never an index."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_ACTION_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "action_date": FieldDoc("The day of the action."),
+    "ordinal": FieldDoc(
+        "The action's 1-based place among the version's actions that day, in the one status "
+        "read authoritative for the day. With biennium, bill_id and action_date, the key: "
+        "repeats of one line are kept, told apart."
+    ),
+    "bill_key": FieldDoc("The bill; null for a version bill_versions does not carry."),
+    "history_line": FieldDoc("WSL's history line, as printed."),
+    "status_code": FieldDoc("The status code the action left the version in; opaque, trimmed."),
+    "amended_by_opposite_body": FieldDoc("WSL's AmendedByOppositeBody flag."),
+    "partial_veto": FieldDoc("WSL's PartialVeto flag."),
+    "veto": FieldDoc("WSL's Veto flag."),
+    "amendments_exist": FieldDoc("WSL's AmendmentsExist flag."),
+    **_LEGISLATION_PROVENANCE,
+}
+
+BILL_COMPANION_FIELDS: dict[str, FieldDoc] = {
+    **_VERSION_KEY,
+    "companion_biennium": FieldDoc("The companion's biennium."),
+    "companion_bill_id": FieldDoc("The companion version's WSL id: a link, never a merge."),
+    "companion_status": FieldDoc("The companion's status code as WSL gives it; opaque, trimmed."),
+    **_LEGISLATION_PROVENANCE,
+}
+
+#: Why the legislation datasets' first release exists.
+_LEGISLATION_NOTE = "#28: first release — WSL LegislationService, 1991-92 on, one file per biennium"
+
 #: What gets published, and the contract each dataset publishes under (#385).
 #:
 #: The dataset LIST is deliberate config — publishing is a decision. Staging
@@ -1492,6 +1649,49 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
             ),
         ),
         min_rows=30800,
+    ),
+    # The legislation datasets (#28 D1): one `data-<biennium>.csv` resource per biennium
+    # (D1b S2), an unchanged biennium hard-linked into each new version. Floors at about 95%
+    # of the 2026-12-17 build, mid-backfill (#472's rule).
+    PublishedDataset(
+        "bills",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=74800,
+        fields=BILL_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_versions",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_VERSION_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=98600,
+        fields=BILL_VERSION_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_sponsorships",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_SPONSORSHIP_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=43300,
+        fields=BILL_SPONSORSHIP_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_actions",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_ACTION_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=99800,
+        fields=BILL_ACTION_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "bill_companions",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(BILL_COMPANION_FIELDS), _LEGISLATION_NOTE),),
+        min_rows=2080,
+        fields=BILL_COMPANION_FIELDS,
+        partition_by="biennium",
     ),
     # The `cutover` tier is EMPTY, and `test_the_cutover_tier_is_empty` keeps it
     # that way (#314). It carried exactly one dataset for its whole life:

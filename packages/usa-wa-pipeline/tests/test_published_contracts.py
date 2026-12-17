@@ -36,6 +36,12 @@ from clearinghouse_domain_legislative.span_kinds import (
     PROJECTED_OFFICER_KINDS,
 )
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
+from usa_wa_pipeline.conformed.legislation import (
+    BILL_NAMESPACES,
+    SPONSOR_KINDS,
+    SPONSOR_OBSERVATIONS,
+    SPONSOR_TYPES,
+)
 from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
 from usa_wa_pipeline.publish import PUBLISHED_DATASETS
 from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
@@ -183,7 +189,20 @@ DECLARED_ENUMS = {
     ("assignments", "end_basis"): BOUNDARY_BASES,
     ("assignments", "membership_type"): MEMBERSHIP_TYPES,
     ("role_periods", "max_holders_basis"): MAX_HOLDERS_BASES,
+    ("bills", "namespace"): BILL_NAMESPACES,
+    ("bill_sponsorships", "observation"): SPONSOR_OBSERVATIONS,
+    ("bill_sponsorships", "sponsor_type"): SPONSOR_TYPES,
+    ("bill_sponsorships", "sponsor_kind"): SPONSOR_KINDS,
 }
+
+#: The #28 datasets (D1), each one resource per biennium (D1b S2).
+LEGISLATION_DATASETS = (
+    "bills",
+    "bill_versions",
+    "bill_sponsorships",
+    "bill_actions",
+    "bill_companions",
+)
 
 
 def _accepted_values(model: str, column: str) -> tuple[str, ...]:
@@ -221,11 +240,30 @@ def test_only_the_new_vocabularies_declare_an_enum() -> None:
     assert declared == set(DECLARED_ENUMS)
 
 
-@pytest.mark.parametrize("name", ["persons", "assignments", "roles", "role_periods"])
+@pytest.mark.parametrize(
+    "name", ["persons", "assignments", "roles", "role_periods", *LEGISLATION_DATASETS]
+)
 def test_every_field_of_the_release_is_described(name: str) -> None:
     dataset = _dataset(name)
     assert set(dataset.fields) == set(dataset.columns)
     assert all(doc.description.strip() for doc in dataset.fields.values())
+
+
+@pytest.mark.parametrize("name", LEGISLATION_DATASETS)
+def test_the_legislation_datasets_are_conformed_first_releases_one_file_per_biennium(
+    name: str,
+) -> None:
+    dataset = _dataset(name)
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert dataset.partition_by == "biennium"
+    assert dataset.min_rows
+
+
+def test_the_legislation_staging_is_not_published() -> None:
+    """D1: the staging models are the lineage surface; a published copy would double the
+    bytes, and every conformed row carries ``source`` and ``resource_id``."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not {n for n in names if n.startswith(("stg_wsl_legislation", "stg_wsl_bill_"))}
 
 
 def test_the_release_versions() -> None:
