@@ -12,16 +12,37 @@ import pytest
 from clearinghouse_core.rawstore import RESEARCH_RESOURCE_PREFIX
 from usa_wa_adapter_legislature.meetings.windows import COMMITTEE_MEETINGS_RESOURCE_PREFIX
 from usa_wa_adapter_legislature.resources import (
+    BILL_SPONSORS_RESOURCE_PREFIX,
+    BILL_SPONSORS_SETTLED_RESOURCE_PREFIX,
     COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX,
     COMMITTEE_MEMBERS_HIST_RESOURCE_PREFIX,
     COMMITTEE_REPORTED_RESOURCE_PREFIX,
     COMMITTEES_RESOURCE_PREFIX,
     COMMITTEES_ROSTER_RESOURCE_PREFIX,
+    LEGISLATION_LIST_RESOURCE_PREFIX,
+    LEGISLATION_PREFILED_RESOURCE_PREFIX,
+    LEGISLATION_RESOURCE_PREFIX,
+    LEGISLATION_SINCE_RESOURCE_PREFIX,
+    LEGISLATION_STATUS_RESOURCE_PREFIX,
+    LEGISLATION_TYPES_RESOURCE_PREFIX,
     SPONSORS_RESOURCE_PREFIX,
+    bill_sponsors_resource_id,
+    bill_sponsors_settled_resource_id,
     committee_exec_actions_resource_id,
     committee_reported_resource_id,
+    legislation_list_resource_id,
+    legislation_prefiled_resource_id,
+    legislation_resource_id,
+    legislation_since_resource_id,
+    legislation_status_resource_id,
+    legislation_types_resource_id,
+    parse_bill_sponsors_resource_id,
     parse_committee_exec_actions_resource_id,
     parse_committee_reported_resource_id,
+    parse_legislation_list_resource_id,
+    parse_legislation_resource_id,
+    parse_legislation_since_resource_id,
+    parse_legislation_status_resource_id,
 )
 
 
@@ -74,7 +95,61 @@ def test_no_prefix_is_a_prefix_of_another() -> None:
         COMMITTEE_REPORTED_RESOURCE_PREFIX,
         # #728: imported research recordings share this slug and must stay out of every model.
         RESEARCH_RESOURCE_PREFIX,
+        # #28: the legislation harvest. None may start with ``sponsors`` (the member roster).
+        LEGISLATION_TYPES_RESOURCE_PREFIX,
+        LEGISLATION_LIST_RESOURCE_PREFIX,
+        LEGISLATION_RESOURCE_PREFIX,
+        LEGISLATION_SINCE_RESOURCE_PREFIX,
+        LEGISLATION_PREFILED_RESOURCE_PREFIX,
+        LEGISLATION_STATUS_RESOURCE_PREFIX,
+        BILL_SPONSORS_RESOURCE_PREFIX,
+        BILL_SPONSORS_SETTLED_RESOURCE_PREFIX,
     ]
     for a in prefixes:
         for b in prefixes:
             assert a == b or not b.startswith(a), (a, b)
+
+
+def test_legislation_ids_name_the_request() -> None:
+    """#28: each id is the request's own arguments, so a resumed run knows what it holds."""
+    assert legislation_types_resource_id("2027-28") == "legislation-types:2027-28"
+    assert legislation_list_resource_id(2025) == "legislation-list:2025"
+    assert parse_legislation_list_resource_id("legislation-list:2025") == 2025
+    assert legislation_resource_id("2023-24", 2109) == "legislation:2023-24:2109"
+    assert parse_legislation_resource_id("legislation:2023-24:2109") == ("2023-24", 2109)
+    assert legislation_since_resource_id(date(2025, 1, 1)) == "legislation-since:2025-01-01"
+    assert parse_legislation_since_resource_id("legislation-since:2025-01-01") == date(2025, 1, 1)
+    assert legislation_prefiled_resource_id("2027-28") == "legislation-prefiled:2027-28"
+    rid = legislation_status_resource_id("2025-26", date(2025, 1, 1), date(2026, 12, 31))
+    assert rid == "legislation-status:2025-26:2025-01-01:2026-12-31"
+    assert parse_legislation_status_resource_id(rid) == (
+        "2025-26",
+        date(2025, 1, 1),
+        date(2026, 12, 31),
+    )
+
+
+def test_a_versions_two_sponsor_asks_are_two_ids() -> None:
+    """#28 C4: the first-seen and settled lists are kept apart by id, never by fetch time,
+    so an identical settled list is not collapsed into the first one."""
+    first = bill_sponsors_resource_id("2025-26", "2SSB 5186")
+    settled = bill_sponsors_settled_resource_id("2025-26", "2SSB 5186")
+    assert first == "bill-sponsors:2025-26:2SSB 5186"
+    assert settled == "bill-sponsors-settled:2025-26:2SSB 5186"
+    assert parse_bill_sponsors_resource_id(first) == ("2025-26", "2SSB 5186")
+    assert parse_bill_sponsors_resource_id(settled) == ("2025-26", "2SSB 5186")
+
+
+@pytest.mark.parametrize(
+    "parse",
+    [
+        parse_legislation_resource_id,
+        parse_legislation_list_resource_id,
+        parse_legislation_since_resource_id,
+        parse_legislation_status_resource_id,
+        parse_bill_sponsors_resource_id,
+    ],
+)
+def test_a_foreign_legislation_id_is_refused(parse) -> None:
+    with pytest.raises(ValueError):
+        parse("sponsors:2025-26")

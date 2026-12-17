@@ -1,0 +1,96 @@
+interactions:
+- request:
+    body: '<?xml version=''1.0'' encoding=''utf-8''?>
+
+      <soap-env:Envelope xmlns:soap-env="http://schemas.xmlsoap.org/soap/envelope/"><soap-env:Body><ns0:GetPrefiledLegislation
+      xmlns:ns0="http://WSLWebServices.leg.wa.gov/"/></soap-env:Body></soap-env:Envelope>'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '243'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetPrefiledLegislation"'
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: '<?xml version=''1.0'' encoding=''utf-8''?>
+
+        <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetPrefiledLegislationResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetPrefiledLegislationResult><Legislation><Biennium>2027-28</Biennium><BillId>HB
+        1000</BillId><BillNumber>1000</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Prescription
+        drugs/B&amp;O tax</ShortDescription><Request>H-0081.1</Request><IntroducedDate>0001-01-01T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1000</BillId><HistoryLine>Prefiled for introduction.</HistoryLine><ActionDate>2026-12-07T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Prefiled</Status></CurrentStatus><Sponsor>(Scott, S.)</Sponsor><PrimeSponsorID>35430</PrimeSponsorID><LongDescription>Providing
+        debt and tax relief through the imposition of a business and occupation surcharge
+        on businesses that engage in warehousing and reselling prescription drugs.</LongDescription><LegalTitle>AN
+        ACT Relating to providing debt and tax relief through the imposition of a
+        business and occupation surcharge on businesses that engage in warehousing
+        and reselling prescription drugs;</LegalTitle><Companions/></Legislation><Legislation><Biennium>2027-28</Biennium><BillId>HB
+        1001</BillId><BillNumber>1001</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Assault
+        weapons/magazines</ShortDescription><Request>H-0010.1</Request><IntroducedDate>0001-01-01T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1001</BillId><HistoryLine>Prefiled for introduction.</HistoryLine><ActionDate>2026-12-07T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Prefiled</Status></CurrentStatus><Sponsor>(Walsh)</Sponsor><PrimeSponsorID>27181</PrimeSponsorID><LongDescription>Protecting
+        the right to keep and bear arms by repealing laws regulating assault weapons
+        and large capacity magazines.</LongDescription><LegalTitle>AN ACT Relating
+        to protecting the right to keep and bear arms by repealing laws regulating
+        assault weapons and large capacity magazines;</LegalTitle><Companions/></Legislation><Legislation><Biennium>2027-28</Biennium><BillId>HB
+        1002</BillId><BillNumber>1002</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Motor
+        vehicle revenues use</ShortDescription><Request>H-0032.1</Request><IntroducedDate>0001-01-01T00:00:00</IntroducedDate><CurrentStatus><BillId>HB
+        1002</BillId><HistoryLine>Prefiled for introduction.</HistoryLine><ActionDate>2026-12-07T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Prefiled</Status></CurrentStatus><Sponsor>(Walsh)</Sponsor><PrimeSponsorID>27181</PrimeSponsorID><LongDescription>Directing
+        revenues from fees, charges, or taxes assessed on motor vehicles based on
+        miles traveled on the highways to be used for highway purposes in accordance
+        with the state Constitution.</LongDescription><LegalTitle>AN ACT Relating
+        to directing revenues from fees, charges, or taxes assessed on motor vehicles
+        based on miles traveled on the highways to be used for highway purposes in
+        accordance with the state Constitution;</LegalTitle><Companions/></Legislation><Legislation><Biennium>2027-28</Biennium><BillId>HJM
+        4000</BillId><BillNumber>4000</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>JM</ShortLegislationType><LongLegislationType>Joint
+        Memorial</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Free
+        and fair elections</ShortDescription><Request>H-0199.1</Request><IntroducedDate>0001-01-01T00:00:00</IntroducedDate><CurrentStatus><BillId>HJM
+        4000</BillId><HistoryLine>Prefiled for introduction.</HistoryLine><ActionDate>2026-12-09T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Prefiled</Status></CurrentStatus><Sponsor>(Zahn)</Sponsor><PrimeSponsorID>35736</PrimeSponsorID><LongDescription>Asking
+        Congress to call a limited convention, authorized under Article V of the United
+        States Constitution, for the purpose of proposing a free and fair elections
+        amendment to that Constitution.</LongDescription><LegalTitle/><Companions/></Legislation><Legislation><Biennium>2027-28</Biennium><BillId>HJR
+        4200</BillId><BillNumber>4200</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>JR</ShortLegislationType><LongLegislationType>Joint
+        Resolution</LongLegislationType></ShortLegislationType><OriginalAgency>House</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Owner-occupied
+        property/tax</ShortDescription><Request>H-0097.1</Request><IntroducedDate>0001-01-01T00:00:00</IntroducedDate><CurrentStatus><BillId>HJR
+        4200</BillId><HistoryLine>Prefiled for introduction.</HistoryLine><ActionDate>2026-12-07T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>H
+        Prefiled</Status></CurrentStatus><Sponsor>(Walsh)</Sponsor><PrimeSponsorID>27181</PrimeSponsorID><LongDescription>Setting
+        the taxable value of owner-occupied property.</LongDescription><LegalTitle/><Companions/></Legislation><Legislation><Biennium>2027-28</Biennium><BillId>SB
+        5000</BillId><BillNumber>5000</BillNumber><SubstituteVersion>0</SubstituteVersion><EngrossedVersion>0</EngrossedVersion><ShortLegislationType><ShortLegislationType>B</ShortLegislationType><LongLegislationType>Bill</LongLegislationType></ShortLegislationType><OriginalAgency>Senate</OriginalAgency><Active>true</Active><StateFiscalNote>false</StateFiscalNote><LocalFiscalNote>false</LocalFiscalNote><Appropriations>false</Appropriations><RequestedByGovernor>false</RequestedByGovernor><RequestedByBudgetCommittee>false</RequestedByBudgetCommittee><RequestedByDepartment>false</RequestedByDepartment><RequestedByOther>false</RequestedByOther><ShortDescription>Testimony
+        of children</ShortDescription><Request>S-0004.1</Request><IntroducedDate>0001-01-01T00:00:00</IntroducedDate><CurrentStatus><BillId>SB
+        5000</BillId><HistoryLine>Prefiled for introduction.</HistoryLine><ActionDate>2026-12-07T00:00:00</ActionDate><AmendedByOppositeBody>false</AmendedByOppositeBody><PartialVeto>false</PartialVeto><Veto>false</Veto><AmendmentsExist>false</AmendmentsExist><Status>S
+        Prefiled</Status></CurrentStatus><Sponsor>(Nobles)</Sponsor><PrimeSponsorID>31536</PrimeSponsorID><LongDescription>Concerning
+        testimony of children.</LongDescription><LegalTitle>AN ACT Relating to testimony
+        of children;</LegalTitle><Companions/></Legislation></GetPrefiledLegislationResult></GetPrefiledLegislationResponse></soap:Body></soap:Envelope>'
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '9572'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Wed, 16 Dec 2026 22:50:32 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="1baa4e396e68442535cf594b1acc0d20", dtSInfo;desc="0", dtRpid;desc="-163573016"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

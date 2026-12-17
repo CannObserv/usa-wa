@@ -36,6 +36,8 @@ EnvironmentFile=/etc/usa-wa/.env
 
 ExecStart=/home/exedev/usa-wa/scripts/pipeline-nightly.sh
 
-# WSL fan-out (~60 paced SOAP calls) + full-archive dbt re-parse + publish;
-# generous but bounded so a hung upstream fails deterministically.
+# WSL fan-out (~60 paced SOAP calls) + the legislation stage (#28: a handful of bulk wires,
+# then records and sponsor asks — at most 1,500 asks a night, 12.5 min at 0.5 s, pinned to half
+# this bound by scripts/tests/test_legislation_backfill_unit.py) + full-archive dbt re-parse +
+# publish; about 7 min on 2026-12-16. Bounded so a hung upstream fails deterministically.
 TimeoutStartSec=1800

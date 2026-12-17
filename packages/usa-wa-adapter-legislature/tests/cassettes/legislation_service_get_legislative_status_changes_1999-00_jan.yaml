@@ -1,0 +1,46 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislativeStatusChangesByDateRange
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>1999-00</biennium><beginDate>1999-01-01T00:00:00</beginDate><endDate>1999-01-31T00:00:00</endDate></GetLegislativeStatusChangesByDateRange></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '378'
+      content-type:
+      - text/xml; charset=utf-8
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislativeStatusChangesByDateRange"'
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetLegislativeStatusChangesByDateRangeResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetLegislativeStatusChangesByDateRangeResult
+        /></GetLegislativeStatusChangesByDateRangeResponse></soap:Body></soap:Envelope>
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '433'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Sun, 13 Dec 2026 22:28:31 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="b0212d08115b69ffca3efd8ba0d3b95f", dtSInfo;desc="0", dtRpid;desc="1495966697"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

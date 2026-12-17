@@ -1,0 +1,48 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetLegislation
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>1989-90</biennium><billNumber>1001</billNumber></GetLegislation></soap:Body></soap:Envelope>
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '279'
+      content-type:
+      - text/xml; charset=utf-8
+      soapaction:
+      - '"http://WSLWebServices.leg.wa.gov/GetLegislation"'
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislationService.asmx
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"\
+        http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\
+        \ xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><soap:Body><soap:Fault><faultcode>soap:Client</faultcode><faultstring>Invalid\
+        \ Input. ---&gt; You have not submitted a valid biennium.  Please enter biennium\
+        \ in the following format:  2005-06.  Information is only available back to\
+        \ 1991.\r\nParameter name: Biennium</faultstring><detail /></soap:Fault></soap:Body></soap:Envelope>"
+    headers:
+      cache-control:
+      - private
+      content-length:
+      - '534'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Sun, 13 Dec 2026 22:28:08 GMT
+      server:
+      - Microsoft-IIS/10.0
+      server-timing:
+      - dtTrId;desc="95f2de076ca5c682d21fa4a8dc09066f", dtSInfo;desc="0", dtRpid;desc="-1867850216"
+      x-aspnet-version:
+      - 4.0.30319
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 500
+      message: Internal Server Error
+version: 1

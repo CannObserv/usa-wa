@@ -85,3 +85,52 @@ def parse_legislation_reported_out_of_committee(wire: bytes) -> list[dict[str, A
         return []
     with _parse_lock:
         return _action_client._parse_legislation_reported_out_of_committee_sync(wire)
+
+
+# --- LegislationService (#28) ---------------------------------------------------------------
+
+_legislation_client = WSLClient.offline("LegislationService")
+
+
+def _legislation(operation: str, wire: bytes) -> list[dict[str, Any]]:
+    if not wire:
+        return []
+    with _parse_lock:
+        return _legislation_client._replay(operation, wire)
+
+
+def parse_legislation_types(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetLegislationTypes`` envelope → ``LegislationType`` dicts."""
+    return _legislation("GetLegislationTypes", wire)
+
+
+def parse_legislation_by_year(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetLegislationByYear`` envelope → ``LegislationInfo`` dicts."""
+    return _legislation("GetLegislationByYear", wire)
+
+
+def parse_legislation(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetLegislation`` envelope → ``Legislation`` dicts, repeats included."""
+    return _legislation("GetLegislation", wire)
+
+
+def parse_legislation_introduced_since(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetLegislationIntroducedSince`` envelope → ``Legislation`` dicts, possibly of
+    several bienniums: each row names its own."""
+    return _legislation("GetLegislationIntroducedSince", wire)
+
+
+def parse_prefiled_legislation(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetPrefiledLegislation`` envelope → ``Legislation`` dicts."""
+    return _legislation("GetPrefiledLegislation", wire)
+
+
+def parse_legislative_status_changes(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetLegislativeStatusChangesByDateRange`` envelope → ``LegislativeStatus``
+    dicts, in wire order (the order is the only sequence a day's actions have, #641 Q5)."""
+    return _legislation("GetLegislativeStatusChanges", wire)
+
+
+def parse_bill_sponsors(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``LegislationService.GetSponsors`` envelope → one version's ``Sponsor`` dicts."""
+    return _legislation("GetSponsors", wire)

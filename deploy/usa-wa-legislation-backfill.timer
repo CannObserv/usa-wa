@@ -1,0 +1,16 @@
+[Unit]
+Description=usa-wa — daily WSL legislation backfill
+Documentation=https://github.com/CannObserv/usa-wa/issues/28
+
+[Timer]
+# Daily at 11:00 UTC (D6, owner 12-16): three hours after the 08:00 nightly, whose legislation
+# harvest the run waits for, and clear of the 09:20 availability probe. Disable once a run
+# reports complete=true.
+OnCalendar=*-*-* 11:00:00 UTC
+# Run on next boot if the box was down at the scheduled time.
+Persistent=true
+# Jitter to avoid hammering WSL on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

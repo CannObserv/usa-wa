@@ -98,7 +98,7 @@ environment) are indexed under **Detail Docs** in [`AGENTS.md`](AGENTS.md).
 ## Deploy
 
 The systemd units live under [`deploy/`](deploy/) — the live API, a migrate
-oneshot, and eight timer-driven oneshots. (The PM sync sidecar and its three weekly
+oneshot, and nine timer-driven oneshots. (The PM sync sidecar and its three weekly
 committee reconcilers were four more until usa-wa#314 retired the PM sync stack, and
 the Postgres canonical tier's refreshes and invariant gates nine more until #412.)
 
@@ -161,6 +161,10 @@ sudo systemctl enable --now usa-wa-caucus-coc-recheck.timer                 # da
 # Backup (daily) — the database dump + the raw store to GCS, create-only; needs the bucket,
 # the key and the role first (docs/RECOVERY.md § Install and first run)
 sudo systemctl enable --now usa-wa-backup.timer                             # daily 10:17 UTC (#434)
+
+# Legislation backfill (daily, until a run reports complete=true; then disable it) — 55 min a
+# day, newest biennium first, after tonight's legislation harvest
+sudo systemctl enable --now usa-wa-legislation-backfill.timer               # daily 11:00 UTC (#28)
 
 # Sweep (weekly)
 sudo systemctl enable --now usa-wa-integrity-sweep.timer                    # weekly Sun 08:00 UTC

@@ -16,12 +16,14 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from clearinghouse_core.rawstore import (
+    ADOPTED_FROM_KEY,
     PROVENANCE_KEY,
     PROVENANCE_OPERATOR_SUPPLIED,
     PROVENANCE_RESEARCH_RECORDING,
     RESEARCH_RESOURCE_PREFIX,
     RawStore,
     Recording,
+    adopt_recording,
     ingest_operator_bytes,
     ingest_operator_file,
     ingest_recordings,
@@ -670,3 +672,74 @@ class TestIngestRecordings:
 
         assert result.clean
         assert result.objects_verified == 2
+
+
+# --- adopt_recording (#28) -------------------------------------------------------------------
+
+ADOPT_RECORDED_AT = datetime(2026, 12, 13, 22, 26, 27, tzinfo=UTC)
+ADOPT_RECORDED_URL = (
+    "https://wslwebservices.leg.wa.gov/LegislationService.asmx#GetLegislationByYear"
+)
+
+
+def _imported(store: RawStore, name: str = "leg_by_year_2023") -> str:
+    rid = research_resource_id(641, name)
+    ingest_recordings(
+        store,
+        [
+            Recording(
+                resource_id=rid,
+                body=BODY,
+                url=ADOPT_RECORDED_URL,
+                fetched_at=ADOPT_RECORDED_AT,
+                content_type="text/xml; charset=utf-8",
+                expected_sha256=SHA,
+            )
+        ],
+    )
+    return rid
+
+
+def _entries(store: RawStore) -> list[dict]:
+    return [e for p in store.manifest_paths() for e in json.loads(p.read_text())["entries"]]
+
+
+def test_an_adopted_recording_is_cited_under_the_harvests_id(store: RawStore) -> None:
+    """The harvest's own id points at the held object with the recording's own url and time:
+    no copy, no request, and the import's provenance carried over."""
+    research = _imported(store)
+    run = store.open_run()
+    fetch = adopt_recording(run, research, "legislation-list:2023")
+    run.close()
+    assert fetch.newly_stored is False
+    assert store.latest()["legislation-list:2023"]["sha256"] == SHA
+    [entry] = [e for e in _entries(store) if e["resource_id"] == "legislation-list:2023"]
+    assert entry["fetched_at"] == "2026-12-13T22:26:27.000000Z"
+    assert entry["url"] == ADOPT_RECORDED_URL
+    assert entry["content_type"] == "text/xml; charset=utf-8"
+    assert entry[PROVENANCE_KEY] == PROVENANCE_RESEARCH_RECORDING
+    assert entry[ADOPTED_FROM_KEY] == research
+    assert len(list(store.objects_dir.rglob("*"))) == 2  # one shard dir, one object
+
+
+@pytest.mark.parametrize(
+    ("source", "target"),
+    [
+        ("legislation-list:2023", "legislation-list:2024"),  # not a recording
+        ("research:641:leg_by_year_2023", "research:641:copy"),  # adopted as research again
+        ("research:641:never_imported", "legislation-list:2023"),  # not held
+    ],
+)
+def test_an_adoption_outside_the_rule_is_refused(store: RawStore, source: str, target: str) -> None:
+    _imported(store)
+    with pytest.raises(ValueError):
+        adopt_recording(store.open_run(), source, target)
+
+
+def test_a_corrupted_object_is_not_adopted(store: RawStore) -> None:
+    """Adoption re-reads the bytes: a held object whose bytes no longer match its name is a
+    repair for the operator, never a citation for a new id."""
+    research = _imported(store)
+    store.object_path(SHA).write_bytes(b"tampered")
+    with pytest.raises(ValueError, match="sha256"):
+        adopt_recording(store.open_run(), research, "legislation-list:2023")

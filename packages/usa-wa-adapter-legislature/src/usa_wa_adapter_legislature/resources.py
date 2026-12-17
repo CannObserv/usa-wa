@@ -43,6 +43,109 @@ COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX = "committee-exec-actions:"
 COMMITTEE_REPORTED_RESOURCE_PREFIX = "committee-reported:"
 
 
+# --- LegislationService (#28) -------------------------------------------------------------
+#
+# Each id is its request's own arguments, as #649's are, so a resumed backfill knows what the
+# store holds and staging reads a wire's scope off its id. None begins with ``sponsors``: that
+# prefix is the member roster's, and staging selects by ``startswith``.
+
+#: ``legislation-types:<biennium>`` drives ``GetLegislationTypes()`` (no arguments): the
+#: vocabulary as the harvest of ``<biennium>`` read it.
+LEGISLATION_TYPES_RESOURCE_PREFIX = "legislation-types:"
+#: ``legislation-list:<year>`` drives ``GetLegislationByYear(year)``.
+LEGISLATION_LIST_RESOURCE_PREFIX = "legislation-list:"
+#: ``legislation:<biennium>:<bill number>`` drives ``GetLegislation(biennium, billNumber)``.
+LEGISLATION_RESOURCE_PREFIX = "legislation:"
+#: ``legislation-since:<date>`` drives ``GetLegislationIntroducedSince(sinceDate)``.
+LEGISLATION_SINCE_RESOURCE_PREFIX = "legislation-since:"
+#: ``legislation-prefiled:<biennium>`` drives ``GetPrefiledLegislation()`` (no arguments): the
+#: prefile list of the filing biennium ``<biennium>``.
+LEGISLATION_PREFILED_RESOURCE_PREFIX = "legislation-prefiled:"
+#: ``legislation-status:<biennium>:<begin>:<end>`` drives
+#: ``GetLegislativeStatusChangesByDateRange(biennium, beginDate, endDate)``.
+LEGISLATION_STATUS_RESOURCE_PREFIX = "legislation-status:"
+#: ``bill-sponsors:<biennium>:<bill id>`` drives ``LegislationService.GetSponsors(biennium,
+#: billId)`` the first time a version is seen; ``bill-sponsors-settled:`` the same call once
+#: the cosponsor window has closed (or a closed biennium's only ask). Two ids, not one id
+#: fetched twice: staging reads the newest wire per id, and a settled list identical to the
+#: first would otherwise be indistinguishable from it (#28 C4).
+BILL_SPONSORS_RESOURCE_PREFIX = "bill-sponsors:"
+BILL_SPONSORS_SETTLED_RESOURCE_PREFIX = "bill-sponsors-settled:"
+
+
+def legislation_types_resource_id(biennium: str) -> str:
+    """Build ``legislation-types:<biennium>``."""
+    return f"{LEGISLATION_TYPES_RESOURCE_PREFIX}{biennium}"
+
+
+def legislation_list_resource_id(year: int) -> str:
+    """Build ``legislation-list:<year>``."""
+    return f"{LEGISLATION_LIST_RESOURCE_PREFIX}{year}"
+
+
+def parse_legislation_list_resource_id(resource_id: str) -> int:
+    """Parse ``legislation-list:<year>`` → year."""
+    return int(_without_prefix(resource_id, LEGISLATION_LIST_RESOURCE_PREFIX))
+
+
+def legislation_resource_id(biennium: str, bill_number: int) -> str:
+    """Build ``legislation:<biennium>:<bill number>``."""
+    return f"{LEGISLATION_RESOURCE_PREFIX}{biennium}:{bill_number}"
+
+
+def parse_legislation_resource_id(resource_id: str) -> tuple[str, int]:
+    """Parse ``legislation:<biennium>:<bill number>`` → (biennium, bill number)."""
+    biennium, bill_number = _without_prefix(resource_id, LEGISLATION_RESOURCE_PREFIX).split(":")
+    return biennium, int(bill_number)
+
+
+def legislation_since_resource_id(since: date) -> str:
+    """Build ``legislation-since:<date>``."""
+    return f"{LEGISLATION_SINCE_RESOURCE_PREFIX}{since.isoformat()}"
+
+
+def parse_legislation_since_resource_id(resource_id: str) -> date:
+    """Parse ``legislation-since:<date>`` → the since-date."""
+    return date.fromisoformat(_without_prefix(resource_id, LEGISLATION_SINCE_RESOURCE_PREFIX))
+
+
+def legislation_prefiled_resource_id(biennium: str) -> str:
+    """Build ``legislation-prefiled:<biennium>``."""
+    return f"{LEGISLATION_PREFILED_RESOURCE_PREFIX}{biennium}"
+
+
+def legislation_status_resource_id(biennium: str, begin: date, end: date) -> str:
+    """Build ``legislation-status:<biennium>:<begin>:<end>``."""
+    return f"{LEGISLATION_STATUS_RESOURCE_PREFIX}{biennium}:{begin.isoformat()}:{end.isoformat()}"
+
+
+def parse_legislation_status_resource_id(resource_id: str) -> tuple[str, date, date]:
+    """Parse ``legislation-status:<biennium>:<begin>:<end>`` → (biennium, begin, end)."""
+    rest = _without_prefix(resource_id, LEGISLATION_STATUS_RESOURCE_PREFIX)
+    biennium, begin, end = rest.split(":")
+    return biennium, date.fromisoformat(begin), date.fromisoformat(end)
+
+
+def bill_sponsors_resource_id(biennium: str, bill_id: str) -> str:
+    """Build ``bill-sponsors:<biennium>:<bill id>`` (the first-seen ask)."""
+    return f"{BILL_SPONSORS_RESOURCE_PREFIX}{biennium}:{bill_id}"
+
+
+def bill_sponsors_settled_resource_id(biennium: str, bill_id: str) -> str:
+    """Build ``bill-sponsors-settled:<biennium>:<bill id>`` (the settled ask)."""
+    return f"{BILL_SPONSORS_SETTLED_RESOURCE_PREFIX}{biennium}:{bill_id}"
+
+
+def parse_bill_sponsors_resource_id(resource_id: str) -> tuple[str, str]:
+    """Parse either sponsor-ask id → (biennium, bill id). The bill id is WSL's opaque version
+    id (``2SSB 5186``), returned whole: nothing here reads its prefix."""
+    for prefix in (BILL_SPONSORS_SETTLED_RESOURCE_PREFIX, BILL_SPONSORS_RESOURCE_PREFIX):
+        if resource_id.startswith(prefix):
+            biennium, bill_id = resource_id[len(prefix) :].split(":", 1)
+            return biennium, bill_id
+    raise ValueError(f"not a bill-sponsors resource id: {resource_id!r}")
+
+
 def committee_members_hist_resource_id(
     biennium: str, committee_source_id: str, agency: str, committee_name: str
 ) -> str:

@@ -91,6 +91,9 @@ raw/<source-slug>/
 
 - Harvesters: `python -m usa_wa_adapter_legislature.raw_harvest` (daily SOAP set +
   member fan-out, committees enumerated from the run's own roster wire — no DB),
+  `…usa_wa_adapter_legislature.legislation.raw_harvest` (#28, its own stage after it: the filing
+  biennium's bills, versions, status and sponsors; the closed bienniums come from the daily
+  `legislation.raw_backfill` unit),
   `…usa_wa_adapter_pdc.raw_harvest` (winner cohorts), `…usa_wa_adapter_sos.raw_harvest`
   (legislative results; the filings source retired in #333), nightly — both also fetch the next biennium's seating election
   from the day after it is held (#135 early capture); `…usa_wa_adapter_legislature.leg_documents.raw_harvest --feed journal`
