@@ -617,3 +617,21 @@ async def test_one_month_records_the_catalog_digest_too(serving_schema, tmp_path
     await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))
     state = (await serving_schema.execute(select(LoadState))).scalars().one()
     assert state.sha256 == entry["hash"]
+
+
+def test_a_missing_partition_file_is_named_not_raised(tmp_path) -> None:
+    """CR 5: a month the datapackage lists and the version lacks is a contract break to name,
+    never a FileNotFoundError that says nothing about which dataset or contract failed."""
+    _publish_months(tmp_path, "v1", MONTHS)
+    (tmp_path / "stg_raw_fetches" / "v1" / "data-2026-11.csv").unlink()
+    resource = datapackage_resources(tmp_path, "stg_raw_fetches", "v1")[0]
+    [problem] = verify_payload(tmp_path, "stg_raw_fetches", "v1", resource)
+    assert "data-2026-11.csv" in problem and "missing" in problem
+
+
+@pytest.mark.db
+async def test_a_missing_partition_file_refuses_the_load(serving_schema, tmp_path) -> None:
+    _publish_months(tmp_path, "v1", MONTHS)
+    (tmp_path / "stg_raw_fetches" / "v1" / "data-2026-12.csv").unlink()
+    with pytest.raises(ContractMismatch, match="data-2026-12.csv"):
+        await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))

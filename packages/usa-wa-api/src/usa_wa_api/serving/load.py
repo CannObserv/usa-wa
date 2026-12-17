@@ -116,6 +116,11 @@ def _in_version(file: str) -> bool:
     return bool(file) and Path(file).name == file and file not in {".", ".."}
 
 
+def _readable(root: Path, name: str, version: str, file: str) -> bool:
+    """Whether ``file`` is in its version directory and there to read (CR 5)."""
+    return _in_version(file) and (Path(root) / name / version / file).is_file()
+
+
 def read_dataset(
     root: Path, name: str, version: str, file: str = "data.csv"
 ) -> tuple[list[str], list[dict[str, str]]]:
@@ -150,6 +155,9 @@ def verify_payload(root: Path, name: str, version: str, resource: dict[str, Any]
     if not _in_version(file):
         return [f"{name}: resource path {file!r} names no file in its version directory"]
     path = Path(root) / name / version / file
+    if not path.is_file():
+        # CR 5: a listed file the version lacks is a break to name, not a FileNotFoundError.
+        return [f"{name}: {file} is missing from {version}, which its datapackage lists"]
     problems: list[str] = []
     declared_hash = resource.get("hash")
     if declared_hash:
@@ -297,7 +305,7 @@ async def load_serving(
         for resource in resources:
             problems.extend(verify_payload(root, name, version, resource))
             file = _resource_path(resource)
-            if not _in_version(file):
+            if not _readable(root, name, version, file):
                 continue
             header, raw_rows = read_dataset(root, name, version, file)
             problems.extend(verify_header(name, header, fields, file))
