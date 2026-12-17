@@ -76,7 +76,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, time, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, get_args
 
 import duckdb
 
@@ -157,8 +157,10 @@ class FieldDoc:
     enum: tuple[str, ...] | None = None
 
 
-#: The grains a dataset may declare beside ``None`` (the value itself).
-PARTITION_GRAINS = ("month",)
+#: The grains a dataset may declare beside ``None`` (the value itself). Typed, so a misspelt
+#: grain is a type error before it is the runtime refusal in ``__post_init__`` (CR 9).
+PartitionGrain = Literal["month"]
+PARTITION_GRAINS: tuple[str, ...] = get_args(PartitionGrain)
 
 
 @dataclass(frozen=True)
@@ -196,7 +198,7 @@ class PublishedDataset:
     #: #28 D1 (owner, 12-17): how a value of ``partition_by`` names its file. ``None`` is the
     #: value itself; ``"month"`` is the ``YYYY-MM`` its ISO-8601 text starts with, for a ledger
     #: keyed on a time that only advances (``stg_raw_fetches``: a resource's newest fetch).
-    partition_grain: str | None = None
+    partition_grain: PartitionGrain | None = None
 
     def __post_init__(self) -> None:
         if unknown := sorted(set(self.fields) - set(self.columns)):
@@ -231,7 +233,7 @@ def contract_fingerprint(
     fields: Sequence[dict[str, str]],
     dialect: dict[str, object] | None = None,
     partition_by: str | None = None,
-    partition_grain: str | None = None,
+    partition_grain: PartitionGrain | None = None,
 ) -> str:
     """Hash the published contract of one dataset (#385).
 
