@@ -15,6 +15,13 @@ import usa_wa_pipeline
 from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA
 from usa_wa_pipeline.conformed.entities import ORG_SCHEMA, PERSON_SCHEMA
+from usa_wa_pipeline.conformed.legislation import (
+    BILL_ACTION_SCHEMA,
+    BILL_COMPANION_SCHEMA,
+    BILL_SCHEMA,
+    BILL_SPONSORSHIP_SCHEMA,
+    BILL_VERSION_SCHEMA,
+)
 from usa_wa_pipeline.conformed.lineage import CYCLE_SCHEMA, LINEAGE_SCHEMA
 from usa_wa_pipeline.conformed.namesakes import (
     COLLISION_SCHEMA,
@@ -76,6 +83,11 @@ MODEL_SCHEMAS = {
     "stg_wsl_sponsors": SPONSOR_SCHEMA,
     "match_roster_wsl": LINK_SCHEMA,
     "assignments": ASSIGNMENT_SCHEMA,
+    "bill_actions": BILL_ACTION_SCHEMA,
+    "bill_companions": BILL_COMPANION_SCHEMA,
+    "bill_sponsorships": BILL_SPONSORSHIP_SCHEMA,
+    "bill_versions": BILL_VERSION_SCHEMA,
+    "bills": BILL_SCHEMA,
     "citations": CITATION_SCHEMA,
     "org_crosswalk": CROSSWALK_SCHEMA,
     "organizations": ORG_SCHEMA,

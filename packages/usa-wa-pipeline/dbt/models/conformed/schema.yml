@@ -211,3 +211,69 @@ models:
         data_tests: [not_null]
       - name: resource_id
         data_tests: [not_null]
+  - name: bill_versions
+    description: "One row per legislation version (biennium, bill_id) (#28 D1), with its bill_version ULID (D5). A version with no registry entity, or refused for an unknown type, is left out and counted (registry_coverage gates the first). current_status is the status feed's newest action, else the version's own dated status, never WSL's sentinel. sponsor_list_bill_id names the version whose sponsor list this one takes (an engrossed version its un-engrossed sibling, #641 Q4); none for a sponsorless type. listed_only: only the by-year listing carries the version, so its descriptive fields are null. Published, partitioned by biennium. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: bill_id
+        data_tests: [not_null]
+      - name: entity_id
+        data_tests: [not_null, unique]
+      - name: bill_key
+        data_tests: [not_null]
+      - name: listed_only
+        data_tests: [not_null]
+  - name: bills
+    description: "One row per bill key `<namespace>:<biennium>:<number>` (#28 D1), its published versions folded onto the current one (the latest active version; none when none is active). original_agency is null where the versions disagree (an initiative filed in both chambers). Published, partitioned by biennium."
+    columns:
+      - name: bill_key
+        data_tests: [not_null, unique]
+      - name: namespace
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["bill", "initiative"]
+      - name: biennium
+        data_tests: [not_null]
+  - name: bill_sponsorships
+    description: "One row per sponsor per observation of a version's list (#28 D1): first_seen and settled. sponsor_kind is the crosswalk that resolves the WSL id (person or committee); one neither resolves publishes unresolved and warns (tests/bill_sponsorships_unresolved.sql). Published, partitioned by biennium. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: observation
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["first_seen", "settled"]
+      - name: sponsor_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["primary", "secondary"]
+      - name: sponsor_kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["person", "committee"]
+      - name: rank
+        data_tests: [not_null]
+  - name: bill_actions
+    description: "One row per action (#28 D1/D2), keyed (biennium, bill_id, action_date, ordinal); bill_key from the staged version, null for one staging lacks. No chamber: the wire carries none. Published, partitioned by biennium. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: action_date
+        data_tests: [not_null]
+      - name: ordinal
+        data_tests: [not_null]
+  - name: bill_companions
+    description: "One row per companion link between versions (#28 D1): a link, never a merge. Published, partitioned by biennium. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: companion_bill_id
+        data_tests: [not_null]
