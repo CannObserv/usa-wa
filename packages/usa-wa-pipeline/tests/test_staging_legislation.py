@@ -137,6 +137,18 @@ def test_wsl_s_minimum_date_is_null_never_a_date(tmp_path) -> None:
     assert row["status_date"] is None
 
 
+def test_a_prime_sponsor_id_of_zero_is_no_sponsor(tmp_path) -> None:
+    """Every gubernatorial appointment carries ``PrimeSponsorID`` 0 (798 staged, 12-17)."""
+    appointment = _version(
+        "SGA 9001",
+        9001,
+        ShortLegislationType={"ShortLegislationType": "GA", "LongLegislationType": "x"},
+        PrimeSponsorID=0,
+    )
+    [row] = _versions(tmp_path, {"legislation-since:2025-01-01": _wire(appointment)})
+    assert row["prime_sponsor_wsl_id"] is None
+
+
 def test_an_initiative_keys_in_its_own_namespace(tmp_path) -> None:
     initiative = _version(
         "HI IL26-638",

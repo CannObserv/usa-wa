@@ -239,7 +239,8 @@ def legislation_rows(
     ``copies`` counts the chosen wire's rows for the version and ``conflicting`` says whether
     they disagree on ``Active`` or ``Request``: measured, never failed. WSL's ``0001-01-01``
     is null. A version known only from a listing stages ``listed_only`` with the listing's
-    fields. A type the namespace vocabulary lacks stages with ``refusal`` and no key."""
+    fields. A type the namespace vocabulary lacks stages with ``refusal`` and no key. A
+    ``PrimeSponsorID`` of 0 (every appointment's) is no sponsor."""
     rows = []
     for copy, copies, conflicting in _chosen(parsers, store):
         row = copy.row
@@ -273,7 +274,7 @@ def legislation_rows(
                 "status_code": _trim(status.get("Status")),
                 "status_history_line": status.get("HistoryLine"),
                 "status_date": _day(status.get("ActionDate")),
-                "prime_sponsor_wsl_id": text(row.get("PrimeSponsorID")),
+                "prime_sponsor_wsl_id": text(row.get("PrimeSponsorID") or None),
                 "listed_only": not copy.full,
                 "copies": copies,
                 "conflicting": conflicting,
