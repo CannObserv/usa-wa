@@ -56,6 +56,11 @@ KIND_ORG = "org"
 #: published beside the ULID, so nothing a subscriber matches on is mediated
 #: away.
 KIND_ROLE = "role"
+#: Legislation (#28): one entity per bill **version**, ``(biennium, BillId)``. Registered as
+#: roles are — singleton clusters, no matching problem, never merged — for the same reason:
+#: a stable public handle, so no published id is an upstream string. The bill itself keys
+#: structurally and is not registered (#641 Q2).
+KIND_BILL_VERSION = "bill_version"
 
 
 def _new_ulid() -> _PyULID:

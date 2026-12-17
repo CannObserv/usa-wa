@@ -5,7 +5,14 @@ The replatform spec's five rows: mint / append / no-op / conflict (≥2 entities
 decays membership — that is a staging fact, not an identity fact.
 """
 
-from clearinghouse_core.registry import decide
+from clearinghouse_core.registry import (
+    KIND_BILL_VERSION,
+    KIND_ORG,
+    KIND_PERSON,
+    KIND_ROLE,
+    RegistryEntity,
+    decide,
+)
 
 
 def test_all_unknown_mints() -> None:
@@ -51,3 +58,12 @@ def test_registry_is_sticky_never_moves_a_key() -> None:
     )
     assert decision.action == "append"
     assert decision.entity_id == "01A"
+
+
+def test_every_kind_fits_the_kind_column() -> None:
+    """#28: ``entities.kind`` is ``String(16)``, so a new kind needs no migration only while
+    it fits; ``bill_version`` (12) does."""
+    width = RegistryEntity.__table__.c.kind.type.length
+    assert KIND_BILL_VERSION == "bill_version"
+    for kind in (KIND_PERSON, KIND_ORG, KIND_ROLE, KIND_BILL_VERSION):
+        assert len(kind) <= width
