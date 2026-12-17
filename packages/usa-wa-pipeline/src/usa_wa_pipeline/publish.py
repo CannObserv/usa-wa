@@ -450,7 +450,7 @@ ROLE_PERIOD_FIELDS: dict[str, FieldDoc] = {
 
 #: Provenance, on every legislation dataset (#28 D1): the raw wire a row was read from.
 _LEGISLATION_PROVENANCE: dict[str, FieldDoc] = {
-    "source": FieldDoc("The raw-store source the row was read from: usa_wa_legislature."),
+    "source": FieldDoc("The raw-store source the row was read from: the WSL SOAP source."),
     "resource_id": FieldDoc(
         "The raw resource the row was read from; joins stg_raw_fetches for its sha256, fetch "
         "time and URL."
@@ -502,7 +502,7 @@ BILL_VERSION_FIELDS: dict[str, FieldDoc] = {
     **_VERSION_KEY,
     "entity_id": FieldDoc(
         "The version's registry ULID (kind bill_version), keyed "
-        "usa_wa_legislature:<biennium>:<bill_id>. Stable across re-reads."
+        "<WSL source>:<biennium>:<bill_id>. Stable across re-reads."
     ),
     "bill_key": FieldDoc("The bill this version is a version of; joins bills."),
     "bill_number": FieldDoc("The bill's number within its biennium."),
