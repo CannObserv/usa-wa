@@ -372,12 +372,13 @@ journald tells nobody while the job passes. **`registry_coverage`** carries
 them: `unregistered_spans` (a registrar gap silently shrinking the published
 table), `unregistered_orgs` (the same gap in the role dimension — a role whose
 org is unregistered still publishes, by design, so nothing else notices it
-going headless) and `unregistered_roles`, each naming itself in
+going headless), `unregistered_roles` and `unregistered_bill_versions` (#28: a staged
+version with no `bill_version` key, which `bill_versions` leaves out), each naming itself in
 `integrity_failures` when nonzero. `seat_overlaps_unclipped` (#360) rides
 along, reported. Partial roster corruption quietly degrading the #228
 deepening is gated in-build instead, by `stg_roster_members`' `not_null` tests.
 
-**Post-registrar, never in-build.** The three `unregistered_*` counters cannot
+**Post-registrar, never in-build.** The `unregistered_*` counters cannot
 be dbt tests: a new legislator, seat or committee is unregistered in the first
 build that sees it, by design, and a failed build never reaches the registrar
 that would register it — so every night after would fail the same way.
@@ -402,6 +403,25 @@ correctly reads as zero.
 The occupancy predicate and its two tiers, `role_periods` capacity, the named
 accepted list, counterpart clipping and the annotation windows:
 [`PIPELINE-CONFORMED-OCCUPANCY.md`](PIPELINE-CONFORMED-OCCUPANCY.md).
+
+## Conformed: legislation (#28)
+
+`conformed/legislation.py` builds the five D1 datasets from the legislation staging and the
+registry. Each is published at 1.0.0, one file per biennium (PIPELINE-PUBLICATION.md §
+Partitioned datasets). The models read staging through `records()`, native values, never
+pandas' NaN or NaT.
+
+| Dataset | Key | What decides |
+|---|---|---|
+| `bill_versions` | (biennium, bill_id) | `entity_id` is the version's `bill_version` ULID, keyed `usa_wa_legislature:<biennium>:<bill_id>` (D5); the registrar mints one per staged version before this tier builds. A version refused for its type or unregistered is left out and counted. `current_status` is the newest action's, else the version's own dated status. `sponsor_list_bill_id` is the version whose list it takes (`sponsor_list_versions`, the rule the harvest asks by): an engrossed version its un-engrossed sibling, else the lowest engrossed one. None for a sponsorless type |
+| `bills` | bill_key | Structural (`<namespace>:<biennium>:<number>`), no registry entity. Folded onto the latest active version (older listings flag every version active), else the latest; `original_agency` null where the versions disagree |
+| `bill_sponsorships` | (biennium, bill_id, observation, sponsor_wsl_id, sponsor_type) | The kind is the crosswalk that resolves the id: person, else committee (WSL's id spaces are disjoint). One neither resolves publishes unresolved, and `bill_sponsorships_unresolved` warns |
+| `bill_actions` | (biennium, bill_id, action_date, ordinal) | As staged (D2), with the bill key; no chamber |
+| `bill_companions` | (biennium, bill_id, companion_biennium, companion_bill_id) | As staged: a link, never a merge |
+
+Measured 2026-12-17, mid-backfill (103,838 versions, 2023-24 partial): the registrar mints the
+lot in 42 s once (0.8 s a night after), the registry grows 45 M on disk and the dump 3.7 M,
+and the five datasets weigh 57 M, about 240 M once the backfill reaches 1991-92.
 
 ## Conformed: the citations chain (#313)
 
