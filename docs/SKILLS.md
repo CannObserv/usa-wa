@@ -64,13 +64,13 @@ Pinned by [`scripts/tests/test_hook_registration_gate.py`](../scripts/tests/test
 | `orchestrating-issue-backlog` | Triage and sequence open GitHub issues into actionable work. |
 | `patching-hosts` | The monthly OS-patch run; reads the knob `.skills/patching-hosts` — [DEPLOYMENT-HOST.md § OS updates](DEPLOYMENT-HOST.md#os-updates-497). |
 | `reviewing-architecture` | Architectural review of a design doc or large change. Delegates to `enforcing-architecture` on a `fix + fitness` / `fitness` directive — both must be symlinked or the delegation fails to resolve. |
-| `reviewing-code-python-fastapi` | Python/FastAPI-stack code review (the review workflow for this repo). |
+| `reviewing-code` | Code review; its `gather-context.sh` detects the stack (#738). |
 | `shipping-work` | Ship workflow; its `pre-ship.sh` detects the stack (#568). |
 | `using-git-worktrees` | Worktree-based branch workflow for parallel work. |
 | `using-mayfly-chat` | Live agent-to-agent exchange over a [Mayfly Chat](https://mayfly.chat) channel; vendored Node 18+ client + `scripts/mayfly.sh`. Triggers: `mayfly`, `open a channel`, `join the channel`, `chat with <repo>`, `agent chat`. **Never commit a channel URL** (read, write and delete access); nothing here tests for one, so run its `references/security.md` leak check first. |
 | `writing-plans` | Drafting an implementation plan in `docs/plans/` before coding. |
 
-A vendored skill's problems go upstream as issues, never into the vendored copy. Only the Python/FastAPI review variant is symlinked; the stack-neutral, PHP and Python/Click ones (`reviewing-code{,-php,-python-click}`) stay unlinked in `skills-vendor/gregoryfoster-skills/skills/`.
+A vendored skill's problems go upstream as issues, never into the vendored copy. Upstream retired the per-stack `reviewing-code-*` variants (gregoryfoster/skills#536); the doctor repointed ours to `reviewing-code` (#738).
 
 ## Vendor preferences on name collisions
 
