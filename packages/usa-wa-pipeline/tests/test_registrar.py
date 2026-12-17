@@ -9,6 +9,7 @@ from staging_fakes import archive_row, ballot_row, roster_row, sponsor_row, writ
 
 from clearinghouse_core.job import OUTCOME_DEGRADED, OUTCOME_OK, JobContext
 from clearinghouse_core.registry import (
+    KIND_BILL_VERSION,
     KIND_ORG,
     KIND_PERSON,
     KIND_ROLE,
@@ -31,6 +32,7 @@ from usa_wa_pipeline.conformed.spans import (
 from usa_wa_pipeline.registrar import (
     _registrar_job,
     cluster_pairs,
+    load_bill_version_keys,
     load_org_keys,
     load_pairs,
     load_role_keys,
@@ -190,6 +192,7 @@ def _pipeline_db(
     roster: Sequence[tuple[int, str]] = (),
     pdc: Sequence[str] = (),
     roles: Sequence[str] = (),
+    versions: Sequence[tuple[str, str]] = (),
 ) -> str:
     """A built-pipeline stand-in: the tables the registrar job reads, plus the
     PDC staging it deliberately does not (#403).
@@ -212,6 +215,7 @@ def _pipeline_db(
         sos=[ballot_row()] if sponsors else [],
         archive=[archive_row()] if sponsors else [],
         committees=[{"biennium": "2025-26", "committee_id": c} for c in committees],
+        legislation=[{"biennium": b, "bill_id": bill_id} for b, bill_id in versions],
     )
     tables = (
         (
@@ -283,6 +287,44 @@ async def test_the_nightly_job_registers_a_new_org(db_session, tmp_path) -> None
     again = await _registrar_job(ctx)
     assert again.counters["org_minted"] == 0
     assert again.counters["org_noops"] == 2 + len(STRUCTURAL_ORGS)
+
+
+def test_bill_version_natural_keys_are_every_staged_version(tmp_path) -> None:
+    """#28 D5: one key per version, ``usa_wa_legislature:<biennium>:<bill_id>`` — the
+    opaque WSL id as served, spaces and all, never parsed."""
+    db_path = _pipeline_db(
+        tmp_path,
+        versions=[("2025-26", "HB 1000"), ("2025-26", "ESHB 1000"), ("2023-24", "HB 1000")],
+    )
+    assert load_bill_version_keys(db_path) == [
+        "usa_wa_legislature:2023-24:HB 1000",
+        "usa_wa_legislature:2025-26:ESHB 1000",
+        "usa_wa_legislature:2025-26:HB 1000",
+    ]
+
+
+@pytest.mark.db
+async def test_the_nightly_job_registers_each_bill_version_once(db_session, tmp_path) -> None:
+    """Versions register like orgs (#28 D5): singleton clusters, mint once, no-op after."""
+    db_path = _pipeline_db(tmp_path, versions=[("2025-26", "HB 1000"), ("2025-26", "SHB 1000")])
+    ctx = _job_context(db_session, db_path)
+
+    result = await _registrar_job(ctx)
+    assert result.counters["bill_version_minted"] == 2
+    view = await registered_view(db_session, KIND_BILL_VERSION)
+    assert (
+        len(
+            {
+                view["usa_wa_legislature:2025-26:HB 1000"],
+                view["usa_wa_legislature:2025-26:SHB 1000"],
+            }
+        )
+        == 2
+    )
+
+    again = await _registrar_job(ctx)
+    assert again.counters["bill_version_minted"] == 0
+    assert again.counters["bill_version_noops"] == 2
 
 
 def test_sponsor_natural_keys_are_every_staged_wsl_member(tmp_path) -> None:
