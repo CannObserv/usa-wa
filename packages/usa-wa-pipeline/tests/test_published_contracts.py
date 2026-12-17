@@ -408,3 +408,13 @@ def test_the_president_vocabularies_are_accepted_and_described() -> None:
     assert KIND_PRESIDENT in _dataset("assignments").fields["span_kind"].description
     membership = _dataset("assignments").fields["membership_type"].description
     assert "not yet populated" not in membership and "Lt. Governor" in membership
+
+
+def test_the_fetch_ledger_publishes_one_file_per_fetch_month() -> None:
+    """#28 D1 (owner, 12-17): the backfill grows ``stg_raw_fetches`` to ~170k rows, and a ledger
+    re-minted whole every night would cost ~2 G a month. Months only move forward, so a closed
+    one is hard-linked. The layout is contract: a major, with the columns unmoved."""
+    dataset = _dataset("stg_raw_fetches")
+    assert dataset.schema_version == "3.0.0"
+    assert (dataset.partition_by, dataset.partition_grain) == ("fetched_at", "month")
+    assert dataset.columns == dataset.releases[-2].columns

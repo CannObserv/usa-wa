@@ -91,26 +91,38 @@ def catalog_entries(root: Path) -> dict[str, dict[str, Any]]:
     return {entry["name"]: entry for entry in catalog.get("datasets", [])}
 
 
-def datapackage_fields(root: Path, name: str, version: str) -> list[dict[str, Any]]:
-    """The declared schema fields of one published version."""
+def datapackage_resources(root: Path, name: str, version: str) -> list[dict[str, Any]]:
+    """Every resource of one published version: one ``data.csv``, or one file per partition
+    (#28: ``stg_raw_fetches`` publishes one ``data-<YYYY-MM>.csv`` per fetch month)."""
     path = Path(root) / name / version / "datapackage.json"
-    descriptor = json.loads(path.read_text())
-    return list(descriptor["resources"][0]["schema"]["fields"])
+    return [dict(resource) for resource in json.loads(path.read_text())["resources"]]
 
 
-def datapackage_resource(root: Path, name: str, version: str) -> dict[str, Any]:
-    """One published version's resource descriptor — schema plus `hash`/`rows`."""
-    path = Path(root) / name / version / "datapackage.json"
-    return dict(json.loads(path.read_text())["resources"][0])
+def _resource_path(resource: dict[str, Any]) -> str:
+    """The file a resource names. A descriptor with no ``path`` predates partitions."""
+    return str(resource.get("path", "data.csv"))
 
 
-def read_dataset(root: Path, name: str, version: str) -> tuple[list[str], list[dict[str, str]]]:
-    """``(header, rows)`` of one published version — every value still a string.
+def _in_version(file: str) -> bool:
+    """Whether ``file`` is a plain name in the version directory: the publisher writes
+    nothing else there (#28), so a path that climbs or descends is refused unread."""
+    return bool(file) and Path(file).name == file and file not in {".", ".."}
+
+
+def _readable(root: Path, name: str, version: str, file: str) -> bool:
+    """Whether ``file`` is in its version directory and there to read (CR 5)."""
+    return _in_version(file) and (Path(root) / name / version / file).is_file()
+
+
+def read_dataset(
+    root: Path, name: str, version: str, file: str = "data.csv"
+) -> tuple[list[str], list[dict[str, str]]]:
+    """``(header, rows)`` of one published file — every value still a string.
 
     The header comes back because the CSV has to be checked against the
     datapackage that describes it, not only against the table (CR 93).
     """
-    path = Path(root) / name / version / "data.csv"
+    path = Path(root) / name / version / file
     with path.open(newline="") as handle:
         reader = csv.DictReader(handle)
         return list(reader.fieldnames or []), list(reader)
@@ -121,7 +133,13 @@ def dataset_rows(root: Path, name: str, version: str) -> list[dict[str, str]]:
     return read_dataset(root, name, version)[1]
 
 
-def verify_payload(root: Path, name: str, version: str, resource: dict[str, Any]) -> list[str]:
+def verify_payload(
+    root: Path,
+    name: str,
+    version: str,
+    resource: dict[str, Any],
+    rows: list[dict[str, str]] | None = None,
+) -> list[str]:
     """The published bytes against the digest and row count that describe them.
 
     The datapackage carries a ``sha256`` of ``data.csv`` for exactly this, and a
@@ -132,27 +150,51 @@ def verify_payload(root: Path, name: str, version: str, resource: dict[str, Any]
     because it costs nothing here and names that cause far better than a digest
     mismatch does.
     """
-    path = Path(root) / name / version / "data.csv"
+    file = _resource_path(resource)
+    if not _in_version(file):
+        return [f"{name}: resource path {file!r} names no file in its version directory"]
+    path = Path(root) / name / version / file
+    if not path.is_file():
+        # CR 5: a listed file the version lacks is a break to name, not a FileNotFoundError.
+        return [f"{name}: {file} is missing from {version}, which its datapackage lists"]
     problems: list[str] = []
     declared_hash = resource.get("hash")
     if declared_hash:
         digest = f"sha256:{hashlib.sha256(path.read_bytes()).hexdigest()}"
         if digest != declared_hash:
             problems.append(
-                f"{name}: data.csv sha256 is {digest}, datapackage declares {declared_hash} — "
+                f"{name}: {file} sha256 is {digest}, datapackage declares {declared_hash} — "
                 "the published bytes are not the bytes on disk"
             )
     declared_rows = resource.get("rows")
     if declared_rows is not None:
-        actual = len(dataset_rows(root, name, version))
+        # CR 7: the loader passes the rows it already parsed rather than parse them twice.
+        actual = len(rows if rows is not None else read_dataset(root, name, version, file)[1])
         if actual != declared_rows:
             problems.append(
-                f"{name}: data.csv holds {actual} rows, datapackage declares {declared_rows}"
+                f"{name}: {file} holds {actual} rows, datapackage declares {declared_rows}"
             )
     return problems
 
 
-def verify_header(name: str, header: list[str], fields: list[dict[str, Any]]) -> list[str]:
+def verify_resources(name: str, resources: list[dict[str, Any]]) -> list[str]:
+    """Every partition of one version declares the first one's fields (#28).
+
+    One table loads from all of them, so a file whose schema differs would either
+    load NULLs into a column its rows never carried or fail half-way through.
+    """
+    first = resources[0]["schema"]["fields"]
+    return [
+        f"{name}: {_resource_path(resource)} declares fields that differ from "
+        f"{_resource_path(resources[0])}'s"
+        for resource in resources[1:]
+        if resource["schema"]["fields"] != first
+    ]
+
+
+def verify_header(
+    name: str, header: list[str], fields: list[dict[str, Any]], file: str = "data.csv"
+) -> list[str]:
     """The CSV's own header against the fields its datapackage declares (CR 93).
 
     Compared as sets: the loader keys rows by name, never by position, so a
@@ -166,11 +208,11 @@ def verify_header(name: str, header: list[str], fields: list[dict[str, Any]]) ->
     problems = []
     if missing := sorted(declared - present):
         problems.append(
-            f"{name}: data.csv header is missing {missing}, which its datapackage declares"
+            f"{name}: {file} header is missing {missing}, which its datapackage declares"
         )
     if extra := sorted(present - declared):
         problems.append(
-            f"{name}: data.csv header carries {extra}, which its datapackage does not declare"
+            f"{name}: {file} header carries {extra}, which its datapackage does not declare"
         )
     return problems
 
@@ -246,22 +288,36 @@ async def load_serving(
             )
             continue
         version = entry["latest_version"]
-        resource = datapackage_resource(root, name, version)
-        fields = list(resource["schema"]["fields"])
+        resources = datapackage_resources(root, name, version)
+        if not resources:
+            # CR 1: no file, no schema to hold the table to — an empty partitioned dataset.
+            problems.append(f"{name}: {version} declares no resource — nothing to verify or load")
+            continue
+        fields = list(resources[0]["schema"]["fields"])
         table = SERVING_TABLES[name]
-        # Three checks, in widening order: the bytes are the published bytes,
-        # the CSV matches the datapackage describing it, and the datapackage
-        # matches the table it loads into.
-        problems.extend(verify_payload(root, name, version, resource))
-        header, raw_rows = read_dataset(root, name, version)
-        problems.extend(verify_header(name, header, fields))
+        # Three checks, in widening order, on every file (#28: a partitioned dataset is
+        # several): the bytes are the published bytes, the CSV matches the datapackage
+        # describing it, and the datapackage matches the table it loads into.
+        problems.extend(verify_resources(name, resources))
         problems.extend(verify_contract(name, fields, table))
         types = {field["name"]: field["type"] for field in fields}
+        rows: list[dict[str, Any]] = []
+        for resource in resources:
+            file = _resource_path(resource)
+            if not _readable(root, name, version, file):
+                problems.extend(verify_payload(root, name, version, resource))
+                continue
+            header, raw_rows = read_dataset(root, name, version, file)
+            problems.extend(verify_payload(root, name, version, resource, raw_rows))
+            problems.extend(verify_header(name, header, fields, file))
+            rows.extend(coerce_row(row, types) for row in raw_rows)
         staged[name] = _Staged(
             table=table,
             version=version,
-            sha256=resource.get("hash"),
-            rows=[coerce_row(row, types) for row in raw_rows],
+            # The catalog's dataset digest: one file's own for ``data.csv``, and the only one a
+            # partitioned dataset has, however many files it holds tonight (CR 2).
+            sha256=entry.get("hash") or resources[0].get("hash"),
+            rows=rows,
         )
     if problems:
         # Refuse before the first write: a partial load leaves the snapshot

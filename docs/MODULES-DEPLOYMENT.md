@@ -21,7 +21,7 @@ and the publication contract in [PIPELINE-PUBLICATION.md](PIPELINE-PUBLICATION.m
     src/usa_wa_api/api/               — the HTTP surface
       main.py         — App factory, lifespan, router registration · the `/health` liveness and `/ready` readiness probes: `/ready` maps every failed `SELECT 1` to 503, never 500 (#433), and answers within `READY_TIMEOUT_S` by running the check in a task it abandons past the bound (#442) — `AsyncSession` closes in a shielded task, so a timeout inside the check cannot bound a wedged connection
       deps.py         — FastAPI dependencies (DB session). The `X-Operator-Token` gate retired at #313 with the one route it guarded
-      datasets.py     — **the published-dataset surface (#311)**: `GET /datasets/{path}` serves the publisher's output tree (`catalog.json`, `<name>/<version>/data.csv|datapackage.json`) off `USA_WA_DATASETS_ROOT`, resolved per request and traversal-guarded — an unpublished box is a 404, not an error · `GET /health/datasets` is the pipeline's ops probe
+      datasets.py     — **the published-dataset surface (#311)**: `GET /datasets/{path}` serves the publisher's output tree (`catalog.json`, `<name>/<version>/data.csv|datapackage.json`, or one `data-<value>.csv` per partition, #28) off `USA_WA_DATASETS_ROOT`, resolved per request and traversal-guarded — an unpublished box is a 404, not an error · `GET /health/datasets` is the pipeline's ops probe
       serving.py      — `GET /health/serving` (#313): did THIS deployment load what the pipeline published? The sibling probe to `/health/datasets`, and a version comparison rather than a row count, since an unchanged count is the normal case for this corpus. Not to be confused with the `serving/` package below
     src/usa_wa_api/api/v1/            — **read-only product surface (#184)**: 13 GET routes
       schemas.py      — the published models; `ULIDStr` rejects the UUID-hex form PM 404s on
@@ -31,7 +31,7 @@ and the publication contract in [PIPELINE-PUBLICATION.md](PIPELINE-PUBLICATION.m
                         Contracts + inventory: **[API.md](API.md)**, pinned live by `tests/test_v1_contract.py`
     src/usa_wa_api/serving/           — the #313 serving tier. A SIBLING of `api/`, not a child
       schema.py       — the disposable `serving` projection, its own MetaData so alembic never owns it; `include_name` (#573) keeps env.py from reflecting it
-      load.py         — catalog-driven loader — digest + row-count + header + contract verified before a single write, one transaction, replacement not merge
+      load.py         — catalog-driven loader — digest + row-count + header + contract verified before a single write, one transaction, replacement not merge. Reads every resource of a version (#28: `stg_raw_fetches` is one file per fetch month), each against its own digest; partitions must agree on the schema
     src/usa_wa_api/backup/            — **the #434 nightly backup and its restore**. Runbook: [RECOVERY.md](RECOVERY.md); the restore: [RECOVERY-RESTORE.md](RECOVERY-RESTORE.md)
       gcs.py          — the bucket half both share: create-only `create_object` (412 = `unchanged` only on a matching sha256), the listing preflight, the misplaced-key refusal
       dump.py         — `pg_dump -Fc` as the peer-auth backup role; verified by `pg_restore --list` (registry tables present) and a `--data-only` read-through that counts each table's `COPY` rows
