@@ -1019,8 +1019,28 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 ),
                 "frozen in place at the #385 cutover: the version it was already publishing",
             ),
+            ContractRelease(
+                "3.0.0",
+                (
+                    "source",
+                    "resource_id",
+                    "sha256",
+                    "fetched_at",
+                    "run_id",
+                    "url",
+                    "bytes",
+                    "content_type",
+                ),
+                "#28 D1: one data-<YYYY-MM>.csv per fetch month in place of data.csv; the "
+                "columns are unmoved, the layout a consumer reads by is not",
+            ),
         ),
         min_rows=1300,
+        # #28 D1 (owner, 12-17): the legislation backfill grows this ledger to ~170k rows,
+        # ~66 M a daily version re-minted whole. A row's month is its newest fetch, so it only
+        # moves forward, and a month nothing re-fetched is hard-linked into the next version.
+        partition_by="fetched_at",
+        partition_grain="month",
     ),
     PublishedDataset(
         "person_crosswalk",
