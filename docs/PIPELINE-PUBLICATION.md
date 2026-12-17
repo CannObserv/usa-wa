@@ -11,7 +11,8 @@ publication: [`PIPELINE.md`](PIPELINE.md).
 `python -m usa_wa_pipeline.publish` materializes each dataset in
 `publish.PUBLISHED_DATASETS` (deliberate config — publishing is a decision;
 lineage comes from the dbt manifest) as an
-immutable `USA_WA_DATASETS_ROOT/<name>/<version>/data.csv + datapackage.json`
+immutable `USA_WA_DATASETS_ROOT/<name>/<version>/data.csv + datapackage.json` (one
+`data-<value>.csv` per partition instead, for a partitioned dataset: § Partitioned datasets)
 and flips `catalog.json` last (tmp+rename both — a crash leaves unlisted
 orphans, never a listed partial). Skip-if-unchanged: no version churn on a
 quiet day. Producer-side gates: a missing table, a row count below the dataset's

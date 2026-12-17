@@ -1,7 +1,8 @@
 """The published-dataset surface (#311): static files + the publication probe.
 
 - ``GET /datasets/{path}`` serves the publisher's output tree
-  (``catalog.json``, ``<name>/<version>/data.csv|datapackage.json``) straight
+  (``catalog.json``, ``<name>/<version>/data.csv|datapackage.json``, or one
+  ``data-<value>.csv`` per partition for a partitioned dataset, #28) straight
   off ``USA_WA_DATASETS_ROOT`` — resolved per request so tests and redeploys
   need no app rebuild. Traversal-guarded; a missing root or file is a plain
   404 (an unpublished box is not an error).
