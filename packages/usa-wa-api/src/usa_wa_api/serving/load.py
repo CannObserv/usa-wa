@@ -281,6 +281,10 @@ async def load_serving(
             continue
         version = entry["latest_version"]
         resources = datapackage_resources(root, name, version)
+        if not resources:
+            # CR 1: no file, no schema to hold the table to — an empty partitioned dataset.
+            problems.append(f"{name}: {version} declares no resource — nothing to verify or load")
+            continue
         fields = list(resources[0]["schema"]["fields"])
         table = SERVING_TABLES[name]
         # Three checks, in widening order, on every file (#28: a partitioned dataset is
@@ -301,8 +305,9 @@ async def load_serving(
         staged[name] = _Staged(
             table=table,
             version=version,
-            # One file's digest, as before; several have none, so the catalog's dataset digest.
-            sha256=resources[0].get("hash") if len(resources) == 1 else entry.get("hash"),
+            # The catalog's dataset digest: one file's own for ``data.csv``, and the only one a
+            # partitioned dataset has, however many files it holds tonight (CR 2).
+            sha256=entry.get("hash") or resources[0].get("hash"),
             rows=rows,
         )
     if problems:

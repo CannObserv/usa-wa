@@ -598,3 +598,22 @@ async def test_a_bad_partition_loads_nothing(serving_schema, tmp_path) -> None:
     path.write_text("\n".join(path.read_text().splitlines()[:2]) + "\n")
     with pytest.raises(ContractMismatch, match="data-2026-12.csv"):
         await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))
+
+
+@pytest.mark.db
+async def test_a_version_with_no_files_is_refused_not_crashed(serving_schema, tmp_path) -> None:
+    """CR 1: an empty partitioned dataset publishes no resource, and with no file there is
+    no schema to check the table against: a refusal, never an IndexError."""
+    _publish_months(tmp_path, "v1", {})
+    with pytest.raises(ContractMismatch, match="no resource"):
+        await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))
+
+
+@pytest.mark.db
+async def test_one_month_records_the_catalog_digest_too(serving_schema, tmp_path) -> None:
+    """CR 2: a partitioned dataset's identity is the catalog's dataset digest, however many
+    files it has today; one month must not switch it to that file's own."""
+    entry = _publish_months(tmp_path, "v1", {"2026-12": MONTHS["2026-12"]})
+    await load_serving(serving_schema, tmp_path, datasets=("stg_raw_fetches",))
+    state = (await serving_schema.execute(select(LoadState))).scalars().one()
+    assert state.sha256 == entry["hash"]
