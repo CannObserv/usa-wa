@@ -83,10 +83,20 @@ file keeps its name forever, never "current" or "history".
   the run, as a mass retraction would; `--max-shrink 1.0` lifts it for one run.
 - **A value must be filename-safe** (`[A-Za-z0-9][A-Za-z0-9._-]*`), and never null: the
   publisher refuses the run, with nothing minted, rather than name a file it cannot.
+- **A month grain** (`partition_grain="month"`, #28 D1, owner 2026-12-17) names each file by
+  the `YYYY-MM` its column's ISO-8601 text starts with, and refuses any value that names no
+  month. `stg_raw_fetches` (3.0.0) is the one: `data-2026-12.csv`, by each resource's
+  newest fetch. That key only moves forward, so a re-fetch moves a row into the current
+  month and a closed month nothing touched is hard-linked. A month emptied by re-fetches has
+  moved, not vanished: the vanished-partition gate skips a month grain, and the floor and
+  shrink gates over the whole dataset hold it. The catalog entry names `partition_grain`,
+  and the grain is contract too.
 - **The layout is contract.** `partition_by` enters the contract fingerprint, so moving a
   dataset into or out of partitions is a version bump, never a silent re-shape.
-- The serving load reads only its fixed `SERVED_DATASETS`, none of them partitioned, and
-  `/datasets/*` serves every file by path.
+- The serving load reads every resource of each of its fixed `SERVED_DATASETS`, each
+  against its own digest, row count and header, and refuses partitions that disagree on the
+  schema. `stg_raw_fetches` is the one partitioned dataset it serves. `/datasets/*` serves
+  every file by path.
 
 ## Retention (#396)
 
@@ -140,12 +150,14 @@ citations +0.7 M, roles and role_periods +0.1 M, `stg_wsl_committee_officers` 0.
 session only the staging dataset re-mints nightly, since an open officer span cites its
 first sighting and publishes no last one; the conformed ones move when an officer first
 appears.
-The legislation backfill (#28) adds about 170k raw resources by early January 2027, so each
-daily `stg_raw_fetches` version grows from 9.5 M (2026-12-17) to about 66 M, about 2 G a
-month: the trigger arrives within days of that. That dataset's layout is the owner's call
-(#28, 2026-12-17). The
-legislation datasets themselves re-mint only the bienniums that changed (§ Partitioned
-datasets).
+The legislation backfill (#28) adds about 170k raw resources by early January 2027, which
+would have grown each daily `stg_raw_fetches` version from 9.5 M (2026-12-17) to about 66 M,
+about 2 G a month. The owner's answer (2026-12-17) was one file per fetch month (3.0.0, §
+Partitioned datasets): a daily version re-writes the months a re-fetch touched, the current
+one always, and hard-links the rest. Through the backfill that is most of the ledger, since
+the backfill's own resources land in December and January; after it, a closed month costs
+a new version no bytes. The legislation datasets likewise re-mint only the bienniums that
+changed.
 
 ## Schema versions are per-dataset (#385)
 

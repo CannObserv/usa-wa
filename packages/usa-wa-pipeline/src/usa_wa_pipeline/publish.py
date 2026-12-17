@@ -7,7 +7,9 @@ Materializes each published dataset as an immutable versioned directory —
 ``catalog.json`` last (spec § Publication contract). A dataset declared with
 ``partition_by`` (#28 D1b, S2) writes one ``data-<value>.csv`` resource per value
 instead, hard-linking each partition whose bytes did not move from the listed
-version, and refuses a run that would drop a published partition:
+version, and refuses a run that would drop a published partition. A month grain
+(``partition_grain="month"``, #28 D1) names each file by the ``YYYY-MM`` of a time
+that only advances, so an emptied month moved rather than vanished:
 
 - **Atomic**: a version dir is staged under a dot-tmp name and renamed into
   place; the catalog is written via tmp+rename only after every dataset
