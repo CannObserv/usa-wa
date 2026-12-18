@@ -1,0 +1,340 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/719)
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2015-16/Htm/Amendments/House/2042-S%20AMH%20APPL%20WAYV%20036.htm
+  response:
+    body:
+      string: "<html xmlns:ns0=\"http://leg.wa.gov/Amendment\"\r\nxmlns:ns1=\"http://www.w3.org/2001/XMLSchema-instance\"\
+        \r\nxmlns:ns2=\"urn:schemas-microsoft-com:xslt\" xmlns:ns3=\"http://leg.wa.gov/Bill\"\
+        \r\nxmlns:ns4=\"http://leg.wa.gov/Resolution\" xmlns:ns5=\"http://leg.wa.gov/RCW\"\
+        >\r\n\r\n<head>\r\n<meta http-equiv=Content-Type content=\"text/html; charset=utf-8\"\
+        >\r\n<meta name=Generator content=\"Microsoft Word 15 (filtered)\">\r\n<title>2042-S\
+        \ AMH APPL WAYV 036</title>\r\n<style>\r\n<!--\r\n /* Font Definitions */\r\
+        \n @font-face\r\n\t{font-family:\"Cambria Math\";\r\n\tpanose-1:0 0 0 0 0\
+        \ 0 0 0 0 0;}\r\n@font-face\r\n\t{font-family:Tahoma;\r\n\tpanose-1:2 11 6\
+        \ 4 3 5 4 4 2 4;}\r\n /* Style Definitions */\r\n p.MsoNormal, li.MsoNormal,\
+        \ div.MsoNormal\r\n\t{margin:0in;\r\n\tmargin-bottom:.0001pt;\r\n\tfont-size:12.0pt;\r\
+        \n\tfont-family:\"Courier New\";}\r\np.MsoHeader, li.MsoHeader, div.MsoHeader\r\
+        \n\t{mso-style-link:\"Header Char\";\r\n\tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";}\r\np.MsoFooter, li.MsoFooter,\
+        \ div.MsoFooter\r\n\t{mso-style-link:\"Footer Char\";\r\n\tmargin:0in;\r\n\
+        \tmargin-bottom:.0001pt;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";}\r\np.MsoListBullet, li.MsoListBullet, div.MsoListBullet\r\n\t{margin-top:0in;\r\
+        \n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:.25in;\r\n\t\
+        margin-bottom:.0001pt;\r\n\ttext-indent:-.25in;\r\n\tfont-size:12.0pt;\r\n\
+        \tfont-family:\"Courier New\";}\r\np.MsoListBulletCxSpFirst, li.MsoListBulletCxSpFirst,\
+        \ div.MsoListBulletCxSpFirst\r\n\t{margin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:.25in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-indent:-.25in;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";}\r\np.MsoListBulletCxSpMiddle, li.MsoListBulletCxSpMiddle, div.MsoListBulletCxSpMiddle\r\
+        \n\t{margin-top:0in;\r\n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\t\
+        margin-left:.25in;\r\n\tmargin-bottom:.0001pt;\r\n\ttext-indent:-.25in;\r\n\
+        \tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";}\r\np.MsoListBulletCxSpLast,\
+        \ li.MsoListBulletCxSpLast, div.MsoListBulletCxSpLast\r\n\t{margin-top:0in;\r\
+        \n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:.25in;\r\n\t\
+        margin-bottom:.0001pt;\r\n\ttext-indent:-.25in;\r\n\tfont-size:12.0pt;\r\n\
+        \tfont-family:\"Courier New\";}\r\np.MsoAcetate, li.MsoAcetate, div.MsoAcetate\r\
+        \n\t{margin:0in;\r\n\tmargin-bottom:.0001pt;\r\n\tfont-size:8.0pt;\r\n\tfont-family:\"\
+        Tahoma\",\"sans-serif\";}\r\nspan.MsoPlaceholderText\r\n\t{color:gray;}\r\n\
+        p.AmendDocName, li.AmendDocName, div.AmendDocName\r\n\t{mso-style-name:AmendDocName;\r\
+        \n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\n\tmargin-bottom:.25in;\r\n\t\
+        margin-left:0in;\r\n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\n\ttext-autospace:none;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;\r\
+        \n\tfont-weight:bold;}\r\np.OfferedBy, li.OfferedBy, div.OfferedBy\r\n\t{mso-style-name:OfferedBy;\r\
+        \n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\n\tmargin-bottom:.25in;\r\n\t\
+        margin-left:.4in;\r\n\ttext-indent:-1.1in;\r\n\tline-height:20.4pt;\r\n\t\
+        text-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\"\
+        ;\r\n\tletter-spacing:-.15pt;}\r\np.Effect, li.Effect, div.Effect\r\n\t{mso-style-name:Effect;\r\
+        \n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:.4in;\r\
+        \n\tmargin-bottom:.0001pt;\r\n\ttext-indent:-1.1in;\r\n\tbackground:white;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.FiscalImpact, li.FiscalImpact,\
+        \ div.FiscalImpact\r\n\t{mso-style-name:FiscalImpact;\r\n\tmargin-top:.25in;\r\
+        \n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:.4in;\r\n\t\
+        margin-bottom:.0001pt;\r\n\ttext-indent:-1.1in;\r\n\tbackground:white;\r\n\
+        \ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\"\
+        ;\r\n\tletter-spacing:-.15pt;}\r\np.AmendSectionPostSpace, li.AmendSectionPostSpace,\
+        \ div.AmendSectionPostSpace\r\n\t{mso-style-name:AmendSectionPostSpace;\r\n\
+        \tmargin-top:0in;\r\n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:.4in;\r\
+        \n\tmargin-bottom:.0001pt;\r\n\ttext-indent:-1.1in;\r\n\tline-height:20.4pt;\r\
+        \n\tpage-break-after:avoid;\r\n\tbackground:white;\r\n\ttext-autospace:none;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\
+        \np.Page, li.Page, div.Page\r\n\t{mso-style-name:Page;\r\n\tmargin:0in;\r\n\
+        \tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.RCWCaption, li.RCWCaption, div.RCWCaption\r\
+        \n\t{mso-style-name:RCWCaption;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:1.6in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-1.6in;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.RCWSLText, li.RCWSLText, div.RCWSLText\r\
+        \n\t{mso-style-name:RCWSLText;\r\n\tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\n\ttext-autospace:none;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\
+        \np.RCWSLTextTable, li.RCWSLTextTable, div.RCWSLTextTable\r\n\t{mso-style-name:RCWSLTextTable;\r\
+        \n\tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\t\
+        line-height:20.4pt;\r\n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\t\
+        font-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\np.RCWSLTextHalfHeight,\
+        \ li.RCWSLTextHalfHeight, div.RCWSLTextHalfHeight\r\n\t{mso-style-name:RCWSLTextHalfHeight;\r\
+        \n\tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\t\
+        line-height:6.0pt;\r\n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\t\
+        font-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\np.RCWSLTextTableHalfHeight,\
+        \ li.RCWSLTextTableHalfHeight, div.RCWSLTextTableHalfHeight\r\n\t{mso-style-name:RCWSLTextTableHalfHeight;\r\
+        \n\tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\t\
+        line-height:6.0pt;\r\n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\t\
+        font-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\np.History, li.History,\
+        \ div.History\r\n\t{mso-style-name:History;\r\n\tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\n\ttext-autospace:none;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\
+        \np.ListItem, li.ListItem, div.ListItem\r\n\t{mso-style-name:ListItem;\r\n\
+        \tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.RCWNote, li.RCWNote, div.RCWNote\r\
+        \n\t{mso-style-name:RCWNote;\r\n\tmargin-top:.25in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:0in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:.4in;\r\n\tline-height:20.4pt;\r\n\
+        \ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\"\
+        ;\r\n\tletter-spacing:-.15pt;}\r\np.LevelOne, li.LevelOne, div.LevelOne\r\n\
+        \t{mso-style-name:LevelOne;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\n\
+        \tmargin-bottom:0in;\r\n\tmargin-left:.6in;\r\n\tmargin-bottom:.0001pt;\r\n\
+        \ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelTwo, li.LevelTwo, div.LevelTwo\r\
+        \n\t{mso-style-name:LevelTwo;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:1.1in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelThree, li.LevelThree, div.LevelThree\r\
+        \n\t{mso-style-name:LevelThree;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:1.6in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelFour, li.LevelFour, div.LevelFour\r\
+        \n\t{mso-style-name:LevelFour;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:2.1in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelFive, li.LevelFive, div.LevelFive\r\
+        \n\t{mso-style-name:LevelFive;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:2.6in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelSix, li.LevelSix, div.LevelSix\r\
+        \n\t{mso-style-name:LevelSix;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:3.1in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelSeven, li.LevelSeven, div.LevelSeven\r\
+        \n\t{mso-style-name:LevelSeven;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:3.6in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelEight, li.LevelEight, div.LevelEight\r\
+        \n\t{mso-style-name:LevelEight;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:4.1in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelNine, li.LevelNine, div.LevelNine\r\
+        \n\t{mso-style-name:LevelNine;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:4.6in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.LevelTen, li.LevelTen, div.LevelTen\r\
+        \n\t{mso-style-name:LevelTen;\r\n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:5.1in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\ttext-indent:-22.3pt;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.BillDraftFooter, li.BillDraftFooter,\
+        \ div.BillDraftFooter\r\n\t{mso-style-name:BillDraftFooter;\r\n\tmargin:0in;\r\
+        \n\tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.AmendDraftFooter, li.AmendDraftFooter,\
+        \ div.AmendDraftFooter\r\n\t{mso-style-name:AmendDraftFooter;\r\n\tmargin:0in;\r\
+        \n\tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\np.ChangeYear, li.ChangeYear, div.ChangeYear\r\
+        \n\t{mso-style-name:ChangeYear;\r\n\tmargin-top:20.0pt;\r\n\tmargin-right:0in;\r\
+        \n\tmargin-bottom:20.0pt;\r\n\tmargin-left:0in;\r\n\ttext-align:justify;\r\
+        \n\tline-height:20.4pt;\r\n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\
+        \n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\np.BegSec-Amd,\
+        \ li.BegSec-Amd, div.BegSec-Amd\r\n\t{mso-style-name:BegSec-Amd;\r\n\tmargin-top:20.0pt;\r\
+        \n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:0in;\r\n\t\
+        margin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\ttext-indent:.4in;\r\n\
+        \tline-height:20.4pt;\r\n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\
+        \tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\np.BegSec-New,\
+        \ li.BegSec-New, div.BegSec-New\r\n\t{mso-style-name:BegSec-New;\r\n\tmargin-top:20.0pt;\r\
+        \n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:0in;\r\n\t\
+        margin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\ttext-indent:.4in;\r\n\
+        \tline-height:20.4pt;\r\n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\
+        \tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\np.Center, li.Center,\
+        \ div.Center\r\n\t{mso-style-name:Center;\r\n\tmargin:0in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:center;\r\n\tline-height:20.4pt;\r\n\ttext-autospace:none;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\
+        \np.doubleindent, li.doubleindent, div.doubleindent\r\n\t{mso-style-name:doubleindent;\r\
+        \n\tmargin-top:0in;\r\n\tmargin-right:.4in;\r\n\tmargin-bottom:0in;\r\n\t\
+        margin-left:.4in;\r\n\tmargin-bottom:.0001pt;\r\n\ttext-align:justify;\r\n\
+        \tline-height:20.4pt;\r\n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\
+        \tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\np.quoted, li.quoted,\
+        \ div.quoted\r\n\t{mso-style-name:quoted;\r\n\tmargin-top:0in;\r\n\tmargin-right:.4in;\r\
+        \n\tmargin-bottom:0in;\r\n\tmargin-left:.4in;\r\n\tmargin-bottom:.0001pt;\r\
+        \n\ttext-align:justify;\r\n\tline-height:20.4pt;\r\n\ttext-autospace:none;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\
+        \np.BillEnd, li.BillEnd, div.BillEnd\r\n\t{mso-style-name:BillEnd;\r\n\tmargin-top:0in;\r\
+        \n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:-.4in;\r\n\t\
+        margin-bottom:.0001pt;\r\n\ttext-align:center;\r\n\tline-height:20.4pt;\r\n\
+        \tpage-break-after:avoid;\r\n\tbackground:white;\r\n\ttext-autospace:none;\r\
+        \n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier New\";\r\n\tletter-spacing:-.15pt;}\r\
+        \nspan.HeaderChar\r\n\t{mso-style-name:\"Header Char\";\r\n\tmso-style-link:Header;}\r\
+        \nspan.FooterChar\r\n\t{mso-style-name:\"Footer Char\";\r\n\tmso-style-link:Footer;}\r\
+        \np.FiscalImpactBody, li.FiscalImpactBody, div.FiscalImpactBody\r\n\t{mso-style-name:FiscalImpactBody;\r\
+        \n\tmargin-top:0in;\r\n\tmargin-right:0in;\r\n\tmargin-bottom:0in;\r\n\tmargin-left:.4in;\r\
+        \n\tmargin-bottom:.0001pt;\r\n\ttext-indent:-1.1in;\r\n\tbackground:white;\r\
+        \n\ttext-autospace:none;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Courier\
+        \ New\";\r\n\tletter-spacing:-.15pt;}\r\n.MsoChpDefault\r\n\t{font-size:10.0pt;\r\
+        \n\tfont-family:\"Courier New\";}\r\n /* Page Definitions */\r\n @page WordSection1\r\
+        \n\t{size:8.5in 11.0in;\r\n\tmargin:.5in .7in 23.75pt .9in;}\r\ndiv.WordSection1\r\
+        \n\t{page:WordSection1;}\r\n /* List Definitions */\r\n ol\r\n\t{margin-bottom:0in;}\r\
+        \nul\r\n\t{margin-bottom:0in;}\r\n-->\r\n</style>\r\n\r\n</head>\r\n\r\n<body\
+        \ lang=EN-US>\r\n\r\n<div class=WordSection1>\r\n\r\n<p class=AmendDocName>2042-S\
+        \ AMH APPL WAYV 036</p>\r\n\r\n<p class=OfferedBy style='margin-bottom:6.0pt'>                \
+        \ </p>\r\n\r\n<p class=MsoNormal><b><u>SHB 2042</u></b> - H AMD<b> 66</b></p>\r\
+        \n\r\n<p class=MsoNormal style='text-indent:.4in'>By Representative Appleton</p>\r\
+        \n\r\n<p class=MsoNormal align=right style='margin-bottom:20.0pt;text-align:right;\r\
+        \nline-height:20.4pt'><b> </b></p>\r\n\r\n\r\n<p class=Page><a name=StartOfAmendmentBody></a>   \
+        \ On page 15, after line 35,\r\ninsert the following:</p>\r\n\r\n<p class=Page>   \
+        \ &quot;<b>Sec. 3.</b>  RCW 13.40.070 and 2013 c 179 s 3 are\r\neach amended\
+        \ to read as follows:</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(1)\
+        \ Complaints\r\nreferred to the juvenile court alleging the commission of\
+        \ an offense shall be\r\nreferred directly to the prosecutor. The prosecutor,\
+        \ upon receipt of a\r\ncomplaint, shall screen the complaint to determine\
+        \ whether:</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(a)\
+        \ The alleged\r\nfacts bring the case within the jurisdiction of the court;\
+        \ and</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(b)\
+        \ On a basis\r\nof available evidence there is probable cause to believe that\
+        \ the juvenile did\r\ncommit the offense.</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(2)\
+        \ If the\r\nidentical alleged acts constitute an offense under both the law\
+        \ of this state\r\nand an ordinance of any city or county of this state, state\
+        \ law shall govern\r\nthe prosecutor's screening and charging decision for\
+        \ both filed and diverted\r\ncases.</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(3)\
+        \ If the\r\nrequirements of subsections (1)(a) and (b) of this section are\
+        \ met, the\r\nprosecutor shall either file an information in juvenile court\
+        \ or divert the\r\ncase, as set forth in subsections (5), (6), and (8) of\
+        \ this section. If the\r\nprosecutor finds that the requirements of subsection\
+        \ (1)(a) and (b) of this\r\nsection are not met, the prosecutor shall maintain\
+        \ a record, for one year, of\r\nsuch decision and the reasons therefor. In\
+        \ lieu of filing an information or\r\ndiverting an offense a prosecutor may\
+        \ file a motion to modify community supervision\r\nwhere such offense constitutes\
+        \ a violation of community supervision.</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(4)\
+        \ An\r\ninformation shall be a plain, concise, and definite written statement\
+        \ of the\r\nessential facts constituting the offense charged. It shall be\
+        \ signed by the\r\nprosecuting attorney and conform to chapter 10.37 RCW.</p>\r\
+        \n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(5) Except\
+        \ as\r\nprovided in RCW 13.40.213 and subsection (7) of this section, where\
+        \ a case is\r\nlegally sufficient, the prosecutor shall file an information\
+        \ with the juvenile\r\ncourt if:</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(a)\
+        \ An alleged\r\noffender is accused of a class A felony, a class B felony,\
+        \ an attempt to commit\r\na class B felony, a class C felony listed in RCW\
+        \ 9.94A.411(2) as a crime\r\nagainst persons or listed in RCW 9A.46.060 as\
+        \ a crime of harassment, or a class\r\nC felony that is a violation of RCW\
+        \ 9.41.080 or *9.41.040(2)(a)(iii); or</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(b)\
+        \ An alleged\r\noffender is accused of a felony and has a criminal history\
+        \ of any felony, or at\r\nleast two gross misdemeanors, or at least two misdemeanors;\
+        \ or</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(c)\
+        \ An alleged\r\noffender has previously been committed to the department;\
+        \ or</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(d)\
+        \ An alleged\r\noffender has been referred by a diversion unit for prosecution\
+        \ or desires\r\nprosecution instead of diversion; or</p>\r\n\r\n<p class=MsoNormal\
+        \ style='text-indent:.4in;line-height:20.4pt'>(e) An alleged\r\noffender has\
+        \ three or more diversion agreements on the alleged offender's\r\ncriminal\
+        \ history; or</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(f)\
+        \ A special allegation\r\nhas been filed that the offender or an accomplice\
+        \ was armed with a firearm when\r\nthe offense was committed.</p>\r\n\r\n\
+        <p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(6) Where a\
+        \ case\r\nis legally sufficient the prosecutor shall divert the case if the\
+        \ alleged\r\noffense is a misdemeanor or gross misdemeanor or violation and\
+        \ the alleged\r\noffense is the offender's first offense or violation. If\
+        \ the alleged offender\r\nis charged with a related offense that must or may\
+        \ be filed under subsections\r\n(5) and (8) of this section, a case under\
+        \ this subsection may also be filed.</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(7)\
+        \ Where a case\r\nis legally sufficient to charge an alleged offender with<u>: \
+        \ </u></p>\r\n\r\n<p class=MsoNormal style='text-indent:.5in;line-height:20.4pt'><u>(a)</u>\r\
+        \neither prostitution or prostitution loitering and the alleged offense is\
+        \ the\r\noffender's first prostitution or prostitution loitering offense,\
+        \ the prosecutor\r\nshall divert the case<u>; or</u></p>\r\n\r\n<p class=MsoNormal\
+        \ style='text-indent:.4in;line-height:20.4pt'> <u>(b)\r\nvoyeurism in the\
+        \ second degree and the alleged offense is the offender's first\r\noffense\
+        \ or violation, the prosecutor shall divert the case unless the juvenile\r\
+        \nhas prior adjudications or diversions</u>.</p>\r\n\r\n<p class=MsoNormal\
+        \ style='text-indent:.4in;line-height:20.4pt'>(8) Where a case\r\nis legally\
+        \ sufficient and falls into neither subsection (5) nor (6) of this\r\nsection,\
+        \ it may be filed or diverted. In deciding whether to file or divert an\r\n\
+        offense under this section the prosecutor shall be guided only by the length,\r\
+        \nseriousness, and recency of the alleged offender's criminal history and\
+        \ the\r\ncircumstances surrounding the commission of the alleged offense.</p>\r\
+        \n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(9) Whenever\
+        \ a\r\njuvenile is placed in custody or, where not placed in custody, referred\
+        \ to a\r\ndiversion interview, the parent or legal guardian of the juvenile\
+        \ shall be\r\nnotified as soon as possible concerning the allegation made\
+        \ against the\r\njuvenile and the current status of the juvenile. Where a\
+        \ case involves victims\r\nof crimes against persons or victims whose property\
+        \ has not been recovered at\r\nthe time a juvenile is referred to a diversion\
+        \ unit, the victim shall be\r\nnotified of the referral and informed how to\
+        \ contact the unit.</p>\r\n\r\n<p class=MsoNormal style='text-indent:.4in;line-height:20.4pt'>(10)\
+        \ The\r\nresponsibilities of the prosecutor under subsections (1) through\
+        \ (9) of this\r\nsection may be performed by a juvenile court probation counselor\
+        \ for any\r\ncomplaint referred to the court alleging the commission of an\
+        \ offense which\r\nwould not be a felony if committed by an adult, if the\
+        \ prosecutor has given\r\nsufficient written notice to the juvenile court\
+        \ that the prosecutor will not\r\nreview such complaints.</p>\r\n\r\n<p class=MsoNormal\
+        \ style='text-indent:.4in;line-height:20.4pt'>(11) The\r\nprosecutor, juvenile\
+        \ court probation counselor, or diversion unit may, in\r\nexercising their\
+        \ authority under this section or RCW 13.40.080, refer juveniles\r\nto mediation\
+        \ or victim offender reconciliation programs. Such mediation or\r\nvictim\
+        \ offender reconciliation programs shall be voluntary for victims.&quot;</p>\r\
+        \n\r\n<p class=RCWSLText>    </p>\r\n\r\n<p class=RCWSLText>    Correct the\
+        \ title.</p>\r\n\r\n\r\n<p class=Effect>&nbsp;</p>\r\n\r\n\r\n<table class=MsoNormalTable\
+        \ border=0 cellspacing=0 cellpadding=0\r\n style='margin-left:-26.1pt;background:white;border-collapse:collapse'>\r\
+        \n <tr>\r\n  <td width=36 valign=top style='width:27.0pt;padding:0in 5.4pt\
+        \ 0in 5.4pt'>\r\n  <p class=Effect style='margin-left:0in;text-indent:0in;background:transparent'>&nbsp;</p>\r\
+        \n  </td>\r\n  <td width=658 valign=top style='width:493.7pt;padding:0in 5.4pt\
+        \ 0in 5.4pt'>\r\n  <p class=Effect style='margin-left:0in;text-indent:0in;background:transparent'>   \
+        \ <u>EFFECT:</u>&nbsp;&nbsp;&nbsp;Requires\r\n  a prosecutor to divert the\
+        \ case of a juvenile alleged to have committed\r\n  voyeurism in the second\
+        \ degree if the defendant was under the age of 18 at\r\n  the time of the\
+        \ offense (unless the juvenile has prior adjudications or\r\n  diversions).</p>\r\
+        \n  </td>\r\n </tr>\r\n</table>\r\n\r\n\r\n<p class=BillEnd>&nbsp;</p>\r\n\
+        \r\n<p class=BillEnd><b>--- END ---</b></p>\r\n\r\n<p class=RCWSLText style='margin-left:-.4in;line-height:.7pt;background:white'></p>\r\
+        \n\r\n</div>\r\n\r\n</body>\r\n\r\n</html>\r\n"
+    headers:
+      Accept-Ranges:
+      - bytes
+      Content-Type:
+      - text/html
+      Date:
+      - Fri, 18 Dec 2026 15:42:55 GMT
+      ETag:
+      - '"80b7e28d4e55d01:0"'
+      Last-Modified:
+      - Tue, 03 Mar 2015 01:08:27 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Vary:
+      - Accept-Encoding
+      X-Powered-By:
+      - ASP.NET
+      content-length:
+      - '21980'
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,154 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/719)
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Amendments/House/2389-S2%20AMH%20BERG%20WICM%20946.htm
+  response:
+    body:
+      string: "<!DOCTYPE html ><html xmlns=\"http://www.w3.org/1999/xhtml\"><head><meta\
+        \ charset=\"UTF-8\" /><title>2389-S2 AMH BERG WICM 946</title><meta name=\"\
+        Generator\" content=\"PowerTools for Open XML\" /><style>span { white-space:\
+        \ pre-wrap; }\r\np.pt-AmendDocName {\r\n    line-height: 20.4pt;\r\n    margin-bottom:\
+        \ 18pt;\r\n    text-align: justify;\r\n    font-family: 'Courier New';\r\n\
+        \    font-size: 12pt;\r\n    margin-top: 0;\r\n    margin-left: 0;\r\n   \
+        \ margin-right: 0;\r\n}\r\nspan.pt-DefaultParagraphFont {\r\n    font-family:\
+        \ 'Courier New';\r\n    font-size: 12pt;\r\n    letter-spacing: 0;\r\n   \
+        \ font-style: normal;\r\n    font-weight: bold;\r\n    margin: 0;\r\n    padding:\
+        \ 0;\r\n}\r\np.pt-OfferedBy {\r\n    line-height: 20.4pt;\r\n    margin-bottom:\
+        \ 6pt;\r\n    margin-left: 0.40in;\r\n    text-indent: -1.10in;\r\n    text-align:\
+        \ left;\r\n    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n   \
+        \ margin-top: 0;\r\n    margin-right: 0;\r\n}\r\nspan.pt-DefaultParagraphFont-000000\
+        \ {\r\n    font-size: 12pt;\r\n    letter-spacing: 0;\r\n    font-style: normal;\r\
+        \n    font-weight: normal;\r\n    margin: 0;\r\n    padding: 0;\r\n}\r\nspan.pt-000001\
+        \ {\r\n    margin: 0 0 0 0.40in;\r\n    padding: 0 0 0 0;\r\n}\r\nspan.pt-000002\
+        \ {\r\n    margin: 0 0 0 0.70in;\r\n    padding: 0 0 0 0;\r\n}\r\np.pt-Normal\
+        \ {\r\n    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n    line-height:\
+        \ 108%;\r\n    margin-top: 0;\r\n    margin-left: 0;\r\n    margin-right:\
+        \ 0;\r\n    margin-bottom: .001pt;\r\n}\r\nspan.pt-DefaultParagraphFont-000003\
+        \ {\r\n    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n    text-decoration:\
+        \ underline;\r\n    font-style: normal;\r\n    font-weight: bold;\r\n    margin:\
+        \ 0;\r\n    padding: 0;\r\n}\r\nspan.pt-DefaultParagraphFont-000004 {\r\n\
+        \    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n    font-style:\
+        \ normal;\r\n    font-weight: normal;\r\n    margin: 0;\r\n    padding: 0;\r\
+        \n}\r\nspan.pt-DefaultParagraphFont-000005 {\r\n    font-family: 'Courier\
+        \ New';\r\n    font-size: 12pt;\r\n    font-style: normal;\r\n    font-weight:\
+        \ bold;\r\n    margin: 0;\r\n    padding: 0;\r\n}\r\ntable.pt-000006 {\r\n\
+        \    border-collapse: collapse;\r\n    border: none;\r\n    margin-left: 0;\r\
+        \n    margin-bottom: .001pt;\r\n}\r\ntr.pt-000007 {\r\n    height: 0.35in;\r\
+        \n}\r\ntd.pt-000008 {\r\n    vertical-align: top;\r\n    width: 507.6pt;\r\
+        \n    border-top-style: none;\r\n    padding-top: 0;\r\n    border-right-style:\
+        \ none;\r\n    padding-right: 5.4pt;\r\n    border-bottom-style: none;\r\n\
+        \    padding-bottom: 0;\r\n    border-left-style: none;\r\n    padding-left:\
+        \ 5.4pt;\r\n}\r\np.pt-Normal-000009 {\r\n    text-indent: 0.40in;\r\n    font-family:\
+        \ 'Courier New';\r\n    font-size: 11pt;\r\n    line-height: 108%;\r\n   \
+        \ margin-top: 0;\r\n    margin-left: 0;\r\n    margin-right: 0;\r\n    margin-bottom:\
+        \ .001pt;\r\n}\r\nspan.pt-DefaultParagraphFont-000010 {\r\n    font-family:\
+        \ 'Courier New';\r\n    font-size: 11pt;\r\n    font-style: normal;\r\n  \
+        \  font-weight: normal;\r\n    margin: 0;\r\n    padding: 0;\r\n}\r\np.pt-Normal-000011\
+        \ {\r\n    line-height: 20.4pt;\r\n    margin-bottom: 7.5pt;\r\n    text-align:\
+        \ right;\r\n    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n  \
+        \  margin-top: 0;\r\n    margin-left: 0;\r\n    margin-right: 0;\r\n}\r\n\
+        p.pt-RCWSLText {\r\n    line-height: 20.4pt;\r\n    text-align: justify;\r\
+        \n    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n    margin-top:\
+        \ 0;\r\n    margin-left: 0;\r\n    margin-right: 0;\r\n    margin-bottom:\
+        \ .001pt;\r\n}\r\nspan.pt-DefaultParagraphFont-000012 {\r\n    font-family:\
+        \ 'Courier New';\r\n    font-size: 12pt;\r\n    letter-spacing: 0;\r\n   \
+        \ font-style: normal;\r\n    font-weight: normal;\r\n    margin: 0;\r\n  \
+        \  padding: 0;\r\n}\r\nspan.pt-DefaultParagraphFont-000013 {\r\n    font-family:\
+        \ 'Courier New';\r\n    font-size: 12pt;\r\n    letter-spacing: 0;\r\n   \
+        \ font-style: normal;\r\n    font-weight: normal;\r\n    text-decoration:\
+        \ line-through;\r\n    margin: 0;\r\n    padding: 0;\r\n}\r\nspan.pt-DefaultParagraphFont-000014\
+        \ {\r\n    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n    letter-spacing:\
+        \ 0;\r\n    text-decoration: underline;\r\n    font-style: normal;\r\n   \
+        \ font-weight: normal;\r\n    margin: 0;\r\n    padding: 0;\r\n}\r\np.pt-Effect\
+        \ {\r\n    margin-left: 0.40in;\r\n    text-indent: -1.10in;\r\n    text-align:\
+        \ left;\r\n    background: #FFFFFF;\r\n    font-family: 'Courier New';\r\n\
+        \    font-size: 12pt;\r\n    line-height: 108%;\r\n    margin-top: 0;\r\n\
+        \    margin-right: 0;\r\n    margin-bottom: .001pt;\r\n}\r\nspan.pt-000015\
+        \ {\r\n    font-size: 12pt;\r\n    letter-spacing: 0;\r\n    font-style: normal;\r\
+        \n    font-weight: normal;\r\n    margin: 0;\r\n    padding: 0;\r\n}\r\ntd.pt-000016\
+        \ {\r\n    vertical-align: top;\r\n    width: 27pt;\r\n    border-top: none;\r\
+        \n    border-right: none;\r\n    padding-right: 5.4pt;\r\n    border-bottom:\
+        \ none;\r\n    border-left: none;\r\n    padding-left: 5.4pt;\r\n    background:\
+        \ #FFFFFF;\r\n    padding-top: 0;\r\n    padding-bottom: 0;\r\n}\r\np.pt-Effect-000017\
+        \ {\r\n    margin-left: 0;\r\n    text-indent: 0.00in;\r\n    text-align:\
+        \ left;\r\n    background: white;\r\n    font-family: 'Courier New';\r\n \
+        \   font-size: 12pt;\r\n    line-height: 108%;\r\n    margin-top: 0;\r\n \
+        \   margin-right: 0;\r\n    margin-bottom: .001pt;\r\n}\r\ntd.pt-000018 {\r\
+        \n    vertical-align: top;\r\n    width: 493.7pt;\r\n    border-top: none;\r\
+        \n    border-right: none;\r\n    padding-right: 5.4pt;\r\n    border-bottom:\
+        \ none;\r\n    border-left: none;\r\n    padding-left: 5.4pt;\r\n    background:\
+        \ #FFFFFF;\r\n    padding-top: 0;\r\n    padding-bottom: 0;\r\n}\r\np.pt-BillEnd\
+        \ {\r\n    line-height: 20.4pt;\r\n    margin-left: 0;\r\n    text-align:\
+        \ center;\r\n    background: #FFFFFF;\r\n    font-family: 'Courier New';\r\
+        \n    font-size: 12pt;\r\n    margin-top: 0;\r\n    margin-right: 0;\r\n \
+        \   margin-bottom: .001pt;\r\n}\r\np.pt-RCWSLText-000019 {\r\n    line-height:\
+        \ 0.7pt;\r\n    margin-left: 0;\r\n    text-align: justify;\r\n    background:\
+        \ #FFFFFF;\r\n    font-family: 'Courier New';\r\n    font-size: 12pt;\r\n\
+        \    margin-top: 0;\r\n    margin-right: 0;\r\n    margin-bottom: .001pt;\r\
+        \n}\r\nbody { margin: 1cm auto; max-width: 20cm; padding: 0; }</style></head><body><div><p\
+        \ dir=\"ltr\" class=\"pt-AmendDocName\"><span class=\"pt-DefaultParagraphFont\"\
+        >2389-S2 AMH BERG WICM 946</span></p><p dir=\"ltr\" class=\"pt-OfferedBy\"\
+        ><span class=\"pt-DefaultParagraphFont-000000\"><span class=\"pt-000001\"\
+        >&#x00a0;</span></span><span class=\"pt-DefaultParagraphFont-000000\"><span\
+        \ class=\"pt-000002\">&#x00a0;</span></span></p><p dir=\"ltr\" class=\"pt-Normal\"\
+        ><span class=\"pt-DefaultParagraphFont-000003\">2SHB 2389</span><span xml:space=\"\
+        preserve\" class=\"pt-DefaultParagraphFont-000004\"> - H AMD TO H AMD (H-3544.5/26)</span><span\
+        \ xml:space=\"preserve\" class=\"pt-DefaultParagraphFont-000005\"> 1939</span></p><div\
+        \ align=\"left\"><table dir=\"ltr\" class=\"pt-000006\"><tr class=\"pt-000007\"\
+        ><td class=\"pt-000008\"><p dir=\"ltr\" class=\"pt-Normal-000009\"><span class=\"\
+        pt-DefaultParagraphFont-000010\">By Representative Bergquist</span></p></td></tr></table></div><p\
+        \ dir=\"ltr\" class=\"pt-Normal-000011\"><span class=\"pt-DefaultParagraphFont-000005\"\
+        >NOT CONSIDERED 03/12/2026</span></p><p dir=\"ltr\" class=\"pt-RCWSLText\"\
+        ><span class=\"pt-DefaultParagraphFont-000012\">On page 15, at the beginning\
+        \ of line 35 of the striking amendment, strike \"((</span><span class=\"pt-DefaultParagraphFont-000013\"\
+        >B+</span><span class=\"pt-DefaultParagraphFont-000012\">))\" and insert \"\
+        B+\"</span></p><p dir=\"ltr\" class=\"pt-RCWSLText\" /><p dir=\"ltr\" class=\"\
+        pt-RCWSLText\"><span class=\"pt-DefaultParagraphFont-000012\">On page 15,\
+        \ at the beginning of line 36 of the striking amendment, strike \"</span><span\
+        \ class=\"pt-DefaultParagraphFont-000014\">B</span><span xml:space=\"preserve\"\
+        \ class=\"pt-DefaultParagraphFont-000012\">\" </span></p><p dir=\"ltr\" class=\"\
+        pt-Effect\"><span xml:space=\"preserve\" class=\"pt-000015\"> </span></p><div\
+        \ align=\"left\"><table dir=\"ltr\" class=\"pt-000006\"><tr><td class=\"pt-000016\"\
+        ><p dir=\"ltr\" class=\"pt-Effect-000017\"><span xml:space=\"preserve\" class=\"\
+        pt-000015\"> </span></p></td><td class=\"pt-000018\"><p dir=\"ltr\" class=\"\
+        pt-Effect-000017\"><span class=\"pt-DefaultParagraphFont-000014\">EFFECT:</span><span\
+        \ xml:space=\"preserve\" class=\"pt-DefaultParagraphFont-000012\"> Restores\
+        \ the standard range for juveniles adjudicated of Robbery in the second degree\
+        \ to current law.</span></p></td></tr></table></div><p dir=\"ltr\" class=\"\
+        pt-BillEnd\"><span xml:space=\"preserve\" class=\"pt-000015\"> </span></p><p\
+        \ dir=\"ltr\" class=\"pt-BillEnd\"><span class=\"pt-DefaultParagraphFont\"\
+        >--- END ---</span></p><p dir=\"ltr\" class=\"pt-RCWSLText-000019\"><span\
+        \ xml:space=\"preserve\" class=\"pt-000015\"> </span></p></div></body></html>"
+    headers:
+      Accept-Ranges:
+      - bytes
+      Content-Type:
+      - text/html
+      Date:
+      - Fri, 18 Dec 2026 15:43:02 GMT
+      ETag:
+      - '"05bb6ddbb3dc1:0"'
+      Last-Modified:
+      - Fri, 13 Mar 2026 17:07:26 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Vary:
+      - Accept-Encoding
+      X-Powered-By:
+      - ASP.NET
+      content-length:
+      - '8250'
+    status:
+      code: 200
+      message: OK
+version: 1
