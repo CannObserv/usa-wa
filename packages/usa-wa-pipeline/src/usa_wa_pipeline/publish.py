@@ -624,6 +624,74 @@ BILL_COMPANION_FIELDS: dict[str, FieldDoc] = {
     **_LEGISLATION_PROVENANCE,
 }
 
+#: The amendments dataset (#719 D2): one row per amendment offering, keyed structurally (D1).
+AMENDMENT_FIELDS: dict[str, FieldDoc] = {
+    "biennium": FieldDoc("The biennium, YYYY-YY, of year. Each biennium is its own file."),
+    "year": FieldDoc(
+        "The GetAmendments year the row was read under: an odd year covers the biennium's "
+        "first year's sessions, an even year its second's."
+    ),
+    "name": FieldDoc(
+        "WSL's amendment document name (5195-S AMH THAR H2391.1): opaque, never parsed."
+    ),
+    "floor_number": FieldDoc("The floor amendment number; 0 where none was assigned."),
+    "ordinal": FieldDoc(
+        "1 unless rows share year, name and floor_number (a conference amendment acted on in "
+        "each chamber): then the place by floor_action_date (nulls last), then floor_action. "
+        "With year, name and floor_number, the key."
+    ),
+    "bill_id": FieldDoc("WSL's id for the version amended (SSB 5195), as the wire gives it."),
+    "bill_number": FieldDoc("The bill's number within its biennium."),
+    "bill_key": FieldDoc(
+        "The bill, through bill_versions on (biennium, bill_id); null where no version matches."
+    ),
+    "bill_version_entity_id": FieldDoc(
+        "The amended version's ULID (bill_versions.entity_id); null where no version matches."
+    ),
+    "legislative_session": FieldDoc("The session, as WSL names it (2025 Regular Session)."),
+    "amendment_type": FieldDoc("WSL's Type: Floor or Committee as audited; opaque, trimmed."),
+    "agency": FieldDoc(
+        "The chamber of the floor the amendment was offered on, House or Senate; null on a "
+        "committee amendment and on some floor rows."
+    ),
+    "chamber": FieldDoc(
+        "The amendment's chamber, House or Senate, from WSL's amendment document list; null "
+        "for a biennium whose list is not held."
+    ),
+    "sponsor_name": FieldDoc(
+        "The sponsor as WSL writes it: a member's last name (Wilson, C. for a same-chamber "
+        "namesake) or a committee's name; null where WSL names none."
+    ),
+    "sponsor_kind": FieldDoc(
+        "person or committee: the candidates the name matched among. Null where there is no "
+        "sponsor or the match was refused.",
+        enum=("person", "committee"),
+    ),
+    "sponsor_wsl_id": FieldDoc("WSL's id for the matched member or committee."),
+    "sponsor_entity_id": FieldDoc(
+        "The sponsor's ULID: a person (person_crosswalk) or a committee (org_crosswalk)."
+    ),
+    "sponsor_resolution": FieldDoc(
+        "resolved: one member of the floor's chamber, or one committee of the biennium (in the "
+        "amendment's chamber where known), answers to the name; ambiguous: several do; "
+        "unmatched: none does; none: WSL names no sponsor.",
+        enum=("resolved", "ambiguous", "unmatched", "none"),
+    ),
+    "description": FieldDoc("WSL's description (Striker), as given."),
+    "drafter": FieldDoc("The drafting code (H2391.1), as given."),
+    "floor_action": FieldDoc(
+        "The current action (ADOPTED, NOT ADOPTED, WITHDRAWN, ...): opaque, trimmed, an open "
+        "vocabulary; null where none."
+    ),
+    "floor_action_date": FieldDoc(
+        "When floor_action was taken, UTC; null where WSL gives none (its 0001-01-01)."
+    ),
+    "document_exists": FieldDoc("WSL's DocumentExists flag."),
+    "htm_url": FieldDoc("The amendment's text as HTML on lawfilesext: a citation."),
+    "pdf_url": FieldDoc("The amendment's text as PDF on lawfilesext: a citation."),
+    **_LEGISLATION_PROVENANCE,
+}
+
 #: Why the legislation datasets' first release exists.
 _LEGISLATION_NOTE = "#28: first release — WSL LegislationService, 1991-92 on, one file per biennium"
 
@@ -1735,6 +1803,21 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         fields=BILL_COMPANION_FIELDS,
         partition_by="biennium",
     ),
+    # #719 D2: WSL AmendmentService, 2003 on; floor at about 95% of the 2026-12-18 build.
+    PublishedDataset(
+        "amendments",
+        "conformed",
+        (
+            ContractRelease(
+                "1.0.0",
+                tuple(AMENDMENT_FIELDS),
+                "#719: first release — WSL AmendmentService, 2003 on, one file per biennium",
+            ),
+        ),
+        min_rows=34300,
+        fields=AMENDMENT_FIELDS,
+        partition_by="biennium",
+    ),
     # The `cutover` tier is EMPTY, and `test_the_cutover_tier_is_empty` keeps it
     # that way (#314). It carried exactly one dataset for its whole life:
     # `pm_anchors` (#354, power-map#495), the PM crosswalk seed, materialized
@@ -1974,9 +2057,18 @@ def _prior_resources(out_root: Path, prior: dict | None) -> tuple[Path | None, d
     return version_dir, {r["path"]: r for r in json.loads(package.read_text())["resources"]}
 
 
+#: How a TIMESTAMP column is written (#719): the repo's ISO 8601 UTC form, which a Frictionless
+#: ``datetime`` reads, rather than duckdb's ``2025-04-27 00:00:00``. Columns are UTC by
+#: convention. No dataset published a TIMESTAMP before #719, so no prior bytes move.
+CSV_TIMESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%S.%fZ"
+
+
 def _copy_csv(con: duckdb.DuckDBPyConnection, query: str, path: Path) -> str:
     """``COPY`` ``query`` to ``path`` in the declared dialect; the file's sha256."""
-    con.execute(f"copy ({query}) to '{path}' (header, delimiter ',')")
+    con.execute(
+        f"copy ({query}) to '{path}' "
+        f"(header, delimiter ',', timestampformat '{CSV_TIMESTAMP_FORMAT}')"
+    )
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 

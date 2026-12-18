@@ -12,6 +12,7 @@ import duckdb
 import pytest
 
 import usa_wa_pipeline
+from usa_wa_pipeline.conformed.amendments import AMENDMENTS_SCHEMA
 from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA
 from usa_wa_pipeline.conformed.entities import ORG_SCHEMA, PERSON_SCHEMA
@@ -85,6 +86,7 @@ MODEL_SCHEMAS = {
     "stg_wsl_meetings": MEETING_SCHEMA,
     "stg_wsl_sponsors": SPONSOR_SCHEMA,
     "match_roster_wsl": LINK_SCHEMA,
+    "amendments": AMENDMENTS_SCHEMA,
     "assignments": ASSIGNMENT_SCHEMA,
     "bill_actions": BILL_ACTION_SCHEMA,
     "bill_companions": BILL_COMPANION_SCHEMA,

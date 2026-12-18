@@ -385,6 +385,37 @@ def test_published_bytes_obey_the_declared_dialect(built_db, tmp_path) -> None:
         )
 
 
+def test_a_timestamp_publishes_as_iso_8601_utc(built_db, tmp_path) -> None:
+    """#719: the first published TIMESTAMP (amendments.floor_action_date). duckdb's COPY
+    default (``2025-04-27 00:00:00``) is neither the repo's ISO form nor what a Frictionless
+    ``datetime`` reads by default; the bytes carry ``YYYY-MM-DDTHH:MM:SS.ffffffZ``."""
+    con = duckdb.connect(str(built_db))
+    con.execute(
+        "create table stamped as select '01A' as entity_id, "
+        "timestamp '2025-04-27 13:05:09' as at union all select '01B', null"
+    )
+    con.close()
+    out = tmp_path / "datasets"
+    stamped = _dataset("stamped", columns=("entity_id", "at"))
+    publish(built_db, out, _manifest(tmp_path), datasets=[*DATASETS, stamped])
+
+    entry = next(
+        d
+        for d in json.loads((out / "catalog.json").read_text())["datasets"]
+        if d["name"] == "stamped"
+    )
+    version_dir = out / "stamped" / entry["latest_version"]
+    assert (version_dir / "data.csv").read_text().splitlines() == [
+        "entity_id,at",
+        "01A,2025-04-27T13:05:09.000000Z",
+        "01B,",
+    ]
+    fields = json.loads((version_dir / "datapackage.json").read_text())["resources"][0]["schema"][
+        "fields"
+    ]
+    assert fields[1] == {"name": "at", "type": "datetime"}
+
+
 # --- #385: per-dataset schema versions, gated by a contract fingerprint -------
 
 

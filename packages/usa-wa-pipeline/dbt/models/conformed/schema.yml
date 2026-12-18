@@ -261,6 +261,30 @@ models:
                 values: ["person", "committee"]
       - name: rank
         data_tests: [not_null]
+  - name: amendments
+    description: "One row per amendment offering (#719 D1/D2), keyed (year, name, floor_number, ordinal): stg_wsl_amendments ⨝ bill_versions on (biennium, bill_id) (null bill_key when none matches, counted), chamber from stg_wsl_amendment_documents (E1), and the sponsor matched by name (Q4) — a floor row's among the members of its chamber, any other's among the biennium's committees, in the document's chamber when held — then through the person or org crosswalk. A refusal publishes with sponsor_resolution ambiguous/unmatched; unmatched and a resolved sponsor with no entity warn (tests/). Published, partitioned by biennium. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+      - name: floor_number
+        data_tests: [not_null]
+      - name: ordinal
+        data_tests: [not_null]
+      - name: sponsor_kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["person", "committee"]
+      - name: sponsor_resolution
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["resolved", "ambiguous", "unmatched", "none"]
   - name: bill_actions
     description: "One row per action (#28 D1/D2), keyed (biennium, bill_id, action_date, ordinal); bill_key from the staged version, null for one staging lacks. No chamber: the wire carries none. Published, partitioned by biennium. Key in tests/."
     columns:
