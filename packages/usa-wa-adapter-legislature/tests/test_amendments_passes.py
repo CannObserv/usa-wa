@@ -64,6 +64,23 @@ async def test_a_fault_is_contained_and_counted(tmp_path) -> None:
     assert counters["amendments"] is None
 
 
+async def test_a_night_says_whether_the_biennium_s_list_was_held_before_it(tmp_path) -> None:
+    """The unpublished-biennium signature needs it: a list once landed can't be unpublished."""
+    store = RawStore(tmp_path, WSL_SOURCE_SLUG)
+    client = FakeWSL(faults={"2027-28"})
+    first = await harvest_nightly(
+        store, client, client, biennium="2027-28", today=date(2026, 12, 18)
+    )
+    assert first["documents_held"] is False
+    client.faults.clear()
+    await harvest_nightly(store, client, client, biennium="2027-28", today=date(2026, 12, 19))
+    client.faults.add("2027-28")
+    third = await harvest_nightly(
+        store, client, client, biennium="2027-28", today=date(2026, 12, 20)
+    )
+    assert third["documents_held"] is True
+
+
 async def test_an_adopted_year_is_never_asked_again(tmp_path) -> None:
     """``USA_WA_BIENNIUM`` pinned to a closed biennium: its adopted year stays closed."""
     store = RawStore(tmp_path, WSL_SOURCE_SLUG)

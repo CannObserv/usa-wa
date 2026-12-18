@@ -5,7 +5,8 @@ two things through the paced transport: ``GetAmendments`` for the harvest bienni
 year (:func:`amendment_year`; owner, 12-18: the current year only), and the biennium's amendment
 document list, whose ``Type`` is the chamber a committee amendment's wire lacks (E1). A year
 that answers 0 rows is a valid night: 2027 before its session opens. A closed resource, one an
-adoption stands for, is never asked.
+adoption stands for, is never asked. ``documents_held`` says whether the biennium's list was
+held before the night, for the job's unpublished-biennium signature.
 
 **The history** (:func:`documents_history`) is the operator's one-shot: each biennium's document
 list from :data:`DOCUMENTS_FLOOR` up to ``last`` that the store does not hold (11 calls on
@@ -92,6 +93,7 @@ async def harvest_nightly(
         "closed": 0,
         "amendments": None,
         "documents": None,
+        "documents_held": amendment_documents_resource_id(biennium) in store.latest(),
     }
     run = store.open_run()
     try:

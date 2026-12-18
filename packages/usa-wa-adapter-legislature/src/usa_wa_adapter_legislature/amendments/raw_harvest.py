@@ -15,7 +15,9 @@ the same paced transport. It refuses while the nightly runs or is about to (#649
 
 Outcome: ``degraded`` when a fetch failed or the ``AmendmentService`` /
 ``LegislativeDocumentService`` binding drifted from the vendored WSDL (#563) or the check
-crashed; ``failed`` when the history is refused; else ``ok``. A 0-row year is ``ok``.
+crashed; ``failed`` when the history is refused; else ``ok``. A 0-row year is ``ok``, and so is
+the document list's fault while its biennium is unpublished (no amendment yet, no list ever
+held): the rollover window, when WSL refuses the next biennium's list.
 """
 
 from __future__ import annotations
@@ -57,11 +59,39 @@ def _previous(biennium: str) -> str:
     return f"{start}-{(start + 1) % 100:02d}"
 
 
+def _documents_unpublished(counters: dict[str, Any]) -> bool:
+    """The night failed exactly as a biennium not yet open to ``LegislativeDocumentService``
+    makes it fail (live, 2026-12-18: ``GetAllDocumentsByClass("2027-28")`` faulted while
+    ``GetAmendments(2027)`` answered 0 rows): the list's fault is the only error, the year
+    answered with no rows, and no list for the biennium was ever held. Read from the counters,
+    never the fault's text. Once the year has an amendment or a list has landed, a fault is an
+    outage."""
+    return (
+        counters.get("errors") == 1
+        and counters.get("documents") is None
+        and counters.get("amendments") == 0
+        and counters.get("documents_held") is False
+    )
+
+
 def job_outcome(counters: dict[str, Any]) -> JobResult:
-    """``degraded`` on a lost fetch, or a drifted or unchecked binding."""
-    if counters.get("errors") or counters.get("wsdl_drift") or counters.get("wsdl_check_failed"):
-        return JobResult.degraded(counters)
-    return JobResult.ok(counters)
+    """``degraded`` on a lost fetch, or a drifted or unchecked binding.
+
+    The unpublished-biennium signature (:func:`_documents_unpublished`) is the one lost fetch
+    that is ``ok``: counted in ``documents_unpublished`` and logged at WARNING. It never
+    excuses drift."""
+    reported = dict(counters)
+    errors = counters.get("errors")
+    if _documents_unpublished(counters):
+        reported["documents_unpublished"] = counters.get("biennium")
+        logger.warning(
+            "wsl_amendments_documents_unpublished",
+            extra={"biennium": counters.get("biennium"), "issue": "#719"},
+        )
+        errors = 0
+    if errors or counters.get("wsdl_drift") or counters.get("wsdl_check_failed"):
+        return JobResult.degraded(reported)
+    return JobResult.ok(reported)
 
 
 async def _harvest_job(ctx: JobContext) -> JobResult:

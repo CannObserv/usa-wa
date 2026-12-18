@@ -7,7 +7,7 @@ the type is a property of the model rather than of whatever rows it happened
 to read.
 """
 
-from datetime import date
+from datetime import date, datetime
 
 import duckdb
 import pandas as pd
@@ -114,3 +114,18 @@ def test_integers_widen_losslessly(session) -> None:
     rows = [{"district": 10, "score": 1}, {"district": None, "score": 2}]
     relation = typed_relation(session, rows, {"district": "BIGINT", "score": "DOUBLE"})
     assert relation.fetchall() == [(10, 1.0), (None, 2.0)]
+
+
+def test_python_datetimes_narrow_from_pandas_nanoseconds_to_timestamp(session) -> None:
+    """#719: pandas holds datetimes as nanoseconds (TIMESTAMP_NS); a Python ``datetime`` has
+    at most microseconds, so the cast to TIMESTAMP changes no value."""
+    rows = [{"at": datetime(2025, 4, 27, 13, 5, 9, 683000)}, {"at": None}]
+    relation = typed_relation(session, rows, {"at": "TIMESTAMP"})
+    assert relation.types == ["TIMESTAMP"]
+    assert relation.fetchall() == [(datetime(2025, 4, 27, 13, 5, 9, 683000),), (None,)]
+
+
+def test_a_sub_microsecond_timestamp_is_never_truncated(session) -> None:
+    frame = pd.DataFrame({"at": [pd.Timestamp("2025-04-27 13:05:09.000000001"), pd.NaT]})
+    with pytest.raises(ValueError, match="at"):
+        typed_relation(session, frame, {"at": "TIMESTAMP"})

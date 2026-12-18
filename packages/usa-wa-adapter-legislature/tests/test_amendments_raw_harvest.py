@@ -26,6 +26,46 @@ def test_a_night_with_every_resource_closed_is_ok() -> None:
     assert job_outcome({"fetched": 0, "errors": 0, "closed": 2}).outcome == "ok"
 
 
+def _unpublished(**over) -> dict:
+    """The rollover night (live, 2026-12-18): ``GetAmendments(2027)`` answered 0 rows and
+    ``GetAllDocumentsByClass("2027-28")`` faulted, the biennium not yet open to it."""
+    counters = {
+        "biennium": "2027-28",
+        "fetched": 1,
+        "errors": 1,
+        "amendments": 0,
+        "documents": None,
+        "documents_held": False,
+    }
+    counters.update(over)
+    return counters
+
+
+def test_a_list_fault_before_the_biennium_has_amendments_or_a_list_is_accepted() -> None:
+    result = job_outcome(_unpublished())
+    assert result.outcome == "ok"
+    assert result.counters["documents_unpublished"] == "2027-28"
+
+
+def test_a_list_fault_is_an_outage_once_the_year_has_amendments() -> None:
+    assert job_outcome(_unpublished(amendments=3)).outcome == "degraded"
+
+
+def test_a_list_fault_is_an_outage_once_a_list_was_held() -> None:
+    assert job_outcome(_unpublished(documents_held=True)).outcome == "degraded"
+
+
+def test_a_list_fault_beside_another_error_is_an_outage() -> None:
+    assert job_outcome(_unpublished(errors=2)).outcome == "degraded"
+    assert job_outcome(_unpublished(amendments=None)).outcome == "degraded"
+
+
+def test_an_accepted_list_fault_still_degrades_on_drift() -> None:
+    assert job_outcome(_unpublished(wsdl_drift=["LegislativeDocumentService"])).outcome == (
+        "degraded"
+    )
+
+
 def _ctx(tmp_path, *, history: bool = False) -> JobContext:
     return JobContext(
         name=raw_harvest.JOB_SLUG,
