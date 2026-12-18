@@ -423,6 +423,31 @@ Measured 2026-12-17, mid-backfill (103,838 versions, 2023-24 partial): the regis
 lot in 42 s once (0.8 s a night after), the registry grows 45 M on disk and the dump 3.7 M,
 and the five datasets weigh 57 M, about 240 M once the backfill reaches 1991-92.
 
+## Conformed: amendments (#719)
+
+`conformed/amendments.py` builds `amendments` (1.0.0, one file per biennium) from
+`stg_wsl_amendments`, keyed structurally `(year, name, floor_number, ordinal)` (D1): no
+registry kind, so the registrar is untouched.
+
+- **The bill** joins `bill_versions` on `(biennium, bill_id)`: `bill_key` and
+  `bill_version_entity_id`, both null where no version matches (6 rows, `HR 4602` 2021,
+  counted `bill_unmatched`).
+- **The chamber** is `stg_wsl_amendment_documents.chamber` on `(biennium, name)` (E1); null for
+  a biennium whose list is not held.
+- **The sponsor** is matched by name, never parsed (#719 Q4). A row with `agency` set matches
+  the members of that chamber that biennium (`stg_wsl_sponsors`) on `last_name` or
+  `<last_name>, <first initial>.`, the wire's form for a same-chamber namesake; any other
+  matches the biennium's committees (`stg_wsl_committees`) on `name`, in the document's chamber
+  when known. One candidate is `resolved`, several `ambiguous`, none `unmatched`; no name is
+  `none`. The id goes through the person or org crosswalk (`entity_index`, which follows
+  merges). `amendments_sponsor_unmatched` and `amendments_sponsor_unregistered` (resolved, no
+  entity) warn; `ambiguous` is counted, not warned.
+
+Measured 2026-12-18 on the 24 adopted years and three lists (only 2025-26's in the 2003+
+range): 36,121 rows, 29,217 member and 2,218 committee sponsors resolved, 469 ambiguous (10 the
+2007-08 House `Sullivan`, 459 committees named in both chambers where no list is held), 0
+unmatched, 0 unregistered. The three models build in about 6 s; the dataset is 17 M.
+
 ## Conformed: the citations chain (#313)
 
 `models/conformed/citations.py` answers *how do we know this?* for every

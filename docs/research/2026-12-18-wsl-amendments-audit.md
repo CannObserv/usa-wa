@@ -363,5 +363,11 @@ As decided: publish 2003–2026 before 2027-01-08. A power-map notice goes for c
 - **19 requests named the project in their User-Agent** (Method). They can't be re-sent; the
   scripts now send a generic agent.
 - **The Q6 sample is six documents.** It is a size estimate, not a distribution.
+- **The next biennium's document list faults in the rollover window** (found building, live,
+  2026-12-18): `GetAllDocumentsByClass("2027-28", "Amendments")` answers `Invalid Input ... You
+  have not submitted a valid biennium`, while `GetAmendments(2027)` answers 0 rows. The nightly
+  accepts that fault only while the year has no amendment and no list was ever held, read
+  from its counters (`documents_unpublished`). When WSL opens 2027-28 to the service was not
+  measured.
 - **The probe scripts are outside git and not backed up**, as for #641. Everything they read is in
   the raw store (backed up) or committed here.

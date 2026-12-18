@@ -94,6 +94,9 @@ raw/<source-slug>/
   `…usa_wa_adapter_legislature.legislation.raw_harvest` (#28, its own stage after it: the filing
   biennium's bills, versions, status and sponsors; the closed bienniums come from the daily
   `legislation.raw_backfill` unit),
+  `…usa_wa_adapter_legislature.amendments.raw_harvest` (#719, its own stage after legislation:
+  the current year's `GetAmendments` and the filing biennium's amendment document list; the
+  closed years 2003–2026 are adopted from #641's recordings, never asked),
   `…usa_wa_adapter_pdc.raw_harvest` (winner cohorts), `…usa_wa_adapter_sos.raw_harvest`
   (legislative results; the filings source retired in #333), nightly — both also fetch the next biennium's seating election
   from the day after it is held (#135 early capture); `…usa_wa_adapter_legislature.leg_documents.raw_harvest --feed journal`
@@ -147,6 +150,8 @@ live, MODULES-LEGISLATURE.md § Vendored WSDLs):
 | `stg_wsl_bill_companions` | (biennium, bill_id, companion_biennium, companion_bill_id) | #28; the chosen version copy's `Companions` (a lone one comes as a dict). Internal |
 | `stg_wsl_bill_actions` | (biennium, bill_id, action_date, ordinal) | #28 D2; `legislation-status:*` rows. A day's rows come from the one wire authoritative for it: the newest whose window covers the day, else (WSL applies windows loosely) the newest that returned rows for it (`in_window` false). `ordinal` is the row's place among its version's rows that day, so repeats survive. The biennium is the request's. An undated row stages nothing. Internal |
 | `stg_wsl_bill_sponsors` | (biennium, bill_id, observation, sponsor_wsl_id, sponsor_type) | #28; `bill-sponsors:*` is `first_seen`, `bill-sponsors-settled:*` is `settled`, `observed_at` the wire's fetch time. Deduped on (Id, Type, Order) (an engrossed version doubles every row) and ranked by `Order`, which starts at 0 or 1 by era. Internal |
+| `stg_wsl_amendments` | (year, name, floor_number, ordinal) | #719 D1; `amendments:<year>` rows, exact duplicates collapsed (13 in the archive). `ordinal` numbers rows sharing (name, floor_number) — the 42 conference pairs — by `floor_action_date` (nulls last), then `floor_action`, then content; never wire order. Year and biennium from the resource id; `floor_action`/`amendment_type` trimmed; `0001-01-01` null. A `Type` or `FloorAction` the audit never saw warns (the vocabulary in schema.yml). Internal |
+| `stg_wsl_amendment_documents` | (biennium, name) | #719 E1; `amendment-documents:<biennium>`, `LegislativeDocumentService.GetAllDocumentsByClass(biennium, "Amendments")`. `chamber` is the document's `Type`; anything but House/Senate warns. A repeated name stages its newest modified copy, `copies` counting. Internal |
 | `stg_wsl_legislation_types` | (legislation_type) | #28; `GetLegislationTypes`, each code with its namespace; a code with none warns. Internal |
 | `stg_roster_members` | (year, chamber, district, order, name) | order is seat-lineage order (#229): a successor inherits it |
 | `stg_roster_officers` | (year, order) | #479; the same edition's *Presidents of the Senate* table, a session's successor at `order` 2 (1909, 1919). An unplaceable line fails the model. Floor: every odd year from 1889 (`stg_roster_officers_coverage_floor`). Internal: no published dataset |
