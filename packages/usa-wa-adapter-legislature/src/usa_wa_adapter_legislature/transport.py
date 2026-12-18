@@ -101,6 +101,11 @@ def _vendored_fingerprint(service: str) -> str:
     )
 
 
+#: The ``LegislativeDocumentService`` class that lists amendment documents (#719 Q7), as
+#: ``GetDocumentClasses`` names it from 1991-92 on.
+AMENDMENT_DOCUMENT_CLASS = "Amendments"
+
+
 #: Courtesy floor between **any two** WSL SOAP operation calls, across all `WSLClient`
 #: instances/services (WSL is a single upstream host). A global min-interval gate so no
 #: caller — the nightly raw harvest's fan-out, the write-free probes — can burst
@@ -913,3 +918,52 @@ class WSLClient:
     async def parse_bill_sponsors(self, wire: bytes) -> list[dict[str, Any]]:
         """Re-deserialize an archived ``LegislationService.GetSponsors`` envelope offline."""
         return await self._parse_legislation_wire("parse_bill_sponsors", "GetSponsors", wire)
+
+    # --- AmendmentService and LegislativeDocumentService (#719) ----------------------------
+    #
+    # ``GetAmendments(year)`` is the amendment lifecycle, one row per floor offering; the
+    # ``Amendments`` class of ``GetAllDocumentsByClass(biennium, documentClass)`` is one row per
+    # amendment document, whose ``Type`` is the chamber a committee amendment's wire lacks. The
+    # class name is an argument WSL defines, sent as listed by ``GetDocumentClasses``.
+
+    def _require_service(self, service: str, method: str) -> None:
+        if self.service != service:
+            raise ValueError(f"{method} requires service={service!r}, got {self.service!r}")
+
+    def _fetch_amendments_sync(self, year: int) -> WireFetch:
+        return self._archived(self._ensure_client().service.GetAmendments(year=year))
+
+    def _fetch_amendment_documents_sync(self, biennium: str) -> WireFetch:
+        return self._archived(
+            self._ensure_client().service.GetAllDocumentsByClass(
+                biennium=biennium, documentClass=AMENDMENT_DOCUMENT_CLASS
+            )
+        )
+
+    def _get_document_classes_sync(self, biennium: str) -> list[str]:
+        result = self._ensure_client().service.GetDocumentClasses(biennium=biennium)
+        serialized = serialize_object(result, dict)
+        return [str(value) for value in serialized or []]
+
+    async def fetch_amendments(self, year: int) -> WireFetch:
+        """``AmendmentService.GetAmendments(year)``: every amendment row of ``year``'s sessions,
+        regular and special (#719 Q1: from 2003; 2001–2002 answer empty, no fault)."""
+        self._require_service("AmendmentService", "fetch_amendments")
+        return await asyncio.to_thread(self._fetch_amendments_sync, year)
+
+    async def fetch_amendment_documents(self, biennium: str) -> WireFetch:
+        """``GetAllDocumentsByClass(biennium, "Amendments")``: one ``LegislativeDocument`` per
+        amendment of ``biennium`` (#719 Q7: from 1991-92), with its chamber and dates."""
+        self._require_service("LegislativeDocumentService", "fetch_amendment_documents")
+        return await asyncio.to_thread(self._fetch_amendment_documents_sync, biennium)
+
+    async def get_document_classes(self, biennium: str) -> list[str]:
+        """``GetDocumentClasses(biennium)``: the document class names WSL lists. Not archived:
+        a probe's read, never a harvest's."""
+        self._require_service("LegislativeDocumentService", "get_document_classes")
+        return await asyncio.to_thread(self._get_document_classes_sync, biennium)
+
+    async def parse_amendments(self, wire: bytes) -> list[dict[str, Any]]:
+        """Re-deserialize an archived ``GetAmendments`` envelope offline."""
+        self._require_service("AmendmentService", "parse_amendments")
+        return await asyncio.to_thread(self._replay, "GetAmendments", wire)

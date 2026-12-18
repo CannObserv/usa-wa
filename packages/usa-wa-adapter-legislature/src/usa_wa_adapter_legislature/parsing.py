@@ -134,3 +134,26 @@ def parse_legislative_status_changes(wire: bytes) -> list[dict[str, Any]]:
 def parse_bill_sponsors(wire: bytes) -> list[dict[str, Any]]:
     """Archived ``LegislationService.GetSponsors`` envelope → one version's ``Sponsor`` dicts."""
     return _legislation("GetSponsors", wire)
+
+
+# --- AmendmentService and LegislativeDocumentService (#719) --------------------------------
+
+_amendment_client = WSLClient.offline("AmendmentService")
+_document_client = WSLClient.offline("LegislativeDocumentService")
+
+
+def parse_amendments(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetAmendments`` envelope → ``Amendment`` dicts, in wire order, repeats
+    included (#719 Q2: 13 exact repeats in 2003–2026; staging collapses them)."""
+    if not wire:
+        return []
+    with _parse_lock:
+        return _amendment_client._replay("GetAmendments", wire)
+
+
+def parse_amendment_documents(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetAllDocumentsByClass`` envelope → ``LegislativeDocument`` dicts."""
+    if not wire:
+        return []
+    with _parse_lock:
+        return _document_client._replay("GetAllDocumentsByClass", wire)
