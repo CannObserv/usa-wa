@@ -1,0 +1,8 @@
+name	service	op	args	status	bytes	elapsed_s	fetched_utc	mode
+ldoc_classes_2025-26	LegislativeDocumentService	GetDocumentClasses	"{""biennium"": ""2025-26""}"	200	812	0.147	2026-12-18T17:16:13.860455Z	live
+ldoc_all_2025-26_amendments	LegislativeDocumentService	GetAllDocumentsByClass	"{""biennium"": ""2025-26"", ""documentClass"": ""Amendments""}"	200	3713048	9.165	2026-12-18T17:16:28.628617Z	live
+ldoc_classes_2001-02	LegislativeDocumentService	GetDocumentClasses	"{""biennium"": ""2001-02""}"	200	696	0.181	2026-12-18T17:16:28.881430Z	live
+ldoc_classes_1991-92	LegislativeDocumentService	GetDocumentClasses	"{""biennium"": ""1991-92""}"	200	648	0.127	2026-12-18T17:16:29.327574Z	live
+ldoc_all_2001-02_amendments	LegislativeDocumentService	GetAllDocumentsByClass	"{""biennium"": ""2001-02"", ""documentClass"": ""Amendments""}"	200	2148321	1.196	2026-12-18T17:16:39.833096Z	live
+ldoc_all_1991-92_amendments	LegislativeDocumentService	GetAllDocumentsByClass	"{""biennium"": ""1991-92"", ""documentClass"": ""Amendments""}"	200	2074315	1.026	2026-12-18T17:16:40.902673Z	live
+ldoc_all_2025-26_bills	LegislativeDocumentService	GetAllDocumentsByClass	"{""biennium"": ""2025-26"", ""documentClass"": ""Bills""}"	200	4805348	1.031	2026-12-18T17:16:41.976355Z	live

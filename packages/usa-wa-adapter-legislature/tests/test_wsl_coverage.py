@@ -5,7 +5,10 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from clearinghouse_core.source_coverage import CoverageStatus, SourceCoverage, claim_for
+from usa_wa_adapter_legislature.amendments.passes import AMENDMENTS_FLOOR, DOCUMENTS_FLOOR
 from usa_wa_adapter_legislature.coverage import (
+    AMENDMENT_DOCUMENTS,
+    AMENDMENTS,
     BILL_COMMITTEE_SPONSORS,
     BILL_SPONSORS,
     COMMITTEE_MEMBERSHIP,
@@ -40,6 +43,8 @@ def test_one_wsl_source_publishes_two_dimensions_with_different_floors():
         LEGISLATION_STATUS_HISTORY,
         BILL_SPONSORS,
         BILL_COMMITTEE_SPONSORS,
+        AMENDMENTS,
+        AMENDMENT_DOCUMENTS,
     }
 
 
@@ -59,6 +64,27 @@ def test_the_backfill_s_floors_are_the_claims():
     """The floors the passes ask from are derived, never declared twice (#180)."""
     assert LEGISLATION_FLOOR == claim_for(WSL_COVERAGE, LEGISLATION_RECORD).range_start
     assert STATUS_FLOOR == claim_for(WSL_COVERAGE, LEGISLATION_STATUS_HISTORY).range_start
+
+
+def test_the_amendment_claims_are_the_719_audit_s():
+    """#719's CoverageClaim table, audited 2026-12-18."""
+    served = claim_for(WSL_COVERAGE, AMENDMENTS)
+    assert (served.range_start, served.range_end, served.status) == (
+        "2003",
+        None,
+        CoverageStatus.verified,
+    )
+    empty = claim_for(WSL_COVERAGE, AMENDMENTS, status=CoverageStatus.absent)
+    assert (empty.range_start, empty.range_end) == ("2001", "2002")
+    documents = claim_for(WSL_COVERAGE, AMENDMENT_DOCUMENTS)
+    assert (documents.range_start, documents.status) == ("1991-92", CoverageStatus.verified)
+
+
+def test_the_amendment_floors_are_the_claims():
+    """The amendments start in 2003, so the document history the harvest asks for starts with
+    2003's biennium, though the documents themselves go back to 1991-92."""
+    assert AMENDMENTS_FLOOR == claim_for(WSL_COVERAGE, AMENDMENTS).floor_year == 2003
+    assert DOCUMENTS_FLOOR == "2003-04"
 
 
 def test_committee_officers_are_titled_from_2003_04():

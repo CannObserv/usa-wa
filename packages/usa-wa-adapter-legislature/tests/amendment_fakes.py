@@ -1,0 +1,47 @@
+"""Shared fakes for the amendment harvest tests (#719): ``AmendmentService`` and
+``LegislativeDocumentService`` clients whose wires are JSON of their rows."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from typing import Any
+
+
+@dataclass(frozen=True)
+class Fetched:
+    """A fetch's payload, shaped as ``transport.WireFetch``."""
+
+    records: list[dict[str, Any]]
+    wire: bytes
+    content_type: str = "text/xml"
+
+
+@dataclass
+class FakeWSL:
+    """One fake client for both services: ``years`` and ``documents`` answer by argument; an
+    argument in ``faults`` raises. ``calls`` records every request in order."""
+
+    years: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
+    documents: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    faults: set[Any] = field(default_factory=set)
+    calls: list[tuple[str, Any]] = field(default_factory=list)
+
+    def _answer(self, op: str, arg: Any, rows: list[dict[str, Any]]) -> Fetched:
+        self.calls.append((op, arg))
+        if arg in self.faults:
+            raise RuntimeError(f"{op}({arg}) faulted")
+        return Fetched(rows, json.dumps(rows).encode())
+
+    async def fetch_amendments(self, year: int) -> Fetched:
+        return self._answer("GetAmendments", year, self.years.get(year, []))
+
+    async def fetch_amendment_documents(self, biennium: str) -> Fetched:
+        return self._answer("GetAllDocumentsByClass", biennium, self.documents.get(biennium, []))
+
+
+def amendment(name: str = "1000 AMH SMIT H1.1", **over: Any) -> dict[str, Any]:
+    """An ``Amendment`` row as JSON."""
+    row = {"Name": name, "BillId": "HB 1000", "FloorNumber": 1, "Agency": "House"}
+    row.update(over)
+    return row
