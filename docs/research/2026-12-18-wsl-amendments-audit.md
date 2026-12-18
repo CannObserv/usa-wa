@@ -4,7 +4,9 @@ This is a read-only audit of the Washington State Legislature's `AmendmentServic
 anything is built on it
 ([ARCHITECTURE.md § Audit before you build](../ARCHITECTURE.md#audit-before-you-build)).
 It is step 1 of #719, session-mode domain 5 of epic #642. It answers the six questions in
-[#719](https://github.com/CannObserv/usa-wa/issues/719), read with the
+[#719](https://github.com/CannObserv/usa-wa/issues/719), and a seventh the owner added at the
+[checkpoint](https://github.com/CannObserv/usa-wa/issues/719#issuecomment-7845489938) (Q7:
+is `LegislativeDocumentService` a second path?), read with the
 [pre-flight](https://github.com/CannObserv/usa-wa/issues/719#issuecomment-7818619369) and the
 [corrections](https://github.com/CannObserv/usa-wa/issues/719#issuecomment-7845387080) posted
 before the build. #641 already measured Q1 and Q5
@@ -15,9 +17,15 @@ re-measured.
 recordings that #728 imported into the raw store (2003 → 2026, 36,134 rows). That took 0 WSL
 calls. The joins read the prod `data/pipeline.duckdb` of the 12-18 nightly, read-only.
 Q6 made **12 requests to `lawfilesext.leg.wa.gov`**, 15:42–15:43Z: six GETs, 3 s apart, each
-answered by a redirect from `http://` to `https://`. Each was recorded with vcrpy
-([`cassettes/719/LEDGER.tsv`](cassettes/719/LEDGER.tsv)). There were no raw-store or database
-writes.
+answered by a redirect from `http://` to `https://`
+([`cassettes/719/LEDGER.tsv`](cassettes/719/LEDGER.tsv)). Q7 made **7 WSL calls**, 17:16Z,
+through the production limiter under #641's guards. Every request was recorded with vcrpy.
+The only raw-store write is the #728 import of Q7's four oversize bodies
+(`research:719:<name>`, [`cassettes/719/OVERSIZE.tsv`](cassettes/719/OVERSIZE.tsv)). There were
+no database writes. **All 19 requests sent `usa-wa-research/1.0 (+…/issues/719)` as their
+User-Agent**, #641's harness value, against
+[COMMANDS.md § VCR cassettes](../COMMANDS.md)' generic-agent rule. The scripts now send a
+generic one.
 
 ## Verdict
 
@@ -35,15 +43,23 @@ writes.
     refusals are 2007–08 House "Sullivan": two Sullivans sat in the House then, and the wire
     uses the bare name for one of them.
   - **Committees:** 2,152 of 2,677 resolve by `(biennium, name)`. 525 are ambiguous, because
-    both chambers have a `Transportation` committee. The row's chamber is null for those.
+    both chambers have a `Transportation` committee. The wire's chamber is null on those rows,
+    but the document list's `Type` gives it (Q7): in 2025-26 it decides all 366
+    committee-sponsored rows, the 66 ambiguous ones included.
 - **The bill join is complete**, given #28's backfill: 36,128 of 36,134 rows join
   `bill_versions` on `(biennium, BillId)`. The 6 misses are 2021's `HR 4602`, a resolution.
-- **The nightly reads the current biennium's years up to today, not only the current year.**
-  An odd year's rows go on changing in the even year (2017: 216 rows, 2023: 260). An even year's
-  rows never change after their year ends.
-- **Text: citations only.** One amendment's text is 8–22 KB as HTM and 5–30 KB as PDF. All
-  36,119 documents together would be about 0.5–0.7 GB per format, and fetching them would mean
-  36,119 more requests to a host we don't pace yet.
+- **The nightly reads the current year only** (owner, 12-18, D3). An odd year's rows do change
+  in the even year, but almost all of it is January housekeeping: 467 of 492 such rows become
+  `NOT CONSIDERED`, in volume only in 2017-18 and 2023-24. The published odd year keeps the
+  action it had on 12-31 (see [Known limits](#known-limits)).
+- **Text: the URLs are citations, and the text is preserved too** (owner, 12-18). One
+  amendment's text is 8–22 KB as HTM and 5–30 KB as PDF. Bill text joins it. Moving the bytes
+  to GCS and referencing them is a plan of its own (Q6, Q7), outside this build.
+- **`LegislativeDocumentService` is a second path, but to the documents, not the lifecycle**
+  (Q7). Its `Amendments` class answers from **1991-92**, 12 years below `GetAmendments`, and in
+  2025-26 it names exactly the same 4,051 documents. Its action and sponsor are free text only.
+  Its structured `Type` gives each amendment's chamber, and its create and modify dates are what
+  a text archive needs.
 
 ## Method
 
@@ -63,9 +79,12 @@ writes.
   `HOUSE`/`SENATE` words in a conference row's `FloorAction` are counted here, to describe the
   data. No proposed rule reads them.
 - **The scripts** are outside git, at `/home/exedev/usa-wa-research/719/scripts/`. They replay
-  from the raw store and the cassettes. Q6's 12 requests are committed under [`cassettes/719/`](cassettes/719/), one cassette
-  each, under 50 K: `<year>_<format>_redirect.yaml` holds the 301 and `<year>_<format>.yaml` the
-  document. The full two-request cassettes the script replays are kept beside it.
+  from the raw store and the cassettes.
+- **The recordings** are under [`cassettes/719/`](cassettes/719/), one request each:
+  - Q6's 12. `<year>_<format>_redirect.yaml` holds the 301, and `<year>_<format>.yaml` the
+    document. The two-request cassettes the script replays are kept beside the scripts.
+  - Q7's three class lists. Its four document lists are over the 256 K ceiling: they are in
+    `OVERSIZE.tsv` and imported into the raw store.
 
 ## Q1: coverage floor (from #641)
 
@@ -194,8 +213,8 @@ file two `Name`s under one `FloorNumber`: in 2009, `1244-S.E AMS BENT JONE 026` 
 
 - **One year-call:** 2026's was 1,290,736 bytes in 4.95 s. Across the 24 years the median was
   6.4 s and the maximum 13.4 s, inside the 30 s read bound (#669).
-- **The nightly reads the current biennium's years up to today** (Q3). That is one call in an odd
-  year and two in an even year: about 5–27 s of wire, plus the limiter's 0.5 s pace.
+- **The nightly reads the current year only** (owner, D3): one call a night, about 5–14 s of
+  wire plus the limiter's 0.5 s pace.
 - **A night that answers 0 rows is a valid answer.** 2027 probably answers empty until the session
   opens on 01-11 [unverified]. 2001–2002 already answer empty with no fault.
 
@@ -214,9 +233,52 @@ Six documents (an HTM and a PDF in each of 2005, 2015 and 2026), one `Floor` ame
   (2006 `1458-S3 AMS SHED S5751.1`) has an `HtmUrl` but no `PdfUrl`.
 - **At 15–20 KB a document, an archive is about 0.5–0.7 GB per format.** Building it is 36,119
   more requests, and 1,800–2,300 a year after that.
-- **Recommend citations only:** publish `htm_url` and `pdf_url` as the wire gives them. A sample
-  of six is a size estimate, not a distribution. Measure the distribution first if an archive is
-  ever proposed.
+- **Owner, 12-18:** `htm_url` and `pdf_url` are published as citations to the source documents.
+  The text is also preserved, as bill text will be. That's a sizeable amount, so moving the bytes
+  to GCS and referencing them there needs its own plan. A sample of six is a size estimate, not a
+  distribution: the plan measures the distribution.
+
+## Q7: `LegislativeDocumentService`, a second path
+
+#719 listed it as "possibly a second path" [unverified]. Its WSDL (recorded by #643) has four
+operations: `GetDocumentClasses(biennium)`, `GetDocuments(biennium, namedLike)`,
+`GetDocumentsByClass(biennium, documentClass, namedLike)` and
+`GetAllDocumentsByClass(biennium, documentClass)`. A `LegislativeDocument` carries `Name`,
+`ShortFriendlyName`, `LongFriendlyName`, `Biennium`, `Description`, `Type`, `Class`, `BillId`,
+`HtmUrl`, `HtmCreateDate`, `HtmLastModifiedDate`, `PdfUrl`, `PdfCreateDate` and
+`PdfLastModifiedDate`.
+
+| Call | Bytes | Time | Result |
+|---|---|---|---|
+| `GetDocumentClasses(2025-26)` | 812 | 0.15 s | `Amendments`, `Bill Reports`, `Bills`, `Conference Reports`, `Digests`, `Initiatives`, `Reports`, `Workroom Reports` |
+| `GetDocumentClasses(2001-02)` | 696 | 0.18 s | `Amendments`, `Bill Reports`, `Bills`, `Digests`, `Initiatives`, `Reports` |
+| `GetDocumentClasses(1991-92)` | 648 | 0.13 s | `Amendments`, `Bill Reports`, `Bills`, `Digests`, `Initiatives` |
+| `GetAllDocumentsByClass(2025-26, Amendments)` | 3,713,048 | 9.17 s | 4,051 documents (House 2,874, Senate 1,177) |
+| `GetAllDocumentsByClass(2001-02, Amendments)` | 2,148,321 | 1.20 s | 2,459 documents; 17 without a `BillId` |
+| `GetAllDocumentsByClass(1991-92, Amendments)` | 2,074,315 | 1.03 s | 2,432 documents; 91 without a `BillId` |
+| `GetAllDocumentsByClass(2025-26, Bills)` | 4,805,348 | 1.03 s | 6,405 documents in 13 `Type`s (bills, session laws, passed-legislature, resolutions, memorials) |
+
+- **Against `GetAmendments`, 2025-26:** the 4,051 document names are exactly the 4,051 distinct
+  `Name`s of the 4,058 rows, with none on only one side. `BillId` and `HtmUrl` agree on every
+  row. It is one document per `Name`, so a re-offered or conference-pair amendment is one
+  document.
+- **The lifecycle is free text.** `Description` reads `AMD 2615 ADOPTED 03/09/2026` or
+  `CMT AMD NOT CONSIDERED 04/27/2025` in 2025-26, `0017 WITHDRAWN 3/12/01` in 2001-02, and
+  `WITHDRAWN 3-20-91  145` in 1991-92. The sponsor appears only inside `ShortFriendlyName`
+  (`House amd to orig by Rep. Schmidt (MCCB 034)`). Reading either would key a parse on upstream
+  strings. So the documents are no substitute for `GetAmendments`, and before 2003 they give
+  identity, bill, chamber and text, but no action or sponsor.
+- **`Type` is the chamber** (`House`/`Senate`) on every amendment, committee and conference rows
+  included. `Agency` is null on those. In 2025-26, `Type` agrees with every non-null `Agency`
+  (2,648 House, 959 Senate). It also decides the committee sponsor: all 366 committee-sponsored
+  rows resolve to one committee by `(biennium, chamber, name)`, against 300 by `(biennium, name)`
+  alone. The 459 refusals in 2005-06 → 2023-24 were not re-measured; that needs one call per
+  biennium.
+- **For a text archive**, the lists are the index. They cover one call per class per biennium,
+  every URL, and the create and modify dates of both formats, which is change detection without
+  re-fetching a body. Every 1991-92 and 2001-02 document has a 2006-07 modify date (a bulk
+  conversion), but its create date is the authoring date. Bill text's volume (6,405 documents in 2025-26,
+  each likely far larger than an amendment) is the plan's to measure.
 
 ## `CoverageClaim`-ready statements
 
@@ -226,8 +288,21 @@ Six documents (an HTM and a PDF in each of 2005, 2015 and 2026), one `Floor` ame
 |---|---|---|---|---|
 | `amendments` | `2003` | open | verified | `GetAmendments(year)`: every year 2003 → 2026 answered (36,134 rows). One odd-year call covers the regular and special sessions. |
 | `amendments` | `2001` | `2002` | absent | Empty, not a fault (#641). Earlier years were not asked. |
+| `amendment_documents` | `1991-92` | open | verified | `LegislativeDocumentService.GetAllDocumentsByClass(biennium, "Amendments")`: 1991-92, 2001-02 and 2025-26 answered; one document per amendment `Name`, with chamber, `BillId`, URLs and dates; action and sponsor are free text. The bienniums between were not asked. |
+| `bill_documents` | `2025-26` | open | verified | The same operation's `Bills` class: 6,405 documents in 2025-26. Other bienniums were not asked (`GetDocumentClasses` lists `Bills` for 1991-92 and 2001-02). |
 
 ## Recommendation for the build (owner checkpoint)
+
+**Owner, 2026-12-18:**
+
+| Decision | Outcome |
+|---|---|
+| D1 | agreed |
+| D2 | agreed |
+| D3 | **current year only**: no 2028 read in 2027, and no 2027 read in 2028 |
+| D4 | **before 01-08** |
+| Q6 | URLs as citations; the text is preserved too, in GCS, under its own plan with bill text |
+| Q7 | asked: answered above |
 
 ### D1. Identity
 
@@ -264,24 +339,29 @@ offering rather than per document.
 
 ### D3. The nightly stage
 
-The stage reads `amendments:<year>` for each year of the current biennium up to today, through the
-paced transport, and records 0 rows as a valid answer. The 24 closed years are adopted from the
+As decided: the stage reads `amendments:<current year>` through the paced transport, and records
+0 rows as a valid answer. The 24 closed years are adopted from the
 research recordings and are never asked for again.
 
 ### D4. Publication
 
-Publish 2003–2026 before 2027-01-08, or after 01-14 (the freeze). A power-map notice goes for
-consent first.
+As decided: publish 2003–2026 before 2027-01-08. A power-map notice goes for consent first.
 
 ## Known limits
 
 - **Not measured offline:** whether a row changes in place (snapshot or history), and whether a
   `FloorNumber` or `Name` changes between reads. Both wait for two 2027 in-session reads, taken
   from the raw store.
-- **`LegislativeDocumentService` as a second path** (#719's "possibly") was not probed. It stays
-  unverified.
-- **The 525 ambiguous committee sponsors** stay refused. Resolving them needs a chamber the wire
-  gives only in strings we don't parse.
+- **The odd year's January housekeeping is not published** (D3). In 2017-18 and 2023-24, 202
+  and 260 of an odd year's rows took a January `NOT CONSIDERED` in the even year, and a
+  current-year nightly never sees it. The published 2027 rows keep their 12-31 action. 2025's
+  rows are final, because they were recorded on 2026-12-13.
+- **The 525 ambiguous committee sponsors** stay refused unless the document list's `Type` is
+  joined (Q7). That costs one call per biennium.
+- **Q7 asked three bienniums of 18.** The `Amendments` class between them, and the `Bills` class
+  outside 2025-26, are inferred from `GetDocumentClasses`, not fetched.
+- **19 requests named the project in their User-Agent** (Method). They can't be re-sent; the
+  scripts now send a generic agent.
 - **The Q6 sample is six documents.** It is a size estimate, not a distribution.
 - **The probe scripts are outside git and not backed up**, as for #641. Everything they read is in
   the raw store (backed up) or committed here.
