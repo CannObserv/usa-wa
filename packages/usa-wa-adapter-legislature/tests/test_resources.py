@@ -12,6 +12,8 @@ import pytest
 from clearinghouse_core.rawstore import RESEARCH_RESOURCE_PREFIX
 from usa_wa_adapter_legislature.meetings.windows import COMMITTEE_MEETINGS_RESOURCE_PREFIX
 from usa_wa_adapter_legislature.resources import (
+    AMENDMENT_DOCUMENTS_RESOURCE_PREFIX,
+    AMENDMENTS_RESOURCE_PREFIX,
     BILL_SPONSORS_RESOURCE_PREFIX,
     BILL_SPONSORS_SETTLED_RESOURCE_PREFIX,
     COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX,
@@ -26,6 +28,8 @@ from usa_wa_adapter_legislature.resources import (
     LEGISLATION_STATUS_RESOURCE_PREFIX,
     LEGISLATION_TYPES_RESOURCE_PREFIX,
     SPONSORS_RESOURCE_PREFIX,
+    amendment_documents_resource_id,
+    amendments_resource_id,
     bill_sponsors_resource_id,
     bill_sponsors_settled_resource_id,
     committee_exec_actions_resource_id,
@@ -36,6 +40,8 @@ from usa_wa_adapter_legislature.resources import (
     legislation_since_resource_id,
     legislation_status_resource_id,
     legislation_types_resource_id,
+    parse_amendment_documents_resource_id,
+    parse_amendments_resource_id,
     parse_bill_sponsors_resource_id,
     parse_committee_exec_actions_resource_id,
     parse_committee_reported_resource_id,
@@ -104,6 +110,9 @@ def test_no_prefix_is_a_prefix_of_another() -> None:
         LEGISLATION_STATUS_RESOURCE_PREFIX,
         BILL_SPONSORS_RESOURCE_PREFIX,
         BILL_SPONSORS_SETTLED_RESOURCE_PREFIX,
+        # #719: amendments, and the amendment document list.
+        AMENDMENTS_RESOURCE_PREFIX,
+        AMENDMENT_DOCUMENTS_RESOURCE_PREFIX,
     ]
     for a in prefixes:
         for b in prefixes:
@@ -153,3 +162,21 @@ def test_a_versions_two_sponsor_asks_are_two_ids() -> None:
 def test_a_foreign_legislation_id_is_refused(parse) -> None:
     with pytest.raises(ValueError):
         parse("sponsors:2025-26")
+
+
+def test_an_amendment_year_round_trips() -> None:
+    assert amendments_resource_id(2027) == "amendments:2027"
+    assert parse_amendments_resource_id("amendments:2027") == 2027
+
+
+def test_an_amendment_document_list_round_trips() -> None:
+    assert amendment_documents_resource_id("2025-26") == "amendment-documents:2025-26"
+    assert parse_amendment_documents_resource_id("amendment-documents:2025-26") == "2025-26"
+
+
+@pytest.mark.parametrize(
+    "parse", [parse_amendments_resource_id, parse_amendment_documents_resource_id]
+)
+def test_an_amendment_parse_refuses_a_foreign_id(parse) -> None:
+    with pytest.raises(ValueError):
+        parse("legislation-list:2025")
