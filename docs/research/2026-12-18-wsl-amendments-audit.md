@@ -48,6 +48,18 @@ generic one.
     committee-sponsored rows, the 66 ambiguous ones included.
 - **The bill join is complete**, given #28's backfill: 36,128 of 36,134 rows join
   `bill_versions` on `(biennium, BillId)`. The 6 misses are 2021's `HR 4602`, a resolution.
+  It is never introduced:
+  - WSL's `ByYear` lists skip the number, and no other wire names it.
+  - Its 6 floor amendments target pages 15–26 and none has a floor action.
+  - The House ran on temporary rules that winter (`HR 4600`, `4605`, `4608`) and adopted
+    permanent rules as `HR 4610` on 02-25, so a rules draft is plausible but unconfirmed.
+
+  Unlisted numbers are a WSL trait, and the pipeline loses none of them: the `ByYear` lists
+  skip 32 House resolution numbers in 1993–2026, and `bill_versions` has the same 32 gaps.
+  An engrossed resolution (`EHR`) is not a gap. 2025-26's document list holds an
+  original-bill text for 5 such numbers, all resolutions: `HCR 4408`, `HR 4606`, `SR 8612`,
+  `SR 8647` and `SR 8671`. A text or amendment can therefore name a number with no version
+  (for #748).
 - **The nightly reads the current year only** (owner, 12-18, D3). An odd year's rows do change
   in the even year, but almost all of it is January housekeeping: 467 of 492 such rows become
   `NOT CONSIDERED`, in volume only in 2017-18 and 2023-24. The published odd year keeps the
