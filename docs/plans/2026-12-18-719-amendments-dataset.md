@@ -70,6 +70,34 @@ One PR, by layer, each red first.
 10. **Publish.** `amendments` 1.0.0, conformed, `partition_by="biennium"`, with a `FieldDoc` per
     column. The floor is about 95% of the first build.
 
+## As built (2026-12-18)
+
+Three decisions the build made that the steps above don't show:
+
+- **The unpublished biennium's list fault is accepted** (step 5). Live, in the rollover window,
+  `GetAllDocumentsByClass("2027-28")` faults (`not a valid biennium`) while `GetAmendments(2027)`
+  answers 0 rows. The job is `ok` (`documents_unpublished`) only when the list's fault is the
+  night's one error, the year has no amendment, and no list for the biennium was ever held.
+  This is read from the counters, never from the fault text. Otherwise a fault degrades the job.
+- **Times are Pacific, published as UTC** (steps 6 and 10, CR 1). WSL serves no offset, and its
+  times of day peak at the Pacific floor's hours. Staging converts them, and a date-only value
+  is midnight Pacific.
+- **Timestamps are written as ISO 8601** (step 10). The publisher writes a `TIMESTAMP` as
+  `YYYY-MM-DDTHH:MM:SS.ffffffZ`, not duckdb's `COPY` default. `typed_relation` narrows pandas'
+  `TIMESTAMP_NS` to `TIMESTAMP` when no value has sub-microsecond digits. The empty hermetic
+  build hid both.
+
+Measured on a scratch copy of the raw store:
+
+| Stage | Added time |
+|---|---|
+| Harvest | 2.4 s |
+| The three models | about 6 s |
+| Publish | about 1 s |
+| Registrar | 0 |
+
+The nightly's budget is 1,800 s.
+
 ## Tradeoffs
 
 - **The nightly reads the current year only (D3).** An odd year's January `NOT CONSIDERED` in
