@@ -119,7 +119,7 @@ def test_a_wire_row_stages_with_its_year_and_biennium_from_the_resource_id(tmp_p
         "description": "Striker",
         "drafter": "H2391.1",
         "floor_action": "ADOPTED",
-        "floor_action_date": datetime(2025, 4, 27),
+        "floor_action_date": datetime(2025, 4, 27, 7),  # midnight PDT
         "document_exists": True,
         "htm_url": _amendment()["HtmUrl"],
         "pdf_url": _amendment()["PdfUrl"],
@@ -201,6 +201,22 @@ def test_the_sentinel_date_is_null_and_padded_codes_are_trimmed(tmp_path) -> Non
     assert staged["amendment_type"] == "Floor"
 
 
+def test_a_wsl_time_is_pacific_wall_clock_staged_as_utc(tmp_path) -> None:
+    """WSL serves no offset; its times of day peak 10:00-21:00, the Pacific floor's hours
+    (#719 CR 1). PST is UTC-8, PDT UTC-7; a date-only row is midnight Pacific."""
+    rows = (
+        _amendment("PST", FloorActionDate="2011-01-14T13:05:09"),
+        _amendment("PDT", FloorActionDate="2011-04-14T13:05:09"),
+        _amendment("DATE", FloorActionDate="2025-02-03T00:00:00"),
+    )
+    store = _store(tmp_path, {"amendments:2011": _wire(*rows)})
+    assert {r["name"]: r["floor_action_date"] for r in _amendments(store)} == {
+        "DATE": datetime(2025, 2, 3, 8),
+        "PDT": datetime(2011, 4, 14, 20, 5, 9),
+        "PST": datetime(2011, 1, 14, 21, 5, 9),
+    }
+
+
 def test_a_blank_action_is_null(tmp_path) -> None:
     store = _store(tmp_path, {"amendments:2025": _wire(_amendment(FloorAction="   "))})
     assert [r["floor_action"] for r in _amendments(store)] == [None]
@@ -252,11 +268,11 @@ def test_a_document_stages_with_its_chamber_and_the_request_s_biennium(tmp_path)
         "long_friendly_name": "House Amendment (H2391.1) to Substitute Senate Bill 5195",
         "description": "AMD 1457 ADOPTED 04/27/2025",
         "htm_url": "http://lawfilesext.leg.wa.gov/x.htm",
-        "htm_create_date": datetime(2025, 4, 26, 10),
-        "htm_last_modified_date": datetime(2025, 4, 27, 10),
+        "htm_create_date": datetime(2025, 4, 26, 17),
+        "htm_last_modified_date": datetime(2025, 4, 27, 17),
         "pdf_url": "http://lawfilesext.leg.wa.gov/x.pdf",
-        "pdf_create_date": datetime(2025, 4, 26, 10, 0, 1),
-        "pdf_last_modified_date": datetime(2025, 4, 27, 10, 0, 1),
+        "pdf_create_date": datetime(2025, 4, 26, 17, 0, 1),
+        "pdf_last_modified_date": datetime(2025, 4, 27, 17, 0, 1),
         "copies": 1,
         "source": "usa_wa_legislature",
         "resource_id": "amendment-documents:2025-26",

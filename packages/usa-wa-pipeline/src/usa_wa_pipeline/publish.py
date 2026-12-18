@@ -684,7 +684,9 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
         "vocabulary; null where none."
     ),
     "floor_action_date": FieldDoc(
-        "When floor_action was taken, UTC; null where WSL gives none (its 0001-01-01)."
+        "When floor_action was taken, UTC: WSL's Pacific wall-clock, converted. A time of day "
+        "is given 2007-2015; otherwise only the day, published as midnight Pacific (07:00Z or "
+        "08:00Z). Null where WSL gives none (its 0001-01-01)."
     ),
     "document_exists": FieldDoc("WSL's DocumentExists flag."),
     "htm_url": FieldDoc("The amendment's text as HTML on lawfilesext: a citation."),

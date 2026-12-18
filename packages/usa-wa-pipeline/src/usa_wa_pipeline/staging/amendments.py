@@ -12,7 +12,7 @@ parsed: ``Name``, ``FloorAction`` and the document ``Description`` are carried a
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 from clearinghouse_core.rawstore import RawStore
@@ -24,6 +24,7 @@ from usa_wa_adapter_legislature.resources import (
     parse_amendment_documents_resource_id,
     parse_amendments_resource_id,
 )
+from usa_wa_common.legislative_calendar import SITE_TZ
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA, latest_wires, provenance
 
 Parser = Callable[[bytes], list[dict[str, Any]]]
@@ -75,10 +76,17 @@ def _trim(value: Any) -> str | None:
 
 
 def _moment(value: datetime | date | None) -> datetime | None:
-    """A wire timestamp, or ``None`` for WSL's ``0001-01-01`` null."""
+    """A wire timestamp as a naive UTC instant, or ``None`` for WSL's ``0001-01-01`` null.
+
+    WSL serves no offset, and its clock is the Legislature's: the times of day it carries
+    (2007-2015) peak at 10:00-21:00, the Pacific floor's hours (#719 CR 1). So the value is
+    read as Pacific wall-clock and converted, DST included; a date-only value is midnight
+    Pacific. Naive, as every staged TIMESTAMP is UTC by convention."""
     if value is None or value.year == 1:
         return None
-    return value if isinstance(value, datetime) else datetime(value.year, value.month, value.day)
+    if not isinstance(value, datetime):
+        value = datetime(value.year, value.month, value.day)
+    return value.replace(tzinfo=SITE_TZ).astimezone(UTC).replace(tzinfo=None)
 
 
 def _content(row: dict[str, Any]) -> tuple[str, ...]:
@@ -123,7 +131,8 @@ def amendment_rows(
 
     ``ordinal`` numbers the rows sharing ``(name, floor_number)`` (the 42 conference pairs) by
     :func:`_order`, never by wire order (the wire sorts by ``FloorNumber`` and the pairs tie
-    at 0). ``floor_action`` and ``amendment_type`` are trimmed; WSL's ``0001-01-01`` is null.
+    at 0). ``floor_action`` and ``amendment_type`` are trimmed; WSL's ``0001-01-01`` is null;
+    a time is WSL's Pacific wall-clock, staged as UTC (:func:`_moment`).
     An empty year stages nothing."""
     rows = []
     for resource_id, body in latest_wires(store, AMENDMENTS_RESOURCE_PREFIX):

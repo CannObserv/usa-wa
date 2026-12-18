@@ -286,7 +286,7 @@ models:
       - name: companion_bill_id
         data_tests: [not_null]
   - name: stg_wsl_amendments
-    description: "One row per GetAmendments(year) row (#719), exact duplicates collapsed, keyed (year, name, floor_number, ordinal) (D1). ordinal numbers the rows sharing (name, floor_number) — the 42 conference pairs — by floor_action_date (nulls last), then floor_action, then content; never by wire order. year and biennium come from the resource id. floor_action and amendment_type are trimmed; WSL's 0001-01-01 is null. Key in tests/."
+    description: "One row per GetAmendments(year) row (#719), exact duplicates collapsed, keyed (year, name, floor_number, ordinal) (D1). ordinal numbers the rows sharing (name, floor_number) — the 42 conference pairs — by floor_action_date (nulls last), then floor_action, then content; never by wire order. year and biennium come from the resource id. floor_action and amendment_type are trimmed; WSL's 0001-01-01 is null; floor_action_date is WSL's Pacific wall-clock converted to UTC (#719 CR 1). Key in tests/."
     columns:
       - name: year
         data_tests: [not_null]
