@@ -285,6 +285,82 @@ models:
         data_tests: [not_null]
       - name: companion_bill_id
         data_tests: [not_null]
+  - name: stg_wsl_amendments
+    description: "One row per GetAmendments(year) row (#719), exact duplicates collapsed, keyed (year, name, floor_number, ordinal) (D1). ordinal numbers the rows sharing (name, floor_number) — the 42 conference pairs — by floor_action_date (nulls last), then floor_action, then content; never by wire order. year and biennium come from the resource id. floor_action and amendment_type are trimmed; WSL's 0001-01-01 is null. Key in tests/."
+    columns:
+      - name: year
+        data_tests: [not_null]
+      - name: biennium
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+      - name: floor_number
+        data_tests: [not_null]
+      - name: ordinal
+        data_tests: [not_null]
+      - name: amendment_type
+        description: "Floor or Committee as audited (#719 Q3); a new value warns, which is news."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Floor", "Committee"]
+              config:
+                severity: warn
+      - name: floor_action
+        description: "Opaque and open (#719 Q3): the 29 trimmed values the audit saw. A new one warns until it joins this list — news, never a defect."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "ADOPTED"
+                  - "ADOPTED AND AMENDED"
+                  - "ADOPTED AND ENGROSSED"
+                  - "ADOPTED AND ENGROSSED IN PART WITH AMD #312 & #349"
+                  - "ADOPTED AS AMENDED"
+                  - "ADOPTED WITH AMENDMENTS"
+                  - "Adopted"
+                  - "BEYOND SCOPE"
+                  - "ENGROSSED AMD"
+                  - "FAILED"
+                  - "HOUSE ADOPTED"
+                  - "HOUSE ADOPTED AS AMENDED"
+                  - "HOUSE NOT CONSIDERED"
+                  - "LAID ON TABLE"
+                  - "NOT ADOPTED"
+                  - "NOT ADOPTED AS AMENDED"
+                  - "NOT ADOPTED UPON RECONSIDERATION"
+                  - "NOT CONSIDERED"
+                  - "OUT OF ORDER"
+                  - "PULLED"
+                  - "RULED BEYOND SCOPE"
+                  - "SCOPE AND OBJECT"
+                  - "SCOPED"
+                  - "SENATE ADOPTED"
+                  - "SENATE ADOPTED AS AMENDED"
+                  - "SENATE NOT ADOPTED"
+                  - "SENATE NOT CONSIDERED"
+                  - "SENATE OUT OF ORDER"
+                  - "WITHDRAWN"
+              config:
+                severity: warn
+  - name: stg_wsl_amendment_documents
+    description: "One row per LegislativeDocumentService GetAllDocumentsByClass(biennium, 'Amendments') document (#719 Q7, E1), keyed (biennium, name); the biennium is the request's. chamber is the document's Type, the chamber a committee amendment's wire lacks. Should a name repeat, the newest modified copy stages and copies counts them. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+      - name: chamber
+        description: "House or Senate on every audited document; anything else warns."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              arguments:
+                values: ["House", "Senate"]
+              config:
+                severity: warn
   - name: stg_wsl_bill_actions
     description: "One row per action (#28 D2), keyed (biennium, bill_id, action_date, ordinal). ordinal is the row's 1-based place among its version's rows that day, in the one status wire authoritative for the day: the newest whose window covers it, else (WSL applies windows loosely, #641 Q5) the newest that returned rows for it, so in_window false. The biennium is the request's. No chamber: the wire carries none. Key in tests/."
     columns:

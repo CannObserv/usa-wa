@@ -34,6 +34,7 @@ from usa_wa_pipeline.conformed.spans import ASSIGNMENT_SCHEMA
 from usa_wa_pipeline.conformed.winners import SEAT_WINNER_SCHEMA
 from usa_wa_pipeline.matching.roster_wsl import LINK_SCHEMA
 from usa_wa_pipeline.registry_read import CROSSWALK_SCHEMA
+from usa_wa_pipeline.staging.amendments import AMENDMENT_DOCUMENT_SCHEMA, AMENDMENT_SCHEMA
 from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.fetches import FETCH_SCHEMA
@@ -70,6 +71,8 @@ MODEL_SCHEMAS = {
     "stg_sos_archive_house": ARCHIVE_HOUSE_SCHEMA,
     "stg_sos_election": ELECTION_SCHEMA,
     "stg_sos_results": RESULT_SCHEMA,
+    "stg_wsl_amendment_documents": AMENDMENT_DOCUMENT_SCHEMA,
+    "stg_wsl_amendments": AMENDMENT_SCHEMA,
     "stg_wsl_bill_actions": ACTION_SCHEMA,
     "stg_wsl_bill_companions": COMPANION_SCHEMA,
     "stg_wsl_bill_sponsors": BILL_SPONSOR_SCHEMA,
