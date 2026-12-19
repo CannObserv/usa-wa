@@ -31,6 +31,7 @@ from usa_wa_adapter_legislature.committee_actions.officers import (
 from usa_wa_adapter_legislature.meetings.windows import (
     COMMITTEE_MEETINGS_RESOURCE_PREFIX,
 )
+from usa_wa_adapter_legislature.member_rows import is_person
 from usa_wa_adapter_legislature.resources import (
     COMMITTEE_EXEC_ACTIONS_RESOURCE_PREFIX,
     COMMITTEE_MEMBERS_HIST_RESOURCE_PREFIX,
@@ -70,6 +71,10 @@ SPONSOR_SCHEMA = {
     "last_name": "VARCHAR",
     "party": "VARCHAR",
     "district": "VARCHAR",
+    #: #755: a name-blanked stub (not ``is_person``), the wire's row for a superseded or
+    #: departed (member, chamber) tenure. Kept as evidence (#364), flagged so no reader has to
+    #: infer it from blank names.
+    "stub": "BOOLEAN",
     **PROVENANCE_SCHEMA,
 }
 SPONSOR_COLUMNS = list(SPONSOR_SCHEMA)
@@ -110,6 +115,9 @@ FIRST_SEEN_SCHEMA = {
     "member_id": "VARCHAR",
     "first_seen_at": "VARCHAR",
     "first_sha256": "VARCHAR",
+    #: #755: no archived wire names the member that biennium, in either chamber: every
+    #: sighting is a stub. A named sighting, when there is one, dates the row.
+    "stub": "BOOLEAN",
     **PROVENANCE_SCHEMA,
 }
 FIRST_SEEN_COLUMNS = list(FIRST_SEEN_SCHEMA)
@@ -189,6 +197,7 @@ def sponsor_rows(
                     "last_name": record.get("LastName"),
                     "party": record.get("Party"),
                     "district": _text(record.get("District")),
+                    "stub": not is_person(record),
                     **_provenance(store, resource_id),
                 }
             )
@@ -270,9 +279,14 @@ def first_seen_rows(
     Staging reads only the newest wire per resource; a member-elect's start is evidenced
     by the earliest, so this walks every run manifest. The nightly refetches an unchanged
     wire and records it again, so each distinct digest is parsed once, at its earliest
-    fetch."""
+    fetch.
+
+    A name-blanked stub is no listing (#755): the first NAMED sighting dates the row, and a
+    member no wire names that biennium keeps their first stub sighting, flagged ``stub``."""
     earliest = first_fetches(store, SPONSORS_RESOURCE_PREFIX)
-    first: dict[tuple[str, str], tuple[str, str]] = {}  # (resource, member) → (at, sha)
+    # (resource, member) → (at, sha), for any sighting and for named ones
+    first: dict[tuple[str, str], tuple[str, str]] = {}
+    named: dict[tuple[str, str], tuple[str, str]] = {}
     for (resource_id, sha), fetched_at in sorted(earliest.items()):
         wire = store.object_path(sha).read_bytes()
         for record in parse(wire):
@@ -280,18 +294,23 @@ def first_seen_rows(
             if member is None:
                 continue
             key = (resource_id, member)
-            if key not in first or fetched_at < first[key][0]:
-                first[key] = (fetched_at, sha)
-    return [
-        {
-            "biennium": resource_id.removeprefix(SPONSORS_RESOURCE_PREFIX),
-            "member_id": member,
-            "first_seen_at": fetched_at,
-            "first_sha256": sha,
-            **_provenance(store, resource_id),
-        }
-        for (resource_id, member), (fetched_at, sha) in sorted(first.items())
-    ]
+            for seen in (first, named) if is_person(record) else (first,):
+                if key not in seen or fetched_at < seen[key][0]:
+                    seen[key] = (fetched_at, sha)
+    rows = []
+    for (resource_id, member), sighting in sorted(first.items()):
+        fetched_at, sha = named.get((resource_id, member), sighting)
+        rows.append(
+            {
+                "biennium": resource_id.removeprefix(SPONSORS_RESOURCE_PREFIX),
+                "member_id": member,
+                "first_seen_at": fetched_at,
+                "first_sha256": sha,
+                "stub": (resource_id, member) not in named,
+                **_provenance(store, resource_id),
+            }
+        )
+    return rows
 
 
 @dataclass

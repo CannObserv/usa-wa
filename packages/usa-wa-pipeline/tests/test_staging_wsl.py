@@ -90,6 +90,57 @@ def test_sponsor_rows(tmp_path) -> None:
     assert row["party"] == "D"
     assert row["district"] == "14"
     assert row["long_name"] == "Dana Whitfield"
+    assert row["stub"] is False
+
+
+#: ``GetSponsors``' name-blanked stub for a superseded or departed (member, chamber) tenure:
+#: a real ``Id``, ``Name`` one space, ``LongName`` the bare title, the rest empty (#364, #755).
+def _stub(member_id: int, agency: str = "Senate") -> dict:
+    title = "Senator " if agency == "Senate" else "Representative "
+    return {
+        "Id": member_id,
+        "Name": " ",
+        "LongName": title,
+        "Agency": agency,
+        "Party": None,
+        "District": None,
+        "FirstName": None,
+        "LastName": None,
+    }
+
+
+def _named(member_id: int, first: str, last: str, agency: str = "Senate") -> dict:
+    return {
+        "Id": member_id,
+        "Name": f"{first} {last}",
+        "LongName": f"Senator {last}",
+        "Agency": agency,
+        "Party": "D",
+        "District": "42",
+        "FirstName": first,
+        "LastName": last,
+    }
+
+
+def test_a_name_blanked_listing_stages_flagged_a_stub(tmp_path) -> None:
+    """#755: the stub stays (#364: staging keeps the wire's evidence) and says what it is. A
+    chamber mover has two rows that biennium: the stub in the old chamber, named in the new."""
+    store = _store_with(tmp_path, {"sponsors:2023-24": b"wire"})
+    wire = [_stub(394), _stub(29108, "House"), _named(29108, "Sharon", "Shewmake")]
+    rows = wsl.sponsor_rows(store, parse=lambda _: wire)
+    assert [(r["member_id"], r["agency"], r["stub"]) for r in rows] == [
+        ("394", "Senate", True),
+        ("29108", "House", True),
+        ("29108", "Senate", False),
+    ]
+
+
+def test_a_blank_first_or_last_name_alone_is_a_stub(tmp_path) -> None:
+    """The adapter's ``is_person`` rule: a named legislator has both names, trimmed."""
+    store = _store_with(tmp_path, {"sponsors:2023-24": b"wire"})
+    wire = [_named(1, "Ann", "  "), _named(2, " ", "Lee"), _named(3, "Ann", "Lee")]
+    rows = wsl.sponsor_rows(store, parse=lambda _: wire)
+    assert [r["stub"] for r in rows] == [True, True, False]
 
 
 def test_committee_member_rows_key_from_resource_id(tmp_path) -> None:
@@ -176,6 +227,28 @@ def test_first_seen_keeps_each_members_earliest_listing_across_runs(tmp_path) ->
     assert by_member["35476"]["resource_id"] == "sponsors:2027-28"
     assert by_member["35476"]["source"] == "usa_wa_legislature"
     assert set(rows[0]) == set(wsl.FIRST_SEEN_SCHEMA)
+
+
+def test_first_seen_flags_a_member_the_biennium_never_names(tmp_path) -> None:
+    """#755: first_seen has no chamber, so a mover's House stub and Senate listing are one
+    row, named; a departed member's stub is the only sighting, and a stub."""
+    store = RawStore(tmp_path, "usa_wa_legislature")
+    _run(store, "2026-07-16T15:30:00+00:00", {"sponsors:2023-24": b"one"})
+    wire = [_stub(394), _stub(29108, "House"), _named(29108, "Sharon", "Shewmake")]
+    rows = wsl.first_seen_rows(store, parse=lambda _: wire)
+    assert [(r["member_id"], r["stub"]) for r in rows] == [("29108", False), ("394", True)]
+
+
+def test_a_stub_sighting_never_dates_a_named_listing(tmp_path) -> None:
+    """A member-elect's first evidence is their first NAMED listing: a stub seen earlier is
+    no listing (#755). None in the archive today; every mixed case is one wire."""
+    store = RawStore(tmp_path, "usa_wa_legislature")
+    _run(store, "2026-11-25T08:04:00+00:00", {"sponsors:2027-28": b"one"})
+    _run(store, "2026-11-27T08:04:00+00:00", {"sponsors:2027-28": b"two"})
+    wires = {b"one": [_stub(35476, "House")], b"two": [_named(35476, "Hillary", "Pham", "House")]}
+    [row] = wsl.first_seen_rows(store, parse=wires.__getitem__)
+    assert (row["first_seen_at"], row["stub"]) == ("2026-11-27T08:04:00.000000Z", False)
+    assert row["first_sha256"] == store.put_object(b"two")[0]
 
 
 # ---- committee officers (#650) --------------------------------------------------------

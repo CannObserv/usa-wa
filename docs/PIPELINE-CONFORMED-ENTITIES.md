@@ -64,6 +64,14 @@ this tier, not in staging: staging re-parses the archive and holds no policy,
 and nulling the stub there would erase the evidence that the wire answered with
 one.
 
+**Since #755 staging says so itself.** `stg_wsl_sponsors.stub` (1.5.0) flags each such row with
+`not is_person`, so a reader no longer infers it from blank names. That is 22 rows in
+2019-20 → 2025-26: 6 chamber movers' old-chamber rows and 16 departures. A reader keyed on
+`(biennium, member_id)` alone used to count them. `stg_wsl_first_seen.stub` (1.1.0) is true
+where no archived wire names the member that biennium, in either chamber; that is the 16
+departures. There, a named sighting dates the row, so a stub is never a member-elect's first
+evidence. No archived date moved.
+
 **And an annotation is not a name either** (#378). The roster's name column
 prints two unrelated things in parentheses: name content — marital forms
 (`Agnes (Mrs. Thomas E.) Kehoe`) and legal-name glosses (`Jack (John T.)
