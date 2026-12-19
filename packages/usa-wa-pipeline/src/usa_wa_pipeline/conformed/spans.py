@@ -124,6 +124,7 @@ from usa_wa_pipeline.conformed.roles import role_for_span
 from usa_wa_pipeline.conformed.span_key import span_key
 from usa_wa_pipeline.conformed.windows import apply_windows, edge_windows
 from usa_wa_pipeline.conformed.wire import committee_rosters, sponsor_wire_rows
+from usa_wa_pipeline.stubs import named
 
 logger = get_logger(__name__)
 
@@ -871,7 +872,13 @@ def build_families(
     ``as_of`` (:func:`as_of_date`, usa-wa#617) reaches both families, each of which drops
     the events not yet due on it; those are logged here, once. The member-elects read every
     event, and a ``never_seated`` is never deferred.
+
+    WSL's name-blanked stubs (#755) are screened first, from the sponsor listing and the
+    first-seen sightings alike (:func:`usa_wa_pipeline.stubs.named`): a stub is no listing,
+    so it seats no one, makes no one a legislator for #469's test and evidences no
+    member-elect. Staging keeps the wire as it is.
     """
+    inputs = replace(inputs, sponsors=named(inputs.sponsors), first_seen=named(inputs.first_seen))
     pending = [e for e in from_rows(inputs.events) if not is_due(e, as_of)]
     if pending:
         logger.info(

@@ -1187,6 +1187,46 @@ def test_a_committee_row_for_a_non_legislator_builds_no_span(caplog) -> None:
     assert record.rows == 2
 
 
+def _wsl_stub(member_id: str, biennium: str) -> dict:
+    """WSL's name-blanked stub (#755) as staging flags it: a real id, nothing else."""
+    return _sponsor(
+        member_id,
+        biennium,
+        name=" ",
+        long_name="Senator ",
+        first_name=None,
+        last_name=None,
+        party=None,
+        district=None,
+        stub=True,
+    )
+
+
+def test_a_stub_does_not_make_its_member_a_legislator_that_biennium() -> None:
+    """#755: #469's test is a ``(biennium, member_id)`` pair in the sponsor corpus, and a stub
+    carries the pair. WSL rolling the departed member 1 into later listings as a stub must
+    not keep the Rules rows #469 drops: the build is the one without the stubs."""
+    inputs = _ex_officio_inputs()
+    stubbed = replace(
+        inputs, sponsors=inputs.sponsors + [_wsl_stub("1", b) for b in (BIENNIUM, CURRENT)]
+    )
+    families = build_families(stubbed, current_biennium=CURRENT, as_of=ALL_DUE)
+    assert families == build_families(inputs, current_biennium=CURRENT, as_of=ALL_DUE)
+
+
+def test_a_listing_flagged_stub_builds_no_span() -> None:
+    """The flag is the rule (#755), never the blank district that happens to keep a stub off
+    a seat: a flagged row with a whole listing's fields still builds nothing."""
+    inputs = _ex_officio_inputs(rules_in=())
+    flagged = _sponsor("9", BIENNIUM, district="20", stub=True)
+    families = build_families(
+        replace(inputs, sponsors=inputs.sponsors + [flagged]),
+        current_biennium=CURRENT,
+        as_of=ALL_DUE,
+    )
+    assert families == build_families(inputs, current_biennium=CURRENT, as_of=ALL_DUE)
+
+
 def test_a_departure_after_leaving_the_legislature_logs_already_closed(monkeypatch, caplog) -> None:
     """#469's symptom: 321 departed 1997-01-15, a term end, and the ex-officio rows gave
     him a committee span from 1999 — AFTER the event, so the family logged

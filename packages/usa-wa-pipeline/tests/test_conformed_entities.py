@@ -191,6 +191,16 @@ def test_a_name_blanked_wsl_stub_never_wins_the_name() -> None:
     assert by_id["01A"]["name_source"] == "wsl"
 
 
+def test_a_row_flagged_stub_never_wins_the_name() -> None:
+    """#755: the flag is the rule, not the blank. A flagged row is no attestation even with a
+    name in it, so the newest NAMED listing still names the person."""
+    crosswalk = [c for c in CROSSWALK if c["key_namespace"] != "usa_wa_legislature_roster"]
+    flagged = {**STUB, "name": "Not A Name", "stub": True}
+    rows = person_rows(crosswalk, sponsors=[*SPONSORS, flagged], roster=[], pdc=PDC)
+    by_id = {r["entity_id"]: r for r in rows}
+    assert by_id["01A"]["name_full"] == "Dana Whitfield"
+
+
 def test_a_blank_is_absent_not_a_name() -> None:
     """With nothing but stubs, the person has NO name — null, never `' '`.
 

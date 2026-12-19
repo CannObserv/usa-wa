@@ -168,6 +168,25 @@ def test_sponsor_rows_are_evidence_for_a_wsl_member():
     assert "sponsors senate 2019-20" in hits[0].evidence
 
 
+def test_a_movers_stub_is_evidence_of_the_chamber_it_left():
+    """#755's one reader that keeps a stub, on purpose. WSL blanks a mid-biennium mover's old
+    chamber row (Drew MacEwen, House → Senate in 2023-24), so the stub is the only evidence
+    of the chamber left: screened, a ``departed`` dated at the move would pass unseen."""
+    stub = {
+        **_sponsor("17221", "2023-24", "House"),
+        "name": " ",
+        "long_name": "Representative ",
+        "first_name": None,
+        "last_name": None,
+        "party": None,
+        "district": None,
+        "stub": True,
+    }
+    sponsors = [stub, _sponsor("17221", "2023-24", "Senate", district="35")]
+    hits, _ = _hits(sponsors=sponsors, events=[_departed("17221", date(2023, 9, 1))])
+    assert [h.chambers for h in hits] == [("house", "senate")]
+
+
 def test_a_move_at_a_term_boundary_is_a_hit():
     """The legislature is sworn in mid-January, so the outgoing term's window runs
     through January 31: a House member moving to the Senate at the boundary, with

@@ -636,3 +636,19 @@ def test_each_projection_s_wires_are_every_revision_that_printed_it():
             ("usa_wa_caucus_hdc", rows[1]["resource_id"]),
         }
     }
+
+
+def test_a_stub_lists_no_projected_officer():
+    """#755: a slate's name joins only a named listing; a member WSL lists as a stub that
+    biennium is not listed, whatever fields the row carries."""
+    stubbed = [{**s, "stub": s["member_id"] == "26168"} for s in SPONSORS]
+    report = ProjectedReport()
+    spans = build_projected_spans(
+        [row("Finance", "Shelley Kloba")],
+        sponsors=stubbed,
+        committees=COMMITTEES,
+        report=report,
+        decisions={},
+    )
+    assert spans == []
+    assert refusals(report) == [("Shelley Kloba", projected.REFUSAL_MEMBER_NOT_LISTED)]

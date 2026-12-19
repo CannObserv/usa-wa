@@ -85,6 +85,7 @@ from usa_wa_common.names import fold_token, surname_parts
 from usa_wa_pipeline.conformed import printed_names
 from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
+from usa_wa_pipeline.stubs import named
 
 logger = get_logger(__name__)
 
@@ -513,8 +514,8 @@ def _built(
     decisions: Decisions,
 ) -> list[tuple[TenureSpan, _Stretch, CaucusDecision | None]]:
     """Every projection the rows evidence, each with the stretch of rows it was built from
-    and the curated decision that dates it, if one does."""
-    sponsors = list(sponsors)
+    and the curated decision that dates it, if one does. A stub lists no one (#755)."""
+    sponsors = named(sponsors)
     members, table = _members(sponsors), printed_names.member_index(sponsors)
     committee_index = printed_names.committee_index(committees)
     built: list[tuple[TenureSpan, _Stretch, CaucusDecision | None]] = []

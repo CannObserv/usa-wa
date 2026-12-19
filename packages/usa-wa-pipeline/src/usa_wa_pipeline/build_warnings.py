@@ -198,14 +198,17 @@ def summarize(
 
 
 def staged_sponsors(db_path: Path, biennium: str) -> int | None:
-    """How many ``stg_wsl_sponsors`` rows the built duckdb holds for ``biennium``;
-    ``None`` when there is no database or no staging table — unknown, never zero."""
+    """How many named ``stg_wsl_sponsors`` rows the built duckdb holds for ``biennium``;
+    ``None`` when there is no database or no staging table — unknown, never zero. A
+    name-blanked stub (#755) is no sign the listing has landed, so it is not counted."""
     if not db_path.is_file():
         return None
     con = duckdb.connect(str(db_path), read_only=True)
     try:
         [count] = con.execute(
-            "select count(*) from stg_wsl_sponsors where biennium = ?", [biennium]
+            "select count(*) from stg_wsl_sponsors where biennium = ? "
+            "and not coalesce(stub, false)",
+            [biennium],
         ).fetchone()
     except duckdb.CatalogException:
         return None

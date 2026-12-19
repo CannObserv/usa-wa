@@ -265,9 +265,9 @@ class TestAcceptedWarnings:
 def _db_with_sponsors(tmp_path, bienniums: list[str]):
     path = tmp_path / "pipeline.duckdb"
     con = duckdb.connect(str(path))
-    con.execute("create table stg_wsl_sponsors (biennium varchar, member_id varchar)")
+    con.execute("create table stg_wsl_sponsors (biennium varchar, member_id varchar, stub boolean)")
     for i, biennium in enumerate(bienniums):
-        con.execute("insert into stg_wsl_sponsors values (?, ?)", [biennium, str(i)])
+        con.execute("insert into stg_wsl_sponsors values (?, ?, false)", [biennium, str(i)])
     con.close()
     return path
 
@@ -278,6 +278,16 @@ class TestStagedSponsors:
         assert staged_sponsors(db, "2025-26") == 2
         assert staged_sponsors(db, "2027-28") == 1
         assert staged_sponsors(db, "2029-30") == 0
+
+    def test_a_stub_is_no_staged_sponsor(self, tmp_path) -> None:
+        """#755: a departure WSL rolls into the next listing as a stub is no sign the
+        listing has landed, so it never lifts the rollover's acceptance."""
+        db = _db_with_sponsors(tmp_path, ["2025-26"])
+        con = duckdb.connect(str(db))
+        con.execute("insert into stg_wsl_sponsors values ('2027-28', '2006', true)")
+        con.close()
+        assert staged_sponsors(db, "2027-28") == 0
+        assert staged_sponsors(db, "2025-26") == 1
 
     def test_a_missing_database_is_unknown(self, tmp_path) -> None:
         assert staged_sponsors(tmp_path / "absent.duckdb", "2027-28") is None

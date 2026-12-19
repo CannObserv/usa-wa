@@ -185,12 +185,18 @@ def load_sponsor_keys(db_path: str) -> list[str]:
     which its ``not_null`` test passes — so a malformed id is skipped here, and
     :func:`malformed_sponsor_ids` names it rather than publish a
     ``usa_wa_legislature:`` person.
+
+    Named listings only (#755): an id only a name-blanked stub carries is no listing, and
+    a person minted from it could never be deleted. :func:`malformed_sponsor_ids` still
+    reads every row, a stub's included — it is a check on the wire's ids, not a listing.
     """
     con = duckdb.connect(db_path, read_only=True)
     try:
         rows = con.execute(
             "select distinct cast(member_id as varchar) from stg_wsl_sponsors "
-            "where regexp_full_match(cast(member_id as varchar), ?)",
+            "where regexp_full_match(cast(member_id as varchar), ?) "
+            # #755: a stub is no listing; a null flag (which not_null refuses) reads as named
+            "and not coalesce(stub, false)",
             [_MEMBER_ID_PATTERN],
         ).fetchall()
     finally:

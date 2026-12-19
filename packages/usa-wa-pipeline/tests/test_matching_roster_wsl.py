@@ -98,3 +98,11 @@ def test_null_named_roster_row_is_dropped_not_crashed() -> None:
     nameless = {"name": None, "year": 2025, "chamber": "House", "district": "13"}
     out = roster_wsl_links(_roster([SMITH_ROSTER, nameless]), _sponsors([SMITH_SPONSOR]))
     assert len(out) == 1
+
+
+def test_a_stub_links_no_one() -> None:
+    """#755: the flag is the rule, not the blank name a WSL stub happens to carry."""
+    stubs = pd.DataFrame([{**SMITH_SPONSOR, "stub": True}])
+    assert roster_wsl_links(_roster([SMITH_ROSTER]), stubs).empty
+    named = pd.DataFrame([{**SMITH_SPONSOR, "stub": False}])
+    assert len(roster_wsl_links(_roster([SMITH_ROSTER]), named)) == 1

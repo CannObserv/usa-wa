@@ -30,6 +30,7 @@ from usa_wa_pipeline.conformed.legislation import (
     sponsor_natural_key,
 )
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA
+from usa_wa_pipeline.stubs import named
 
 RESOLVED = "resolved"
 AMBIGUOUS = "ambiguous"
@@ -86,10 +87,10 @@ def _member_forms(member: dict[str, Any]) -> list[str]:
 
 def _member_index(members: Iterable[dict[str, Any]]) -> tuple[Candidates, set[Key]]:
     """``(biennium, agency, written name)`` → the member ids it may name, and the keys whose
-    name is an initialled form (``Sullivan, B.``)."""
+    name is an initialled form (``Sullivan, B.``). A stub (#755) is no candidate."""
     index: Candidates = {}
     initialled: set[Key] = set()
-    for member in members:
+    for member in named(members):
         for place, form in enumerate(_member_forms(member)):
             key = (member["biennium"], member["agency"], form)
             index.setdefault(key, set()).add(member["member_id"])

@@ -21,7 +21,8 @@ WINNER_COLUMNS = (
     "legislative_district varchar, election_year bigint"
 )
 SPONSOR_COLUMNS = (
-    "biennium varchar, member_id varchar, agency varchar, district varchar, last_name varchar"
+    "biennium varchar, member_id varchar, agency varchar, district varchar, last_name varchar, "
+    "stub boolean"
 )
 
 
@@ -40,7 +41,7 @@ def _links(winners: list[tuple], sponsors: list[tuple]) -> list[tuple]:
     if winners:
         con.executemany("insert into stg_pdc_winners values (?, ?, ?, ?, ?)", winners)
     if sponsors:
-        con.executemany("insert into stg_wsl_sponsors values (?, ?, ?, ?, ?)", sponsors)
+        con.executemany("insert into stg_wsl_sponsors values (?, ?, ?, ?, ?, ?)", sponsors)
     return sorted((row[1], row[2]) for row in con.execute(_model()).fetchall())
 
 
@@ -48,8 +49,8 @@ def _winner(year: int, person_id: str = "P1") -> tuple:
     return (person_id, "RIVERA PAT", "Senate", "14", year)
 
 
-def _sponsor(biennium: str, member_id: str = "1001") -> tuple:
-    return (biennium, member_id, "Senate", "14", "Rivera")
+def _sponsor(biennium: str, member_id: str = "1001", stub: bool = False) -> tuple:
+    return (biennium, member_id, "Senate", "14", "Rivera", stub)
 
 
 def test_an_even_cohort_pairs_with_the_biennium_it_seats() -> None:
@@ -70,3 +71,8 @@ def test_the_next_seating_cohort_pairs_once_its_roster_lands() -> None:
     assert _links([_winner(2026)], [_sponsor("2025-26"), _sponsor("2027-28")]) == [
         ("wa_pdc:P1", "usa_wa_legislature:1001")
     ]
+
+
+def test_a_stub_pairs_with_nothing() -> None:
+    """#755: the flag is the rule, not the blank district and surname a WSL stub carries."""
+    assert _links([_winner(2024)], [_sponsor("2025-26", stub=True)]) == []

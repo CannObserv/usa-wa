@@ -40,6 +40,7 @@ from usa_wa_common.names import strip_tenure_notes
 from usa_wa_common.orgs import STRUCTURAL_ORGS
 from usa_wa_pipeline.conformed.crosswalk import merge_map, resolve_merged
 from usa_wa_pipeline.conformed.own_names import OWN_NAMES, OwnName, own_name_for
+from usa_wa_pipeline.stubs import named
 
 PERSON_SCHEMA = {
     "entity_id": "VARCHAR",
@@ -217,7 +218,8 @@ def person_rows(
     officers table. A fallback after the member rows, by the same fold, so a legislator's
     published name never turns on the officers table, and the source is still the roster's."""
     wsl_latest: dict[str, tuple[str, str]] = {}
-    for row in sponsors:
+    # #755: a stub is no attestation, newest or not (#364's blank screen stays behind it)
+    for row in named(sponsors):
         member_id, name = row.get("member_id"), _display_name(row.get("name"))
         if member_id and name:
             current = wsl_latest.get(member_id)

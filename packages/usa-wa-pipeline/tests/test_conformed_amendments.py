@@ -155,6 +155,17 @@ def test_a_bare_namesake_resolves_to_the_one_never_written_with_an_initial() -> 
     assert (counters["ambiguous"], counters["sponsor_eliminated"]) == (0, 1)
 
 
+def test_a_stub_is_no_candidate_sponsor() -> None:
+    """#755: a member listed as a stub that biennium (a chamber mover's old chamber, or a
+    departure) is not one of the chamber's members, whatever fields the row carries."""
+    members = [member("7240", "Sullivan", "Brian", stub=True), member("1218", "Sullivan", "Pat")]
+    rows, counters = build(
+        [staged_amendment("B", sponsor_name="Sullivan")], members=members, documents=[]
+    )
+    assert [(r["sponsor_resolution"], r["sponsor_wsl_id"]) for r in rows] == [("resolved", "1218")]
+    assert counters["ambiguous"] == 0
+
+
 def test_a_bare_namesake_stays_ambiguous_when_no_initial_is_written() -> None:
     members = [member("7240", "Sullivan", "Brian"), member("1218", "Sullivan", "Pat")]
     rows, counters = build(

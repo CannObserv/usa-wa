@@ -65,3 +65,16 @@ def test_only_senate_rules_chair_is_the_presiding_officers():
     assert printed_names.presiding_chair(chair)
     assert not printed_names.presiding_chair({**chair, "officer_kind": "committee-vice-chair"})
     assert not printed_names.presiding_chair({**chair, "chamber": "House"})
+
+
+def test_a_stub_lists_no_one():
+    """#755: the flag is the rule, never the blank surname a WSL stub happens to carry."""
+    flagged = {
+        "biennium": "1995-96",
+        "agency": "Senate",
+        "member_id": "3",
+        "last_name": "Jones",
+        "first_name": "Ann",
+        "stub": True,
+    }
+    assert printed_names.member_index([flagged]) == {}

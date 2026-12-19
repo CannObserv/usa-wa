@@ -18,7 +18,9 @@ effect.
   arithmetic). A mid-term successor's row is keyed to its group year, so it
   covers from before the seating, which is what makes the two shipped
   acceptances false positives;
-- a staged sponsor row covers its biennium.
+- a staged sponsor row covers its biennium, a name-blanked stub included: the one pipeline
+  reader that keeps WSL's stubs (#755), on purpose. WSL blanks a mid-biennium mover's
+  old-chamber row, so the stub is the only evidence of the chamber the move left.
 
 Each window runs through the January 31 after its last year. The legislature is
 sworn in mid-January, so a move at a term boundary recorded as a ``departed`` on

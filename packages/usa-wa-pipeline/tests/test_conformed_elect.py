@@ -296,3 +296,55 @@ def test_a_senators_part_never_overrides_a_whole_surname_claim():
     spans = _build(sponsors=sponsors)
     assert spans[("28000", "chamber-senate-elect")].discriminator == "26"
     assert ("28001", "chamber-senate-elect") not in spans
+
+
+def _stub(member_id, agency, biennium=B):
+    """WSL's name-blanked stub (#755) as staging flags it: a real id, nothing else."""
+    title = "Senator " if agency == "Senate" else "Representative "
+    return {
+        "biennium": biennium,
+        "member_id": member_id,
+        "agency": agency,
+        "name": " ",
+        "long_name": title,
+        "first_name": None,
+        "last_name": None,
+        "party": None,
+        "district": None,
+        "stub": True,
+    }
+
+
+def test_a_departing_members_2027_28_stub_builds_no_member_elect():
+    """#755: WSL rolls a departure into the next biennium's listing as a stub, and the
+    first-seen walk dates it. Neither is a winner listed: the ballot's loser (Maier) and a
+    senator who left (Hawkins) build nothing, and every winner still builds exactly once."""
+    counts = Counter()
+    stubs = [_stub("40001", "House"), _stub("2006", "Senate")]
+    seen = [
+        {"biennium": B, "member_id": m, "first_seen_at": "2026-11-20T08:00:00Z", "stub": True}
+        for m in ("40001", "2006")
+    ]
+    spans = _build(sponsors=SPONSORS + stubs, first_seen=FIRST_SEEN + seen, counts=counts)
+    assert {m for m, _ in spans} == {"35476", "31521", "28000"}
+    assert counts["built"] == 3
+    assert counts["ambiguous"] == 0
+
+
+def test_a_listing_flagged_stub_is_never_a_winners_listing():
+    """The flag is the rule (#755), not the blank district that happens to keep a stub off a
+    seat: a flagged row lists no one, so the won seat it would match is unlisted."""
+    counts = Counter()
+    flagged = [{**s, "stub": s["member_id"] == "35476"} for s in SPONSORS]
+    spans = _build(sponsors=flagged, counts=counts)
+    assert ("35476", "chamber-house-elect") not in spans
+    assert counts["unlisted"] == 1
+
+
+def test_a_stub_sighting_is_no_first_evidence():
+    """A stub is no listing, so its first-seen date bounds no member-elect's call."""
+    counts = Counter()
+    seen = [{**r, "stub": r["member_id"] == "35476"} for r in FIRST_SEEN]
+    spans = _build(first_seen=seen, counts=counts)
+    assert ("35476", "chamber-house-elect") not in spans
+    assert counts["no_evidence"] == 1
