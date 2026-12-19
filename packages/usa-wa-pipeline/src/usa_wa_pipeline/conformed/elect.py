@@ -14,7 +14,8 @@ ballot printed the shorter one matches on its parts, only where the whole names 
 onto a line a colleague's whole surname names (#713; the Senate's twin is ``_senate_named``), and
 the part match is logged (``elect_surname_part_match``). A winner WSL hasn't listed has no
 person yet and gets no member-elect until it does. Two listed members on one won seat is never
-guessed: the seat is dropped and logged.
+guessed: the seat is dropped and logged. A name-blanked stub (#755) — a departure WSL rolls
+into the next listing — lists no one, and its first-seen sighting evidences nothing.
 
 **When.** ``valid_from`` is general election day, ``dated``; the race's call lies between it
 and ``valid_from_latest``, the first evidence: WSL's first archived listing
@@ -57,6 +58,7 @@ from usa_wa_common.seats import district_number, house_span_discriminator
 from usa_wa_facts_seats.house.roster import build_house_roster, listed_surnames
 from usa_wa_pipeline.conformed.house import sos_result_wires
 from usa_wa_pipeline.conformed.wire import sponsor_wire_rows
+from usa_wa_pipeline.stubs import named
 
 logger = get_logger(__name__)
 
@@ -80,10 +82,11 @@ def build_elect_spans(
     (WSL lists no matching member yet), ``ambiguous`` (more than one) and ``no_evidence``."""
     tally: Counter = Counter() if counts is None else counts
     wires = sos_result_wires(sos_results)
-    seen = _first_seen(first_seen)
+    # #755: a stub lists no winner, and its sighting is no first evidence
+    seen = _first_seen(named(first_seen))
     departed = _departures(events)
     spans: list[TenureSpan] = []
-    for biennium, rows in sorted(sponsor_wire_rows(sponsors).items()):
+    for biennium, rows in sorted(sponsor_wire_rows(named(sponsors)).items()):
         start = _start_year(biennium)
         if start is None or start < ELECT_FLOOR:
             continue
@@ -155,8 +158,8 @@ def _winners(
                 if whole_surname_misses(house, ld, entry.folded_last):
                     _log_part_match(biennium, entry.member_id, seat, entry.folded_last)
     senate = build_senate_winners(wire)
-    named = _senate_named(biennium, rows, senate)
-    for ld, members in named.items():
+    listed = _senate_named(biennium, rows, senate)
+    for ld, members in listed.items():
         # party breaks a tie, as position_for does for the House; it never refuses the one
         # listed senator the winner's ballot name carries (CR 1)
         if len({m for m, _ in members}) > 1 and senate[ld].party_slug is not None:

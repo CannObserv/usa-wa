@@ -68,7 +68,7 @@ safe direction; inventing a name match to close the gap is not.
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Any
 
@@ -97,6 +97,7 @@ from usa_wa_common.orgs import STRUCTURAL_ORGS
 from usa_wa_pipeline.conformed.cells import day as cell_day
 from usa_wa_pipeline.conformed.crosswalk import merge_map, resolve_merged
 from usa_wa_pipeline.conformed.presidents import president_wires
+from usa_wa_pipeline.stubs import named
 
 #: The published shape. ``entity_id`` is a registry ULID for person/organization
 #: /role and a span ``source_id`` for assignment — see the module docstring.
@@ -272,7 +273,11 @@ def _covered_bienniums(assignment: dict[str, Any], *, newest: str | None) -> lis
 
 
 def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """The whole citations table plus its counters. Pure; deterministic order."""
+    """The whole citations table plus its counters. Pure; deterministic order.
+
+    A name-blanked sponsor stub (#755) attests nothing, so it cites no one: screened once,
+    here, before the person and the assignment citations both read the listing."""
+    inputs = replace(inputs, sponsors=named(inputs.sponsors))
     cited: set[tuple[str, str, str, str]] = set()
 
     def cite(entity_type: str, entity_id: str, wire: tuple[str, str]) -> None:

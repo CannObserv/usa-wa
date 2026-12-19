@@ -25,6 +25,7 @@ from typing import Any
 from usa_wa_adapter_legislature.role_keys import qualifier_slug
 from usa_wa_common.names import fold_token
 from usa_wa_pipeline.conformed.cells import text as _text
+from usa_wa_pipeline.stubs import named
 
 REFUSAL_COMMITTEE_NOT_LISTED = "committee_not_listed"
 REFUSAL_COMMITTEE_AMBIGUOUS = "committee_ambiguous"
@@ -67,9 +68,9 @@ def committee_index(committees: Iterable[dict[str, Any]]) -> CommitteeIndex:
 
 def member_index(sponsors: Iterable[dict[str, Any]]) -> MemberIndex:
     """``(biennium, chamber) → member id → (folded surname, folded first name)``. A
-    name-blanked stub lists no one."""
+    name-blanked stub lists no one (#755: screened on its flag)."""
     index: MemberIndex = defaultdict(dict)
-    for row in sponsors:
+    for row in named(sponsors):
         biennium, agency = _text(row.get("biennium")), _text(row.get("agency"))
         member, surname = _text(row.get("member_id")), fold_token(_text(row.get("last_name")) or "")
         if biennium and agency and member and surname:

@@ -131,6 +131,17 @@ class TestPersons:
             (WSL, "sponsors:2021-22"),
         }
 
+    def test_a_stub_cites_nothing(self) -> None:
+        """#755: a listing that lists the member as a stub (a departure WSL rolled forward)
+        attests nothing about them, so its wire is no citation of the person."""
+        rows, _ = citation_rows(
+            _inputs(
+                person_crosswalk=[_key(f"{WSL}:100", PERSON_A)],
+                sponsors=[_sponsor("100", "2019-20"), {**_sponsor("100", "2021-22"), "stub": True}],
+            )
+        )
+        assert _cited(rows, "person", PERSON_A) == {(WSL, "sponsors:2019-20")}
+
     def test_a_merged_key_cites_the_survivor(self) -> None:
         """The tombstone is the only re-point signal a consumer gets, and a
         citation pointing at a retired entity is a dangling one."""

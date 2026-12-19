@@ -30,6 +30,7 @@ from usa_wa_adapter_legislature.roster_pdf.identity import (
     identity_fold,
     split_folds,
 )
+from usa_wa_pipeline.stubs import named_frame
 
 LINK_SCHEMA = {
     "kind": "VARCHAR",
@@ -60,7 +61,9 @@ def ambiguous_folds(roster: pd.DataFrame) -> set[str]:
 
 
 def roster_wsl_links(roster: pd.DataFrame, sponsors: pd.DataFrame) -> pd.DataFrame:
-    """(roster staging rows, sponsor staging rows) → link proposals."""
+    """(roster staging rows, sponsor staging rows) → link proposals. A sponsor stub (#755)
+    links no one."""
+    sponsors = named_frame(sponsors)
     if roster.empty or sponsors.empty:
         return _empty()
 

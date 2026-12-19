@@ -85,6 +85,7 @@ from usa_wa_common.names import fold_token, surname_parts
 from usa_wa_pipeline.conformed import printed_names
 from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
+from usa_wa_pipeline.stubs import named
 
 logger = get_logger(__name__)
 
@@ -303,11 +304,13 @@ def _slate_member(
         fold_token(_text(row.get("first_name")) or ""),
     )
     whole = {m: v for m, v in listed.items() if v[0] == surname}
-    named = whole or {m: v for m, v in listed.items() if surname and surname in surname_parts(v[2])}
-    if not named:
+    matched = whole or {
+        m: v for m, v in listed.items() if surname and surname in surname_parts(v[2])
+    }
+    if not matched:
         return None, REFUSAL_MEMBER_NOT_LISTED, None
     found: dict[str, str] = {}
-    for member, (_, folded_first, _, raw_first) in named.items():
+    for member, (_, folded_first, _, raw_first) in matched.items():
         form = _first_matches(first, folded_first, raw_first)
         if form is not None:
             found[member] = form if whole else FORM_SURNAME_PART
@@ -513,8 +516,8 @@ def _built(
     decisions: Decisions,
 ) -> list[tuple[TenureSpan, _Stretch, CaucusDecision | None]]:
     """Every projection the rows evidence, each with the stretch of rows it was built from
-    and the curated decision that dates it, if one does."""
-    sponsors = list(sponsors)
+    and the curated decision that dates it, if one does. A stub lists no one (#755)."""
+    sponsors = named(sponsors)
     members, table = _members(sponsors), printed_names.member_index(sponsors)
     committee_index = printed_names.committee_index(committees)
     built: list[tuple[TenureSpan, _Stretch, CaucusDecision | None]] = []

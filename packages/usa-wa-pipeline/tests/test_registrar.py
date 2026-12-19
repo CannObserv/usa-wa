@@ -334,12 +334,28 @@ def test_sponsor_natural_keys_are_every_staged_wsl_member(tmp_path) -> None:
     con = duckdb.connect(db_path)
     con.execute(
         "create table stg_wsl_sponsors as select * from (values "
-        "('2023-24', '27992', 'House'), ('2025-26', '27992', 'Senate'), "
-        "('2025-26', '1', 'House'), ('2025-26', NULL, 'House')"
-        ") t(biennium, member_id, agency)"
+        "('2023-24', '27992', 'House', false), ('2025-26', '27992', 'Senate', false), "
+        "('2025-26', '1', 'House', false), ('2025-26', NULL, 'House', false)"
+        ") t(biennium, member_id, agency, stub)"
     )
     con.close()
     assert load_sponsor_keys(db_path) == ["usa_wa_legislature:1", "usa_wa_legislature:27992"]
+
+
+def test_a_stub_alone_is_never_a_key(tmp_path) -> None:
+    """#755: a name-blanked stub is no listing, so an id only a stub carries mints no person
+    (the registry has no delete). One listed by name too is a key as before; a null flag,
+    which the staging ``not_null`` test refuses, reads as named."""
+    db_path = str(tmp_path / "s.duckdb")
+    con = duckdb.connect(db_path)
+    con.execute(
+        "create table stg_wsl_sponsors as select * from (values "
+        "('2023-24', '17221', 'House', true), ('2023-24', '17221', 'Senate', false), "
+        "('2023-24', '394', 'Senate', true), ('2023-24', '5', 'House', NULL)"
+        ") t(biennium, member_id, agency, stub)"
+    )
+    con.close()
+    assert load_sponsor_keys(db_path) == ["usa_wa_legislature:17221", "usa_wa_legislature:5"]
 
 
 def test_a_sponsor_id_that_is_not_numeric_is_never_a_key(tmp_path) -> None:
@@ -352,9 +368,9 @@ def test_a_sponsor_id_that_is_not_numeric_is_never_a_key(tmp_path) -> None:
     con = duckdb.connect(db_path)
     con.execute(
         "create table stg_wsl_sponsors as select * from (values "
-        "('2025-26', '27992', 'House'), ('2025-26', '', 'House'), "
-        "('2025-26', ' 7 ', 'House'), ('2025-26', 'abc', 'Senate')"
-        ") t(biennium, member_id, agency)"
+        "('2025-26', '27992', 'House', false), ('2025-26', '', 'House', false), "
+        "('2025-26', ' 7 ', 'House', false), ('2025-26', 'abc', 'Senate', false)"
+        ") t(biennium, member_id, agency, stub)"
     )
     con.close()
     assert load_sponsor_keys(db_path) == ["usa_wa_legislature:27992"]

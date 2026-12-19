@@ -72,6 +72,27 @@ where no archived wire names the member that biennium, in either chamber; that i
 departures. There, a named sighting dates the row, so a stub is never a member-elect's first
 evidence. No archived date moved.
 
+**Every reader screens on the flag** (#755), through one helper, `usa_wa_pipeline.stubs`
+(`named`, `named_frame`; `not coalesce(stub, false)` in SQL), the pipeline-side twin of
+`is_person`. A stub lists no one, seats no one and attests nothing:
+
+| Reader | What a stub no longer does |
+|---|---|
+| `spans.build_families` (assignments, registrar, `registry_coverage`) | count as a legislator for #469's committee test; reach any family |
+| `elect.build_elect_spans` | list a winner; give a first-seen date |
+| `printed_names.member_index`, `projected` | name an adopted, listed or projected officer |
+| `entities.person_rows` | name a person |
+| `citations.citation_rows` | cite its wire for the person or a span |
+| `amendments` | stand as a candidate sponsor |
+| `matching.roster_wsl`, `match_pdc_wsl.sql` | propose a link |
+| `registrar.load_sponsor_keys` | mint a person (`malformed_sponsor_ids` still reads every id) |
+| `build_warnings.staged_sponsors` | lift the rollover acceptance |
+
+The one deliberate exception is `chamber_move_departures`. WSL blanks a mid-biennium
+mover's old-chamber row, so the stub is the only evidence of the chamber the move left, and
+that is exactly the shape the probe hunts for. A null flag reads as named. The staging
+`not_null` test refuses one before any reader runs.
+
 **And an annotation is not a name either** (#378). The roster's name column
 prints two unrelated things in parentheses: name content — marital forms
 (`Agnes (Mrs. Thomas E.) Kehoe`) and legal-name glosses (`Jack (John T.)

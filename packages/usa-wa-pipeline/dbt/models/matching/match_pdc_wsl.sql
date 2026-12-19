@@ -37,3 +37,5 @@ join {{ ref('stg_wsl_sponsors') }} s
     and lower(s.agency) = lower(p.chamber)
     and try_cast(s.district as integer) = p.district_num
     and list_contains(string_split(lower(p.filer_name), ' '), lower(s.last_name))
+    -- #755: a name-blanked stub lists no one (usa_wa_pipeline.stubs's rule, in SQL)
+    and not coalesce(s.stub, false)
