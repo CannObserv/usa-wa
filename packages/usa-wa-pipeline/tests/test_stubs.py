@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from usa_wa_pipeline.stubs import is_stub, named, named_frame
+from usa_wa_pipeline.stubs import is_stub, named, named_frame, stubs_by_biennium
 
 
 def test_a_row_flagged_stub_is_a_stub() -> None:
@@ -35,3 +35,15 @@ def test_named_frame_screens_a_frame_and_passes_one_without_the_column() -> None
     assert named_frame(frame)["m"].tolist() == ["1"]
     bare = pd.DataFrame({"m": ["1"]})
     assert named_frame(bare)["m"].tolist() == ["1"]
+
+
+def test_stubs_by_biennium_counts_flagged_rows_in_biennium_order() -> None:
+    rows = [
+        {"biennium": "2025-26", "stub": True},
+        {"biennium": "2023-24", "stub": np.True_},
+        {"biennium": "2023-24", "stub": True},
+        {"biennium": "2021-22", "stub": False},
+    ]
+    counts = stubs_by_biennium(rows)
+    assert counts == {"2023-24": 2, "2025-26": 1}
+    assert list(counts) == ["2023-24", "2025-26"]

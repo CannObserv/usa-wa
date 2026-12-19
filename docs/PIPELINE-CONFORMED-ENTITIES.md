@@ -93,6 +93,11 @@ mover's old-chamber row, so the stub is the only evidence of the chamber the mov
 that is exactly the shape the probe hunts for. A null flag reads as named. The staging
 `not_null` test refuses one before any reader runs.
 
+**Counted nightly.** `registry_coverage` reports `wsl_stubs`, the stubs per biennium in each
+dataset (`stubs_by_biennium`), in its `registry_coverage_report` line and the job ledger. It
+is informational and never gated. On the 12-18 build it reads `{"2019-20": 1, "2021-22": 1,
+"2023-24": 15, "2025-26": 5}` for sponsors. A stub in 2027-28, or a jump, is the news.
+
 **And an annotation is not a name either** (#378). The roster's name column
 prints two unrelated things in parentheses: name content — marital forms
 (`Agnes (Mrs. Thomas E.) Kehoe`) and legal-name glosses (`Jack (John T.)
