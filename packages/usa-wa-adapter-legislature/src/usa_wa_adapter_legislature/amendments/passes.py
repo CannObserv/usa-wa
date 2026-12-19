@@ -1,0 +1,157 @@
+"""The amendment harvest's passes (#719): the nightly, and the operator's document history.
+
+**The nightly** (:func:`harvest_nightly`) adopts held recordings (:mod:`.adoption`), then asks
+two things through the paced transport: ``GetAmendments`` for the harvest biennium's current
+year (:func:`amendment_year`; owner, 12-18: the current year only), and the biennium's amendment
+document list, whose ``Type`` is the chamber a committee amendment's wire lacks (E1). A year
+that answers 0 rows is a valid night: 2027 before its session opens. A closed resource, one an
+adoption stands for, is never asked. ``documents_held`` says whether the biennium's list was
+held before the night, for the job's unpublished-biennium signature.
+
+**The history** (:func:`documents_history`) is the operator's one-shot: each biennium's document
+list from :data:`DOCUMENTS_FLOOR` up to ``last`` that the store does not hold, a closed one never
+(11 calls; the live run of 2026-12-19 made 12, re-asking the adopted 2025-26 list, answered
+byte-identical, before ``CLOSED`` was checked here). It never runs in the nightly, so no
+historical request is made in session.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from datetime import date
+from typing import Any
+
+from clearinghouse_core.logging import get_logger
+from clearinghouse_core.rawstore import RawRun, RawStore, record_fetch
+from clearinghouse_domain_legislative.terms import (
+    biennium_for_date,
+    bienniums_in_range,
+    parse_biennium,
+)
+from usa_wa_adapter_legislature.amendments.adoption import CLOSED, adopt_held
+from usa_wa_adapter_legislature.coverage import AMENDMENTS_COVERAGE
+from usa_wa_adapter_legislature.resources import (
+    amendment_documents_resource_id,
+    amendments_resource_id,
+)
+from usa_wa_adapter_legislature.transport import WSL_BASE_URL
+
+logger = get_logger(__name__)
+
+#: ``GetAmendments`` answers from 2003; 2001–2002 are empty (#719 Q1).
+AMENDMENTS_FLOOR = AMENDMENTS_COVERAGE.floor_year
+
+#: The document history starts with the amendments' first biennium: the lists go back to
+#: 1991-92 (#719 Q7), but before 2003 there is no amendment row for a chamber to complete.
+DOCUMENTS_FLOOR = biennium_for_date(date(AMENDMENTS_FLOOR, 1, 1))
+
+AMENDMENTS_URL = f"{WSL_BASE_URL}/AmendmentService.asmx"
+DOCUMENTS_URL = f"{WSL_BASE_URL}/LegislativeDocumentService.asmx"
+
+
+def amendment_year(biennium: str, today: date) -> int:
+    """The year the nightly asks: ``today``'s when it falls in the harvest ``biennium``, else the
+    biennium's first. In December of an even year the filing biennium is the next one, so its
+    first year is asked and the closing year, recorded and adopted, is not asked again."""
+    years = parse_biennium(biennium)
+    return today.year if today.year in years else years[0]
+
+
+def _counters() -> dict[str, Any]:
+    return {"fetched": 0, "unchanged": 0, "skipped_fresh": 0, "errors": 0, "landed_before": 0}
+
+
+async def _land(
+    run: RawRun,
+    store: RawStore,
+    resource_id: str,
+    url: str,
+    fetch: Callable[[], Any],
+    counters: dict[str, Any],
+) -> int | None:
+    """Fetch and record ``resource_id``; its row count, or ``None`` on a contained failure."""
+    outcome = await record_fetch(
+        run, store, resource_id, url, fetch, counters, 0.0, log_event="wsl_amendments_fetch_failed"
+    )
+    return None if outcome.payload is None else len(outcome.payload.records)
+
+
+async def harvest_nightly(
+    store: RawStore,
+    amendments: Any,
+    documents: Any,
+    *,
+    biennium: str,
+    today: date,
+) -> dict[str, Any]:
+    """The nightly over harvest ``biennium`` on Pacific day ``today``. A failed fetch is
+    contained and counted (``errors``); the run's manifest is closed whatever happens."""
+    year = amendment_year(biennium, today)
+    counters = {
+        **_counters(),
+        "biennium": biennium,
+        "year": year,
+        "adopted": 0,
+        "closed": 0,
+        "amendments": None,
+        "documents": None,
+        "documents_held": amendment_documents_resource_id(biennium) in store.latest(),
+    }
+    run = store.open_run()
+    try:
+        counters["adopted"] = len(adopt_held(run, store.latest()))
+        asks = (
+            (
+                "amendments",
+                amendments_resource_id(year),
+                f"{AMENDMENTS_URL}?year={year}#GetAmendments",
+                lambda: amendments.fetch_amendments(year),
+            ),
+            (
+                "documents",
+                amendment_documents_resource_id(biennium),
+                f"{DOCUMENTS_URL}?biennium={biennium}&documentClass=Amendments"
+                "#GetAllDocumentsByClass",
+                lambda: documents.fetch_amendment_documents(biennium),
+            ),
+        )
+        for kind, resource_id, url, fetch in asks:
+            if resource_id in CLOSED:
+                counters["closed"] += 1
+                continue
+            counters[kind] = await _land(run, store, resource_id, url, fetch, counters)
+    finally:
+        run.close()
+    return counters
+
+
+async def documents_history(store: RawStore, documents: Any, *, last: str) -> dict[str, Any]:
+    """Each amendment document list from :data:`DOCUMENTS_FLOOR` to ``last`` the store does not
+    hold, adopted recordings first. Resumable: a held list is never asked again, and a closed one
+    (an adoption's target) never at all, since this run's adoptions are not yet in the index."""
+    counters = {**_counters(), "adopted": 0, "closed": 0, "bienniums": []}
+    run = store.open_run()
+    try:
+        counters["adopted"] = len(adopt_held(run, store.latest()))
+        landed = store.latest()
+        for biennium in bienniums_in_range(DOCUMENTS_FLOOR, last):
+            resource_id = amendment_documents_resource_id(biennium)
+            if resource_id in CLOSED:
+                counters["closed"] += 1
+                continue
+            if resource_id in landed:
+                counters["landed_before"] += 1
+                continue
+            rows = await _land(
+                run,
+                store,
+                resource_id,
+                f"{DOCUMENTS_URL}?biennium={biennium}&documentClass=Amendments"
+                "#GetAllDocumentsByClass",
+                lambda b=biennium: documents.fetch_amendment_documents(b),
+                counters,
+            )
+            counters["bienniums"].append((biennium, rows))
+    finally:
+        run.close()
+    return counters

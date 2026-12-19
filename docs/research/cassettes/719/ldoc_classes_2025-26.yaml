@@ -1,0 +1,52 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetDocumentClasses
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2025-26</biennium></GetDocumentClasses></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '258'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetDocumentClasses"'
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/641)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislativeDocumentService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetDocumentClassesResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetDocumentClassesResult><anyType
+        xsi:type="xsd:string">Amendments</anyType><anyType xsi:type="xsd:string">Bill
+        Reports</anyType><anyType xsi:type="xsd:string">Bills</anyType><anyType xsi:type="xsd:string">Conference
+        Reports</anyType><anyType xsi:type="xsd:string">Digests</anyType><anyType
+        xsi:type="xsd:string">Initiatives</anyType><anyType xsi:type="xsd:string">Reports</anyType><anyType
+        xsi:type="xsd:string">Workroom Reports</anyType></GetDocumentClassesResult></GetDocumentClassesResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '812'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Fri, 18 Dec 2026 17:16:12 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="d16e4e35b3d2602d7f22f8cf3a600acf", dtSInfo;desc="0", dtRpid;desc="1441258431"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -51,6 +51,14 @@ BILL_COMMITTEE_SPONSORS = "bill_committee_sponsors"
 
 _LEGISLATION_AUDIT = date(2026, 12, 13)
 
+#: AmendmentService and the amendment document list (#719), the #719 audit's dimensions
+#: (audited 2026-12-18): ``GetAmendments(year)``, keyed by year, and
+#: ``LegislativeDocumentService.GetAllDocumentsByClass(biennium, "Amendments")``, by biennium.
+AMENDMENTS = "amendments"
+AMENDMENT_DOCUMENTS = "amendment_documents"
+
+_AMENDMENTS_AUDIT = date(2026, 12, 18)
+
 
 def _legislation(
     dimension: str, start: str, end: str | None, status: CoverageStatus, notes: str
@@ -180,6 +188,41 @@ WSL_COVERAGE: tuple[CoverageClaim, ...] = (
         "committee, 15 are empty. 2023-24 was not sampled. CoverageStatus has no partial, so "
         "the rate lives here.",
     ),
+    # #719's CoverageClaim table (docs/research/2026-12-18-wsl-amendments-audit.md).
+    CoverageClaim(
+        source_slug=WSL_SOURCE_SLUG,
+        dimension=AMENDMENTS,
+        range_start="2003",
+        range_end=None,
+        status=CoverageStatus.verified,
+        audited_at=_AMENDMENTS_AUDIT,
+        notes=(
+            "GetAmendments(year): every year 2003 to 2026 answered (36,134 rows). One odd-year "
+            "call covers the regular and special sessions."
+        ),
+    ),
+    CoverageClaim(
+        source_slug=WSL_SOURCE_SLUG,
+        dimension=AMENDMENTS,
+        range_start="2001",
+        range_end="2002",
+        status=CoverageStatus.absent,
+        audited_at=_AMENDMENTS_AUDIT,
+        notes="Empty, not a fault (#641). Earlier years were not asked.",
+    ),
+    CoverageClaim(
+        source_slug=WSL_SOURCE_SLUG,
+        dimension=AMENDMENT_DOCUMENTS,
+        range_start="1991-92",
+        range_end=None,
+        status=CoverageStatus.verified,
+        audited_at=_AMENDMENTS_AUDIT,
+        notes=(
+            "GetAllDocumentsByClass(biennium, Amendments): 1991-92, 2001-02 and 2025-26 "
+            "answered; one document per amendment Name, with its chamber (Type), BillId, URLs "
+            "and dates. Action and sponsor are free text. The bienniums between were not asked."
+        ),
+    ),
 )
 """Every coverage claim the WSL source makes. Seeded by ``provisioning.get_or_create_source``."""
 
@@ -199,3 +242,6 @@ LEGISLATION_RECORD_COVERAGE = claim_for(WSL_COVERAGE, LEGISLATION_RECORD)
 
 #: The status history's served claim: the floor the backfill asks status windows from.
 LEGISLATION_STATUS_COVERAGE = claim_for(WSL_COVERAGE, LEGISLATION_STATUS_HISTORY)
+
+#: The amendment claim: the floor the nightly and the history count from (#719).
+AMENDMENTS_COVERAGE = claim_for(WSL_COVERAGE, AMENDMENTS)

@@ -68,9 +68,10 @@ def _refuse_a_conversion(
 ) -> None:
     """Raise unless casting ``name`` from ``inferred`` to ``declared`` keeps every value.
 
-    The one narrowing allowed is DOUBLE → BIGINT over whole numbers: a single NULL
+    Two narrowings are allowed. DOUBLE → BIGINT over whole numbers: a single NULL
     makes pandas widen an integer column to float64, which is how ``roles.district``
-    arrives (#361 CR 1).
+    arrives (#361 CR 1). TIMESTAMP_NS → TIMESTAMP over whole microseconds: pandas holds
+    every datetime as nanoseconds, and a Python ``datetime`` has none to lose (#719).
     """
     if inferred == declared or (inferred, declared) in _WIDENINGS:
         return
@@ -80,6 +81,11 @@ def _refuse_a_conversion(
     if inferred == "DOUBLE" and declared == "BIGINT":
         fractional = f"count(*) filter (where {column} <> trunc({column}))"
         if relation.aggregate(fractional).fetchone()[0] == 0:
+            return
+    if inferred == "TIMESTAMP_NS" and declared == "TIMESTAMP":
+        # pandas holds datetimes as nanoseconds; a Python datetime has microseconds (#719).
+        sub_micro = f"count(*) filter (where epoch_ns({column}) % 1000 <> 0)"
+        if relation.aggregate(sub_micro).fetchone()[0] == 0:
             return
     raise ValueError(
         f"column {name!r}: its values infer {inferred}, and casting them to the declared "

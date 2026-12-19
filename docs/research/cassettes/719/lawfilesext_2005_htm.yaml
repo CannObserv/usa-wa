@@ -1,0 +1,289 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/719)
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2005-06/Htm/Amendments/Senate/2304-S%20AMS%20PREN%20S3458.1.htm
+  response:
+    body:
+      string: "<html>\r\n<body>\r\n<FONT SIZE=\"3\"><B>2304-S&nbsp;AMS&nbsp;PREN&nbsp;<DraftNumber>S3458.1</DraftNumber></B><AmendSection><P><u><b>SHB\
+        \ 2304</b></u>&nbsp; - <Floor>S AMD</Floor><AmendNumber>658</AmendNumber><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--\
+        \ field: Sponsors -->By Senator Prentice<!-- field: --><P align=\"right\"\
+        ><b>ADOPTED 04/23/2005</b></P></P><AmendItem><P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Strike\
+        \ everything after the enacting clause and insert the\r\nfollowing:</P><BlockText><P><!--\
+        \ field: BeginningSection -->\"<u>NEW SECTION.</u>&nbsp;&nbsp;<b>Sec. 1  </b>&nbsp;&nbsp;A\
+        \ new section is added to chapter 43.20B\r\nRCW to read as follows:<BR><!--\
+        \ field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) When an\
+        \ individual receives medical assistance subject to\r\nrecovery under this\
+        \ chapter and the individual is the holder of record\r\ntitle to real property\
+        \ or the purchaser under a land sale contract, the\r\ndepartment of social\
+        \ and health services may present to the county\r\nauditor for recording in\
+        \ the deed and mortgage records of a county a\r\nrequest for notice of transfer\
+        \ or encumbrance of the real property. \r\nThe department shall adopt a rule\
+        \ providing prior notice and hearing\r\nrights to the record title holder\
+        \ or purchaser under a land sale\r\ncontract.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)\
+        \ The department shall present to the county auditor for\r\nrecording a termination\
+        \ of request for notice of transfer or\r\nencumbrance when, in the judgment\
+        \ of the department, it is no longer\r\nnecessary or appropriate for the department\
+        \ to monitor transfers or\r\nencumbrances related to the real property.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)\
+        \ The department shall adopt by rule a form for the request for\r\nnotice\
+        \ of transfer or encumbrance and the termination of request for\r\nnotice\
+        \ of transfer or encumbrance that, at a minimum:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)\
+        \ Contains the name of the public assistance recipient and a\r\ndepartmental\
+        \ case identifier or other appropriate information that\r\nlinks the individual\
+        \ who is the holder of record title to real property\r\nor the purchaser under\
+        \ a land sale contract to the individual's public\r\nassistance records;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)\
+        \ Contains the legal description of the real property;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)\
+        \ Contains a mailing address for the department to receive the\r\nnotice of\
+        \ transfer or encumbrance; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d) Complies\
+        \ with the requirements for recording in RCW 36.18.010\r\nfor those forms\
+        \ intended to be recorded.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4) The department\
+        \ shall pay the recording fee required by the\r\ncounty clerk under RCW 36.18.010.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)\
+        \ The request for notice of transfer or encumbrance described in\r\nthis section\
+        \ does not affect title to real property and is not a lien\r\non, encumbrance\
+        \ of, or other interest in the real property.<!-- field: --><BR></P><P><!--\
+        \ field: BeginningSection --><u>NEW SECTION.</u>&nbsp;&nbsp;<b>Sec. 2  </b>&nbsp;&nbsp;A\
+        \ new section is added to chapter 64.04 RCW\r\nto read as follows:<BR><!--\
+        \ field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) If the department\
+        \ of social and health services has filed a\r\nrequest for notice of transfer\
+        \ or encumbrance under section 1 of this\r\nact:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)\
+        \ A title insurance company or agent that discovers the presence\r\nof a request\
+        \ for notice of transfer or encumbrance when performing a\r\ntitle search\
+        \ on real property shall disclose the presence of the\r\nrequest for notice\
+        \ of transfer or encumbrance in any report preliminary\r\nto, or any commitment\
+        \ to offer, a certificate of title insurance for\r\nthe real property; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)\
+        \ Any individual who transfers or encumbers real property shall\r\nprovide\
+        \ the department of social and health services with a notice of\r\ntransfer\
+        \ or encumbrance.  The department of social and health services\r\nshall adopt\
+        \ by rule a model form for notice of transfer or encumbrance\r\nto be used\
+        \ by a purchaser or lender when notifying the department.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)\
+        \ If the department of social and health services has caused to\r\nbe recorded\
+        \ a termination of request for notice of transfer or\r\nencumbrance in the\
+        \ deed and mortgage records under section 1 of this\r\nact, an individual\
+        \ transferring or encumbering the real property is not\r\nrequired to provide\
+        \ the notice of transfer or encumbrance required by\r\nsubsection (1)(b) of\
+        \ this section.<!-- field: --><BR></P><P><!-- field: BeginningSection --><b>Sec.\
+        \ 3  </b>&nbsp;&nbsp;RCW 65.04.050 and 1996 c 143 s 4 are each amended to\
+        \ read\r\nas follows:<BR><!-- field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Every\
+        \ auditor or recording officer must keep a general index,\r\ndirect and inverted.\
+        \  The index may be either printed on paper or\r\nproduced on microfilm or\
+        \ microfiche, or it can be created from a\r\ncomputerized data base and displayed\
+        \ on a video display terminal.  Any\r\nreference to a prior record location\
+        \ number may be entered in the\r\nremarks column.  Any property legal description\
+        \ contained in the\r\ninstrument must be entered in the description of property\
+        \ column of the\r\ngeneral index.  The direct index shall be divided into\
+        \ eight columns,\r\nand with heads to the respective columns, as follows:\
+        \  Date of\r\nreception, grantor, grantee, nature of instrument, volume and\
+        \ page\r\nwhere recorded and/or the auditor's file number, remarks, description\r\
+        \nof property, assessor's property tax parcel or account number.  The\r\n\
+        auditor or recording officer shall correctly enter in such index every\r\n\
+        instrument concerning or affecting real estate which by law is required\r\n\
+        to be recorded, the names of grantors being in alphabetical order.  The\r\n\
+        inverted index shall also be divided into eight columns, precisely\r\nsimilar,\
+        \ except that \"grantee\" shall occupy the second column and\r\n\"grantor\"\
+        \ the third, the names of grantees being in alphabetical order. \r\nThe auditor\
+        \ or recording officer may combine the direct and indirect\r\nindexes into\
+        \ a single index if it contains all the information required\r\nto be contained\
+        \ in the separate direct and indirect indexes and the\r\nnames of all grantors\
+        \ and grantees can be found by a person searching\r\nthe combined index. \
+        \ For the purposes of this chapter, the term\r\n\"grantor\" means any person\
+        \ conveying or encumbering the title to any\r\nproperty, or any person against\
+        \ whom any lis pendens, judgment, notice\r\nof lien, order of sale, execution,\
+        \ writ of attachment, ((<STRIKE>or</STRIKE>)) claims of\r\nseparate or community\
+        \ property<u>, or notice for request of transfer or\r\nencumbrance under section\
+        \ 1 of this act</u> shall be placed on record.  The\r\nauditor or recording\
+        \ officer shall also enter in the general index, the\r\nname of the party\
+        \ or parties platting a town, village, or addition in\r\nthe column prescribed\
+        \ for \"grantors,\" describing the grantee in such\r\ncase as \"the public.\"\
+        \  However, the auditor or recording officer shall\r\nnot receive or record\
+        \ any such plat or map until it has been approved\r\nby the mayor and common\
+        \ council of the municipality in which the\r\nproperty so platted is situated,\
+        \ or if the property be not situated\r\nwithin any municipal corporation,\
+        \ then the plat must be first approved\r\nby the county legislative authority.\
+        \  The auditor or recording officer\r\nshall not receive for record any plat,\
+        \ map, or subdivision of land\r\nbearing a name the same or similar to the\
+        \ name of any map or plat\r\nalready on record in the office.  The auditor\
+        \ or recording officer may\r\nestablish a name reservation system to preclude\
+        \ the possibility of\r\nduplication of names.<!-- field: --><BR></P><P><!--\
+        \ field: BeginningSection --><b>Sec. 4  </b>&nbsp;&nbsp;RCW 6.13.080 and 1993\
+        \ c 200 s 4 are each amended to read\r\nas follows:<BR><!-- field: --><!--\
+        \ field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The homestead exemption is\
+        \ not available against an execution or\r\nforced sale in satisfaction of\
+        \ judgments obtained:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) On debts secured\
+        \ by mechanic's, laborer's, construction,\r\nmaritime, automobile repair,\
+        \ materialmen's or vendor's liens arising\r\nout of and against the particular\
+        \ property claimed as a homestead;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) On\
+        \ debts secured (a) by security agreements describing as\r\ncollateral the\
+        \ property that is claimed as a homestead or (b) by\r\nmortgages or deeds\
+        \ of trust on the premises that have been executed and\r\nacknowledged by\
+        \ the husband and wife or by any unmarried claimant;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)\
+        \ On one spouse's or the community's debts existing at the time\r\nof that\
+        \ spouse's bankruptcy filing where (a) bankruptcy is filed by\r\nboth spouses\
+        \ within a six-month period, other than in a joint case or\r\na case in which\
+        \ their assets are jointly administered, and (b) the\r\nother spouse exempts\
+        \ property from property of the estate under the\r\nbankruptcy exemption provisions\
+        \ of 11 U.S.C. Sec. 522(d);<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4) On debts\
+        \ arising from a lawful court order or decree or\r\nadministrative order establishing\
+        \ a child support obligation or\r\nobligation to pay spousal maintenance;\
+        \ ((<STRIKE>or</STRIKE>))<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5) <u>On debts\
+        \ owing to the state of Washington for recovery of\r\nmedical assistance correctly\
+        \ paid on behalf of an individual consistent\r\nwith 42 U.S.C. Sec. 1396p;\
+        \ or<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)</u> On debts secured by a condominium's\
+        \ or homeowner association's\r\nlien.  In order for an association to be exempt\
+        \ under this provision,\r\nthe association must have provided a homeowner\
+        \ with notice that\r\nnonpayment of the association's assessment may result\
+        \ in foreclosure of\r\nthe association lien and that the homestead protection\
+        \ under this\r\nchapter shall not apply.  An association has complied with\
+        \ this notice\r\nrequirement by mailing the notice, by first class mail, to\
+        \ the address\r\nof the owner's lot or unit.  The notice required in this\
+        \ subsection\r\nshall be given within thirty days from the date the association\
+        \ learns\r\nof a new owner, but in all cases the notice must be given prior\
+        \ to the\r\ninitiation of a foreclosure.  The phrase \"learns of a new owner\"\
+        \ in\r\nthis subsection means actual knowledge of the identity of a homeowner\r\
+        \nacquiring title after June 9, 1988, and does not require that an\r\nassociation\
+        \ affirmatively ascertain the identity of a homeowner. \r\nFailure to give\
+        \ the notice specified in this subsection affects an\r\nassociation's lien\
+        \ only for debts accrued up to the time an association\r\ncomplies with the\
+        \ notice provisions under this subsection.<!-- field: --><BR></P><P><!-- field:\
+        \ BeginningSection --><b>Sec. 5  </b>&nbsp;&nbsp;RCW 43.20B.030 and 2003 c\
+        \ 207 s 1 are each amended to read\r\nas follows:<BR><!-- field: --><!-- field:\
+        \ Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) Except as otherwise provided by\
+        \ law, <u>including subsection (2)\r\nof this section,</u> there will be no\
+        \ collection of overpayments and other\r\ndebts due the department after the\
+        \ expiration of six years from the\r\ndate of notice of such overpayment or\
+        \ other debt unless the department\r\nhas commenced recovery action in a court\
+        \ of law or unless an\r\nadministrative remedy authorized by statute is in\
+        \ place.  However, any\r\namount due in a case thus extended shall cease to\
+        \ be a debt due the\r\ndepartment at the expiration of ten years from the\
+        \ date of the notice\r\nof the overpayment or other debt unless a court-ordered\
+        \ remedy would be\r\nin effect for a longer period.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)\
+        \ <u>There will be no collection of debts due the department after\r\nthe\
+        \ expiration of twenty years from the date a lien is recorded\r\npursuant\
+        \ to RCW 43.20B.080.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)</u> The department,\
+        \ at any time, may accept offers of compromise of\r\ndisputed claims or may\
+        \ grant partial or total write-off of any debt due\r\nthe department if it\
+        \ is no longer cost-effective to pursue.  The\r\ndepartment shall adopt rules\
+        \ establishing the considerations to be made\r\nin the granting or denial\
+        \ of a partial or total write-off of debts.<!-- field: --><BR></P><P><!--\
+        \ field: BeginningSection --><b>Sec. 6  </b>&nbsp;&nbsp;RCW 43.20B.080 and\
+        \ 1999 c 354 s 2 are each amended to read\r\nas follows:<BR><!-- field: --><!--\
+        \ field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) The department shall file\
+        \ liens, seek adjustment, or otherwise\r\neffect recovery for medical assistance\
+        \ correctly paid on behalf of an\r\nindividual consistent with 42 U.S.C. Sec.\
+        \ 1396p.  <u>The department shall\r\nadopt a rule providing for prior notice\
+        \ and hearing rights to the\r\nrecord title holder or purchaser under a land\
+        \ sale contract.</u><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) Liens may be adjusted\
+        \ by foreclosure in accordance with chapter\r\n61.12 RCW.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)\
+        \ In the case of an individual who was fifty-five years of age or\r\nolder\
+        \ when the individual received medical assistance, the department\r\nshall\
+        \ seek adjustment or recovery from the individual's estate, and\r\nfrom nonprobate\
+        \ assets of the individual as defined by RCW 11.02.005,\r\nbut only for medical\
+        \ assistance consisting of nursing facility\r\nservices, home and community-based\
+        \ services, other services that the\r\ndepartment determines to be appropriate,\
+        \ and related hospital and\r\nprescription drug services.  Recovery from the\
+        \ individual's estate,\r\nincluding foreclosure of liens imposed under this\
+        \ section, shall be\r\nundertaken as soon as practicable, consistent with\
+        \ 42 U.S.C. Sec.\r\n1396p.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4) The department\
+        \ shall apply the medical assistance estate\r\nrecovery law as it existed\
+        \ on the date that benefits were received when\r\ncalculating an estate's\
+        \ liability to reimburse the department for those\r\nbenefits.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)(a)\
+        \ The department shall establish procedures consistent with\r\nstandards established\
+        \ by the federal department of health and human\r\nservices and pursuant to\
+        \ 42 U.S.C. Sec. 1396p to waive recovery when\r\nsuch recovery would work\
+        \ an undue hardship.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) Recovery of medical\
+        \ assistance from a recipient's estate shall\r\nnot include property made\
+        \ exempt from claims by federal law or treaty,\r\nincluding exemption for\
+        \ tribal artifacts that may be held by individual\r\nNative Americans.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)\
+        \ A lien authorized under ((<STRIKE>subsections (1) through (5) of</STRIKE>))\
+        \ this\r\nsection relates back to attach to any real property that the decedent\r\
+        \nhad an ownership interest in immediately before death and is effective\r\
+        \nas of that date <u>or date of recording, whichever is earlier</u>.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7)\
+        \ <u>The department may enforce a lien authorized under this section\r\nagainst\
+        \ a decedent's life estate or joint tenancy interest in real\r\nproperty held\
+        \ by the decedent immediately prior to his or her death. \r\nSuch a lien enforced\
+        \ under this subsection shall not end and shall\r\ncontinue as provided in\
+        \ this subsection until the department's lien has\r\nbeen satisfied.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)\
+        \ The value of the life estate subject to the lien shall be the\r\nvalue of\
+        \ the decedent's interest in the property subject to the life\r\nestate immediately\
+        \ prior to the decedent's death.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) The\
+        \ value of the joint tenancy interest subject to the lien\r\nshall be the\
+        \ value of the decedent's fractional interest the recipient\r\nwould have\
+        \ owned in the jointly held interest in the property had the\r\nrecipient\
+        \ and the surviving joint tenants held title to the property as\r\ntenants\
+        \ in common on the date of the recipient's death.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)\
+        \ The department may not enforce the lien provided by this\r\nsubsection against\
+        \ a bona fide purchaser or encumbrancer that obtains\r\nan interest in the\
+        \ property after the death of the recipient and before\r\nthe department records\
+        \ either its lien or the request for notice of\r\ntransfer or encumbrance\
+        \ as provided by section 1 of this act.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d)\
+        \ The department may not enforce a lien provided by this\r\nsubsection against\
+        \ any property right that vested prior to July 1,\r\n2005.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8)(a)\
+        \ Subject to the requirements of 42 U.S.C. Sec. 1396p(a) and\r\nthe conditions\
+        \ of this subsection (8), the department is authorized to\r\nfile a lien against\
+        \ the property of an individual prior to his or her\r\ndeath, and to seek\
+        \ adjustment and recovery from the individual's estate\r\nor sale of the property\
+        \ subject to the lien, if:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(i) The individual\
+        \ is an inpatient in a nursing facility,\r\nintermediate care facility for\
+        \ individuals with mental retardation, or\r\nother medical institution; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ii)\
+        \ The department has determined after notice and opportunity for\r\na hearing\
+        \ that the individual cannot reasonably be expected to be\r\ndischarged from\
+        \ the medical institution and to return home.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)\
+        \ If the individual is discharged from the medical facility and\r\nreturns\
+        \ home, the department shall dissolve the lien.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(9)</u>\
+        \ The department is authorized to adopt rules to effect recovery\r\nunder\
+        \ this section.  The department may adopt by rule later enactments\r\nof the\
+        \ federal laws referenced in this section.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(8)</STRIKE>))\
+        \ <u>(10)</u> It is the responsibility of the department to fully\r\ndisclose\
+        \ in advance verbally and in writing, in easy to understand\r\nlanguage, the\
+        \ terms and conditions of estate recovery to all persons\r\noffered long-term\
+        \ care services subject to recovery of payments.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(9)</STRIKE>))\
+        \ <u>(11)</u> In disclosing estate recovery costs to potential\r\nclients,\
+        \ and to family members at the consent of the client, the\r\ndepartment shall\
+        \ provide a written description of the community service\r\noptions.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(10)\
+        \ The department of social and health services shall develop\r\nan implementation\
+        \ plan for notifying the client or his or her legal\r\nrepresentative at least\
+        \ quarterly of the types of services used and the\r\ncost of those services\
+        \ (debt) that will be charged against the estate. \r\nThe estate planning\
+        \ implementation plan shall be submitted by December\r\n12, 1999, to the appropriate\
+        \ standing committees of the house of\r\nrepresentatives and the senate, and\
+        \ to the joint legislative and\r\nexecutive task force on long-term care.</STRIKE>))\"\
+        <!-- field: --><BR></P></BlockText></AmendItem></AmendSection><AmendSection><P><u><b>SHB\
+        \ 2304</b></u>&nbsp; - <Floor>S AMD</Floor><AmendNumber>658</AmendNumber><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--\
+        \ field: Sponsors -->By Senator Prentice<!-- field: --><P align=\"right\"\
+        ><b>ADOPTED 04/23/2005</b></P></P><AmendItem><P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;On\
+        \ page 1, line 2 of the title, after \"debts;\" strike the remainder\r\nof\
+        \ the title and insert \"amending RCW 65.04.050, 6.13.080, 43.20B.030,\r\n\
+        and 43.20B.080; adding a new section to chapter 43.20B RCW; and adding\r\n\
+        a new section to chapter 64.04 RCW.\"</P></AmendItem></AmendSection><center><b>---\
+        \ END ---</b></center></font></body>\r\n</html>"
+    headers:
+      Accept-Ranges:
+      - bytes
+      Content-Type:
+      - text/html
+      Date:
+      - Fri, 18 Dec 2026 15:42:49 GMT
+      ETag:
+      - '"0fb61fad85cd1:0"'
+      Last-Modified:
+      - Wed, 29 Aug 2012 06:11:26 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Vary:
+      - Accept-Encoding
+      X-Powered-By:
+      - ASP.NET
+      content-length:
+      - '19103'
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -12,6 +12,7 @@ import duckdb
 import pytest
 
 import usa_wa_pipeline
+from usa_wa_pipeline.conformed.amendments import AMENDMENTS_SCHEMA
 from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA
 from usa_wa_pipeline.conformed.entities import ORG_SCHEMA, PERSON_SCHEMA
@@ -34,6 +35,7 @@ from usa_wa_pipeline.conformed.spans import ASSIGNMENT_SCHEMA
 from usa_wa_pipeline.conformed.winners import SEAT_WINNER_SCHEMA
 from usa_wa_pipeline.matching.roster_wsl import LINK_SCHEMA
 from usa_wa_pipeline.registry_read import CROSSWALK_SCHEMA
+from usa_wa_pipeline.staging.amendments import AMENDMENT_DOCUMENT_SCHEMA, AMENDMENT_SCHEMA
 from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.fetches import FETCH_SCHEMA
@@ -70,6 +72,8 @@ MODEL_SCHEMAS = {
     "stg_sos_archive_house": ARCHIVE_HOUSE_SCHEMA,
     "stg_sos_election": ELECTION_SCHEMA,
     "stg_sos_results": RESULT_SCHEMA,
+    "stg_wsl_amendment_documents": AMENDMENT_DOCUMENT_SCHEMA,
+    "stg_wsl_amendments": AMENDMENT_SCHEMA,
     "stg_wsl_bill_actions": ACTION_SCHEMA,
     "stg_wsl_bill_companions": COMPANION_SCHEMA,
     "stg_wsl_bill_sponsors": BILL_SPONSOR_SCHEMA,
@@ -82,6 +86,7 @@ MODEL_SCHEMAS = {
     "stg_wsl_meetings": MEETING_SCHEMA,
     "stg_wsl_sponsors": SPONSOR_SCHEMA,
     "match_roster_wsl": LINK_SCHEMA,
+    "amendments": AMENDMENTS_SCHEMA,
     "assignments": ASSIGNMENT_SCHEMA,
     "bill_actions": BILL_ACTION_SCHEMA,
     "bill_companions": BILL_COMPANION_SCHEMA,

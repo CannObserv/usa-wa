@@ -212,6 +212,37 @@ def parse_committee_reported_resource_id(
     )
 
 
+# --- AmendmentService and LegislativeDocumentService (#719) ------------------------------
+#
+# Neither begins another prefix nor is begun by one (staging selects by ``startswith``).
+
+#: ``amendments:<year>`` drives ``AmendmentService.GetAmendments(year)``.
+AMENDMENTS_RESOURCE_PREFIX = "amendments:"
+#: ``amendment-documents:<biennium>`` drives
+#: ``LegislativeDocumentService.GetAllDocumentsByClass(biennium, "Amendments")``.
+AMENDMENT_DOCUMENTS_RESOURCE_PREFIX = "amendment-documents:"
+
+
+def amendments_resource_id(year: int) -> str:
+    """Build ``amendments:<year>``."""
+    return f"{AMENDMENTS_RESOURCE_PREFIX}{year}"
+
+
+def parse_amendments_resource_id(resource_id: str) -> int:
+    """Parse ``amendments:<year>`` → year."""
+    return int(_without_prefix(resource_id, AMENDMENTS_RESOURCE_PREFIX))
+
+
+def amendment_documents_resource_id(biennium: str) -> str:
+    """Build ``amendment-documents:<biennium>``."""
+    return f"{AMENDMENT_DOCUMENTS_RESOURCE_PREFIX}{biennium}"
+
+
+def parse_amendment_documents_resource_id(resource_id: str) -> str:
+    """Parse ``amendment-documents:<biennium>`` → biennium."""
+    return _without_prefix(resource_id, AMENDMENT_DOCUMENTS_RESOURCE_PREFIX)
+
+
 def _without_prefix(resource_id: str, prefix: str) -> str:
     if not resource_id.startswith(prefix):
         raise ValueError(f"not a {prefix!r} resource id: {resource_id!r}")

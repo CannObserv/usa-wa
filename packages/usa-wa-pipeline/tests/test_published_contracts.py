@@ -35,6 +35,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     OFFICER_KINDS,
     PROJECTED_OFFICER_KINDS,
 )
+from usa_wa_pipeline.conformed.amendments import SPONSOR_RESOLUTIONS
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
 from usa_wa_pipeline.conformed.legislation import (
     BILL_NAMESPACES,
@@ -193,6 +194,8 @@ DECLARED_ENUMS = {
     ("bill_sponsorships", "observation"): SPONSOR_OBSERVATIONS,
     ("bill_sponsorships", "sponsor_type"): SPONSOR_TYPES,
     ("bill_sponsorships", "sponsor_kind"): SPONSOR_KINDS,
+    ("amendments", "sponsor_kind"): SPONSOR_KINDS,
+    ("amendments", "sponsor_resolution"): SPONSOR_RESOLUTIONS,
 }
 
 #: The #28 datasets (D1), each one resource per biennium (D1b S2).
@@ -241,7 +244,7 @@ def test_only_the_new_vocabularies_declare_an_enum() -> None:
 
 
 @pytest.mark.parametrize(
-    "name", ["persons", "assignments", "roles", "role_periods", *LEGISLATION_DATASETS]
+    "name", ["persons", "assignments", "roles", "role_periods", *LEGISLATION_DATASETS, "amendments"]
 )
 def test_every_field_of_the_release_is_described(name: str) -> None:
     dataset = _dataset(name)
@@ -257,6 +260,20 @@ def test_the_legislation_datasets_are_conformed_first_releases_one_file_per_bien
     assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
     assert dataset.partition_by == "biennium"
     assert dataset.min_rows
+
+
+def test_amendments_is_a_conformed_first_release_one_file_per_biennium() -> None:
+    """#719 D2: partitioned like #28's datasets, with a floor."""
+    dataset = _dataset("amendments")
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert dataset.partition_by == "biennium"
+    assert dataset.min_rows
+
+
+def test_the_amendment_staging_is_not_published() -> None:
+    """As for #28: staging is the lineage surface, and every row carries its resource id."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not {n for n in names if n.startswith("stg_wsl_amendment")}
 
 
 def test_the_legislation_staging_is_not_published() -> None:

@@ -1,0 +1,6 @@
+name	url	status	bytes	sha256	fetched_utc	resource_id
+ldoc_all_1991-92_amendments	https://wslwebservices.leg.wa.gov/LegislativeDocumentService.asmx#GetAllDocumentsByClass	200	2074315	d6c9d7d51405fcaeeb3184b672a09fd46e159cb7bcf7ca1019c471c29ba31c80	2026-12-18T17:16:40Z	research:719:ldoc_all_1991-92_amendments
+ldoc_all_2001-02_amendments	https://wslwebservices.leg.wa.gov/LegislativeDocumentService.asmx#GetAllDocumentsByClass	200	2148321	b99c5366a447d64baffe0eba1415086a2bf4ea916e0047650cb9b057dfbbd71d	2026-12-18T17:16:39Z	research:719:ldoc_all_2001-02_amendments
+ldoc_all_2025-26_amendments	https://wslwebservices.leg.wa.gov/LegislativeDocumentService.asmx#GetAllDocumentsByClass	200	3713048	4ca4de1de90528e220cc9b29ed554ad0bf5560176b42bdfb65f83906bb5e4f59	2026-12-18T17:16:28Z	research:719:ldoc_all_2025-26_amendments
+ldoc_all_2025-26_bills	https://wslwebservices.leg.wa.gov/LegislativeDocumentService.asmx#GetAllDocumentsByClass	200	4805348	bba5b1fd9b7065f5c6168e305f956fc6120cc852d698654ed7c9f0fc0e566664	2026-12-18T17:16:41Z	research:719:ldoc_all_2025-26_bills
+ldoc_all_2021-22_bills	https://wslwebservices.leg.wa.gov/LegislativeDocumentService.asmx#GetAllDocumentsByClass	200	3711933	eff2335afb4777fc01fa1bcd044be8f4a173abd27a3c353d913c3a849ae17b00	2026-12-19T00:12:46Z	research:719:ldoc_all_2021-22_bills

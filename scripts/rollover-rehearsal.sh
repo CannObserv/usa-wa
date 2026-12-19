@@ -88,7 +88,7 @@ export PIPELINE_NIGHTLY_REHEARSAL="$scratch"
 export PIPELINE_NIGHTLY_ROOT="$code_root"
 
 UV="${PIPELINE_NIGHTLY_UV:-/usr/local/bin/uv run --frozen --no-sync}"
-harvests="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_legislature.legislation.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest usa_wa_adapter_legislature.leg_documents.raw_harvest"
+harvests="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_legislature.legislation.raw_harvest usa_wa_adapter_legislature.amendments.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest usa_wa_adapter_legislature.leg_documents.raw_harvest"
 if [ "$scenario" = replay ]; then
   # Since #599 the nightly lands the next biennium's WSL wires every morning, so the copied
   # store already is the published case: replaying it asks upstream nothing (#451).

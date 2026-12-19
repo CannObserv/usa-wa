@@ -1,0 +1,38 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - usa-wa-research/1.0 (+https://github.com/CannObserv/usa-wa/issues/719)
+    method: GET
+    uri: http://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Amendments/House/2389-S2%20AMH%20BERG%20WICM%20946.htm
+  response:
+    body:
+      string: '<head><title>Document Moved</title></head>
+
+        <body><h1>Object Moved</h1>This document may be found <a HREF="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Amendments/House/2389-S2
+        AMH BERG WICM 946.htm">here</a></body>'
+    headers:
+      Content-Length:
+      - '221'
+      Content-Type:
+      - text/html; charset=UTF-8
+      Date:
+      - Fri, 18 Dec 2026 15:43:02 GMT
+      Location:
+      - https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Amendments/House/2389-S2
+        AMH BERG WICM 946.htm
+      Server:
+      - Microsoft-IIS/10.0
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 301
+      message: Moved Permanently
+version: 1
