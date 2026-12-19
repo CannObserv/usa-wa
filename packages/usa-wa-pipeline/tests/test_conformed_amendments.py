@@ -125,19 +125,94 @@ def test_a_member_sponsor_resolves_with_the_bill_and_the_chamber() -> None:
     assert counters["resolved"] == 1
 
 
-def test_a_namesake_resolves_on_the_initialled_form_only() -> None:
+def test_a_namesake_resolves_on_the_initialled_form() -> None:
     """The wire writes a same-chamber namesake ``Wilson, C.`` (Q4)."""
     members = [member("100", "Wilson", "Claire"), member("101", "Wilson", "Lisa")]
     staged = [
         staged_amendment("A", sponsor_name="Wilson, C."),
-        staged_amendment("B", sponsor_name="Wilson"),
+        staged_amendment("B", sponsor_name="Wilson, L."),
+    ]
+    rows, _ = build(staged, members=members, documents=[])
+    assert [(r["name"], r["sponsor_resolution"], r["sponsor_wsl_id"]) for r in rows] == [
+        ("A", "resolved", "100"),
+        ("B", "resolved", "101"),
+    ]
+
+
+def test_a_bare_namesake_resolves_to_the_one_never_written_with_an_initial() -> None:
+    """2007-08 House: ``Sullivan, B.`` is Brian, and the bare ``Sullivan`` (drafting code SULP
+    on 9 of its 10 rows) is Pat, the one namesake the biennium never writes with an initial."""
+    members = [member("7240", "Sullivan", "Brian"), member("1218", "Sullivan", "Pat")]
+    staged = [
+        staged_amendment("A", sponsor_name="Sullivan, B."),
+        staged_amendment("B", sponsor_name="Sullivan"),
     ]
     rows, counters = build(staged, members=members, documents=[])
     assert [(r["name"], r["sponsor_resolution"], r["sponsor_wsl_id"]) for r in rows] == [
-        ("A", "resolved", "100"),
-        ("B", "ambiguous", None),
+        ("A", "resolved", "7240"),
+        ("B", "resolved", "1218"),
     ]
-    assert counters["ambiguous"] == 1
+    assert (counters["ambiguous"], counters["sponsor_eliminated"]) == (0, 1)
+
+
+def test_a_bare_namesake_stays_ambiguous_when_no_initial_is_written() -> None:
+    members = [member("7240", "Sullivan", "Brian"), member("1218", "Sullivan", "Pat")]
+    rows, counters = build(
+        [staged_amendment("B", sponsor_name="Sullivan")], members=members, documents=[]
+    )
+    assert [(r["sponsor_resolution"], r["sponsor_wsl_id"]) for r in rows] == [("ambiguous", None)]
+    assert counters["sponsor_eliminated"] == 0
+
+
+def test_a_bare_namesake_stays_ambiguous_when_two_remain() -> None:
+    """2027-28 House seats three Bergs: one initial written leaves two candidates."""
+    members = [
+        member("1", "Berg", "April"),
+        member("2", "Berg", "David"),
+        member("3", "Berg", "Reedy"),
+    ]
+    staged = [
+        staged_amendment("A", sponsor_name="Berg, A."),
+        staged_amendment("B", sponsor_name="Berg"),
+    ]
+    rows, _ = build(staged, members=members, documents=[])
+    assert [r["sponsor_resolution"] for r in rows] == ["resolved", "ambiguous"]
+
+
+def test_an_initial_eliminates_only_within_its_biennium_and_chamber() -> None:
+    members = [
+        member("7240", "Sullivan", "Brian"),
+        member("1218", "Sullivan", "Pat"),
+        member("7240", "Sullivan", "Brian", biennium="2005-06"),
+        member("1218", "Sullivan", "Pat", biennium="2005-06"),
+        member("9", "Sullivan", "Bea", "Senate"),
+    ]
+    staged = [
+        staged_amendment("A", biennium="2005-06", sponsor_name="Sullivan, B."),
+        staged_amendment("B", sponsor_name="Sullivan"),
+        staged_amendment("C", agency="Senate", sponsor_name="Sullivan, B."),
+    ]
+    rows, _ = build(staged, members=members, documents=[])
+    assert [(r["name"], r["sponsor_resolution"]) for r in rows] == [
+        ("A", "resolved"),
+        ("B", "ambiguous"),
+        ("C", "resolved"),
+    ]
+
+
+def test_an_ambiguous_initial_eliminates_no_one() -> None:
+    """``Hunt, S.`` naming two members says nothing about which one it is."""
+    members = [
+        member("1", "Hunt", "Sam"),
+        member("2", "Hunt", "Sara"),
+        member("3", "Hunt", "Graham"),
+    ]
+    staged = [
+        staged_amendment("A", sponsor_name="Hunt, S."),
+        staged_amendment("B", sponsor_name="Hunt"),
+    ]
+    rows, _ = build(staged, members=members, documents=[])
+    assert [r["sponsor_resolution"] for r in rows] == ["ambiguous", "ambiguous"]
 
 
 def test_a_member_is_matched_within_the_floor_s_chamber_only() -> None:
@@ -230,9 +305,30 @@ def test_a_bill_no_version_matches_publishes_with_no_bill_key_and_is_counted() -
 
 
 def test_a_document_is_joined_on_biennium_and_name() -> None:
+    """Another biennium's document is not this row's: the floor row keeps its own agency."""
     documents = [staged_document(biennium="2023-24", chamber="Senate")]
     rows, _ = build([staged_amendment()], documents=documents)
+    assert rows[0]["chamber"] == "House"
+
+
+def test_a_floor_amendment_without_a_document_takes_its_agency_as_chamber() -> None:
+    """15 rows WSL serves ``DocumentExists=false``; agency agrees with the document's chamber
+    on all 29,212 floor rows that have both (2026-12-19)."""
+    rows, _ = build([staged_amendment(agency="Senate", document_exists=False)], documents=[])
+    assert rows[0]["chamber"] == "Senate"
+
+
+def test_a_committee_amendment_without_a_document_has_no_chamber() -> None:
+    staged = [staged_amendment(amendment_type="Committee", agency=None, sponsor_name=None)]
+    rows, _ = build(staged, documents=[])
     assert rows[0]["chamber"] is None
+
+
+def test_the_document_s_chamber_wins_over_the_agency() -> None:
+    rows, _ = build(
+        [staged_amendment(agency="House")], documents=[staged_document(chamber="Senate")]
+    )
+    assert rows[0]["chamber"] == "Senate"
 
 
 def test_rows_keep_the_staged_order() -> None:

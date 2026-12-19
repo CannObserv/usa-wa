@@ -632,7 +632,7 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
         "first year's sessions, an even year its second's."
     ),
     "name": FieldDoc(
-        "WSL's amendment document name (5195-S AMH THAR H2391.1): opaque, never parsed."
+        "WSL's amendment document name (5195-S AMH THAR H2391.1), trimmed: opaque, never parsed."
     ),
     "floor_number": FieldDoc("The floor amendment number; 0 where none was assigned."),
     "ordinal": FieldDoc(
@@ -655,8 +655,8 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
         "committee amendment and on some floor rows."
     ),
     "chamber": FieldDoc(
-        "The amendment's chamber, House or Senate, from WSL's amendment document list; null "
-        "for a biennium whose list is not held."
+        "The amendment's chamber, House or Senate: from WSL's amendment document list, else "
+        "(no document) the floor's agency; null for a committee amendment with no document."
     ),
     "sponsor_name": FieldDoc(
         "The sponsor as WSL writes it: a member's last name (Wilson, C. for a same-chamber "
@@ -673,8 +673,9 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
     ),
     "sponsor_resolution": FieldDoc(
         "resolved: one member of the floor's chamber, or one committee of the biennium (in the "
-        "amendment's chamber where known), answers to the name; ambiguous: several do; "
-        "unmatched: none does; none: WSL names no sponsor.",
+        "amendment's chamber where known), answers to the name; for a bare last name several "
+        "members share, one left once those the biennium writes with an initial are set aside; "
+        "ambiguous: several do; unmatched: none does; none: WSL names no sponsor.",
         enum=("resolved", "ambiguous", "unmatched", "none"),
     ),
     "description": FieldDoc("WSL's description (Striker), as given."),

@@ -432,14 +432,24 @@ registry kind, so the registrar is untouched.
 - **The bill** joins `bill_versions` on `(biennium, bill_id)`: `bill_key` and
   `bill_version_entity_id`, both null where no version matches (6 rows, `HR 4602` 2021,
   counted `bill_unmatched`).
-- **The chamber** is `stg_wsl_amendment_documents.chamber` on `(biennium, name)` (E1); null for
-  a biennium whose list is not held.
+- **The chamber** is `stg_wsl_amendment_documents.chamber` on `(biennium, name)` (E1).
+  - With no document, it is the floor's `agency`. The two agree on all 29,212 floor rows that
+    have both. 15 rows need this; WSL serves them `DocumentExists=false`.
+  - Otherwise it is null: 2 committee amendments from 2010 that have no sponsor, agency or
+    document.
+  - Both sides' `name` is trimmed. 2013's `5805 AMS .... S2028.1 ` is the one padded name.
 - **The sponsor** is matched by name, never parsed (#719 Q4). A row with `agency` set matches
   the members of that chamber that biennium (`stg_wsl_sponsors`) on `last_name` or
   `<last_name>, <first initial>.`, the wire's form for a same-chamber namesake; any other
   matches the biennium's committees (`stg_wsl_committees`) on `name`, in the document's chamber
   when known. One candidate is `resolved`, several `ambiguous`, none `unmatched`; no name is
-  `none`. The id goes through the person or org crosswalk (`entity_index`, which follows
+  `none`. **Elimination:** WSL writes same-chamber namesakes with an initial in 8 of the 9
+  cases since 2003. 2007-08's House is the exception: Brian Sullivan is `Sullivan, B.` and Pat
+  is a bare `Sullivan`. A bare last name that several members answer to sets aside each member
+  the biennium's rows already write with an initial, using an initialled form that names that
+  member alone. If one member is left, the row resolves and is counted `sponsor_eliminated`.
+  The drafting code `SULP` on 9 of the 10 rows confirms Pat; it is evidence only, never
+  parsed. The id goes through the person or org crosswalk (`entity_index`, which follows
   merges). `amendments_sponsor_unmatched` and `amendments_sponsor_unregistered` (resolved, no
   entity) warn; `ambiguous` is counted, not warned.
 
@@ -451,7 +461,9 @@ unmatched, 0 unregistered. The three models build in about 6 s; the dataset is 1
 Re-measured 2026-12-19, after `--documents-history` landed the 11 missing lists (2003-04 →
 2023-24): `chamber` is set on 36,104 rows. The 17 without one have no document in the list,
 and 2 of them are committee amendments. All 2,677 committee sponsors now resolve. That leaves
-10 ambiguous rows, the 2007-08 House `Sullivan`, a real namesake.
+10 ambiguous rows, the 2007-08 House `Sullivan`, a real namesake. The elimination rule and
+the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve to Pat) and
+`chamber` to 36,119 of 36,121.
 
 ## Conformed: the citations chain (#313)
 
