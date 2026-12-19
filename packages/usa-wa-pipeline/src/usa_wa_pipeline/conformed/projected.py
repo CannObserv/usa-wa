@@ -304,11 +304,13 @@ def _slate_member(
         fold_token(_text(row.get("first_name")) or ""),
     )
     whole = {m: v for m, v in listed.items() if v[0] == surname}
-    named = whole or {m: v for m, v in listed.items() if surname and surname in surname_parts(v[2])}
-    if not named:
+    matched = whole or {
+        m: v for m, v in listed.items() if surname and surname in surname_parts(v[2])
+    }
+    if not matched:
         return None, REFUSAL_MEMBER_NOT_LISTED, None
     found: dict[str, str] = {}
-    for member, (_, folded_first, _, raw_first) in named.items():
+    for member, (_, folded_first, _, raw_first) in matched.items():
         form = _first_matches(first, folded_first, raw_first)
         if form is not None:
             found[member] = form if whole else FORM_SURNAME_PART

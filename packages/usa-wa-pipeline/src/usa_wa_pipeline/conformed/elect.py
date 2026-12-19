@@ -158,8 +158,8 @@ def _winners(
                 if whole_surname_misses(house, ld, entry.folded_last):
                     _log_part_match(biennium, entry.member_id, seat, entry.folded_last)
     senate = build_senate_winners(wire)
-    named = _senate_named(biennium, rows, senate)
-    for ld, members in named.items():
+    listed = _senate_named(biennium, rows, senate)
+    for ld, members in listed.items():
         # party breaks a tie, as position_for does for the House; it never refuses the one
         # listed senator the winner's ballot name carries (CR 1)
         if len({m for m, _ in members}) > 1 and senate[ld].party_slug is not None:

@@ -182,10 +182,10 @@ def _display_name(value: Any) -> str | None:
     union carries, and the only thing standing between that and a published
     blank is that two of the three call sites happen to test truthiness.
     """
-    named = _name(value)
-    if not named:
-        return named
-    return _name(strip_position_suffix(strip_tenure_notes(named)))
+    name = _name(value)
+    if not name:
+        return name
+    return _name(strip_position_suffix(strip_tenure_notes(name)))
 
 
 def _split_side_of_keys(rows: list[tuple[str, int]]) -> dict[str, bool]:
