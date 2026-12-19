@@ -49,10 +49,16 @@ generic one.
 - **The bill join is complete**, given #28's backfill: 36,128 of 36,134 rows join
   `bill_versions` on `(biennium, BillId)`. The 6 misses are 2021's `HR 4602`, a resolution.
   It is never introduced:
-  - WSL's `ByYear` lists skip the number, and no other wire names it.
+  - WSL's `ByYear` lists skip the number.
   - Its 6 floor amendments target pages 15–26 and none has a floor action.
-  - The House ran on temporary rules that winter (`HR 4600`, `4605`, `4608`) and adopted
-    permanent rules as `HR 4610` on 02-25, so a rules draft is plausible but unconfirmed.
+  - 2021-22's bill-document list (`research:719:ldoc_all_2021-22_bills`, 12-19, one call)
+    holds an untitled original text, `4602-.htm`, created 01-27. That is two days before
+    `HR 4605` renewed the temporary House rules (also `HR 4600` and `4608`); permanent rules
+    came as `HR 4610` on 02-25. So a rules draft is likely, though nothing names it.
+  - 2025's unlisted `HR 4606` has the same shape: untitled, created 54 minutes before
+    `EHR 4607`, the permanent rules.
+  - The list also explains 2021's other gap. `HR 4604` is "Black history month", created 7
+    minutes after `HR 4603` of the same title: a duplicate, never introduced.
 
   Unlisted numbers are a WSL trait, and the pipeline loses none of them: the `ByYear` lists
   skip 32 House resolution numbers in 1993–2026, and `bill_versions` has the same 32 gaps.
