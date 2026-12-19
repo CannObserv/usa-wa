@@ -16,6 +16,7 @@ purpose (``chamber_move_departures``): docs/PIPELINE-CONFORMED-ENTITIES.md.
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterable
 from typing import Any
 
@@ -42,3 +43,10 @@ def named_frame(frame: pd.DataFrame) -> pd.DataFrame:
     if STUB not in frame.columns:
         return frame
     return frame[~frame[STUB].fillna(False).astype(bool)]
+
+
+def stubs_by_biennium(rows: Iterable[dict[str, Any]]) -> dict[str, int]:
+    """How many of ``rows`` are stubs, per biennium, in biennium order; a biennium with
+    none is left out. ``registry_coverage`` reports it nightly, never gated."""
+    counts = Counter(str(row.get("biennium")) for row in rows if is_stub(row))
+    return dict(sorted(counts.items()))

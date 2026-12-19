@@ -228,6 +228,40 @@ def test_a_build_missing_an_input_degrades_rather_than_passing(over, reason):
     assert result.counters[reason] is True
 
 
+def test_the_wsl_stubs_are_counted_per_biennium_and_never_gated():
+    """#755: an informational count of WSL's name-blanked stubs per biennium, in both
+    staging datasets that carry the flag, so a new pattern (a 2027-28 roll of departures,
+    say) is noticed rather than absorbed. Bienniums without a stub are left out."""
+    stub = {"name": " ", "first_name": None, "last_name": None, "district": None, "stub": True}
+    sponsors = [
+        sponsor_row(),
+        sponsor_row("7", biennium="2023-24", **stub),
+        sponsor_row("8", biennium="2023-24", **stub),
+        sponsor_row("9", **stub),
+    ]
+    first_seen = [
+        {
+            "biennium": "2023-24",
+            "member_id": "7",
+            "first_seen_at": "2026-11-25T08:03:42Z",
+            "stub": True,
+        },
+        {
+            "biennium": CURRENT,
+            "member_id": "100",
+            "first_seen_at": "2026-11-25T08:03:42Z",
+            "stub": False,
+        },
+    ]
+    result = _run(_staging(sponsors=sponsors, first_seen=first_seen))
+    assert result.counters["wsl_stubs"] == {
+        "sponsors": {"2023-24": 2, CURRENT: 1},
+        "first_seen": {"2023-24": 1},
+    }
+    assert "wsl_stubs" not in result.counters["integrity_failures"]
+    assert _run(_staging()).counters["wsl_stubs"] == {"sponsors": {}, "first_seen": {}}
+
+
 def test_the_committee_officers_are_reported_by_biennium_with_each_refusal_named():
     """#650: refusals are counted and named, never gated — a CAS title the build can't
     place costs the night nothing, and the operator reads which one and why."""

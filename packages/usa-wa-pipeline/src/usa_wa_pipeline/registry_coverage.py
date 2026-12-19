@@ -41,7 +41,10 @@ many of those no CAS signer evidences), kept ``observed`` or refused, each refus
 any Journal read from an issue other than its latest, which read no list (``not_latest``).
 Under its ``listed`` (#678), the directories' listings: per edition, how many were staged,
 joined to ids, confirmed a sighted or adopted tenure, built one alone (``listed_only``) or
-were refused, each refusal by name.
+were refused, each refusal by name. And ``wsl_stubs`` (#755): WSL's name-blanked stubs per
+biennium in ``stg_wsl_sponsors`` and ``stg_wsl_first_seen``, which every reader screens out
+(``usa_wa_pipeline.stubs``). Counted so a new pattern is noticed rather than absorbed: the
+2027-28 listing gaining its first stubs, or a biennium's count jumping.
 
 Exit ``0`` clean · ``1`` any gated counter nonzero · ``4`` degraded — the build
 holds no sponsors, no roster rows, or sponsors with no ballot rows. Each would
@@ -77,6 +80,7 @@ from usa_wa_pipeline.operator_read import operator_event_rows
 from usa_wa_pipeline.registrar import load_bill_version_keys
 from usa_wa_pipeline.registry_read import crosswalk_rows
 from usa_wa_pipeline.staging_read import load_staging
+from usa_wa_pipeline.stubs import stubs_by_biennium
 
 logger = get_logger(__name__)
 
@@ -205,6 +209,12 @@ def run_coverage(
     # #650: the committee officers' per-biennium join rate and every refusal by name —
     # reported, never gated: a title the build can't place is a finding, not a failed night
     counters["committee_officers"] = officer_report.counters(sample=_SAMPLE)
+    # #755: WSL's name-blanked stubs per biennium in both flagged staging datasets — reported,
+    # never gated, so a new pattern (a roll of departures into a new listing) is noticed
+    counters["wsl_stubs"] = {
+        "sponsors": stubs_by_biennium(staging["sponsors"]),
+        "first_seen": stubs_by_biennium(staging.get("first_seen", [])),
+    }
     unbound_versions = sorted(key for key in bill_version_keys if key not in bill_versions)
     counters["bill_versions"] = len(bill_version_keys)
     counters["unregistered_bill_versions"] = len(unbound_versions)
