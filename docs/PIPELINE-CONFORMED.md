@@ -448,6 +448,11 @@ range): 36,121 rows, 29,217 member and 2,218 committee sponsors resolved, 469 am
 2007-08 House `Sullivan`, 459 committees named in both chambers where no list is held), 0
 unmatched, 0 unregistered. The three models build in about 6 s; the dataset is 17 M.
 
+Re-measured 2026-12-19, after `--documents-history` landed the 11 missing lists (2003-04 →
+2023-24): `chamber` is set on 36,104 rows. The 17 without one have no document in the list,
+and 2 of them are committee amendments. All 2,677 committee sponsors now resolve. That leaves
+10 ambiguous rows, the 2007-08 House `Sullivan`, a real namesake.
+
 ## Conformed: the citations chain (#313)
 
 `models/conformed/citations.py` answers *how do we know this?* for every

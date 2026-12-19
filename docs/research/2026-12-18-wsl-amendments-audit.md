@@ -290,8 +290,9 @@ operations: `GetDocumentClasses(biennium)`, `GetDocuments(biennium, namedLike)`,
   included. `Agency` is null on those. In 2025-26, `Type` agrees with every non-null `Agency`
   (2,648 House, 959 Senate). It also decides the committee sponsor: all 366 committee-sponsored
   rows resolve to one committee by `(biennium, chamber, name)`, against 300 by `(biennium, name)`
-  alone. The 459 refusals in 2005-06 → 2023-24 were not re-measured; that needs one call per
-  biennium.
+  alone. The 459 refusals in 2005-06 → 2023-24 were re-measured on 2026-12-19, after
+  `--documents-history` landed those lists: all of them resolve, and `chamber` is set on
+  36,104 of 36,121 rows.
 - **For a text archive**, the lists are the index. They cover one call per class per biennium,
   every URL, and the create and modify dates of both formats, which is change detection without
   re-fetching a body. Every 1991-92 and 2001-02 document has a 2006-07 modify date (a bulk
