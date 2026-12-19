@@ -633,8 +633,8 @@ _STUB = (
 SPONSOR_FIELDS: dict[str, FieldDoc] = {
     "biennium": FieldDoc("The biennium of the GetSponsors listing (2025-26)."),
     "member_id": FieldDoc(
-        "WSL's member id, stable across endpoint, biennium and chamber; the person key "
-        "usa_wa_legislature:<member_id> in person_crosswalk."
+        "WSL's member id, stable across endpoint, biennium and chamber: the WSL person key in "
+        "person_crosswalk."
     ),
     "agency": FieldDoc(
         "The chamber of this tenure, House or Senate. A member who changed chambers has a row "
