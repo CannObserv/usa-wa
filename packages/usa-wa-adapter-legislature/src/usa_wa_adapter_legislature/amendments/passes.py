@@ -9,8 +9,10 @@ adoption stands for, is never asked. ``documents_held`` says whether the bienniu
 held before the night, for the job's unpublished-biennium signature.
 
 **The history** (:func:`documents_history`) is the operator's one-shot: each biennium's document
-list from :data:`DOCUMENTS_FLOOR` up to ``last`` that the store does not hold (11 calls on
-2026-12-18). It never runs in the nightly, so no historical request is made in session.
+list from :data:`DOCUMENTS_FLOOR` up to ``last`` that the store does not hold, a closed one never
+(11 calls; the live run of 2026-12-19 made 12, re-asking the adopted 2025-26 list, answered
+byte-identical, before ``CLOSED`` was checked here). It never runs in the nightly, so no
+historical request is made in session.
 """
 
 from __future__ import annotations
@@ -125,14 +127,18 @@ async def harvest_nightly(
 
 async def documents_history(store: RawStore, documents: Any, *, last: str) -> dict[str, Any]:
     """Each amendment document list from :data:`DOCUMENTS_FLOOR` to ``last`` the store does not
-    hold, adopted recordings first. Resumable: a held list is never asked again."""
-    counters = {**_counters(), "adopted": 0, "bienniums": []}
+    hold, adopted recordings first. Resumable: a held list is never asked again, and a closed one
+    (an adoption's target) never at all, since this run's adoptions are not yet in the index."""
+    counters = {**_counters(), "adopted": 0, "closed": 0, "bienniums": []}
     run = store.open_run()
     try:
         counters["adopted"] = len(adopt_held(run, store.latest()))
         landed = store.latest()
         for biennium in bienniums_in_range(DOCUMENTS_FLOOR, last):
             resource_id = amendment_documents_resource_id(biennium)
+            if resource_id in CLOSED:
+                counters["closed"] += 1
+                continue
             if resource_id in landed:
                 counters["landed_before"] += 1
                 continue

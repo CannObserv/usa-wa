@@ -115,3 +115,14 @@ async def test_the_history_asks_each_missing_biennium_once(tmp_path) -> None:
     client.calls.clear()
     await documents_history(store, client, last="2009-10")
     assert client.calls == []
+
+
+async def test_the_history_never_asks_an_adopted_list(tmp_path) -> None:
+    """The run that adopts a list must not ask it: adoption is buffered until the run closes,
+    so the store's index can't say it is held (the live run of 2026-12-19 re-asked 2025-26)."""
+    store = RawStore(tmp_path, WSL_SOURCE_SLUG)
+    client = FakeWSL()
+    counters = await documents_history(store, client, last="2025-26")
+    assert ("GetAllDocumentsByClass", "2025-26") not in client.calls
+    assert len(client.calls) == 11
+    assert counters["closed"] == 1

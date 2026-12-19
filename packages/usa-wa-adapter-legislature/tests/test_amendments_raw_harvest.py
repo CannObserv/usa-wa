@@ -111,8 +111,8 @@ async def test_the_history_one_shot_asks_up_to_the_biennium_before_the_filing_on
     assert result.outcome == "ok"
     asked = [arg for op, arg in client.calls]
     assert asked[0] == "2003-04"
-    assert asked[-1] == "2025-26"
-    assert len(asked) == 12  # 11 once 2025-26's recording is adopted (prod)
+    assert asked[-1] == "2023-24"  # 2025-26 is adopted (closed), never asked
+    assert len(asked) == 11
     assert not any(op == "GetAmendments" for op, _ in client.calls)
 
 
