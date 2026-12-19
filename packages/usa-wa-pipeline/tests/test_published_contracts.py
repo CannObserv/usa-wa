@@ -244,7 +244,17 @@ def test_only_the_new_vocabularies_declare_an_enum() -> None:
 
 
 @pytest.mark.parametrize(
-    "name", ["persons", "assignments", "roles", "role_periods", *LEGISLATION_DATASETS, "amendments"]
+    "name",
+    [
+        "persons",
+        "assignments",
+        "roles",
+        "role_periods",
+        *LEGISLATION_DATASETS,
+        "amendments",
+        "stg_wsl_sponsors",
+        "stg_wsl_first_seen",
+    ],
 )
 def test_every_field_of_the_release_is_described(name: str) -> None:
     dataset = _dataset(name)
@@ -435,3 +445,14 @@ def test_the_fetch_ledger_publishes_one_file_per_fetch_month() -> None:
     assert dataset.schema_version == "3.0.0"
     assert (dataset.partition_by, dataset.partition_grain) == ("fetched_at", "month")
     assert dataset.columns == dataset.releases[-2].columns
+
+
+@pytest.mark.parametrize(
+    ("name", "version"), [("stg_wsl_sponsors", "1.5.0"), ("stg_wsl_first_seen", "1.1.0")]
+)
+def test_the_stub_flag_is_a_minor_release_that_says_what_a_stub_is(name, version) -> None:
+    """#755: additive, so minor; the description is how a subscriber learns the shape."""
+    dataset = _dataset(name)
+    assert dataset.schema_version == version
+    assert dataset.columns[-3:] == ("stub", "source", "resource_id")
+    assert "name-blanked" in dataset.fields["stub"].description

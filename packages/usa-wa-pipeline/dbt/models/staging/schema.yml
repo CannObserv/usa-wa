@@ -20,6 +20,9 @@ models:
         data_tests: [not_null]
       - name: member_id
         data_tests: [not_null]
+      - name: stub
+        description: WSL's name-blanked row for a superseded or departed (member, chamber) tenure (#755); kept as evidence (#364).
+        data_tests: [not_null]
   - name: stg_wsl_first_seen
     description: One row per (biennium, member) — the earliest ARCHIVED ok sponsors wire listing them, across every run manifest (#600). An upper bound on WSL's listing date; evidence only for a biennium captured ahead of its term (2027-28 on, #599) — for earlier ones it is the archive's start.
     columns:
@@ -28,6 +31,9 @@ models:
       - name: member_id
         data_tests: [not_null]
       - name: first_seen_at
+        data_tests: [not_null]
+      - name: stub
+        description: No archived wire names the member that biennium, in either chamber (#755); a named sighting dates the row.
         data_tests: [not_null]
   - name: stg_wsl_committee_members
     description: One row per (biennium, committee, member, honorific) — chamber movers list twice (see tests/); committee key rides the resource id (#82).

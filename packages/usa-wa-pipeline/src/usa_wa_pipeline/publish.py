@@ -624,6 +624,58 @@ BILL_COMPANION_FIELDS: dict[str, FieldDoc] = {
     **_LEGISLATION_PROVENANCE,
 }
 
+_STUB = (
+    "a name-blanked stub: WSL's GetSponsors row for a superseded or departed (member, chamber) "
+    "tenure, with a real member_id but no first or last name, party or district"
+)
+
+#: ``stg_wsl_sponsors`` (#755: the first staging release to describe its fields).
+SPONSOR_FIELDS: dict[str, FieldDoc] = {
+    "biennium": FieldDoc("The biennium of the GetSponsors listing (2025-26)."),
+    "member_id": FieldDoc(
+        "WSL's member id, stable across endpoint, biennium and chamber: the WSL person key in "
+        "person_crosswalk."
+    ),
+    "agency": FieldDoc(
+        "The chamber of this tenure, House or Senate. A member who changed chambers has a row "
+        "for each in that biennium."
+    ),
+    "name": FieldDoc("WSL's Name (Sharon Shewmake), as served; a single space on a stub."),
+    "long_name": FieldDoc(
+        "WSL's LongName (Senator Shewmake), as served; the bare title on a stub."
+    ),
+    "first_name": FieldDoc("WSL's FirstName, as served; null on a stub."),
+    "last_name": FieldDoc("WSL's LastName, as served; null on a stub."),
+    "party": FieldDoc("WSL's party code (D, R), as served; null on a stub."),
+    "district": FieldDoc("The legislative district, as served; null on a stub."),
+    "stub": FieldDoc(
+        f"true for {_STUB}. The member left the Legislature, or moved to the other chamber, where "
+        "they have a named row. Kept as evidence (#364); never a listing of a sitting member."
+    ),
+    "source": FieldDoc("The raw-store source the row was read from: the WSL SOAP source."),
+    "resource_id": FieldDoc(
+        "The sponsors:<biennium> wire the row was read from; joins stg_raw_fetches."
+    ),
+}
+
+#: ``stg_wsl_first_seen`` (#600; #755 describes its fields).
+FIRST_SEEN_FIELDS: dict[str, FieldDoc] = {
+    "biennium": FieldDoc("The biennium of the sponsors listing."),
+    "member_id": FieldDoc("WSL's member id; one row per member and biennium, either chamber."),
+    "first_seen_at": FieldDoc(
+        "UTC (…Z): when the archive first held a named listing of the member for the biennium, "
+        "or, for a stub, its first stub sighting. An upper bound on WSL's own date, evidence "
+        "only from 2027-28 (captured ahead of its term)."
+    ),
+    "first_sha256": FieldDoc("The digest of the sponsors wire that sighting was read from."),
+    "stub": FieldDoc(
+        f"true when no archived wire names the member that biennium in either chamber: every "
+        f"sighting is {_STUB}. Such a row is no listing and no member-elect evidence."
+    ),
+    "source": FieldDoc("The raw-store source the row was read from: the WSL SOAP source."),
+    "resource_id": FieldDoc("The sponsors:<biennium> resource; joins stg_raw_fetches."),
+}
+
 #: The amendments dataset (#719 D2): one row per amendment offering, keyed structurally (D1).
 AMENDMENT_FIELDS: dict[str, FieldDoc] = {
     "biennium": FieldDoc("The biennium, YYYY-YY, of year. Each biennium is its own file."),
@@ -778,8 +830,15 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 ),
                 "frozen in place at the #385 cutover: the version it was already publishing",
             ),
+            ContractRelease(
+                "1.5.0",
+                tuple(SPONSOR_FIELDS),
+                "#755: + stub, flagging WSL's name-blanked rows for a superseded or departed "
+                "(member, chamber) tenure; the fields are described",
+            ),
         ),
         min_rows=2650,
+        fields=SPONSOR_FIELDS,
     ),
     PublishedDataset(
         "stg_wsl_first_seen",
@@ -792,8 +851,15 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "across every sponsors wire; a member-elect's first evidence. An upper bound on "
                 "WSL's own date, meaningful only from 2027-28 (captured ahead of its term)",
             ),
+            ContractRelease(
+                "1.1.0",
+                tuple(FIRST_SEEN_FIELDS),
+                "#755: + stub, true where no archived wire names the member that biennium; a "
+                "named sighting dates the row (no archived value moved); the fields are described",
+            ),
         ),
         min_rows=2650,
+        fields=FIRST_SEEN_FIELDS,
     ),
     PublishedDataset(
         "stg_wsl_committee_members",
