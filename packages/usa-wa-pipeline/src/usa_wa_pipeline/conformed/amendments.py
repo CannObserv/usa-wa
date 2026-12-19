@@ -2,7 +2,8 @@
 
 An amendment's identity is structural, ``(year, name, floor_number, ordinal)`` (D1): no
 registry kind. Each row carries its bill version through ``bill_versions`` on
-``(biennium, bill_id)``, its chamber from the amendment document list (E1), and its sponsor.
+``(biennium, bill_id)``, its chamber from the amendment document list (E1) or, with no document,
+its floor's ``agency`` (they agree on all 29,212 floor rows that have both), and its sponsor.
 
 The wire names a sponsor only by text (``SponsorName``), so the sponsor is matched (Q4), never
 parsed: a floor row's (``agency`` set) against the members of that chamber that biennium, on
@@ -10,6 +11,11 @@ parsed: a floor row's (``agency`` set) against the members of that chamber that 
 any other row's against the biennium's committees on ``name``, in the document's chamber when
 the document list is held. One candidate resolves, several are ``ambiguous``, none is
 ``unmatched``, and no name is ``none``. A refusal is published and counted, never dropped.
+
+**Elimination.** WSL writes same-chamber namesakes with an initial, except 2007-08's House,
+which writes Brian Sullivan ``Sullivan, B.`` and Pat a bare ``Sullivan``. A bare last name that
+several members answer to drops each member the biennium's rows already write with an initial
+(an initialled form that names exactly one member); one left resolves (``sponsor_eliminated``).
 """
 
 from __future__ import annotations
@@ -64,6 +70,7 @@ AMENDMENTS_SCHEMA = {
 }
 
 Candidates = dict[tuple[str, str | None, str], set[str]]
+Key = tuple[str, str | None, str]
 
 
 def _member_forms(member: dict[str, Any]) -> list[str]:
@@ -77,14 +84,32 @@ def _member_forms(member: dict[str, Any]) -> list[str]:
     return forms
 
 
-def _member_index(members: Iterable[dict[str, Any]]) -> Candidates:
-    """``(biennium, agency, written name)`` → the member ids it may name."""
+def _member_index(members: Iterable[dict[str, Any]]) -> tuple[Candidates, set[Key]]:
+    """``(biennium, agency, written name)`` → the member ids it may name, and the keys whose
+    name is an initialled form (``Sullivan, B.``)."""
     index: Candidates = {}
+    initialled: set[Key] = set()
     for member in members:
-        for form in _member_forms(member):
+        for place, form in enumerate(_member_forms(member)):
             key = (member["biennium"], member["agency"], form)
             index.setdefault(key, set()).add(member["member_id"])
-    return index
+            if place:
+                initialled.add(key)
+    return index, initialled
+
+
+def _written_with_an_initial(
+    staged: Iterable[dict[str, Any]], members: Candidates, initialled: set[Key]
+) -> set[Key]:
+    """``(biennium, agency, member id)`` of each member some row names by an initialled form
+    that answers to that member alone."""
+    written: set[Key] = set()
+    for amendment in staged:
+        key = (amendment["biennium"], amendment["agency"], amendment["sponsor_name"])
+        found = members.get(key, set())
+        if key in initialled and len(found) == 1:
+            written.add((key[0], key[1], next(iter(found))))
+    return written
 
 
 def _committee_index(committees: Iterable[dict[str, Any]]) -> Candidates:
@@ -98,25 +123,38 @@ def _committee_index(committees: Iterable[dict[str, Any]]) -> Candidates:
     return index
 
 
+def _eliminate(found: set[str], key: Key, initialled: set[Key], written: set[Key]) -> set[str]:
+    """A bare name's candidates less those the biennium writes with an initial."""
+    if len(found) < 2 or key in initialled:
+        return found
+    return {m for m in found if (key[0], key[1], m) not in written}
+
+
 def _match(
     amendment: dict[str, Any],
     chamber: str | None,
-    members: Candidates,
+    members: tuple[Candidates, set[Key], set[Key]],
     committees: Candidates,
-) -> tuple[str, str | None, str | None]:
-    """``(resolution, kind, wsl id)`` for one amendment's ``SponsorName`` (Q4)."""
+) -> tuple[str, str | None, str | None, bool]:
+    """``(resolution, kind, wsl id, eliminated)`` for one amendment's ``SponsorName`` (Q4)."""
     name = amendment["sponsor_name"]
     if not name:
-        return NO_SPONSOR, None, None
+        return NO_SPONSOR, None, None, False
+    eliminated = False
     if amendment["agency"]:
         kind = SPONSOR_KIND_PERSON
-        found = members.get((amendment["biennium"], amendment["agency"], name), set())
+        index, initialled, written = members
+        key = (amendment["biennium"], amendment["agency"], name)
+        found = index.get(key, set())
+        left = _eliminate(found, key, initialled, written)
+        eliminated = len(found) > 1 and len(left) == 1
+        found = left if eliminated else found
     else:
         kind = SPONSOR_KIND_COMMITTEE
         found = committees.get((amendment["biennium"], chamber, name), set())
     if len(found) == 1:
-        return RESOLVED, kind, next(iter(found))
-    return (AMBIGUOUS if found else UNMATCHED), None, None
+        return RESOLVED, kind, next(iter(found)), eliminated
+    return (AMBIGUOUS if found else UNMATCHED), None, None, False
 
 
 def amendment_rows(
@@ -131,20 +169,26 @@ def amendment_rows(
 ) -> tuple[list[dict[str, Any]], Counter]:
     """Staged amendments → ``amendments`` rows, in staged (key) order.
 
-    ``chamber`` is the document's, none when the biennium's list is not held. A bill no
+    ``chamber`` is the document's, else the floor's ``agency``, else none. A bill no
     published version matches keeps its row with no bill key (``bill_unmatched``). A resolved
     sponsor the matching crosswalk lacks keeps its id with no entity (``sponsor_unregistered``):
     a dbt ``warn`` names it."""
-    counters: Counter = Counter({r: 0 for r in SPONSOR_RESOLUTIONS})
+    counters: Counter = Counter({r: 0 for r in SPONSOR_RESOLUTIONS} | {"sponsor_eliminated": 0})
     chambers = {(d["biennium"], d["name"]): d["chamber"] for d in documents}
     bills = {(v["biennium"], v["bill_id"]): v for v in versions}
-    member_index, committee_index = _member_index(members), _committee_index(committees)
+    member_index, initialled = _member_index(members)
+    written = _written_with_an_initial(staged, member_index, initialled)
+    member_match = (member_index, initialled, written)
+    committee_index = _committee_index(committees)
     crosswalks = {SPONSOR_KIND_PERSON: persons, SPONSOR_KIND_COMMITTEE: orgs}
     rows = []
     for amendment in staged:
-        chamber = chambers.get((amendment["biennium"], amendment["name"]))
-        resolution, kind, wsl_id = _match(amendment, chamber, member_index, committee_index)
+        chamber = chambers.get((amendment["biennium"], amendment["name"])) or amendment["agency"]
+        resolution, kind, wsl_id, eliminated = _match(
+            amendment, chamber, member_match, committee_index
+        )
         counters[resolution] += 1
+        counters["sponsor_eliminated"] += eliminated
         entity_id = crosswalks[kind].get(sponsor_natural_key(wsl_id)) if kind else None
         if kind and entity_id is None:
             counters["sponsor_unregistered"] += 1

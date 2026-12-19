@@ -6,7 +6,9 @@ Two builders, one per staging model: ``AmendmentService.GetAmendments(year)`` ro
 ``(biennium, name)``), whose ``Type`` is the chamber a committee amendment's wire lacks (E1).
 
 The year and biennium a wire answers for come from its resource id. No upstream string is
-parsed: ``Name``, ``FloorAction`` and the document ``Description`` are carried as served.
+parsed: ``Name``, ``FloorAction`` and the document ``Description`` are carried as served, only
+trimmed (2013's ``5805 AMS .... S2028.1 `` is the one padded amendment name, and its document's
+name is not).
 """
 
 from __future__ import annotations
@@ -118,7 +120,7 @@ def _order(row: dict[str, Any]) -> tuple[bool, datetime, str, tuple[str, ...]]:
 def _numbered(rows: list[dict[str, Any]]) -> Iterator[tuple[int, dict[str, Any]]]:
     groups: dict[tuple[Any, Any], list[dict[str, Any]]] = {}
     for row in rows:
-        groups.setdefault((row.get("Name"), row.get("FloorNumber")), []).append(row)
+        groups.setdefault((_trim(row.get("Name")), row.get("FloorNumber")), []).append(row)
     for group in groups.values():
         yield from enumerate(sorted(group, key=_order), start=1)
 
@@ -131,8 +133,8 @@ def amendment_rows(
 
     ``ordinal`` numbers the rows sharing ``(name, floor_number)`` (the 42 conference pairs) by
     :func:`_order`, never by wire order (the wire sorts by ``FloorNumber`` and the pairs tie
-    at 0). ``floor_action`` and ``amendment_type`` are trimmed; WSL's ``0001-01-01`` is null;
-    a time is WSL's Pacific wall-clock, staged as UTC (:func:`_moment`).
+    at 0). ``name``, ``floor_action`` and ``amendment_type`` are trimmed; WSL's ``0001-01-01``
+    is null; a time is WSL's Pacific wall-clock, staged as UTC (:func:`_moment`).
     An empty year stages nothing."""
     rows = []
     for resource_id, body in latest_wires(store, AMENDMENTS_RESOURCE_PREFIX):
@@ -143,7 +145,7 @@ def amendment_rows(
                 {
                     "year": year,
                     "biennium": biennium,
-                    "name": row.get("Name"),
+                    "name": _trim(row.get("Name")),
                     "floor_number": row.get("FloorNumber"),
                     "ordinal": ordinal,
                     "bill_id": row.get("BillId"),
@@ -187,7 +189,7 @@ def amendment_document_rows(
         biennium = parse_amendment_documents_resource_id(resource_id)
         by_name: dict[Any, list[dict[str, Any]]] = {}
         for row in parse(body):
-            by_name.setdefault(row.get("Name"), []).append(row)
+            by_name.setdefault(_trim(row.get("Name")), []).append(row)
         for name, copies in by_name.items():
             row = max(copies, key=_recency)
             rows.append(

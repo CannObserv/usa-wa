@@ -201,6 +201,23 @@ def test_the_sentinel_date_is_null_and_padded_codes_are_trimmed(tmp_path) -> Non
     assert staged["amendment_type"] == "Floor"
 
 
+def test_a_padded_name_is_trimmed_and_numbers_with_its_twin(tmp_path) -> None:
+    """2013's ``5805 AMS .... S2028.1 `` is the one wire name with a trailing space; its
+    document's name has none. Trimmed, a twin with the same number shares its ordinals."""
+    padded = _amendment("5805 AMS .... S2028.1 ", FloorNumber=77, FloorAction="NOT CONSIDERED")
+    plain = _amendment("5805 AMS .... S2028.1", FloorNumber=77, FloorAction="ADOPTED")
+    store = _store(tmp_path, {"amendments:2013": _wire(padded, plain)})
+    assert [(r["name"], r["ordinal"]) for r in _amendments(store)] == [
+        ("5805 AMS .... S2028.1", 1),
+        ("5805 AMS .... S2028.1", 2),
+    ]
+
+
+def test_a_padded_document_name_is_trimmed(tmp_path) -> None:
+    store = _store(tmp_path, {"amendment-documents:2013-14": _wire(_document(Name=" X  "))})
+    assert [r["name"] for r in _documents(store)] == ["X"]
+
+
 def test_a_wsl_time_is_pacific_wall_clock_staged_as_utc(tmp_path) -> None:
     """WSL serves no offset; its times of day peak 10:00-21:00, the Pacific floor's hours
     (#719 CR 1). PST is UTC-8, PDT UTC-7; a date-only row is midnight Pacific."""
