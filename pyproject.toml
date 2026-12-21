@@ -21,7 +21,7 @@ dev = [
     # Read by scripts/tests/test_hook_registration_gate.py to parse
     # .pre-commit-config.yaml. Present transitively via pre-commit, but a gate
     # test must not depend on another package's dependency tree staying put.
-    "pyyaml>=6.0.4,<7",
+    "pyyaml>=6.0.5,<7",
     # The #704 signed-email tests mint throwaway RSA keys to sign a synthetic message.
     # Present transitively, declared for the same reason as pyyaml above.
     "cryptography>=51.0.1,<52",
@@ -30,9 +30,9 @@ dev = [
     "pytest-asyncio>=1.5.0,<2",
     "pytest-cov>=7.1.0,<8",
     "respx>=0.21,<1",
-    "ruff>=0.17.3,<1",
+    "ruff>=0.17.8,<1",
     "vcrpy>=9.4.2,<10",
-    "import-linter>=2.15,<3",
+    "import-linter>=2.18,<3",
 ]
 
 [tool.uv.sources]
