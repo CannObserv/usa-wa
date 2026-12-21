@@ -85,7 +85,7 @@ MVP itself is smaller: a section index that meets Observo's need.
 
 | Phase | What | Needs | Fetches |
 |---|---|---|---|
-| **P1, MVP** | The index: `statute_*` and `code_*` titles, chapters, sections with captions, and publications | the audit (done) | about 5,950 GETs once, then a probe each day |
+| **P1, MVP** | The index: `statute_*` and `code_*` titles, chapters, sections with captions, and publications | the audit (done) | about 6,280 GETs once, then a probe each day |
 | **P2** | Section text: preserved raw, normalized, and published as a versions manifest | P1, #748's storage decision | one GET per section file once (sized from P1), then only changed files |
 | **P3** | Status and lineage: repealed, expired, decodified, recodified, renumbered | P2 (the text's notes), a small audit | a few, for the audit |
 | **P4** | Links from the text: citations, history notes → session laws → bills, WAC → RCW authority, WAC → WSR filing | P2 | WSL `SessionLawService` calls (sized in P4) |
@@ -171,7 +171,7 @@ All in one place. The fetch rules in the last column bind every phase.
 
 | Host | `robots.txt` | Used for | Posture |
 |---|---|---|---|
-| `lawfilesext.leg.wa.gov` (the OCR file server) | 404 (#643 recording; P1 re-checks it) | P1 listings, digests, publish-info; P2 section files; P5 archives; #748's bill and amendment text | **Fetch.** `https://` directly; at most 1 request a second; a generic User-Agent; conditional GETs where the server sends validators; every test request recorded |
+| `lawfilesext.leg.wa.gov` (the OCR file server) | 404 (#643; re-checked 2026-12-21) | P1 listings, digests, publish-info; P2 section files; P5 archives; #748's bill and amendment text | **Fetch.** `https://` directly; at most 1 request a second; a generic User-Agent; conditional GETs where the server sends validators; every test request recorded |
 | `app.leg.wa.gov` (browse pages) | `Disallow: /` (#643) | nothing | **Never fetch.** Every link in a chapter digest points here, so a parser reads the text and never follows a link |
 | `wslwebservices.leg.wa.gov` (WSL SOAP) | `Disallow: /` (#643) | P4: `SessionLawService` (session law → bill). `RcwCiteAffectedService` as a cross-check only | **The published SOAP API, as production already uses it.** It publishes a support policy, "not … legally binding" ([12-01 note](../research/2026-12-01-committee-leadership-sources.md), line 67). It goes through the WSL limiter. `RcwCiteAffectedService` costs one call per cite, so it is never a bulk source |
 | `leg.wa.gov` | 404 (#643) | nothing here | none |
@@ -183,6 +183,7 @@ All in one place. The fetch rules in the last column bind every phase.
 | `LawPublishInfo/{Rcw,Wac}PublishInfo.xml` | currency date (+ WSR issue for WAC) | P1 |
 | `RCW/`, `WAC/` | title directories: 101 RCW, 228 WAC | P1 |
 | `RCW/<title>/` | chapter directories, each with a modified date | P1 |
+| `RCW/<title>/<title>/<title>.htm` | **the title digest:** title caption, every chapter with its caption | P1 |
 | `RCW/<title>/<chapter>/<chapter>.htm` | **the chapter digest:** chapter caption, every section's number and caption | P1 |
 | `RCW/<title>/<chapter>/` | one file per section with modified date and size, plus `*999` article markers that are **not** sections | P2 |
 | `RCW/<title>/<chapter>/<section>.htm` | the section text | P2 |
@@ -239,6 +240,7 @@ coverage. Resource ids carry the code, so keys never collide across sources:
 | publish-info | `rcw-publish` | `wac-publish` |
 | root listing | `rcw-root` | `wac-root` |
 | title listing | `rcw-title:<title>` | `wac-title:<title>` |
+| title digest | `rcw-title-digest:<title>` | `wac-title-digest:<title>` |
 | chapter digest | `rcw-digest:<chapter>` | `wac-digest:<chapter>` |
 | chapter listing (P2) | `rcw-chapter:<chapter>` | `wac-chapter:<chapter>` |
 | section file (P2) | `rcw-section:<cite>` | `wac-section:<cite>` |
@@ -290,10 +292,10 @@ published with `section_count` 0. It doesn't count as a failed parse.
 |---|---|---|
 | `title_key` | text, key | `rcw:9A` |
 | `title` | text | `9A` |
-| `caption` | text, nullable | the title's name. Null until its source is confirmed (§ Known limits) |
+| `caption` | text | the title's name, from the title's digest (`AGRICULTURE AND MARKETING`) |
 | `chapter_count` | integer | rows in `*_chapters` for this title |
 | `currency_date` | date | as above |
-| `source_url` | text | the title listing's URL |
+| `source_url` | text | the title digest's URL |
 
 **`statute_publications`** / **`code_publications`**: one row per currency date ever observed.
 
@@ -346,7 +348,7 @@ date** (the spec's call).
 - **The backfill, once.** A paced job (`ocrfiles-backfill`, on its own timer, like the
   legislation backfill) runs in this order:
   1. both codes' publish-info and root listings;
-  2. every title listing;
+  2. every title listing and title digest;
   3. every chapter digest.
 
   It is resumable, records every fetch with `record_fetch`, and stops at a per-run request cap.
@@ -371,9 +373,8 @@ date** (the spec's call).
   - The harvest's landed-vs-attempted outage count treats a 304 as landed. Two 304s are a quiet
     day, not an outage.
   - `digest_modified` and `*_publications.last_modified` read these headers.
-- **Coverage claims.** Each slug declares `index` (a `verified` RCW floor at the audit date) and
-  `currency` (`verified`). The WAC claims stay `assumed` until the build's first recorded WAC
-  title listing and digest confirm #752's shape.
+- **Coverage claims.** Each slug declares `index` and `currency`, both `verified` at the audit
+  date. The fixtures confirmed both codes' shapes (audit, fixtures 9–10).
 
 ## Network budget and timing
 
@@ -384,18 +385,21 @@ date** (the spec's call).
 | publish-info | 1 | 1 | 2 |
 | root listing | 1 | 1 | 2 |
 | title listings | 101 | 228 | 329 |
+| title digests | 101 | 228 | 329 |
 | chapter digests | ~2,785 | ~2,830 | ~5,615 |
-| **Total** | **~2,888** | **~3,060** | **~5,948** |
+| **Total** | **~2,989** | **~3,288** | **~6,277** |
 
-- That is about 1 h 40 min at 1 request a second. With a cap of 1,500 requests a run, it takes
+- That is about 1 h 45 min at 1 request a second. With a cap of 1,600 requests a run, it takes
   four nights.
 - Each digest is about 10 KB, about 60 MB in all, into the raw store.
 
 **Recurring.**
 
 - **Each day:** 2 conditional GETs.
-- **Per RCW publication** (a few a year): about 102 listings, plus the changed digests.
-- **Per WAC issue** (24 a year): about 229 listings, plus the changed digests. Add about 2,830
+- **Per RCW publication** (a few a year): about 102 listings, plus the title and chapter
+  digests that changed.
+- **Per WAC issue** (24 a year): about 229 listings, plus the title and chapter digests that
+  changed. Add about 2,830
   conditional GETs the first two times (§ Harvest and refresh).
 
 **The calendar** (session mode, owner 2026-12-11):
@@ -473,8 +477,14 @@ and says so.
 
 ## Later phases
 
-- **P3, status and lineage.** First, a small recorded audit: the 102 KB 69.50 digest, which
-  probably holds the dispositions table, and one recodified or decodified section. Then:
+- **P3, status and lineage.**
+  - **The WAC's dispositions are already in P1's wires.** Each WAC chapter digest ends in
+    `DISPOSITION OF SECTIONS FORMERLY CODIFIED IN THIS TITLE`, and each former section there has
+    its history note and `Repealed by WSR …` (audit, fixture 10).
+  - **The RCW's are not in the chapter digest:** 69.50's has none. P3 starts with a small
+    recorded audit of where the RCW records them (a section stub, the title digest, or the
+    archive), using one known repealed or recodified section.
+  - Then:
   - `*_section_dispositions` and `*_section_lineage` (§ Entities), built from the digests'
     disposition tables and the P2 text's notes;
   - never merges.
@@ -559,23 +569,23 @@ and says so.
   title 15's two chapters, and 69.50's 133 sections.
 - **Added:**
   - The chapter file is the chapter's digest, with captions. So a section index with captions
-    costs one GET per chapter, the same as #752's estimate.
+    costs one GET per chapter, the same as #752's estimate. Title captions add one GET per title.
   - Chapter listings carry six `*999` article markers in 69.50, which are not sections.
   - Every digest link points to `app.leg.wa.gov`.
 
-## P1's first recorded requests
+## P1's fixtures (recorded)
 
-Before the P1 parsers are built, the build makes these, each recorded with vcrpy as test
-fixtures:
+The owner approved these five GETs with the spec, and they were recorded on 2026-12-21
+(audit, fixtures 6–10). They are under `docs/research/cassettes/754/`, and the build copies
+them into the package's test cassettes rather than asking again.
 
-1. `lawfilesext`'s `robots.txt`;
-2. one WAC title listing;
-3. one WAC chapter digest;
-4. the 69.50 digest (102 KB): the hard case, with article headings and probably dispositions;
-5. one title-level file (`RCW  15   TITLE/`), for title captions.
+1. `lawfilesext`'s `robots.txt`: still 404;
+2. a WAC title listing (title 314);
+3. a WAC chapter digest (314-55), with its dispositions block;
+4. the 69.50 digest: article headings and a `NOTES:` block, no dispositions;
+5. a title digest (title 15): the title's caption and its chapters.
 
-That makes five GETs. They are fixtures, not the bulk fetch, so they don't wait for the
-budget's approval. The owner confirms them with this spec.
+With the seven earlier recordings, the P1 parsers have a fixture for every wire they read.
 
 ## Left to the builder
 
@@ -587,13 +597,11 @@ budget's approval. The owner confirms them with this spec.
 
 ## Known limits
 
-- **No WAC listing or digest was read.** The WAC claims stay `assumed` until the P1 build's
-  first recorded WAC requests.
-- **Title captions:** the title-level files (`RCW  15   TITLE/`) are unread. `caption` is
-  null until the build records one and confirms it holds the title's name.
+- **One WAC title and one WAC digest were read.** Other WAC titles may differ. The build
+  counts any digest its parser can't read (§ Dataset contracts).
 - **Directory dates:** unproven as a change signal. The first two refreshes measure them.
-- **Section text, its notes, and the 69.50 dispositions table are unread.** P2, P3 and P4 each
-  start with that measurement.
+- **Section text and its notes are unread, and so is wherever the RCW records a repealed
+  section.** P2, P3 and P4 each start by measuring them.
 - **Archive depth and format** (beyond one 2026 chapter file) are P5's audit.
 - **The listing's local times** carry no zone. P1 publishes the digests' HTTP `Last-Modified`
   (UTC) instead, and uses listing dates only to detect change.
