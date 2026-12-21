@@ -318,8 +318,13 @@ published with `section_count` 0. It doesn't count as a failed parse.
   - A newest wire that doesn't parse is anything the parser can't read as a digest: no chapter
     caption and no rows of any kind. It is counted, and it degrades the nightly after publish,
     so `OnFailure=` emails.
-  - The build fails only when a chapter has **no** parseable wire at all, after the backfill is
-    complete. That is the CR 57 case: absence would silently delete facts.
+  - **A chapter that has never parsed** (one that first appears after the backfill in a shape the
+    parser can't read, say) is left out of the snapshot. It is counted, and it degrades the
+    nightly after publish. It never fails the build, and it doesn't hold the snapshot
+    incomplete.
+  - **The build fails only when a chapter in the previous published snapshot has no parseable
+    wire left.** That can happen only if the raw store lost its wires. It is the CR 57 case:
+    absence would silently delete facts.
   - A chapter whose digest hasn't been fetched yet is not a failure. It is outside the snapshot
     (§ Snapshots).
 - **The P1 datasets enter `PUBLISHED_DATASETS` only once the backfill's first snapshot is
@@ -331,11 +336,16 @@ The WAC republishes twice a month, so a currency date can move partway through t
 or a refresh. **A published version is always one complete snapshot at a single currency
 date** (the spec's call).
 
-- **When a wire belongs to a snapshot.** Each digest wire belongs to the newest publish-info
-  wire fetched before it.
+- **When a wire belongs to a snapshot.** Each digest wire, title or chapter, belongs to the
+  newest publish-info wire fetched before it.
 - **When a snapshot is complete.** A code's snapshot at currency date D is complete once every
-  chapter listed after D's publish-info wire has a digest wire fetched after it, or one
-  confirmed unchanged after it (a 304, or a listing date that hasn't moved).
+  title and every chapter listed after D's publish-info wire has a digest wire fetched after it,
+  or one confirmed unchanged after it.
+  - **Until directory dates are proven** (§ Harvest and refresh), only a 304 or a re-fetch
+    confirms a digest unchanged.
+  - Once the two-refresh check proves them for a code, a listing date that hasn't moved
+    confirms it too.
+  - Chapters that have never parsed are excluded (§ Dataset contracts).
 - **What builds.** The conformed models build each code from its newest complete snapshot. The
   previous snapshot stands until the next one completes.
 - **A move mid-way.** When the currency date moves mid-backfill, the backfill re-lists and
@@ -356,14 +366,18 @@ date** (the spec's call).
 - **The refresh, each night.** It is a stage of the nightly harvest:
   - a conditional GET of each publish-info file, which is usually a 304;
   - when a currency date or `ETag` moves: that code's root and title listings, then the digest of
-    every chapter that is new or whose directory date moved;
-  - a chapter that disappears is retracted by absence.
-- **Checking the directory dates.** It isn't yet shown whether a chapter directory's date moves
-  when only a file inside it changes. For the first **two** currency changes after the
-  backfill, the refresh also sends a conditional GET for every digest of that code, and compares
-  the results:
-  - If the sweep finds a changed digest that the listing dates missed, the refresh stays
-    sweep-based for that code. For the WAC that is about 2,830 conditional GETs per issue.
+    every title and every chapter that is new or whose directory date moved;
+  - **until directory dates are proven:** a conditional GET for every other title and chapter
+    digest of that code, which is what completes the snapshot (§ Snapshots);
+  - a title or chapter that disappears is retracted by absence.
+- **Checking the directory dates.** It isn't yet shown whether a directory's date moves when only
+  a file inside it changes. So the conditional sweep above runs at every currency change, and
+  its results are compared with the listing dates:
+  - If the first **two** currency changes find no changed digest that the listing dates missed,
+    the dates are proven for that code. The sweep stops, and an unmoved listing date confirms a
+    digest unchanged.
+  - If either finds one, the refresh stays sweep-based for that code. For the WAC that is about
+    3,060 conditional GETs per issue (228 titles and about 2,830 chapters).
   - Either way, the result goes in a coverage claim.
 - **Validators and 304s** (the spec's call). Each fetch stores its response's `ETag` and
   `Last-Modified` in the raw store's existing entry `extra`, so `clearinghouse_core` doesn't
@@ -399,8 +413,10 @@ date** (the spec's call).
 - **Per RCW publication** (a few a year): about 102 listings, plus the title and chapter
   digests that changed.
 - **Per WAC issue** (24 a year): about 229 listings, plus the title and chapter digests that
-  changed. Add about 2,830
-  conditional GETs the first two times (§ Harvest and refresh).
+  changed.
+- **Until directory dates are proven** (at least the first two changes of each code): add a
+  conditional GET for every other digest, about 2,890 for the RCW and 3,060 for the WAC
+  (§ Harvest and refresh).
 
 **The calendar** (session mode, owner 2026-12-11):
 
@@ -585,7 +601,10 @@ them into the package's test cassettes rather than asking again.
 4. the 69.50 digest: article headings and a `NOTES:` block, no dispositions;
 5. a title digest (title 15): the title's caption and its chapters.
 
-With the seven earlier recordings, the P1 parsers have a fixture for every wire they read.
+With the six earlier recordings, the P1 parsers have a fixture for every wire they read, except
+one: **a code root listing** (`RCW/`, `WAC/`). It has the same IIS listing format as the title
+listings, with title directories as its entries, but none was recorded. The P1 build records
+`RCW/` before writing that parser's tests. That is one GET, and it needs the owner's OK.
 
 ## Left to the builder
 

@@ -113,8 +113,10 @@ parsers' test fixtures. The pacing, User-Agent and recording were as above.
   requests.
 - **Refresh is cheap:**
   - a daily conditional GET of the two publish-info files;
-  - when one changes, the code's root and title listings, then the digests whose chapter
-    directory dates moved.
+  - when one changes, the code's root and title listings, then the title and chapter digests
+    whose directory dates moved.
+  - Until directory dates are proven as a change signal (Known limits), it also sends a
+    conditional GET for every other digest of that code.
 - **Section text (P2) is one GET per section file.** The chapter listing's per-file dates tell
   us which files changed.
 
