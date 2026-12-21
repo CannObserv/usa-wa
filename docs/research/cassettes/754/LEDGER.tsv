@@ -1,0 +1,7 @@
+name	url	status	bytes	elapsed_s	content_type	fetched_utc
+rcw_publish_info	https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/RcwPublishInfo.xml	200	187	0.13	text/xml	2026-12-21T21:11:09Z
+wac_publish_info	https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/WacPublishInfo.xml	200	144	0.04	text/xml	2026-12-21T21:11:12Z
+rcw_title_15_listing	https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2015%20%20TITLE/	200	7453	0.03	text/html; charset=UTF-8	2026-12-21T21:11:15Z
+rcw_chapter_69_50_listing	https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2069%20%20TITLE/RCW%20%2069%20.%2050%20%20CHAPTER/	200	24174	0.14	text/html; charset=UTF-8	2026-12-21T21:11:34Z
+rcwarchive_2026_15_140	https://lawfilesext.leg.wa.gov/Law/RCWArchive/2026/RCW%20%2015%20.140%20%20CHAPTER.htm	200	6081	0.06	text/html	2026-12-21T21:11:37Z
+rcw_chapter_15_140_file	https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2015%20%20TITLE/RCW%20%2015%20.140%20%20CHAPTER/RCW%20%2015%20.140%20%20CHAPTER.htm	200	9686	0.19	text/html	2026-12-21T22:23:00Z

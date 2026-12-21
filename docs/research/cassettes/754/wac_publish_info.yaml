@@ -1,0 +1,41 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/WacPublishInfo.xml
+  response:
+    body:
+      string: "\uFEFF<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<SearchBase>\r\n
+        \ <CurrencyDate>November 18, 2026</CurrencyDate>\r\n  <Issue>26-24</Issue>\r\n</SearchBase>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '144'
+      content-type:
+      - text/xml
+      date:
+      - Mon, 21 Dec 2026 21:11:11 GMT
+      etag:
+      - '"1ae49e1f887dd1:0"'
+      last-modified:
+      - Wed, 09 Dec 2026 16:18:08 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
