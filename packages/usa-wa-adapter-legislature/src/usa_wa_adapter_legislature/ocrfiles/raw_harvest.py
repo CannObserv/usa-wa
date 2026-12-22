@@ -103,7 +103,6 @@ from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     parse_publish_info,
 )
 from usa_wa_adapter_legislature.ocrfiles.resources import (
-    KIND_DIGEST,
     KIND_ROOT,
     KIND_TITLE,
     chapter_digest_id,
@@ -232,7 +231,7 @@ class OcrHarvestSummary:
     @property
     def degraded(self) -> bool:
         """A probe failed or unreadable, a listing unreadable, a fetch failed, a digest found
-        absent, a chapter that never parsed, or a code stranded."""
+        absent, a digest whose newest answer doesn't read, or a code stranded."""
         return any(
             out["probe"] in (PROBE_FAILED, PROBE_UNREADABLE)
             or out["unreadable"]
@@ -627,13 +626,13 @@ class _CodeHarvest:
         return count
 
     def _never_fetched(self, rid: str) -> bool:
-        """No ok wire, not settled absent (review round 5), and no chapter that never parsed
-        (round 8: that one was fetched)."""
+        """No ok wire, not settled absent (review round 5), and never answered with bytes
+        (rounds 8 and 10: a page that reads as no digest was fetched)."""
         history = self.state.history(rid)
         return (
             history.newest_ok is None
             and not _settled(history, "")
-            and not _never_parsed(rid, history, "")
+            and history.unreadables_since("") == 0
         )
 
     async def work(self, anchor: Anchor) -> None:
@@ -680,11 +679,12 @@ class _CodeHarvest:
             if contents.digest is not None:
                 pairs.append((title_digest_id(cite, title), contents.digest))
             for r, e in pairs:
+                history = self.state.history(r)
+                if _answers_unread(history, anchor.at):
+                    self.out["unparsed"].append(r)  # loud, asked or not (review round 10)
                 if self._need(r, e.modified, anchor) is None:
                     continue
-                if _never_parsed(r, self.state.history(r), anchor.at):
-                    self.out["unparsed"].append(r)  # the spec's never-parsed rule: no hold
-                else:
+                if not _fell_back(history, anchor.at):
                     outstanding += 1
             self.out["absent_held"] += [
                 r for r, _ in pairs if _settled(self.state.history(r), anchor.at)
@@ -811,21 +811,25 @@ def _defer(
 def _settled(history: History, at: str) -> bool:
     """A digest answered 404 :data:`ABSENT_SETTLES` runs in a row since ``at``: settled absent
     for the publication, listed rather than asked again. An answer that reads as no digest
-    never settles (review round 7): it is asked again, and degrades, every run; only a chapter
-    that never parsed is exempt from completeness (:func:`_never_parsed`)."""
+    never settles (review round 7): it is asked again, and degrades, every run, and after two
+    holds no snapshot incomplete (:func:`_fell_back`)."""
     return history.absences_since(at) >= ABSENT_SETTLES
 
 
-def _never_parsed(rid: str, history: History, at: str) -> bool:
-    """The spec's never-parsed chapter (§ How the gates apply): a chapter digest with no ok
-    wire, ever, answered with a page that reads as no digest in :data:`ABSENT_SETTLES` runs
-    since ``at``. It holds no snapshot incomplete; it degrades every run. A title digest, or a
-    chapter that once parsed, never is one (review round 9)."""
-    return (
-        parse_resource_id(rid).kind == KIND_DIGEST
-        and history.newest_ok is None
-        and history.unreadables_since(at) >= ABSENT_SETTLES
-    )
+def _answers_unread(history: History, at: str) -> bool:
+    """Whether the newest answer since ``at`` (failures aside) read as no digest: listed
+    ``unparsed``, and the run degraded, whether this run asked it or not (review round 10)."""
+    newest = next((a for a in reversed(history.attempts) if a.status != ATTEMPT_ERR), None)
+    return newest is not None and newest.status == ATTEMPT_UNREADABLE and newest.fetched_at >= at
+
+
+def _fell_back(history: History, at: str) -> bool:
+    """The spec's rule (§ How the gates apply: parse failures never hold the rest): a digest
+    answered with a page that reads as no digest in :data:`ABSENT_SETTLES` runs since ``at``
+    holds the snapshot incomplete no longer. Staging uses its newest wire that parses, or
+    leaves a chapter that never parsed out. One answer could be a maintenance page, so it
+    takes two (review rounds 7 to 10)."""
+    return _answers_unread(history, at) and history.unreadables_since(at) >= ABSENT_SETTLES
 
 
 def _is_404(exc: Exception) -> bool:

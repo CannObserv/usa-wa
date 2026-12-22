@@ -466,10 +466,12 @@ class TestFailures:
         assert any(u.startswith("rcw-digest:15.140") for u in out["unreadable"])
         assert first.degraded
         assert out["complete"] is False
-        assert out["unparsed"] == []
+        assert out["unparsed"] == ["rcw-digest:15.140"]
         [bad] = [e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-digest:15.140"]
         assert bad["status"] == "err"
         assert bad["sha256"]  # the bytes are kept
+        # Fetched, so not never fetched (review round 10): the refresh takes the code.
+        assert (await _refresh(tmp_path, backfill_limit=0)).codes["rcw"]["deferred"] is None
         published.files[url].body = good
         again = await _backfill(tmp_path)
         assert again.codes["rcw"]["complete"] is True
@@ -479,15 +481,15 @@ class TestFailures:
     async def test_a_page_that_never_reads_as_a_digest_is_loud_but_holds_nothing(
         self, tmp_path, published
     ) -> None:
-        """Review rounds 8 and 9, the spec's rule (§ How the gates apply): a chapter that
-        never parsed, in two runs, is counted and degrades every run, asked again each time,
-        but holds the snapshot incomplete no longer, nor strands a retired code."""
+        """Review rounds 8 to 10, the spec's rule (§ How the gates apply): a chapter whose
+        answers don't read is counted and degrades every run, asked again each time; after two
+        runs it holds the snapshot incomplete no longer, nor strands a retired code."""
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
         published.files[url].body = b"<html><body>Reserved.</body></html>"
         first = await _backfill(tmp_path)
         assert first.degraded
         assert first.codes["rcw"]["complete"] is False  # one answer could be a maintenance page
-        assert first.codes["rcw"]["unparsed"] == []
+        assert first.codes["rcw"]["unparsed"] == ["rcw-digest:15.140"]
         published.requests.clear()
         second = await _backfill(tmp_path)
         assert second.degraded
@@ -502,9 +504,10 @@ class TestFailures:
         assert quiet.codes["rcw"]["stranded"] is False
         assert quiet.degraded  # still loud: it is asked, and still no digest
 
-    async def test_a_chapter_that_once_parsed_is_never_unparsed(self, tmp_path, server) -> None:
-        """Review round 9: only a chapter that never parsed is exempt; one with a wire from
-        the last publication stays outstanding, so no snapshot completes over a stale wire."""
+    async def test_a_chapter_that_once_parsed_falls_back_after_two(self, tmp_path, server):
+        """Review round 10, the spec (§ How the gates apply): parse failures never hold the
+        rest; staging uses the chapter's newest wire that parses, and the failure is loud.
+        One answer could be a maintenance page, so it takes two runs."""
         rcw = small_rcw()
         rcw.publish(server)
         small_wac().publish(server)
@@ -513,20 +516,20 @@ class TestFailures:
         rcw.publish(server)
         url = next(u for u in server.files if "15%20.%20140" in u and u.endswith(".htm"))
         server.files[url].body = b"<html><body>Service Unavailable</body></html>"
-        for _ in range(2):
+        for complete in (False, True):
             summary = await _refresh(tmp_path)
             assert summary.degraded
-            assert summary.codes["rcw"]["unparsed"] == []
-            assert summary.codes["rcw"]["complete"] is False
+            assert summary.codes["rcw"]["unparsed"] == ["rcw-digest:15.140"]
+            assert summary.codes["rcw"]["complete"] is complete
 
-    async def test_a_title_digest_is_never_unparsed(self, tmp_path, published) -> None:
-        """Review round 9: the never-parsed rule is the spec's for chapters only."""
+    async def test_a_title_digest_falls_back_the_same_way(self, tmp_path, published) -> None:
         url = next(u for u in published.files if u.endswith("15%20%20%20TITLE.htm"))
         published.files[url].body = b"<html><body>Reserved.</body></html>"
-        for _ in range(2):
+        for complete in (False, True):
             summary = await _backfill(tmp_path)
-            assert summary.codes["rcw"]["complete"] is False
-            assert summary.codes["rcw"]["unparsed"] == []
+            assert summary.degraded
+            assert summary.codes["rcw"]["complete"] is complete
+            assert summary.codes["rcw"]["unparsed"] == ["rcw-title-digest:15"]
 
     async def test_one_404_then_the_file_is_no_absence(self, tmp_path, published) -> None:
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))

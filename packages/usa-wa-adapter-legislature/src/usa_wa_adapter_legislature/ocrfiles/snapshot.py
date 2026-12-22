@@ -19,8 +19,9 @@ per-resource history, oldest first:
   builds that chapter from nothing;
 - ``unreadable``: a 200 that read as no digest, recorded ``err`` with its bytes and
   ``extra.unreadable`` (review round 5). It confirms no held wire and never settles, but the
-  server answered: it ends a run of 404s (round 8). The harvest applies the spec's
-  never-parsed rule (§ How the gates apply) to a chapter answered so in two runs (round 9).
+  server answered: it ends a run of 404s (round 8). By the spec (§ How the gates apply) parse
+  failures never hold the rest: the harvest counts a digest answered so in two runs since the
+  anchor answered for completeness (round 10), and staging uses its newest wire that parses.
 
 A digest's or listing's entry also carries ``listed_modified``: the directory date its listing
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
