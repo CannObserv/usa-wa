@@ -62,6 +62,9 @@ store already held.
 - So **a document's URL changes when it gains a title.** A URL can't be part of its identity.
   Across the two `Bills` lists held, 424 of 11,301 file names aren't `Name` plus `.htm`, nearly
   all of them memorials and resolutions.
+- **18 amendments of 1991-92 have a `#` in their file name** (`1028 #206.htm`), in the 14 amendment
+  and 2 `Bills` lists held. `ocrfiles`' `https_url` leaves it raw, so a request would stop at the
+  `#`. The path has to be percent-encoded first.
 - **The dates agree exactly.** The listing prints standard time all year, and WSL prints Pacific
   wall-clock time. Once daylight saving is allowed for, all 10,456 HTM dates match to the minute.
   The one mismatch on record is #719's 2005 sample (listed 2005-04-23, served 2012-08-29), so

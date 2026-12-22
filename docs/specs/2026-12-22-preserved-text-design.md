@@ -136,12 +136,16 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
 - **A new list date counts as handled only when the server has caught up:** the response's
   `Last-Modified` has reached it, to the minute. If the server still serves the older file, by a
   304 or a 200, the entry keeps the old list date and counts a try. The document is asked for again
-  on later runs, three at most, and then the new date is accepted and counted as `lagging`.
+  on each of the next three runs, then once a week until the server catches up, and is counted as
+  `lagging` throughout. (No 2025-26 file lags; some old ones may, for good.)
 - **The comparison is between two list values,** never between the list and the server's
   `Last-Modified`. The two can disagree on old files (audit, finding 2).
 - **Order:** never-captured first, then changed, newest list date first. A run that hits its cap
   leaves the least urgent.
 - **The URL comes from the list,** never built from a name (audit, finding 2).
+- **Its path is percent-encoded before it is sent.** 18 amendments of 1991-92 have a `#` in the file
+  name (`1028 #206.htm`), and `https_url` leaves it raw, so everything after it would never reach
+  the server. One of those names is a test case.
 
 **3. The record.** Resource ids are `bill-text:<biennium>:<class>:<name>`. Each entry keeps the
 URL, `ETag` and `Last-Modified`, **the document's whole row from the list**, and when that list was
@@ -258,6 +262,9 @@ gets a third row.
   - a file rewritten after the list was read has a later `served_modified_at`;
   - old files were rewritten in bulk. The 2003-04 and 2005 samples were both served as
     2012-08-29, and the 2005 one is listed as 2005-04-23.
+- **A version captured from a directory listing** has a null `listed_modified_at`. Its `pdf_url` and
+  `document_created_at` are filled from the first list that names the document, before the row is
+  first published.
 - **A document that leaves WSL's list keeps its rows.** Everywhere else in the catalog, absence
   means retraction. Here the row says "we hold this text", which stays true.
 - **Joining amendments:** (`biennium`, `document_name`) with `document_class = 'Amendments'` matches
