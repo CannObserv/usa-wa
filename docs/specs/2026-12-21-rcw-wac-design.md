@@ -364,9 +364,12 @@ date** (the spec's call).
     harvest's summary, and `status = 'leftover'` in staging.
   - The listing still decides where the title digest is missing, unreadable, older than the
     publication, another title's, cut short (every digest held ends in `</html>`), or names
-    none of the listed chapters.
-  - A chapter named in any row counts as named, even a retired row or one whose cite didn't
-    read. So a chapter the digest names and the server 404s is `absent`, and warns.
+    none of the listed chapters. The listing also decides on a chapter whose directory is
+    newer than the title digest's: the server may write a new chapter first. All seven above were months
+    older.
+  - A chapter named anywhere on the title digest's page counts as named, even in a retired row
+    or one the parser can't read. So a chapter the digest names and the server 404s is
+    `absent`, and warns.
   - Measured on the RCW only. Re-measure when the WAC's digests land.
 - **What builds.** The conformed models build each code from its newest complete snapshot. The
   previous snapshot stands until the next one completes.

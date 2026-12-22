@@ -48,11 +48,12 @@ import json
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from html import unescape
 from pathlib import Path
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import OcrCode
-from usa_wa_adapter_legislature.ocrfiles.digest import Digest, parse_digest
+from usa_wa_adapter_legislature.ocrfiles.digest import parse_digest
 from usa_wa_adapter_legislature.ocrfiles.listing import (
     ListingEntry,
     TitleContents,
@@ -128,6 +129,7 @@ VERDICT_OUTSTANDING = "outstanding"
 
 #: A hyphen, or a dash that stands for one in a WAC cite.
 _DASH = "[-\u2010-\u2015]"
+_TAG = re.compile(r"<[^>]*>")
 
 
 @dataclass(frozen=True)
@@ -235,15 +237,13 @@ def fell_back(resource_id: str, history: History, at: str) -> bool:
     )
 
 
-def names_chapter(digest: Digest, chapter: str) -> bool:
-    """Whether a title digest names ``chapter`` anywhere: a retired row, a one-cell row or one
-    whose cite didn't read counts, however it spaces the number or draws its dash (the listing
-    then decides, and trouble stays loud)."""
-    if any(row.cite == chapter for row in digest.rows):
-        return True
+def names_chapter(wire: bytes, chapter: str) -> bool:
+    """Whether a title digest's page names ``chapter`` anywhere in its text, however it spaces
+    the number or draws its dash: a row the parser didn't keep, a heading or a note counts (the
+    listing then decides, and trouble stays loud)."""
+    text = unescape(_TAG.sub(" ", wire.decode("utf-8", errors="replace")))
     spelled = r"\s*".join(_DASH if c == "-" else re.escape(c) for c in chapter)
-    number = re.compile(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)", re.IGNORECASE)
-    return any(number.search(text) for text in (*digest.unread, *digest.headings))
+    return re.search(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)", text, re.IGNORECASE) is not None
 
 
 def _whole(wire: bytes) -> bool:
@@ -570,7 +570,9 @@ class CodeState:
         listing was fetched: an older digest can't name a newer listing's new chapters), is
         that title's own, was served whole (:func:`_whole`), and names at least one listed
         chapter: one cut short, or a caption alone, reads as a digest but must not take its
-        title's chapters out of the law. Otherwise the listing decides."""
+        title's chapters out of the law. Nor does it decide on a chapter whose directory is
+        newer than its own: the server may write a new chapter first. Otherwise the listing
+        decides."""
         rid = title_digest_id(self.code.cite, title)
         history = self.history(rid)
         if contents.digest is None or history.newest_ok is None:
@@ -581,8 +583,16 @@ class CodeState:
         digest = parse_digest(wire, self.code.label)
         if digest.cite != title or not _whole(wire):
             return frozenset()
-        unnamed = frozenset(c for c, _entry in contents.chapters if not names_chapter(digest, c))
-        return unnamed if len(unnamed) < len(contents.chapters) else frozenset()
+        rows = {row.cite for row in digest.rows}
+        unnamed = {
+            chapter: entry
+            for chapter, entry in contents.chapters
+            if chapter not in rows and not names_chapter(wire, chapter)
+        }
+        if len(unnamed) == len(contents.chapters):
+            return frozenset()
+        written = contents.digest.modified
+        return frozenset(c for c, entry in unnamed.items() if entry.modified <= written)
 
     def known_leftovers(self, title: str) -> frozenset[str]:
         """The leftovers of ``title`` as of its newest held digest, judged against the listing

@@ -7,11 +7,10 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 import respx
-from ocrfiles_fakes import HOST, FakeCode, FakeOcrServer, ocr_wire, small_rcw, small_wac
+from ocrfiles_fakes import HOST, NEW, FakeCode, FakeOcrServer, ocr_wire, small_rcw, small_wac
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import STATUTE
-from usa_wa_adapter_legislature.ocrfiles.digest import Digest
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
     MODE_BACKFILL,
     MODE_REFRESH,
@@ -633,16 +632,35 @@ class TestLeftovers:
         state = _state(tmp_path)
         assert state.assess(state.anchor()).leftover == ["rcw-digest:15.140", "rcw-digest:15.150"]
 
-    async def test_a_chapter_in_a_one_cell_row_is_named(self, tmp_path, server) -> None:
+    async def test_a_chapter_listed_after_its_title_digest_was_written_is_asked(
+        self, tmp_path, server
+    ) -> None:
+        """The server may write a new chapter before its title's digest. Each of the seven
+        held is months older than its digest (2026-12-22)."""
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.modified["15.140"] = NEW
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.leftover == []
+        assert assessment.member("rcw-digest:15.140").verdict == VERDICT_CURRENT
+
+    @pytest.mark.parametrize(
+        "row", [b"<tr><td>Chapter 15.140 HEMP</td></tr>", b"<tr><td>15.140<td>HEMP</tr>"]
+    )
+    async def test_a_chapter_in_a_row_the_parser_drops_is_named(
+        self, tmp_path, server, row
+    ) -> None:
         rcw = small_rcw()
         rcw.unnamed = {"15.140"}
         rcw.publish(server)
         small_wac().publish(server)
         url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
         body = server.files[url].body
-        server.files[url].body = body.replace(
-            b"</table>", b"<tr><td>Chapter 15.140 HEMP</td></tr></table>"
-        )
+        server.files[url].body = body.replace(b"</table>", row + b"</table>")
         await _backfill(tmp_path)
         state = _state(tmp_path)
         assert state.assess(state.anchor()).leftover == []
@@ -693,11 +711,11 @@ class TestLeftovers:
         ("314-55", "314-551 Licenses", False),
         ("42.17A", "42.17 Administration", False),
         ("55.66", "1855.66", False),
+        ("42.17A", "42.17<b>A</b>&nbsp;Campaign disclosure", True),
     ],
 )
 def test_a_cite_that_did_not_read_still_names_its_chapter(chapter, text, named) -> None:
-    digest = Digest(cite=None, caption=None, rows=(), headings=(), unread=(text,))
-    assert names_chapter(digest, chapter) is named
+    assert names_chapter(f"<p>1.10</p><td>{text}".encode(), chapter) is named
 
 
 class TestNewestComplete:
