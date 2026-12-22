@@ -1,0 +1,179 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Senate%20Resolutions/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Senate
+        Resolutions/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Senate
+        Resolutions/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Htm/Bills/\">[To
+        Parent Directory]</A><br><br> 1/13/2025  2:14 PM         1066 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8600-Senate%20organized,%20ready.htm\">8600-Senate
+        organized, ready.htm</A><br> 1/13/2025  2:15 PM        11222 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8601-Emergency%20Senate%20rules.htm\">8601-Emergency
+        Senate rules.htm</A><br> 1/24/2025 12:58 PM         5930 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8602-Steve%20Brooks.htm\">8602-Steve
+        Brooks.htm</A><br> 1/13/2025  2:15 PM       117598 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8603-Senate%20permanent%20rules.htm\">8603-Senate
+        permanent rules.htm</A><br> 1/28/2025 11:12 AM         3114 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8604-Indian%20Americans.htm\">8604-Indian
+        Americans.htm</A><br> 1/20/2025  4:44 PM         4046 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8605-Dr.%20Martin%20Luther%20King,%20Jr..htm\">8605-Dr.
+        Martin Luther King, Jr..htm</A><br> 1/29/2025  4:01 PM         5250 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8606-National%20Guard%20family,%20empl..htm\">8606-National
+        Guard family, empl..htm</A><br>  2/3/2025  8:26 AM         4462 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8607-Public%20works%20board.htm\">8607-Public
+        works board.htm</A><br> 1/29/2025  1:50 PM         3029 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8608-.htm\">8608-.htm</A><br>
+        \ 2/3/2025  8:27 AM         3548 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8608-Lunar%20New%20Year.htm\">8608-Lunar
+        New Year.htm</A><br>  2/4/2025 12:47 PM         2821 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8609-.htm\">8609-.htm</A><br>
+        2/11/2025  2:03 PM         3329 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8609-Dairy%20industry.htm\">8609-Dairy
+        industry.htm</A><br>  2/4/2025 12:47 PM         2493 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8610-.htm\">8610-.htm</A><br>
+        2/24/2025 10:15 AM         3001 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8610-Cardiovascular%20disease.htm\">8610-Cardiovascular
+        disease.htm</A><br>  2/4/2025 12:47 PM         3245 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8611-.htm\">8611-.htm</A><br>
+        2/26/2025  1:00 PM         3814 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8611-Keri%20Rawlings%20Rooney.htm\">8611-Keri
+        Rawlings Rooney.htm</A><br>  2/4/2025 12:48 PM         4263 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8612-.htm\">8612-.htm</A><br>
+        2/12/2025  1:02 PM         3806 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8613-Dr.%20Michael%20Lawler.htm\">8613-Dr.
+        Michael Lawler.htm</A><br> 2/13/2025  4:21 PM         3257 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8614-Immigrants.htm\">8614-Immigrants.htm</A><br>
+        2/17/2025  1:25 PM         3301 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8615-Children.htm\">8615-Children.htm</A><br>
+        2/20/2025  2:13 PM         5447 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8616-Japanese%20Americans-WWII.htm\">8616-Japanese
+        Americans-WWII.htm</A><br> 2/21/2025 10:25 AM         4395 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8617-Black%20history%20month.htm\">8617-Black
+        history month.htm</A><br> 2/20/2025  1:13 PM         3323 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8618-.htm\">8618-.htm</A><br>
+        2/26/2025  3:36 PM         4101 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8618-Ramadan.htm\">8618-Ramadan.htm</A><br>
+        3/10/2025  8:16 AM         5703 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8619-Bloody%20Sunday.htm\">8619-Bloody
+        Sunday.htm</A><br> 2/27/2025 10:35 AM         4014 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8620-Tahoma%20H.S.%20We%20the%20People.htm\">8620-Tahoma
+        H.S. We the People.htm</A><br>  3/6/2025 12:33 PM         3855 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8621-Women%20in%20cloud.htm\">8621-Women
+        in cloud.htm</A><br> 2/27/2025 10:35 AM         3244 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8622-.htm\">8622-.htm</A><br>
+        \ 3/3/2025 11:32 AM         5373 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8623-Marshall%20Islands.htm\">8623-Marshall
+        Islands.htm</A><br>  3/5/2025  3:31 PM         2653 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8624-Washington%20State%20Patrol.htm\">8624-Washington
+        State Patrol.htm</A><br>  3/4/2025 10:33 AM         4939 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8625-Ana%20Mari%20Cauce.htm\">8625-Ana
+        Mari Cauce.htm</A><br>  3/3/2025  4:55 PM         2247 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8626-.htm\">8626-.htm</A><br>
+        3/10/2025  8:19 AM         2796 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8626-Student%20leaders.htm\">8626-Student
+        leaders.htm</A><br> 3/28/2025  2:05 PM         3755 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8627-Civic%20health.htm\">8627-Civic
+        health.htm</A><br> 3/17/2025  2:15 PM         2547 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8628-.htm\">8628-.htm</A><br>
+        \ 4/4/2025  7:18 AM         3065 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8628-Contributions%20of%20China.htm\">8628-Contributions
+        of China.htm</A><br> 3/11/2025  9:21 AM         4905 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8629-Ichiro%20Suzuki.htm\">8629-Ichiro
+        Suzuki.htm</A><br> 3/14/2025 11:54 AM         3374 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8630-Sikhs.htm\">8630-Sikhs.htm</A><br>
+        4/22/2025  4:00 PM         3708 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8631-Dolores%20Sibonga.htm\">8631-Dolores
+        Sibonga.htm</A><br> 3/13/2025 11:46 AM         4812 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8632-.htm\">8632-.htm</A><br>
+        3/13/2025  1:17 PM         4823 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8632-Apple%20blossom%20festival.htm\">8632-Apple
+        blossom festival.htm</A><br> 4/10/2025  8:32 AM         4887 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8633-Forest%20products%20workforce.htm\">8633-Forest
+        products workforce.htm</A><br> 3/17/2025 10:08 AM         3018 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8634-.htm\">8634-.htm</A><br>
+        3/19/2025  7:15 AM         3668 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8634-Junior%20livestock%20show.htm\">8634-Junior
+        livestock show.htm</A><br> 3/26/2025  3:31 PM         4017 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8635-Filipino%20American%20educators.htm\">8635-Filipino
+        American educators.htm</A><br> 3/24/2025  3:20 PM         3748 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8636-WSU%20College%20of%20Medicine.htm\">8636-WSU
+        College of Medicine.htm</A><br>  4/4/2025  7:18 AM         3296 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8637-Donate%20life%20month.htm\">8637-Donate
+        life month.htm</A><br> 3/25/2025 11:04 AM         3559 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8638-.htm\">8638-.htm</A><br>
+        3/26/2025 12:56 PM         4064 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8638-Senate%20rule%2010.htm\">8638-Senate
+        rule 10.htm</A><br> 3/27/2025 12:16 PM         3460 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8639-Arlene%20Wagner.htm\">8639-Arlene
+        Wagner.htm</A><br> 4/17/2025  9:39 AM         4795 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8640-Karen%20Keiser.htm\">8640-Karen
+        Keiser.htm</A><br> 4/11/2025  2:02 PM         5034 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8641-Relationship%20with%20Canada.htm\">8641-Relationship
+        with Canada.htm</A><br> 3/29/2025  7:32 AM         4072 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8642-.htm\">8642-.htm</A><br>
+        3/31/2025 11:50 AM         4577 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8642-Transgender%20visibility%20day.htm\">8642-Transgender
+        visibility day.htm</A><br>  4/1/2025 11:43 AM         2235 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8643-Commercial%20fishing%20fleet.htm\">8643-Commercial
+        fishing fleet.htm</A><br>  4/4/2025  9:09 AM         3532 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8644-Daffodil%20festival.htm\">8644-Daffodil
+        festival.htm</A><br>  4/4/2025  8:55 AM         2416 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8645-Northwest%20Center.htm\">8645-Northwest
+        Center.htm</A><br> 4/10/2025  9:04 AM         4904 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8646-.htm\">8646-.htm</A><br>
+        \ 4/7/2025  1:18 PM         4636 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8647-.htm\">8647-.htm</A><br>
+        \ 4/9/2025  7:47 AM         2618 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8648-.htm\">8648-.htm</A><br>
+        4/14/2025  5:52 PM         3339 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8648-Indigenous%20women.htm\">8648-Indigenous
+        women.htm</A><br>  4/9/2025  9:50 AM         6006 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8649-.htm\">8649-.htm</A><br>
+        4/10/2025  8:33 AM         6015 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8649-Paul%20Leroy%20Robeson.htm\">8649-Paul
+        Leroy Robeson.htm</A><br>  4/8/2025  9:15 AM         3368 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8650-Motorcycle%20safety%20awareness.htm\">8650-Motorcycle
+        safety awareness.htm</A><br> 4/18/2025  3:17 PM         4810 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8651-Evidence-based%20decisions.htm\">8651-Evidence-based
+        decisions.htm</A><br> 4/25/2025  2:00 PM         5414 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8652-Mary%20Selecky.htm\">8652-Mary
+        Selecky.htm</A><br> 4/18/2025  3:16 PM         4427 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8653-Relationship%20with%20Taiwan.htm\">8653-Relationship
+        with Taiwan.htm</A><br> 4/16/2025  4:01 PM        13817 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8654-.htm\">8654-.htm</A><br>
+        4/21/2025  3:46 PM         5421 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8655-Ralph%20Munro.htm\">8655-Ralph
+        Munro.htm</A><br> 4/21/2025  1:03 PM         5599 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8656-.htm\">8656-.htm</A><br>
+        4/24/2025 12:33 PM         6143 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8656-Speaker%20Frank%20Chopp.htm\">8656-Speaker
+        Frank Chopp.htm</A><br> 4/23/2025 12:06 PM         4590 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8657-Menopause%20support.htm\">8657-Menopause
+        support.htm</A><br> 4/27/2025 11:14 AM         3810 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8658-Senate-interim%20periods.htm\">8658-Senate-interim
+        periods.htm</A><br> 4/27/2025  1:55 PM         5697 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8659-.htm\">8659-.htm</A><br>
+        1/12/2026 12:44 PM         1066 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8660-Senate%20organized,%20ready.htm\">8660-Senate
+        organized, ready.htm</A><br> 2/16/2026 10:58 AM         3490 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8661-Martin%20Luther%20King,%20Jr.%20day.htm\">8661-Martin
+        Luther King, Jr. day.htm</A><br> 1/15/2026  5:11 PM         2504 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8662-Roman%20Rogalski.htm\">8662-Roman
+        Rogalski.htm</A><br>  1/8/2026 10:40 AM         3225 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8663-Senate%20Rule%2041.htm\">8663-Senate
+        Rule 41.htm</A><br>  1/8/2026 10:44 AM         4792 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8664-.htm\">8664-.htm</A><br>
+        1/27/2026  3:50 PM         5360 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8664-Youth%20sports.htm\">8664-Youth
+        sports.htm</A><br> 2/17/2026  5:45 PM         3150 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8665-Black%20history%20month.htm\">8665-Black
+        history month.htm</A><br> 1/19/2026  1:33 PM         2306 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8666-.htm\">8666-.htm</A><br>
+        \ 2/3/2026  1:57 PM         2936 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8666-UW%20men's%20soccer%20team.htm\">8666-UW
+        men's soccer team.htm</A><br> 1/23/2026  8:52 AM         3959 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8667-Monica%20Alexander.htm\">8667-Monica
+        Alexander.htm</A><br> 1/29/2026  8:50 AM         4286 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8668-National%20Guard.htm\">8668-National
+        Guard.htm</A><br> 1/20/2026  3:36 PM         3529 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8669-.htm\">8669-.htm</A><br>
+        1/22/2026  2:14 PM         4049 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8669-National%20blood%20donor%20month.htm\">8669-National
+        blood donor month.htm</A><br> 1/28/2026 10:54 AM         4276 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8670-Holocaust%20remembrance%20day.htm\">8670-Holocaust
+        remembrance day.htm</A><br> 1/21/2026 12:10 PM         4630 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8671-.htm\">8671-.htm</A><br>
+        1/22/2026 12:48 PM         3331 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8672-.htm\">8672-.htm</A><br>
+        2/13/2026  9:26 AM         4266 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8672-Tara-Marysa%20Guting.htm\">8672-Tara-Marysa
+        Guting.htm</A><br>  2/3/2026  1:33 PM         4378 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8673-Ireland.htm\">8673-Ireland.htm</A><br>
+        1/26/2026  8:44 AM         3181 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8674-.htm\">8674-.htm</A><br>
+        \ 2/3/2026  1:54 PM         3861 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8674-Republic%20day%20of%20India.htm\">8674-Republic
+        day of India.htm</A><br> 1/27/2026  1:04 PM         3145 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8675-.htm\">8675-.htm</A><br>
+        2/19/2026 12:48 PM         3653 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8675-People%20of%20Ukraine.htm\">8675-People
+        of Ukraine.htm</A><br>  2/3/2026  2:36 PM         5365 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8676-Mariners%20&amp;%20Cal%20Raleigh.htm\">8676-Mariners
+        &amp; Cal Raleigh.htm</A><br>  2/2/2026  1:42 PM         2141 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8677-Blessing%20of%20the%20fleet.htm\">8677-Blessing
+        of the fleet.htm</A><br>  2/2/2026  2:00 PM         3268 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8678-.htm\">8678-.htm</A><br>
+        2/10/2026  4:16 PM         3800 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8678-Chimacum%20H.S.%20marching%20band.htm\">8678-Chimacum
+        H.S. marching band.htm</A><br>  2/2/2026  2:01 PM         3732 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8679-.htm\">8679-.htm</A><br>
+        \ 2/5/2026  4:24 PM         4411 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8679-Taiwan.htm\">8679-Taiwan.htm</A><br>
+        \ 2/4/2026  1:01 PM         3534 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8680-.htm\">8680-.htm</A><br>
+        2/26/2026 10:21 AM         4051 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8680-Ramadan.htm\">8680-Ramadan.htm</A><br>
+        \ 2/4/2026  1:01 PM         3741 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8681-.htm\">8681-.htm</A><br>
+        2/20/2026  3:12 PM         4283 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8681-Children.htm\">8681-Children.htm</A><br>
+        \ 2/4/2026  1:01 PM         4330 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8682-.htm\">8682-.htm</A><br>
+        \ 2/9/2026 11:08 AM         4896 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8682-YMCA.htm\">8682-YMCA.htm</A><br>
+        \ 2/9/2026  4:45 PM         7066 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8683-.htm\">8683-.htm</A><br>
+        2/10/2026  1:49 PM         8010 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8683-Seattle%20Seahawks.htm\">8683-Seattle
+        Seahawks.htm</A><br> 2/11/2026 10:11 AM         3053 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8684-.htm\">8684-.htm</A><br>
+        2/12/2026  8:20 AM         3095 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8684-Olympic%20athletes.htm\">8684-Olympic
+        athletes.htm</A><br> 2/25/2026 12:26 PM         4908 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8685-Steve%20Nelsen.htm\">8685-Steve
+        Nelsen.htm</A><br> 2/11/2026  1:04 PM         2539 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8686-.htm\">8686-.htm</A><br>
+        2/13/2026  6:34 PM         3065 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8686-National%20donate%20life%20month.htm\">8686-National
+        donate life month.htm</A><br> 2/19/2026  8:15 AM         5439 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8687-Executive%20Order%209066.htm\">8687-Executive
+        Order 9066.htm</A><br> 2/19/2026  1:15 PM         3250 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8688-Dairy%20farms.htm\">8688-Dairy
+        farms.htm</A><br> 3/11/2026 12:43 PM         3483 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8689-Developmental%20disabilities.htm\">8689-Developmental
+        disabilities.htm</A><br> 3/10/2026 11:49 AM         3212 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8690-Chinook%20tribal%20nation.htm\">8690-Chinook
+        tribal nation.htm</A><br> 2/17/2026 12:34 PM         3288 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8691-.htm\">8691-.htm</A><br>
+        2/23/2026  2:25 PM         3810 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8691-Apple%20blossom%20festival.htm\">8691-Apple
+        blossom festival.htm</A><br> 2/17/2026 12:35 PM         2864 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8692-.htm\">8692-.htm</A><br>
+        2/19/2026 12:48 PM         3372 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8692-Motorcycle%20safety%20awareness.htm\">8692-Motorcycle
+        safety awareness.htm</A><br> 2/20/2026  2:47 PM         2809 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8693-Leadership%20board%20programs.htm\">8693-Leadership
+        board programs.htm</A><br> 2/23/2026  2:26 PM         3000 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8694-Civil%20discussion.htm\">8694-Civil
+        discussion.htm</A><br> 2/23/2026  1:17 PM         3060 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8695-.htm\">8695-.htm</A><br>
+        2/27/2026  5:11 PM         3083 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8695-Daffodil%20festival.htm\">8695-Daffodil
+        festival.htm</A><br> 2/23/2026  1:17 PM         5688 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8696-.htm\">8696-.htm</A><br>
+        2/25/2026 12:47 PM         6207 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8696-Canada.htm\">8696-Canada.htm</A><br>
+        2/26/2026  3:45 PM         4106 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8697-.htm\">8697-.htm</A><br>
+        \ 3/5/2026  3:52 PM         4651 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8697-Habitat%20for%20humanity.htm\">8697-Habitat
+        for humanity.htm</A><br> 2/27/2026  9:46 AM         3795 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8698-.htm\">8698-.htm</A><br>
+        2/28/2026 11:20 AM         3802 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8698-Piano%20teachers.htm\">8698-Piano
+        teachers.htm</A><br>  3/3/2026  7:34 PM         3592 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8699-Nowruz.htm\">8699-Nowruz.htm</A><br>
+        \ 3/3/2026  9:03 AM         4876 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8700-.htm\">8700-.htm</A><br>
+        \ 3/6/2026  9:53 AM         5393 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8700-Y.%20Cortinas%20Trout-Manuel.htm\">8700-Y.
+        Cortinas Trout-Manuel.htm</A><br> 3/13/2026  9:44 AM         3810 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8701-Senate-interim%20periods.htm\">8701-Senate-interim
+        periods.htm</A><br> 3/11/2026  3:28 PM         5466 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8702-Senator%20Judy%20Warnick.htm\">8702-Senator
+        Judy Warnick.htm</A><br> 3/11/2026 11:06 AM         4734 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8703-.htm\">8703-.htm</A><br>
+        3/11/2026  2:27 PM         5008 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8704-.htm\">8704-.htm</A><br>
+        3/12/2026 12:44 PM         6050 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8705-.htm\">8705-.htm</A><br>
+        3/13/2026  4:39 PM         6992 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Resolutions/8705-Senator%20Boehnke.htm\">8705-Senator
+        Boehnke.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '20972'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:07:40 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

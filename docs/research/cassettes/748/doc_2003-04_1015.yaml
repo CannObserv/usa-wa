@@ -1,0 +1,118 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2003-04/Htm/Bills/House%20Bills/1015.htm
+  response:
+    body:
+      string: "<html>\r\n<body>\r\n<FONT SIZE=\"3\"><P><FONT SIZE=\"2\">BILL REQ.
+        #:&nbsp;&nbsp;H-0152.1</FONT>&nbsp;<BR></P><BR><BR><CENTER><FONT SIZE=\"2\">_____________________________________________&nbsp;<BR><BR><B>HOUSE
+        BILL 1015</B><BR>_____________________________________________</FONT></CENTER><table
+        width=100%><tr><td width=33%><b>State of Washington</b></td><td align=center
+        width=33%><b>58th Legislature</b></td><td width=33%><b>2003 Regular Session</b></td></tr></table><BR><B>By
+        </B><!-- field: Sponsors -->Representatives Nixon and Woods<!-- field: --><P>Prefiled
+        1/3/2003.  Read first time 01/13/2003.  &nbsp;&nbsp;Referred to Committee
+        on Transportation.</P><BR><BR><p><!-- field: CaptionsTitles -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AN
+        ACT Relating to safety rest areas; amending RCW 47.12.125 and\r\n47.12.244;
+        adding a new section to chapter 47.38 RCW; and creating a\r\nnew section.<!--
+        field: --></p><p>BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF WASHINGTON:</p><P><!--
+        field: BeginningSection --><u>NEW SECTION.</u>&nbsp;&nbsp;<b>Sec. 1  </b>&nbsp;&nbsp;<!--
+        field: --><!-- field: Text -->The legislature finds that collaborative\r\ntransportation
+        partnerships supplement state transportation revenues\r\nand allow the state
+        to use its limited resources for a greater number\r\nof transportation projects.
+        \ The legislature further finds that\r\nadditional safety rest area sites
+        would benefit the traveling public\r\nand contribute to the economic development
+        of nearby communities. \r\nTherefore, the legislature directs the department
+        of transportation to\r\npursue a joint safety rest area demonstration project.<!--
+        field: --><BR></P><P><!-- field: BeginningSection --><u>NEW SECTION.</u>&nbsp;&nbsp;<b>Sec.
+        2  </b>&nbsp;&nbsp;A new section is added to chapter 47.38 RCW\r\nto read
+        as follows:<BR><!-- field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)
+        The secretary or the secretary's designee shall solicit\r\nproposals from
+        private and nonprofit entities for a joint safety rest\r\narea demonstration
+        project.  To implement the demonstration project the\r\nsecretary or designee
+        shall negotiate and enter into agreements with\r\nprivate or nonprofit entities
+        to provide safety rest area services.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        Each proposal for the demonstration project must be limited to\r\na specific
+        site.  Each proposal will be weighed on its own merits.  If\r\nan agreement
+        is selected, the agreement must be negotiated as a site\r\nspecific project.
+        \ Proponents may submit more than one proposal.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
+        The department may enter into an agreement with a private or\r\nnonprofit
+        entity if it determines that the proposal is in the public\r\ninterest, will
+        not impair the safety or operation of the highway,\r\ninterfere with the free
+        and safe flow of traffic, and is consistent\r\nwith the access control standards.
+        \ At a minimum, the department shall\r\ninclude the following requirements
+        in the agreement:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a) If the department grants
+        access rights or leases property to\r\nthe proponent, the proponent shall
+        provide fair market value\r\nconsideration to the department;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        If the project involves property owned by the department, the\r\ndepartment
+        and the proponent shall enter into a lease agreement under\r\nRCW 47.12.120
+        for the use of the property;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c) The proponent
+        shall provide safety rest area service to meet\r\ndepartment requirements,
+        at no cost to the department, as negotiated in\r\nthe agreement; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d)
+        The proponent must allow the department's volunteer refreshment\r\nprogram
+        to operate at the safety rest area.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4) The
+        term of the agreement may not exceed twenty years.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+        All revenues received under the terms of the agreement for the\r\ndemonstration
+        project must be placed in the motor vehicle fund.  The\r\ndepartment shall
+        provide an initial report to the transportation\r\ncommittees of the house
+        of representatives and the senate by December\r\n1, 2004, and annually thereafter,
+        on the status of the project and\r\nrevenues received from the project.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
+        The demonstration project developed by this section is exempt\r\nfrom RCW
+        41.06.380 and 74.18.220.<!-- field: --><BR></P><P><!-- field: BeginningSection
+        --><b>Sec. 3  </b>&nbsp;&nbsp;RCW 47.12.125 and 1999 c 94 s 15 are each amended
+        to read\r\nas follows:<BR><!-- field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;All
+        moneys paid to the state of Washington under any of the\r\nprovisions of RCW
+        47.12.120 shall be deposited in the department's\r\nadvance right of way revolving
+        fund, except moneys that are subject to\r\nfederal aid reimbursement and moneys
+        received from rental of capital\r\nfacilities properties, which shall be deposited
+        in the motor vehicle\r\nfund.  <u>Any moneys received from the demonstration
+        project authorized in\r\nsection 2 of this act must be placed in the motor
+        vehicle fund.</u><!-- field: --><BR></P><P><!-- field: BeginningSection --><b>Sec.
+        4  </b>&nbsp;&nbsp;RCW 47.12.244 and 1991 c 291 s 2 are each amended to read\r\nas
+        follows:<BR><!-- field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;There
+        is created the \"advance right of way revolving fund\" in the\r\ncustody of
+        the treasurer, into which the department is authorized to\r\ndeposit directly
+        and expend without appropriation:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) An
+        initial deposit of ten million dollars from the motor\r\nvehicle fund included
+        in the department of transportation's 1991-93\r\nbudget;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        All moneys received by the department as rental income from\r\nreal properties
+        that are not subject to federal aid reimbursement,\r\nexcept moneys received
+        from rental of capital facilities properties\r\n((<STRIKE>as defined in chapter
+        47.13 RCW</STRIKE>))<u>.  Any moneys received from the\r\ndemonstration project
+        authorized in section 2 of this act must be\r\nplaced in the motor vehicle
+        fund</u>; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) Any federal moneys available
+        for acquisition of right of way\r\nfor future construction under the provisions
+        of section 108 of Title\r\n23, United States Code.<!-- field: --><BR></P><center><b>---
+        END ---</b></center></font></body>\r\n</html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '6306'
+      content-type:
+      - text/html
+      date:
+      - Tue, 22 Dec 2026 21:09:23 GMT
+      etag:
+      - '"29296962b285cd1:0"'
+      last-modified:
+      - Wed, 29 Aug 2012 06:49:06 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

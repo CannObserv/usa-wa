@@ -1,0 +1,6 @@
+name	url	status	bytes	sha256	fetched_utc	resource_id
+doc_2025-26_5167-s_sl	https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm	200	4739061	67eb6f8112f65ee155e57037135ae3e0bedb325a12a9b2dde5ee11eae944fd6b	2026-12-22T21:09:06Z	research:748:doc_2025-26_5167-s_sl
+list_2025-26_htm_amendments_house	https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Amendments/House/	200	446449	04c89175a1803c7e41f45c448b4219c12fe36a38c6e85627286fa6acc05f0b78	2026-12-22T21:07:43Z	research:748:list_2025-26_htm_amendments_house
+list_2025-26_htm_bills_house_bills	https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Bills/	200	290790	95982752cc4d546db1fbcd09c6b1f7ef99ab6f40d7785111b0fcb9b5004840cd	2026-12-22T21:07:24Z	research:748:list_2025-26_htm_bills_house_bills
+list_2025-26_pdf_amendments_house	https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Amendments/House/	200	446449	fad6b87830c2aa4b9d729c51e1e9d85eebb847a3f31fc784206cdd62a0ced5fd	2026-12-22T21:08:08Z	research:748:list_2025-26_pdf_amendments_house
+list_2025-26_pdf_bills_house_bills	https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/	200	290790	ebe3d3645572260cdd104405eb3513f1d7850d1fc90d58ccddeb48ee6ea6b3fa	2026-12-22T21:07:48Z	research:748:list_2025-26_pdf_bills_house_bills

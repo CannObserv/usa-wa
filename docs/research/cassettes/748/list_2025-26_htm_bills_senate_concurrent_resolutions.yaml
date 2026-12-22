@@ -1,0 +1,47 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Senate
+        Concurrent Resolutions/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Senate
+        Concurrent Resolutions/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Htm/Bills/\">[To
+        Parent Directory]</A><br><br> 1/15/2025  1:33 PM         1352 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8400.htm\">8400.htm</A><br>
+        1/14/2025  7:20 PM        43669 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8401.htm\">8401.htm</A><br>
+        1/14/2025  7:20 PM         1390 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8402.htm\">8402.htm</A><br>
+        \ 3/4/2025  5:03 PM         1738 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8403.htm\">8403.htm</A><br>
+        4/24/2025  3:43 PM         1058 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8404.htm\">8404.htm</A><br>
+        4/24/2025  3:44 PM         2700 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8405.htm\">8405.htm</A><br>
+        1/13/2026  6:59 PM         4909 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8406.htm\">8406.htm</A><br>
+        1/13/2026  6:59 PM         3436 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8407.htm\">8407.htm</A><br>
+        1/13/2026  6:59 PM         2022 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8408.htm\">8408.htm</A><br>
+        3/10/2026  1:13 PM         1058 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8409.htm\">8409.htm</A><br>
+        3/10/2026  1:13 PM         2700 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Concurrent%20Resolutions/8410.htm\">8410.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '1754'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:07:34 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

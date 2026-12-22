@@ -1,0 +1,234 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Resolutions/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/House
+        Resolutions/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/House
+        Resolutions/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Htm/Bills/\">[To
+        Parent Directory]</A><br><br> 1/13/2025  2:10 PM        93716 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4600-Temporary%20rules.htm\">4600-Temporary
+        rules.htm</A><br> 1/13/2025  8:14 AM          599 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4601-House%20organized,%20ready.htm\">4601-House
+        organized, ready.htm</A><br> 1/21/2025  9:22 AM         6584 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4602-Dr.%20Martin%20Luther%20King,%20Jr..htm\">4602-Dr.
+        Martin Luther King, Jr..htm</A><br> 1/20/2025  3:12 PM         3787 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4603-.htm\">4603-.htm</A><br>
+        1/21/2025  9:59 AM         4323 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4603-Viki%20Downey.htm\">4603-Viki
+        Downey.htm</A><br> 1/29/2025  2:16 PM         4195 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4604-Lunar%20New%20Year.htm\">4604-Lunar
+        New Year.htm</A><br> 1/23/2025 10:00 AM         2987 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4605-Blaine%20Memorial%20church.htm\">4605-Blaine
+        Memorial church.htm</A><br> 1/23/2025 10:01 AM        89627 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4606-.htm\">4606-.htm</A><br>
+        1/23/2025 10:55 AM        89625 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4607-.htm\">4607-.htm</A><br>
+        2/12/2025  3:22 PM        88867 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4607.E-House%20rules,%20permanent.htm\">4607.E-House
+        rules, permanent.htm</A><br> 1/27/2025  4:45 PM         2895 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4608-.htm\">4608-.htm</A><br>
+        1/31/2025  9:59 AM         3566 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4608-Public%20works%20board.htm\">4608-Public
+        works board.htm</A><br> 1/28/2025 10:22 AM         3894 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4609-.htm\">4609-.htm</A><br>
+        1/28/2025 10:22 AM         4447 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4610-.htm\">4610-.htm</A><br>
+        1/29/2025 10:59 AM         5728 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4611-.htm\">4611-.htm</A><br>
+        1/29/2025 11:31 AM         2982 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4612-.htm\">4612-.htm</A><br>
+        \ 2/4/2025  9:59 AM         3552 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4612-Keri%20Rawlings%20Rooney.htm\">4612-Keri
+        Rawlings Rooney.htm</A><br> 1/30/2025 10:23 AM         3218 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4613-.htm\">4613-.htm</A><br>
+        \ 2/3/2025  4:02 PM         3400 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4613-Scouting%20America.htm\">4613-Scouting
+        America.htm</A><br> 2/21/2025  8:59 AM         3258 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4614-Human%20trafficking%20awareness.htm\">4614-Human
+        trafficking awareness.htm</A><br>  2/4/2025  3:35 PM         2727 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4615-United%20States%20Navy.htm\">4615-United
+        States Navy.htm</A><br> 2/10/2025  9:58 AM         3130 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4616-Dairy%20day.htm\">4616-Dairy
+        day.htm</A><br> 2/14/2025 11:36 AM         2573 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4617-.htm\">4617-.htm</A><br>
+        2/17/2025 11:40 AM         3110 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4617-Children's%20day.htm\">4617-Children's
+        day.htm</A><br> 2/14/2025 11:36 AM         3219 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4618-.htm\">4618-.htm</A><br>
+        2/17/2025 11:28 AM         3756 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4618-Presidents'%20day.htm\">4618-Presidents'
+        day.htm</A><br> 2/14/2025 11:36 AM         5805 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4619-.htm\">4619-.htm</A><br>
+        2/20/2025  9:06 AM         6342 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4619-Japanese-Americans-WWII.htm\">4619-Japanese-Americans-WWII.htm</A><br>
+        2/14/2025 11:37 AM         4356 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4620-.htm\">4620-.htm</A><br>
+        2/20/2025 10:55 AM         4893 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4620-Black%20history%20month.htm\">4620-Black
+        history month.htm</A><br> 2/18/2025  8:56 AM         2567 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4621-.htm\">4621-.htm</A><br>
+        2/20/2025  9:02 AM         3104 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4621-American%20heart%20month.htm\">4621-American
+        heart month.htm</A><br> 2/18/2025  3:54 PM         2651 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4622-.htm\">4622-.htm</A><br>
+        2/18/2025  2:51 PM         2640 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4623-.htm\">4623-.htm</A><br>
+        2/18/2025  2:51 PM         2835 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4624-.htm\">4624-.htm</A><br>
+        2/19/2025  8:27 AM         2366 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4625-.htm\">4625-.htm</A><br>
+        3/21/2025  3:05 PM         4472 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4626-.htm\">4626-.htm</A><br>
+        3/12/2025  3:13 PM         3923 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4626-Thomas%20H.%20Gray.htm\">4626-Thomas
+        H. Gray.htm</A><br> 2/26/2025  2:13 PM         2878 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4627-.htm\">4627-.htm</A><br>
+        \ 3/3/2025  4:17 PM         3059 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4627-Girl%20Scouts.htm\">4627-Girl
+        Scouts.htm</A><br> 2/26/2025  1:50 PM         2197 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4628-.htm\">4628-.htm</A><br>
+        2/28/2025 10:23 AM         2734 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4628-Faith%20Tarrant.htm\">4628-Faith
+        Tarrant.htm</A><br> 2/26/2025  3:07 PM         4301 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4629-.htm\">4629-.htm</A><br>
+        2/28/2025 10:23 AM         4851 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4629-Apple%20blossom%20festival.htm\">4629-Apple
+        blossom festival.htm</A><br> 2/26/2025  3:15 PM         2937 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4630-.htm\">4630-.htm</A><br>
+        2/28/2025  2:10 PM         2962 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4630-Gerard%20Urbas.htm\">4630-Gerard
+        Urbas.htm</A><br> 2/26/2025  3:22 PM         2196 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4631-.htm\">4631-.htm</A><br>
+        3/25/2025  8:58 AM         2951 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4631-Special%20Olympics%20Washington.htm\">4631-Special
+        Olympics Washington.htm</A><br> 2/26/2025  4:42 PM         2780 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4632-.htm\">4632-.htm</A><br>
+        \ 3/5/2025  4:18 PM         2817 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4632-People%20of%20Taiwan.htm\">4632-People
+        of Taiwan.htm</A><br> 2/27/2025  8:56 AM         2596 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4633-.htm\">4633-.htm</A><br>
+        \ 3/3/2025  4:17 PM         2695 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4633-Osteoporosis.htm\">4633-Osteoporosis.htm</A><br>
+        \ 3/7/2025  8:28 AM         6906 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4634-.htm\">4634-.htm</A><br>
+        \ 3/8/2025  7:51 PM         7149 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4634-Billy%20Frank%20Jr..htm\">4634-Billy
+        Frank Jr..htm</A><br> 3/14/2025 11:05 AM         2980 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4635-.htm\">4635-.htm</A><br>
+        3/19/2025  9:18 AM         3770 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4635-Holiday%20of%20Nowruz.htm\">4635-Holiday
+        of Nowruz.htm</A><br> 3/12/2025  8:06 AM         2370 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4636-.htm\">4636-.htm</A><br>
+        3/13/2025  1:38 PM         3059 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4636-Profound%20autism.htm\">4636-Profound
+        autism.htm</A><br> 3/17/2025  2:53 PM         2393 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4637-.htm\">4637-.htm</A><br>
+        \ 4/3/2025  9:00 AM         2926 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4637-Curtis%20H.S.%20water%20polo.htm\">4637-Curtis
+        H.S. water polo.htm</A><br> 3/17/2025  2:53 PM         2602 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4638-.htm\">4638-.htm</A><br>
+        \ 4/3/2025  8:57 AM         3135 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4638-Curtis%20H.S.%20girls%20volleyball.htm\">4638-Curtis
+        H.S. girls volleyball.htm</A><br> 3/18/2025  1:28 PM         3158 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4639-.htm\">4639-.htm</A><br>
+        3/21/2025  8:59 AM         3692 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4639-Chelan%20H.S.%20volleyball.htm\">4639-Chelan
+        H.S. volleyball.htm</A><br> 4/10/2025  9:01 AM         5036 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4640-.htm\">4640-.htm</A><br>
+        3/28/2025  8:56 AM         5033 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4640-Davis%20H.S.%20girls%20basketball.htm\">4640-Davis
+        H.S. girls basketball.htm</A><br>  4/4/2025  9:04 AM         3395 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4641-Julia%20Butler%20Hansen.htm\">4641-Julia
+        Butler Hansen.htm</A><br> 3/21/2025  3:30 PM         1993 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4642-.htm\">4642-.htm</A><br>
+        \ 4/3/2025  8:57 AM         2686 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4642-Refugee%20communities.htm\">4642-Refugee
+        communities.htm</A><br> 3/24/2025  7:48 AM         2800 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4643-.htm\">4643-.htm</A><br>
+        \ 4/4/2025  9:04 AM         3397 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4643-Bremerton%20H.S.%20basketball.htm\">4643-Bremerton
+        H.S. basketball.htm</A><br> 3/24/2025  7:48 AM         2565 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4644-.htm\">4644-.htm</A><br>
+        3/25/2025  3:18 PM         2588 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4644-Filipino%20American%20educators.htm\">4644-Filipino
+        American educators.htm</A><br> 3/24/2025 11:19 AM         2406 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4645-.htm\">4645-.htm</A><br>
+        \ 4/7/2025  9:02 AM         3137 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4645-Harry%20R.%20Anderson.htm\">4645-Harry
+        R. Anderson.htm</A><br> 3/24/2025  2:53 PM         3815 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4646-.htm\">4646-.htm</A><br>
+        \ 4/3/2025  8:57 AM         4348 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4646-Ichiro%20Suzuki.htm\">4646-Ichiro
+        Suzuki.htm</A><br> 3/27/2025  1:46 PM         2871 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4647-.htm\">4647-.htm</A><br>
+        \ 4/4/2025  9:05 AM         3548 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4647-K-9%20officer.htm\">4647-K-9
+        officer.htm</A><br> 3/28/2025  1:41 PM         3686 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4648-.htm\">4648-.htm</A><br>
+        \ 4/3/2025  8:57 AM         4241 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4648-Dr.%20Wade%20Smith.htm\">4648-Dr.
+        Wade Smith.htm</A><br> 3/31/2025  1:53 PM         3775 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4649-.htm\">4649-.htm</A><br>
+        \ 4/8/2025  1:21 PM         3829 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4649-Southeast%20Asian%20refugees.htm\">4649-Southeast
+        Asian refugees.htm</A><br> 4/27/2025 10:12 AM         4373 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4650-.htm\">4650-.htm</A><br>
+        4/23/2025  8:56 PM         3405 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4650-Rep.%20Bruce%20Q.%20Chandler.htm\">4650-Rep.
+        Bruce Q. Chandler.htm</A><br>  4/4/2025  2:40 PM         3166 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4651-.htm\">4651-.htm</A><br>
+        \ 4/8/2025  9:33 AM         3716 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4651-East%20cnty%20citizens'%20alliance.htm\">4651-East
+        cnty citizens' alliance.htm</A><br>  4/3/2025  2:21 PM         3116 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4652-.htm\">4652-.htm</A><br>
+        \ 4/4/2025  9:05 AM         3649 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4652-Hazel%20Eleanora%20Snow.htm\">4652-Hazel
+        Eleanora Snow.htm</A><br>  4/4/2025  2:40 PM         2178 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4653-.htm\">4653-.htm</A><br>
+        \ 4/8/2025  1:22 PM         2781 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4653-Kimchi%20day.htm\">4653-Kimchi
+        day.htm</A><br>  4/4/2025  2:03 PM         3674 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4654-.htm\">4654-.htm</A><br>
+        \ 4/7/2025  3:36 PM         3766 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4654-Tony%20Ventrella.htm\">4654-Tony
+        Ventrella.htm</A><br>  4/4/2025  2:33 PM         3562 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4655-.htm\">4655-.htm</A><br>
+        \ 4/8/2025  1:26 PM         4177 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4655-Tab%20Murphy.htm\">4655-Tab
+        Murphy.htm</A><br>  4/7/2025  9:02 AM         3426 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4656-Ridgeline%20H.S.%20volleyball.htm\">4656-Ridgeline
+        H.S. volleyball.htm</A><br>  4/7/2025  7:46 AM         4070 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4657-.htm\">4657-.htm</A><br>
+        \ 4/8/2025  9:33 AM         4603 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4657-John%20Hughes.htm\">4657-John
+        Hughes.htm</A><br>  4/7/2025  3:36 PM         2947 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4658-.htm\">4658-.htm</A><br>
+        \ 4/8/2025  1:33 PM         3504 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4658-Washington-Denmark%20relations.htm\">4658-Washington-Denmark
+        relations.htm</A><br>  4/7/2025  3:36 PM         4888 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4659-.htm\">4659-.htm</A><br>
+        \ 4/9/2025  4:01 PM         4928 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4659-Washington%20and%20Canada.htm\">4659-Washington
+        and Canada.htm</A><br>  4/7/2025 12:44 PM         3519 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4660-.htm\">4660-.htm</A><br>
+        4/14/2025  5:22 PM         3530 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4660-Dolores%20Sibonga.htm\">4660-Dolores
+        Sibonga.htm</A><br>  4/7/2025  3:36 PM         3875 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4661-.htm\">4661-.htm</A><br>
+        4/21/2025  2:24 PM         3951 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4661-Aysenur%20Ezgi%20Eygi.htm\">4661-Aysenur
+        Ezgi Eygi.htm</A><br> 4/18/2025  2:51 PM         5660 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4662-.htm\">4662-.htm</A><br>
+        4/21/2025  9:31 AM         5694 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4663-.htm\">4663-.htm</A><br>
+        4/23/2025 11:07 AM         6228 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4663-Mary%20Selecky.htm\">4663-Mary
+        Selecky.htm</A><br> 4/24/2025  7:47 AM         5497 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4664-.htm\">4664-.htm</A><br>
+        12/8/2025 11:35 AM          588 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4665-.htm\">4665-.htm</A><br>
+        1/12/2026  1:09 PM         1135 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4665-House%20organized,%20ready.htm\">4665-House
+        organized, ready.htm</A><br> 1/14/2026  3:42 PM         3390 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4666-.htm\">4666-.htm</A><br>
+        1/21/2026  2:07 PM         3533 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4666-Mia%20Hamant.htm\">4666-Mia
+        Hamant.htm</A><br> 1/12/2026  1:10 PM        89496 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4667-House%20rules,%20permanent.htm\">4667-House
+        rules, permanent.htm</A><br> 1/14/2026 11:38 AM         2132 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4668-.htm\">4668-.htm</A><br>
+        \ 2/3/2026 10:07 AM         2714 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4668-People%20of%20Taiwan.htm\">4668-People
+        of Taiwan.htm</A><br> 1/14/2026  3:40 PM         2317 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4669-.htm\">4669-.htm</A><br>
+        1/16/2026 10:22 AM         3189 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4669-Joint%20operating%20agencies.htm\">4669-Joint
+        operating agencies.htm</A><br> 1/15/2026  1:55 PM         3703 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4670-.htm\">4670-.htm</A><br>
+        2/26/2026 11:15 AM         3765 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4671-.htm\">4671-.htm</A><br>
+        1/19/2026 11:18 AM         5049 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4672-.htm\">4672-.htm</A><br>
+        1/26/2026 10:00 AM         4411 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4673-.htm\">4673-.htm</A><br>
+        1/27/2026  9:28 AM         3115 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4674-.htm\">4674-.htm</A><br>
+        \ 2/3/2026 10:07 AM         3717 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4674-Western%20Governors%20University.htm\">4674-Western
+        Governors University.htm</A><br> 1/28/2026  8:30 AM         4102 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4675-.htm\">4675-.htm</A><br>
+        1/28/2026 10:56 AM         4638 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4675-Washington%20national%20guard.htm\">4675-Washington
+        national guard.htm</A><br> 1/29/2026  3:47 PM         2238 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4676-.htm\">4676-.htm</A><br>
+        \ 2/4/2026  2:46 PM         2273 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4676-Quebec.htm\">4676-Quebec.htm</A><br>
+        1/30/2026 11:28 AM         3444 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4677-.htm\">4677-.htm</A><br>
+        2/19/2026  8:11 AM         4159 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4677-Construction%20worker%20health.htm\">4677-Construction
+        worker health.htm</A><br>  2/9/2026  9:57 AM         3901 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4678-Cal%20Raleigh.htm\">4678-Cal
+        Raleigh.htm</A><br> 2/20/2026 11:14 AM         3586 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4679-Wapato%20S.D.-Ichishkiin%20lang..htm\">4679-Wapato
+        S.D.-Ichishkiin lang..htm</A><br>  2/4/2026  3:45 PM         3572 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4680-.htm\">4680-.htm</A><br>
+        \ 2/5/2026  2:13 PM         3671 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4680-Domestic%20maritime%20industry.htm\">4680-Domestic
+        maritime industry.htm</A><br>  2/4/2026  4:14 PM         3113 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4681-.htm\">4681-.htm</A><br>
+        \ 2/6/2026  8:02 AM         3247 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4681-Chinese%20American%20exclusion.htm\">4681-Chinese
+        American exclusion.htm</A><br>  2/5/2026  3:42 PM         3970 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4682-.htm\">4682-.htm</A><br>
+        \ 2/9/2026  2:23 PM         4105 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4682-Lunar%20New%20Year.htm\">4682-Lunar
+        New Year.htm</A><br> 2/11/2026  2:11 PM         2457 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4683-Girl%20Scouts.htm\">4683-Girl
+        Scouts.htm</A><br>  2/9/2026  8:15 AM         1475 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4684-.htm\">4684-.htm</A><br>
+        \ 2/9/2026  2:23 PM         1607 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4684-Ireland.htm\">4684-Ireland.htm</A><br>
+        \ 2/9/2026  8:37 AM         3388 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4685-.htm\">4685-.htm</A><br>
+        2/19/2026  8:12 AM         3941 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4685-Nowruz.htm\">4685-Nowruz.htm</A><br>
+        2/20/2026 11:14 AM         4070 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4686-Robert%20Steven%20Masko.htm\">4686-Robert
+        Steven Masko.htm</A><br> 2/24/2026 10:30 AM         4502 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4687-Steve%20Nelsen.htm\">4687-Steve
+        Nelsen.htm</A><br>  2/9/2026  2:08 PM         4837 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4688-.htm\">4688-.htm</A><br>
+        2/24/2026 10:30 AM         5386 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4688-Rod%20Hergesheimer.htm\">4688-Rod
+        Hergesheimer.htm</A><br> 2/11/2026  3:03 PM         7928 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4689-.htm\">4689-.htm</A><br>
+        2/13/2026  1:26 PM         8465 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4689-Seattle%20Seahawks.htm\">4689-Seattle
+        Seahawks.htm</A><br> 2/12/2026  3:57 PM         1951 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4690-.htm\">4690-.htm</A><br>
+        2/19/2026  8:12 AM         2488 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4690-Dairy%20industry.htm\">4690-Dairy
+        industry.htm</A><br> 2/16/2026 11:06 AM         3577 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4691-.htm\">4691-.htm</A><br>
+        2/19/2026 12:27 PM         6391 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4692-.htm\">4692-.htm</A><br>
+        2/24/2026  1:31 PM         2686 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4693-.htm\">4693-.htm</A><br>
+        4/29/2026  8:41 AM         3223 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4693-Natalie%20Naomi%20Phelps.htm\">4693-Natalie
+        Naomi Phelps.htm</A><br> 2/19/2026  9:18 AM         2685 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4694-.htm\">4694-.htm</A><br>
+        2/19/2026  9:52 AM         3535 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4695-.htm\">4695-.htm</A><br>
+        2/24/2026  2:06 PM         3618 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4695-Apple%20blossom%20festival.htm\">4695-Apple
+        blossom festival.htm</A><br> 2/23/2026  2:28 PM         2187 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4696-.htm\">4696-.htm</A><br>
+        2/24/2026  2:06 PM         2204 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4696-Kimchi%20day.htm\">4696-Kimchi
+        day.htm</A><br> 2/23/2026  9:31 AM         3257 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4697-.htm\">4697-.htm</A><br>
+        \ 3/5/2026  5:31 PM         3512 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4697-Bernal%20Baca.htm\">4697-Bernal
+        Baca.htm</A><br> 2/23/2026 10:14 AM         2293 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4698-.htm\">4698-.htm</A><br>
+        2/26/2026  4:36 PM         2314 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4698-Iranian%20Americans.htm\">4698-Iranian
+        Americans.htm</A><br> 2/23/2026  4:10 PM         2274 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4699-.htm\">4699-.htm</A><br>
+        \ 3/2/2026 10:40 AM         2819 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4699-Dean%20Brazle.htm\">4699-Dean
+        Brazle.htm</A><br> 2/23/2026  4:23 PM         7175 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4700-.htm\">4700-.htm</A><br>
+        \ 3/4/2026 10:13 AM         7996 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4700-Billy%20Frank%20Jr..htm\">4700-Billy
+        Frank Jr..htm</A><br> 2/24/2026  3:51 PM         6890 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4701-.htm\">4701-.htm</A><br>
+        2/25/2026  5:04 PM         7170 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4701-Black%20history%20month.htm\">4701-Black
+        history month.htm</A><br>  3/3/2026  2:14 PM         3862 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4702-Founding%20of%20United%20States.htm\">4702-Founding
+        of United States.htm</A><br> 2/25/2026  8:47 AM         2640 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4703-.htm\">4703-.htm</A><br>
+        \ 3/2/2026 10:40 AM         3173 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4703-Shadley%20Van%20Schalkwyk.htm\">4703-Shadley
+        Van Schalkwyk.htm</A><br> 2/25/2026  5:04 PM         6911 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4704-.htm\">4704-.htm</A><br>
+        \ 3/3/2026  2:14 PM         7078 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4704-Seattle%20Seahawks.htm\">4704-Seattle
+        Seahawks.htm</A><br> 2/25/2026  5:04 PM         2322 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4705-.htm\">4705-.htm</A><br>
+        \ 3/2/2026  3:24 PM         2345 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4705-Mexico%20&amp;%20Canada-economic%20tie.htm\">4705-Mexico
+        &amp; Canada-economic tie.htm</A><br> 2/25/2026  3:43 PM         4123 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4706-.htm\">4706-.htm</A><br>
+        \ 3/4/2026 10:13 AM         4794 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4706-Every%20child%20matters%20day.htm\">4706-Every
+        child matters day.htm</A><br> 2/27/2026 12:40 PM         3180 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4707-.htm\">4707-.htm</A><br>
+        \ 3/2/2026 10:41 AM         3713 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4707-Paul%20R.%20Yost.htm\">4707-Paul
+        R. Yost.htm</A><br> 2/27/2026  2:33 PM         3200 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4708-.htm\">4708-.htm</A><br>
+        \ 3/2/2026 10:41 AM         3733 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4708-Joey%20A.%20Collins.htm\">4708-Joey
+        A. Collins.htm</A><br> 2/27/2026  3:46 PM         2263 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4709-.htm\">4709-.htm</A><br>
+        \ 3/2/2026  3:24 PM         2322 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4709-Consul%20general%20of%20Israel.htm\">4709-Consul
+        general of Israel.htm</A><br>  3/2/2026 10:41 AM         4369 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4710-Kristin%20Saboe.htm\">4710-Kristin
+        Saboe.htm</A><br> 2/27/2026  4:36 PM         2788 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4711-.htm\">4711-.htm</A><br>
+        \ 8/6/2026  7:06 AM         3583 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4711-IDEA%2050th%20anniversary.htm\">4711-IDEA
+        50th anniversary.htm</A><br>  3/6/2026 12:20 PM         5590 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4712-.htm\">4712-.htm</A><br>
+        3/12/2026  3:22 PM         6124 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4712-House-interim%20periods.htm\">4712-House-interim
+        periods.htm</A><br>  3/6/2026 12:19 PM         4521 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4713-.htm\">4713-.htm</A><br>
+        3/12/2026  3:22 PM         5055 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4713-John%20Michael%20Sattgast.htm\">4713-John
+        Michael Sattgast.htm</A><br> 3/12/2026 11:07 AM         5588 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4714-.htm\">4714-.htm</A><br>
+        3/12/2026  3:22 PM         6122 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4714-Rep.%20Graham.htm\">4714-Rep.
+        Graham.htm</A><br> 3/12/2026 11:07 AM         3288 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4715-.htm\">4715-.htm</A><br>
+        3/12/2026  3:22 PM         3822 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Resolutions/4715-Rep.%20Tharinger.htm\">4715-Rep.
+        Tharinger.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '27446'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:07:30 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

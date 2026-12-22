@@ -1,0 +1,880 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/1217.SL.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html><body><div style=\"margin-top:38.5pt;text-align:center;\">CERTIFICATION
+        OF ENROLLMENT</div><div style=\"text-align:center;margin-top:1em;margin-bottom:1em;font-weight:bold;\">ENGROSSED
+        HOUSE BILL 1217</div><!-- field: SLPL --><div style=\"text-align:center;margin-top:3em;\">Chapter
+        209, Laws of 2025</div><div style=\"text-align:center;margin-top:2em;\">69TH
+        LEGISLATURE</div><div style=\"text-align:center;margin-bottom:2em;\">2025
+        REGULAR SESSION</div><!-- field: --><div style=\"text-align:center;\">RESIDENTIAL
+        TENANTS\u2014RENT AND FEES</div><div style=\"text-align:center;margin-top:3em;margin-bottom:5em;margin-left:2pt;margin-right:2pt;\">EFFECTIVE
+        DATE: <!-- field: EffectiveDate -->May 7, 2025<!-- field: --></div><div><table
+        style=\"width:504.0pt;font-family:courier new;border-collapse:collapse;margin:0px
+        auto;\"><colgroup><col style=\"width:252.0pt;\" /><col style=\"width:228.0pt;\"
+        /></colgroup><tr><td style=\"vertical-align:top;\"><div style=\"margin-top:0em;\">Passed
+        by the House April 27, 2025</div><div>\_\_Yeas 54\_\_Nays 44</div><div style=\"text-align:center;margin-top:2em;\">LAURIE
+        JINKINS</div><hr style=\"margin-right:0.1in;height:1px;color:#333;\" /><div
+        style=\"font-weight:bold;\">Speaker of the House of Representatives</div><div
+        style=\"margin-top:2em;\">Passed by the Senate April 27, 2025</div><div>\_\_Yeas
+        27\_\_Nays 20</div><div style=\"text-align:center;margin-top:2em;\">DENNY
+        HECK</div><hr style=\"margin-right:0.1in;height:1px;color:#333;\" /><div style=\"font-weight:bold;\">President
+        of the Senate</div></td><td style=\"vertical-align:top;\"><div style=\"text-align:center;margin-bottom:1em;\">CERTIFICATE</div><div>I,
+        Bernard Dean, Chief Clerk of the House of Representatives of the State of
+        Washington, do hereby certify that the attached is <span style=\"font-weight:bold;\">ENGROSSED
+        HOUSE BILL 1217</span> as passed by the House of Representatives and the Senate
+        on the dates hereon set forth.</div><div style=\"margin-top:2em;text-align:center;\">BERNARD
+        DEAN</div><hr style=\"height:1px;color:#333;\" /><div style=\"font-weight:bold;text-align:right;\">Chief
+        Clerk</div>Chief Clerk</td></tr><tr><td style=\"vertical-align:top;\"><div>Approved
+        May 7, 2025 1:45 PM</div></td><td style=\"vertical-align:top;\"><div style=\"text-align:center;\">FILED</div><div
+        style=\"text-align:center;margin-top:1em;\">May 12, 2025</div></td></tr><tr><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:7em;text-align:center;\">BOB
+        FERGUSON</div><hr style=\"margin-right:0.1in;height:1px;color:#333;\" /><div
+        style=\"font-weight:bold;margin-bottom:8em;\">Governor of the State of Washington</div></td><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:7em;\"><div style=\"text-align:center;\"><span
+        style=\"font-weight:bold;\">Secretary of State</span></div><div style=\"text-align:center;\"><span
+        style=\"font-weight:bold;\"> State of Washington</span></div></div></td></tr></table></div><div></div><hr
+        style=\"margin-left:1.25in;margin-right:1.25in;height:1px;color:#333;\" /><div
+        style=\"font-weight:bold;text-align:center;\">ENGROSSED HOUSE BILL 1217</div><hr
+        style=\"margin-left:1.25in;margin-right:1.25in;height:1px;color:#333;\" /><div
+        style=\"text-align:center;margin-bottom:1em;\"><span>Passed Legislature</span><span>
+        - 2025 Regular Session</span></div><table style=\"width:622px;margin-top:0.1in;\"><tr><td><div
+        style=\"font-weight:bold;\">State of Washington</div></td><td><div style=\"font-weight:bold;\">69th
+        Legislature</div></td><td><div style=\"font-weight:bold;\">2025 Regular Session</div></td></tr></table><div
+        style=\"margin-top:0.1in;\"><span style=\"font-weight:bold;margin-right:0.25in;\">By</span><!--
+        field: Sponsors -->Representatives Alvarado, Macri, Ramel, Peterson, Berry,
+        Mena, Thai, Reed, Obras, Farivar, Parshley, Ortiz-Self, Cortes, Duerr, Street,
+        Berg, Taylor, Fitzgibbon, Doglio, Timmons, Tharinger, Fosse, Gregerson, Simmons,
+        Wylie, Pollet, Kloba, Nance, Davis, Ormsby, Lekanoff, Bergquist, Scott, Stonier,
+        and Hill<!-- field: --></div><div style=\"margin-top:0.1in;\"><span style=\"margin-right:0.25in;\">Prefiled
+        01/09/25.</span><span style=\"margin-right:0.25in;\">Read first time 01/13/25.</span><span
+        style=\"margin-right:0.25in;\">Referred to Committee on Housing.</span></div><div
+        style=\"text-indent:0.5in;margin-top:0.5in;\"><!-- field: CaptionsTitles -->AN
+        ACT Relating to improving housing stability for tenants subject to the residential
+        landlord-tenant act and the manufactured/mobile home landlord-tenant act by
+        limiting rent and fee increases, requiring notice of rent and fee increases,
+        limiting fees and deposits, establishing a landlord resource center and associated
+        services, authorizing tenant lease termination, creating parity between lease
+        types, and providing for attorney general enforcement; amending RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140'>59.18.140</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.170'>59.20.170</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.060'>59.20.060</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.030'>59.20.030</a>;
+        adding new sections to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18'>59.18</a>
+        RCW; adding new sections to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20'>59.20</a>
+        RCW; creating a new section; prescribing penalties; providing expiration dates;
+        and declaring an emergency.<!-- field: --></div><div style=\"margin-top:0.25in;margin-bottom:0.25in;\">BE
+        IT ENACTED BY THE LEGISLATURE OF THE STATE OF WASHINGTON:</div><div style=\"margin-top:1.5em;\"><div
+        style=\"font-weight:bold;text-align:center;\">PART I</div><div style=\"font-weight:bold;text-align:center;\">RESIDENTIAL
+        LANDLORD-TENANT ACT</div></div><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"text-decoration:underline;\">NEW
+        SECTION.</span><span>\_\_</span><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        101.  </span>A new section is added to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18'>59.18</a>
+        RCW to read as follows:<!-- field: --></div><div style=\"text-indent:0.5in;\"><!--
+        field: Text -->(1)(a) Except as authorized by an exemption under section 102
+        of this act, a landlord may not increase the rent for any type of tenancy,
+        regardless of whether the tenancy is month-to-month or for a term greater
+        or lesser than month-to-month:</div><div style=\"text-indent:0.5in;\">(i)
+        During the first 12 months after the tenancy begins; and</div><div style=\"text-indent:0.5in;\">(ii)
+        During any 12-month period of the tenancy, in an amount greater than seven
+        percent plus the consumer price index, or 10 percent, whichever is less.</div><div
+        style=\"text-indent:0.5in;\">(b) This subsection (1) does not prohibit a landlord
+        from adjusting the rent by any amount after a tenant vacates the dwelling
+        unit and the tenancy ends.</div><div style=\"text-indent:0.5in;\">(c) Beginning
+        June 1, 2025, and annually thereafter, the department of commerce shall calculate
+        the maximum annual rent increase percentage allowed under (a) of this subsection
+        for the following calendar year and publish the information on their website
+        and in a press release. For the purposes of this subsection, \"consumer price
+        index\" means the June 12-month percent change in the consumer price index
+        for all urban consumers, all items, for the Seattle area as published by the
+        United States bureau of labor statistics.</div><div style=\"text-indent:0.5in;\">(2)
+        If a landlord increases the rent above the amount allowed in subsection (1)
+        of this section as authorized by an exemption under section 102 of this act,
+        the landlord must include facts supporting any claimed exemptions in the written
+        notice of the rent increase. Notice must comply with this section, section
+        103 of this act, RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140'>59.18.140</a>,
+        and be served in accordance with RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.12.040'>59.12.040</a>.</div><div
+        style=\"text-indent:0.5in;\">(3) If a landlord increases rent above the amount
+        allowed in subsection (1) of this section and the increase is not authorized
+        by an exemption under section 102 of this act, the tenant must offer the landlord
+        an opportunity to cure the unauthorized increase by providing the landlord
+        with a written demand to reduce the increase to an amount that complies with
+        the limit created in this section. In addition to any other remedies or relief
+        available under this chapter or other law, the tenant may terminate the rental
+        agreement at any time prior to the effective date of the increase by providing
+        the landlord with written notice at least 20 days before terminating the rental
+        agreement. If a tenant terminates a rental agreement under this subsection,
+        the tenant owes rent for the full month in which the tenant vacates the dwelling
+        unit. A landlord may not charge a tenant any fines or fees for terminating
+        a rental agreement under this subsection.</div><div style=\"text-indent:0.5in;\">(4)(a)
+        Except as provided in (b) of this subsection, a landlord may not include terms
+        of payment or other material conditions in a rental agreement that are more
+        burdensome to a tenant for a month-to-month rental agreement than for a rental
+        agreement where the term is greater or lesser than month-to-month, or vice
+        versa.</div><div style=\"text-indent:0.5in;\">(b) A landlord must provide
+        parity between lease types with respect to the amount of rent charged for
+        a specific dwelling unit. For the purposes of this subsection, \"parity between
+        lease types\" means that, for leases or rental agreements that a landlord
+        offers for a specific dwelling unit, the landlord may not charge a tenant
+        more than a five percent difference in rent depending on the type of lease
+        or rental agreement offered, regardless of whether the type of lease or rental
+        agreement offered is on a month-to-month or other periodic basis or for a
+        specified period. This five percent difference may not cause the rent charged
+        for a specific dwelling unit to exceed the rent increase limit in subsection
+        (1) of this section.</div><div style=\"text-indent:0.5in;\">(5)(a) A tenant
+        or the attorney general may bring an action in a court of competent jurisdiction
+        to enforce compliance with this section or section 102 of this act, section
+        103 of this act, or RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140'>59.18.140</a>.
+        If the court finds that a landlord violated any of the laws listed in this
+        subsection, the court shall award the following damages to the tenant and
+        attorneys' fees and costs to the tenant who brings the action or the attorney
+        general:</div><div style=\"text-indent:0.5in;\">(i) Damages in the amount
+        of any excess rent, fees, or other costs paid by the tenant;</div><div style=\"text-indent:0.5in;\">(ii)
+        Damages in an amount of up to three months of any unlawful rent, fees, or
+        other costs charged by the landlord; and</div><div style=\"text-indent:0.5in;\">(iii)
+        Reasonable attorneys' fees and costs incurred in bringing the action.</div><div
+        style=\"text-indent:0.5in;\">(b) The attorney general may bring an action
+        under this subsection notwithstanding whether the tenant has offered the landlord
+        an opportunity to cure, and may recover civil penalties of not more than $7,500
+        for each violation in addition to other remedies provided by this subsection.
+        The attorney general may issue written civil investigative demands for pertinent
+        documents, answers to written interrogatories, or oral testimony as required
+        to investigate or bring an action under this subsection.</div><div style=\"text-indent:0.5in;\">(6)
+        The remedies provided by this section are in addition to any other remedies
+        provided by law.</div><div style=\"text-indent:0.5in;\">(7) A landlord may
+        not report the tenant to a tenant screening service provider for failure to
+        pay the portion of the tenant's rent that was unlawfully increased in violation
+        of this section.</div><div style=\"text-indent:0.5in;\">(8) This section expires
+        July 1, 2040.</div><!-- field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"text-decoration:underline;\">NEW
+        SECTION.</span><span>\_\_</span><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        102.  </span>A new section is added to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18'>59.18</a>
+        RCW to read as follows:<!-- field: --></div><div style=\"text-indent:0.5in;\"><!--
+        field: Text -->(1) A landlord may increase rent in an amount greater than
+        allowed under section 101 of this act only as authorized by the exemptions
+        described in this section. Rent increases are not limited by section 101 of
+        this act for any of the following types of tenancies:</div><div style=\"text-indent:0.5in;\">(a)
+        A tenancy in a dwelling unit for which the first certificate of occupancy
+        was issued 12 or less years before the date of the notice of the rent increase.</div><div
+        style=\"text-indent:0.5in;\">(b) A tenancy in a dwelling unit owned by a:
+        </div><div style=\"text-indent:0.5in;\">(i) Public housing authority;</div><div
+        style=\"text-indent:0.5in;\">(ii) Public development authority;</div><div
+        style=\"text-indent:0.5in;\">(iii) Nonprofit organization, where maximum rents
+        are regulated by other laws or local, state, or federal affordable housing
+        program requirements; or</div><div style=\"text-indent:0.5in;\">(iv) Nonprofit
+        entity, as defined in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=84.36.560'>84.36.560</a>,
+        where a nonprofit organization, housing authority, or public development authority
+        has the majority decision-making power on behalf of the general partner, and
+        where maximum rents are regulated by other laws or local, state, or federal
+        affordable housing program requirements.</div><div style=\"text-indent:0.5in;\">(c)
+        A tenancy in a qualified low-income housing development as defined in RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=82.45.010'>82.45.010</a>,
+        where the property is owned by any of the organizations described in (b)(i)
+        through (iv) of this subsection. </div><div style=\"text-indent:0.5in;\">(d)
+        A tenancy in a qualified low-income housing development which was allocated
+        federal low-income housing tax credits authorized under 26 U.S.C. Sec. 42
+        or successor statute, by the Washington state housing finance commission or
+        successor state-authorized tax credit allocating agency, so long as there
+        is an enforceable regulatory agreement with the Washington state housing finance
+        commission under the low-income housing tax credit program.</div><div style=\"text-indent:0.5in;\">(e)
+        A tenancy in a dwelling unit in which the tenant shares a bathroom or kitchen
+        facility with the owner who maintains a principal residence at the residential
+        real property.</div><div style=\"text-indent:0.5in;\">(f) A tenancy in a single-family
+        owner-occupied residence, including a residence in which the owner-occupant
+        rents or leases no more than two units or bedrooms including, but not limited
+        to, an attached or detached accessory dwelling unit.</div><div style=\"text-indent:0.5in;\">(g)
+        A tenancy in a duplex, triplex, or fourplex in which the owner occupied one
+        of the units as the owner's principal place of residence at the beginning
+        of the tenancy, so long as the owner continues the occupancy.</div><div style=\"text-indent:0.5in;\">(2)
+        Subsection (1)(e) through (g) of this section only apply where the owner is
+        not any of the following:</div><div style=\"text-indent:0.5in;\">(a) A real
+        estate investment trust, as defined in section 856 of the internal revenue
+        code;</div><div style=\"text-indent:0.5in;\">(b) A corporation; or</div><div
+        style=\"text-indent:0.5in;\">(c) A limited liability company in which at least
+        one member is a corporation.</div><div style=\"text-indent:0.5in;\">(3) This
+        section expires July 1, 2040.</div><!-- field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"text-decoration:underline;\">NEW
+        SECTION.</span><span>\_\_</span><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        103.  </span>A new section is added to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18'>59.18</a>
+        RCW to read as follows:<!-- field: --></div><div style=\"text-indent:0.5in;\"><!--
+        field: Text -->(1)(a) Except as provided in subsection (2) of this section,
+        a landlord must provide a tenant with notice of rent increases in a form that
+        is substantially the same as the form provided in subsection (3) of this section.</div><div
+        style=\"text-indent:0.5in;\">(b) Notice under this section must also:</div><div
+        style=\"text-indent:0.5in;\">(i) Comply with the requirements in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140'>59.18.140</a>
+        related to the number of days of prior written notice required for a rent
+        increase; and</div><div style=\"text-indent:0.5in;\">(ii) Be served in accordance
+        with RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.12.040'>59.12.040</a>.</div><div
+        style=\"text-indent:0.5in;\">(2) The notice of rent increase requirement in
+        this section does not apply if the rental agreement governs a subsidized tenancy
+        where the amount of rent is based on, in whole or in part, a percentage of
+        the income of the tenant or other circumstances specific to the subsidized
+        household. However, for purposes of this section, a subsidized tenancy does
+        not include tenancies where some or all of the rent paid to the landlord comes
+        from a portable tenant-based voucher or similar portable assistance administered
+        through a housing authority or other state or local agency, or tenancies in
+        other types of affordable housing where maximum unit rents are limited by
+        area median income levels and a tenant's base rent does not change as the
+        tenant's income does.</div><div style=\"text-indent:0.5in;\">(3) \"TO TENANT(S):
+        (tenant name(s))</div><div style=\"text-indent:0.5in;\">AT ADDRESS: (tenant
+        address)</div><div style=\"text-indent:0.5in;\"><span style=\"font-weight:bold;\">RENT
+        AND FEE INCREASE NOTICE TO TENANTS</span></div><div style=\"text-indent:0.5in;\">This
+        notice is required by Washington state law to inform you of your rights regarding
+        rent and fee increases. Your rent or rental amount includes all recurring
+        and periodic charges, sometimes referred to as rent and fees, identified in
+        your rental agreement for the use and occupancy of your rental unit. Washington
+        state limits how much your landlord can raise your rent and any other recurring
+        or periodic charges for the use and occupancy of your rental unit.</div><div
+        style=\"text-indent:0.5in;\">(1) Your landlord can raise your rent and any
+        other recurring or periodic charges identified in the rental agreement for
+        use and occupancy of your rental unit once every 12 months by up to seven
+        percent plus consumer price index, or 10 percent, whichever is less, as allowed
+        by section 101 of this act. Your landlord is not required to raise the rent
+        or other recurring or periodic charges by any amount.</div><div style=\"text-indent:0.5in;\">(2)
+        Your landlord may be exempt from the limit on increases for rent and other
+        recurring or periodic charges for the reasons described in section 102 of
+        this act. If your landlord claims an exemption, your landlord is required
+        to include supporting facts with this notice.</div><div style=\"text-indent:0.5in;\">(3)
+        Your landlord must properly and fully complete the form below to notify you
+        of any increases in rent and other recurring or periodic charges and any exemptions
+        claimed.</div><div style=\"text-indent:0.5in;\">Your landlord (name) intends
+        to (check one of the following):</div><div style=\"text-indent:0.5in;\">__
+        Raise your rent and/or other recurring or periodic charges: Your total increase
+        for rent and other recurring or periodic charges effective (date) will be
+        (percent), which totals an additional $(dollar amount) per month, for a new
+        total amount of $(dollar amount) per month for rent and other recurring or
+        periodic charges.</div><div style=\"text-indent:0.5in;\">This increase for
+        rent and/or other recurring or periodic charges is allowed by state law and
+        is (check one of the following):</div><div style=\"text-indent:0.5in;\">__
+        A lower increase than the maximum allowed by state law.</div><div style=\"text-indent:0.5in;\">__
+        The maximum increase allowed by state law.</div><div style=\"text-indent:0.5in;\">__
+        Authorized by an exemption under section 102 of this act. If the increase
+        is authorized by an exemption, your landlord must fill out the section of
+        the form below.</div><div style=\"text-indent:0.5in;\"><span style=\"font-weight:bold;\">EXEMPTIONS
+        CLAIMED BY LANDLORD</span></div><div style=\"text-indent:0.5in;\">I (landlord
+        name) certify that I am allowed under Washington state law to raise your rent
+        and other recurring or periodic charges by (percent), which is more than the
+        maximum increase otherwise allowed by state law, because I am claiming the
+        following exemption under section 102 of this act (check one of the following):</div><div
+        style=\"text-indent:0.5in;\">__ The first certificate of occupancy for your
+        dwelling unit was issued on (insert date), which is 12 or less years before
+        the date of this increase notice for rent and other recurring or periodic
+        charges. (The landlord must include facts or attach documents supporting the
+        exemption.)</div><div style=\"text-indent:0.5in;\">__ You live in a dwelling
+        unit owned by a public housing authority, public development authority, or
+        nonprofit organization where maximum rents are regulated by other laws or
+        local, state, or federal affordable housing program requirements, or a qualified
+        low-income housing development as defined in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=82.45.010'>82.45.010</a>,
+        where the property is owned by a public housing authority, public development
+        authority, or nonprofit organization. (The landlord must include facts or
+        attach documents supporting the exemption.)</div><div style=\"text-indent:0.5in;\">__
+        You live in a qualified low-income housing development which was allocated
+        federal low-income housing tax credits by the Washington state housing finance
+        commission and there is an enforceable regulatory agreement under the low-income
+        housing tax credit program. (The landlord must include facts or attach documents
+        supporting the exemption.)</div><div style=\"text-indent:0.5in;\">__ You live
+        in a dwelling unit in which you share a bathroom or kitchen facility with
+        the owner, and the owner maintains a principal residence at the residential
+        real property. (The landlord must include facts or attach documents supporting
+        the exemption.)</div><div style=\"text-indent:0.5in;\">__ You live in a single-family
+        owner-occupied residence in which the owner-occupant rents or leases no more
+        than two units or bedrooms including, but not limited to, an attached or detached
+        accessory dwelling unit. (The landlord must include facts or attach documents
+        supporting the exemption.)</div><div style=\"text-indent:0.5in;\">__ You live
+        in a duplex, triplex, or fourplex in which the owner occupied one of the units
+        as the owner's principal place of residence at the beginning of the tenancy,
+        and the owner continues in occupancy. (The landlord must include facts or
+        attach documents supporting the exemption.)\"</div><div style=\"text-indent:0.5in;\">(4)
+        This section expires July 1, 2040.</div><!-- field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        104.  </span>RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140'>59.18.140</a>
+        and 2019 c 105 s 1 are each amended to read as follows:<!-- field: --></div><div
+        style=\"text-indent:0.5in;\"><!-- field: Text -->(1) The tenant shall conform
+        to all reasonable obligations or restrictions, whether denominated by the
+        landlord as rules, rental agreement, rent, or otherwise, concerning the use,
+        occupation, and maintenance of his or her dwelling unit, appurtenances thereto,
+        and the property of which the dwelling unit is a part if such obligations
+        and restrictions are not in violation of any of the terms of this chapter
+        and are not otherwise contrary to law, and if such obligations and restrictions
+        are brought to the attention of the tenant at the time of his or her initial
+        occupancy of the dwelling unit and thus become part of the rental agreement.</div><div
+        style=\"text-indent:0.5in;\">(2) Except for termination of tenancy and an
+        increase in the amount of rent, after ((<span style=\"text-decoration:line-through;\">thirty</span>))<span
+        style=\"text-decoration:underline;\">30</span> days written notice to each
+        affected tenant, a new rule of tenancy may become effective upon completion
+        of the term of the rental agreement or sooner upon mutual consent.</div><div
+        style=\"text-indent:0.5in;\">(3)(a) Except as provided in (b) <span style=\"text-decoration:underline;\">and
+        (c)</span> of this subsection, a landlord shall provide a minimum of ((<span
+        style=\"text-decoration:line-through;\">sixty</span>))<span style=\"text-decoration:underline;\">90</span>
+        days' prior written notice of an increase in the amount of rent to each affected
+        tenant, and any increase in the amount of rent may not become effective prior
+        to the completion of the term of the rental agreement.</div><div style=\"text-indent:0.5in;\">(b)
+        If the rental agreement governs a subsidized tenancy where the amount of rent
+        is based on the income of the tenant or circumstances specific to the subsidized
+        household, a landlord shall provide a minimum of ((<span style=\"text-decoration:line-through;\">thirty</span>))<span
+        style=\"text-decoration:underline;\">30</span> days' prior written notice
+        of an increase in the amount of rent to each affected tenant. An increase
+        in the amount of rent may become effective upon completion of the term of
+        the rental agreement or sooner upon mutual consent.</div><div style=\"text-indent:0.5in;\"><span
+        style=\"text-decoration:underline;\">(c) For a tenant whose lease or rental
+        agreement was entered into or renewed before the effective date of this section
+        and whose tenancy is for a specified time, if the lease or rental agreement
+        has more than 60 days but less than 90 days left before the end of the specified
+        time as of the effective date of this section, the landlord must provide written
+        notice to the affected tenant a minimum of 60 days before the effective date
+        of an increase in the amount of rent.</span><!-- field: --></div><!-- field:
+        --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!-- field: BeginningSection
+        --><span style=\"text-decoration:underline;\">NEW SECTION.</span><span>\_\_</span><span
+        style=\"font-weight:bold;padding-right:0.1in;\">Sec. 105.  </span>A new section
+        is added to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.18'>59.18</a>
+        RCW to read as follows:<!-- field: --></div><div style=\"text-indent:0.5in;\"><!--
+        field: Text -->The department of commerce shall create an online landlord
+        resource center to distribute information to landlords about available programs,
+        associated services, and resources including, but not limited to, the following:</div><div
+        style=\"text-indent:0.5in;\">(1) The landlord mitigation program created in
+        RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.31.605'>43.31.605</a>;</div><div
+        style=\"text-indent:0.5in;\">(2) The low-income residential weatherization
+        programs created in chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=70A.35'>70A.35</a>
+        RCW; and</div><div style=\"text-indent:0.5in;\">(3) Any other programs and
+        resources that the department of commerce determines are relevant.</div><!--
+        field: --><div style=\"margin-top:1.5em;\"><div style=\"font-weight:bold;text-align:center;\">PART
+        II</div><div style=\"font-weight:bold;text-align:center;\">MANUFACTURED/MOBILE
+        HOME LANDLORD-TENANT ACT</div></div><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"text-decoration:underline;\">NEW
+        SECTION.</span><span>\_\_</span><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        201.  </span>A new section is added to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20'>59.20</a>
+        RCW to read as follows:<!-- field: --></div><div style=\"text-indent:0.5in;\"><!--
+        field: Text -->(1) Except as authorized by an exemption under section 202
+        of this act and as provided in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.060'>59.20.060</a>(2)(c),
+        a landlord may not increase the rent for any type of tenancy, regardless of
+        whether the tenancy is month-to-month or for a term greater than month-to-month:</div><div
+        style=\"text-indent:0.5in;\">(a) During the first 12 months after the tenancy
+        begins; and</div><div style=\"text-indent:0.5in;\">(b) During any 12-month
+        period of the tenancy, in an amount greater than five percent.</div><div style=\"text-indent:0.5in;\">(2)
+        If a landlord increases the rent above the amount allowed in subsection (1)
+        of this section as authorized by an exemption under section 202 of this act,
+        the landlord must include facts supporting any claimed exemptions in the written
+        notice of the rent increase. Notice must comply with this section, section
+        203 of this act, RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.090'>59.20.090</a>(2),
+        and be served in accordance with RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.12.040'>59.12.040</a>.</div><div
+        style=\"text-indent:0.5in;\">(3) If a landlord increases rent above the amount
+        allowed in subsection (1) of this section and the increase is not authorized
+        by an exemption under section 202 of this act, the tenant must offer the landlord
+        an opportunity to cure the unauthorized increase by providing the landlord
+        with a written demand to reduce the increase to an amount that complies with
+        the limit created in this section. In addition to any other remedies or relief
+        available under this chapter or other law, the tenant may terminate the rental
+        agreement at any time prior to the effective date of the increase by providing
+        the landlord with written notice at least 30 days before terminating the rental
+        agreement. If a tenant terminates a rental agreement under this subsection,
+        the tenant owes rent for the full month in which the tenant vacates the manufactured/mobile
+        home lot. A landlord may not charge a tenant any fines or fees for terminating
+        a rental agreement under this subsection.</div><div style=\"text-indent:0.5in;\">(4)(a)
+        A tenant or the attorney general may bring an action in a court of competent
+        jurisdiction to enforce compliance with this section or section 202 of this
+        act, section 203 of this act, RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.060'>59.20.060</a>,
+        or  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.170'>59.20.170</a>.
+        If the court finds that a landlord violated any of the laws listed in this
+        subsection, the court shall award the following damages to the tenant and
+        attorneys' fees and costs to the tenant who brings the action or the attorney
+        general:</div><div style=\"text-indent:0.5in;\">(i) Damages in the amount
+        of any excess rent, fees, or other costs paid by the tenant;</div><div style=\"text-indent:0.5in;\">(ii)
+        Damages in an amount of up to three months of any unlawful rent, fees, or
+        other costs charged by the landlord; and</div><div style=\"text-indent:0.5in;\">(iii)
+        Reasonable attorneys' fees and costs incurred in bringing the action.</div><div
+        style=\"text-indent:0.5in;\">(b) The attorney general may bring an action
+        under this subsection notwithstanding whether the tenant has offered the landlord
+        an opportunity to cure, and may recover civil penalties of not more than $7,500
+        for each violation in addition to other remedies provided by this subsection.
+        The attorney general may issue written civil investigative demands for pertinent
+        documents, answers to written interrogatories, or oral testimony as required
+        to investigate or bring an action under this subsection.</div><div style=\"text-indent:0.5in;\">(5)
+        The remedies provided by this section are in addition to any other remedies
+        provided by law.</div><div style=\"text-indent:0.5in;\">(6) A landlord may
+        not report a tenant to a tenant screening service provider for failure to
+        pay the portion of the tenant's rent that was unlawfully increased in violation
+        of this section.</div><!-- field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"text-decoration:underline;\">NEW
+        SECTION.</span><span>\_\_</span><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        202.  </span>A new section is added to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20'>59.20</a>
+        RCW to read as follows:<!-- field: --></div><div style=\"text-indent:0.5in;\"><!--
+        field: Text -->A landlord may increase rent in an amount greater than allowed
+        under section 201 of this act only as authorized by the exemptions described
+        in this section or as provided in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.060'>59.20.060</a>(2)(c).</div><div
+        style=\"text-indent:0.5in;\">(1) Rent increases are not limited by section
+        201 of this act for any of the following types of tenancies:</div><div style=\"text-indent:0.5in;\">(a)
+        A tenancy in a manufactured/mobile home lot owned by a: </div><div style=\"text-indent:0.5in;\">(i)
+        Public housing authority; </div><div style=\"text-indent:0.5in;\">(ii) Public
+        development authority; or </div><div style=\"text-indent:0.5in;\">(iii) Nonprofit
+        organization, where maximum rents are regulated by other laws or local, state,
+        or federal affordable housing program requirements; or </div><div style=\"text-indent:0.5in;\">(b)
+        A tenancy in a qualified low-income housing development as defined in RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=82.45.010'>82.45.010</a>,
+        where the property is owned by any of the organizations described in (a)(i)
+        through (iii) of this subsection.</div><div style=\"text-indent:0.5in;\">(2)
+        During the first 12 months after the qualified sale of a manufactured/mobile
+        home community to an eligible organization as defined in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.030'>59.20.030</a>
+        whose mission aligns with the long-term preservation and affordability of
+        the manufactured/mobile home community, the eligible organization may increase
+        the rent for the manufactured/mobile home community in an amount greater than
+        allowed under section 201 of this act as needed to cover the cost of purchasing
+        the manufactured/mobile home community if the increase is approved by vote
+        or agreement with the majority of the manufactured/mobile home owners in the
+        manufactured/mobile home community.</div><div style=\"text-indent:0.5in;\">(3)
+        If a rental agreement is transferred under RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.073'>59.20.073</a>
+        due to a former tenant's sale of a manufactured/mobile home, the landlord
+        has the option to make a one-time increase in an amount not limited by section
+        201 of this act to the rent for the manufactured/mobile home lot at the time
+        of the first renewal of the rental agreement after the transfer. A landlord
+        must provide the manufactured/mobile home buyer with notice of this one-time
+        increase option prior to the final transfer of the rental agreement to the
+        buyer. If a landlord exercises this one-time increase option, evidence that
+        the proper notice was provided to the buyer prior to the final transfer of
+        the rental agreement must be included along with the notice required under
+        section 203 of this act.</div><!-- field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"text-decoration:underline;\">NEW
+        SECTION.</span><span>\_\_</span><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        203.  </span>A new section is added to chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20'>59.20</a>
+        RCW to read as follows:<!-- field: --></div><div style=\"text-indent:0.5in;\"><!--
+        field: Text -->(1)(a) Except as provided in subsection (2) of this section,
+        a landlord must provide a tenant with notice of rent increases in a form that
+        is substantially the same as the form provided in subsection (3) of this section.</div><div
+        style=\"text-indent:0.5in;\">(b) Notice under this section must also:</div><div
+        style=\"text-indent:0.5in;\">(i) Comply with the requirements in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.090'>59.20.090</a>(2)
+        related to the number of months of prior written notice required for a rent
+        increase; and</div><div style=\"text-indent:0.5in;\">(ii) Be served in accordance
+        with RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.12.040'>59.12.040</a>.</div><div
+        style=\"text-indent:0.5in;\">(2) The notice of rent increase requirement in
+        this section does not apply if the rental agreement governs a subsidized tenancy
+        where the amount of rent is based on, in whole or in part, a percentage of
+        the income of the tenant or other circumstances specific to the subsidized
+        household. However, for purposes of this section, a subsidized tenancy does
+        not include tenancies where some or all of the rent paid to the landlord comes
+        from a portable tenant-based voucher or similar portable assistance administered
+        through a housing authority or other state or local agency, or tenancies in
+        other types of affordable housing where maximum unit rents are limited by
+        area median income levels and a tenant's base rent does not change as the
+        tenant's income does.</div><div style=\"text-indent:0.5in;\">(3) \"TO TENANTS:
+        (tenant name(s))</div><div style=\"text-indent:0.5in;\">AT ADDRESS: (tenant
+        address)</div><div style=\"text-indent:0.5in;\"><span style=\"font-weight:bold;\">RENT
+        AND FEE INCREASE NOTICE TO TENANTS</span></div><div style=\"text-indent:0.5in;\">This
+        notice is required by Washington state law to inform you of your rights regarding
+        rent and fee increases. Your rent or rental amount includes all recurring
+        and periodic charges, sometimes referred to as rent and fees, identified in
+        your rental agreement for the use and occupancy of your manufactured/mobile
+        home lot. Washington state limits how much your landlord can raise your rent
+        and any other recurring or periodic charges for the use and occupancy of your
+        manufactured/mobile home lot.</div><div style=\"text-indent:0.5in;\">(1) Your
+        landlord can raise your rent and other recurring or periodic charges once
+        every 12 months by up to five percent, as allowed by section 201 of this act.
+        Your landlord is not required to raise the rent or other recurring or periodic
+        charges by any amount.</div><div style=\"text-indent:0.5in;\">(2) Your landlord
+        may be exempt from the five percent limit on increases for rent and other
+        recurring or periodic charges for the reasons described in section 202 of
+        this act. If your landlord claims an exemption, your landlord is required
+        to include supporting facts with this notice.</div><div style=\"text-indent:0.5in;\">(3)
+        Your landlord must properly and fully complete the form below to notify you
+        of any increases in rent and other recurring or periodic charges and any exemptions
+        claimed.</div><div style=\"text-indent:0.5in;\">Your landlord (name) intends
+        to (check one of the following):</div><div style=\"text-indent:0.5in;\">__
+        Raise your rent and/or other recurring and periodic charges: Your total increase
+        in rent and other recurring or periodic charges effective (date) will be (percent),
+        which totals an additional $(dollar amount) per month, for a new total amount
+        of $(dollar amount) per month for rent and other recurring or periodic charges.</div><div
+        style=\"text-indent:0.5in;\">This increase in rent and/or other recurring
+        and periodic charges is allowed by state law and is (check one of the following):</div><div
+        style=\"text-indent:0.5in;\">__ A lower increase than the maximum allowed
+        by state law.</div><div style=\"text-indent:0.5in;\">__ The maximum increase
+        allowed by state law.</div><div style=\"text-indent:0.5in;\">__ Authorized
+        by an exemption under section 202 of this act. If the increase is authorized
+        by an exemption, your landlord must fill out the section of the form below.</div><div
+        style=\"text-indent:0.5in;\"><span style=\"font-weight:bold;\">EXEMPTIONS
+        CLAIMED BY LANDLORD</span></div><div style=\"text-indent:0.5in;\">I (landlord
+        name) certify that I am allowed under Washington state law to raise your rent
+        and other recurring or periodic charges by (percent), which is more than the
+        maximum increase otherwise allowed by state law, because I am claiming the
+        following exemption under section 202 of this act (check one of the following):</div><div
+        style=\"text-indent:0.5in;\">__ You live on a manufactured/mobile home lot
+        owned by a public housing authority, public development authority, or nonprofit
+        organization where maximum rents are regulated by other laws or local, state,
+        or federal affordable housing program requirements, or a qualified low-income
+        housing development as defined in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=82.45.010'>82.45.010</a>,
+        where the property is owned by a public housing authority, public development
+        authority, or nonprofit organization. (The landlord must include facts or
+        attach documents supporting the exemption.)</div><div style=\"text-indent:0.5in;\">__
+        You live in a manufactured/mobile home community that was purchased during
+        the past 12 months by an eligible organization as defined in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.030'>59.20.030</a>
+        whose mission aligns with the long-term preservation and affordability of
+        your manufactured/mobile home community, so the eligible organization may
+        increase the rent and other recurring or periodic charges for your manufactured/mobile
+        home community in an amount greater than allowed under section 201 of this
+        act as needed to cover the cost of purchasing your manufactured/mobile home
+        community if the increase is approved by vote or agreement with the majority
+        of the manufactured/mobile home owners in your manufactured/mobile home community.
+        (The landlord must include facts or attach documents supporting the exemption.)</div><div
+        style=\"text-indent:0.5in;\">__ Your manufactured/mobile home lot rental agreement
+        is up for first renewal after it was transferred to you under RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.073'>59.20.073</a>,
+        so your landlord is allowed to make a one-time increase to your rent and other
+        recurring or periodic charges in an amount not limited by section 201 of this
+        act. In order to exercise this one-time increase option, the landlord must
+        have provided you with notice of this option prior to the final transfer of
+        the rental agreement to you. (The landlord must include facts or attach documents
+        supporting the exemption, including evidence that proper notice of this one-time
+        increase option was provided to you prior to the final transfer of the rental
+        agreement.)\"</div><!-- field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!--
+        field: BeginningSection --><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        204.  </span>RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.170'>59.20.170</a>
+        and 2004 c 136 s 2 are each amended to read as follows:<!-- field: --></div><div
+        style=\"text-indent:0.5in;\"><!-- field: Text -->(1) <span style=\"text-decoration:underline;\">For
+        leases or rental agreements entered into on or after the effective date of
+        this section, if a landlord charges a tenant any move-in fees or security
+        deposits, the move-in fees and security deposits combined may not exceed one
+        month's rent, unless the tenant brings any pets into the tenancy, in which
+        case the move-in fees and security deposits combined may not exceed two months'
+        rent. This subsection (1) does not apply to leases or rental agreements entered
+        into before the effective date of this section even if such leases or rental
+        agreements are renewed on or after the effective date of this section.</span></div><div
+        style=\"text-indent:0.5in;\"><span style=\"text-decoration:underline;\">(2)</span>
+        All moneys paid to the landlord by the tenant as a deposit as security for
+        performance of the tenant's obligations in a rental agreement shall promptly
+        be deposited by the landlord in a trust account, maintained by the landlord
+        for the purpose of holding such security deposits for tenants of the landlord,
+        in a financial institution as defined by RCW ((<span style=\"text-decoration:line-through;\">30.22.041</span>))<span
+        style=\"text-decoration:underline;\">30A.22.041</span> or licensed escrow
+        agent located in Washington. ((<span style=\"text-decoration:line-through;\">Except
+        as provided in subsection (2) of this section, unless</span>))<span style=\"text-decoration:underline;\">Unless</span>
+        otherwise agreed in writing, the landlord shall be entitled to receipt of
+        interest paid on such trust account deposits. The landlord shall provide the
+        tenant with a written receipt for the deposit and shall provide written notice
+        of the name and address and location of the depository and any subsequent
+        change thereof. If during a tenancy the status of landlord is transferred
+        to another, any sums in the deposit trust account affected by such transfer
+        shall simultaneously be transferred to an equivalent trust account of the
+        successor landlord, and the successor landlord shall promptly notify the tenant
+        of the transfer and of the name, address and location of the new depository.
+        The tenant's claim to any moneys paid under this section shall be prior to
+        that of any creditor of the landlord, including a trustee in bankruptcy or
+        receiver, even if such moneys are commingled.</div><div style=\"text-indent:0.5in;\">((<span
+        style=\"text-decoration:line-through;\">(2) All moneys paid, in excess of
+        two months' rent on the mobile home lot, to the landlord by the tenant as
+        a deposit as security for performance of the tenant's obligations in a rental
+        agreement shall be deposited into an interest-bearing trust account for the
+        particular tenant. The interest accruing on the deposit in the account, minus
+        fees charged to administer the account, shall be paid to the tenant on an
+        annual basis. All other provisions of subsection (1) of this section shall
+        apply to deposits under this subsection.</span>))<!-- field: --></div><!--
+        field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!-- field:
+        BeginningSection --><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        205.  </span>RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.060'>59.20.060</a>
+        and 2023 c 40 s 3 are each amended to read as follows:<!-- field: --></div><div
+        style=\"text-indent:0.5in;\"><!-- field: Text -->(1) Any mobile home space
+        tenancy regardless of the term, shall be based upon a written rental agreement,
+        signed by the parties, which shall contain:</div><div style=\"text-indent:0.5in;\">(a)
+        The terms for the payment of rent, including time and place, and any additional
+        charges to be paid by the tenant. Additional charges that occur less frequently
+        than monthly shall be itemized in a billing to the tenant;</div><div style=\"text-indent:0.5in;\">(b)
+        Reasonable rules for guest parking which shall be clearly stated;</div><div
+        style=\"text-indent:0.5in;\">(c) The rules and regulations of the park;</div><div
+        style=\"text-indent:0.5in;\">(d) The name and address of the person who is
+        the landlord, and if such person does not reside in the state there shall
+        also be designated by name and address a person who resides in the county
+        where the mobile home park is located who is authorized to act as agent for
+        the purposes of service of notices and process. If no designation is made
+        of a person to act as agent, then the person to whom rental payments are to
+        be made shall be considered the agent;</div><div style=\"text-indent:0.5in;\">(e)
+        The name and address of any party who has a secured interest in the mobile
+        home, manufactured home, or park model;</div><div style=\"text-indent:0.5in;\">(f)
+        A forwarding address of the tenant or the name and address of a person who
+        would likely know the whereabouts of the tenant in the event of an emergency
+        or an abandonment of the mobile home, manufactured home, or park model;</div><div
+        style=\"text-indent:0.5in;\">(g) A statement that: \"The park may be sold
+        or otherwise transferred at any time with the result that subsequent owners
+        may close the mobile home park, or that the landlord may close the park at
+        any time after the required closure notice as provided in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.080'>59.20.080</a>.\"
+        The statement required by this subsection must: (i) Appear in print that is
+        in boldface and is larger than the other text of the rental agreement; (ii)
+        be set off by means of a box, blank space, or comparable visual device; and
+        (iii) be located directly above the tenant's signature on the rental agreement;</div><div
+        style=\"text-indent:0.5in;\">(h) A copy of a closure notice, as required in
+        RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.080'>59.20.080</a>,
+        if such notice is in effect;</div><div style=\"text-indent:0.5in;\">(i) The
+        terms and conditions under which any deposit or portion thereof may be withheld
+        by the landlord upon termination of the rental agreement if any moneys are
+        paid to the landlord by the tenant as a deposit or as security for performance
+        of the tenant's obligations in a rental agreement;</div><div style=\"text-indent:0.5in;\">(j)
+        A listing of the utilities, services, and facilities which will be available
+        to the tenant during the tenancy and the nature of the fees, if any, to be
+        charged together with a statement that, in the event any utilities are changed
+        to be charged independent of the rent during the term of the rental agreement,
+        the landlord agrees to decrease the amount of the rent charged proportionately;</div><div
+        style=\"text-indent:0.5in;\">(k) A written description, picture, plan, or
+        map of the boundaries of a mobile home space sufficient to inform the tenant
+        of the exact location of the tenant's space in relation to other tenants'
+        spaces;</div><div style=\"text-indent:0.5in;\">(l) A written description,
+        picture, plan, or map of the location of the tenant's responsibility for utility
+        hook-ups, consistent with RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.130'>59.20.130</a>(6);</div><div
+        style=\"text-indent:0.5in;\">(m) A statement of the current zoning of the
+        land on which the mobile home park is located;</div><div style=\"text-indent:0.5in;\">(n)
+        A statement of the expiration date of any conditional use, temporary use,
+        or other land use permit subject to a fixed expiration date that is necessary
+        for the continued use of the land as a mobile home park; and</div><div style=\"text-indent:0.5in;\">(o)
+        A written statement containing accurate historical information regarding the
+        past five years' rental amount charged for the lot or space.</div><div style=\"text-indent:0.5in;\">(2)
+        Any rental agreement executed between the landlord and tenant shall not contain
+        any provision:</div><div style=\"text-indent:0.5in;\">(a) Which allows the
+        landlord to charge a fee for guest parking unless a violation of the rules
+        for guest parking occurs: PROVIDED, That a fee may be charged for guest parking
+        which covers an extended period of time as defined in the rental agreement;</div><div
+        style=\"text-indent:0.5in;\">(b) Which authorizes the towing or impounding
+        of a vehicle except upon notice to the owner thereof or the tenant whose guest
+        is the owner of the vehicle;</div><div style=\"text-indent:0.5in;\">(c) Which
+        allows the landlord to alter the due date for rent payment or increase the
+        rent: (i) During the term of the rental agreement if the term is less than
+        two years, or (ii) more frequently than annually if the initial term is for
+        two years or more: PROVIDED, That a rental agreement may include an escalation
+        clause for a pro rata share of any increase in the mobile home park's real
+        property taxes or utility assessments or charges, over the base taxes or utility
+        assessments or charges of the year in which the rental agreement took effect,
+        if the clause also provides for a pro rata reduction in rent or other charges
+        in the event of a reduction in real property taxes or utility assessments
+        or charges, below the base year: PROVIDED FURTHER, That a rental agreement
+        for a term exceeding two years may provide for annual increases in rent in
+        specified amounts or by a formula specified in such agreement. Any rent increase
+        authorized under this subsection (2)(c) that occurs within the closure notice
+        period pursuant to RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.080'>59.20.080</a>(1)(e)
+        may not be more than one percentage point above the United States consumer
+        price index for all urban consumers, housing component, published by the United
+        States bureau of labor statistics in the periodical \"Monthly Labor Review
+        and Handbook of Labor Statistics\" as established annually by the department
+        of commerce;</div><div style=\"text-indent:0.5in;\">(d) By which the tenant
+        agrees to waive or forego rights or remedies under this chapter;</div><div
+        style=\"text-indent:0.5in;\">(e) Allowing the landlord to charge an \"entrance
+        fee\" or an \"exit fee.\" However, an entrance fee may be charged as part
+        of a continuing care contract as defined in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=70.38.025'>70.38.025</a>;</div><div
+        style=\"text-indent:0.5in;\">(f) Which allows the landlord to charge a fee
+        for guests: PROVIDED, That a landlord may establish rules charging for guests
+        who remain on the premises for more than 15 days in any 60-day period;</div><div
+        style=\"text-indent:0.5in;\">(g) By which the tenant agrees to waive or forego
+        homestead rights provided by chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=6.13'>6.13</a>
+        RCW. This subsection shall not prohibit such waiver after a default in rent
+        so long as such waiver is in writing signed by the husband and wife or by
+        an unmarried claimant and in consideration of the landlord's agreement not
+        to terminate the tenancy for a period of time specified in the waiver if the
+        landlord would be otherwise entitled to terminate the tenancy under this chapter;</div><div
+        style=\"text-indent:0.5in;\">(h) By which, at the time the rental agreement
+        is entered into, the landlord and tenant agree to the selection of a particular
+        arbitrator; ((<span style=\"text-decoration:line-through;\">or</span>))</div><div
+        style=\"text-indent:0.5in;\">(i) By which the tenant agrees to make rent payments
+        through electronic means only<span style=\"text-decoration:underline;\">;
+        or</span></div><div style=\"text-indent:0.5in;\"><span style=\"text-decoration:underline;\">(j)
+        Allowing the landlord to charge a late fee for rent that is paid within five
+        days following its due date for leases or rental agreements entered into or
+        renewed on or after the effective date of this section. If rent is more than
+        five days past due, the landlord may charge late fees commencing from the
+        first day after the due date until paid. During the first month that rent
+        is past due, late fees may not exceed two percent of the tenant's total rent
+        per month. During the second consecutive month that rent is past due, late
+        fees may not exceed three percent of the tenant's total rent per month. During
+        the third consecutive month and all subsequent consecutive months that rent
+        is past due, late fees may not exceed five percent of the tenant's total rent
+        per month. Nothing in this subsection prohibits a landlord from serving a
+        notice to pay or vacate at any time after the rent becomes due</span>.</div><div
+        style=\"text-indent:0.5in;\">(3) Any provision prohibited under this section
+        that is included in a rental agreement is unenforceable.<!-- field: --></div><!--
+        field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!-- field:
+        BeginningSection --><span style=\"font-weight:bold;padding-right:0.1in;\">Sec.
+        206.  </span>RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.030'>59.20.030</a>
+        and 2024 c 325 s 1 are each amended to read as follows:<!-- field: --></div><div
+        style=\"text-indent:0.5in;\"><!-- field: Text -->For purposes of this chapter:</div><div
+        style=\"text-indent:0.5in;\">(1) \"Abandoned\" as it relates to a mobile home,
+        manufactured home, or park model owned by a tenant in a mobile home park,
+        mobile home park cooperative, or mobile home park subdivision or tenancy in
+        a mobile home lot means the tenant has defaulted in rent and by absence and
+        by words or actions reasonably indicates the intention not to continue tenancy;</div><div
+        style=\"text-indent:0.5in;\">(2) \"Active duty\" means service authorized
+        by the president of the United States, the secretary of defense, or the governor
+        for a period of more than 30 consecutive days;</div><div style=\"text-indent:0.5in;\">(3)
+        \"Community land trust\" means a private, nonprofit, community-governed, and/or
+        membership corporation whose mission is to acquire, hold, develop, lease,
+        and steward land for making homes, farmland, gardens, businesses, and other
+        community assets permanently affordable for current and future generations.
+        A community land trust's bylaws prescribe that the governing board is comprised
+        of individuals who reside in the community land trust's service area, one-third
+        of whom are currently, or could be, community land trust leaseholders;</div><div
+        style=\"text-indent:0.5in;\">(4) \"Eligible organization\" includes community
+        land trusts, resident nonprofit cooperatives, local governments, local housing
+        authorities, nonprofit community or neighborhood-based organizations, federally
+        recognized Indian tribes in the state of Washington, and regional or statewide
+        nonprofit housing assistance organizations, whose mission aligns with the
+        long-term preservation of the manufactured/mobile home community;</div><div
+        style=\"text-indent:0.5in;\">(5) \"Housing and low-income assistance organization\"
+        means an organization that provides tenants living in mobile home parks, manufactured
+        housing communities, and manufactured/mobile home communities with information
+        about their rights and other pertinent information;</div><div style=\"text-indent:0.5in;\">(6)
+        \"Housing authority\" or \"authority\" means any of the public body corporate
+        and politic created in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=35.82.030'>35.82.030</a>;</div><div
+        style=\"text-indent:0.5in;\">(7) \"Landlord\" or \"owner\" means the owner
+        of a mobile home park and includes the agents of the owner;</div><div style=\"text-indent:0.5in;\">(8)
+        \"Local government\" means a town government, city government, code city government,
+        or county government in the state of Washington;</div><div style=\"text-indent:0.5in;\">(9)
+        \"Manufactured home\" means a single-family dwelling built according to the
+        United States department of housing and urban development manufactured home
+        construction and safety standards act, which is a national preemptive building
+        code. A manufactured home also: (a) Includes plumbing, heating, air conditioning,
+        and electrical systems; (b) is built on a permanent chassis; and (c) can be
+        transported in one or more sections with each section at least eight feet
+        wide and 40 feet long when transported, or when installed on the site is three
+        hundred twenty square feet or greater;</div><div style=\"text-indent:0.5in;\">(10)
+        \"Manufactured/mobile home\" means either a manufactured home or a mobile
+        home;</div><div style=\"text-indent:0.5in;\">(11) \"Mobile home\" means a
+        factory-built dwelling built prior to June 15, 1976, to standards other than
+        the United States department of housing and urban development code, and acceptable
+        under applicable state codes in effect at the time of construction or introduction
+        of the home into the state. Mobile homes have not been built since the introduction
+        of the United States department of housing and urban development manufactured
+        home construction and safety act;</div><div style=\"text-indent:0.5in;\">(12)
+        \"Mobile home lot\" means a portion of a mobile home park or manufactured
+        housing community designated as the location of one mobile home, manufactured
+        home, or park model and its accessory buildings, and intended for the exclusive
+        use as a primary residence by the occupants of that mobile home, manufactured
+        home, or park model;</div><div style=\"text-indent:0.5in;\">(13) \"Mobile
+        home park cooperative\" or \"manufactured housing cooperative\" means real
+        property consisting of common areas and two or more lots held out for placement
+        of mobile homes, manufactured homes, or park models in which both the individual
+        lots and the common areas are owned by an association of shareholders which
+        leases or otherwise extends the right to occupy individual lots to its own
+        members;</div><div style=\"text-indent:0.5in;\">(14) \"Mobile home park subdivision\"
+        or \"manufactured housing subdivision\" means real property, whether it is
+        called a subdivision, condominium, or planned unit development, consisting
+        of common areas and two or more lots held for placement of mobile homes, manufactured
+        homes, or park models in which there is private ownership of the individual
+        lots and common, undivided ownership of the common areas by owners of the
+        individual lots;</div><div style=\"text-indent:0.5in;\">(15) \"Mobile home
+        park,\" \"manufactured housing community,\" or \"manufactured/mobile home
+        community\" means any real property which is rented or held out for rent to
+        others for the placement of two or more mobile homes, manufactured homes,
+        or park models for the primary purpose of production of income, except where
+        such real property is rented or held out for rent for seasonal recreational
+        purpose only and is not intended for year-round occupancy;</div><div style=\"text-indent:0.5in;\">(16)
+        \"Notice of opportunity to compete to purchase\" means a notice required under
+        RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.325'>59.20.325</a>;</div><div
+        style=\"text-indent:0.5in;\">(17) \"Notice of sale\" means a notice required
+        under RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.300'>59.20.300</a>
+        to be delivered to all tenants of a manufactured/mobile home community and
+        other specified parties within 14 days after the date on which any advertisement,
+        listing, or public or private notice is first made advertising that a manufactured/mobile
+        home community or the property on which it sits is for sale or lease. A delivered
+        notice of opportunity to compete to purchase acts as a notice of sale;</div><div
+        style=\"text-indent:0.5in;\">(18) \"Occupant\" means any person, including
+        a live-in care provider, other than a tenant, who occupies a mobile home,
+        manufactured home, or park model and mobile home lot;</div><div style=\"text-indent:0.5in;\">(19)
+        \"Orders\" means written official military orders, or any written notification,
+        certification, or verification from the service member's commanding officer,
+        with respect to the service member's current or future military status;</div><div
+        style=\"text-indent:0.5in;\">(20) \"Park model\" means a recreational vehicle
+        intended for permanent or semi-permanent installation and is used as a primary
+        residence;</div><div style=\"text-indent:0.5in;\">(21) \"Permanent change
+        of station\" means: (a) Transfer to a unit located at another port or duty
+        station; (b) change of a unit's home port or permanent duty station; (c) call
+        to active duty for a period not less than 90 days; (d) separation; or (e)
+        retirement;</div><div style=\"text-indent:0.5in;\">(22) \"Qualified sale of
+        manufactured/mobile home community\" means the sale, as defined in RCW  <a
+        href='http://app.leg.wa.gov/RCW/default.aspx?cite=82.45.010'>82.45.010</a>,
+        of land and improvements comprising a manufactured/mobile home community that
+        is transferred in a single purchase to a qualified tenant organization or
+        to an eligible organization for the purpose of preserving the property as
+        a manufactured/mobile home community;</div><div style=\"text-indent:0.5in;\">(23)
+        \"Qualified tenant organization\" means a formal organization of tenants within
+        a manufactured/mobile home community, with the only requirement for membership
+        consisting of being a tenant. If a majority of the tenants, based on home
+        sites within the manufactured/mobile home community, agree that they want
+        to preserve the manufactured/mobile home community then they will appoint
+        a spokesperson to represent the wishes of the qualified tenant organization
+        to the landlord and the landlord's representative;</div><div style=\"text-indent:0.5in;\">(24)
+        \"Recreational vehicle\" means a travel trailer, motor home, truck camper,
+        or camping trailer that is primarily designed and used as temporary living
+        quarters, is either self-propelled or mounted on or drawn by another vehicle,
+        is transient, is not occupied as a primary residence, and is not immobilized
+        or permanently affixed to a mobile home lot;</div><div style=\"text-indent:0.5in;\">(25)
+        <span style=\"text-decoration:underline;\">\"Rent\" or \"rental amount\" means
+        recurring and periodic charges identified in the rental agreement for the
+        use and occupancy of the manufactured/mobile home lot, which may include charges
+        for utilities as provided in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=59.20.060'>59.20.060</a>.
+        These terms do not include nonrecurring charges for costs incurred due to
+        late payment, damages, deposits, legal costs, or other fees, including attorneys'
+        fees;</span></div><div style=\"text-indent:0.5in;\"><span style=\"text-decoration:underline;\">(26)</span>
+        \"Resident nonprofit cooperative\" means a nonprofit cooperative corporation
+        formed by a group of manufactured/mobile home community residents for the
+        purpose of acquiring the manufactured/mobile home community in which they
+        reside and converting the manufactured/mobile home community to a mobile home
+        park cooperative or manufactured housing cooperative;</div><div style=\"text-indent:0.5in;\">((<span
+        style=\"text-decoration:line-through;\">(26)</span>))<span style=\"text-decoration:underline;\">(27)</span>
+        \"Service member\" means an active member of the United States armed forces,
+        a member of a military reserve component, or a member of the national guard
+        who is either stationed in or a resident of Washington state;</div><div style=\"text-indent:0.5in;\">((<span
+        style=\"text-decoration:line-through;\">(27)</span>))<span style=\"text-decoration:underline;\">(28)</span>
+        \"Tenant\" means any person, except a transient, who rents a mobile home lot;</div><div
+        style=\"text-indent:0.5in;\">((<span style=\"text-decoration:line-through;\">(28)</span>))<span
+        style=\"text-decoration:underline;\">(29)</span> \"Transient\" means a person
+        who rents a mobile home lot for a period of less than one month for purposes
+        other than as a primary residence.<!-- field: --></div><!-- field: --><div
+        style=\"margin-top:1.5em;\"><div style=\"font-weight:bold;text-align:center;\">PART
+        III</div><div style=\"font-weight:bold;text-align:center;\">MISCELLANEOUS</div></div><div
+        style=\"margin-top:0.25in;text-indent:0.5in;\"><!-- field: BeginningSection
+        --><span style=\"text-decoration:underline;\">NEW SECTION.</span><span>\_\_</span><span
+        style=\"font-weight:bold;padding-right:0.1in;\">Sec. 301.  </span><span style=\"text-indent:0.5in;\">This
+        act is necessary for the immediate preservation of the public peace, health,
+        or safety, or support of the state government and its existing public institutions,
+        and takes effect immediately.</span><!-- field: --></div><!-- field: --><div
+        style=\"margin-top:0.25in;text-indent:0.5in;\"><!-- field: BeginningSection
+        --><span style=\"text-decoration:underline;\">NEW SECTION.</span><span>\_\_</span><span
+        style=\"font-weight:bold;padding-right:0.1in;\">Sec. 302.  </span><span style=\"text-indent:0.5in;\">If
+        any provision of this act or its application to any person or circumstance
+        is held invalid, the remainder of the act or the application of the provision
+        to other persons or circumstances is not affected.</span><!-- field: --></div><!--
+        field: --><div style=\"margin-top:0.25in;text-indent:0.5in;\"><!-- field:
+        BeginningSection --><span style=\"text-decoration:underline;\">NEW SECTION.</span><span>\_\_</span><span
+        style=\"font-weight:bold;padding-right:0.1in;\">Sec. 303.  </span><span style=\"text-indent:0.5in;\">If
+        specific funding for the purposes of this act, referencing this act by bill
+        or chapter number, is not provided by June 30, 2025, in the omnibus appropriations
+        act, this act is null and void.</span><!-- field: --></div><!-- field: --><div
+        style=\"margin-top:1em;\"><div style=\"text-indent:0.5in;\">Passed by the
+        House April 27, 2025.</div><div style=\"text-indent:0.5in;\">Passed by the
+        Senate April 27, 2025.</div><div style=\"text-indent:0.5in;\">Approved by
+        the Governor May 7, 2025.</div><div style=\"text-indent:0.5in;\">Filed in
+        Office of Secretary of State May 12, 2025.</div></div><div style=\"margin-top:0.1in;font-weight:bold;text-align:center;\">---
+        END ---</div></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '68741'
+      content-type:
+      - text/html
+      date:
+      - Tue, 22 Dec 2026 21:09:06 GMT
+      etag:
+      - '"f9d363a945c4db1:0"'
+      last-modified:
+      - Tue, 13 May 2025 20:29:01 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
