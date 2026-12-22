@@ -71,27 +71,35 @@ class TestAttempts:
         assert history.confirmed_since("2026-12-02T08:00:00.000000Z")
         assert not history.confirmed_since("2026-12-02T09:00:00.000000Z")
 
-    def test_a_404_is_absent_and_resolves_its_publication_only(self, tmp_path) -> None:
-        """A digest the listing names but the server 404s (review finding 2) is ``absent``:
-        no confirmation of a held wire, but settled for the publication it was asked in."""
+    def test_a_404_is_absent_and_counted_since_a_time(self, tmp_path) -> None:
+        """A digest the listing names but the server 404s (review finding 2) is ``absent``: no
+        confirmation of a held wire. The harvest settles it on a second one (round 2)."""
         store = _store(tmp_path)
         run = store.open_run()
         run.record(DIGEST, b"<html>v1</html>", url=DIGEST_URL, fetched_at=_at(1))
-        run.record(
-            DIGEST,
-            None,
-            url=DIGEST_URL,
-            status="err",
-            fetched_at=_at(3),
-            extra={"error": "HTTPStatusError: 404", ABSENT_KEY: True},
-        )
+        for day in (3, 5):
+            run.record(
+                DIGEST,
+                None,
+                url=DIGEST_URL,
+                status="err",
+                fetched_at=_at(day),
+                extra={"error": "HTTPStatusError: 404", ABSENT_KEY: True},
+            )
+        run.record(DIGEST, None, url=DIGEST_URL, status="err", fetched_at=_at(6))  # a 500
         run.close()
         history = CodeState.load(store, STATUTE).history(DIGEST)
-        assert [a.status for a in history.attempts] == [ATTEMPT_OK, ATTEMPT_ABSENT]
+        assert [a.status for a in history.attempts] == [
+            ATTEMPT_OK,
+            ATTEMPT_ABSENT,
+            ATTEMPT_ABSENT,
+            ATTEMPT_ERR,
+        ]
         assert history.newest_confirmation.status == ATTEMPT_OK
         assert not history.confirmed_since("2026-12-02T08:00:00.000000Z")
-        assert history.absent_since("2026-12-02T08:00:00.000000Z")
-        assert not history.absent_since("2026-12-04T08:00:00.000000Z")
+        assert history.absences_since("2026-12-02T08:00:00.000000Z") == 2
+        assert history.absences_since("2026-12-04T08:00:00.000000Z") == 1
+        assert history.absences_since("2026-12-07T08:00:00.000000Z") == 0
 
     def test_a_later_answer_ends_an_absence(self, tmp_path) -> None:
         store = _store(tmp_path)
@@ -102,7 +110,28 @@ class TestAttempts:
         run.record(DIGEST, b"<html>v1</html>", url=DIGEST_URL, fetched_at=_at(2))
         run.close()
         history = CodeState.load(store, STATUTE).history(DIGEST)
-        assert not history.absent_since("2026-11-30T08:00:00.000000Z")
+        assert history.absences_since("2026-11-30T08:00:00.000000Z") == 0
+
+    def test_requests_on_a_day_count_every_answer(self, tmp_path) -> None:
+        """The daily cap's ledger (review round 2): 200s, 304s, failures and 404s alike."""
+        store = _store(tmp_path)
+        run = store.open_run()
+        run.record(DIGEST, b"v1", url=DIGEST_URL, fetched_at=_at(1))
+        run.record(DIGEST, None, url=DIGEST_URL, status="err", fetched_at=_at(2, 1))
+        run.record(
+            DIGEST,
+            None,
+            url=DIGEST_URL,
+            status="skipped",
+            fetched_at=_at(2, 9),
+            extra={NOT_MODIFIED_KEY: True},
+        )
+        run.record("rcw-root", b"r", url=URL, fetched_at=_at(2, 23))
+        run.record(DIGEST, None, url=DIGEST_URL, status="skipped", fetched_at=_at(2, 10))  # TTL
+        run.close()
+        state = CodeState.load(store, STATUTE)
+        assert state.requests_on("2026-12-02") == 3
+        assert state.requests_on("2026-12-01") == 1
 
     def test_attempts_order_by_time_across_runs(self, tmp_path) -> None:
         store = _store(tmp_path)

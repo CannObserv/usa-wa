@@ -1,8 +1,8 @@
 """The OCR Phase A harvest (#761): the paced backfill and the nightly refresh, into raw/.
 
     python -m usa_wa_adapter_legislature.ocrfiles.raw_harvest [--mode refresh|backfill]
-        [--code rcw|wac ...] [--max-requests N] [--budget-minutes M] [--root PATH]
-        [--pause-seconds S]
+        [--code rcw|wac ...] [--max-requests N] [--budget-minutes M] [--backfill-limit N]
+        [--root PATH] [--pause-seconds S]
 
 **One planner, two modes.** Both read what the raw store holds
 (:class:`~usa_wa_adapter_legislature.ocrfiles.snapshot.CodeState`) and ask only for what it
@@ -27,26 +27,31 @@ against the listing dates, the measurement that proves them (``sweep`` in the su
 - **refresh** (the nightly stage, the default, ``--max-requests 600``): the same planner,
   capped to fit the nightly's 30-minute bound (brief review, item 4).
 
-**Each code is one mode's at a time** (brief review, item 5; review finding 3): the backfill's
-until a run finds the code's snapshot complete and leaves its marker
-(:func:`backfill_marker`), the refresh's after. The mode a code isn't with only probes it, so
-the two never add up past the approved per-night cap. A lost marker comes back with the next
-run that finds the code complete.
+  While a code's backfill is outstanding (its root never fetched, or more than
+  :data:`BACKFILL_LIMIT` resources never fetched), the refresh only probes that code: the bulk
+  is the backfill unit's (brief review, item 5).
+
+**One day's cap over both** (review finding 3): no run takes the UTC day's requests to the
+host, both codes and both modes together, past :data:`DAILY_CAP`, the approved per-night cap,
+probes included. The day's count is read from the manifests, so a restored store keeps it. The
+nightly's refresh (08:00 UTC) and the backfill (12:15 UTC) share one day.
 
 **Recorded entry by entry, never through** :func:`~clearinghouse_core.rawstore.record_fetch`:
 it carries no ``extra``, and the validators live there (spec § Validators and 304s). A 200
 records the bytes with ``etag``/``last_modified`` and the ``listed_modified`` its listing
 showed; a 304 records ``skipped`` with ``not_modified``; a failure records ``err`` and is asked
 again next run. A digest the server answers 404 for is ``absent`` (``err`` with ``absent``):
-the run that finds it is degraded, and it is settled until the next publication (review
-finding 2). A probe is conditional only when the held publish-info wire reads (finding 1), and
-a listing that names nothing is unreadable (finding 4). No resource is asked twice in one
-run. Manifests close every :data:`CHUNK` entries, so a crash loses little.
+every run that finds it is degraded, and a second, in a later run, settles it until the next
+publication (review finding 2; one answer could be a burst over a whole subtree). A probe is
+conditional only when the held publish-info wire reads (finding 1). A root listing naming no
+title is unreadable; a title listing naming nothing is too, until the same bytes come twice
+since the anchor: a title with nothing in it, ``empty_titles`` (finding 4). No resource is
+asked twice in one run. Manifests close every :data:`CHUNK` entries, so a crash loses little.
 
 **One job on the host at a time.** The refresh and the backfill share one ``flock``
 (:func:`lock_path`). A refresh that finds it held skips (exit 0, logged); a backfill fails.
 
-Exit ``0``: complete, paused at its cap, or the code is the other mode's. Exit ``4``
+Exit ``0``: complete, paused at a cap or the budget, or deferred to the backfill. Exit ``4``
 (:data:`~clearinghouse_core.job.EXIT_DEGRADED`): a probe failed or was unreadable, a listing was
 unreadable, or a fetch failed (each is asked again next run), or a digest was found absent.
 Exit ``1``: a backfill found the lock held, or a crash.
@@ -55,8 +60,6 @@ Exit ``1``: a backfill found the lock held, or a crash.
 from __future__ import annotations
 
 import argparse
-import json
-import os
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -142,6 +145,17 @@ DEFAULT_MAX_REQUESTS = {MODE_REFRESH: 600, MODE_BACKFILL: 1600}
 #: backfill's fits its unit's TimeoutStartSec.
 DEFAULT_BUDGET_MINUTES = {MODE_REFRESH: 12.0, MODE_BACKFILL: 50.0}
 
+#: Requests a UTC day to the host, both codes and both modes: the approved per-night cap
+#: (2026-12-22). Each run takes at most what the day has left.
+DAILY_CAP = 1600
+
+#: More resources never fetched than this is a backfill's worth, left to the backfill unit; a
+#: handful (the chapters a publication adds) is the refresh's.
+BACKFILL_LIMIT = 100
+
+#: 404s in a row, in separate runs since the anchor, that settle a digest absent.
+ABSENT_SETTLES = 2
+
 #: The codes whose directory dates are proven a change signal: two currency changes whose sweep
 #: found no changed digest the listing dates missed (spec § Harvest and refresh). Empty until
 #: measured; a later change adds a code beside its coverage claim.
@@ -153,17 +167,12 @@ CHUNK = 200
 #: The ``flock`` the refresh and the backfill share, in the statute store's directory.
 LOCK_NAME = ".ocrfiles.lock"
 
-#: In each code's store directory once a run finds its snapshot complete: the code is the
-#: refresh's from then on.
-MARKER_NAME = ".backfill-complete.json"
-
 PROBE_OK = "ok"
 PROBE_NOT_MODIFIED = "not-modified"
 PROBE_FAILED = "failed"
 PROBE_UNREADABLE = "unreadable"
 
 DEFERRED_TO_BACKFILL = "the backfill is outstanding"
-DEFERRED_TO_REFRESH = "the backfill is complete: the refresh's"
 
 _NEED_NEW = "new"
 _NEED_CONFIRM = "confirm"
@@ -174,13 +183,8 @@ def lock_path(root: Path | str) -> Path:
     return RawStore(root, STATUTE.slug).source_dir / LOCK_NAME
 
 
-def backfill_marker(root: Path | str, code: OcrCode) -> Path:
-    """The file that hands ``code`` from the backfill to the refresh."""
-    return RawStore(root, code.slug).source_dir / MARKER_NAME
-
-
-def _now() -> str:
-    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+def _utc_today() -> str:
+    return datetime.now(UTC).date().isoformat()
 
 
 class _CapReached(Exception):
@@ -194,6 +198,9 @@ class OcrHarvestSummary:
 
     mode: str
     max_requests: int
+    daily_cap: int = DAILY_CAP
+    #: The day's requests before this run, both codes.
+    daily_used: int = 0
     requests: int = 0
     paused: str | None = None
     lock_held: bool = False
@@ -227,6 +234,7 @@ def _outcome() -> dict[str, Any]:
         "unreadable": [],
         "absent": [],
         "absent_held": [],
+        "empty_titles": [],
         "titles": 0,
         "chapters": 0,
         "outstanding": None,
@@ -270,12 +278,16 @@ class _CodeHarvest:
         client: OcrFilesClient,
         *,
         max_requests: int,
+        daily_left: int,
+        daily_cap: int,
         out: dict[str, Any],
         over_budget: Callable[[], str | None],
     ) -> None:
         self.code = code
         self.client = client
         self.max_requests = max_requests
+        self.daily_left = daily_left
+        self.daily_cap = daily_cap
         self.over_budget = over_budget
         self.out = out
         self.store = RawStore(root, code.slug)
@@ -297,6 +309,8 @@ class _CodeHarvest:
     ) -> OcrFetched | None:
         """GET one resource and record the answer; ``None`` when it failed. With
         ``absent_ok`` (a digest), a 404 is recorded ``absent`` rather than failed."""
+        if self.client.requests >= self.daily_left:
+            raise _CapReached(f"the {self.daily_cap}-request daily cap is spent")
         if self.client.requests >= self.max_requests:
             raise _CapReached(f"the {self.max_requests}-request cap is spent")
         if (spent := self.over_budget()) is not None:
@@ -430,16 +444,28 @@ class _CodeHarvest:
             entries = parse_listing(self.state.wire(held), held.url)
         except UnreadableListing:
             return None
-        return entries if self._names_something(rid, entries) else None
+        return entries if self._names_something(rid, entries, since) else None
 
-    def _names_something(self, rid: str, entries: list[ListingEntry]) -> bool:
+    def _names_something(self, rid: str, entries: list[ListingEntry], since: str | None) -> bool:
+        """A root names a title; a title a digest or a chapter, or said it has none twice."""
         resource = parse_resource_id(rid)
         if resource.kind == KIND_ROOT:
             return bool(root_titles(entries, self.code.label))
         if resource.kind == KIND_TITLE:
             contents = title_contents(entries, self.code.label, resource.number)
-            return contents.digest is not None or bool(contents.chapters)
+            if contents.digest is not None or contents.chapters:
+                return True
+            return self._said_twice(rid, since)
         return True
+
+    def _said_twice(self, rid: str, since: str | None) -> bool:
+        """Whether the two newest ok wires (since ``since``) are the same bytes."""
+        oks = [
+            a
+            for a in self.state.history(rid).attempts
+            if a.status == ATTEMPT_OK and (since is None or a.fetched_at >= since)
+        ]
+        return len(oks) >= 2 and oks[-1].sha256 == oks[-2].sha256
 
     async def _listing(
         self, rid: str, url: str, anchor: Anchor, *, listed: str | None
@@ -462,7 +488,7 @@ class _CodeHarvest:
 
     def _need(self, rid: str, listed: str, anchor: Anchor) -> str | None:
         history = self.state.history(rid)
-        if history.absent_since(anchor.at):
+        if history.absences_since(anchor.at) >= ABSENT_SETTLES:
             return None
         if history.newest_ok is None:
             return _NEED_NEW
@@ -504,6 +530,26 @@ class _CodeHarvest:
 
     # -- the plan ---------------------------------------------------------------------------
 
+    def never_fetched(self) -> int | None:
+        """Resources the newest listings name that were never fetched; ``None`` when the root
+        never was."""
+        cite, label = self.code.cite, self.code.label
+        root = self._held_listing(root_id(cite), None)
+        if root is None:
+            return None
+        count = 0
+        for title, _entry in root_titles(root, label):
+            entries = self._held_listing(title_listing_id(cite, title), None)
+            if entries is None:
+                count += 1
+                continue
+            contents = title_contents(entries, label, title)
+            rids = [chapter_digest_id(cite, c) for c, _ in contents.chapters]
+            if contents.digest is not None:
+                rids.append(title_digest_id(cite, title))
+            count += sum(self.state.history(r).newest_ok is None for r in rids)
+        return count
+
     async def work(self, anchor: Anchor) -> None:
         """Root, title listings, title digests, then chapter digests, as of ``anchor``."""
         cite, label = self.code.cite, self.code.label
@@ -541,34 +587,20 @@ class _CodeHarvest:
                 outstanding += 1
                 continue
             contents = title_contents(entries, label, title)
+            if contents.digest is None and not contents.chapters:
+                self.out["empty_titles"].append(title)
             self.out["chapters"] += len(contents.chapters)
             pairs = [(chapter_digest_id(cite, c), e) for c, e in contents.chapters]
             if contents.digest is not None:
                 pairs.append((title_digest_id(cite, title), contents.digest))
             outstanding += sum(self._need(r, e.modified, anchor) is not None for r, e in pairs)
             self.out["absent_held"] += [
-                r for r, _ in pairs if self.state.history(r).absent_since(anchor.at)
+                r
+                for r, _ in pairs
+                if self.state.history(r).absences_since(anchor.at) >= ABSENT_SETTLES
             ]
         self.out["outstanding"] = outstanding
         self.out["complete"] = outstanding == 0
-        if self.out["complete"]:
-            self._mark(anchor)
-
-    @property
-    def marker(self) -> Path:
-        """This code's :func:`backfill_marker`."""
-        return self.store.source_dir / MARKER_NAME
-
-    def _mark(self, anchor: Anchor) -> None:
-        """Hand the code to the refresh, once (written whole, then renamed into place)."""
-        if self.marker.exists():
-            return
-        self.marker.parent.mkdir(parents=True, exist_ok=True)
-        body = {"anchor_at": anchor.at, "completed_at": _now()}
-        partial = self.marker.with_suffix(".partial")
-        partial.write_text(json.dumps(body, indent=2) + "\n")
-        os.replace(partial, self.marker)
-        logger.info("ocrfiles_backfill_complete", extra={"code": self.code.cite, **body})
 
     def close(self) -> None:
         self.recorder.close()
@@ -581,9 +613,12 @@ async def harvest_ocrfiles_raw(
     codes: Sequence[OcrCode] = OCR_CODES,
     max_requests: int | None = None,
     budget_minutes: float | None = None,
+    backfill_limit: int = BACKFILL_LIMIT,
+    daily_cap: int = DAILY_CAP,
     clock: Callable[[], float] = time.monotonic,
+    today: Callable[[], str] = _utc_today,
 ) -> OcrHarvestSummary:
-    """Probe every code, then fetch what each lacks, until done or the cap or the budget is
+    """Probe every code, then fetch what each lacks, until done or a cap or the budget is
     spent."""
     root = Path(root)
     cap = DEFAULT_MAX_REQUESTS[mode] if max_requests is None else max_requests
@@ -593,7 +628,9 @@ async def harvest_ocrfiles_raw(
     def over_budget() -> str | None:
         return f"the {minutes:g}-minute budget is spent" if clock() >= deadline else None
 
-    summary = OcrHarvestSummary(mode=mode, max_requests=cap)
+    day = today()
+    used = sum(CodeState.load(RawStore(root, c.slug), c).requests_on(day) for c in OCR_CODES)
+    summary = OcrHarvestSummary(mode=mode, max_requests=cap, daily_cap=daily_cap, daily_used=used)
     async with OcrFilesClient() as client:
         harvests = [
             _CodeHarvest(
@@ -601,6 +638,8 @@ async def harvest_ocrfiles_raw(
                 code,
                 client,
                 max_requests=cap,
+                daily_left=max(daily_cap - used, 0),
+                daily_cap=daily_cap,
                 out=summary.codes.setdefault(code.cite, _outcome()),
                 over_budget=over_budget,
             )
@@ -614,13 +653,11 @@ async def harvest_ocrfiles_raw(
                 anchor = anchors[harvest.code.cite]
                 if anchor is None:
                     continue
-                marked = harvest.marker.exists()
-                if mode == MODE_REFRESH and not marked:
-                    harvest.out["deferred"] = DEFERRED_TO_BACKFILL
-                    continue
-                if mode == MODE_BACKFILL and marked:
-                    harvest.out["deferred"] = DEFERRED_TO_REFRESH
-                    continue
+                if mode == MODE_REFRESH:
+                    pending = harvest.never_fetched()
+                    if pending is None or pending > backfill_limit:
+                        harvest.out["deferred"] = DEFERRED_TO_BACKFILL
+                        continue
                 await harvest.work(anchor)
         except _CapReached as reached:
             summary.paused = str(reached)
@@ -635,6 +672,7 @@ async def harvest_ocrfiles_raw(
         extra={
             "mode": mode,
             "requests": summary.requests,
+            "daily_used": summary.daily_used,
             "paused": summary.paused,
             "outstanding": {c: o["outstanding"] for c, o in summary.codes.items()},
             "store": str(root.resolve()),
@@ -680,6 +718,12 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
             f"{DEFAULT_BUDGET_MINUTES[MODE_BACKFILL]:g} backfill)."
         ),
     )
+    parser.add_argument(
+        "--backfill-limit",
+        type=int,
+        default=BACKFILL_LIMIT,
+        help="refresh only: defer a code with more than this many resources never fetched.",
+    )
     parser.add_argument("--root", default=None, help="Raw store root (default USA_WA_RAW_ROOT).")
     parser.add_argument(
         "--pause-seconds",
@@ -715,6 +759,7 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
             codes=codes,
             max_requests=args.max_requests,
             budget_minutes=args.budget_minutes,
+            backfill_limit=args.backfill_limit,
         )
     return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)
 

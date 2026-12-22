@@ -14,8 +14,9 @@ per-resource history, oldest first:
   and 304s), which keeps the previous body as the newest ok wire;
 - ``err``: a failed fetch;
 - ``absent``: a digest its listing named that the server answered 404 for, recorded ``err``
-  with ``extra.absent`` (review finding 2). It confirms no held wire, but settles the resource
-  for the publication it was asked in: staging builds that chapter from nothing.
+  with ``extra.absent`` (review finding 2). It confirms no held wire; the harvest settles a
+  resource for its publication on a second one (:meth:`History.absences_since`), and staging
+  builds that chapter from nothing.
 
 A digest's or listing's entry also carries ``listed_modified``: the directory date its listing
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
@@ -92,10 +93,16 @@ class History:
         newest = self.newest_confirmation
         return newest is not None and newest.fetched_at >= at
 
-    def absent_since(self, at: str) -> bool:
-        """Whether the newest answer (failures aside) is a 404 landed at or after ``at``."""
-        newest = next((a for a in reversed(self.attempts) if a.status != ATTEMPT_ERR), None)
-        return newest is not None and newest.status == ATTEMPT_ABSENT and newest.fetched_at >= at
+    def absences_since(self, at: str) -> int:
+        """The 404s in a row, newest first and failures aside, landed at or after ``at``."""
+        count = 0
+        for attempt in reversed(self.attempts):
+            if attempt.status == ATTEMPT_ERR:
+                continue
+            if attempt.status != ATTEMPT_ABSENT or attempt.fetched_at < at:
+                break
+            count += 1
+        return count
 
 
 @dataclass(frozen=True)
@@ -169,6 +176,15 @@ class CodeState:
     def resource_ids(self) -> set[str]:
         """Every resource with an attempt."""
         return set(self._histories)
+
+    def requests_on(self, day: str) -> int:
+        """Requests this code's store recorded on a UTC ``day`` (``YYYY-MM-DD``): every attempt
+        is one, whatever it answered."""
+        return sum(
+            attempt.fetched_at.startswith(day)
+            for history in self._histories.values()
+            for attempt in history.attempts
+        )
 
     def wire(self, attempt: Attempt) -> bytes:
         """The bytes an ok attempt stored."""
