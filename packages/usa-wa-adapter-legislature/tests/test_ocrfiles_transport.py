@@ -224,6 +224,17 @@ class TestFetch:
             with pytest.raises(httpx.TimeoutException):
                 await client.get(URL)
 
+    @respx.mock
+    async def test_the_limiter_wait_is_outside_the_deadline(self) -> None:
+        """Review round 6: the courtesy wait is no part of an attempt's deadline, and a wait
+        sends nothing, so it never counts."""
+        configure_ocrfiles_rate_limit(0.2, below_floor=True)
+        respx.get(URL).mock(return_value=httpx.Response(200, content=b"<x/>"))
+        async with OcrFilesClient(timeout=0.05, backoff=()) as client:
+            await client.get(URL)
+            assert (await client.get(URL)).wire == b"<x/>"  # waited 0.2 s, then answered
+            assert client.requests == 2
+
     async def test_get_outside_the_context_is_refused(self) -> None:
         with pytest.raises(RuntimeError):
             await OcrFilesClient().get(URL)

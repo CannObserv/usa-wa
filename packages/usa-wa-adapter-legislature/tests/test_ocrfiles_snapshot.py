@@ -14,9 +14,11 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     ATTEMPT_ERR,
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
+    ATTEMPT_UNREADABLE,
     LISTED_MODIFIED_KEY,
     MODE_KEY,
     NOT_MODIFIED_KEY,
+    UNREADABLE_KEY,
     Attempt,
     CodeState,
 )
@@ -101,6 +103,25 @@ class TestAttempts:
         assert history.absences_since("2026-12-02T08:00:00.000000Z") == 2
         assert history.absences_since("2026-12-04T08:00:00.000000Z") == 1
         assert history.absences_since("2026-12-07T08:00:00.000000Z") == 0
+
+    def test_a_200_that_was_no_digest_is_unreadable_and_counted(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        run = store.open_run()
+        for day in (2, 4):
+            run.record(
+                DIGEST,
+                b"<html>Reserved.</html>",
+                url=DIGEST_URL,
+                status="err",
+                fetched_at=_at(day),
+                extra={"error": "not a digest", UNREADABLE_KEY: True},
+            )
+        run.close()
+        history = CodeState.load(store, STATUTE).history(DIGEST)
+        assert [a.status for a in history.attempts] == [ATTEMPT_UNREADABLE, ATTEMPT_UNREADABLE]
+        assert history.newest_ok is None
+        assert history.unreadables_since("2026-12-01T08:00:00.000000Z") == 2
+        assert history.absences_since("2026-12-01T08:00:00.000000Z") == 0
 
     def test_a_later_answer_ends_an_absence(self, tmp_path) -> None:
         store = _store(tmp_path)

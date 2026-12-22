@@ -474,6 +474,25 @@ class TestFailures:
         assert again.codes["rcw"]["complete"] is True
         assert not again.degraded
 
+    async def test_a_page_that_never_reads_as_a_digest_settles_on_the_second(
+        self, tmp_path, published
+    ) -> None:
+        """Review round 6: like a 404, an answer that is no digest in two runs settles for
+        the publication, listed, rather than degrading every run."""
+        url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
+        published.files[url].body = b"<html><body>Reserved.</body></html>"
+        first = await _backfill(tmp_path)
+        assert first.degraded
+        assert first.codes["rcw"]["complete"] is False
+        second = await _backfill(tmp_path)
+        assert second.degraded
+        assert second.codes["rcw"]["complete"] is True
+        assert second.codes["rcw"]["unreadable_held"] == ["rcw-digest:15.140"]
+        quiet = await _refresh(tmp_path, backfill_limit=0)
+        assert quiet.requests == 2
+        assert not quiet.degraded
+        assert quiet.codes["rcw"]["deferred"] is None
+
     async def test_one_404_then_the_file_is_no_absence(self, tmp_path, published) -> None:
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
         held = published.files.pop(url)
@@ -532,6 +551,26 @@ class TestFailures:
         assert not second.degraded
         assert second.codes["rcw"]["empty_titles"] == ["9A"]
         assert second.codes["rcw"]["complete"] is True
+
+    async def test_a_once_empty_title_is_not_known_empty(self, tmp_path, server) -> None:
+        """Review round 6: only bytes once answered twice in a row are a known empty title;
+        a title that blinked empty once and then listed its chapters is asked again."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20TITLE/"))
+        good = server.files[url].body
+        server.files[url].body = empty_listing("/Law/RCW/RCW  15  TITLE/")
+        await _backfill(tmp_path, codes=(STATUTE,))
+        server.files[url].body = good
+        await _backfill(tmp_path, codes=(STATUTE,))
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        server.files[url].body = empty_listing("/Law/RCW/RCW  15  TITLE/")
+        summary = await _refresh(tmp_path, codes=(STATUTE,), backfill_limit=1000)
+        assert summary.codes["rcw"]["unreadable"]
+        assert summary.codes["rcw"]["empty_titles"] == []
+        assert summary.codes["rcw"]["complete"] is False
 
     async def test_a_known_empty_title_reads_at_once_at_the_next_publication(
         self, tmp_path, server

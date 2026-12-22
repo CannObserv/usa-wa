@@ -187,6 +187,11 @@ class OcrFilesClient:
         self, client: httpx.AsyncClient, url: str, headers: dict[str, str]
     ) -> httpx.Response:
         for wait in (*self._backoff, None):
+            # The limit and the courtesy wait come first, outside the deadline: a wait sends
+            # nothing, and counts nothing (review round 6).
+            if self.limit is not None and self.requests >= self.limit:
+                raise RequestLimitReached(f"{self.limit} requests sent")
+            await asyncio.to_thread(ocrfiles_limiter().acquire)
             try:
                 async with asyncio.timeout(self._timeout):
                     response = await client.get(url, headers=headers)
@@ -203,11 +208,7 @@ class OcrFilesClient:
         raise AssertionError("unreachable")  # pragma: no cover
 
     async def _gate(self, _request: httpx.Request) -> None:
-        """Request hook: count the send, then wait on the host limiter in a worker thread,
-        since :meth:`~usa_wa_adapter_legislature.ratelimit.RateLimiter.acquire` sleeps with
-        ``time.sleep`` and would otherwise stall the event loop. Past :attr:`limit`, nothing
-        is sent."""
-        if self.limit is not None and self.requests >= self.limit:
-            raise RequestLimitReached(f"{self.limit} requests sent")
+        """Request hook: count the send. The host limiter was waited on before it, in a
+        worker thread (:meth:`~usa_wa_adapter_legislature.ratelimit.RateLimiter.acquire`
+        sleeps with ``time.sleep``), and :attr:`limit` checked."""
         self.requests += 1
-        await asyncio.to_thread(ocrfiles_limiter().acquire)
