@@ -1,0 +1,152 @@
+"""What the raw store says about one code (#761, spec § Snapshots): pure over the manifests."""
+
+from __future__ import annotations
+
+from datetime import UTC, date, datetime
+
+from ocrfiles_fakes import ocr_wire
+
+from clearinghouse_core.rawstore import RawStore
+from usa_wa_adapter_legislature.ocrfiles.coverage import STATUTE
+from usa_wa_adapter_legislature.ocrfiles.snapshot import (
+    ATTEMPT_ERR,
+    ATTEMPT_NOT_MODIFIED,
+    ATTEMPT_OK,
+    LISTED_MODIFIED_KEY,
+    NOT_MODIFIED_KEY,
+    Attempt,
+    CodeState,
+)
+
+URL = "https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/RcwPublishInfo.xml"
+DIGEST = "rcw-digest:15.140"
+DIGEST_URL = "https://lawfilesext.leg.wa.gov/Law/RCW/x/x.htm"
+
+
+def _at(day: int, hour: int = 8) -> datetime:
+    return datetime(2026, 12, day, hour, tzinfo=UTC)
+
+
+def _publish(currency: str) -> bytes:
+    return f"<SearchBase><CurrencyDate>{currency}</CurrencyDate></SearchBase>".encode()
+
+
+def _store(tmp_path) -> RawStore:
+    return RawStore(tmp_path, STATUTE.slug)
+
+
+class TestAttempts:
+    def test_ok_304_and_err_entries_are_attempts_and_a_ttl_skip_is_not(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        run = store.open_run()
+        run.record(
+            DIGEST,
+            b"<html>v1</html>",
+            url=DIGEST_URL,
+            fetched_at=_at(1),
+            extra={"etag": '"e1"', "last_modified": "Mon", LISTED_MODIFIED_KEY: "2024-07-12T08:24"},
+        )
+        run.record(
+            DIGEST,
+            None,
+            url=DIGEST_URL,
+            status="skipped",
+            fetched_at=_at(2),
+            extra={NOT_MODIFIED_KEY: True, LISTED_MODIFIED_KEY: "2024-07-12T08:24"},
+        )
+        run.record(DIGEST, None, url=DIGEST_URL, status="err", fetched_at=_at(3))
+        run.record(DIGEST, None, url=DIGEST_URL, status="skipped", fetched_at=_at(4))
+        run.close()
+        history = CodeState.load(store, STATUTE).history(DIGEST)
+        assert [a.status for a in history.attempts] == [
+            ATTEMPT_OK,
+            ATTEMPT_NOT_MODIFIED,
+            ATTEMPT_ERR,
+        ]
+        assert history.newest_ok.etag == '"e1"'
+        assert history.newest_ok.last_modified == "Mon"
+        assert history.newest_confirmation.status == ATTEMPT_NOT_MODIFIED
+        assert history.confirmed_since("2026-12-02T08:00:00.000000Z")
+        assert not history.confirmed_since("2026-12-02T09:00:00.000000Z")
+
+    def test_attempts_order_by_time_across_runs(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        for day in (3, 1):  # a later run recording an earlier fetch
+            run = store.open_run(run_id=f"run-{day}")
+            run.record(DIGEST, f"v{day}".encode(), url=DIGEST_URL, fetched_at=_at(day))
+            run.close()
+        history = CodeState.load(store, STATUTE).history(DIGEST)
+        assert [a.fetched_at[:10] for a in history.attempts] == ["2026-12-01", "2026-12-03"]
+        assert history.newest_ok.fetched_at.startswith("2026-12-03")
+
+    def test_an_unrecorded_resource_has_an_empty_history(self, tmp_path) -> None:
+        history = CodeState.load(_store(tmp_path), STATUTE).history(DIGEST)
+        assert history.attempts == []
+        assert history.newest_ok is None
+        assert not history.confirmed_since("2000-01-01T00:00:00.000000Z")
+
+    def test_an_attempt_added_in_memory_is_seen_at_once(self, tmp_path) -> None:
+        state = CodeState.load(_store(tmp_path), STATUTE)
+        state.add(Attempt(DIGEST, "2026-12-05T08:00:00.000000Z", ATTEMPT_OK, "ab", DIGEST_URL))
+        assert state.history(DIGEST).newest_ok.sha256 == "ab"
+
+    def test_resources_of_the_other_code_are_not_read(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        run = store.open_run()
+        run.record("research:754:x", b"x", url=URL, fetched_at=_at(1))
+        run.close()
+        assert CodeState.load(store, STATUTE).resource_ids() == set()
+
+
+class TestAnchor:
+    def _probe(self, store: RawStore, day: int, body: bytes | None) -> None:
+        run = store.open_run(run_id=f"probe-{day:02d}")
+        if body is None:
+            run.record(
+                "rcw-publish",
+                None,
+                url=URL,
+                status="skipped",
+                fetched_at=_at(day),
+                extra={NOT_MODIFIED_KEY: True},
+            )
+        else:
+            run.record("rcw-publish", body, url=URL, fetched_at=_at(day))
+        run.close()
+
+    def test_no_publish_info_no_anchor(self, tmp_path) -> None:
+        assert CodeState.load(_store(tmp_path), STATUTE).anchor() is None
+
+    def test_the_anchor_is_the_first_fetch_of_the_current_bytes(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        self._probe(store, 1, ocr_wire("rcw_publish_info"))
+        self._probe(store, 2, None)  # a 304
+        self._probe(store, 3, ocr_wire("rcw_publish_info"))  # the same bytes again: a 200
+        anchor = CodeState.load(store, STATUTE).anchor()
+        assert anchor.at.startswith("2026-12-01")
+        assert anchor.info.currency_date == date(2026, 12, 9)
+
+    def test_new_bytes_move_it_and_returning_bytes_move_it_again(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        self._probe(store, 1, _publish("December 9, 2026"))
+        self._probe(store, 5, _publish("December 20, 2026"))
+        assert CodeState.load(store, STATUTE).anchor().at.startswith("2026-12-05")
+        self._probe(store, 7, _publish("December 9, 2026"))
+        anchor = CodeState.load(store, STATUTE).anchor()
+        assert anchor.at.startswith("2026-12-07")
+        assert anchor.info.currency_date == date(2026, 12, 9)
+
+    def test_an_unreadable_wire_never_anchors(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        self._probe(store, 1, _publish("December 9, 2026"))
+        self._probe(store, 2, b"<html>maintenance</html>")
+        anchor = CodeState.load(store, STATUTE).anchor()
+        assert anchor.at.startswith("2026-12-01")
+
+    def test_the_anchors_are_every_publication_oldest_first(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        self._probe(store, 1, _publish("December 9, 2026"))
+        self._probe(store, 2, _publish("December 9, 2026"))
+        self._probe(store, 5, _publish("December 20, 2026"))
+        anchors = CodeState.load(store, STATUTE).anchors()
+        assert [a.info.currency_date for a in anchors] == [date(2026, 12, 9), date(2026, 12, 20)]

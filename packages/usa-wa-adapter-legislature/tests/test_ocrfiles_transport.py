@@ -185,6 +185,19 @@ class TestFetch:
         with pytest.raises(RuntimeError):
             await OcrFilesClient().get(URL)
 
+    @respx.mock
+    async def test_requests_counts_every_send_retries_included(self) -> None:
+        """The harvest's per-run cap counts requests the host saw, not fetches."""
+        respx.get(URL).mock(side_effect=[httpx.Response(503), httpx.Response(304)])
+
+        async def sleep(_d: float) -> None:
+            pass
+
+        async with OcrFilesClient(backoff=(1.0,), sleep=sleep) as client:
+            assert client.requests == 0
+            await client.get(URL, etag='"x"')
+            assert client.requests == 2
+
 
 class TestTheHostLimiter:
     def test_the_accessor_returns_the_module_limiter(self) -> None:

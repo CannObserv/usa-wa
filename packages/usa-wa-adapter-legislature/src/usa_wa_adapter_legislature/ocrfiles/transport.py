@@ -124,13 +124,15 @@ class OcrFilesClient:
         self._backoff = backoff if backoff is not None else _backoff[0]
         self._sleep = sleep
         self._client: httpx.AsyncClient | None = None
+        #: Requests sent through this client, retries included: what a run's cap counts.
+        self.requests = 0
 
     async def __aenter__(self) -> OcrFilesClient:
         self._client = httpx.AsyncClient(
             timeout=self._timeout,
             follow_redirects=False,
             headers={"user-agent": GENERIC_USER_AGENT},
-            event_hooks={"request": [_gate]},
+            event_hooks={"request": [self._gate]},
         )
         return self
 
@@ -185,9 +187,9 @@ class OcrFilesClient:
             await self._sleep(wait)
         raise AssertionError("unreachable")  # pragma: no cover
 
-
-async def _gate(request: httpx.Request) -> None:
-    """Request hook: wait on the host limiter in a worker thread, since
-    :meth:`~usa_wa_adapter_legislature.ratelimit.RateLimiter.acquire` sleeps with
-    ``time.sleep`` and would otherwise stall the event loop."""
-    await asyncio.to_thread(ocrfiles_limiter().acquire)
+    async def _gate(self, _request: httpx.Request) -> None:
+        """Request hook: count the send, then wait on the host limiter in a worker thread,
+        since :meth:`~usa_wa_adapter_legislature.ratelimit.RateLimiter.acquire` sleeps with
+        ``time.sleep`` and would otherwise stall the event loop."""
+        self.requests += 1
+        await asyncio.to_thread(ocrfiles_limiter().acquire)
