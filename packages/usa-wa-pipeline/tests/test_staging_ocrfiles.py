@@ -209,3 +209,58 @@ class TestSnapshots:
         chapter = _by(ocrfiles.chapter_rows(_store(tmp_path), STATUTE), "chapter_key")["rcw:15.140"]
         assert chapter["status"] == "absent"
         assert chapter["caption"] is None
+
+    def test_a_title_digest_settled_absent_has_no_source_url(self, tmp_path) -> None:
+        """Spec § Dataset contracts: caption and source_url are null (PR B review)."""
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_rcw(), at(1), skip={"rcw-title-digest:15"})
+        for day in (1, 2):
+            recorder.answer("rcw-title-digest:15", at(day, 9), "absent")
+        title = _by(ocrfiles.title_rows(_store(tmp_path), STATUTE), "title_key")["rcw:15"]
+        assert title["digest_status"] == "absent"
+        assert title["caption"] is None
+        assert title["source_url"] is None
+        assert title["wire_sha256"] is None
+
+
+class TestTheWireRead:
+    def test_rows_name_the_bytes_they_were_read_from(self, tmp_path) -> None:
+        """PR B review: ``resource_id`` resolves through latest.json to the newest wire, but
+        an older snapshot reads an older one; the row names the bytes it read."""
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_rcw(), at(1))
+        store = _store(tmp_path)
+        held = store.latest()["rcw-digest:15.140"]["sha256"]
+        held_title = store.latest()["rcw-title-digest:15"]["sha256"]
+        newer = _rcw("December 20, 2026")
+        newer.titles["15"]["15.140"][1].append(("15.140.040", "New."))
+        recorder.publish(newer, at(5), skip={"rcw-digest:15.14"})  # B incomplete
+        store = _store(tmp_path)
+        assert store.latest()["rcw-digest:15.140"]["sha256"] != held
+        chapter = _by(ocrfiles.chapter_rows(store, STATUTE), "chapter_key")["rcw:15.140"]
+        assert chapter["currency_date"] == date(2026, 12, 9)
+        assert chapter["wire_sha256"] == held
+        title = _by(ocrfiles.title_rows(store, STATUTE), "title_key")["rcw:15"]
+        assert title["wire_sha256"] == held_title
+        assert {
+            r["wire_sha256"]
+            for r in ocrfiles.section_rows(store, STATUTE)
+            if r["chapter_key"] == "rcw:15.140"
+        } == {held}
+
+
+class TestPinned:
+    def test_one_build_reads_one_set_of_manifests(self, tmp_path) -> None:
+        """PR B review: the four models build one after another, and a harvest may close a
+        manifest between two; the binders pin the manifests the first one saw, so every model
+        of one dbt run stages the same snapshot."""
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_rcw(), at(1))
+        store = _store(tmp_path)
+        pinned = ocrfiles.pinned(store)
+        before = ocrfiles.chapter_rows(store, STATUTE, manifests=pinned)
+        recorder.publish(_rcw("December 20, 2026"), at(5))
+        assert ocrfiles.pinned(store) == pinned
+        assert ocrfiles.chapter_rows(store, STATUTE, manifests=ocrfiles.pinned(store)) == before
+        unpinned = ocrfiles.chapter_rows(store, STATUTE)
+        assert {r["currency_date"] for r in unpinned} == {date(2026, 12, 20)}

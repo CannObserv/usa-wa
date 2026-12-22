@@ -14,5 +14,6 @@ from usa_wa_pipeline.staging import ocrfiles
 
 def model(dbt, session):
     dbt.config(materialized="table")
-    rows = ocrfiles.publication_rows(RawStore(get_raw_root(), STATUTE.slug), STATUTE)
+    store = RawStore(get_raw_root(), STATUTE.slug)
+    rows = ocrfiles.publication_rows(store, STATUTE, manifests=ocrfiles.pinned(store))
     return typed_relation(session, rows, ocrfiles.PUBLICATION_SCHEMA)

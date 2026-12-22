@@ -30,6 +30,7 @@ def _chapter(chapter: str, status: str = "current", **over: Any) -> dict[str, An
         "currency_date": D20,
         "wire_currency_date": D20 if status == "current" else D9,
         "source_url": f"https://x/{chapter}.htm",
+        "wire_sha256": f"sha-{chapter}",
         **PROV,
     }
     row.update(over)
@@ -49,6 +50,7 @@ def _section(cite: str, ordinal: int, retired: str | None = None, **over: Any) -
         "currency_date": D20,
         "wire_currency_date": D20,
         "source_url": f"https://x/{chapter}.htm",
+        "wire_sha256": f"sha-{chapter}",
         **PROV,
     }
     row.update(over)
@@ -63,6 +65,7 @@ def _title(title: str, **over: Any) -> dict[str, Any]:
         "digest_status": "current",
         "currency_date": D20,
         "source_url": f"https://x/{title}.htm",
+        "wire_sha256": f"sha-{title}",
         **PROV,
     }
     row.update(over)
@@ -115,6 +118,7 @@ class TestChapters:
         assert rows["rcw:9A.04"]["section_count"] == 0  # listed, nothing current: published
         assert rows["rcw:15.140"]["currency_date"] == D20
         assert rows["rcw:15.140"]["wire_currency_date"] == D9
+        assert rows["rcw:15.140"]["wire_sha256"] == "sha-15.140"
         assert list(rows["rcw:15.14"]) == list(ocrfiles.CHAPTER_SCHEMA)
 
 
@@ -125,6 +129,7 @@ class TestTitles:
         assert rows["rcw:15"]["chapter_count"] == 2
         assert rows["rcw:9A"]["chapter_count"] == 1
         assert rows["rcw:7"]["chapter_count"] == 0
+        assert rows["rcw:15"]["wire_sha256"] == "sha-15"
         assert list(rows["rcw:15"]) == list(ocrfiles.TITLE_SCHEMA)
 
 

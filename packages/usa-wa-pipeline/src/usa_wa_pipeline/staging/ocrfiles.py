@@ -25,7 +25,12 @@ block): ``retired`` names why, for P3. Keys are the citation prefix and the cite
 whitespace removed (spec § Entities and identity). The digest's own cite and its rows that fit
 no shape are carried (``digest_cite``, ``unread_rows``), never dropped silently (CR 57).
 
-A code's snapshot is built once per state of its store: the four builders share it.
+**The bytes read.** ``source`` + ``resource_id`` resolve through ``stg_raw_fetches`` to a
+resource's newest wire, but an older snapshot (the newer one incomplete) reads older bytes:
+``wire_sha256`` names the raw object each row was read from.
+
+A code's snapshot is built once per set of manifests, shared by the four builders; the dbt
+binders pass :func:`pinned`, so every model of one build reads the same set.
 """
 
 from __future__ import annotations
@@ -35,6 +40,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from clearinghouse_core.rawstore import RawStore
@@ -57,6 +63,7 @@ TITLE_SCHEMA = {
     "digest_status": "VARCHAR",
     "currency_date": "DATE",
     "source_url": "VARCHAR",
+    "wire_sha256": "VARCHAR",
     **PROVENANCE_SCHEMA,
 }
 CHAPTER_SCHEMA = {
@@ -71,6 +78,7 @@ CHAPTER_SCHEMA = {
     "currency_date": "DATE",
     "wire_currency_date": "DATE",
     "source_url": "VARCHAR",
+    "wire_sha256": "VARCHAR",
     **PROVENANCE_SCHEMA,
 }
 SECTION_SCHEMA = {
@@ -84,6 +92,7 @@ SECTION_SCHEMA = {
     "currency_date": "DATE",
     "wire_currency_date": "DATE",
     "source_url": "VARCHAR",
+    "wire_sha256": "VARCHAR",
     **PROVENANCE_SCHEMA,
 }
 PUBLICATION_SCHEMA = {
@@ -112,36 +121,63 @@ def key(code: OcrCode, cite: str) -> str:
     return f"{code.cite}:{''.join(cite.split())}"
 
 
-def title_rows(store: RawStore, code: OcrCode) -> list[dict[str, Any]]:
+Manifests = tuple[Path, ...]
+
+
+def title_rows(
+    store: RawStore, code: OcrCode, *, manifests: Manifests | None = None
+) -> list[dict[str, Any]]:
     """The snapshot's titles: one per title its root listing names."""
-    return stage(store, code).titles
+    return stage(store, code, manifests=manifests).titles
 
 
-def chapter_rows(store: RawStore, code: OcrCode) -> list[dict[str, Any]]:
+def chapter_rows(
+    store: RawStore, code: OcrCode, *, manifests: Manifests | None = None
+) -> list[dict[str, Any]]:
     """The snapshot's chapters: one per chapter its title listings name, with its verdict."""
-    return stage(store, code).chapters
+    return stage(store, code, manifests=manifests).chapters
 
 
-def section_rows(store: RawStore, code: OcrCode) -> list[dict[str, Any]]:
+def section_rows(
+    store: RawStore, code: OcrCode, *, manifests: Manifests | None = None
+) -> list[dict[str, Any]]:
     """The snapshot's digest rows, chapter by chapter in legal order, the retired kept."""
-    return stage(store, code).sections
+    return stage(store, code, manifests=manifests).sections
 
 
-def publication_rows(store: RawStore, code: OcrCode) -> list[dict[str, Any]]:
+def publication_rows(
+    store: RawStore, code: OcrCode, *, manifests: Manifests | None = None
+) -> list[dict[str, Any]]:
     """Every currency date the store ever saw, complete or not, by its first fetch."""
-    return stage(store, code).publications
+    return stage(store, code, manifests=manifests).publications
 
 
-def stage(store: RawStore, code: OcrCode) -> Staged:
-    """The code's staging tables, built once per state of its store."""
-    fingerprint = tuple((p.name, p.stat().st_mtime_ns) for p in store.manifest_paths())
+_PINNED: dict[tuple[str, str], Manifests] = {}
+
+
+def pinned(store: RawStore) -> Manifests:
+    """The store's closed manifests as this process first saw them (PR B review).
+
+    The four models of one code build one after another, and a harvest may close a manifest
+    between two. Manifests are immutable once closed (written whole, atomically), so the dbt
+    binders pass this set and every model of one ``dbt build`` (one process) stages the same
+    snapshot; the next build sees what landed meanwhile."""
+    return _PINNED.setdefault((str(store.root), store.source), tuple(store.manifest_paths()))
+
+
+def stage(store: RawStore, code: OcrCode, *, manifests: Manifests | None = None) -> Staged:
+    """The code's staging tables from ``manifests`` (default: every closed one now), built
+    once per set."""
+    paths = tuple(store.manifest_paths()) if manifests is None else manifests
+    fingerprint = tuple((p, p.stat().st_mtime_ns) for p in paths)
     return _stage(str(store.root), store.source, code.cite, fingerprint)
 
 
 @lru_cache(maxsize=4)
 def _stage(root: str, source: str, cite: str, fingerprint: tuple) -> Staged:
     store = RawStore(root, source)
-    state = CodeState.load(store, OCR_CODE_BY_CITE[cite])
+    paths = [path for path, _mtime in fingerprint]
+    state = CodeState.load(store, OCR_CODE_BY_CITE[cite], paths)
     publications = _publications(state)
     assessment = state.newest_complete()
     if assessment is None:
@@ -174,6 +210,12 @@ class _Builder:
             return member.wire.url
         return self.state.history(member.resource_id).attempts[-1].url
 
+    @staticmethod
+    def _sha(member: Member | None) -> str | None:
+        """The bytes read: ``resource_id`` resolves to the newest wire, which an older
+        snapshot didn't read (PR B review)."""
+        return member.wire.sha256 if member is not None and member.wire is not None else None
+
     def _wire_currency(self, member: Member) -> date | None:
         if member.verdict not in (VERDICT_CURRENT, VERDICT_FELL_BACK):
             return None
@@ -197,7 +239,8 @@ class _Builder:
                     "caption": read.caption if read else None,
                     "digest_status": member.verdict if member else None,
                     "currency_date": self.currency,
-                    "source_url": self._source_url(member) if member else None,
+                    "source_url": member.wire.url if member and member.wire else None,
+                    "wire_sha256": self._sha(member),
                     **provenance(self.store, rid),
                 }
             )
@@ -222,6 +265,7 @@ class _Builder:
                     "currency_date": self.currency,
                     "wire_currency_date": self._wire_currency(member),
                     "source_url": self._source_url(member),
+                    "wire_sha256": self._sha(member),
                     **provenance(self.store, member.resource_id),
                 }
             )
@@ -246,6 +290,7 @@ class _Builder:
                         "currency_date": self.currency,
                         "wire_currency_date": self._wire_currency(member),
                         "source_url": self._source_url(member),
+                        "wire_sha256": self._sha(member),
                         **provenance(self.store, member.resource_id),
                     }
                 )

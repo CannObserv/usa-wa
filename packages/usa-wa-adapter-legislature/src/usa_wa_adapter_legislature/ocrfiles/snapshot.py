@@ -39,7 +39,9 @@ unreadable publish-info wire never anchors.
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import OcrCode
@@ -258,7 +260,7 @@ class Assessment:
         root listing."""
         if not self.root_held:
             return None
-        missing = len(self.titles) - len(self.contents)
+        missing = sum(title not in self.contents for title, _entry in self.titles)
         return missing + sum(m.verdict == VERDICT_OUTSTANDING for m in self.members)
 
     @property
@@ -324,12 +326,13 @@ class CodeState:
         self._anchors: list[Anchor] | None = None
 
     @classmethod
-    def load(cls, store: RawStore, code: OcrCode) -> CodeState:
-        """Read every closed manifest of ``store``. A half-written one contributes nothing."""
+    def load(cls, store: RawStore, code: OcrCode, paths: Sequence[Path] | None = None) -> CodeState:
+        """Read every closed manifest of ``store`` (or just ``paths``: a set pinned for one
+        build). A half-written one contributes nothing."""
         state = cls(store, code)
         prefix = f"{code.cite}-"
         attempts = []
-        for path in store.manifest_paths():
+        for path in store.manifest_paths() if paths is None else paths:
             try:
                 entries = json.loads(path.read_text())["entries"]
             except (json.JSONDecodeError, KeyError):

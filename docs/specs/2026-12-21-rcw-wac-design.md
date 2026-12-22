@@ -284,6 +284,7 @@ counted, and staging keeps it for P3. Observo's list of real cites, the row coun
 | `currency_date` | date | as above |
 | `wire_currency_date` | date | as above |
 | `source_url` | text | the digest's URL |
+| `wire_sha256` | text | the raw object the row was read from (PR B review: `resource_id` resolves to the newest wire, which an older snapshot didn't read) |
 
 A chapter that is still listed but has no current sections (every section repealed, say) is
 published with `section_count` 0. It doesn't count as a failed parse.
@@ -298,10 +299,12 @@ published with `section_count` 0. It doesn't count as a failed parse.
 | `chapter_count` | integer | rows in `*_chapters` for this title |
 | `currency_date` | date | as above |
 | `source_url` | text | the title digest's URL |
+| `wire_sha256` | text | as on chapters |
 
-A title's `caption` and `source_url` are null when its listing names no title digest, or the
+A section's wire is its chapter's (`chapter_key` → `wire_sha256`). A title's `caption`,
+`source_url` and `wire_sha256` are null when its listing names no title digest, or the
 digest answered 404 in two runs. Every dataset also carries `source` and `resource_id`, the raw
-wire a row was read from, as the catalog's other conformed datasets do (#313).
+resource a row was read from, as the catalog's other conformed datasets do (#313).
 
 **`statute_publications`** / **`code_publications`**: one row per currency date ever observed.
 

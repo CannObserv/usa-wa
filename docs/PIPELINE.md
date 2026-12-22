@@ -197,8 +197,14 @@ nothing.
 **Loud, never blocking** (spec § How the gates apply): `ocr_chapters_fell_back`,
 `ocr_chapters_never_parsed`, `ocr_digests_absent`, `ocr_chapters_cite_mismatch` and
 `ocr_sections_duplicate_cites` are warns, so `build_warnings` fails the nightly after publish
-and nothing else is held. The four builders share one build per state of the store (a
-process cache keyed on the manifests).
+and nothing else is held.
+
+**One snapshot per build.** The binders pass `staging.ocrfiles.pinned(store)`, the closed
+manifests (immutable once written) as the build process first saw them, so the four models of
+a code stage the same snapshot even if a harvest closes a manifest mid-build; the four share
+one staging pass. **The bytes read:** `resource_id` resolves through `stg_raw_fetches` to a
+resource's newest wire, but an older snapshot reads older bytes, so every row carries
+`wire_sha256`, the raw object it was read from.
 
 ## The conformed tier (#309, #313)
 

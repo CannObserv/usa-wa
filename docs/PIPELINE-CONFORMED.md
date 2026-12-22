@@ -479,6 +479,8 @@ Structural keys (`rcw:69.50.4011`), no registry kind.
   section), `chapter_count`.
 - **Two dates:** `currency_date`, the snapshot's; `wire_currency_date` on chapters and
   sections, the publication of the wire read. They differ only on a chapter that fell back.
+- **The bytes read:** `wire_sha256` on chapters and titles, the raw object each was read from;
+  a section's is its chapter's.
 - **Not published yet.** The P1 datasets join `PUBLISHED_DATASETS` once the backfill's first
   snapshot is complete, with floors from the measured counts (spec;
   `test_the_ocr_index_is_not_published_yet`). Until then they build, and their warns sound,

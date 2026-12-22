@@ -13,6 +13,9 @@ Pure over the staged rows of one code's newest complete snapshot
   current section is published with 0.
 - **Two dates** (the owner's stamping, 2026-12-22): ``currency_date`` the snapshot's,
   ``wire_currency_date`` the publication of the wire a chapter's rows were read from.
+- **The bytes read:** ``wire_sha256`` on chapters and titles, the raw object each was read
+  from (``resource_id`` resolves to the newest wire, which an older snapshot didn't read). A
+  section's is its chapter's.
 - **Publications:** every currency date observed; only the code's carry a WSR issue.
 """
 
@@ -50,6 +53,7 @@ CHAPTER_SCHEMA = {
     "currency_date": "DATE",
     "wire_currency_date": "DATE",
     "source_url": "VARCHAR",
+    "wire_sha256": "VARCHAR",
     **PROVENANCE_SCHEMA,
 }
 TITLE_SCHEMA = {
@@ -59,6 +63,7 @@ TITLE_SCHEMA = {
     "chapter_count": "BIGINT",
     "currency_date": "DATE",
     "source_url": "VARCHAR",
+    "wire_sha256": "VARCHAR",
     **PROVENANCE_SCHEMA,
 }
 STATUTE_PUBLICATION_SCHEMA = {

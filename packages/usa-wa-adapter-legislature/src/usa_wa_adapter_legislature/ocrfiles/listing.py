@@ -155,13 +155,14 @@ def read_dir_name(name: str) -> DirName | None:
 
 
 def root_titles(entries: list[ListingEntry], label: str) -> list[tuple[str, ListingEntry]]:
-    """A code root's titles, ``(title, entry)`` in listed order; anything else is dropped."""
-    titles = []
+    """A code root's titles, ``(title, entry)`` in listed order; anything else is dropped. Two
+    names that read as one number are one title: the first stands (PR B review)."""
+    titles: dict[str, ListingEntry] = {}
     for entry in entries:
         read = read_dir_name(entry.name) if entry.is_dir else None
         if read is not None and read.label == label and read.kind == KIND_TITLE:
-            titles.append((read.number, entry))
-    return titles
+            titles.setdefault(read.number, entry)
+    return list(titles.items())
 
 
 def _belongs(label: str, chapter: str, title: str) -> bool:
@@ -172,9 +173,10 @@ def _belongs(label: str, chapter: str, title: str) -> bool:
 def title_contents(entries: list[ListingEntry], label: str, title: str) -> TitleContents:
     """A title's digest directory (the one directory with the title's own number) and its
     chapter directories, ``(chapter, entry)`` in listed order. Every other entry is named in
-    ``ignored``, never adopted."""
+    ``ignored``, never adopted, a second name for a chapter already listed included (PR B
+    review: the first stands)."""
     digest: ListingEntry | None = None
-    chapters: list[tuple[str, ListingEntry]] = []
+    chapters: dict[str, ListingEntry] = {}
     ignored: list[str] = []
     for entry in entries:
         read = read_dir_name(entry.name) if entry.is_dir else None
@@ -182,11 +184,15 @@ def title_contents(entries: list[ListingEntry], label: str, title: str) -> Title
             ignored.append(entry.name)
         elif read.kind == KIND_TITLE and read.number == title and digest is None:
             digest = entry
-        elif read.kind == KIND_CHAPTER and _belongs(label, read.number, title):
-            chapters.append((read.number, entry))
+        elif (
+            read.kind == KIND_CHAPTER
+            and _belongs(label, read.number, title)
+            and read.number not in chapters
+        ):
+            chapters[read.number] = entry
         else:
             ignored.append(entry.name)
-    return TitleContents(digest=digest, chapters=tuple(chapters), ignored=tuple(ignored))
+    return TitleContents(digest=digest, chapters=tuple(chapters.items()), ignored=tuple(ignored))
 
 
 def chapter_sections(
