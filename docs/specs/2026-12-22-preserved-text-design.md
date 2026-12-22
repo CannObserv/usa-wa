@@ -121,6 +121,11 @@ already fetches `Amendments` for the current biennium (#719). It gains `Bills`, 
 `bill-documents:<biennium>` beside `amendment-documents:<biennium>`, with #719's rule for a
 biennium WSL hasn't opened yet: counted, and not a failure.
 
+**The nightly mode checks its lists are fresh.** Each must have been fetched since the last 08:00
+pipeline began, or have been refused as a biennium not open yet. If one wasn't, it waits for a
+running pipeline, then works from the list it has and reports degraded. A stale list would
+otherwise look like a quiet night.
+
 **Two `Bills` lists are already held** as research recordings, 2025-26 and 2021-22
 (`research:719:ldoc_all_<biennium>_bills`). The harvest adopts both under their own ids, as #719
 did with its three (`amendments/adoption.py`), and never asks WSL for them again.
@@ -133,8 +138,10 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
 | Captured, and the list's `HtmLastModifiedDate` is the one recorded then | nothing |
 | Captured, and the date differs | conditional GET by date (`If-Modified-Since`) |
 
-- **A new list date counts as handled only when the server has caught up:** the response's
-  `Last-Modified` has reached it, to the minute. If the server still serves the older file, by a
+- **A new list date counts as handled only when the server has caught up:** the served file's date
+  has reached it, to the minute. After a 200 that is the response's `Last-Modified`. This server's
+  304s carry none, so after a 304 it is the held copy's, the date that was sent. If the server
+  still serves the older file, by a
   304 or a 200, the entry keeps the old list date and counts a try. The document is asked for again
   on each of the next three runs, then once a week until the server catches up, and is counted as
   `lagging` throughout. (No 2025-26 file lags; some old ones may, for good.)
@@ -155,8 +162,8 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
 URL, the time, the answer, the validator sent, `ETag` and `Last-Modified`, the number of HTTP
 requests it took (retries included), **the document's whole row from the list**, and when that list
 was fetched. Manifests are never rewritten, and a document can leave the list later, so what isn't
-kept at capture is lost. A 304 whose `Last-Modified` has reached the list's date is recorded as
-`not_modified` with that date, so the document isn't asked for again; a lagging one follows step 2.
+kept at capture is lost. A 304 on a held copy whose date has reached the list's is recorded as
+`not_modified` with the list's date, so the document isn't asked for again; a lagging one follows step 2.
 The `ocrfiles` harvest records a 304 in the same form.
 
 **4. The 404s.** A listed document the server doesn't have is recorded `absent`. The run reports

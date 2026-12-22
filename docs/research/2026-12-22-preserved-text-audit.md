@@ -151,7 +151,7 @@ Five requests for one file, `HB 1000`, whose bytes and `Last-Modified` never cha
 |---|---|
 | nothing | 200, `ETag "ee1c1bc1218fdd1:0"` |
 | that `ETag` | **200, the whole file, `ETag "05ba9c0218fdd1:0"`** |
-| the date (`If-Modified-Since`), twice | 304, no body, both times |
+| the date (`If-Modified-Since`), twice | 304, no body and no `Last-Modified`, both times |
 | both | **200, the whole file** |
 
 - **One file carries at least two `ETag`s.** Two servers behind one address would explain it. That is
