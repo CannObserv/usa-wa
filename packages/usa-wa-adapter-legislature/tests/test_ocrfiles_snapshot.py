@@ -2,12 +2,20 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime
+from collections.abc import Iterator
+from datetime import UTC, date, datetime, timedelta
 
-from ocrfiles_fakes import ocr_wire
+import pytest
+import respx
+from ocrfiles_fakes import HOST, FakeOcrServer, ocr_wire, small_rcw, small_wac
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import STATUTE
+from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
+    MODE_BACKFILL,
+    MODE_REFRESH,
+    harvest_ocrfiles_raw,
+)
 from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     ABSENT_KEY,
     ATTEMPT_ABSENT,
@@ -19,6 +27,12 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     MODE_KEY,
     NOT_MODIFIED_KEY,
     UNREADABLE_KEY,
+    VERDICT_ABSENT,
+    VERDICT_CURRENT,
+    VERDICT_FELL_BACK,
+    VERDICT_NEVER_PARSED,
+    VERDICT_OUTSTANDING,
+    Assessment,
     Attempt,
     CodeState,
 )
@@ -269,3 +283,219 @@ class TestAnchor:
         self._probe(store, 5, _publish("December 20, 2026"))
         anchors = CodeState.load(store, STATUTE).anchors()
         assert [a.info.currency_date for a in anchors] == [date(2026, 12, 9), date(2026, 12, 20)]
+
+
+# -- the assessment: what the harvest's tally and staging both read (PR B) -------------------
+
+
+@pytest.fixture
+def server() -> Iterator[FakeOcrServer]:
+    fake = FakeOcrServer()
+    with respx.mock(assert_all_called=False) as router:
+        router.route(host=HOST).mock(side_effect=fake.handler)
+        yield fake
+
+
+def _day(days: int) -> datetime:
+    return datetime.now(UTC) + timedelta(days=days)
+
+
+async def _backfill(root, cap: int = 1000, **kwargs):
+    return await harvest_ocrfiles_raw(root, mode=MODE_BACKFILL, max_requests=cap, **kwargs)
+
+
+async def _refresh(root, cap: int = 1000, **kwargs):
+    kwargs.setdefault("now", lambda: _day(12))
+    return await harvest_ocrfiles_raw(root, mode=MODE_REFRESH, max_requests=cap, **kwargs)
+
+
+def _state(root) -> CodeState:
+    return CodeState.load(RawStore(root, STATUTE.slug), STATUTE)
+
+
+def _chapter_url(server: FakeOcrServer, chapter: str) -> str:
+    quoted = chapter.replace(".", "%20.%20")
+    return next(u for u in server.files if f"{quoted}%20%20CHAPTER.htm" in u)
+
+
+def _verdicts(assessment: Assessment) -> dict[str, str]:
+    return {m.resource_id: m.verdict for m in assessment.members}
+
+
+CHAPTERS = ["rcw-digest:15.14", "rcw-digest:15.140", "rcw-digest:9A.04"]
+
+
+class TestAssess:
+    async def test_a_finished_backfill_is_complete_and_every_member_current(
+        self, tmp_path, server
+    ) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        assert assessment.outstanding == 0
+        assert [t for t, _ in assessment.titles] == ["15", "9A"]
+        assert [m.resource_id for m in assessment.members] == [
+            "rcw-digest:15.14",
+            "rcw-digest:15.140",
+            "rcw-title-digest:15",
+            "rcw-digest:9A.04",
+            "rcw-title-digest:9A",
+        ]
+        assert set(_verdicts(assessment).values()) == {VERDICT_CURRENT}
+        member = assessment.member("rcw-digest:15.140")
+        assert member.title == "15"
+        assert member.chapter == "15.140"
+        assert member.wire == state.history("rcw-digest:15.140").newest_ok
+        assert member.wire_anchor == assessment.anchor
+        assert assessment.member("rcw-title-digest:15").chapter is None
+        assert assessment.chapters == 3
+        assert assessment.unparsed == []
+        assert assessment.absent_held == []
+
+    async def test_a_partial_backfill_counts_what_is_outstanding(self, tmp_path, server) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        summary = await _backfill(tmp_path, cap=8)  # 2 probes, root, 2 listings, 2 titles, 1
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert not assessment.complete
+        assert assessment.outstanding == summary.codes["rcw"]["outstanding"] == 2
+        assert _verdicts(assessment)["rcw-digest:9A.04"] == VERDICT_OUTSTANDING
+        assert assessment.member("rcw-digest:9A.04").wire is None
+
+    async def test_no_root_listing_is_no_count(self, tmp_path, server) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path, cap=2)  # the probes alone
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.outstanding is None
+        assert not assessment.complete
+        assert assessment.members == []
+
+    async def test_a_chapter_that_fell_back_keeps_its_older_wire(self, tmp_path, server) -> None:
+        """The owner's stamping (a): the wire comes from the publication that last confirmed
+        it, which the row says beside the snapshot's."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        old = _state(tmp_path).anchor()
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        server.files[_chapter_url(server, "15.140")].body = b"<html>Service Unavailable</html>"
+        for day in (0, 1):
+            await _refresh(tmp_path, recorded_at=lambda d=day: _day(d))
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        member = assessment.member("rcw-digest:15.140")
+        assert member.verdict == VERDICT_FELL_BACK
+        assert member.unparsed
+        assert member.wire == state.history("rcw-digest:15.140").newest_ok
+        assert member.wire_anchor == old
+        assert member.wire_anchor.info.currency_date == date(2026, 12, 9)
+        assert assessment.anchor.info.currency_date == date(2026, 12, 20)
+        assert assessment.unparsed == ["rcw-digest:15.140"]
+
+    async def test_a_chapter_that_never_parsed_is_out_and_holds_nothing(
+        self, tmp_path, server
+    ) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        server.files[_chapter_url(server, "15.140")].body = b"<html>Reserved.</html>"
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assert not state.assess(state.anchor()).complete  # one day is one answer
+        await _backfill(tmp_path, recorded_at=lambda: _day(1))
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        member = assessment.member("rcw-digest:15.140")
+        assert member.verdict == VERDICT_NEVER_PARSED
+        assert member.wire is None
+        assert member.wire_anchor is None
+
+    async def test_a_settled_absence_is_absent(self, tmp_path, server) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        del server.files[_chapter_url(server, "15.140")]
+        await _backfill(tmp_path)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        assert assessment.member("rcw-digest:15.140").verdict == VERDICT_ABSENT
+        assert assessment.member("rcw-digest:15.140").wire is None
+        assert assessment.absent_held == ["rcw-digest:15.140"]
+
+    async def test_a_title_digest_that_does_not_read_stays_outstanding(
+        self, tmp_path, server
+    ) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        server.files[url].body = b"<html>Reserved.</html>"
+        for day in (0, 1):
+            await _backfill(tmp_path, recorded_at=lambda d=day: _day(d))
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.member("rcw-title-digest:15").verdict == VERDICT_OUTSTANDING
+        assert not assessment.complete
+
+
+class TestNewestComplete:
+    async def test_the_previous_snapshot_stands_until_the_next_completes(
+        self, tmp_path, server
+    ) -> None:
+        """Spec § Snapshots: a wire belongs to the newest publish-info wire before it, and
+        the conformed models build from the newest complete snapshot."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        assert _state(tmp_path).newest_complete().anchor.info.currency_date == date(2026, 12, 9)
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        await _refresh(tmp_path, cap=5)  # 2 probes, root, 2 listings: the sweep unfinished
+        state = _state(tmp_path)
+        assert not state.assess(state.anchor()).complete
+        standing = state.newest_complete()
+        assert standing.anchor.info.currency_date == date(2026, 12, 9)
+        assert standing.complete
+        member = standing.member("rcw-digest:15.140")
+        assert member.wire_anchor == standing.anchor
+        await _refresh(tmp_path)
+        assert _state(tmp_path).newest_complete().anchor.info.currency_date == date(2026, 12, 20)
+
+    async def test_nothing_complete_is_none(self, tmp_path, server) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        assert _state(tmp_path).newest_complete() is None
+        await _backfill(tmp_path, cap=8)
+        assert _state(tmp_path).newest_complete() is None
+
+    async def test_until_keeps_only_what_came_before(self, tmp_path, server) -> None:
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        cut = state.anchor().at
+        before = state.until(cut)
+        assert all(
+            a.fetched_at < cut
+            for rid in before.resource_ids()
+            for a in before.history(rid).attempts
+        )
+        assert before.anchor().info.currency_date == date(2026, 12, 9)
+        assert len(state.history("rcw-root").attempts) == 2
+        assert len(before.history("rcw-root").attempts) == 1
+        assert state.anchor_at(cut) == state.anchor()
+        assert state.anchor_at("2000-01-01T00:00:00.000000Z") is None

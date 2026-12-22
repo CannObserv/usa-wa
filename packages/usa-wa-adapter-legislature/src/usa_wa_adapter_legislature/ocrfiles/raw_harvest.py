@@ -17,10 +17,13 @@ lacks, in the spec's order (§ Harvest and refresh):
 A listing is asked again once the anchor has moved past it (listings carry no validators, so
 always in full). A digest is asked when it was never fetched (unconditionally), or when nothing
 has confirmed it since the anchor (conditionally, with the held wire's validators): **until a
-code's directory dates are proven** (:data:`PROVEN_DIRECTORY_DATES`), that is the sweep of every
-digest that completes a snapshot at a currency change. Once proven, a digest whose listing date
-hasn't moved since it was last confirmed needs no request. Each sweep's results are counted
-against the listing dates, the measurement that proves them (``sweep`` in the summary).
+code's directory dates are proven**
+(:data:`~usa_wa_adapter_legislature.ocrfiles.snapshot.PROVEN_DIRECTORY_DATES`), that is the
+sweep of every digest that completes a snapshot at a currency change. Once proven, a digest
+whose listing date hasn't moved since it was last confirmed needs no request. Each sweep's
+results are counted against the listing dates, the measurement that proves them (``sweep`` in
+the summary). Those rules, and what counts as complete, are
+:meth:`~usa_wa_adapter_legislature.ocrfiles.snapshot.CodeState.assess`'s, shared with staging.
 
 - **backfill** (``usa-wa-ocrfiles-backfill.timer``, ``--max-requests 1600``): the bulk. Resumable,
   since the store is the plan.
@@ -92,9 +95,7 @@ from usa_wa_adapter_legislature.ocrfiles.digest import parse_digest
 from usa_wa_adapter_legislature.ocrfiles.listing import (
     ListingEntry,
     TitleContents,
-    UnreadableListing,
     digest_url,
-    parse_listing,
     root_titles,
     title_contents,
 )
@@ -103,11 +104,7 @@ from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     parse_publish_info,
 )
 from usa_wa_adapter_legislature.ocrfiles.resources import (
-    KIND_DIGEST,
-    KIND_ROOT,
-    KIND_TITLE,
     chapter_digest_id,
-    parse_resource_id,
     publish_id,
     root_id,
     title_digest_id,
@@ -122,13 +119,16 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     ATTEMPT_UNREADABLE,
     LISTED_MODIFIED_KEY,
     MODE_KEY,
+    NEED_CONFIRM,
+    NEED_NEW,
     NOT_MODIFIED_KEY,
     REQUESTS_KEY,
     UNREADABLE_KEY,
     Anchor,
     Attempt,
     CodeState,
-    History,
+    fell_back,
+    settled,
 )
 from usa_wa_adapter_legislature.ocrfiles.transport import (
     DEFAULT_OCRFILES_MIN_REQUEST_INTERVAL,
@@ -169,15 +169,6 @@ BACKFILL_LIMIT = 100
 #: seven), at the cost of a ten-day wait once the timer is disabled (review round 4).
 BACKFILL_RETIRED_HOURS = 240
 
-#: 404s in a row, in separate runs since the anchor, that settle a digest absent for its
-#: publication.
-ABSENT_SETTLES = 2
-
-#: The codes whose directory dates are proven a change signal: two currency changes whose sweep
-#: found no changed digest the listing dates missed (spec § Harvest and refresh). Empty until
-#: measured; a later change adds a code beside its coverage claim.
-PROVEN_DIRECTORY_DATES: frozenset[str] = frozenset()
-
 #: Entries per manifest: a crash loses at most this many records (the objects stay).
 CHUNK = 50
 
@@ -191,9 +182,6 @@ PROBE_UNREADABLE = "unreadable"
 
 DEFERRED_TO_BACKFILL = "the backfill is outstanding"
 DEFERRED_BACKFILL_RUNNING = "the backfill is running"
-
-_NEED_NEW = "new"
-_NEED_CONFIRM = "confirm"
 
 
 def lock_path(root: Path | str) -> Path:
@@ -497,65 +485,16 @@ class _CodeHarvest:
 
     # -- listings ---------------------------------------------------------------------------
 
-    def _held_listing(self, rid: str, since: str | None) -> list[ListingEntry] | None:
-        """The newest ok listing wire (fetched at or after ``since``, when given), read; ``None``
-        when there is none, the newest doesn't read as a listing, or it names nothing: a root
-        without a title, a title without a digest or a chapter (review finding 4)."""
-        held = self.state.history(rid).newest_ok
-        if held is None or (since is not None and held.fetched_at < since):
-            return None
-        try:
-            entries = parse_listing(self.state.wire(held), held.url)
-        except UnreadableListing:
-            return None
-        return entries if self._names_something(rid, entries, since) else None
-
-    def _newest_readable_listing(self, rid: str) -> list[ListingEntry] | None:
-        """The newest ok listing wire that reads and names something, at any time: one error
-        page doesn't hand a code back to the backfill (review round 3)."""
-        for attempt in reversed(self.state.history(rid).attempts):
-            if attempt.status != ATTEMPT_OK:
-                continue
-            try:
-                entries = parse_listing(self.state.wire(attempt), attempt.url)
-            except UnreadableListing:
-                continue
-            if self._names_something(rid, entries, None):
-                return entries
-        return None
-
-    def _names_something(self, rid: str, entries: list[ListingEntry], since: str | None) -> bool:
-        """A root names a title; a title a digest or a chapter, or said it has none twice."""
-        resource = parse_resource_id(rid)
-        if resource.kind == KIND_ROOT:
-            return bool(root_titles(entries, self.code.label))
-        if resource.kind == KIND_TITLE:
-            contents = title_contents(entries, self.code.label, resource.number)
-            if contents.digest is not None or contents.chapters:
-                return True
-            return self._said_twice(rid, since)
-        return True
-
-    def _said_twice(self, rid: str, since: str | None) -> bool:
-        """Whether the two newest ok wires (the newest fetched since ``since``) are the same
-        bytes: the same empty listing twice is a title with nothing in it, and stays one at
-        the next publication (review round 5); a blink empty after chapters is not (rounds 6
-        and 7: only the newest two answers decide)."""
-        oks = [a for a in self.state.history(rid).attempts if a.status == ATTEMPT_OK]
-        if len(oks) < 2 or (since is not None and oks[-1].fetched_at < since):
-            return False
-        return oks[-1].sha256 == oks[-2].sha256
-
     async def _listing(
         self, rid: str, url: str, anchor: Anchor, *, listed: str | None
     ) -> list[ListingEntry] | None:
         """The listing as of ``anchor``: held, or fetched now."""
-        entries = self._held_listing(rid, anchor.at)
+        entries = self.state.held_listing(rid, anchor.at)
         if entries is not None or rid in self.asked:
             return entries
         if await self._get(rid, url, listed=listed, conditional=False) is None:
             return None
-        entries = self._held_listing(rid, anchor.at)
+        entries = self.state.held_listing(rid, anchor.at)
         if entries is None:
             self.out["unreadable"].append(
                 f"{rid}: not a directory listing, or one naming nothing ({url})"
@@ -565,21 +504,8 @@ class _CodeHarvest:
 
     # -- digests ----------------------------------------------------------------------------
 
-    def _need(self, rid: str, listed: str, anchor: Anchor) -> str | None:
-        history = self.state.history(rid)
-        if _settled(history, anchor.at):
-            return None
-        if history.newest_ok is None:
-            return _NEED_NEW
-        if history.confirmed_since(anchor.at):
-            return None
-        confirmed = history.newest_confirmation
-        if self.code.cite in PROVEN_DIRECTORY_DATES and confirmed.listed_modified == listed:
-            return None
-        return _NEED_CONFIRM
-
     async def _digest(self, rid: str, entry: ListingEntry, anchor: Anchor) -> None:
-        need = self._need(rid, entry.modified, anchor)
+        need = self.state.need(rid, entry.modified, anchor)
         if need is None or rid in self.asked:
             return
         history = self.state.history(rid)
@@ -589,13 +515,13 @@ class _CodeHarvest:
             rid,
             digest_url(entry),
             listed=entry.modified,
-            conditional=need == _NEED_CONFIRM,
+            conditional=need == NEED_CONFIRM,
             absent_ok=True,
             check=self._not_a_digest,
         )
         if fetched is None:
             return
-        if need == _NEED_NEW:
+        if need == NEED_NEW:
             self.out["new"] += 1
             return
         changed = self.state.history(rid).newest_ok.sha256 != before.sha256
@@ -618,12 +544,12 @@ class _CodeHarvest:
         """Resources the newest listings name that were never fetched; ``None`` when the root
         never was."""
         cite, label = self.code.cite, self.code.label
-        root = self._newest_readable_listing(root_id(cite))
+        root = self.state.newest_readable_listing(root_id(cite))
         if root is None:
             return None
         count = 0
         for title, _entry in root_titles(root, label):
-            entries = self._newest_readable_listing(title_listing_id(cite, title))
+            entries = self.state.newest_readable_listing(title_listing_id(cite, title))
             if entries is None:
                 count += 1
                 continue
@@ -640,8 +566,8 @@ class _CodeHarvest:
         history = self.state.history(rid)
         return (
             history.newest_ok is None
-            and not _settled(history, "")
-            and not _fell_back(rid, history, "")
+            and not settled(history, "")
+            and not fell_back(rid, history, "")
         )
 
     async def work(self, anchor: Anchor) -> None:
@@ -667,39 +593,16 @@ class _CodeHarvest:
         """What stands between the current publication and a complete snapshot."""
         if anchor is None:
             return
-        cite, label = self.code.cite, self.code.label
-        root = self._held_listing(root_id(cite), anchor.at)
-        if root is None:
-            self.out["outstanding"] = None
+        assessment = self.state.assess(anchor)
+        if assessment.outstanding is None:
             return
-        outstanding = 0
-        titles = root_titles(root, label)
-        self.out["titles"] = len(titles)
-        for title, _entry in titles:
-            entries = self._held_listing(title_listing_id(cite, title), anchor.at)
-            if entries is None:
-                outstanding += 1
-                continue
-            contents = title_contents(entries, label, title)
-            if contents.digest is None and not contents.chapters:
-                self.out["empty_titles"].append(title)
-            self.out["chapters"] += len(contents.chapters)
-            pairs = [(chapter_digest_id(cite, c), e) for c, e in contents.chapters]
-            if contents.digest is not None:
-                pairs.append((title_digest_id(cite, title), contents.digest))
-            for r, e in pairs:
-                history = self.state.history(r)
-                if _answers_unread(history, anchor.at):
-                    self.out["unparsed"].append(r)  # loud, asked or not (review round 10)
-                if self._need(r, e.modified, anchor) is None:
-                    continue
-                if not _fell_back(r, history, anchor.at):
-                    outstanding += 1
-            self.out["absent_held"] += [
-                r for r, _ in pairs if _settled(self.state.history(r), anchor.at)
-            ]
-        self.out["outstanding"] = outstanding
-        self.out["complete"] = outstanding == 0
+        self.out["titles"] = len(assessment.titles)
+        self.out["chapters"] = assessment.chapters
+        self.out["empty_titles"] = assessment.empty_titles
+        self.out["unparsed"] = assessment.unparsed  # loud, asked or not (review round 10)
+        self.out["absent_held"] = assessment.absent_held
+        self.out["outstanding"] = assessment.outstanding
+        self.out["complete"] = assessment.complete
 
     def close(self) -> None:
         self.recorder.close()
@@ -817,35 +720,6 @@ def _defer(
             },
         )
     return True
-
-
-def _settled(history: History, at: str) -> bool:
-    """A digest answered 404 :data:`ABSENT_SETTLES` runs in a row since ``at``: settled absent
-    for the publication, listed rather than asked again. An answer that reads as no digest
-    never settles (review round 7): it is asked again, and degrades, every run, and after two
-    holds no snapshot incomplete (:func:`_fell_back`)."""
-    return history.absences_since(at) >= ABSENT_SETTLES
-
-
-def _answers_unread(history: History, at: str) -> bool:
-    """Whether the newest answer since ``at`` (failures aside) read as no digest: listed
-    ``unparsed``, and the run degraded, whether this run asked it or not (review round 10)."""
-    newest = next((a for a in reversed(history.attempts) if a.status != ATTEMPT_ERR), None)
-    return newest is not None and newest.status == ATTEMPT_UNREADABLE and newest.fetched_at >= at
-
-
-def _fell_back(rid: str, history: History, at: str) -> bool:
-    """The spec's rule (§ How the gates apply: parse failures never hold the rest): a chapter
-    digest whose newest answer since ``at`` reads as no digest, as answers did on
-    :data:`ABSENT_SETTLES` UTC days, holds the snapshot incomplete no longer. Staging uses its
-    newest wire that parses, or leaves a chapter that never parsed out. One day's outage could
-    be a maintenance page, so it takes two days; a title digest never falls back, by the
-    spec's letter (review rounds 7 to 11)."""
-    return (
-        parse_resource_id(rid).kind == KIND_DIGEST
-        and _answers_unread(history, at)
-        and history.unreadable_days_since(at) >= ABSENT_SETTLES
-    )
 
 
 def _is_404(exc: Exception) -> bool:

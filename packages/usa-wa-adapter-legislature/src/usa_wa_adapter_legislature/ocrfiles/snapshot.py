@@ -1,7 +1,8 @@
 """What the raw store says about one code (#761, spec § Snapshots). Pure over the manifests.
 
-Shared by the harvest (what to fetch next) and, in PR B, by staging (which complete snapshot
-to build). It imports no transport, so the pipeline may import it (the import-linter ban).
+Shared by the harvest (what to fetch next, and its tally) and by staging (which complete
+snapshot to build): both read :meth:`CodeState.assess`, so the two can't disagree on what is
+complete. It imports no transport, so the pipeline may import it (the import-linter ban).
 
 **Attempts, not just ``latest``.** ``latest.json`` holds only each resource's newest *ok*
 fetch, but the harvest also needs the 304s (they confirm a held wire unchanged) and the
@@ -42,12 +43,30 @@ from dataclasses import dataclass, field
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import OcrCode
+from usa_wa_adapter_legislature.ocrfiles.listing import (
+    ListingEntry,
+    TitleContents,
+    UnreadableListing,
+    parse_listing,
+    root_titles,
+    title_contents,
+)
 from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     PublishInfo,
     UnreadablePublishInfo,
     parse_publish_info,
 )
-from usa_wa_adapter_legislature.ocrfiles.resources import publish_id
+from usa_wa_adapter_legislature.ocrfiles.resources import (
+    KIND_DIGEST,
+    KIND_ROOT,
+    KIND_TITLE,
+    chapter_digest_id,
+    parse_resource_id,
+    publish_id,
+    root_id,
+    title_digest_id,
+    title_listing_id,
+)
 
 ATTEMPT_OK = "ok"
 ATTEMPT_NOT_MODIFIED = "not-modified"
@@ -67,6 +86,32 @@ REQUESTS_KEY = "requests"
 MODE_KEY = "mode"
 ABSENT_KEY = "absent"
 UNREADABLE_KEY = "unreadable"
+
+#: 404s in a row, in separate runs since the anchor, that settle a digest absent for its
+#: publication; and the UTC days of answers that don't read after which a chapter falls back.
+ABSENT_SETTLES = 2
+
+#: The codes whose directory dates are proven a change signal: two currency changes whose sweep
+#: found no changed digest the listing dates missed (spec § Harvest and refresh). Empty until
+#: measured; a later change adds a code beside its coverage claim.
+PROVEN_DIRECTORY_DATES: frozenset[str] = frozenset()
+
+#: What a digest still needs as of an anchor: a first fetch, or a confirmation.
+NEED_NEW = "new"
+NEED_CONFIRM = "confirm"
+
+#: A listed digest's verdict as of an anchor (:meth:`CodeState.assess`).
+#: Confirmed since the anchor (or, once directory dates are proven, its listing date unmoved).
+VERDICT_CURRENT = "current"
+#: A chapter whose newest answer doesn't read, as answers didn't on two UTC days: its newest
+#: wire that parses stands in, from the publication that last confirmed it.
+VERDICT_FELL_BACK = "fell-back"
+#: The same, for a chapter with no wire that ever parsed: left out of the snapshot.
+VERDICT_NEVER_PARSED = "never-parsed"
+#: Answered 404 in two runs since the anchor: built from nothing.
+VERDICT_ABSENT = "absent"
+#: None of the above: the snapshot isn't complete.
+VERDICT_OUTSTANDING = "outstanding"
 
 
 @dataclass(frozen=True)
@@ -145,6 +190,102 @@ class Anchor:
     info: PublishInfo
 
 
+def settled(history: History, at: str) -> bool:
+    """A digest answered 404 :data:`ABSENT_SETTLES` runs in a row since ``at``: settled absent
+    for the publication, listed rather than asked again. An answer that reads as no digest
+    never settles (review round 7): it is asked again, and degrades, every run, and after two
+    days holds no snapshot incomplete (:func:`fell_back`)."""
+    return history.absences_since(at) >= ABSENT_SETTLES
+
+
+def answers_unread(history: History, at: str) -> bool:
+    """Whether the newest answer since ``at`` (failures aside) read as no digest: listed
+    ``unparsed``, and the run degraded, whether this run asked it or not (review round 10)."""
+    newest = next((a for a in reversed(history.attempts) if a.status != ATTEMPT_ERR), None)
+    return newest is not None and newest.status == ATTEMPT_UNREADABLE and newest.fetched_at >= at
+
+
+def fell_back(resource_id: str, history: History, at: str) -> bool:
+    """The spec's rule (§ How the gates apply: parse failures never hold the rest): a chapter
+    digest whose newest answer since ``at`` reads as no digest, as answers did on
+    :data:`ABSENT_SETTLES` UTC days, holds the snapshot incomplete no longer. Staging uses its
+    newest wire that parses, or leaves a chapter that never parsed out. One day's outage could
+    be a maintenance page, so it takes two days; a title digest never falls back, by the
+    spec's letter (review rounds 7 to 11)."""
+    return (
+        parse_resource_id(resource_id).kind == KIND_DIGEST
+        and answers_unread(history, at)
+        and history.unreadable_days_since(at) >= ABSENT_SETTLES
+    )
+
+
+@dataclass(frozen=True)
+class Member:
+    """One digest a snapshot's listings name: a chapter's, or a title's (``chapter`` None)."""
+
+    resource_id: str
+    title: str
+    chapter: str | None
+    #: The listing's line for it: the digest's URL and directory date.
+    entry: ListingEntry
+    verdict: str
+    #: Its newest answer since the anchor read as no digest: loud, whatever the verdict.
+    unparsed: bool
+    #: The wire to build from (current or fell back): the newest that parses.
+    wire: Attempt | None
+    #: The publication that wire belongs to: the snapshot's own unless it fell back, then the
+    #: one that last confirmed it (the owner's stamping, 2026-12-22).
+    wire_anchor: Anchor | None
+
+
+@dataclass
+class Assessment:
+    """A code's snapshot at one publication: what its listings name and how each stands."""
+
+    anchor: Anchor
+    #: Whether a root listing fetched since the anchor reads; no count without one.
+    root_held: bool = False
+    titles: list[tuple[str, ListingEntry]] = field(default_factory=list)
+    #: Each title whose listing since the anchor reads.
+    contents: dict[str, TitleContents] = field(default_factory=dict)
+    members: list[Member] = field(default_factory=list)
+    #: Titles whose listing said, twice, that they hold nothing (review finding 4).
+    empty_titles: list[str] = field(default_factory=list)
+
+    @property
+    def outstanding(self) -> int | None:
+        """Title listings not held since the anchor, plus outstanding digests; ``None`` with no
+        root listing."""
+        if not self.root_held:
+            return None
+        missing = len(self.titles) - len(self.contents)
+        return missing + sum(m.verdict == VERDICT_OUTSTANDING for m in self.members)
+
+    @property
+    def complete(self) -> bool:
+        """Spec § Snapshots: every listed title and chapter answered since the anchor."""
+        return self.outstanding == 0
+
+    @property
+    def chapters(self) -> int:
+        """Chapters the held title listings name."""
+        return sum(m.chapter is not None for m in self.members)
+
+    @property
+    def unparsed(self) -> list[str]:
+        """Digests whose newest answer since the anchor doesn't read."""
+        return [m.resource_id for m in self.members if m.unparsed]
+
+    @property
+    def absent_held(self) -> list[str]:
+        """Digests settled absent for the publication."""
+        return [m.resource_id for m in self.members if m.verdict == VERDICT_ABSENT]
+
+    def member(self, resource_id: str) -> Member:
+        """One member, by resource id."""
+        return next(m for m in self.members if m.resource_id == resource_id)
+
+
 def _attempt(entry: dict) -> Attempt | None:
     status = entry.get("status")
     if status == "ok" and entry.get("sha256"):
@@ -180,6 +321,7 @@ class CodeState:
         self.store = store
         self.code = code
         self._histories: dict[str, History] = {}
+        self._anchors: list[Anchor] | None = None
 
     @classmethod
     def load(cls, store: RawStore, code: OcrCode) -> CodeState:
@@ -205,6 +347,18 @@ class CodeState:
     def add(self, attempt: Attempt) -> None:
         """Note one attempt as the newest of its resource (the harvest, as it records)."""
         self._histories.setdefault(attempt.resource_id, History()).attempts.append(attempt)
+        if attempt.resource_id == publish_id(self.code.cite):
+            self._anchors = None
+
+    def until(self, at: str) -> CodeState:
+        """The store as it stood just before ``at``: an older publication's window, since a
+        wire belongs to the newest publish-info wire fetched before it (spec § Snapshots)."""
+        view = CodeState(self.store, self.code)
+        for history in self._histories.values():
+            for attempt in history.attempts:
+                if attempt.fetched_at < at:
+                    view.add(attempt)
+        return view
 
     def history(self, resource_id: str) -> History:
         """The resource's attempts; empty when it was never asked."""
@@ -244,6 +398,11 @@ class CodeState:
 
     def anchors(self) -> list[Anchor]:
         """Every publication the store saw, oldest first (spec § History: every one is kept)."""
+        if self._anchors is None:
+            self._anchors = self._read_anchors()
+        return list(self._anchors)
+
+    def _read_anchors(self) -> list[Anchor]:
         anchors: list[Anchor] = []
         for attempt in self.history(publish_id(self.code.cite)).attempts:
             if attempt.status != ATTEMPT_OK or attempt.sha256 is None:
@@ -263,3 +422,146 @@ class CodeState:
         """The current publication: the newest anchor, or ``None`` before any."""
         anchors = self.anchors()
         return anchors[-1] if anchors else None
+
+    def anchor_at(self, at: str) -> Anchor | None:
+        """The publication a fetch at ``at`` belongs to: the newest anchor at or before it."""
+        return next((a for a in reversed(self.anchors()) if a.at <= at), None)
+
+    # -- listings ---------------------------------------------------------------------------
+
+    def held_listing(self, resource_id: str, since: str | None) -> list[ListingEntry] | None:
+        """The newest ok listing wire (fetched at or after ``since``, when given), read; ``None``
+        when there is none, the newest doesn't read as a listing, or it names nothing: a root
+        without a title, a title without a digest or a chapter (review finding 4)."""
+        held = self.history(resource_id).newest_ok
+        if held is None or (since is not None and held.fetched_at < since):
+            return None
+        try:
+            entries = parse_listing(self.wire(held), held.url)
+        except UnreadableListing:
+            return None
+        return entries if self._names_something(resource_id, entries, since) else None
+
+    def newest_readable_listing(self, resource_id: str) -> list[ListingEntry] | None:
+        """The newest ok listing wire that reads and names something, at any time: one error
+        page doesn't hand a code back to the backfill (review round 3)."""
+        for attempt in reversed(self.history(resource_id).attempts):
+            if attempt.status != ATTEMPT_OK:
+                continue
+            try:
+                entries = parse_listing(self.wire(attempt), attempt.url)
+            except UnreadableListing:
+                continue
+            if self._names_something(resource_id, entries, None):
+                return entries
+        return None
+
+    def _names_something(
+        self, resource_id: str, entries: list[ListingEntry], since: str | None
+    ) -> bool:
+        """A root names a title; a title a digest or a chapter, or said it has none twice."""
+        resource = parse_resource_id(resource_id)
+        if resource.kind == KIND_ROOT:
+            return bool(root_titles(entries, self.code.label))
+        if resource.kind == KIND_TITLE:
+            contents = title_contents(entries, self.code.label, resource.number)
+            if contents.digest is not None or contents.chapters:
+                return True
+            return self._said_twice(resource_id, since)
+        return True
+
+    def _said_twice(self, resource_id: str, since: str | None) -> bool:
+        """Whether the two newest ok wires (the newest fetched since ``since``) are the same
+        bytes: the same empty listing twice is a title with nothing in it, and stays one at
+        the next publication (review round 5); a blink empty after chapters is not (rounds 6
+        and 7: only the newest two answers decide)."""
+        oks = [a for a in self.history(resource_id).attempts if a.status == ATTEMPT_OK]
+        if len(oks) < 2 or (since is not None and oks[-1].fetched_at < since):
+            return False
+        return oks[-1].sha256 == oks[-2].sha256
+
+    # -- digests ----------------------------------------------------------------------------
+
+    def need(self, resource_id: str, listed: str, anchor: Anchor) -> str | None:
+        """What a digest its listing dates ``listed`` still needs as of ``anchor``:
+        :data:`NEED_NEW`, :data:`NEED_CONFIRM`, or ``None`` (settled absent, confirmed since
+        the anchor, or, once the code's directory dates are proven, its date unmoved)."""
+        history = self.history(resource_id)
+        if settled(history, anchor.at):
+            return None
+        if history.newest_ok is None:
+            return NEED_NEW
+        if history.confirmed_since(anchor.at):
+            return None
+        confirmed = history.newest_confirmation
+        if self.code.cite in PROVEN_DIRECTORY_DATES and confirmed.listed_modified == listed:
+            return None
+        return NEED_CONFIRM
+
+    def _member(
+        self, resource_id: str, title: str, chapter: str | None, entry: ListingEntry, anchor: Anchor
+    ) -> Member:
+        history = self.history(resource_id)
+        wire, wire_anchor = history.newest_ok, None
+        if settled(history, anchor.at):
+            verdict, wire = VERDICT_ABSENT, None
+        elif self.need(resource_id, entry.modified, anchor) is None:
+            verdict, wire_anchor = VERDICT_CURRENT, anchor
+        elif not fell_back(resource_id, history, anchor.at):
+            verdict, wire = VERDICT_OUTSTANDING, None
+        elif wire is None:
+            verdict = VERDICT_NEVER_PARSED
+        else:
+            verdict = VERDICT_FELL_BACK
+            wire_anchor = self.anchor_at(history.newest_confirmation.fetched_at)
+        return Member(
+            resource_id=resource_id,
+            title=title,
+            chapter=chapter,
+            entry=entry,
+            verdict=verdict,
+            unparsed=answers_unread(history, anchor.at),
+            wire=wire,
+            wire_anchor=wire_anchor,
+        )
+
+    # -- the snapshot -----------------------------------------------------------------------
+
+    def assess(self, anchor: Anchor) -> Assessment:
+        """The snapshot at ``anchor``, from the listings held since it (spec § Snapshots): the
+        harvest's tally and staging's choice of snapshot both read it."""
+        cite, label = self.code.cite, self.code.label
+        assessment = Assessment(anchor=anchor)
+        root = self.held_listing(root_id(cite), anchor.at)
+        if root is None:
+            return assessment
+        assessment.root_held = True
+        assessment.titles = root_titles(root, label)
+        for title, _entry in assessment.titles:
+            entries = self.held_listing(title_listing_id(cite, title), anchor.at)
+            if entries is None:
+                continue
+            contents = title_contents(entries, label, title)
+            assessment.contents[title] = contents
+            if contents.digest is None and not contents.chapters:
+                assessment.empty_titles.append(title)
+            for chapter, entry in contents.chapters:
+                rid = chapter_digest_id(cite, chapter)
+                assessment.members.append(self._member(rid, title, chapter, entry, anchor))
+            if contents.digest is not None:
+                rid = title_digest_id(cite, title)
+                assessment.members.append(self._member(rid, title, None, contents.digest, anchor))
+        return assessment
+
+    def newest_complete(self) -> Assessment | None:
+        """The newest publication whose snapshot is complete, each judged on the wires of its
+        own window; ``None`` before any (spec § Snapshots: the previous one stands until the
+        next completes)."""
+        anchors = self.anchors()
+        for index in range(len(anchors) - 1, -1, -1):
+            later = anchors[index + 1] if index + 1 < len(anchors) else None
+            view = self if later is None else self.until(later.at)
+            assessment = view.assess(anchors[index])
+            if assessment.complete:
+                return assessment
+        return None
