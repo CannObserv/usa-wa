@@ -17,8 +17,10 @@ per-resource history, oldest first:
   with ``extra.absent`` (review finding 2). It confirms no held wire; the harvest settles a
   resource for its publication on a second one (:meth:`History.absences_since`), and staging
   builds that chapter from nothing;
-- a 200 that read as no digest is an ``err``, recorded with its bytes and
-  ``extra.unreadable`` (review round 5); it never settles (round 7).
+- ``unreadable``: a 200 that read as no digest, recorded ``err`` with its bytes and
+  ``extra.unreadable`` (review round 5). It confirms no held wire and never settles, but the
+  server answered: it ends a run of 404s (round 8), and the spec's never-parsed rule counts it
+  answered for completeness (§ How the gates apply).
 
 A digest's or listing's entry also carries ``listed_modified``: the directory date its listing
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
@@ -49,6 +51,7 @@ ATTEMPT_OK = "ok"
 ATTEMPT_NOT_MODIFIED = "not-modified"
 ATTEMPT_ERR = "err"
 ATTEMPT_ABSENT = "absent"
+ATTEMPT_UNREADABLE = "unreadable"
 
 #: The manifest ``extra`` keys the harvest writes.
 NOT_MODIFIED_KEY = "not_modified"
@@ -115,6 +118,10 @@ class History:
             count += 1
         return count
 
+    def unreadable_since(self, at: str) -> bool:
+        """Whether an answer that read as no digest landed at or after ``at``."""
+        return any(a.status == ATTEMPT_UNREADABLE and a.fetched_at >= at for a in self.attempts)
+
 
 @dataclass(frozen=True)
 class Anchor:
@@ -132,7 +139,11 @@ def _attempt(entry: dict) -> Attempt | None:
     elif status == "skipped" and entry.get(NOT_MODIFIED_KEY):
         kind = ATTEMPT_NOT_MODIFIED
     elif status == "err":
-        kind = ATTEMPT_ABSENT if entry.get(ABSENT_KEY) else ATTEMPT_ERR
+        kind = ATTEMPT_ERR
+        if entry.get(ABSENT_KEY):
+            kind = ATTEMPT_ABSENT
+        elif entry.get(UNREADABLE_KEY):
+            kind = ATTEMPT_UNREADABLE
     else:
         return None
     return Attempt(

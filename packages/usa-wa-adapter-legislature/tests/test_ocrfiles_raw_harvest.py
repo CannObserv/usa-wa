@@ -465,24 +465,35 @@ class TestFailures:
         out = first.codes["rcw"]
         assert any(u.startswith("rcw-digest:15.140") for u in out["unreadable"])
         assert first.degraded
-        assert out["complete"] is False
+        assert out["unparsed"] == ["rcw-digest:15.140"]
         [bad] = [e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-digest:15.140"]
         assert bad["status"] == "err"
         assert bad["sha256"]  # the bytes are kept
         published.files[url].body = good
         again = await _backfill(tmp_path)
         assert again.codes["rcw"]["complete"] is True
+        assert again.codes["rcw"]["unparsed"] == []
         assert not again.degraded
 
-    async def test_a_page_that_never_reads_as_a_digest_stays_loud(self, tmp_path, published):
-        """Review round 7: unlike a 404, an answer that is no digest never settles: a
-        maintenance page served twice must not complete a publication over a stale wire."""
+    async def test_a_page_that_never_reads_as_a_digest_is_loud_but_holds_nothing(
+        self, tmp_path, published
+    ) -> None:
+        """Review round 8, the spec's rule (§ How the gates apply): a chapter that never
+        parsed is counted and degrades every run, asked again each time, but never holds the
+        snapshot incomplete, nor strands a retired code."""
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
-        published.files[url].body = b"<html><body>Maintenance.</body></html>"
-        for _ in range(3):
+        published.files[url].body = b"<html><body>Reserved.</body></html>"
+        for _ in range(2):
+            published.requests.clear()
             summary = await _backfill(tmp_path)
             assert summary.degraded
-            assert summary.codes["rcw"]["complete"] is False
+            assert summary.codes["rcw"]["complete"] is True
+            assert summary.codes["rcw"]["unparsed"] == ["rcw-digest:15.140"]
+            assert "15 . 140" in "".join(published.paths())  # asked again
+        quiet = await _refresh(tmp_path, backfill_limit=0)
+        assert quiet.codes["rcw"]["deferred"] is None
+        assert quiet.codes["rcw"]["stranded"] is False
+        assert quiet.degraded  # still loud: it is asked, and still no digest
 
     async def test_one_404_then_the_file_is_no_absence(self, tmp_path, published) -> None:
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))

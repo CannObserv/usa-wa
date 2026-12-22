@@ -118,6 +118,7 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     ATTEMPT_ERR,
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
+    ATTEMPT_UNREADABLE,
     LISTED_MODIFIED_KEY,
     MODE_KEY,
     NOT_MODIFIED_KEY,
@@ -257,6 +258,7 @@ def _outcome() -> dict[str, Any]:
         "unreadable": [],
         "absent": [],
         "absent_held": [],
+        "unparsed": [],
         "empty_titles": [],
         "titles": 0,
         "chapters": 0,
@@ -422,6 +424,8 @@ class _CodeHarvest:
         kind = {"ok": ATTEMPT_OK, "skipped": ATTEMPT_NOT_MODIFIED, "err": ATTEMPT_ERR}[status]
         if extra.get(ABSENT_KEY):
             kind = ATTEMPT_ABSENT
+        elif extra.get(UNREADABLE_KEY):
+            kind = ATTEMPT_UNREADABLE
         self.state.add(
             Attempt(
                 resource_id=rid,
@@ -621,9 +625,14 @@ class _CodeHarvest:
         return count
 
     def _never_fetched(self, rid: str) -> bool:
-        """No ok wire, and not settled absent (review round 5)."""
+        """No ok wire, not settled absent (review round 5), and never answered with a page
+        that read as no digest (round 8: that one was fetched, and never parsed)."""
         history = self.state.history(rid)
-        return history.newest_ok is None and not _settled(history, "")
+        return (
+            history.newest_ok is None
+            and not _settled(history, "")
+            and not history.unreadable_since("")
+        )
 
     async def work(self, anchor: Anchor) -> None:
         """Root, title listings, title digests, then chapter digests, as of ``anchor``."""
@@ -668,7 +677,13 @@ class _CodeHarvest:
             pairs = [(chapter_digest_id(cite, c), e) for c, e in contents.chapters]
             if contents.digest is not None:
                 pairs.append((title_digest_id(cite, title), contents.digest))
-            outstanding += sum(self._need(r, e.modified, anchor) is not None for r, e in pairs)
+            for r, e in pairs:
+                if self._need(r, e.modified, anchor) is None:
+                    continue
+                if self.state.history(r).unreadable_since(anchor.at):
+                    self.out["unparsed"].append(r)  # the spec's never-parsed rule: no hold
+                else:
+                    outstanding += 1
             self.out["absent_held"] += [
                 r for r, _ in pairs if _settled(self.state.history(r), anchor.at)
             ]
@@ -794,7 +809,8 @@ def _defer(
 def _settled(history: History, at: str) -> bool:
     """A digest answered 404 :data:`ABSENT_SETTLES` runs in a row since ``at``: settled absent
     for the publication, listed rather than asked again. An answer that reads as no digest
-    never settles (review round 7): it stays outstanding, and degrades every run."""
+    never settles (review round 7): it is asked again, and degrades, every run; by the spec's
+    never-parsed rule it holds no snapshot incomplete (``unparsed``, round 8)."""
     return history.absences_since(at) >= ABSENT_SETTLES
 
 
