@@ -1,0 +1,142 @@
+"""The digest parser (#761): a title's or chapter's caption, then its (ordinal, cite, caption) rows.
+
+Audit findings 4, 7, 8 and 10: a chapter file is the chapter's digest, a title file the title's;
+69.50 carries article headings and a notes block; the WAC digest ends in a block of dispositions.
+"""
+
+from __future__ import annotations
+
+import pytest
+from ocrfiles_fakes import ocr_url, ocr_wire
+
+from usa_wa_adapter_legislature.ocrfiles.digest import (
+    RETIRED_FORMERLY_CODIFIED,
+    DigestRow,
+    parse_digest,
+)
+from usa_wa_adapter_legislature.ocrfiles.listing import parse_listing, title_contents
+
+
+def test_15_140_reads_its_caption_and_13_sections_in_order():
+    digest = parse_digest(ocr_wire("rcw_chapter_15_140_file"), "RCW")
+    assert digest.cite == "15.140"
+    assert digest.caption == "HEMP PRODUCTION"
+    assert len(digest.current) == 13
+    assert digest.current[0] == DigestRow(1, "15.140.010", "Intent.", None)
+    assert digest.current[2].caption == "Agricultural commodity program—Rule-making authority."
+    assert digest.current[-1] == DigestRow(13, "15.140.900", "Effective date—2019 c 158.", None)
+    assert digest.readable
+
+
+def test_69_50_keeps_legal_order_and_takes_articles_and_notes_as_structure():
+    digest = parse_digest(ocr_wire("rcw_chapter_69_50_file"), "RCW")
+    assert digest.cite == "69.50"
+    assert digest.caption == "UNIFORM CONTROLLED SUBSTANCES ACT"
+    cites = [r.cite for r in digest.current]
+    assert len(cites) == 133
+    assert cites.index("69.50.401") < cites.index("69.50.4011") < cites.index("69.50.402")
+    assert [r.ordinal for r in digest.current] == list(range(1, 134))
+    assert digest.headings[0] == "ARTICLE I—DEFINITIONS"
+    assert len(digest.headings) == 6
+    assert digest.retired == ()
+    assert digest.unread == ()
+
+
+def test_the_wac_digest_stops_its_current_list_at_the_dispositions_block():
+    digest = parse_digest(ocr_wire("wac_chapter_314_55_file"), "WAC")
+    assert digest.cite == "314-55"
+    assert digest.caption == ("CANNABIS LICENSES, APPLICATION PROCESS, REQUIREMENTS, AND REPORTING")
+    assert len(digest.current) == 85
+    assert digest.current[0] == DigestRow(
+        1, "314-55-005", "What is the purpose of this chapter?", None
+    )
+    assert len(digest.retired) == 8
+    first = digest.retired[0]
+    assert first.cite == "314-55-081"
+    assert first.retired == RETIRED_FORMERLY_CODIFIED
+    assert first.caption.startswith("Who can apply for a marijuana retailer license? [Statutory")
+    assert "Repealed by WSR 18-22-055" in first.caption
+    # Ordinals continue past the current list: each row keeps its place in the digest.
+    assert first.ordinal == 86
+    assert "314-55-081" not in {r.cite for r in digest.current}
+
+
+def test_the_title_digest_lists_the_chapters_its_listing_does():
+    digest = parse_digest(ocr_wire("rcw_title_15_file"), "RCW")
+    assert digest.cite == "15"
+    assert digest.caption == "AGRICULTURE AND MARKETING"
+    chapters = [r.cite for r in digest.current]
+    assert len(chapters) == 49
+    assert "15.14" in chapters and "15.140" in chapters
+    assert digest.current[3].caption == (
+        "Horticultural plants, Christmas trees, and facilities—Inspection and licensing."
+    )
+    listing = parse_listing(ocr_wire("rcw_title_15_listing"), ocr_url("rcw_title_15_listing"))
+    assert chapters == [c for c, _ in title_contents(listing, "RCW", "15").chapters]
+
+
+def _digest(rows: str, caption: str = "A CHAPTER") -> bytes:
+    return (
+        '<html><body><h3><!-- field: Citations -->Chapter  <a href="x">15.99</a> RCW'
+        "<!-- field: --></h3><h3><!-- field: CaptionsTitles -->"
+        f"{caption}<!-- field: --></h3><table>{rows}</table></body></html>"
+    ).encode()
+
+
+def test_whitespace_runs_become_one_space_and_entities_are_read():
+    wire = _digest("<tr><td>15.99.010</td><td>  Fees &amp;\r\n   charges.  </td></tr>")
+    expected = DigestRow(1, "15.99.010", "Fees & charges.", None)
+    assert parse_digest(wire, "RCW").current == (expected,)
+
+
+@pytest.mark.parametrize(
+    ("caption", "retired"),
+    [
+        ("Repealed.", "repealed"),
+        ("Expired.", "expired"),
+        ("Decodified.", "decodified"),
+        ("Recodified as RCW 15.100.010.", "recodified"),
+        ("Repealed fees.", None),  # a caption that happens to start with the word
+    ],
+)
+def test_a_listed_row_that_says_it_left_the_code_is_retired_not_current(caption, retired):
+    wire = _digest(f"<tr><td>15.99.020</td><td>{caption}</td></tr>")
+    [row] = parse_digest(wire, "RCW").rows
+    assert row.retired == retired
+
+
+def test_a_row_whose_cite_does_not_fit_is_counted_never_dropped_silently():
+    wire = _digest(
+        "<tr><td>15.99.010</td><td>Fine.</td></tr><tr><td>15.99.0x0</td><td>Odd.</td></tr>"
+    )
+    digest = parse_digest(wire, "RCW")
+    assert [r.cite for r in digest.current] == ["15.99.010"]
+    assert digest.unread == ("15.99.0x0 Odd.",)
+
+
+def test_a_wac_cite_is_not_read_under_the_rcw():
+    wire = _digest("<tr><td>314-55-005</td><td>Purpose.</td></tr>")
+    digest = parse_digest(wire, "RCW")
+    assert digest.current == ()
+    assert digest.unread == ("314-55-005 Purpose.",)
+
+
+def test_a_chapter_with_no_current_sections_is_still_readable():
+    wire = _digest("<tr><td>15.99.010</td><td>Repealed.</td></tr>")
+    digest = parse_digest(wire, "RCW")
+    assert digest.current == ()
+    assert digest.readable
+
+
+@pytest.mark.parametrize(
+    "wire",
+    [b"", b"<html><body>Service Unavailable</body></html>", b"<html><table></table></html>"],
+)
+def test_a_page_with_no_caption_and_no_rows_is_unreadable(wire):
+    assert not parse_digest(wire, "RCW").readable
+
+
+def test_links_are_never_followed_only_their_text_is_read():
+    """Every link in a digest points to app.leg.wa.gov (robots: Disallow /)."""
+    digest = parse_digest(ocr_wire("rcw_chapter_15_140_file"), "RCW")
+    assert all("app.leg.wa.gov" not in r.caption for r in digest.rows)

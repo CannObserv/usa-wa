@@ -1,0 +1,79 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20314%20%20TITLE/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /Law/WAC/WAC 314  TITLE/</title></head><body><H1>lawfilesext.leg.wa.gov
+        - /Law/WAC/WAC 314  TITLE/</H1><hr>\r\n\r\n<pre><A HREF=\"/Law/WAC/\">[To
+        Parent Directory]</A><br><br>10/28/2026  7:28 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20%20%20TITLE/\">WAC
+        314   TITLE</A><br>11/12/2025 12:23 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2001%20%20CHAPTER/\">WAC
+        314 - 01  CHAPTER</A><br> 9/23/2026  7:21 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2002%20%20CHAPTER/\">WAC
+        314 - 02  CHAPTER</A><br> 2/11/2026  8:25 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2003%20%20CHAPTER/\">WAC
+        314 - 03  CHAPTER</A><br> 1/29/2026  9:37 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2005%20%20CHAPTER/\">WAC
+        314 - 05  CHAPTER</A><br> 9/23/2026  7:08 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2007%20%20CHAPTER/\">WAC
+        314 - 07  CHAPTER</A><br>12/10/2024  4:27 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2009%20%20CHAPTER/\">WAC
+        314 - 09  CHAPTER</A><br>12/10/2024  4:27 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2010%20%20CHAPTER/\">WAC
+        314 - 10  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2011%20%20CHAPTER/\">WAC
+        314 - 11  CHAPTER</A><br> 9/23/2026  7:08 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2012%20%20CHAPTER/\">WAC
+        314 - 12  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2013%20%20CHAPTER/\">WAC
+        314 - 13  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2016%20%20CHAPTER/\">WAC
+        314 - 16  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2017%20%20CHAPTER/\">WAC
+        314 - 17  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2018%20%20CHAPTER/\">WAC
+        314 - 18  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2019%20%20CHAPTER/\">WAC
+        314 - 19  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2020%20%20CHAPTER/\">WAC
+        314 - 20  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2021%20%20CHAPTER/\">WAC
+        314 - 21  CHAPTER</A><br> 5/27/2026  7:15 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2023%20%20CHAPTER/\">WAC
+        314 - 23  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2024%20%20CHAPTER/\">WAC
+        314 - 24  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2025%20%20CHAPTER/\">WAC
+        314 - 25  CHAPTER</A><br> 2/20/2023  9:32 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2027%20%20CHAPTER/\">WAC
+        314 - 27  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2028%20%20CHAPTER/\">WAC
+        314 - 28  CHAPTER</A><br> 1/29/2026  9:37 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2029%20%20CHAPTER/\">WAC
+        314 - 29  CHAPTER</A><br> 2/20/2023  9:32 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2030%20%20CHAPTER/\">WAC
+        314 - 30  CHAPTER</A><br> 8/30/2024  4:31 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2031%20%20CHAPTER/\">WAC
+        314 - 31  CHAPTER</A><br> 2/20/2023  9:32 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2032%20%20CHAPTER/\">WAC
+        314 - 32  CHAPTER</A><br>  5/8/2024  7:09 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2033%20%20CHAPTER/\">WAC
+        314 - 33  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2034%20%20CHAPTER/\">WAC
+        314 - 34  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2035%20%20CHAPTER/\">WAC
+        314 - 35  CHAPTER</A><br> 8/30/2024  4:31 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2036%20%20CHAPTER/\">WAC
+        314 - 36  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2038%20%20CHAPTER/\">WAC
+        314 - 38  CHAPTER</A><br> 9/26/2023  9:55 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2040%20%20CHAPTER/\">WAC
+        314 - 40  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2042%20%20CHAPTER/\">WAC
+        314 - 42  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2044%20%20CHAPTER/\">WAC
+        314 - 44  CHAPTER</A><br> 2/11/2026  8:06 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2045%20%20CHAPTER/\">WAC
+        314 - 45  CHAPTER</A><br> 8/30/2024  4:31 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2052%20%20CHAPTER/\">WAC
+        314 - 52  CHAPTER</A><br>10/28/2026  7:29 AM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2055%20%20CHAPTER/\">WAC
+        314 - 55  CHAPTER</A><br>12/10/2024  4:28 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2060%20%20CHAPTER/\">WAC
+        314 - 60  CHAPTER</A><br> 2/20/2023  9:34 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2062%20%20CHAPTER/\">WAC
+        314 - 62  CHAPTER</A><br> 2/20/2023  9:34 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2064%20%20CHAPTER/\">WAC
+        314 - 64  CHAPTER</A><br> 8/30/2024  4:32 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2068%20%20CHAPTER/\">WAC
+        314 - 68  CHAPTER</A><br> 2/20/2023  9:34 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2070%20%20CHAPTER/\">WAC
+        314 - 70  CHAPTER</A><br> 8/30/2024  4:32 PM        &lt;dir&gt; <A HREF=\"/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2072%20%20CHAPTER/\">WAC
+        314 - 72  CHAPTER</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '6286'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Mon, 21 Dec 2026 23:50:59 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,702 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2055%20%20CHAPTER/WAC%20314%20-%2055%20%20CHAPTER.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html lang=\"en\"><head><title>WAC 314-55 CHAPTER</title></head><body><div><h3
+        style=\"margin:0;float:left;\"><!-- field: Citations -->Chapter 314-55 WAC<!--
+        field: --></h3><span style=\"font-weight:bold;float:right;text-align:right;\">Last
+        Update: 7/1/26</span></div><div style=\"content:'';display:table;clear:both;\"
+        /><div><h3 style=\"margin-left:0;padding-top:12pt;\"><!-- field: CaptionsTitles
+        --><div>CANNABIS LICENSES, APPLICATION PROCESS, REQUIREMENTS, AND REPORTING</div><!--
+        field: --></h3></div><h3>WAC Sections</h3><table style=\"max-width:768px;\"><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-005\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-005&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-005</td><td
+        style=\"vertical-align:top;\">What is the purpose of this chapter?</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-010\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-010&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-010</td><td
+        style=\"vertical-align:top;\">Definitions.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-013\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-013&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-013</td><td
+        style=\"vertical-align:top;\">Voluntary cannabis licensee consultation and
+        education program.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-015\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-015&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-015</td><td
+        style=\"vertical-align:top;\">General information about cannabis licenses.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-017\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-017&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-017</td><td
+        style=\"vertical-align:top;\">Conditional sales prohibited.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-018\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-018&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-018</td><td
+        style=\"vertical-align:top;\">Prohibited practices<span style=\"font-family:times
+        new roman;\">\u2014</span>Money advances<span style=\"font-family:times new
+        roman;\">\u2014</span>Contracts<span style=\"font-family:times new roman;\">\u2014</span>Gifts<span
+        style=\"font-family:times new roman;\">\u2014</span>Rebates, discounts, and
+        exceptions, etc.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-020\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-020&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-020</td><td
+        style=\"vertical-align:top;\">Cannabis license qualifications and application
+        process<span style=\"font-family:times new roman;\">\u2014</span>Licensing
+        change requests.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-035\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-035&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-035</td><td
+        style=\"vertical-align:top;\">Qualifying for a cannabis license.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-040\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-040&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-040</td><td
+        style=\"vertical-align:top;\">Cannabis applicant or licensee background checks.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-045\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-045&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-045</td><td
+        style=\"vertical-align:top;\">Cannabis license applicant administrative violation
+        review.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-050\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-050&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-050</td><td
+        style=\"vertical-align:top;\">Withdrawal, denial, suspension, or cancellation
+        of a cannabis license application or license.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-055\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-055&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-055</td><td
+        style=\"vertical-align:top;\">Cannabis retailer license forfeiture.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-070\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-070&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-070</td><td
+        style=\"vertical-align:top;\">Cannabis license application denial.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-073\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-073&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-073</td><td
+        style=\"vertical-align:top;\">Cannabis research license.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-075\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-075&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-075</td><td
+        style=\"vertical-align:top;\">Cannabis producer license<span style=\"font-family:times
+        new roman;\">\u2014</span>Privileges, requirements, and fees.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-077\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-077&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-077</td><td
+        style=\"vertical-align:top;\">Cannabis processor license<span style=\"font-family:times
+        new roman;\">\u2014</span>Privileges, requirements, and fees.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-079\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-079&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-079</td><td
+        style=\"vertical-align:top;\">Cannabis retailer license<span style=\"font-family:times
+        new roman;\">\u2014</span>Privileges, requirements, and fees.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-080\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-080&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-080</td><td
+        style=\"vertical-align:top;\">Medical cannabis endorsement.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-082\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-082&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-082</td><td
+        style=\"vertical-align:top;\">Insurance requirements.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-083\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-083&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-083</td><td
+        style=\"vertical-align:top;\">Security and traceability requirements for cannabis
+        licensees.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-084\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-084&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-084</td><td
+        style=\"vertical-align:top;\">Cannabis plant production.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-085\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-085&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-085</td><td
+        style=\"vertical-align:top;\">What are the transportation requirements for
+        a cannabis licensee?</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-086\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-086&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-086</td><td
+        style=\"vertical-align:top;\">Mandatory signage.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-087\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-087&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-087</td><td
+        style=\"vertical-align:top;\">Recordkeeping requirements for cannabis licensees.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-089\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-089&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-089</td><td
+        style=\"vertical-align:top;\">Tax and reporting requirements for cannabis
+        licensees.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-090\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-090&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-090</td><td
+        style=\"vertical-align:top;\">Medical cannabis patient excise tax exemption.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-092\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-092&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-092</td><td
+        style=\"vertical-align:top;\">Failure to pay excise taxes and late payment
+        of excise taxes.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-095\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-095&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-095</td><td
+        style=\"vertical-align:top;\">Cannabis servings and transaction limitations.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-096\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-096&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-096</td><td
+        style=\"vertical-align:top;\">Trade samples, retail display samples, and internal
+        quality control samples.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-097\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-097&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-097</td><td
+        style=\"vertical-align:top;\">Cannabis waste disposal and sales<span style=\"font-family:times
+        new roman;\">\u2014</span>Liquids and solids.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-099\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-099&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-099</td><td
+        style=\"vertical-align:top;\">Standardized scales.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-0995\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-0995&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-0995</td><td
+        style=\"vertical-align:top;\">Laboratory certification requirements.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-101\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-101&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-101</td><td
+        style=\"vertical-align:top;\">Quality control sampling.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-102\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-102&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-102</td><td
+        style=\"vertical-align:top;\">Quality assurance and quality control.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-1035\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-1035&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-1035</td><td
+        style=\"vertical-align:top;\">Laboratory certification<span style=\"font-family:times
+        new roman;\">\u2014</span>Suspension and revocation.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-104\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-104&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-104</td><td
+        style=\"vertical-align:top;\">Cannabis processor license extraction requirements.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-105\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-105&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-105</td><td
+        style=\"vertical-align:top;\">Cannabis product packaging and labeling.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-1055\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-1055&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-1055</td><td
+        style=\"vertical-align:top;\">Ingredient disclosure.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-106\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-106&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-106</td><td
+        style=\"vertical-align:top;\">Cannabis warning symbol requirement.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-107\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-107&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-107</td><td
+        style=\"vertical-align:top;\">Cannabis product compliance.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-108\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-108&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-108</td><td
+        style=\"vertical-align:top;\">Pesticide action levels.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-109\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-109&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-109</td><td
+        style=\"vertical-align:top;\">Cannabinoid additives<span style=\"font-family:times
+        new roman;\">\u2014</span>Requirements, restrictions, and quality assurance
+        testing.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-110\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-110&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-110</td><td
+        style=\"vertical-align:top;\">Licensee responsibilities.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-115\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-115&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-115</td><td
+        style=\"vertical-align:top;\">Methods of payment for cannabis licensees purchasing
+        cannabis.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-117\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-117&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-117</td><td
+        style=\"vertical-align:top;\">Use of payment services by retailers.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-120\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-120&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-120</td><td
+        style=\"vertical-align:top;\">Ownership changes.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-125\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-125&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-125</td><td
+        style=\"vertical-align:top;\">Change of location.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-130\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-130&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-130</td><td
+        style=\"vertical-align:top;\">Change of business name.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-135\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-135&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-135</td><td
+        style=\"vertical-align:top;\">Discontinue cannabis sales.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-137\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-137&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-137</td><td
+        style=\"vertical-align:top;\">Receiverships.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-140\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-140&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-140</td><td
+        style=\"vertical-align:top;\">Death or incapacity of a cannabis licensee.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-145\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-145&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-145</td><td
+        style=\"vertical-align:top;\">Are cannabis license fees refundable?</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-147\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-147&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-147</td><td
+        style=\"vertical-align:top;\">What hours may a cannabis retailer licensee
+        conduct sales?</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-150\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-150&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-150</td><td
+        style=\"vertical-align:top;\">Forms of acceptable identification for purchasing
+        cannabis.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-155\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-155&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-155</td><td
+        style=\"vertical-align:top;\">Advertising.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-160\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-160&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-160</td><td
+        style=\"vertical-align:top;\">Objections to cannabis license applications.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-165\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-165&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-165</td><td
+        style=\"vertical-align:top;\">Objections to cannabis license renewals.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-185\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-185&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-185</td><td
+        style=\"vertical-align:top;\">LCB right to inspect premises or vehicles associated
+        with a license to produce, process, sell, research, or transport cannabis.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-200\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-200&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-200</td><td
+        style=\"vertical-align:top;\">How will the LCB identify cannabis, useable
+        cannabis, cannabis concentrates, and cannabis-infused products during checks
+        of licensed businesses?</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-210\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-210&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-210</td><td
+        style=\"vertical-align:top;\">Will the LCB seize or confiscate cannabis, cannabis
+        concentrates, useable cannabis, and cannabis-infused products?</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-220\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-220&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-220</td><td
+        style=\"vertical-align:top;\">What is the process once the LCB summarily orders
+        cannabis, useable cannabis, cannabis concentrates, or cannabis-infused products
+        of a cannabis licensee to be destroyed?</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-225\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-225&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-225</td><td
+        style=\"vertical-align:top;\">Cannabis recalls.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-230\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-230&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-230</td><td
+        style=\"vertical-align:top;\">What are the procedures the LCB will use to
+        destroy or donate cannabis, useable cannabis, cannabis concentrates, and cannabis-infused
+        products to law enforcement?</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-310\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-310&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-310</td><td
+        style=\"vertical-align:top;\">Transportation license.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-410\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-410&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-410</td><td
+        style=\"vertical-align:top;\">Cooperatives.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-415\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-415&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-415</td><td
+        style=\"vertical-align:top;\">What are the recordkeeping and reporting requirements
+        for cooperatives?</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-417\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-417&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-417</td><td
+        style=\"vertical-align:top;\">Sales of immature plants or clones and seeds
+        from licensed producers to members of cooperatives, qualifying patients, and
+        designated providers.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-430\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-430&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-430</td><td
+        style=\"vertical-align:top;\">Qualifying patient or designated provider extraction
+        requirements.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-502\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-502&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-502</td><td
+        style=\"vertical-align:top;\">Notice of correction.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-505\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-505&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-505</td><td
+        style=\"vertical-align:top;\">Administrative violation notice.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-5055\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-5055&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-5055</td><td
+        style=\"vertical-align:top;\">Resolution options.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-506\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-506&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-506</td><td
+        style=\"vertical-align:top;\">Summary license suspension.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-507\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-507&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-507</td><td
+        style=\"vertical-align:top;\">Petition for stay.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-508\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-508&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-508</td><td
+        style=\"vertical-align:top;\">Review of orders on stay.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-509\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-509&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-509</td><td
+        style=\"vertical-align:top;\">Penalty structure.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-520\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-520&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-520</td><td
+        style=\"vertical-align:top;\">Category I.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-521\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-521&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-521</td><td
+        style=\"vertical-align:top;\">Category II.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-522\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-522&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-522</td><td
+        style=\"vertical-align:top;\">Category III.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-523\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-523&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-523</td><td
+        style=\"vertical-align:top;\">Category IV.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-524\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-524&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-524</td><td
+        style=\"vertical-align:top;\">Category V.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-525\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-525&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-525</td><td
+        style=\"vertical-align:top;\">Category VI.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-540\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-540&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-540</td><td
+        style=\"vertical-align:top;\">Cannabis license suspensions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-550\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-550&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-550</td><td
+        style=\"vertical-align:top;\">Cannabis vapor products.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-560\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-560&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-560</td><td
+        style=\"vertical-align:top;\">Evaluation of additives, solvents, ingredients
+        or compounds used in the production of cannabis products.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-570\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-570&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"font-weight:bold;padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">314-55-570</td><td
+        style=\"vertical-align:top;\">Social equity in cannabis program.</td></tr></table><div><!--
+        field: DisSection --></div><div style=\"font-weight:bold;padding-top:12pt;padding-bottom:6pt;text-align:center;\">DISPOSITION
+        OF SECTIONS FORMERLY CODIFIED IN THIS TITLE</div><table style=\"text-align:left;margin-left:0pt;width:768px;\"><tr><td
+        style=\"width:107px;\" /><td /></tr><tr style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-081</td><td>Who
+        can apply for a marijuana retailer license? [Statutory Authority: RCW  <a
+        href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 16-11-110, \xA7 314-55-081, filed 5/18/16, effective 6/18/16. Statutory
+        Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331'>69.50.331</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 13-21-104, \xA7 314-55-081, filed 10/21/13, effective 11/21/13.] Repealed
+        by WSR 18-22-055, filed 10/31/18, effective 12/1/18. Statutory Authority:
+        RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.369'>69.50.369</a>.</td></tr><tr
+        style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-1025</td><td>Proficiency
+        testing. [Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and 2022 c 16 \xA7 168. WSR 22-14-111, \xA7 314-55-1025, filed 7/6/22, effective
+        8/6/22. Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.348'>69.50.348</a>.
+        WSR 22-06-097, \xA7 314-55-1025, filed 3/2/22, effective 4/2/22. Statutory
+        Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 17-12-032, \xA7 314-55-1025, filed 5/31/17, effective 8/31/17.] Repealed
+        by WSR 25-09-167, filed 4/23/25, effective 5/24/25. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.348'>69.50.348</a>.</td></tr><tr
+        style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-103</td><td>Good
+        laboratory practice checklist. [Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and 2022 c 16 \xA7 168. WSR 22-14-111, \xA7 314-55-103, filed 7/6/22, effective
+        8/6/22. Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 17-12-032, \xA7 314-55-103, filed 5/31/17, effective 8/31/17; WSR 16-11-110,
+        \xA7 314-55-103, filed 5/18/16, effective 6/18/16; WSR 15-11-107, \xA7 314-55-103,
+        filed 5/20/15, effective 6/20/15.] Repealed by WSR 25-09-167, filed 4/23/25,
+        effective 5/24/25. Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.348'>69.50.348</a>.</td></tr><tr
+        style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-510</td><td>What
+        options does a licensee have once he/she receives a notice of an administrative
+        violation? [Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 16-11-110, \xA7 314-55-510, filed 5/18/16, effective 6/18/16; WSR 15-11-107,
+        \xA7 314-55-510, filed 5/20/15, effective 6/20/15. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331'>69.50.331</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 13-21-104, \xA7 314-55-510, filed 10/21/13, effective 11/21/13.] Repealed
+        by WSR 20-03-177, filed 1/22/20, effective 2/22/20. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and 2019 c 394.</td></tr><tr style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-515</td><td>What
+        are the penalties if a marijuana license holder violates a marijuana law or
+        rule? [Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 16-11-110, \xA7 314-55-515, filed 5/18/16, effective 6/18/16; WSR 15-11-107,
+        \xA7 314-55-515, filed 5/20/15, effective 6/20/15. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331'>69.50.331</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 13-21-104, \xA7 314-55-515, filed 10/21/13, effective 11/21/13.] Repealed
+        by WSR 20-03-177, filed 1/22/20, effective 2/22/20. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and 2019 c 394.</td></tr><tr style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-530</td><td>Group
+        3 license violations. [Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.369'>69.50.369</a>.
+        WSR 18-22-055, \xA7 314-55-530, filed 10/31/18, effective 12/1/18. Statutory
+        Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 16-11-110, \xA7 314-55-530, filed 5/18/16, effective 6/18/16; WSR 15-11-107,
+        \xA7 314-55-530, filed 5/20/15, effective 6/20/15. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331'>69.50.331</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 13-21-104, \xA7 314-55-530, filed 10/21/13, effective 11/21/13.] Repealed
+        by WSR 20-03-177, filed 1/22/20, effective 2/22/20. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and 2019 c 394.</td></tr><tr style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-535</td><td>Group
+        4 marijuana producer and/or processor violations. [Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 16-11-110, \xA7 314-55-535, filed 5/18/16, effective 6/18/16; WSR 15-11-107,
+        \xA7 314-55-535, filed 5/20/15, effective 6/20/15. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331'>69.50.331</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 13-21-104, \xA7 314-55-535, filed 10/21/13, effective 11/21/13.] Repealed
+        by WSR 20-03-177, filed 1/22/20, effective 2/22/20. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and 2019 c 394.</td></tr><tr style=\"padding-top:2pt;padding-bottom:0pt;vertical-align:top;\"><td>314-55-537</td><td>Group
+        5 license violations. [Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 16-11-110, \xA7 314-55-537, filed 5/18/16, effective 6/18/16.] Repealed
+        by WSR 20-03-177, filed 1/22/20, effective 2/22/20. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and 2019 c 394.</td></tr></table><div><!-- field: --></div></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '62451'
+      content-type:
+      - text/html
+      date:
+      - Mon, 21 Dec 2026 23:51:11 GMT
+      etag:
+      - '"bcf49a9f166dd1:0"'
+      last-modified:
+      - Wed, 28 Oct 2026 15:28:52 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

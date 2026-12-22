@@ -1,0 +1,138 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /Law/RCW/</title></head><body><H1>lawfilesext.leg.wa.gov
+        - /Law/RCW/</H1><hr>\r\n\r\n<pre><A HREF=\"/Law/\">[To Parent Directory]</A><br><br>12/14/2026
+        12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/Images/\">Images</A><br>10/22/2026
+        \ 6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%201%20%20TITLE/\">RCW
+        \  1  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%202%20%20TITLE/\">RCW
+        \  2  TITLE</A><br> 7/12/2024  6:29 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%203%20%20TITLE/\">RCW
+        \  3  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%204%20%20TITLE/\">RCW
+        \  4  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%205%20%20TITLE/\">RCW
+        \  5  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%206%20%20TITLE/\">RCW
+        \  6  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%207%20%20TITLE/\">RCW
+        \  7  TITLE</A><br> 8/20/2025  6:47 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%208%20%20TITLE/\">RCW
+        \  8  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%209%20%20TITLE/\">RCW
+        \  9  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%20%209A%20TITLE/\">RCW
+        \  9A TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2010%20%20TITLE/\">RCW
+        \ 10  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2011%20%20TITLE/\">RCW
+        \ 11  TITLE</A><br> 8/20/2025  6:47 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2012%20%20TITLE/\">RCW
+        \ 12  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2013%20%20TITLE/\">RCW
+        \ 13  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2014%20%20TITLE/\">RCW
+        \ 14  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2015%20%20TITLE/\">RCW
+        \ 15  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2016%20%20TITLE/\">RCW
+        \ 16  TITLE</A><br> 7/12/2024  6:33 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2017%20%20TITLE/\">RCW
+        \ 17  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2018%20%20TITLE/\">RCW
+        \ 18  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2019%20%20TITLE/\">RCW
+        \ 19  TITLE</A><br> 7/12/2024  6:36 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2020%20%20TITLE/\">RCW
+        \ 20  TITLE</A><br> 7/12/2024  6:36 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2021%20%20TITLE/\">RCW
+        \ 21  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2022%20%20TITLE/\">RCW
+        \ 22  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2023%20%20TITLE/\">RCW
+        \ 23  TITLE</A><br> 8/20/2025  6:47 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2023B%20TITLE/\">RCW
+        \ 23B TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2024%20%20TITLE/\">RCW
+        \ 24  TITLE</A><br> 7/12/2024  6:37 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2025%20%20TITLE/\">RCW
+        \ 25  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2026%20%20TITLE/\">RCW
+        \ 26  TITLE</A><br> 8/20/2025  6:47 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2027%20%20TITLE/\">RCW
+        \ 27  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2028A%20TITLE/\">RCW
+        \ 28A TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2028B%20TITLE/\">RCW
+        \ 28B TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2028C%20TITLE/\">RCW
+        \ 28C TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2029A%20TITLE/\">RCW
+        \ 29A TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2029B%20TITLE/\">RCW
+        \ 29B TITLE</A><br> 7/15/2024 10:46 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2030A%20TITLE/\">RCW
+        \ 30A TITLE</A><br> 7/12/2024  6:40 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2030B%20TITLE/\">RCW
+        \ 30B TITLE</A><br> 7/12/2024  6:40 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2031%20%20TITLE/\">RCW
+        \ 31  TITLE</A><br> 7/12/2024  6:40 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2032%20%20TITLE/\">RCW
+        \ 32  TITLE</A><br> 7/12/2024  6:40 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2033%20%20TITLE/\">RCW
+        \ 33  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2034%20%20TITLE/\">RCW
+        \ 34  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2035%20%20TITLE/\">RCW
+        \ 35  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2035A%20TITLE/\">RCW
+        \ 35A TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2036%20%20TITLE/\">RCW
+        \ 36  TITLE</A><br> 7/12/2024  6:43 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2037%20%20TITLE/\">RCW
+        \ 37  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2038%20%20TITLE/\">RCW
+        \ 38  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2039%20%20TITLE/\">RCW
+        \ 39  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2040%20%20TITLE/\">RCW
+        \ 40  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2041%20%20TITLE/\">RCW
+        \ 41  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2042%20%20TITLE/\">RCW
+        \ 42  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/\">RCW
+        \ 43  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2044%20%20TITLE/\">RCW
+        \ 44  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2046%20%20TITLE/\">RCW
+        \ 46  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2047%20%20TITLE/\">RCW
+        \ 47  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2048%20%20TITLE/\">RCW
+        \ 48  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2049%20%20TITLE/\">RCW
+        \ 49  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2050%20%20TITLE/\">RCW
+        \ 50  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2050A%20TITLE/\">RCW
+        \ 50A TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2050B%20TITLE/\">RCW
+        \ 50B TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2051%20%20TITLE/\">RCW
+        \ 51  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2052%20%20TITLE/\">RCW
+        \ 52  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2053%20%20TITLE/\">RCW
+        \ 53  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2054%20%20TITLE/\">RCW
+        \ 54  TITLE</A><br> 7/12/2024  6:52 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2055%20%20TITLE/\">RCW
+        \ 55  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2057%20%20TITLE/\">RCW
+        \ 57  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2058%20%20TITLE/\">RCW
+        \ 58  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2059%20%20TITLE/\">RCW
+        \ 59  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2060%20%20TITLE/\">RCW
+        \ 60  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2061%20%20TITLE/\">RCW
+        \ 61  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2062A%20TITLE/\">RCW
+        \ 62A TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2063%20%20TITLE/\">RCW
+        \ 63  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2064%20%20TITLE/\">RCW
+        \ 64  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2065%20%20TITLE/\">RCW
+        \ 65  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2066%20%20TITLE/\">RCW
+        \ 66  TITLE</A><br> 8/20/2025  6:47 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2067%20%20TITLE/\">RCW
+        \ 67  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2068%20%20TITLE/\">RCW
+        \ 68  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2069%20%20TITLE/\">RCW
+        \ 69  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2070%20%20TITLE/\">RCW
+        \ 70  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2070A%20TITLE/\">RCW
+        \ 70A TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2071%20%20TITLE/\">RCW
+        \ 71  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2071A%20TITLE/\">RCW
+        \ 71A TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2072%20%20TITLE/\">RCW
+        \ 72  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2073%20%20TITLE/\">RCW
+        \ 73  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2074%20%20TITLE/\">RCW
+        \ 74  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2076%20%20TITLE/\">RCW
+        \ 76  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2077%20%20TITLE/\">RCW
+        \ 77  TITLE</A><br> 8/20/2025  6:47 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2078%20%20TITLE/\">RCW
+        \ 78  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2079%20%20TITLE/\">RCW
+        \ 79  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2079A%20TITLE/\">RCW
+        \ 79A TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2080%20%20TITLE/\">RCW
+        \ 80  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2081%20%20TITLE/\">RCW
+        \ 81  TITLE</A><br>12/14/2026 12:41 PM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2082%20%20TITLE/\">RCW
+        \ 82  TITLE</A><br>10/22/2026  6:22 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2082A%20TITLE/\">RCW
+        \ 82A TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2083%20%20TITLE/\">RCW
+        \ 83  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2084%20%20TITLE/\">RCW
+        \ 84  TITLE</A><br> 8/20/2025  6:47 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2085%20%20TITLE/\">RCW
+        \ 85  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2086%20%20TITLE/\">RCW
+        \ 86  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2087%20%20TITLE/\">RCW
+        \ 87  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2088%20%20TITLE/\">RCW
+        \ 88  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2089%20%20TITLE/\">RCW
+        \ 89  TITLE</A><br>10/22/2026  6:23 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2090%20%20TITLE/\">RCW
+        \ 90  TITLE</A><br> 7/12/2024  7:03 AM        &lt;dir&gt; <A HREF=\"/Law/RCW/RCW%20%2091%20%20TITLE/\">RCW
+        \ 91  TITLE</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '10773'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 02:03:11 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
