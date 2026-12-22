@@ -358,14 +358,5 @@ class TestCli:
         assert seen == [0.2]  # the transport clamps it (test_ocrfiles_transport)
 
 
-@pytest.mark.parametrize(
-    ("argv", "slug"),
-    [
-        ([], "ocrfiles-refresh"),
-        (["--mode", "backfill"], "ocrfiles-backfill"),
-        (["--mode=backfill", "--root", "x"], "ocrfiles-backfill"),
-        (["--root", "backfill"], "ocrfiles-refresh"),
-    ],
-)
-def test_each_mode_has_its_own_ledger_slug(argv, slug) -> None:
-    assert raw_harvest_module._job_slug(argv) == slug
+def test_the_ledger_slug_is_stable() -> None:
+    assert raw_harvest_module.JOB_SLUG == "ocrfiles-raw-harvest"

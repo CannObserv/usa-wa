@@ -48,7 +48,6 @@ lock held, or a crash.
 from __future__ import annotations
 
 import argparse
-import sys
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -113,9 +112,8 @@ from usa_wa_adapter_legislature.ocrfiles.transport import (
 
 logger = get_logger(__name__)
 
-#: Stable ledger identities (#178): the nightly stage and the paced unit.
-REFRESH_JOB_SLUG = "ocrfiles-refresh"
-BACKFILL_JOB_SLUG = "ocrfiles-backfill"
+#: Stable ledger identity (#178), both modes: each run's counters name its ``mode``.
+JOB_SLUG = "ocrfiles-raw-harvest"
 
 MODE_REFRESH = "refresh"
 MODE_BACKFILL = "backfill"
@@ -642,15 +640,6 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
     return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)
 
 
-def _job_slug(argv: list[str] | None) -> str:
-    """The ledger identity of the mode ``argv`` asks for (the refresh's unless it says
-    backfill): read before :func:`run_job` parses the rest."""
-    probe = argparse.ArgumentParser(add_help=False)
-    probe.add_argument("--mode", default=MODE_REFRESH)
-    known, _ = probe.parse_known_args(sys.argv[1:] if argv is None else argv)
-    return BACKFILL_JOB_SLUG if known.mode == MODE_BACKFILL else REFRESH_JOB_SLUG
-
-
 def main(argv: list[str] | None = None) -> int:
     """Harvest the RCW and the WAC's index wires into the raw store.
 
@@ -658,7 +647,7 @@ def main(argv: list[str] | None = None) -> int:
     · ``4`` (:data:`~clearinghouse_core.job.EXIT_DEGRADED`) a probe, listing or fetch failed.
     """
     return run_job(
-        _job_slug(argv),
+        JOB_SLUG,
         _harvest_job,
         argv=argv,
         prog="python -m usa_wa_adapter_legislature.ocrfiles.raw_harvest",

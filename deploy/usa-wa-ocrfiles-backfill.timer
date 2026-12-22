@@ -1,0 +1,17 @@
+[Unit]
+Description=usa-wa — daily RCW and WAC index backfill
+Documentation=https://github.com/CannObserv/usa-wa/issues/761
+
+[Timer]
+# Daily at 12:15 UTC: after the 08:00 nightly (whose refresh stage shares the lock) and the
+# 11:00 legislation backfill (another host). Enable inside the approved window
+# (2026-12-28 → 2027-01-07, otherwise after 01-14); disable once a run reports both codes
+# complete.
+OnCalendar=*-*-* 12:15:00 UTC
+# Run on next boot if the box was down at the scheduled time.
+Persistent=true
+# Jitter to avoid hammering lawfilesext on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

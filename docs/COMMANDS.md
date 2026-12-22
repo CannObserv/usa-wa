@@ -88,6 +88,7 @@ Full options, exit codes and the runbook: [COMMANDS-LEG-DOCUMENTS.md](COMMANDS-L
 | Command | Purpose |
 |---|---|
 | `python -m usa_wa_adapter_legislature.leg_documents.raw_harvest` | Archive every telephone-directory edition (1929–2025-26) and day-one journal issue (2025 on) into `raw/usa_wa_legislature_{directory,journal}` (#648, Phase A); GETs only hrefs not yet recorded, writes only new bytes; exit 4 = a feed unreadable or vanished. Run bare monthly by `usa-wa-leg-documents-recheck.timer`; `--url` fetches an earlier issue the index dropped |
+| `python -m usa_wa_adapter_legislature.ocrfiles.raw_harvest` | The RCW and WAC index wires (#761, Phase A) into `raw/usa_wa_ocr_{statute,code}` from `lawfilesext.leg.wa.gov`: each code's publish-info (conditional; a quiet day is two 304s), then the root listing, title listings, title digests and chapter digests the current publication lacks. `--mode refresh` (default; the nightly stage, `--max-requests 600`, 12-minute budget) defers a code to the backfill while its backfill is outstanding; `--mode backfill` (the `usa-wa-ocrfiles-backfill` unit, 12:15 UTC, `--max-requests 1600 --budget-minutes 50`) is the bulk. Until a code's directory dates are proven, a currency change sweeps every digest by conditional GET; `sweep` counts what the listing dates caught. `--code rcw\|wac`, `--pause-seconds` (never below 1 s). One lock for both modes. Exit 4 = a probe, listing or fetch failed; a pause exits 0 |
 
 ### Succession and committee lineage
 
