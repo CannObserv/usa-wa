@@ -201,6 +201,20 @@ class TestSnapshots:
             r for r in ocrfiles.section_rows(store, STATUTE) if r["chapter_key"] == "rcw:15.140"
         ]
 
+    def test_a_leftover_is_staged_as_one_without_sections(self, tmp_path) -> None:
+        """A chapter its title's digest doesn't name: never asked, so no answer to point at.
+        The title digest is the evidence."""
+        tree = _rcw()
+        tree.unnamed = {"15.140"}
+        Recorder(tmp_path, STATUTE).publish(tree, at(1), skip={"rcw-digest:15.140"})
+        store = _store(tmp_path)
+        chapter = _by(ocrfiles.chapter_rows(store, STATUTE), "chapter_key")["rcw:15.140"]
+        assert chapter["status"] == "leftover"
+        assert chapter["resource_id"] == "rcw-title-digest:15"
+        for column in ("caption", "wire_currency_date", "source_url", "wire_sha256"):
+            assert chapter[column] is None
+        assert "rcw:15.140" not in {r["chapter_key"] for r in ocrfiles.section_rows(store, STATUTE)}
+
     def test_a_settled_absence_is_staged_absent(self, tmp_path) -> None:
         recorder = Recorder(tmp_path, STATUTE)
         recorder.publish(_rcw(), at(1), skip={"rcw-digest:15.140"})

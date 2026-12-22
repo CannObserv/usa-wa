@@ -176,6 +176,46 @@ class TestBackfill:
         assert all("/WAC/" in p or "Wac" in p for p in published.paths())
 
 
+class TestLeftovers:
+    async def test_a_chapter_its_title_digest_does_not_name_is_never_asked(
+        self, tmp_path, server
+    ) -> None:
+        """35.66 and six more (2026-12-22): a 404 apiece, or an old page to publish."""
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        summary = await _backfill(tmp_path)
+        assert not [p for p in server.paths() if "15 . 140" in p]
+        out = summary.codes["rcw"]
+        assert out["leftover"] == ["rcw-digest:15.140"]
+        assert out["chapters"] == 2
+        assert out["outstanding"] == 0
+        assert out["complete"] is True
+        assert not summary.degraded
+
+    async def test_leftovers_are_not_never_fetched(self, tmp_path, server) -> None:
+        """Else a code with more of them than the refresh takes is stranded for good."""
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        summary = await _refresh(tmp_path, backfill_limit=0)
+        assert summary.codes["rcw"]["deferred"] is None
+        assert not summary.degraded
+
+    async def test_one_whose_title_digest_failed_is_asked(self, tmp_path, server) -> None:
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        server.files[url].status = 404
+        await _backfill(tmp_path)
+        assert [p for p in server.paths() if "15 . 140" in p]
+
+
 class TestRefresh:
     async def test_a_quiet_night_is_two_304s(self, tmp_path, published) -> None:
         await _backfill(tmp_path)

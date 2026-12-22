@@ -6,9 +6,12 @@ Pure over the staged rows of one code's newest complete snapshot
 
 - **Chapters that built:** ``current``, or ``fell-back`` (its newest wire that parses). A
   chapter that never parsed, or was settled absent, is left out (spec § How the gates apply);
-  the staging warns make each loud.
+  the staging warns make each loud. So is a ``leftover``, a chapter its title's digest doesn't
+  name (spec § Snapshots): not in the code, so counted in staging and quiet.
 - **Current sections only:** a retired row (``Repealed.`` and the rest) stays in staging for
-  P3. A cite a digest lists twice keeps its first place; the staging warn makes it loud.
+  P3. A cite a digest lists twice keeps its first place: a section amended twice in a session
+  prints once per act, so its caption then names one amendment only. The staging warn is loud
+  only when more than one version lacks its ``(as amended by …)`` mark.
 - **Counts from what is kept:** ``section_count``, ``chapter_count``. A listed chapter with no
   current section is published with 0.
 - **Two dates** (the owner's stamping, 2026-12-22): ``currency_date`` the snapshot's,

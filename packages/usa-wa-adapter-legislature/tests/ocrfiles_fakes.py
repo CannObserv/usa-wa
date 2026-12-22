@@ -139,6 +139,10 @@ class FakeCode:
     issue: str | None = None
     modified: dict[str, str] = field(default_factory=dict)
     captions: dict[str, str] = field(default_factory=dict)
+    #: Chapters the title listing names and the title digest doesn't: leftover directories.
+    unnamed: set[str] = field(default_factory=set)
+    #: More rows each title digest ends in, ``(cite cell, caption)``.
+    extra_rows: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
 
     @property
     def sep(self) -> str:
@@ -193,7 +197,8 @@ class FakeCode:
                     "Title",
                     title,
                     f"TITLE {title}",
-                    [(c, f"Chapter {c}.") for c in chapters],
+                    [(c, f"Chapter {c}.") for c in chapters if c not in self.unnamed]
+                    + self.extra_rows.get(title, []),
                 )
             )
         files[f"{ORIGIN}{root}"] = FakeFile(_listing(root, lines), validators=False)

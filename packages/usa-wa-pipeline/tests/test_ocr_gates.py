@@ -104,6 +104,67 @@ def test_a_cite_listed_twice_warns(tmp_path) -> None:
     assert _count(tmp_path, "ocr_sections_duplicate_cites.sql") == 1
 
 
+#: What the RCW's digests hold (2026-12-22): a section a session amended twice prints once per
+#: act, and once more unmarked where a version stands from before.
+_VERSIONS = {
+    "18.79.070": [
+        "Board established (as amended by 2025 c 58).",
+        "Board of nursing established (as amended by 2025 c 5).",
+    ],
+    "35.92.385": [
+        "Connection charge waivers.",
+        "Connection charge waivers (as amended by 2026 c 127).",
+    ],
+    "41.31A.020": [
+        "Extraordinary investment gain (as amended by 2007 c 491).",
+        "Extraordinary investment gain (as amended by 2007 c 492).",
+        "Extraordinary investment gain.",
+    ],
+    # Forms session laws take that none of the held repeats shows.
+    "43.155.050": [
+        "Public works assistance account (as amended by 2011 1st sp.s. c 48).",
+        "Public works assistance account (as amended by 2017 c 3 (Initiative Measure No. 5))",
+    ],
+}
+
+
+def _with_cite(cite: str, captions: list[str]) -> OcrTree:
+    chapter = cite.rsplit(".", 1)[0]
+    title = chapter.split(".")[0]
+    rows = [(cite, caption) for caption in captions]
+    return OcrTree(STATUTE, "December 9, 2026", {title: {chapter: ("C", rows)}})
+
+
+@pytest.mark.parametrize("cite", _VERSIONS)
+def test_versions_of_a_section_amended_twice_warn_nothing(tmp_path, cite) -> None:
+    Recorder(tmp_path, STATUTE).publish(_with_cite(cite, _VERSIONS[cite]), at(1))
+    assert _count(tmp_path, "ocr_sections_duplicate_cites.sql") == 0
+
+
+@pytest.mark.parametrize(
+    "captions",
+    [
+        ["One.", "Again.", "One (as amended by 2025 c 5)."],
+        ["One (as amended by 2025 c 5) and more.", "One."],  # the mark ends the caption
+        ["One (as amended by the board).", "One."],
+    ],
+)
+def test_more_than_one_unmarked_version_warns(tmp_path, captions) -> None:
+    Recorder(tmp_path, STATUTE).publish(_with_cite("18.79.070", captions), at(1))
+    assert _count(tmp_path, "ocr_sections_duplicate_cites.sql") == 1
+
+
+def test_a_leftover_chapter_warns_nothing(tmp_path) -> None:
+    """Else one directory left behind fails every nightly (#761 PR C)."""
+    tree = _tree()
+    tree.unnamed = {"15.160"}
+    recorder = Recorder(tmp_path, STATUTE)
+    recorder.publish(tree, at(1), skip={"rcw-digest:15.160"})
+    for day in (1, 2):
+        recorder.answer("rcw-digest:15.160", at(day, 9), "absent")
+    assert {gate: _count(tmp_path, gate) for gate in GATES} == dict.fromkeys(GATES, 0)
+
+
 def test_a_digest_filed_under_another_chapter_warns(tmp_path) -> None:
     recorder = Recorder(tmp_path, STATUTE)
     recorder.publish(_tree(), at(1))

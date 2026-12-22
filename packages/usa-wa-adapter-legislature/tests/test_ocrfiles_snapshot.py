@@ -7,7 +7,7 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 import respx
-from ocrfiles_fakes import HOST, FakeOcrServer, ocr_wire, small_rcw, small_wac
+from ocrfiles_fakes import HOST, FakeCode, FakeOcrServer, ocr_wire, small_rcw, small_wac
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import STATUTE
@@ -30,6 +30,7 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     VERDICT_ABSENT,
     VERDICT_CURRENT,
     VERDICT_FELL_BACK,
+    VERDICT_LEFTOVER,
     VERDICT_NEVER_PARSED,
     VERDICT_OUTSTANDING,
     Assessment,
@@ -445,6 +446,201 @@ class TestAssess:
         assessment = state.assess(state.anchor())
         assert assessment.member("rcw-title-digest:15").verdict == VERDICT_OUTSTANDING
         assert not assessment.complete
+
+
+#: The seven RCW chapters listed on 2026-12-22 that no title digest names, by title, each
+#: beside one real chapter of its title.
+LEFTOVERS = {
+    "35": ["35.66"],
+    "42": ["42.17A", "42.62"],
+    "47": ["47.29"],
+    "77": ["77.110"],
+    "82": ["82.48A", "82.70"],
+}
+
+
+def _rcw_with_leftovers() -> FakeCode:
+    titles = {
+        title: {c: [(f"{c}.010", "Old law.")] for c in [f"{title}.04", *chapters]}
+        for title, chapters in LEFTOVERS.items()
+    }
+    unnamed = {c for chapters in LEFTOVERS.values() for c in chapters}
+    return FakeCode("RCW", "December 9, 2026", titles, unnamed=unnamed)
+
+
+class TestLeftovers:
+    """A chapter its title's digest doesn't name is not in the code (operator, 2026-12-22):
+    the listing still shows its directory."""
+
+    async def test_the_seven_held_are_out_of_the_snapshot_and_counted(
+        self, tmp_path, server
+    ) -> None:
+        _rcw_with_leftovers().publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        assert assessment.leftover == [
+            f"rcw-digest:{c}" for chapters in LEFTOVERS.values() for c in chapters
+        ]
+        assert assessment.chapters == 5
+        member = assessment.member("rcw-digest:42.17A")
+        assert member.verdict == VERDICT_LEFTOVER
+        assert member.wire is member.wire_anchor is None
+        assert state.newest_complete() is not None
+
+    async def test_one_already_answered_404_is_neither_absent_nor_outstanding(
+        self, tmp_path, server
+    ) -> None:
+        """35.66's store on 2026-12-22: asked, and answered 404 once, before the rule."""
+        rcw = _rcw_with_leftovers()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        run = _store(tmp_path).open_run()
+        run.record(
+            "rcw-digest:35.66",
+            None,
+            url=DIGEST_URL,
+            status="err",
+            fetched_at=datetime.now(UTC),
+            extra={ABSENT_KEY: True},
+        )
+        run.close()
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.member("rcw-digest:35.66").verdict == VERDICT_LEFTOVER
+        assert assessment.absent_held == []
+        assert assessment.complete
+
+    async def test_an_old_page_already_held_builds_nothing(self, tmp_path, server) -> None:
+        """A chapter that leaves its title's digest but keeps its directory and its page."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        rcw.currency, rcw.unnamed = "December 20, 2026", {"15.140"}
+        rcw.publish(server)
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        assert state.history("rcw-digest:15.140").newest_ok is not None
+        member = state.newest_complete().member("rcw-digest:15.140")
+        assert member.verdict == VERDICT_LEFTOVER
+        assert member.wire is None
+
+    async def test_an_unread_answer_of_a_leftover_is_not_loud(self, tmp_path, server) -> None:
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        server.files[_chapter_url(server, "15.140")].body = b"<html>Gone.</html>"
+        await _backfill(tmp_path)
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        run = _store(tmp_path).open_run()
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        run.record(
+            "rcw-title-digest:15", server.files[url].body, url=url, fetched_at=datetime.now(UTC)
+        )
+        run.close()
+        state = _state(tmp_path)
+        assert state.assess(state.anchor()).unparsed == []
+
+    async def test_an_absent_chapter_its_title_digest_names_is_still_absent(
+        self, tmp_path, server
+    ) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        del server.files[_chapter_url(server, "15.140")]
+        await _backfill(tmp_path)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.absent_held == ["rcw-digest:15.140"]
+        assert assessment.leftover == []
+
+    @pytest.mark.parametrize("body", [b"<html>Reserved.</html>", None])
+    async def test_a_title_digest_missing_or_unreadable_decides_nothing(
+        self, tmp_path, server, body
+    ) -> None:
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        if body is None:
+            del server.files[url]
+        else:
+            server.files[url].body = body
+        await _backfill(tmp_path)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.leftover == []
+        assert assessment.member("rcw-digest:15.140").verdict == VERDICT_CURRENT
+
+    async def test_an_older_publications_title_digest_decides_nothing(
+        self, tmp_path, server
+    ) -> None:
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        await _refresh(tmp_path, cap=5)  # 2 probes, root, 2 listings: no title digest yet
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.leftover == []
+        assert assessment.member("rcw-digest:15.140").verdict == VERDICT_OUTSTANDING
+
+    async def test_a_digest_naming_none_of_the_listed_chapters_decides_nothing(
+        self, tmp_path, server
+    ) -> None:
+        """A caption alone reads as a digest: it must not empty its title."""
+        rcw = small_rcw()
+        rcw.unnamed = {"15.14", "15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.leftover == []
+        assert assessment.chapters == 3
+
+    async def test_another_titles_digest_decides_nothing(self, tmp_path, server) -> None:
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        body = server.files[url].body
+        server.files[url].body = body.replace(b"Title 15 RCW", b"Title RCW")
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assert state.assess(state.anchor()).leftover == []
+
+    @pytest.mark.parametrize(
+        ("row", "named"),
+        [
+            (("15.140", "Repealed."), True),  # named, though it says it left the code
+            (("Chapter 15.140*", "HEMP"), True),  # a row that fits no shape, still its number
+            (("15.1401 x", "HEMP"), False),
+            (("15.140A x", "HEMP"), False),
+        ],
+    )
+    async def test_any_row_that_holds_its_number_names_it(
+        self, tmp_path, server, row, named
+    ) -> None:
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.extra_rows = {"15": [row]}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assert state.assess(state.anchor()).leftover == ([] if named else ["rcw-digest:15.140"])
 
 
 class TestNewestComplete:

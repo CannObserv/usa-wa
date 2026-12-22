@@ -13,8 +13,10 @@ any is complete, titles, chapters and sections stage nothing.
 **Every listed digest stages, with its verdict** (``status`` on a chapter, ``digest_status``
 on a title): ``current``; ``fell-back``, a chapter whose newest answers don't read, built from
 its newest wire that parses (spec § How the gates apply); ``never-parsed``, a chapter with no
-such wire; ``absent``, answered 404 in two runs. The conformed models leave the last two out;
-the dbt tests make the last three loud.
+such wire; ``absent``, answered 404 in two runs; ``leftover``, a chapter its title's digest
+doesn't name, so not in the code (spec § Snapshots): counted here, its ``resource_id`` the
+title digest that says so. The conformed models build the first two only; the dbt tests make
+``fell-back``, ``never-parsed`` and ``absent`` loud.
 
 **Two dates on a chapter and its sections** (the owner's stamping, 2026-12-22):
 ``currency_date`` is the snapshot's; ``wire_currency_date`` is the publication of the wire the
@@ -46,10 +48,15 @@ from typing import Any
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import OCR_CODE_BY_CITE, OcrCode
 from usa_wa_adapter_legislature.ocrfiles.digest import Digest, parse_digest
-from usa_wa_adapter_legislature.ocrfiles.resources import publish_id, title_listing_id
+from usa_wa_adapter_legislature.ocrfiles.resources import (
+    publish_id,
+    title_digest_id,
+    title_listing_id,
+)
 from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     VERDICT_CURRENT,
     VERDICT_FELL_BACK,
+    VERDICT_LEFTOVER,
     Assessment,
     CodeState,
     Member,
@@ -205,9 +212,11 @@ class _Builder:
             )
         return self._digests[member.resource_id]
 
-    def _source_url(self, member: Member) -> str:
+    def _source_url(self, member: Member) -> str | None:
         if member.wire is not None:
             return member.wire.url
+        if member.verdict == VERDICT_LEFTOVER:  # never asked, or asked before the rule
+            return None
         return self.state.history(member.resource_id).attempts[-1].url
 
     @staticmethod
@@ -250,6 +259,9 @@ class _Builder:
         rows = []
         for member in self._chapters():
             read = self._digest(member)
+            rid = member.resource_id
+            if member.verdict == VERDICT_LEFTOVER:
+                rid = title_digest_id(self.code.cite, member.title)
             rows.append(
                 {
                     "chapter_key": key(self.code, member.chapter),
@@ -266,7 +278,7 @@ class _Builder:
                     "wire_currency_date": self._wire_currency(member),
                     "source_url": self._source_url(member),
                     "wire_sha256": self._sha(member),
-                    **provenance(self.store, member.resource_id),
+                    **provenance(self.store, rid),
                 }
             )
         return rows

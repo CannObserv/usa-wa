@@ -190,14 +190,18 @@ nothing.
 | Model | Key | Notes |
 |---|---|---|
 | `stg_{statute,code}_titles` | title_key | one per title the root listing names; `caption` from the title digest; `digest_status` `current` or `absent` (404 in two runs), null when the title lists no digest |
-| `stg_{statute,code}_chapters` | chapter_key | one per chapter the title listings name, with its verdict: `current`; `fell-back`, built from its newest wire that parses (its newest answers didn't read, on two UTC days); `never-parsed`; `absent`. `wire_currency_date` is the publication of the wire read (the owner's stamping, 2026-12-22), `currency_date` the snapshot's. `digest_cite` and `unread_rows`: the digest's own cite, and its rows that fit no shape (CR 57) |
+| `stg_{statute,code}_chapters` | chapter_key | one per chapter the title listings name, with its verdict: `current`; `fell-back`, built from its newest wire that parses (its newest answers didn't read, on two UTC days); `never-parsed`; `absent`; `leftover`, a chapter its title's digest doesn't name, so not in the code (spec § Snapshots): never asked, no sections, `resource_id` that title digest. `wire_currency_date` is the publication of the wire read (the owner's stamping, 2026-12-22), `currency_date` the snapshot's. `digest_cite` and `unread_rows`: the digest's own cite, and its rows that fit no shape (CR 57) |
 | `stg_{statute,code}_sections` | (chapter_key, ordinal) | every row of every chapter with a wire, in legal order, the retired kept for P3 (`retired`: `repealed`, `expired`, `decodified`, `recodified`, `formerly-codified`) |
 | `stg_{statute,code}_publications` | currency_date | every currency date a readable publish-info wire said, at its first fetch, complete or not |
 
 **Loud, never blocking** (spec § How the gates apply): `ocr_chapters_fell_back`,
 `ocr_chapters_never_parsed`, `ocr_digests_absent`, `ocr_chapters_cite_mismatch` and
 `ocr_sections_duplicate_cites` are warns, so `build_warnings` fails the nightly after publish
-and nothing else is held.
+and nothing else is held. Each names something to look at, so none may stand every night: a
+`leftover` chapter warns nowhere, and `ocr_sections_duplicate_cites` counts only the versions of
+a cite that lack an `(as amended by <year> c <n>)` ending. A section a session amended twice
+prints once per act (18.79.070, by 2025 c 58 and 2025 c 5), so one unmarked version beside marked
+ones is law; two unmarked ones are a parser's fault.
 
 **One snapshot per build.** The binders pass `staging.ocrfiles.pinned(store)`, the closed
 manifests (immutable once written) as the build process first saw them, so the four models of

@@ -79,6 +79,8 @@ class OcrTree:
     issue: str | None = None
     #: Each title's caption, by title (default ``TITLE <n>``).
     captions: dict[str, str] = field(default_factory=dict)
+    #: Chapters the title listing names and the title digest doesn't: leftover directories.
+    unnamed: set[str] = field(default_factory=set)
 
     @property
     def sep(self) -> str:
@@ -124,7 +126,9 @@ class OcrTree:
 
     def title_digest_wire(self, title: str) -> bytes:
         caption = self.captions.get(title, f"TITLE {title}")
-        rows = [(c, chapter[0]) for c, chapter in self.titles[title].items()]
+        rows = [
+            (c, chapter[0]) for c, chapter in self.titles[title].items() if c not in self.unnamed
+        ]
         return digest(self.code.label, "Title", title, caption, rows)
 
     def chapter_wire(self, title: str, chapter: str) -> bytes:
