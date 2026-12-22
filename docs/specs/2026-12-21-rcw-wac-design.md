@@ -263,6 +263,7 @@ Eight datasets, conformed tier, each at schema `1.0.0`. They are unpartitioned: 
 | `caption` | text | `Definitions.` (one space for each run of whitespace, and the `—` kept) |
 | `ordinal` | integer | its place in the chapter digest, from 1. Legal order, which no numeric sort gives (`.401` < `.4011` < `.402`) |
 | `currency_date` | date | the currency date of the complete snapshot this row belongs to (§ Snapshots) |
+| `wire_currency_date` | date | the currency date of the publication whose digest wire this row was read from: `currency_date`, except on a chapter that fell back to an older wire (§ How the gates apply; owner, 2026-12-22) |
 | `source_url` | text | the chapter digest's `lawfilesext` URL: a citation |
 
 **Only current sections are listed.** If a digest's list also shows a section as `Repealed.`,
@@ -281,6 +282,7 @@ counted, and staging keeps it for P3. Observo's list of real cites, the row coun
 | `section_count` | integer | rows in `*_sections` for this chapter |
 | `digest_modified` | timestamp | the digest's HTTP `Last-Modified`, UTC (exact, unlike the listing's local-time text) |
 | `currency_date` | date | as above |
+| `wire_currency_date` | date | as above |
 | `source_url` | text | the digest's URL |
 
 A chapter that is still listed but has no current sections (every section repealed, say) is
@@ -296,6 +298,10 @@ published with `section_count` 0. It doesn't count as a failed parse.
 | `chapter_count` | integer | rows in `*_chapters` for this title |
 | `currency_date` | date | as above |
 | `source_url` | text | the title digest's URL |
+
+A title's `caption` and `source_url` are null when its listing names no title digest, or the
+digest answered 404 in two runs. Every dataset also carries `source` and `resource_id`, the raw
+wire a row was read from, as the catalog's other conformed datasets do (#313).
 
 **`statute_publications`** / **`code_publications`**: one row per currency date ever observed.
 
@@ -352,6 +358,9 @@ date** (the spec's call).
   re-fetches what moved before it declares the snapshot complete.
 - **What `currency_date` means** on every row: the snapshot's currency date. P2 assigns
   `first_currency_date` the same way, so a git commit never mixes two publications.
+- **A chapter that fell back** keeps its newest wire that parses, from an older publication,
+  and says so: `wire_currency_date` on its chapter and section rows names that publication
+  (owner, 2026-12-22, #761 PR B).
 
 ### Harvest and refresh
 

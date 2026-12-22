@@ -175,6 +175,31 @@ Composite keys + coverage floors (sponsors 1991-92, roster 1889) live as
 singular tests under `dbt/tests/` — vacuous on an empty store, so the hermetic
 commit gate stays fast.
 
+## Staging: the RCW and WAC index (#761)
+
+`staging/ocrfiles.py` stages each code's **newest complete snapshot** (spec
+[`2026-12-21-rcw-wac-design.md`](specs/2026-12-21-rcw-wac-design.md) § Snapshots) from the
+Office of the Code Reviser's wires: `raw/usa_wa_ocr_statute/` (the RCW, `stg_statute_*`) and
+`raw/usa_wa_ocr_code/` (the WAC, `stg_code_*`). It imports no transport. Which snapshot is
+complete is the harvest's own rule, read from one place:
+`usa_wa_adapter_legislature.ocrfiles.snapshot.CodeState.newest_complete()`, which judges each
+publication on the wires fetched in its own window (MODULES-LEGISLATURE.md § ocrfiles). Before
+any snapshot is complete (the backfill's first nights), titles, chapters and sections stage
+nothing.
+
+| Model | Key | Notes |
+|---|---|---|
+| `stg_{statute,code}_titles` | title_key | one per title the root listing names; `caption` from the title digest; `digest_status` `current` or `absent` (404 in two runs), null when the title lists no digest |
+| `stg_{statute,code}_chapters` | chapter_key | one per chapter the title listings name, with its verdict: `current`; `fell-back`, built from its newest wire that parses (its newest answers didn't read, on two UTC days); `never-parsed`; `absent`. `wire_currency_date` is the publication of the wire read (the owner's stamping, 2026-12-22), `currency_date` the snapshot's. `digest_cite` and `unread_rows`: the digest's own cite, and its rows that fit no shape (CR 57) |
+| `stg_{statute,code}_sections` | (chapter_key, ordinal) | every row of every chapter with a wire, in legal order, the retired kept for P3 (`retired`: `repealed`, `expired`, `decodified`, `recodified`, `formerly-codified`) |
+| `stg_{statute,code}_publications` | currency_date | every currency date a readable publish-info wire said, at its first fetch, complete or not |
+
+**Loud, never blocking** (spec § How the gates apply): `ocr_chapters_fell_back`,
+`ocr_chapters_never_parsed`, `ocr_digests_absent`, `ocr_chapters_cite_mismatch` and
+`ocr_sections_duplicate_cites` are warns, so `build_warnings` fails the nightly after publish
+and nothing else is held. The four builders share one build per state of the store (a
+process cache keyed on the manifests).
+
 ## The conformed tier (#309, #313)
 
 Crosswalks + entities, the tenure-span engine, the roles dimension and the
