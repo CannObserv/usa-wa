@@ -147,6 +147,11 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
         "Before": set(),
         "OnFailure": NOTIFY,
     },
+    "usa-wa-ocrfiles-backfill.service": {
+        "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
+        "Before": set(),
+        "OnFailure": NOTIFY,
+    },
     # The notify handler is itself a oneshot; it carries no ordering and must NOT
     # set OnFailure on itself (a failed alert send must not recurse).
     "usa-wa-notify-failure@.service": {"After": set(), "Before": set(), "OnFailure": set()},
@@ -159,6 +164,7 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
     "usa-wa-leg-documents-recheck.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-wsl-availability-probe.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-legislation-backfill.timer": {"After": set(), "Before": set(), "OnFailure": set()},
+    "usa-wa-ocrfiles-backfill.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-sos-results-archive-recheck.timer": {
         "After": set(),
         "Before": set(),

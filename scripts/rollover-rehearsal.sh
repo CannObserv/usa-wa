@@ -88,7 +88,7 @@ export PIPELINE_NIGHTLY_REHEARSAL="$scratch"
 export PIPELINE_NIGHTLY_ROOT="$code_root"
 
 UV="${PIPELINE_NIGHTLY_UV:-/usr/local/bin/uv run --frozen --no-sync}"
-harvests="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_legislature.legislation.raw_harvest usa_wa_adapter_legislature.amendments.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest usa_wa_adapter_legislature.leg_documents.raw_harvest"
+harvests="usa_wa_adapter_legislature.raw_harvest usa_wa_adapter_legislature.legislation.raw_harvest usa_wa_adapter_legislature.amendments.raw_harvest usa_wa_adapter_pdc.raw_harvest usa_wa_adapter_sos.raw_harvest usa_wa_adapter_legislature.leg_documents.raw_harvest usa_wa_adapter_legislature.ocrfiles.raw_harvest"
 if [ "$scenario" = replay ]; then
   # Since #599 the nightly lands the next biennium's WSL wires every morning, so the copied
   # store already is the published case: replaying it asks upstream nothing (#451).
@@ -98,6 +98,10 @@ elif [ "$scenario" = partial ]; then
     --root "$scratch/raw" --from "$outgoing" --to "$biennium" --keep "$keep")
   # A live harvest would re-fetch sponsors:<next> and supersede the synthesized wire.
   export PIPELINE_NIGHTLY_SKIP="$harvests"
+else
+  # The RCW and WAC refresh never runs in a rehearsal (#761): its lock and its daily cap live
+  # in the scratch copy, so nothing would hold it to the host's.
+  export PIPELINE_NIGHTLY_SKIP="usa_wa_adapter_legislature.ocrfiles.raw_harvest"
 fi
 
 echo "rollover-rehearsal: $scenario under $biennium in $scratch"

@@ -214,6 +214,19 @@ if ! skipped "$job"; then
   fi
 fi
 
+# #761: the RCW and WAC refresh (lawfilesext.leg.wa.gov), last among the harvests and
+# contained like each: a file-server failure never costs bills or legislators their publish.
+# Bare: the module's default is the refresh, capped at 600 requests (~11 min at the host's
+# 1 s floor) to fit this unit's TimeoutStartSec, resuming tomorrow. While a code's backfill
+# is outstanding it only probes that code's publish-info; the paced backfill is its own unit.
+job=usa_wa_adapter_legislature.ocrfiles.raw_harvest
+if ! skipped "$job"; then
+  if ! run_stage "$job" $UV python -m "$job"; then
+    echo "pipeline-nightly: harvest failed (contained): $job" >&2
+    failures=$((failures + 1))
+  fi
+fi
+
 # dbt_build SELECTOR TARGET — one of the two builds (#661), into its own target dir.
 dbt_build() {
   run_stage "dbt build $1" $UV dbt build \

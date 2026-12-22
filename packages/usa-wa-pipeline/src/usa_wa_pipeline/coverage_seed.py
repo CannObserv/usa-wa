@@ -23,6 +23,7 @@ from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from usa_wa_adapter_legislature.caucus.provisioning import CAUCUS_PROVISIONERS
 from usa_wa_adapter_legislature.leg_documents.provisioning import LEG_DOCUMENTS_PROVISIONERS
+from usa_wa_adapter_legislature.ocrfiles.provisioning import OCRFILES_PROVISIONERS
 from usa_wa_adapter_legislature.provisioning import get_or_create_source as wsl_source
 from usa_wa_adapter_legislature.roster_pdf.provisioning import get_or_create_roster_source
 from usa_wa_adapter_pdc.provisioning import get_or_create_source as pdc_source
@@ -51,6 +52,8 @@ PROVISIONERS = (
     *CAUCUS_PROVISIONERS,
     # The directories and day-one journals (#648): committee officers, edition presence.
     *LEG_DOCUMENTS_PROVISIONERS,
+    # The RCW and the WAC (#761): the section index and each code's currency.
+    *OCRFILES_PROVISIONERS,
 )
 
 

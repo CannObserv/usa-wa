@@ -1,0 +1,333 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2015%20%20TITLE/RCW%20%2015%20%20%20TITLE/RCW%20%2015%20%20%20TITLE.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html lang=\"en\"><head><title>RCW 15 TITLE</title></head><body><div><h3
+        style=\"margin:0;float:left;\"><!-- field: Citations -->Title 15 RCW<!-- field:
+        --></h3></div><div style=\"content:'';display:table;clear:both;\" /><div><h3
+        style=\"margin-left:0;padding-top:12pt;\"><!-- field: CaptionsTitles --><div
+        style=\"font-size:12pt;font-weight:bold;margin-left:0pt;\">AGRICULTURE AND
+        MARKETING</div><!-- field: --></h3></div><h3>Chapters</h3><table style=\"max-width:768px;\"><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.04'>15.04</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">General
+        provisions.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.08'>15.08</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Horticultural
+        pests and diseases.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.09'>15.09</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Horticultural
+        pest and disease board.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.13'>15.13</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Horticultural
+        plants, Christmas trees, and facilities<span style=\"font-family:times new
+        roman;\">\u2014</span>Inspection and licensing.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.14'>15.14</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Planting
+        stock.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.15'>15.15</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Certified
+        seed potatoes.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.17'>15.17</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Standards
+        of grades and packs.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.19'>15.19</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Ginseng.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.21'>15.21</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        fresh fruit sales limitation act.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.24'>15.24</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        apple commission.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.26'>15.26</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Tree fruit
+        research act.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.28'>15.28</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Soft tree
+        fruits.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.30'>15.30</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Controlled
+        atmosphere storage of fruits and vegetables.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.35'>15.35</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        state milk pooling act.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.36'>15.36</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Milk and
+        milk products.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.37'>15.37</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Milk and
+        milk products for animal food.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.44'>15.44</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Dairy products
+        commission.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.48'>15.48</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Seed bailment
+        contracts.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.49'>15.49</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Seeds.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.51'>15.51</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Brassica
+        seed production.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.53'>15.53</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Commercial
+        feed.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.54'>15.54</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Fertilizers,
+        minerals, and limes.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.58'>15.58</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        pesticide control act.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.60'>15.60</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Apiaries.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.61'>15.61</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Ladybugs
+        and other beneficial insects.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.62'>15.62</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Honey bee
+        commission.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.64'>15.64</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Farm marketing.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.65'>15.65</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        state agricultural commodity boards.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.66'>15.66</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        state agricultural commodity commissions.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.70'>15.70</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Rural rehabilitation.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.74'>15.74</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Hardwoods
+        commission.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.76'>15.76</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Agricultural
+        fairs, youth shows, exhibitions.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.80'>15.80</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Weighmasters.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.83'>15.83</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Agricultural
+        marketing and fair practices.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.85'>15.85</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Aquaculture
+        marketing.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.86'>15.86</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Organic
+        products.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.88'>15.88</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Wine commission.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.89'>15.89</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        beer commission.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.92'>15.92</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Center for
+        sustaining agriculture and natural resources.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.100'>15.100</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Forest products
+        commission.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.115'>15.115</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Washington
+        grain commission.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.125'>15.125</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        and cannabis products.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.130'>15.130</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Food safety
+        and security act.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.135'>15.135</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Produce
+        safety rule implementation.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140'>15.140</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Hemp production.</td></tr><tr><td
+        style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.145'>15.145</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Soil health
+        initiative.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.150'>15.150</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        laboratory quality standards.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.155'>15.155</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Food and
+        agricultural product location-based promotion program.</td></tr><tr><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.160'>15.160</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Turf seed
+        production and purchase contracts.</td></tr></table><!-- field: Notes --><div
+        style=\"margin-top:0.25in;margin-bottom:0.25in;\"><h3>NOTES:</h3></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Agister and
+        trainer liens: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.56'>60.56</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Agricultural</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">labor</div><div
+        style=\"margin-left:1in;margin-right:0pt;font-style:italic;\">exempt from
+        unemployment compensation: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=50.04.150'>50.04.150</a>.</div><div
+        style=\"margin-left:1in;margin-right:0pt;font-style:italic;\">exemptions for
+        certain workers from minimum wage act: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=49.46.010'>49.46.010</a>.</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">processing
+        and marketing associations: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=24.34'>24.34</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">products,
+        commission merchants, dealers, brokers, etc.:  Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=20.01'>20.01</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Animals</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">belonging
+        to another, killing, maiming, or disfiguring: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9A.48.070'>9A.48.070</a>
+        through  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9A.48.090'>9A.48.090</a>.</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">crimes relating
+        to: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9.08'>9.08</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">fur
+        farming: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=16.72'>16.72</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">generally:
+        Title 16 RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">larcenous
+        appropriation of livestock: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9A.56'>9A.56</a>
+        RCW, RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9A.56.100'>9A.56.100</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Bureau of
+        statistics: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.07'>43.07</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Burning
+        permits within fire protection district: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=52.12.101'>52.12.101</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Commission
+        merchants: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=20.01'>20.01</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Cooperative
+        associations: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=23.86'>23.86</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Crimes</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">brands and
+        marks: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9.16'>9.16</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">relating
+        to animals: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9.08'>9.08</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">relating
+        to fires: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9A.48'>9A.48</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Crops</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">liens: Chapter
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.11'>60.11</a> RCW.</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">mortgages:
+        Article 62A.9A RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Dealers
+        in hay or straw, certified vehicle weights required: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=20.01.125'>20.01.125</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Department
+        of agriculture: Chapters  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.17'>43.17</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.23'>43.23</a> RCW.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Eggs and
+        egg products: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.25'>69.25</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Farm
+        labor contractors: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.30'>19.30</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Farm
+        vehicles, gross weight fees: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.16A.425'>46.16A.425</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.17.330'>46.17.330</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Food, drug,
+        and cosmetic act: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.04'>69.04</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Food
+        and beverages, worker's permits: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.06'>69.06</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Fraud
+        in measurement of agricultural products: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9.45.122'>9.45.122</a>
+        through  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=9.45.126'>9.45.126</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Grain</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">elevators,
+        warehouses, etc.:  Title 22 RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">warehouse
+        insurance: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=22.09'>22.09</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Grain
+        and other commodities, standard grades: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=22.09'>22.09</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Grain
+        and terminal warehouses, commodity inspection: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=22.09'>22.09</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Granges:
+        Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=24.28'>24.28</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Grazing
+        ranges: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=79.10.125'>79.10.125</a>,
+        chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=79.13'>79.13</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Honey:
+        Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.28'>69.28</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Insect
+        pests and plant diseases: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=17.24'>17.24</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Investment
+        of agricultural commodity commission funds in savings or time deposits of
+        banks, trust companies and mutual savings banks: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.66.185'>15.66.185</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Liability
+        of agricultural landowners for injuries to recreation users<span style=\"font-family:times
+        new roman;\">\u2014</span>Limitation: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=4.24.210'>4.24.210</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Liens</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">agister and
+        trainer: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.56'>60.56</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">chattel,
+        crop liens: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.08'>60.08</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">crop:
+        Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.11'>60.11</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">orchards
+        and orchard lands: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.16'>60.16</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">services
+        of sires: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.52'>60.52</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">warehouse
+        operator's: Article 62A.7 RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div
+        style=\"font-style:italic;\">Mosquito control: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=70.22'>70.22</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Motor
+        vehicles</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">juvenile
+        agricultural driving permits: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.070'>46.20.070</a>.</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">lamps on farm
+        tractors, equipment, etc.:  RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.37.160'>46.37.160</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Nuisances,
+        agricultural activities: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=7.48.300'>7.48.300</a>
+        through  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=7.48.310'>7.48.310</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Orchards
+        and orchard lands, liens: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.16'>60.16</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Pest
+        control compact: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=17.34'>17.34</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Pesticide
+        application: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=17.21'>17.21</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Public
+        bodies may retain collection agencies to collect public debts<span style=\"font-family:times
+        new roman;\">\u2014</span>Fees: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.16.500'>19.16.500</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Services
+        of sires, lien: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=60.52'>60.52</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Soil
+        conservation: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=89.08'>89.08</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Swine,
+        garbage feeding: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=16.36'>16.36</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Vocational
+        agriculture education<span style=\"font-family:times new roman;\">\u2014</span>Service
+        areas<span style=\"font-family:times new roman;\">\u2014</span>Programs in
+        local school districts: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=28A.300.090'>28A.300.090</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Washington
+        clean air act: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=70A.15'>70A.15</a>
+        RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Weeds</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">destruction
+        by cities: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=35.21.310'>35.21.310</a>.</div><div
+        style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">generally:
+        Title 17 RCW.</div></div><div style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Weights
+        and measures</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">generally:
+        Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.94'>19.94</a>
+        RCW.</div><div style=\"margin-left:0.5in;margin-right:0pt;font-style:italic;\">standards,
+        packages, boxes, etc.:  Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.94'>19.94</a>
+        RCW.</div></div><!-- field: --></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '26515'
+      content-type:
+      - text/html
+      date:
+      - Mon, 21 Dec 2026 23:50:52 GMT
+      etag:
+      - '"deed3a2a3162dd1:0"'
+      last-modified:
+      - Thu, 22 Oct 2026 14:25:19 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

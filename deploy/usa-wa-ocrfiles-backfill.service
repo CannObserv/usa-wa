@@ -1,0 +1,49 @@
+[Unit]
+Description=usa-wa — RCW and WAC index backfill (#761: 1,600 requests a day to lawfilesext, resumable) one-shot
+Documentation=https://github.com/CannObserv/usa-wa/issues/761
+# Lands the Code Reviser's publish-info, root and title listings, title digests and chapter
+# digests for both codes into the raw store, at most 1,600 requests a run (the owner's approved
+# per-night cap, 2026-12-22: about 6,280 GETs over about four nights), less what the nightly's
+# refresh stage spent that UTC day: one daily cap over both, read from the manifests. While
+# this unit has asked anything in the last 10 days the refresh only probes. Disable the timer
+# once a run reports both codes complete; the refresh takes them 10 days later. Resumable: the store is the plan. It shares
+# one lock with the nightly's refresh stage, and the host limiter keeps requests a second apart.
+# Egress to lawfilesext.leg.wa.gov only (never app.leg.wa.gov).
+After=network-online.target postgresql.service usa-wa-migrate.service
+Wants=network-online.target
+# Exit 4: a probe, a listing or a fetch failed (the next run asks it again), or a digest the
+# listing names answered 404 (a second 404 settles it until the next publication). Exit 1: the
+# nightly's refresh held the lock, or a crash. A pause (a cap or the budget spent) exits 0.
+# %n → this unit.
+OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=4 a publish-info, listing or digest fetch failed or was unreadable (the next run asks it again), or a listed digest answered 404 (a second settles it until the next publication)
+X-ExitMeaning=1 the nightly's ocrfiles refresh held the lock, or the run crashed
+
+[Service]
+Type=oneshot
+User=exedev
+WorkingDirectory=/home/exedev/usa-wa
+
+# Refuse to start off a non-main checkout (#87).
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-main-checkout.sh
+
+# Refuse to start against a venv whose editable installs resolve outside
+# /home/exedev/usa-wa/packages/ (#279).
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-venv-integrity.sh
+
+# Pin PATH so `uv` resolves regardless of the inherited systemd default.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# App role only (the job ledger). USA_WA_RAW_ROOT names the store the nightly writes.
+EnvironmentFile=/etc/usa-wa/.env
+
+# --frozen --no-sync: run against the installed venv as-is (AGENTS.md § Server Lifecycle, #30).
+# --max-requests 1600 / --budget-minutes 50: pinned by scripts/tests/test_ocrfiles_backfill_unit.py.
+ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.ocrfiles.raw_harvest --mode backfill --max-requests 1600 --budget-minutes 50
+
+# A oneshot is bounded here (RuntimeMaxSec= does not apply to one): the 50-minute budget, plus
+# one request's timed-out attempts and their backoff, inside an hour.
+TimeoutStartSec=3600
+
+# This unit is started by usa-wa-ocrfiles-backfill.timer; no [Install] WantedBy.

@@ -1,0 +1,210 @@
+"""The digest parser (#761): a title's or chapter's caption, then its rows in legal order.
+
+A **chapter file is the chapter's digest** and a **title file the title's** (audit, findings 4
+and 7). Both have the same shape::
+
+    <!-- field: Citations -->Chapter 15.140 RCW<!-- field: -->        (or "Title 15 RCW")
+    <!-- field: CaptionsTitles -->HEMP PRODUCTION<!-- field: -->
+    <table> rows: [HTML/PDF buttons] · cite · caption </table>
+
+What the parser takes as structure, never as rows (findings 8 and 10):
+
+- **Headings:** a row of one cell (``ARTICLE I—DEFINITIONS`` in 69.50).
+- **Notes:** the trailing ``NOTES:`` block sits outside the table and is never read.
+- **Dispositions:** a WAC digest ends in a second table, ``DISPOSITION OF SECTIONS FORMERLY
+  CODIFIED IN THIS TITLE``, whose rows are cites too. Every cite row after the first table is
+  :data:`RETIRED_FORMERLY_CODIFIED`.
+- **A listed row that says it left the code** (``Repealed.``, ``Expired.``, ``Decodified.``,
+  ``Recodified as …``) is retired too (spec § Dataset contracts), with that word.
+
+So :attr:`Digest.current` is the code's current list; :attr:`Digest.retired` is kept for P3.
+Each row keeps its **ordinal**, its place in the digest from 1: legal order, which no numeric
+sort gives (``.401`` < ``.4011`` < ``.402``).
+
+**A cite that doesn't fit** its shape (or belongs to another chapter) is counted in
+:attr:`Digest.unread`, never dropped silently (CR 57). A digest with **no caption and no rows
+of any kind** is unreadable (:attr:`Digest.readable`): the spec's "newest wire that parses".
+
+**Links are never followed.** Every one points to ``app.leg.wa.gov``, which ``robots.txt``
+disallows; only their text is read. A caption keeps its ``—`` and becomes one space for each
+run of whitespace.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
+
+from usa_wa_adapter_legislature.ocrfiles.resources import is_chapter, is_section, is_title
+
+#: A row in the block of sections formerly codified (the WAC's dispositions).
+RETIRED_FORMERLY_CODIFIED = "formerly-codified"
+
+_SPACE = re.compile(r"\s+")
+_CITATION = re.compile(r"^(?:Title|Chapter)\s+(\S+)\s+(RCW|WAC)$", re.IGNORECASE)
+_RETIRED = re.compile(
+    r"^(?:(?P<word>Repealed|Expired|Decodified)\.(?:\s|$)|(?P<recodified>Recodified) as\b)",
+    re.IGNORECASE,
+)
+_FIELD = re.compile(r"^\s*field:\s*(\w*)\s*$")
+
+
+@dataclass(frozen=True)
+class DigestRow:
+    """One row: its place in the digest, its cite, its caption, and why it left the code."""
+
+    ordinal: int
+    cite: str
+    caption: str
+    retired: str | None
+
+
+@dataclass(frozen=True)
+class Digest:
+    """One digest, read."""
+
+    cite: str | None
+    caption: str | None
+    rows: tuple[DigestRow, ...]
+    headings: tuple[str, ...]
+    unread: tuple[str, ...]
+
+    @property
+    def current(self) -> tuple[DigestRow, ...]:
+        """The rows still in the code."""
+        return tuple(r for r in self.rows if r.retired is None)
+
+    @property
+    def retired(self) -> tuple[DigestRow, ...]:
+        """The rows that left it: repealed and the rest, and the formerly-codified block."""
+        return tuple(r for r in self.rows if r.retired is not None)
+
+    @property
+    def readable(self) -> bool:
+        """Whether this is a digest at all: a caption, or rows of any kind."""
+        return self.caption is not None or bool(self.rows) or bool(self.unread)
+
+
+@dataclass
+class _Collected:
+    fields: dict[str, list[str]] = field(default_factory=dict)
+    #: (table index, cell texts) per row.
+    rows: list[tuple[int, list[str]]] = field(default_factory=list)
+
+
+class _Reader(HTMLParser):
+    """Collects the citation and caption fields, and each table row's cell texts."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.out = _Collected()
+        self._field: str | None = None
+        self._table = -1
+        self._depth = 0
+        self._row: list[str] | None = None
+        self._cell: list[str] | None = None
+
+    def handle_comment(self, data: str) -> None:
+        match = _FIELD.match(data)
+        if match is not None:
+            self._field = match[1] or None
+            if self._field is not None:
+                self.out.fields.setdefault(self._field, [])
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "table":
+            self._depth += 1
+            if self._depth == 1:
+                self._table += 1
+        elif tag == "tr" and self._depth:
+            self._row = []
+        elif tag == "td" and self._row is not None:
+            self._cell = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "table" and self._depth:
+            self._depth -= 1
+        elif tag == "td" and self._cell is not None and self._row is not None:
+            self._row.append(_clean("".join(self._cell)))
+            self._cell = None
+        elif tag == "tr" and self._row is not None:
+            self.out.rows.append((self._table, self._row))
+            self._row = None
+
+    def handle_data(self, data: str) -> None:
+        if self._cell is not None:
+            self._cell.append(data)
+        if self._field is not None:
+            self.out.fields[self._field].append(data)
+
+
+def _clean(text: str) -> str:
+    return _SPACE.sub(" ", text).strip()
+
+
+def _field_text(collected: _Collected, name: str) -> str | None:
+    return _clean("".join(collected.fields.get(name, []))) or None
+
+
+def _own_cite(citation: str | None, label: str) -> str | None:
+    """``Chapter 15.140 RCW`` → ``15.140``; ``Title 15 RCW`` → ``15``."""
+    match = _CITATION.match(citation or "")
+    if match is None or match[2].upper() != label:
+        return None
+    number = match[1]
+    code = label.lower()
+    return number if is_title(number) or is_chapter(code, number) else None
+
+
+def _fits(code: str, label: str, own: str | None, cite: str) -> bool:
+    """A row's cite fits the digest: a chapter of this title, or a section of this chapter."""
+    separator = "." if label == "RCW" else "-"
+    if own is None:
+        return is_chapter(code, cite) or is_section(code, cite)
+    if is_title(own):
+        return is_chapter(code, cite) and cite.startswith(f"{own}{separator}")
+    return is_section(code, cite) and cite.startswith(f"{own}{separator}")
+
+
+def _retired_word(caption: str) -> str | None:
+    match = _RETIRED.match(caption)
+    if match is None:
+        return None
+    return (match["word"] or match["recodified"]).lower()
+
+
+def parse_digest(wire: bytes, label: str) -> Digest:
+    """Read one title or chapter digest of the ``label`` code (``RCW`` or ``WAC``)."""
+    reader = _Reader()
+    reader.feed(wire.decode("utf-8", errors="replace").lstrip("\ufeff"))
+    reader.close()
+    collected = reader.out
+    code = label.lower()
+    own = _own_cite(_field_text(collected, "Citations"), label)
+    first_table: int | None = None
+    rows: list[DigestRow] = []
+    headings: list[str] = []
+    unread: list[str] = []
+    for table, cells in collected.rows:
+        texts = [c for c in cells if c]
+        if not texts:
+            continue
+        if len(cells) == 1:
+            headings.append(texts[0])
+            continue
+        cite, caption = cells[-2], cells[-1]
+        if not _fits(code, label, own, cite):
+            unread.append(" ".join(texts))
+            continue
+        if first_table is None:
+            first_table = table
+        retired = RETIRED_FORMERLY_CODIFIED if table != first_table else _retired_word(caption)
+        rows.append(DigestRow(len(rows) + len(unread) + 1, cite, caption, retired))
+    return Digest(
+        cite=own,
+        caption=_field_text(collected, "CaptionsTitles"),
+        rows=tuple(rows),
+        headings=tuple(headings),
+        unread=tuple(unread),
+    )

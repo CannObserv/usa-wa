@@ -21,6 +21,10 @@ from usa_wa_adapter_legislature.caucus.transport import (
     configure_caucus_backoff,
     configure_caucus_rate_limit,
 )
+from usa_wa_adapter_legislature.ocrfiles.transport import (
+    configure_ocrfiles_backoff,
+    configure_ocrfiles_rate_limit,
+)
 from usa_wa_adapter_legislature.roster_pdf.transport import configure_leg_rate_limit
 from usa_wa_adapter_legislature.transport import (
     WSL_BASE_URL,
@@ -33,9 +37,9 @@ CASSETTE_DIR = Path(__file__).parent / "cassettes"
 
 @pytest.fixture(autouse=True)
 def _no_courtesy_rate_limits() -> None:
-    """Disable the package's courtesy limiters — WSL (#77), ``leg.wa.gov`` (#236) and the
-    caucus hosts (#647) — so a cassette-replayed SOAP call or a respx-mocked GET never incurs
-    the production inter-request sleep.
+    """Disable the package's courtesy limiters — WSL (#77), ``leg.wa.gov`` (#236), the
+    caucus hosts (#647) and the OCR file server (#761) — so a cassette-replayed SOAP call or a
+    respx-mocked GET never incurs the production inter-request sleep.
 
     Lives here, not at the workspace root (#185). CR #77 hoisted it up on the theory
     that a WSL-cassette test could appear in any package; none did — this is the only
@@ -49,6 +53,9 @@ def _no_courtesy_rate_limits() -> None:
     configure_wsl_rate_limit(0.0)
     configure_leg_rate_limit(0.0)
     configure_caucus_rate_limit(0.0)
+    # The OCR file server's floor (#761) clamps to 1 s, except through this seam.
+    configure_ocrfiles_rate_limit(0.0, below_floor=True)
+    configure_ocrfiles_backoff(())
     # The caucus transport's retry backoff (#647 CR 9) is a sleep too: no retries here.
     configure_caucus_backoff(())
 

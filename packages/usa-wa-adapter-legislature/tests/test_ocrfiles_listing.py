@@ -1,0 +1,161 @@
+"""The IIS directory-listing parser (#761): numbers, never the spacing (audit findings 2, 3, 11)."""
+
+from __future__ import annotations
+
+import pytest
+from ocrfiles_fakes import ocr_url, ocr_wire
+
+from usa_wa_adapter_legislature.ocrfiles.listing import (
+    DirName,
+    ListingEntry,
+    UnreadableListing,
+    chapter_sections,
+    digest_url,
+    parse_listing,
+    read_dir_name,
+    root_titles,
+    title_contents,
+)
+
+ROOT = "https://lawfilesext.leg.wa.gov/Law/RCW/"
+
+
+def _entries(name: str) -> list[ListingEntry]:
+    return parse_listing(ocr_wire(name), ocr_url(name))
+
+
+def test_every_entry_of_the_rcw_root_has_its_date_and_an_absolute_https_href():
+    entries = _entries("rcw_root_listing")
+    assert len(entries) == 102  # 101 titles + Images/
+    first = entries[0]
+    assert first == ListingEntry(
+        name="Images",
+        href="https://lawfilesext.leg.wa.gov/Law/RCW/Images/",
+        modified="2026-12-14T12:41",
+        size=None,
+        is_dir=True,
+    )
+    assert entries[1].modified == "2026-10-22T06:22"  # " 6:22 AM": padded, read as a number
+
+
+def test_the_parent_link_is_not_an_entry():
+    assert all("[To Parent" not in e.name for e in _entries("rcw_root_listing"))
+
+
+def test_files_carry_their_size():
+    entries = _entries("rcw_chapter_69_50_listing")
+    digest = next(e for e in entries if e.name.endswith("CHAPTER.htm"))
+    assert digest.size == 102478
+    assert digest.is_dir is False
+    assert digest.modified == "2026-10-22T06:27"
+    pm = next(e for e in entries if e.name.endswith(".372.htm"))
+    assert pm.modified == "2024-07-12T15:18"  # 3:18 PM
+
+
+@pytest.mark.parametrize(
+    ("name", "read"),
+    [
+        ("RCW  15  TITLE", DirName("RCW", "TITLE", "15")),
+        ("RCW   9A TITLE", DirName("RCW", "TITLE", "9A")),  # the padding's last column
+        ("RCW  28A TITLE", DirName("RCW", "TITLE", "28A")),
+        ("RCW  15   TITLE", DirName("RCW", "TITLE", "15")),  # the title-digest directory
+        ("RCW  15 . 04  CHAPTER", DirName("RCW", "CHAPTER", "15.04")),
+        ("RCW  15 .140  CHAPTER", DirName("RCW", "CHAPTER", "15.140")),
+        ("RCW  43 . 20A CHAPTER", DirName("RCW", "CHAPTER", "43.20A")),
+        ("WAC 314  TITLE", DirName("WAC", "TITLE", "314")),
+        ("WAC 314 - 55  CHAPTER", DirName("WAC", "CHAPTER", "314-55")),
+        ("RCW 15 TITLE", DirName("RCW", "TITLE", "15")),  # any spacing at all
+        ("Images", None),
+        ("RCW  15 . 04  CHAPTER.htm", None),
+        ("RCW  15 . 04  TITLE", None),  # a chapter's number where a title's belongs
+        ("WAC 314 . 55  CHAPTER", None),  # an RCW separator under the WAC
+        ("RCW  15  SECTION", None),
+    ],
+)
+def test_read_dir_name(name, read):
+    assert read_dir_name(name) == read
+
+
+def test_the_root_lists_101_titles_and_drops_images():
+    titles = root_titles(_entries("rcw_root_listing"), "RCW")
+    assert len(titles) == 101
+    numbers = [t for t, _ in titles]
+    assert "9A" in numbers and "28A" in numbers and "91" in numbers
+    assert len(set(numbers)) == 101
+    href = dict(titles)["15"].href
+    assert href == "https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2015%20%20TITLE/"
+
+
+def test_the_root_of_the_other_code_lists_nothing():
+    assert root_titles(_entries("rcw_root_listing"), "WAC") == []
+
+
+def test_title_15_holds_its_digest_directory_and_both_15_14_and_15_140():
+    contents = title_contents(_entries("rcw_title_15_listing"), "RCW", "15")
+    assert contents.digest is not None
+    assert contents.digest.name == "RCW  15   TITLE"
+    chapters = [c for c, _ in contents.chapters]
+    assert "15.14" in chapters and "15.140" in chapters
+    assert chapters[0] == "15.04"
+    assert len(chapters) == len(set(chapters))
+    assert contents.ignored == ()
+
+
+def test_wac_title_314_lists_42_chapters():
+    contents = title_contents(_entries("wac_title_314_listing"), "WAC", "314")
+    assert contents.digest is not None
+    assert len(contents.chapters) == 42
+    assert contents.chapters[0][0] == "314-01"
+
+
+def test_a_chapter_of_another_title_is_ignored_not_adopted():
+    entries = [
+        ListingEntry("RCW  16 . 04  CHAPTER", f"{ROOT}x/", "2024-07-12T08:13", None, True),
+        ListingEntry("RCW  15 . 04  CHAPTER", f"{ROOT}y/", "2024-07-12T08:13", None, True),
+        ListingEntry("notes.txt", f"{ROOT}z", "2024-07-12T08:13", 10, False),
+    ]
+    contents = title_contents(entries, "RCW", "15")
+    assert contents.digest is None
+    assert [c for c, _ in contents.chapters] == ["15.04"]
+    assert contents.ignored == ("RCW  16 . 04  CHAPTER", "notes.txt")
+
+
+def test_the_digest_url_is_the_directory_href_plus_its_own_name():
+    contents = title_contents(_entries("rcw_title_15_listing"), "RCW", "15")
+    assert digest_url(contents.digest) == ocr_url("rcw_title_15_file")
+    chapter = dict(contents.chapters)["15.140"]
+    assert digest_url(chapter) == ocr_url("rcw_chapter_15_140_file")
+    wac = dict(title_contents(_entries("wac_title_314_listing"), "WAC", "314").chapters)
+    assert digest_url(wac["314-55"]) == ocr_url("wac_chapter_314_55_file")
+
+
+def test_69_50_lists_133_sections_and_drops_six_article_markers():
+    sections = chapter_sections(_entries("rcw_chapter_69_50_listing"), "RCW", "69.50")
+    cites = [c for c, _ in sections]
+    assert len(cites) == 133
+    assert "69.50.401" in cites and "69.50.4011" in cites and "69.50.4018" in cites
+    assert not any(c.endswith("999") for c in cites)
+
+
+@pytest.mark.parametrize(
+    "wire",
+    [b"", b"<html><body>Server Error</body></html>", b"<pre>nothing here</pre>"],
+)
+def test_a_page_that_is_not_a_listing_is_refused(wire):
+    with pytest.raises(UnreadableListing):
+        parse_listing(wire, ROOT)
+
+
+def test_an_empty_directory_is_a_listing_with_no_entries():
+    wire = b'<pre><A HREF="/Law/">[To Parent Directory]</A><br><br></pre>'
+    assert parse_listing(wire, ROOT) == []
+
+
+def test_an_href_off_the_file_server_is_refused():
+    wire = (
+        b'<pre><A HREF="/Law/">[To Parent Directory]</A><br><br>'
+        b" 7/12/2024  8:13 AM        &lt;dir&gt; "
+        b'<A HREF="https://app.leg.wa.gov/x/">RCW  15  TITLE</A><br></pre>'
+    )
+    with pytest.raises(UnreadableListing):
+        parse_listing(wire, ROOT)
