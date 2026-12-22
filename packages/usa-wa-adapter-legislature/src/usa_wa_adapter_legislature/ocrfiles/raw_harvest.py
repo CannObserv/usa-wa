@@ -49,7 +49,8 @@ from __future__ import annotations
 
 import argparse
 import sys
-from collections.abc import Sequence
+import time
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -122,6 +123,11 @@ MODE_BACKFILL = "backfill"
 #: Requests per run. The backfill's is the approved per-night cap (2026-12-22); the refresh's
 #: keeps the nightly inside its ``TimeoutStartSec=1800`` (~11 minutes at a second apiece).
 DEFAULT_MAX_REQUESTS = {MODE_REFRESH: 600, MODE_BACKFILL: 1600}
+
+#: Minutes per run, the other bound. The refresh's keeps the nightly (about 7 minutes, bounded
+#: at 30) clear even when transient retries (30 s, then 90 s each) slow the host; the
+#: backfill's fits its unit's TimeoutStartSec.
+DEFAULT_BUDGET_MINUTES = {MODE_REFRESH: 12.0, MODE_BACKFILL: 50.0}
 
 #: More resources never fetched than this is a backfill's worth, left to the backfill unit; a
 #: handful (the chapters a publication adds) is the refresh's.
@@ -236,10 +242,12 @@ class _CodeHarvest:
         *,
         max_requests: int,
         out: dict[str, Any],
+        over_budget: Callable[[], str | None],
     ) -> None:
         self.code = code
         self.client = client
         self.max_requests = max_requests
+        self.over_budget = over_budget
         self.out = out
         self.store = RawStore(root, code.slug)
         self.state = CodeState.load(self.store, code)
@@ -255,6 +263,8 @@ class _CodeHarvest:
         """GET one resource and record the answer; ``None`` when it failed."""
         if self.client.requests >= self.max_requests:
             raise _CapReached(f"the {self.max_requests}-request cap is spent")
+        if (spent := self.over_budget()) is not None:
+            raise _CapReached(spent)
         self.asked.add(rid)
         held = self.state.history(rid).newest_ok if conditional else None
         try:
@@ -491,11 +501,20 @@ async def harvest_ocrfiles_raw(
     mode: str = MODE_REFRESH,
     codes: Sequence[OcrCode] = OCR_CODES,
     max_requests: int | None = None,
+    budget_minutes: float | None = None,
     backfill_limit: int = BACKFILL_LIMIT,
+    clock: Callable[[], float] = time.monotonic,
 ) -> OcrHarvestSummary:
-    """Probe every code, then fetch what each lacks, until done or the cap is spent."""
+    """Probe every code, then fetch what each lacks, until done or the cap or the budget is
+    spent."""
     root = Path(root)
     cap = DEFAULT_MAX_REQUESTS[mode] if max_requests is None else max_requests
+    minutes = DEFAULT_BUDGET_MINUTES[mode] if budget_minutes is None else budget_minutes
+    deadline = clock() + minutes * 60
+
+    def over_budget() -> str | None:
+        return f"the {minutes:g}-minute budget is spent" if clock() >= deadline else None
+
     summary = OcrHarvestSummary(mode=mode, max_requests=cap)
     async with OcrFilesClient() as client:
         harvests = [
@@ -505,6 +524,7 @@ async def harvest_ocrfiles_raw(
                 client,
                 max_requests=cap,
                 out=summary.codes.setdefault(code.cite, _outcome()),
+                over_budget=over_budget,
             )
             for code in codes
         ]
@@ -567,6 +587,16 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
         ),
     )
     parser.add_argument(
+        "--budget-minutes",
+        type=float,
+        default=None,
+        help=(
+            "Stop, resumable, once this many minutes have passed (default "
+            f"{DEFAULT_BUDGET_MINUTES[MODE_REFRESH]:g} refresh, "
+            f"{DEFAULT_BUDGET_MINUTES[MODE_BACKFILL]:g} backfill)."
+        ),
+    )
+    parser.add_argument(
         "--backfill-limit",
         type=int,
         default=BACKFILL_LIMIT,
@@ -606,6 +636,7 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
             mode=args.mode,
             codes=codes,
             max_requests=args.max_requests,
+            budget_minutes=args.budget_minutes,
             backfill_limit=args.backfill_limit,
         )
     return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)

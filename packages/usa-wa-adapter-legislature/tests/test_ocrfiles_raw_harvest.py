@@ -143,6 +143,15 @@ class TestBackfill:
             "/Law/LawPublishInfo/WacPublishInfo.xml",
         ]
 
+    async def test_a_spent_budget_pauses_it_like_the_cap(self, tmp_path, published) -> None:
+        """The nightly's TimeoutStartSec bounds the refresh in time, not only in requests: a
+        slow or retrying host must not cost the chain its publish."""
+        ticks = iter(range(0, 10_000, 60))  # a minute per look at the clock
+        summary = await _backfill(tmp_path, budget_minutes=3.5, clock=lambda: next(ticks))
+        assert summary.paused == "the 3.5-minute budget is spent"
+        assert 0 < summary.requests < 15
+        assert not summary.degraded
+
     async def test_one_code_alone(self, tmp_path, published) -> None:
         summary = await _backfill(tmp_path, codes=(CODE,))
         assert set(summary.codes) == {"wac"}

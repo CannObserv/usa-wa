@@ -445,6 +445,8 @@ HARVESTS = (
     "usa_wa_adapter_sos.raw_harvest",
     # #695: the day-one Journals, nightly
     "usa_wa_adapter_legislature.leg_documents.raw_harvest",
+    # #761: the RCW and WAC refresh, last
+    "usa_wa_adapter_legislature.ocrfiles.raw_harvest",
 )
 
 
@@ -660,6 +662,31 @@ def test_a_failed_journal_capture_is_counted_and_the_build_still_runs(run_nightl
     assert code == 1
     assert DBT_CONFORMED in _stages(lines)
     assert lines[-1].startswith(f"pipeline-nightly: failed stage: {JOURNALS} (exit 4)")
+
+
+OCRFILES = "usa_wa_adapter_legislature.ocrfiles.raw_harvest"
+
+
+def test_the_rcw_and_wac_refresh_is_the_last_harvest_before_the_first_build(run_nightly):
+    """#761: its own stage after the journals, so a lawfilesext failure is contained and named
+    on its own. Bare: the module's default is the capped refresh, which fits the unit's
+    TimeoutStartSec, and defers each code to the backfill unit while its backfill is
+    outstanding."""
+    code, lines = run_nightly()
+    assert code == 0
+    stages = _stages(lines)
+    assert stages.index(OCRFILES) == stages.index(JOURNALS) + 1
+    assert stages.index(OCRFILES) < stages.index(DBT_INPUTS)
+    assert _argv(lines, OCRFILES).endswith(f"-m {OCRFILES}")
+
+
+def test_a_failed_ocrfiles_refresh_is_counted_and_the_build_still_runs(run_nightly):
+    """One odd WAC chapter, or the file server down, must never cost bills or legislators
+    their publish (spec § Dataset contracts)."""
+    code, lines = run_nightly(STUB_FAIL=OCRFILES, STUB_RC="4")
+    assert code == 1
+    assert DBT_CONFORMED in _stages(lines)
+    assert lines[-1].startswith(f"pipeline-nightly: failed stage: {OCRFILES} (exit 4)")
 
 
 LEGISLATION = "usa_wa_adapter_legislature.legislation.raw_harvest"
