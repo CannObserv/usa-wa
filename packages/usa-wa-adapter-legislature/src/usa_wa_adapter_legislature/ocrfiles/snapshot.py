@@ -126,6 +126,10 @@ VERDICT_LEFTOVER = "leftover"
 VERDICT_OUTSTANDING = "outstanding"
 
 
+#: A hyphen, or a dash that stands for one in a WAC cite.
+_DASH = "[-\u2010-\u2015]"
+
+
 @dataclass(frozen=True)
 class Attempt:
     """One recorded fetch of one resource."""
@@ -231,15 +235,20 @@ def fell_back(resource_id: str, history: History, at: str) -> bool:
     )
 
 
-def _names(digest: Digest, chapter: str) -> bool:
+def names_chapter(digest: Digest, chapter: str) -> bool:
     """Whether a title digest names ``chapter`` anywhere: a retired row, a one-cell row or one
-    whose cite didn't read counts, however it pads the number (the listing then decides, and
-    trouble stays loud)."""
+    whose cite didn't read counts, however it spaces the number or draws its dash (the listing
+    then decides, and trouble stays loud)."""
     if any(row.cite == chapter for row in digest.rows):
         return True
-    spelled = r"\s*".join(re.escape(part) for part in re.split(r"([.-])", chapter))
-    number = re.compile(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)")
+    spelled = r"\s*".join(_DASH if c == "-" else re.escape(c) for c in chapter)
+    number = re.compile(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)", re.IGNORECASE)
     return any(number.search(text) for text in (*digest.unread, *digest.headings))
+
+
+def _whole(wire: bytes) -> bool:
+    """Whether a page was served to its end: every digest held closes its ``html``."""
+    return wire.rstrip().lower().endswith(b"</html>")
 
 
 @dataclass(frozen=True)
@@ -559,20 +568,21 @@ class CodeState:
 
         The digest decides only when it is current as of ``at`` (the anchor, or when the
         listing was fetched: an older digest can't name a newer listing's new chapters), is
-        that title's own, and names at least half the listed chapters: one read only in part (a
-        caption alone reads as a digest) must not take its title's other chapters out of the
-        law. Otherwise the listing decides."""
+        that title's own, was served whole (:func:`_whole`), and names at least one listed
+        chapter: one cut short, or a caption alone, reads as a digest but must not take its
+        title's chapters out of the law. Otherwise the listing decides."""
         rid = title_digest_id(self.code.cite, title)
         history = self.history(rid)
         if contents.digest is None or history.newest_ok is None:
             return frozenset()
         if settled(history, at) or self._need(rid, contents.digest.modified, at) is not None:
             return frozenset()
-        digest = parse_digest(self.wire(history.newest_ok), self.code.label)
-        if digest.cite != title:
+        wire = self.wire(history.newest_ok)
+        digest = parse_digest(wire, self.code.label)
+        if digest.cite != title or not _whole(wire):
             return frozenset()
-        unnamed = frozenset(c for c, _entry in contents.chapters if not _names(digest, c))
-        return unnamed if 2 * len(unnamed) <= len(contents.chapters) else frozenset()
+        unnamed = frozenset(c for c, _entry in contents.chapters if not names_chapter(digest, c))
+        return unnamed if len(unnamed) < len(contents.chapters) else frozenset()
 
     def known_leftovers(self, title: str) -> frozenset[str]:
         """The leftovers of ``title`` as of its newest held digest, judged against the listing

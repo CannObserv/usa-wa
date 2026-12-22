@@ -11,6 +11,7 @@ from ocrfiles_fakes import HOST, FakeCode, FakeOcrServer, ocr_wire, small_rcw, s
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import STATUTE
+from usa_wa_adapter_legislature.ocrfiles.digest import Digest
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
     MODE_BACKFILL,
     MODE_REFRESH,
@@ -36,6 +37,7 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     Assessment,
     Attempt,
     CodeState,
+    names_chapter,
 )
 
 URL = "https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/RcwPublishInfo.xml"
@@ -609,18 +611,27 @@ class TestLeftovers:
         assert assessment.leftover == []
         assert assessment.chapters == 3
 
-    async def test_a_digest_naming_under_half_its_chapters_decides_nothing(
-        self, tmp_path, server
-    ) -> None:
-        """One read only in part must not take the rest of its title out of the law."""
+    async def test_a_digest_cut_short_decides_nothing(self, tmp_path, server) -> None:
+        """Every digest held ends in ``</html>`` (2026-12-22): one that doesn't was cut off,
+        and must not take the rest of its title out of the law."""
         rcw = small_rcw()
-        rcw.titles["15"]["15.150"] = [("15.150.010", "New.")]
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        server.files[url].body = server.files[url].body.split(b"<td>15.140</td>")[0]
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assert state.assess(state.anchor()).leftover == []
+
+    async def test_a_small_title_may_be_mostly_leftovers(self, tmp_path, server) -> None:
+        rcw = small_rcw()
+        rcw.titles["15"]["15.150"] = [("15.150.010", "Old.")]
         rcw.unnamed = {"15.140", "15.150"}
         rcw.publish(server)
         small_wac().publish(server)
         await _backfill(tmp_path)
         state = _state(tmp_path)
-        assert state.assess(state.anchor()).leftover == []
+        assert state.assess(state.anchor()).leftover == ["rcw-digest:15.140", "rcw-digest:15.150"]
 
     async def test_a_chapter_in_a_one_cell_row_is_named(self, tmp_path, server) -> None:
         rcw = small_rcw()
@@ -654,6 +665,7 @@ class TestLeftovers:
             (("15.140", "Repealed."), True),  # named, though it says it left the code
             (("Chapter 15.140*", "HEMP"), True),  # a row that fits no shape, still its number
             (("15 .140", "HEMP"), True),  # the listings' padding
+            (("15.14 0", "HEMP"), True),
             (("15.1401 x", "HEMP"), False),
             (("15.140A x", "HEMP"), False),
         ],
@@ -669,6 +681,23 @@ class TestLeftovers:
         await _backfill(tmp_path)
         state = _state(tmp_path)
         assert state.assess(state.anchor()).leftover == ([] if named else ["rcw-digest:15.140"])
+
+
+@pytest.mark.parametrize(
+    ("chapter", "text", "named"),
+    [
+        ("42.17A", "42.17 A Campaign disclosure", True),
+        ("42.17A", "42.17a Campaign disclosure", True),
+        ("314-55", "314\u201155 Licenses", True),  # a non-breaking hyphen
+        ("314-55", "314\u201355 Licenses", True),
+        ("314-55", "314-551 Licenses", False),
+        ("42.17A", "42.17 Administration", False),
+        ("55.66", "1855.66", False),
+    ],
+)
+def test_a_cite_that_did_not_read_still_names_its_chapter(chapter, text, named) -> None:
+    digest = Digest(cite=None, caption=None, rows=(), headings=(), unread=(text,))
+    assert names_chapter(digest, chapter) is named
 
 
 class TestNewestComplete:
