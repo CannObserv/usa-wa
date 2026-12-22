@@ -1,0 +1,360 @@
+# Preserved text: keeping the bills and amendments themselves (#748)
+
+**Status:** design. The owner decided D1–D6 on 2026-12-22 (§ Decisions). Approval of the whole
+spec, and of the request budget in § Network budget, is pending. **Issues:** #748 (this design),
+#719 (amendments), #28 (bills) · **Waiting on it:** #762 (section text), and through it #764, #765
+and #766 · **Epics:** #642, #754 · **Builds on:**
+[the text audit](../research/2026-12-22-preserved-text-audit.md),
+[the RCW and WAC design](2026-12-21-rcw-wac-design.md), the backup (#434,
+[RECOVERY.md](../RECOVERY.md)).
+
+## Intent
+
+This service publishes what bills and amendments *are*: number, sponsor, status, actions. It
+links to their text on the Legislature's file server and keeps none of it.
+
+That isn't enough, for two reasons:
+
+- **The text changes under the link.** The server rewrites a bill when it is introduced and an
+  amendment when it is acted on, and keeps no earlier copy (audit, finding 3).
+- **Later work reads the text.** #766 needs a bill's struck and added words to show what it would
+  change in a statute. A separate git project wants the law's text by date (#762).
+
+So this service fetches each document's text, keeps every version it sees, and publishes a dataset
+that says which bytes are which document.
+
+## Decisions (owner, 2026-12-22)
+
+| | Decision |
+|---|---|
+| **D1. Scope and order** | `Bills` and `Amendments`. **2027-28 and 2025-26 before 2027-01-11, to prove the whole path.** Then earlier bienniums, as far back as the time allows, up to that date. Then quiet: during session only 2027-28 is fetched. The rest of history resumes after 2027-04-25. |
+| **D2. Format** | HTM only. The PDF links stay as citations. |
+| **D3. Store** | A new bucket, plus a compressed local copy the pipeline reads. The VM's disk can be enlarged if needed. |
+| **D4. Published row** | A new dataset with one row per captured version, carrying the `sha256` and a `gs://` address |
+| **D5. New version** | Every distinct file is a version. No "only the action line changed" flag until there are real pairs to test it on. |
+| **D6. Readers** | Public access off. Only the backup account has access now. The git project's account gets read-only access when it exists. |
+
+## Goals, non-goals, anti-goals
+
+**Goals**
+
+- Every version of every 2027-28 bill and amendment text that a nightly look can catch.
+- 2025-26 complete, as the proof that the path works at full size.
+- One store for all preserved text, #762's sections included.
+- An outside reader can go from a published row to the bytes with nothing but read access.
+
+**Non-goals**
+
+- Reading the text. Normalizing sections is #762's, and interpreting bills is #766's.
+- PDFs, bill reports, digests and the other document classes.
+- Catching a file that is created and rewritten between two nightly looks.
+
+**Anti-goals.** Each would be a failure even if the code worked:
+
+- **Overwriting or deleting a captured version.**
+- **Publishing an address that doesn't resolve.** A row appears only once its bytes are in the
+  bucket.
+- **Crowding the file server in session,** when the public is reading bills there.
+- **A failed text fetch holding back the nightly** for legislators, bills and everything else.
+
+## How it works
+
+```
+08:00  nightly pipeline   WSL document lists (2 calls) → raw/
+                          publish: rows for text already confirmed in the bucket
+08:45  text harvest       lists → plan → GET new and changed files → text/ (compressed)
+10:17  nightly backup     raw/ → backup bucket (as today)
+                          text/ → text bucket, then a receipt of what is confirmed there
+13:30  text history       same harvest, older bienniums; enabled only inside its window
+```
+
+All times are UTC. A document changed on Monday is fetched and uploaded early Tuesday and
+published early Wednesday.
+
+### The text store
+
+**A second root beside `raw/`: `text/`** (`USA_WA_TEXT_ROOT`, git-ignored), with the raw store's
+layout:
+
+```
+text/<source>/objects/<aa>/<sha256>.gz     one file per distinct body
+text/<source>/runs/<run_id>.json           what each run asked for and got
+text/<source>/latest.json                  rebuildable index
+```
+
+- **The address is the SHA-256 of the original bytes,** not of the compressed file. The bytes are
+  stored exactly as served, undecoded: the 1991-92 files are `windows-1252`.
+- **It is a sibling class of `RawStore` in `clearinghouse_core`,** sharing its manifests, index and
+  locking. Only the object read and write differ. How the code is shared is the builder's choice.
+- **Why not under `raw/`:**
+  - `stg_raw_fetches` would gain a row per document, about 310 bytes each in every nightly
+    version.
+  - The backup would copy it all into the bucket that holds the database dumps.
+- **The weekly integrity sweep covers it too,** with its own cursor and byte budget: decompress,
+  hash, compare with the name.
+- **Source slugs:** `usa_wa_bill_text` for this issue. #762 adds its text under its own two slugs,
+  in the same store.
+
+**Size.** About 1.3 GB compressed for all history `[estimate]`, plus up to about 0.5 GB because
+180,000 small files round up to whole disk blocks. `/` has 6.9 GB free.
+
+### The harvest
+
+One subpackage, `usa_wa_adapter_legislature.bill_text`, with a pure planner and a job:
+
+```
+python -m usa_wa_adapter_legislature.bill_text.harvest
+    [--mode nightly|history] [--biennium YYYY-YY ...] [--max-requests N] [--budget-minutes M]
+```
+
+**1. The lists.** WSL's `GetAllDocumentsByClass(biennium, class)` names every document. The nightly
+already fetches `Amendments` for the current biennium (#719). It gains `Bills`, recorded as
+`bill-documents:<biennium>` beside `amendment-documents:<biennium>`, with #719's rule for a
+biennium WSL hasn't opened yet: counted, and not a failure.
+
+**2. The plan.** For each listed document, compare the list with what `text/` holds:
+
+| Held | Action |
+|---|---|
+| Never captured | GET |
+| Captured, and the list's `HtmLastModifiedDate` is the one recorded then | nothing |
+| Captured, and the date differs | conditional GET with the held `ETag` |
+
+- **The comparison is between two list values,** never between the list and the server's
+  `Last-Modified`. The two can disagree on old files (audit, finding 2).
+- **Order:** never-captured first, then changed, newest list date first. A run that hits its cap
+  leaves the least urgent.
+- **The URL comes from the list,** never built from a name (audit, finding 2).
+
+**3. The record.** Resource ids are `bill-text:<biennium>:<class>:<name>`. Each entry keeps the
+URL, `ETag`, `Last-Modified` and the list's two HTM dates. A 304 is recorded as `not_modified`
+with the new list date, so the document isn't asked for again. The `ocrfiles` harvest records the
+same way.
+
+**4. The 404s.** A listed document the server doesn't have is recorded `absent`. The run reports
+degraded the first time; a second 404 in a later run settles it until its list date moves.
+
+**5. Politeness.** It reuses `ocrfiles.transport` (the client, the one-a-second limiter,
+`https_url`) and takes the `ocrfiles` lock. If the lock is held, it stops with a warning and the
+next run catches up.
+
+**Prefiled 2027-28 bills.** They are rewritten when session opens, so only copies taken before
+2027-01-11 show the prefiled form. WSL's list may not be open by then: on 2026-12-18 the 2027-28
+`Amendments` list was refused.
+
+- **First, ask for the `Bills` list.** The nightly does this from the day it ships.
+- **Until it answers, plan from two directory listings** a night, `House Bills` and
+  `Senate Bills`. There the file name is always the document's name: 8,105 of 8,105 in the two
+  bienniums held. Resolutions and memorials break that rule, so they wait for the list.
+- **Whether those directories exist yet for 2027-28 is unknown.** A 404 means there is nothing to
+  do.
+- When the list opens it takes over. Its dates differ in form from a listing's, so the first
+  listed night re-checks each file with a conditional GET.
+
+### The upload
+
+The nightly backup (`usa_wa_api.backup`) gains a third part beside the database dump and the
+`raw/` mirror:
+
+- **It mirrors `text/` to the text bucket,** create-only, by the same rules as `raw/`: hash first,
+  refuse a mismatch, never overwrite, never delete.
+- **Objects are uploaded uncompressed,** as `<source>/objects/<aa>/<sha256>`. A reader can check
+  the hash against the name with no knowledge of our compression. Run manifests go up as they are.
+- **It uses the existing key.** `co-usa-wa-backup` gets the same two create-only roles on the new
+  bucket. There is no second credentialed unit.
+- **A failure is its own.** Any of the three parts failing fails the run and sends the email; none
+  stops the others. With no text bucket configured, the part is skipped with a warning, so the
+  code can ship first.
+
+**The receipt.** After a pass, the job writes the ids of the runs whose manifest and objects are
+all in the bucket, to a local file the pipeline can read. The pipeline publishes only versions from
+those runs.
+
+- The unit's file system is read-only and its user is temporary, so the file needs one writable
+  directory outside `/home`, owned by a dedicated group. The pipeline only reads it.
+- **#670 needs the same thing** (upload, then a receipt, then act on it). Whichever is built first
+  builds the mechanism for both.
+
+### The dataset
+
+**`legislative_document_versions`**, conformed tier, schema `1.0.0`, partitioned by `biennium`:
+one row per document per **unbroken run of identical bytes**. A file that changes and changes back
+gets a third row.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `biennium`, `document_class`, `document_name` | text, key | `2025-26`, `Bills`, `1217-S` |
+| `captured_at` | timestamp, key | when this service first fetched this version |
+| `superseded_at` | timestamp | when it first fetched the next one. Null while newest |
+| `document_type` | text | WSL's `Type`: `House Bills`, `Session Laws` |
+| `document_kind` | text | WSL's `ShortFriendlyName`: `Substitute Bill`. For an amendment, its short description |
+| `bill_id` | text | WSL's `BillId` |
+| `bill_key` | text | the bill, by (`biennium`, `bill_id`) in `bill_versions`. Null when it doesn't match |
+| `raw_sha256` | text | the address of the bytes |
+| `raw_uri` | text | `gs://<bucket>/usa_wa_bill_text/objects/<aa>/<sha256>` |
+| `raw_bytes` | integer | size, uncompressed |
+| `htm_url`, `pdf_url` | text | where the document was, at capture |
+| `document_created_at`, `document_modified_at` | timestamp | the list's HTM dates at capture, as UTC |
+| `source`, `resource_id` | text | the list the row was read from, as in every conformed dataset (#313) |
+
+- **`bill_key` is a link, not an identity.** An original bill and its engrossed text can carry the
+  same `BillId`.
+- **Two columns describe the document, not the version:** `document_kind` and `bill_id` come from
+  the newest list, because WSL updates them. The URL and dates are kept as of capture.
+- **Times:** `captured_at` is when we looked, not when the document changed.
+  `document_modified_at` is the better date for that.
+- **A document that leaves WSL's list keeps its rows.** Everywhere else in the catalog, absence
+  means retraction. Here the row says "we hold this text", which stays true.
+- **Joining amendments:** (`biennium`, `document_name`) with `document_class = 'Amendments'` matches
+  `amendments` on (`biennium`, `name`). It finds a document for all but 16 of 36,121 rows.
+- **`min_rows`** is set from the first complete 2025-26 build. The usual 10% shrink gate applies.
+
+**Adding later, without a breaking change:** `text_sha256` and `text_uri` for normalized text, and
+D5's flag.
+
+## Network budget
+
+**Needs the owner's approval; the numbers are proposals.** The rate never passes one request a
+second, and every run sends the generic User-Agent.
+
+| What | Requests | When (UTC) |
+|---|---|---|
+| Nightly `Bills` list | 1 WSL call, up to 4.8 MB | in the 08:00 pipeline |
+| Nightly text, 2027-28 | up to **1,000** to `lawfilesext` | 08:45, daily, session included |
+| Older lists | 20 WSL calls once: 16 `Bills`, 4 `Amendments` | with the first history run |
+| History text | up to **10,000 a day** to `lawfilesext`, about 2 h 50 min | 13:30, from the day it ships to 2027-01-10; then from 2027-04-26 |
+
+- **Why 10,000 a day.** It decides how far back history gets by 01-10. With a first run on 12-30
+  there are 12 runs:
+
+  | Daily cap | Requests by 01-10 | Reaches |
+  |---|---|---|
+  | 1,600 (the RCW backfill's cap) | 19,200 | 2025-26 and nearly all of 2023-24 |
+  | 5,000 | 60,000 | back to 2015-16 |
+  | **10,000** | 120,000 | **back to 2005-06** |
+
+  A biennium is 8,000 to 12,000 documents; all 18 are about 180,000 `[estimate]`. Each day's
+  delay costs one run.
+- **Order:** 2025-26 first, then newest to oldest. A biennium is finished before the next starts,
+  so what is held is easy to state.
+- **Not shared with the RCW and WAC cap.** That cap counts the two `usa_wa_ocr_*` sources. This
+  budget is its own, on the same lock and limiter.
+- **It keeps clear of** 08:00–08:30 and, while the RCW backfill's timer is on, 12:15–13:10.
+- **The history job refuses to start** from 2027-01-11 to 2027-04-25, in code, whatever its timer
+  says.
+- **Nothing is fetched from `app.leg.wa.gov`.**
+
+**The publish freeze (2027-01-08 → 01-14)** bars history-changing publishes.
+
+- **The dataset's first publish** lands by 01-07 or waits until after 01-14.
+- **Once published,** newly captured versions are added during the freeze as usual. They add rows
+  and change none. (The spec's call; the owner can override it.)
+- Fetching carries on through the freeze either way.
+
+## The bucket: commands for the owner
+
+This host has no `gcloud` and no right to create a bucket. From a workstation with the roles
+RECOVERY.md § Provisioning names:
+
+```bash
+PROJECT=co-gcs
+BUCKET=co-gcs-usa-wa-text
+WRITER=co-usa-wa-backup@$PROJECT.iam.gserviceaccount.com
+LOCATION=$(gcloud storage buckets describe gs://co-gcs-usa-wa-backup --format="value(location)")
+echo "location: $LOCATION"    # must print one
+
+gcloud storage buckets create "gs://$BUCKET" --project="$PROJECT" --location="$LOCATION" \
+    --uniform-bucket-level-access --public-access-prevention
+for role in roles/storage.objectCreator roles/storage.objectViewer; do
+    gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" \
+        --member="serviceAccount:$WRITER" --role="$role"
+done
+gcloud storage buckets get-iam-policy "gs://$BUCKET" \
+    --flatten="bindings[].members" --format="table(bindings.role, bindings.members)"
+```
+
+- **No lifecycle rule:** nothing here is ever deleted. Standard storage class, because the set is
+  small and readers may come at any time.
+- **The git project's reader, later (D6):** one `roles/storage.objectViewer` binding for its
+  account, on this bucket only.
+- On the host: add `USA_WA_TEXT_BUCKET=co-gcs-usa-wa-text` to `/etc/usa-wa/backup.env`.
+- Prove it as RECOVERY.md does: a create succeeds, an overwrite and a delete both answer 403. The
+  probe object stays, because nothing can delete it, so name it `probe/<timestamp>`.
+
+## Build order
+
+Three pull requests, so that capture starts first. Text is safe on the host before the bucket
+exists.
+
+| PR | What | Lets us |
+|---|---|---|
+| **A** | The text store, the `Bills` list, the harvest in both modes, two timers, the integrity sweep | start fetching 2027-28 and 2025-26 |
+| **B** | The upload and the receipt. Needs the bucket | hold the text off the host |
+| **C** | The staging and conformed models and the published dataset. Needs a confirmed 2025-26 | publish, by 01-07 or after 01-14 |
+
+**It is proven when:**
+
+- all 10,456 listed 2025-26 documents are captured or settled absent;
+- every object hashes to its name, on the host and in the bucket;
+- a published row's `raw_uri`, fetched with read-only access, hashes to its `raw_sha256`;
+- a second night asks only for what the lists say changed;
+- `text/` restored from the bucket into an empty directory equals the original.
+
+The build also updates RECOVERY.md (provisioning, restore), COMMANDS.md, ENVIRONMENT.md,
+PIPELINE-PUBLICATION.md, the unit tables in DEPLOYMENT.md, and the module reference.
+
+## Approaches considered
+
+**The store (D3)**
+
+- **A. The raw store, as every source does.** No new code. But the full history uncompressed is
+  about 6.5 GB, the ledger grows with every document, and the backup bucket can't be opened to the
+  git project.
+- **B. A new bucket only, written by the harvester.** No disk used. But the harvester needs a
+  second GCS key, and the pipeline can't read GCS, so every parser change would download the text
+  again.
+- **C. A new bucket plus a compressed local copy: chosen.** The pipeline keeps reading local
+  files, and one credentialed job does all the uploading. It costs about 1.8 GB of disk and a
+  day's delay before a row is published.
+
+**Finding what changed**
+
+- **WSL's list: chosen.** One call, exact dates, and the bill each document belongs to.
+- **Directory listings.** 16 requests for the same dates plus sizes, but no `BillId` and no names
+  for resolutions. Used only until the 2027-28 list opens.
+- **A conditional GET for every document.** 10,000 requests a night to learn what one list says.
+
+## For later issues
+
+**#762, section text.** This settles the question its spec left open:
+
+- Section HTML goes to `text/`, not `raw/`, under `usa_wa_ocr_statute` and `usa_wa_ocr_code`. The
+  chapter listings stay in `raw/`.
+- `raw_uri` is `gs://co-gcs-usa-wa-text/<source>/objects/<aa>/<sha256>`, and `text_uri` has the same
+  form. Normalized text is one more object in the same store, recorded by its own run manifest, so
+  it is uploaded and confirmed the same way.
+- The fallback of putting text inline in a dataset isn't needed.
+
+**#764, #765, #766.** They read text from the local store, offline. #766 should expect at least five
+markup dialects (audit, finding 5).
+
+**#670, dataset retention.** Share the receipt. Don't put old dataset versions in this bucket: an
+outside project will read it.
+
+## Left to the builder
+
+- Module, class and staging-model names, and how the text store shares `RawStore`'s code.
+- The receipt's exact format, directory and group. The backup user must not be able to make the
+  pipeline read anything but the receipt.
+- Retry and backoff values, manifest size, time budgets per run, and `min_rows`.
+- Whether the text integrity sweep is its own timer or part of the weekly one.
+
+## Known limits
+
+- **One look a night.** An amendment filed and acted on between two looks is caught only in its
+  final form. In 2025-26, 35% of amendments were last changed within a day of creation.
+- **2025-26 and older are captured once, in final form.** Their earlier versions are gone.
+- **History's size is an estimate** from 2025-26's averages. Only three older bills were read.
+- **Whether a rewrite ever changes the words of a bill or amendment is unknown.** The first months
+  of 2027 will show it, and D5's flag waits for that.
+- **The deadline is tight.** The first run needs PR A merged and the budget approved.

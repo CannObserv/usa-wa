@@ -475,10 +475,11 @@ The first run fetches them all. Article markers (`*999`) are skipped.
 
 **The bytes.**
 
-- Raw HTML lands in the raw store, content-addressed, as every wire does.
-- Where preserved text lives for the long term, and how a consumer reads it, is **#748's
-  decision**. P2 follows it, so all preserved text has one home: bills, amendments and
-  sections.
+- Section HTML lands in the **text store** (`text/`, content-addressed and compressed), not in
+  `raw/`. The nightly backup job copies it to the text bucket. Listings stay in the raw store.
+- That is **#748's decision** (owner, 2026-12-22;
+  [design](2026-12-22-preserved-text-design.md)), so all preserved text has one home: bills,
+  amendments and sections.
 
 **Normalization** is one pure, versioned function, `normalizer_version`:
 
@@ -515,10 +516,11 @@ normalizer's rows are published. A new normalizer version re-mints the dataset a
   and the git project skips them. `*_publications` keeps them as the record of currency.
   P5 may extend the history backward.
 
-**Dependency on #748.** `raw_uri` and `text_uri` take #748's form, which isn't decided yet. P2's
-build doesn't start until #748 decides where preserved text lives. If that store turns out to
-have no form an outside consumer can read, P2's issue falls back to approach B (§ Approaches)
-and says so.
+**Dependency on #748.** `raw_uri` and `text_uri` take #748's form, decided 2026-12-22:
+`gs://co-gcs-usa-wa-text/<source>/objects/<aa>/<sha256>`
+([design § For later issues](2026-12-22-preserved-text-design.md#for-later-issues)). An outside
+consumer reads the bucket with read-only access, so the fallback to approach B (§ Approaches) isn't
+needed. P2's build waits for #748's text store and upload.
 
 ## Later phases
 
