@@ -8,7 +8,7 @@ anything is built on the source
 It extends #752's findings, which Observo gathered for CannObserv/observo#1087. It doesn't
 repeat them.
 
-**Audited 2026-12-21, 21:11–23:51Z: 11 GETs, 10 answered 200 and `robots.txt` 404.** Every request went to `https://`
+**Audited 2026-12-21 21:11Z – 2026-12-22 02:03Z: 12 GETs, 11 answered 200 and `robots.txt` 404.** Every request went to `https://`
 directly, so no `http` → `https` 301 was paid. They were at least 3 s apart, sent the generic
 User-Agent `archival-fetcher/1.0` ([COMMANDS.md](../COMMANDS.md)), and followed no redirects.
 Each was recorded with vcrpy, one request per file, under
@@ -16,7 +16,7 @@ Each was recorded with vcrpy, one request per file, under
 the 256 K ceiling, and nothing was written to the raw store or a database. Scope, set by the
 owner: one title listing, one chapter listing, one archive chapter file, both publish-info
 files; then one current chapter file (the owner's D1, 2026-12-21); then, with the spec approved,
-the five P1 fixtures (§ The P1 fixtures).
+the five P1 fixtures, and the RCW root listing (§ The P1 fixtures).
 
 | Recording | URL path under `/Law/` | Bytes |
 |---|---|---|
@@ -31,6 +31,7 @@ the five P1 fixtures (§ The P1 fixtures).
 | `rcw_chapter_69_50_file` | `RCW/RCW  69  TITLE/RCW  69 . 50  CHAPTER/RCW  69 . 50  CHAPTER.htm` | 102,478 |
 | `wac_title_314_listing` | `WAC/WAC 314  TITLE/` | 6,286 |
 | `wac_chapter_314_55_file` | `WAC/WAC 314  TITLE/WAC 314 - 55  CHAPTER/WAC 314 - 55  CHAPTER.htm` | 62,451 |
+| `rcw_root_listing` | `RCW/` | 10,773 |
 
 ## Findings
 
@@ -76,8 +77,9 @@ the five P1 fixtures (§ The P1 fixtures).
 
 ## The P1 fixtures
 
-These five GETs were made 23:50–23:51Z, once the owner had approved the spec. They are the P1
-parsers' test fixtures. The pacing, User-Agent and recording were as above.
+These five GETs were made 23:50–23:51Z, once the owner had approved the spec, and the sixth,
+the RCW root listing, on 2026-12-22 at 02:03Z with the owner's OK. They are the P1 parsers' test
+fixtures. The pacing, User-Agent and recording were as above.
 
 6. **`robots.txt` on `lawfilesext` is still 404**, as #643 recorded.
 7. **The title file is the title's digest.**
@@ -104,6 +106,14 @@ parsers' test fixtures. The pacing, User-Agent and recording were as above.
       leaves them out of `code_sections`, counted, and kept in staging.
     - For the WAC, P3's dispositions and some of P4's authority and WSR links come from wires P1
       already fetches.
+11. **The RCW root listing has 101 title directories and one that isn't a title.**
+    - `RCW/` (10.8 KB) lists `RCW   1  TITLE` … `RCW  91  TITLE`, 101 in all, as #752 counted,
+      plus an `Images/` directory. A parser keeps only entries that read as a title.
+    - Lettered titles take the padding's last column: `RCW   9A TITLE`, `RCW  28A TITLE`, with
+      one space before `TITLE` where numbered titles have two. So **a parser reads the number
+      and letter from the text and never keys on the spacing** (ARCHITECTURE.md's rule).
+    - Each entry has a date. They cluster: 71 of the 101 on 2026-10-22, 10 on 2026-12-14. What
+      moves them is P1's refresh question (Known limits).
 
 ## What it means for the design
 

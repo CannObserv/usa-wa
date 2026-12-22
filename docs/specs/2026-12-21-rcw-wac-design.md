@@ -392,7 +392,8 @@ date** (the spec's call).
 
 ## Network budget and timing
 
-**P1's backfill.** No bulk fetch runs until the owner approves this budget.
+**P1's backfill.** The owner approved this budget on 2026-12-22. Any other bulk fetch needs its
+own approval.
 
 | Step | Statute | Code | Total |
 |---|---|---|---|
@@ -428,8 +429,8 @@ date** (the spec's call).
   - After the first publish, a routine currency refresh publishes as usual. A refresh changes
     the current state of new datasets, not history (the spec's call; the owner can override
     it).
-- **P1's backfill:** proposed for **2026-12-28 → 01-07**, if the owner approves the budget by
-  then. Otherwise after 01-14.
+- **P1's backfill:** approved 2026-12-22 for **2026-12-28 → 01-07**, if the P1 build has
+  shipped by then. Otherwise after 01-14.
 - **P2's bulk text fetch:** about one GET per section, the count measured by P1. It runs **after
   2027-04-25** unless the owner says otherwise. During session, `lawfilesext` serves the
   public every bill document, and tens of thousands of extra requests there aren't worth the
@@ -591,20 +592,21 @@ and says so.
 
 ## P1's fixtures (recorded)
 
-The owner approved these five GETs with the spec, and they were recorded on 2026-12-21
-(audit, fixtures 6–10). They are under `docs/research/cassettes/754/`, and the build copies
+The owner approved the first five GETs with the spec, and they were recorded on 2026-12-21
+(audit, findings 6–10). They are under `docs/research/cassettes/754/`, and the build copies
 them into the package's test cassettes rather than asking again.
 
 1. `lawfilesext`'s `robots.txt`: still 404;
 2. a WAC title listing (title 314);
 3. a WAC chapter digest (314-55), with its dispositions block;
 4. the 69.50 digest: article headings and a `NOTES:` block, no dispositions;
-5. a title digest (title 15): the title's caption and its chapters.
+5. a title digest (title 15): the title's caption and its chapters;
+6. the RCW root listing (`RCW/`), recorded on 2026-12-22 with the owner's OK: 101 title
+   directories plus an `Images/` directory that is not a title, and lettered titles padded
+   differently (`RCW   9A TITLE`; audit, finding 11).
 
-With the six earlier recordings, the P1 parsers have a fixture for every wire they read, except
-one: **a code root listing** (`RCW/`, `WAC/`). It has the same IIS listing format as the title
-listings, with title directories as its entries, but none was recorded. The P1 build records
-`RCW/` before writing that parser's tests. That is one GET, and it needs the owner's OK.
+With the six earlier recordings, the P1 parsers have a fixture for every wire they read. The
+WAC root listing has the same shape and is not recorded; P1's first harvest fetches it anyway.
 
 ## Left to the builder
 
