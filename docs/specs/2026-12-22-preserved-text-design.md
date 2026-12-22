@@ -1,7 +1,7 @@
 # Preserved text: keeping the bills and amendments themselves (#748)
 
-**Status:** design. The owner decided D1–D6 on 2026-12-22 (§ Decisions). Approval of the whole
-spec, of the request budget and of one freeze exemption (both in § Network budget) is pending. **Issues:** #748 (this design),
+**Status:** design, approved. The owner decided D1–D6 on 2026-12-22 (§ Decisions), and the same
+day approved the request budget and updates during the freeze (§ Network budget). **Issues:** #748 (this design),
 #719 (amendments), #28 (bills) · **Waiting on it:** #762 (section text), and through it #764, #765
 and #766 · **Epics:** #642, #754 · **Builds on:**
 [the text audit](../research/2026-12-22-preserved-text-audit.md),
@@ -131,13 +131,17 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
 |---|---|
 | Never captured | GET |
 | Captured, and the list's `HtmLastModifiedDate` is the one recorded then | nothing |
-| Captured, and the date differs | conditional GET with the held `ETag` |
+| Captured, and the date differs | conditional GET by date (`If-Modified-Since`) |
 
 - **A new list date counts as handled only when the server has caught up:** the response's
   `Last-Modified` has reached it, to the minute. If the server still serves the older file, by a
   304 or a 200, the entry keeps the old list date and counts a try. The document is asked for again
   on each of the next three runs, then once a week until the server catches up, and is counted as
   `lagging` throughout. (No 2025-26 file lags; some old ones may, for good.)
+- **Never send the `ETag`.** The server gives one unchanged file different `ETag`s, and answers with
+  the whole file when the one sent doesn't match, even if the date is sent too (audit, finding 8).
+  By date it answers 304. `ocrfiles`' client already takes the date alone. The `ETag` is still
+  recorded.
 - **The comparison is between two list values,** never between the list and the server's
   `Last-Modified`. The two can disagree on old files (audit, finding 2).
 - **Order:** never-captured first, then changed, newest list date first. A run that hits its cap
@@ -148,8 +152,9 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
   the server. One of those names is a test case.
 
 **3. The record.** Resource ids are `bill-text:<biennium>:<class>:<name>`. Each entry keeps the
-URL, `ETag` and `Last-Modified`, **the document's whole row from the list**, and when that list was
-fetched. Manifests are never rewritten, and a document can leave the list later, so what isn't
+URL, the time, the answer, the validator sent, `ETag` and `Last-Modified`, the number of HTTP
+requests it took (retries included), **the document's whole row from the list**, and when that list
+was fetched. Manifests are never rewritten, and a document can leave the list later, so what isn't
 kept at capture is lost. A 304 whose `Last-Modified` has reached the list's date is recorded as
 `not_modified` with that date, so the document isn't asked for again; a lagging one follows step 2.
 The `ocrfiles` harvest records a 304 in the same form.
@@ -163,19 +168,9 @@ stops and reports degraded, which sends the email: a rewrite missed that night c
 later.
 
 **Prefiled 2027-28 bills.** They are rewritten when session opens, so only copies taken before
-2027-01-11 show the prefiled form. WSL's list may not be open by then: on 2026-12-18 the 2027-28
-`Amendments` list was refused.
-
-- **First, ask for the `Bills` list.** The nightly does this from the day it ships.
-- **Until it answers, plan from two directory listings** a night, `House Bills` and
-  `Senate Bills`. There the file name is always the document's name: 8,105 of 8,105 in the two
-  bienniums held. Resolutions and memorials break that rule, so they wait for the list.
-- **Whether those directories exist yet for 2027-28 is unknown.** A 404 means there is nothing to
-  do.
-- When the list opens it takes over. Its dates differ in form from a listing's, so the first
-  listed night re-checks each file with a conditional GET.
-- **These versions are published once the list names the document.** Until then they are held, since
-  a listing gives no bill, type or creation date.
+2027-01-11 show the prefiled form. WSL's `Bills` list is already open and named 292 documents on
+2026-12-22 (audit, finding 7), so they need no special path. The `Amendments` list was still
+refused that morning; #719's rule covers it.
 
 ### The upload
 
@@ -194,7 +189,7 @@ The nightly backup (`usa_wa_api.backup`) gains a third part beside the database 
 - **It runs last, inside its own time budget of 30 minutes.** The unit stops at 60 minutes for all
   parts together, and being killed there would lose the check-in for a database dump that did
   ship. What is left waits for the next night, counted and not a failure. The 12-22 mirror took 10
-  minutes for 5,851 files, so a 10,000-file day fits in about 17. A backlog from before the bucket
+  minutes for 5,851 files, so a 5,000-file day fits in about 9. A backlog from before the bucket
   exists takes a few nights; the builder may upload in parallel.
 - **It uses the existing key.** `co-usa-wa-backup` gets the same two create-only roles on the new
   bucket. There is no second credentialed unit.
@@ -245,7 +240,7 @@ gets a third row.
 | `raw_bytes` | integer | size, uncompressed |
 | `htm_url`, `pdf_url` | text | where the document was, at capture |
 | `document_created_at` | timestamp | the list's HTM creation date, as UTC |
-| `listed_modified_at` | timestamp | the list's HTM change date at capture, as UTC. Null when there was no list |
+| `listed_modified_at` | timestamp | the list's HTM change date at capture, as UTC |
 | `served_modified_at` | timestamp | the response's `Last-Modified` |
 | `source`, `resource_id` | text | the list the row was read from, as in every conformed dataset (#313) |
 
@@ -261,9 +256,6 @@ gets a third row.
   - a file rewritten after the list was read has a later `served_modified_at`;
   - old files were rewritten in bulk. The 2003-04 and 2005 samples were both served as
     2012-08-29, and the 2005 one is listed as 2005-04-23.
-- **A version captured from a directory listing** has a null `listed_modified_at`. Its `pdf_url` and
-  `document_created_at` are filled from the first list that names the document, before the row is
-  first published.
 - **A document that leaves WSL's list keeps its rows.** Everywhere else in the catalog, absence
   means retraction. Here the row says "we hold this text", which stays true.
 - **Joining amendments:** (`biennium`, `document_name`) with `document_class = 'Amendments'` matches
@@ -276,27 +268,23 @@ D5's flag.
 
 ## Network budget
 
-**Needs the owner's approval; the numbers are proposals.** The rate never passes one request a
-second, and every run sends the generic User-Agent.
+**Approved by the owner, 2026-12-22.** The proposal was 10,000 history requests a day; the owner
+approved 5,000. It is read here as **the day's cap for all text requests to `lawfilesext`**, the
+nightly's included. The rate never passes one request a second, and every run sends the generic
+User-Agent.
 
 | What | Requests | When (UTC) |
 |---|---|---|
 | Nightly `Bills` list | 1 WSL call, up to 4.8 MB | in the 08:00 pipeline |
 | Nightly text, 2027-28 | up to **1,000** to `lawfilesext` | 08:45, daily, session included |
-| Older lists | 20 WSL calls once: 16 `Bills`, 4 `Amendments` | with the first history run |
-| History text | up to **10,000 a day** to `lawfilesext`, about 2 h 50 min | 13:30, from the day it ships to 2027-01-10; then from 2027-04-26 |
+| Older lists | 20 WSL calls once: 16 `Bills`, 4 `Amendments`, each when its biennium's turn comes | with the history runs |
+| History text | what the day's **5,000** has left, about 1 h 20 min | 13:30, from the day it ships to 2027-01-10; then from 2027-04-26 |
 
-- **Why 10,000 a day.** It decides how far back history gets by 01-10. With a first run on 12-30
-  there are 12 runs:
-
-  | Daily cap | Requests by 01-10 | Reaches |
-  |---|---|---|
-  | 1,600 (the RCW backfill's cap) | 19,200 | 2025-26 and nearly all of 2023-24 |
-  | 5,000 | 60,000 | back to 2015-16 |
-  | **10,000** | 120,000 | **back to 2005-06** |
-
-  A biennium is 8,000 to 12,000 documents; all 18 are about 180,000 `[estimate]`. Each day's
-  delay costs one run.
+- **The day's count is read from the manifests,** as the `ocrfiles` harvest does, so a restart or a
+  second run can't exceed it. Retries count.
+- **How far back it reaches by 01-10:** with a first run on 12-30 there are 12 runs, so at most
+  60,000 requests: about back to 2015-16. A biennium is 8,000 to 12,000 documents; all 18 are
+  about 180,000 `[estimate]`. Two days' delay costs about one biennium.
 - **Order:** 2025-26 first, then newest to oldest. A biennium is finished before the next starts,
   so what is held is easy to state.
 - **Not shared with the RCW and WAC cap.** That cap counts the two `usa_wa_ocr_*` sources. This
@@ -311,12 +299,9 @@ second, and every run sends the generic User-Agent.
 **The publish freeze (2027-01-08 → 01-14)** bars history-changing publishes.
 
 - **The dataset's first publish** lands by 01-07 or waits until after 01-14.
-- **Needs the owner's approval: routine updates during the freeze.** Session opens on 01-11, when
+- **Updates during the freeze are allowed** (owner, 2026-12-22). Session opens on 01-11, when
   prefiled bills are rewritten, so new versions will arrive then. Publishing them adds rows and
-  fills in `superseded_at` on existing ones. The history run adds older bienniums too. The
-  recommendation is to allow both, since the dataset is days old and nothing reads it yet. If
-  not, the first publish waits until after 01-14, because no single dataset can be held back
-  today.
+  fills in `superseded_at` on existing ones. The history run adds older bienniums too.
 - Fetching carries on through the freeze either way.
 
 ## The bucket: commands for the owner
@@ -366,8 +351,8 @@ exists.
 - all 10,456 listed 2025-26 documents are captured or settled absent;
 - every object hashes to its name, on the host and in the bucket;
 - a published row's `raw_uri`, fetched with read-only access, hashes to its `raw_sha256`;
-- a second run over 2025-26 asks for nothing, and once WSL opens its 2027-28 lists, a second night
-  asks only for what they say changed;
+- a second run over 2025-26 asks for nothing, and a second night of 2027-28 asks only for what its
+  lists say changed;
 - `text/` restored from the bucket into an empty directory equals the original.
 
 The build also updates RECOVERY.md (provisioning, restore), COMMANDS.md, ENVIRONMENT.md,
@@ -391,7 +376,7 @@ PIPELINE-PUBLICATION.md, the unit tables in DEPLOYMENT.md, and the module refere
 
 - **WSL's list: chosen.** One call, exact dates, and the bill each document belongs to.
 - **Directory listings.** 16 requests for the same dates plus sizes, but no `BillId` and no names
-  for resolutions. Used only until the 2027-28 list opens.
+  for resolutions.
 - **A conditional GET for every document.** 10,000 requests a night to learn what one list says.
 
 ## For later issues
@@ -404,6 +389,10 @@ PIPELINE-PUBLICATION.md, the unit tables in DEPLOYMENT.md, and the module refere
   same form. Normalized text is one more object in the same store, recorded by its own run manifest, so
   it is uploaded and confirmed the same way.
 - The fallback of putting text inline in a dataset isn't needed.
+
+**#761 and #762, conditional requests.** Send the date alone, not the `ETag`: finding 8 applies to
+the same server. The `ocrfiles` harvest sends both today, which can download unchanged digests in a
+sweep. It costs bytes, not requests, and its change count compares hashes, so its results stand.
 
 **#764, #765, #766.** They read text from the local store, offline. #766 should expect at least five
 markup dialects (audit, finding 5).
@@ -427,4 +416,4 @@ outside project will read it.
 - **History's size is an estimate** from 2025-26's averages. Only three older bills were read.
 - **Whether a rewrite ever changes the words of a bill or amendment is unknown.** The first months
   of 2027 will show it, and D5's flag waits for that.
-- **The deadline is tight.** The first run needs PR A merged and the budget approved.
+- **The deadline is tight.** The first run needs PR A merged.

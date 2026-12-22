@@ -1,0 +1,181 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/Senate%20Bills/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2027-28/Htm/Bills/Senate
+        Bills/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2027-28/Htm/Bills/Senate
+        Bills/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2027-28/Htm/Bills/\">[To Parent
+        Directory]</A><br><br> 12/7/2026  2:20 PM        17304 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5000.htm\">5000.htm</A><br>
+        12/7/2026  2:20 PM        21613 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5001.htm\">5001.htm</A><br>
+        12/7/2026  2:20 PM         2446 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5002.htm\">5002.htm</A><br>
+        12/7/2026  2:20 PM        79289 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5003.htm\">5003.htm</A><br>
+        12/7/2026  2:20 PM         9852 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5004.htm\">5004.htm</A><br>
+        12/7/2026  2:20 PM        13393 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5005.htm\">5005.htm</A><br>
+        12/7/2026  2:20 PM        30376 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5006.htm\">5006.htm</A><br>
+        12/7/2026  2:20 PM        11351 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5007.htm\">5007.htm</A><br>
+        12/7/2026  2:20 PM        14304 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5008.htm\">5008.htm</A><br>
+        12/7/2026  2:20 PM        24769 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5009.htm\">5009.htm</A><br>
+        12/7/2026  2:20 PM        64504 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5010.htm\">5010.htm</A><br>
+        12/7/2026  2:21 PM        26372 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5011.htm\">5011.htm</A><br>
+        12/7/2026  2:21 PM        23958 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5012.htm\">5012.htm</A><br>
+        12/7/2026  2:21 PM         4165 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5013.htm\">5013.htm</A><br>
+        12/7/2026  2:21 PM         5925 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5014.htm\">5014.htm</A><br>
+        12/7/2026  2:21 PM        10120 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5015.htm\">5015.htm</A><br>
+        12/7/2026  2:21 PM        15550 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5016.htm\">5016.htm</A><br>
+        12/7/2026  2:21 PM         5382 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5017.htm\">5017.htm</A><br>
+        12/7/2026  2:21 PM       185835 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5018.htm\">5018.htm</A><br>
+        12/7/2026  2:21 PM        72244 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5019.htm\">5019.htm</A><br>
+        12/7/2026  2:21 PM        14404 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5020.htm\">5020.htm</A><br>
+        12/7/2026  2:21 PM         8162 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5021.htm\">5021.htm</A><br>
+        12/7/2026  2:21 PM        58233 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5022.htm\">5022.htm</A><br>
+        12/7/2026  2:21 PM        18702 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5023.htm\">5023.htm</A><br>
+        12/7/2026  2:21 PM        10944 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5024.htm\">5024.htm</A><br>
+        12/7/2026  2:21 PM         3957 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5025.htm\">5025.htm</A><br>
+        12/7/2026  2:21 PM        39093 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5026.htm\">5026.htm</A><br>
+        12/7/2026  2:21 PM         6842 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5027.htm\">5027.htm</A><br>
+        12/7/2026  2:21 PM        14747 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5028.htm\">5028.htm</A><br>
+        12/7/2026  2:21 PM         4835 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5029.htm\">5029.htm</A><br>
+        12/7/2026  2:21 PM         9097 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5030.htm\">5030.htm</A><br>
+        12/7/2026  2:21 PM         9333 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5031.htm\">5031.htm</A><br>
+        12/7/2026  2:21 PM         3037 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5032.htm\">5032.htm</A><br>
+        12/8/2026  2:00 PM         5516 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5033.htm\">5033.htm</A><br>
+        12/8/2026  2:00 PM       209974 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5034.htm\">5034.htm</A><br>
+        12/8/2026  2:00 PM         8828 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5035.htm\">5035.htm</A><br>
+        12/8/2026  2:00 PM         7747 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5036.htm\">5036.htm</A><br>
+        12/8/2026  2:00 PM         3137 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5037.htm\">5037.htm</A><br>
+        12/8/2026  2:00 PM        13666 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5038.htm\">5038.htm</A><br>
+        12/8/2026  2:00 PM       198153 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5039.htm\">5039.htm</A><br>
+        12/8/2026  2:00 PM         1862 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5040.htm\">5040.htm</A><br>
+        12/8/2026  2:00 PM        85713 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5041.htm\">5041.htm</A><br>
+        12/8/2026  2:00 PM        13067 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5042.htm\">5042.htm</A><br>
+        12/8/2026  2:00 PM         5261 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5043.htm\">5043.htm</A><br>
+        12/8/2026  2:00 PM        26121 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5044.htm\">5044.htm</A><br>
+        12/8/2026  2:00 PM        10154 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5045.htm\">5045.htm</A><br>
+        12/8/2026  2:00 PM        62099 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5046.htm\">5046.htm</A><br>
+        12/8/2026  2:00 PM        12285 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5047.htm\">5047.htm</A><br>
+        12/8/2026  2:00 PM        58343 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5048.htm\">5048.htm</A><br>
+        12/8/2026  2:00 PM         9404 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5049.htm\">5049.htm</A><br>
+        12/8/2026  2:00 PM         8536 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5050.htm\">5050.htm</A><br>
+        12/8/2026  2:00 PM         3281 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5051.htm\">5051.htm</A><br>
+        12/8/2026  2:00 PM       171142 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5052.htm\">5052.htm</A><br>
+        12/8/2026  2:00 PM        11395 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5053.htm\">5053.htm</A><br>
+        12/8/2026  2:00 PM         6274 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5054.htm\">5054.htm</A><br>
+        12/8/2026  2:00 PM         7660 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5055.htm\">5055.htm</A><br>
+        12/8/2026  2:00 PM         6905 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5056.htm\">5056.htm</A><br>
+        12/8/2026  2:00 PM        13872 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5057.htm\">5057.htm</A><br>
+        12/9/2026  2:14 PM         5751 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5058.htm\">5058.htm</A><br>
+        12/9/2026  2:14 PM        16078 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5059.htm\">5059.htm</A><br>
+        12/9/2026  2:14 PM         7561 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5060.htm\">5060.htm</A><br>
+        12/9/2026  2:14 PM         6909 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5061.htm\">5061.htm</A><br>
+        12/9/2026  2:14 PM        26909 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5062.htm\">5062.htm</A><br>
+        12/9/2026  2:14 PM        54386 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5063.htm\">5063.htm</A><br>
+        12/9/2026  2:14 PM        65524 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5064.htm\">5064.htm</A><br>
+        12/9/2026  2:14 PM         3217 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5065.htm\">5065.htm</A><br>
+        12/9/2026  2:14 PM         6687 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5066.htm\">5066.htm</A><br>
+        12/9/2026  2:14 PM         5565 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5067.htm\">5067.htm</A><br>
+        12/9/2026  2:14 PM         4967 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5068.htm\">5068.htm</A><br>
+        12/9/2026  2:14 PM         5149 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5069.htm\">5069.htm</A><br>
+        12/9/2026  2:14 PM       128092 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5070.htm\">5070.htm</A><br>
+        12/9/2026  2:14 PM         4415 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5071.htm\">5071.htm</A><br>
+        12/9/2026  2:14 PM         7428 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5072.htm\">5072.htm</A><br>
+        12/9/2026  2:14 PM        26033 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5073.htm\">5073.htm</A><br>
+        12/9/2026  2:14 PM        96151 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5074.htm\">5074.htm</A><br>12/10/2026
+        \ 2:24 PM         6686 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5075.htm\">5075.htm</A><br>12/10/2026
+        \ 2:24 PM        14707 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5076.htm\">5076.htm</A><br>12/10/2026
+        \ 2:24 PM         9807 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5077.htm\">5077.htm</A><br>12/10/2026
+        \ 2:24 PM         3467 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5078.htm\">5078.htm</A><br>12/11/2026
+        \ 1:22 PM         3937 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5079.htm\">5079.htm</A><br>12/11/2026
+        \ 1:22 PM        16686 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5080.htm\">5080.htm</A><br>12/11/2026
+        \ 1:22 PM        27196 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5081.htm\">5081.htm</A><br>12/11/2026
+        \ 1:23 PM         9969 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5082.htm\">5082.htm</A><br>12/11/2026
+        \ 1:23 PM       124715 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5083.htm\">5083.htm</A><br>12/11/2026
+        \ 1:23 PM         4918 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5084.htm\">5084.htm</A><br>12/11/2026
+        \ 1:23 PM        22903 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5085.htm\">5085.htm</A><br>12/11/2026
+        \ 1:23 PM        21223 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5086.htm\">5086.htm</A><br>12/11/2026
+        \ 1:23 PM        16900 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5087.htm\">5087.htm</A><br>12/14/2026
+        \ 1:31 PM         7321 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5088.htm\">5088.htm</A><br>12/14/2026
+        \ 1:31 PM        19143 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5089.htm\">5089.htm</A><br>12/14/2026
+        \ 1:31 PM        18716 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5090.htm\">5090.htm</A><br>12/14/2026
+        \ 1:31 PM        32015 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5091.htm\">5091.htm</A><br>12/14/2026
+        \ 1:31 PM        13220 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5092.htm\">5092.htm</A><br>12/14/2026
+        \ 1:32 PM        10618 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5093.htm\">5093.htm</A><br>12/14/2026
+        \ 1:32 PM         4168 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5094.htm\">5094.htm</A><br>12/14/2026
+        \ 1:32 PM       120113 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5095.htm\">5095.htm</A><br>12/15/2026
+        \ 1:30 PM        48781 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5096.htm\">5096.htm</A><br>12/15/2026
+        \ 1:30 PM        41713 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5097.htm\">5097.htm</A><br>12/15/2026
+        \ 1:30 PM         7997 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5098.htm\">5098.htm</A><br>12/15/2026
+        \ 1:30 PM         5620 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5099.htm\">5099.htm</A><br>12/15/2026
+        \ 1:30 PM        82391 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5100.htm\">5100.htm</A><br>12/15/2026
+        \ 1:30 PM         7949 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5101.htm\">5101.htm</A><br>12/15/2026
+        \ 1:30 PM         6034 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5102.htm\">5102.htm</A><br>12/15/2026
+        \ 1:30 PM        18146 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5103.htm\">5103.htm</A><br>12/15/2026
+        \ 1:30 PM        34213 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5104.htm\">5104.htm</A><br>12/15/2026
+        \ 1:30 PM       122084 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5105.htm\">5105.htm</A><br>12/15/2026
+        \ 1:30 PM        61244 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5106.htm\">5106.htm</A><br>12/15/2026
+        \ 1:30 PM        10090 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5107.htm\">5107.htm</A><br>12/15/2026
+        \ 1:30 PM        11863 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5108.htm\">5108.htm</A><br>12/16/2026
+        \ 3:02 PM         4780 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5109.htm\">5109.htm</A><br>12/16/2026
+        \ 3:02 PM        54321 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5110.htm\">5110.htm</A><br>12/16/2026
+        \ 3:02 PM        24854 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5111.htm\">5111.htm</A><br>12/16/2026
+        \ 3:02 PM        38418 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5112.htm\">5112.htm</A><br>12/16/2026
+        \ 3:02 PM         6663 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5113.htm\">5113.htm</A><br>12/16/2026
+        \ 3:02 PM         4058 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5114.htm\">5114.htm</A><br>12/16/2026
+        \ 3:02 PM         3643 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5115.htm\">5115.htm</A><br>12/16/2026
+        \ 3:02 PM        36740 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5116.htm\">5116.htm</A><br>12/16/2026
+        \ 3:02 PM        11005 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5117.htm\">5117.htm</A><br>12/16/2026
+        \ 3:02 PM        13121 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5118.htm\">5118.htm</A><br>12/17/2026
+        \ 3:00 PM        22050 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5119.htm\">5119.htm</A><br>12/17/2026
+        \ 3:00 PM         9462 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5120.htm\">5120.htm</A><br>12/17/2026
+        \ 3:01 PM        11496 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5121.htm\">5121.htm</A><br>12/17/2026
+        \ 3:01 PM        70260 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5122.htm\">5122.htm</A><br>12/17/2026
+        \ 3:01 PM         4733 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5123.htm\">5123.htm</A><br>12/17/2026
+        \ 3:01 PM        12171 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5124.htm\">5124.htm</A><br>12/17/2026
+        \ 3:01 PM         9293 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5125.htm\">5125.htm</A><br>12/17/2026
+        \ 3:01 PM        11474 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5126.htm\">5126.htm</A><br>12/18/2026
+        \ 2:43 PM        26051 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5127.htm\">5127.htm</A><br>12/18/2026
+        \ 2:44 PM         8104 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5128.htm\">5128.htm</A><br>12/18/2026
+        \ 2:44 PM         9598 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5129.htm\">5129.htm</A><br>12/18/2026
+        \ 2:44 PM        14491 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5130.htm\">5130.htm</A><br>12/18/2026
+        \ 2:44 PM        25373 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5131.htm\">5131.htm</A><br>12/18/2026
+        \ 2:44 PM         5981 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5132.htm\">5132.htm</A><br>12/18/2026
+        \ 2:44 PM       109100 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5133.htm\">5133.htm</A><br>12/18/2026
+        \ 2:44 PM         5312 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5134.htm\">5134.htm</A><br>12/18/2026
+        \ 2:44 PM        19627 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5135.htm\">5135.htm</A><br>12/18/2026
+        \ 2:44 PM         9789 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5136.htm\">5136.htm</A><br>12/18/2026
+        \ 2:44 PM         5445 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5137.htm\">5137.htm</A><br>12/18/2026
+        \ 2:44 PM        16129 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5138.htm\">5138.htm</A><br>12/21/2026
+        \ 1:33 PM        42346 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5139.htm\">5139.htm</A><br>12/21/2026
+        \ 1:33 PM        34135 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5140.htm\">5140.htm</A><br>12/21/2026
+        \ 1:33 PM        44288 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5141.htm\">5141.htm</A><br>12/21/2026
+        \ 1:33 PM        46042 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5142.htm\">5142.htm</A><br>12/21/2026
+        \ 1:33 PM         3613 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5143.htm\">5143.htm</A><br>12/21/2026
+        \ 1:33 PM        38455 <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/5144.htm\">5144.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '16385'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 22:07:27 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

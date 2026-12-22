@@ -1,0 +1,2 @@
+name	service	op	args	status	bytes	elapsed_s	fetched_utc	mode
+ldoc_all_2027-28_bills	LegislativeDocumentService	GetAllDocumentsByClass	"{""biennium"": ""2027-28"", ""documentClass"": ""Bills""}"	200	206394	0.233	2026-12-22T22:07:11.478954Z	live

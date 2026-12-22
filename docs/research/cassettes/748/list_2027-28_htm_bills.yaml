@@ -1,0 +1,43 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2027-28/Htm/Bills/</title></head><body><H1>lawfilesext.leg.wa.gov
+        - /biennium/2027-28/Htm/Bills/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2027-28/Htm/\">[To
+        Parent Directory]</A><br><br>12/22/2026 11:24 AM        &lt;dir&gt; <A HREF=\"/biennium/2027-28/Htm/Bills/House%20Bills/\">House
+        Bills</A><br>12/21/2026 11:35 AM        &lt;dir&gt; <A HREF=\"/biennium/2027-28/Htm/Bills/House%20Joint%20Memorials/\">House
+        Joint Memorials</A><br>12/17/2026 11:09 AM        &lt;dir&gt; <A HREF=\"/biennium/2027-28/Htm/Bills/House%20Joint%20Resolutions/\">House
+        Joint Resolutions</A><br>12/21/2026  1:33 PM        &lt;dir&gt; <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Bills/\">Senate
+        Bills</A><br> 12/9/2026  2:15 PM        &lt;dir&gt; <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Joint%20Memorials/\">Senate
+        Joint Memorials</A><br> 12/8/2026  2:00 PM        &lt;dir&gt; <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Joint%20Resolutions/\">Senate
+        Joint Resolutions</A><br> 12/8/2026  2:04 PM        &lt;dir&gt; <A HREF=\"/biennium/2027-28/Htm/Bills/Senate%20Resolutions/\">Senate
+        Resolutions</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '1151'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 22:07:11 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

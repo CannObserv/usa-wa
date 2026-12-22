@@ -1,0 +1,36 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      if-modified-since:
+      - Fri, 18 Dec 2026 18:58:22 GMT
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/House%20Bills/1000.htm
+  response:
+    body:
+      string: ''
+    headers:
+      accept-ranges:
+      - bytes
+      date:
+      - Tue, 22 Dec 2026 22:07:44 GMT
+      etag:
+      - '"05ba9c0218fdd1:0"'
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 304
+      message: Not Modified
+version: 1
