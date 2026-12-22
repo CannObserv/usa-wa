@@ -25,14 +25,14 @@ against the listing dates, the measurement that proves them (``sweep`` in the su
 - **backfill** (``usa-wa-ocrfiles-backfill.timer``, ``--max-requests 1600``): the bulk. Resumable,
   since the store is the plan.
 - **refresh** (the nightly stage, the default, ``--max-requests 600``): the same planner,
-  capped to fit the nightly's 30-minute bound (brief review, item 4).
-
-  It only probes while the backfill unit runs (it asked anything within
-  :data:`BACKFILL_IDLE_HOURS`, read from each entry's ``mode``), so the two never share a day
-  (review round 3), and while a code's backfill is outstanding (no root that reads, or more
-  than :data:`BACKFILL_LIMIT` resources never fetched): the bulk is the backfill unit's (brief
-  review, item 5). Outstanding before the backfill ever ran is the wait for its window;
-  outstanding after it retired is ``stranded``, and degrades the run: re-enable the timer.
+  capped to fit the nightly's 30-minute bound (brief review, item 4). It only probes while
+  the backfill unit runs or pauses (it asked anything within :data:`BACKFILL_RETIRED_HOURS`,
+  read from each entry's ``mode``), so the two never share a day and a skipped run or a pause
+  is no hand-over (review rounds 3 and 4); and while a code's backfill is outstanding (no root
+  that reads, or more than :data:`BACKFILL_LIMIT` resources never fetched): the bulk is the
+  backfill unit's (brief review, item 5). Outstanding before the backfill ever ran is the
+  wait for its window; outstanding after it retired is ``stranded``, and degrades the run:
+  re-enable the timer.
 
 **One day's cap over both** (review finding 3): no run takes the UTC day's requests to the
 host, both codes and both modes together, past :data:`DAILY_CAP`, the approved per-night cap,
@@ -158,8 +158,9 @@ DAILY_CAP = 1600
 BACKFILL_LIMIT = 100
 
 #: Hours since the backfill unit last asked anything after which it counts as retired, and the
-#: refresh takes over: a day and a half, so a run that slipped a few minutes is still running.
-BACKFILL_IDLE_HOURS = 36
+#: refresh takes over: ten days, past a skipped run or a pause (the 01-08 to 01-14 freeze is
+#: seven), at the cost of a ten-day wait once the timer is disabled (review round 4).
+BACKFILL_RETIRED_HOURS = 240
 
 #: 404s in a row, in separate runs since the anchor, that settle a digest absent.
 ABSENT_SETTLES = 2
@@ -670,7 +671,7 @@ async def harvest_ocrfiles_raw(
         (b for state in states.values() if (b := state.newest_by(MODE_BACKFILL))), default=None
     )
     backfill_running = backfilled is not None and backfilled >= _stamp(
-        at - timedelta(hours=BACKFILL_IDLE_HOURS)
+        at - timedelta(hours=BACKFILL_RETIRED_HOURS)
     )
     summary = OcrHarvestSummary(mode=mode, max_requests=cap, daily_cap=daily_cap, daily_used=used)
     async with OcrFilesClient() as client:

@@ -59,8 +59,8 @@ async def _backfill(root, cap: int = 1000, **kwargs):
 
 
 def _later() -> datetime:
-    """Two days on: the backfill unit has been idle long enough to be retired."""
-    return datetime.now(UTC) + timedelta(days=2)
+    """Eleven days on: the backfill unit has been idle long enough to be retired."""
+    return datetime.now(UTC) + timedelta(days=11)
 
 
 async def _refresh(root, cap: int = 1000, now=_later, **kwargs):
@@ -206,9 +206,14 @@ class TestRefresh:
         assert summary.codes["wac"]["deferred"] == DEFERRED_TO_BACKFILL
         assert not summary.degraded  # before the window: the backfill never ran
 
-    async def test_while_the_backfill_runs_the_refresh_only_probes(self, tmp_path, server):
-        """Review round 3: a backfill that ran in the last day and a half owns the work, even
-        a nearly-done one at a late currency move, so the two modes never share a day."""
+    @pytest.mark.parametrize("days", [0, 3, 9])
+    async def test_while_the_backfill_runs_or_pauses_the_refresh_only_probes(
+        self, tmp_path, server, days
+    ) -> None:
+        """Review rounds 3 and 4: a backfill that asked anything in the last ten days owns the
+        work, even a nearly-done one at a late currency move: the two modes never share a day,
+        and a skipped run or a pause (the 01-08 to 01-14 freeze) is neither a hand-over nor a
+        stranded code."""
         rcw = small_rcw()
         rcw.publish(server)
         small_wac().publish(server)
@@ -216,8 +221,11 @@ class TestRefresh:
         rcw.currency = "December 20, 2026"
         rcw.publish(server)
         server.requests.clear()
-        summary = await _refresh(tmp_path, codes=(STATUTE,), now=lambda: datetime.now(UTC))
+        summary = await _refresh(
+            tmp_path, codes=(STATUTE,), now=lambda: datetime.now(UTC) + timedelta(days=days)
+        )
         assert summary.codes["rcw"]["deferred"] == DEFERRED_BACKFILL_RUNNING
+        assert summary.codes["rcw"]["stranded"] is False
         assert summary.requests == 1  # the probe
         assert not summary.degraded
 
