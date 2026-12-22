@@ -96,8 +96,16 @@ text/<source>/latest.json                  rebuildable index
 - **Source slugs:** `usa_wa_bill_text` for this issue. #762 adds its text under its own two slugs,
   in the same store.
 
-**Size.** About 1.3 GB compressed for all history `[estimate]`, plus up to about 0.5 GB because
-180,000 small files round up to whole disk blocks. `/` has 6.9 GB free.
+**Size** `[estimate]`, against 6.9 GB free on `/` today:
+
+| | |
+|---|---|
+| All history, compressed | about 1.3 GB |
+| Rounding 180,000 small files up to whole disk blocks | up to 0.5 GB |
+| Run manifests, uncompressed, about 1 KB a document | about 0.2 GB |
+| Nightly `Bills` lists in `raw/`: a new object of up to 4.8 MB each night it changes | about 0.5 GB a biennium |
+
+That is about 2.5 GB by the end of 2027-28, if all history is in. The owner can enlarge the disk.
 
 ### The harvest
 
@@ -125,6 +133,10 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
 | Captured, and the list's `HtmLastModifiedDate` is the one recorded then | nothing |
 | Captured, and the date differs | conditional GET with the held `ETag` |
 
+- **A new list date counts as handled only when the server has caught up:** the response's
+  `Last-Modified` has reached it, to the minute. If the server still serves the older file, by a
+  304 or a 200, the document is asked for again on the next runs, three at most, then counted and
+  left.
 - **The comparison is between two list values,** never between the list and the server's
   `Last-Modified`. The two can disagree on old files (audit, finding 2).
 - **Order:** never-captured first, then changed, newest list date first. A run that hits its cap
@@ -142,8 +154,9 @@ same way.
 degraded the first time; a second 404 in a later run settles it until its list date moves.
 
 **5. Politeness.** It reuses `ocrfiles.transport` (the client, the one-a-second limiter,
-`https_url`) and takes the `ocrfiles` lock. If the lock is held, it stops with a warning and the
-next run catches up.
+`https_url`) and takes the `ocrfiles` lock. If the lock is held, it waits up to 10 minutes, then
+stops and reports degraded, which sends the email: a rewrite missed that night can't be caught up
+later.
 
 **Prefiled 2027-28 bills.** They are rewritten when session opens, so only copies taken before
 2027-01-11 show the prefiled form. WSL's list may not be open by then: on 2026-12-18 the 2027-28
@@ -182,14 +195,22 @@ The nightly backup (`usa_wa_api.backup`) gains a third part beside the database 
   stops the others. With no text bucket configured, the part is skipped with a warning, so the
   code can ship first.
 
-**The receipt.** The job writes, to a local file the pipeline can read, the bucket's name and the
-ids of the runs whose manifest and objects are all in it. The pipeline publishes only versions from
-those runs, and builds `raw_uri` from that bucket name: it doesn't load `backup.env`.
+**The receipt.** The job writes, to a local file the pipeline can read, the bucket's name and what
+is confirmed in it: the run ids whose manifest is there, and beside each run any object that is
+not. The pipeline publishes only versions whose bytes are confirmed, and builds `raw_uri` from that
+bucket name: it doesn't load `backup.env`.
 
-- **It is written as the upload goes,** so a pass that stops early still confirms what it finished.
-- **A missing or unreadable receipt never empties the dataset.** The publisher refuses *every*
-  dataset when one falls below its floor. So the pipeline keeps a copy of the last good receipt,
-  uses it, and reports the night degraded after publishing.
+- **It is rebuilt from the bucket's own listing,** which the upload reads first anyway, and written
+  once before uploading and again as the upload goes. So it never names less than the bucket
+  holds, a pass that stops early still confirms what it finished, and a rebuilt host gets a full
+  one from its first backup run. The restore runbook does that before the first pipeline run.
+- **One bad object holds back only itself.** A local file that no longer matches its name is
+  refused, reported each night, and named in the receipt. The repair is by hand: move the file
+  aside and restore it from the bucket or fetch it again.
+- **A bad receipt never empties the dataset.** The publisher refuses *every* dataset when one falls
+  below its floor. So the pipeline keeps a copy of the last good receipt. It uses that copy when
+  the new one is missing, unreadable or names fewer confirmed objects, and reports the night
+  degraded after publishing.
 - Past that, this is an ordinary dataset. A broken model or a tripped gate holds the whole
   publish, as it does for every other one.
 
@@ -218,7 +239,8 @@ gets a third row.
 | `raw_bytes` | integer | size, uncompressed |
 | `htm_url`, `pdf_url` | text | where the document was, at capture |
 | `document_created_at` | timestamp | the list's HTM creation date, as UTC |
-| `document_modified_at` | timestamp | when the file last changed, as UTC (rule below) |
+| `listed_modified_at` | timestamp | the list's HTM change date at capture, as UTC. Null when there was no list |
+| `served_modified_at` | timestamp | the response's `Last-Modified` |
 | `source`, `resource_id` | text | the list the row was read from, as in every conformed dataset (#313) |
 
 - **`bill_key` is a link, not an identity.** An original bill and its engrossed text can carry the
@@ -228,10 +250,11 @@ gets a third row.
   left the list keeps the values recorded at capture. The URLs and dates stay as of capture.
 - **So a published row can change:** those four columns may move, and `superseded_at` is filled in
   when the next version arrives. The bytes a row names never change.
-- **Times:** `captured_at` is when we looked, not when the document changed.
-  `document_modified_at` is the better date for that. It is the list's date, with one exception:
-  the response's own `Last-Modified` is used when it is later than the list's fetch (the file was
-  rewritten in between), or when the capture had no list.
+- **Three times, published as served.** `captured_at` is when we looked. The two change dates agree
+  for all of 2025-26. When they don't, neither is simply right:
+  - a file rewritten after the list was read has a later `served_modified_at`;
+  - old files were rewritten in bulk. The 2003-04 and 2005 samples were both served as
+    2012-08-29, and the 2005 one is listed as 2005-04-23.
 - **A document that leaves WSL's list keeps its rows.** Everywhere else in the catalog, absence
   means retraction. Here the row says "we hold this text", which stays true.
 - **Joining amendments:** (`biennium`, `document_name`) with `document_class = 'Amendments'` matches
@@ -350,7 +373,7 @@ PIPELINE-PUBLICATION.md, the unit tables in DEPLOYMENT.md, and the module refere
   second GCS key, and the pipeline can't read GCS, so every parser change would download the text
   again.
 - **C. A new bucket plus a compressed local copy: chosen.** The pipeline keeps reading local
-  files, and one credentialed job does all the uploading. It costs about 1.8 GB of disk and a
+  files, and one credentialed job does all the uploading. It costs about 2 GB of disk and a
   day's delay before a row is published.
 
 **Finding what changed**
