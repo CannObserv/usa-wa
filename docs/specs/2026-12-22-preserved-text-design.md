@@ -135,8 +135,8 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
 
 - **A new list date counts as handled only when the server has caught up:** the response's
   `Last-Modified` has reached it, to the minute. If the server still serves the older file, by a
-  304 or a 200, the document is asked for again on the next runs, three at most, then counted and
-  left.
+  304 or a 200, the entry keeps the old list date and counts a try. The document is asked for again
+  on later runs, three at most, and then the new date is accepted and counted as `lagging`.
 - **The comparison is between two list values,** never between the list and the server's
   `Last-Modified`. The two can disagree on old files (audit, finding 2).
 - **Order:** never-captured first, then changed, newest list date first. A run that hits its cap
@@ -146,9 +146,9 @@ did with its three (`amendments/adoption.py`), and never asks WSL for them again
 **3. The record.** Resource ids are `bill-text:<biennium>:<class>:<name>`. Each entry keeps the
 URL, `ETag` and `Last-Modified`, **the document's whole row from the list**, and when that list was
 fetched. Manifests are never rewritten, and a document can leave the list later, so what isn't
-kept at capture is lost. A 304 is recorded as `not_modified`
-with the new list date, so the document isn't asked for again. The `ocrfiles` harvest records the
-same way.
+kept at capture is lost. A 304 whose `Last-Modified` has reached the list's date is recorded as
+`not_modified` with that date, so the document isn't asked for again; a lagging one follows step 2.
+The `ocrfiles` harvest records a 304 in the same form.
 
 **4. The 404s.** A listed document the server doesn't have is recorded `absent`. The run reports
 degraded the first time; a second 404 in a later run settles it until its list date moves.
@@ -184,6 +184,9 @@ The nightly backup (`usa_wa_api.backup`) gains a third part beside the database 
   the hash against the name with no knowledge of our compression. Run manifests go up as they are.
   Everything sits under `text/`, so a restore lists only that prefix and never meets the
   permanent probe object (§ The bucket).
+- **It uploads run by run, oldest first: a run's objects, then its manifest.** The `raw/` mirror
+  sends every object before any manifest, which here would let a backlog go up for nights with
+  nothing confirmed.
 - **It runs last, inside its own time budget of 30 minutes.** The unit stops at 60 minutes for all
   parts together, and being killed there would lose the check-in for a database dump that did
   ship. What is left waits for the next night, counted and not a failure. The 12-22 mirror took 10
@@ -293,8 +296,10 @@ second, and every run sends the generic User-Agent.
 - **Not shared with the RCW and WAC cap.** That cap counts the two `usa_wa_ocr_*` sources. This
   budget is its own, on the same lock and limiter.
 - **It keeps clear of** 08:00–08:30 and, while the RCW backfill's timer is on, 12:15–13:10.
-- **The history job refuses to start** from 2027-01-11 to 2027-04-25, in code, whatever its timer
-  says.
+- **The history job guards itself in code,** whatever its timer says. It refuses to start from
+  2027-01-11 to 2027-04-25. It also refuses, or stops, when the 08:00 pipeline or the 08:45 text
+  harvest is running or due within 15 minutes, as `pipeline_conflict` does for the older
+  backfills. A catch-up run after a reboot could otherwise hold the lock through the nightly look.
 - **Nothing is fetched from `app.leg.wa.gov`.**
 
 **The publish freeze (2027-01-08 → 01-14)** bars history-changing publishes.
