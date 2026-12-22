@@ -19,8 +19,8 @@ per-resource history, oldest first:
   builds that chapter from nothing;
 - ``unreadable``: a 200 that read as no digest, recorded ``err`` with its bytes and
   ``extra.unreadable`` (review round 5). It confirms no held wire and never settles, but the
-  server answered: it ends a run of 404s (round 8), and the spec's never-parsed rule counts it
-  answered for completeness (§ How the gates apply).
+  server answered: it ends a run of 404s (round 8). The harvest applies the spec's
+  never-parsed rule (§ How the gates apply) to a chapter answered so in two runs (round 9).
 
 A digest's or listing's entry also carries ``listed_modified``: the directory date its listing
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
@@ -118,9 +118,9 @@ class History:
             count += 1
         return count
 
-    def unreadable_since(self, at: str) -> bool:
-        """Whether an answer that read as no digest landed at or after ``at``."""
-        return any(a.status == ATTEMPT_UNREADABLE and a.fetched_at >= at for a in self.attempts)
+    def unreadables_since(self, at: str) -> int:
+        """The answers that read as no digest landed at or after ``at``."""
+        return sum(a.status == ATTEMPT_UNREADABLE and a.fetched_at >= at for a in self.attempts)
 
 
 @dataclass(frozen=True)

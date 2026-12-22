@@ -103,6 +103,7 @@ from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     parse_publish_info,
 )
 from usa_wa_adapter_legislature.ocrfiles.resources import (
+    KIND_DIGEST,
     KIND_ROOT,
     KIND_TITLE,
     chapter_digest_id,
@@ -231,12 +232,13 @@ class OcrHarvestSummary:
     @property
     def degraded(self) -> bool:
         """A probe failed or unreadable, a listing unreadable, a fetch failed, a digest found
-        absent, or a code stranded."""
+        absent, a chapter that never parsed, or a code stranded."""
         return any(
             out["probe"] in (PROBE_FAILED, PROBE_UNREADABLE)
             or out["unreadable"]
             or out["errors"]
             or out["absent"]
+            or out["unparsed"]
             or out["stranded"]
             for out in self.codes.values()
         )
@@ -625,13 +627,13 @@ class _CodeHarvest:
         return count
 
     def _never_fetched(self, rid: str) -> bool:
-        """No ok wire, not settled absent (review round 5), and never answered with a page
-        that read as no digest (round 8: that one was fetched, and never parsed)."""
+        """No ok wire, not settled absent (review round 5), and no chapter that never parsed
+        (round 8: that one was fetched)."""
         history = self.state.history(rid)
         return (
             history.newest_ok is None
             and not _settled(history, "")
-            and not history.unreadable_since("")
+            and not _never_parsed(rid, history, "")
         )
 
     async def work(self, anchor: Anchor) -> None:
@@ -680,7 +682,7 @@ class _CodeHarvest:
             for r, e in pairs:
                 if self._need(r, e.modified, anchor) is None:
                     continue
-                if self.state.history(r).unreadable_since(anchor.at):
+                if _never_parsed(r, self.state.history(r), anchor.at):
                     self.out["unparsed"].append(r)  # the spec's never-parsed rule: no hold
                 else:
                     outstanding += 1
@@ -809,9 +811,21 @@ def _defer(
 def _settled(history: History, at: str) -> bool:
     """A digest answered 404 :data:`ABSENT_SETTLES` runs in a row since ``at``: settled absent
     for the publication, listed rather than asked again. An answer that reads as no digest
-    never settles (review round 7): it is asked again, and degrades, every run; by the spec's
-    never-parsed rule it holds no snapshot incomplete (``unparsed``, round 8)."""
+    never settles (review round 7): it is asked again, and degrades, every run; only a chapter
+    that never parsed is exempt from completeness (:func:`_never_parsed`)."""
     return history.absences_since(at) >= ABSENT_SETTLES
+
+
+def _never_parsed(rid: str, history: History, at: str) -> bool:
+    """The spec's never-parsed chapter (§ How the gates apply): a chapter digest with no ok
+    wire, ever, answered with a page that reads as no digest in :data:`ABSENT_SETTLES` runs
+    since ``at``. It holds no snapshot incomplete; it degrades every run. A title digest, or a
+    chapter that once parsed, never is one (review round 9)."""
+    return (
+        parse_resource_id(rid).kind == KIND_DIGEST
+        and history.newest_ok is None
+        and history.unreadables_since(at) >= ABSENT_SETTLES
+    )
 
 
 def _is_404(exc: Exception) -> bool:
