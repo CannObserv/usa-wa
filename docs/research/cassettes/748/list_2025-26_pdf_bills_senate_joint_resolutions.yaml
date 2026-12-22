@@ -1,0 +1,50 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Pdf/Bills/Senate
+        Joint Resolutions/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Pdf/Bills/Senate
+        Joint Resolutions/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Pdf/Bills/\">[To
+        Parent Directory]</A><br><br> 2/14/2025 12:48 PM        81520 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8200-S.pdf\">8200-S.pdf</A><br>
+        1/14/2025  7:19 PM        81190 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8200.pdf\">8200.pdf</A><br>
+        2/20/2025  5:06 PM        61589 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8201.pdf\">8201.pdf</A><br>
+        2/20/2025  5:06 PM        73986 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8202.pdf\">8202.pdf</A><br>
+        2/21/2025  5:08 PM        58775 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8203.pdf\">8203.pdf</A><br>
+        \ 3/4/2025  5:03 PM        60578 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8204.pdf\">8204.pdf</A><br>
+        \ 4/8/2025  2:48 PM        59546 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8205.pdf\">8205.pdf</A><br>
+        1/13/2026  6:59 PM        59839 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8206.pdf\">8206.pdf</A><br>
+        1/13/2026  6:59 PM        73060 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8207.pdf\">8207.pdf</A><br>
+        1/21/2026  5:06 PM        61987 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8208.pdf\">8208.pdf</A><br>
+        1/23/2026  5:02 PM        59754 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8209.pdf\">8209.pdf</A><br>
+        1/28/2026  8:30 AM        59338 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8210.pdf\">8210.pdf</A><br>
+        \ 2/4/2026  5:28 PM        57869 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8211.pdf\">8211.pdf</A><br>
+        2/13/2026 11:10 AM        65687 <A HREF=\"/biennium/2025-26/Pdf/Bills/Senate%20Joint%20Resolutions/8212.pdf\">8212.pdf</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '2068'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:08:01 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

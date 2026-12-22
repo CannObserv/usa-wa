@@ -30,7 +30,7 @@ OVERSIZE = sorted(REPO.glob("docs/research/cassettes/*/OVERSIZE.tsv"))
 #: imported under (#728), empty where the body was lost before the import existed.
 OVERSIZE_COLUMNS = ["name", "url", "status", "bytes", "sha256", "fetched_utc", "resource_id"]
 #: The audits whose every oversize body was imported (#728). #333, #643 and #644 lost theirs.
-IMPORTED_AUDITS = frozenset({"641", "719"})
+IMPORTED_AUDITS = frozenset({"641", "719", "748"})
 #: A header whose name contains one of these carries a credential.
 CREDENTIAL_HEADER_PARTS = ("cookie", "authorization")
 #: The test cassettes recorded before #643's rule; each leaves this list at its re-record.

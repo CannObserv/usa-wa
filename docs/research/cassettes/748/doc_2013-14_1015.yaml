@@ -1,0 +1,1006 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2013-14/Htm/Bills/House%20Bills/1015.htm
+  response:
+    body:
+      string: "<html>\r\n<body>\r\n<P><FONT SIZE=\"2\">BILL REQ. #:&nbsp;&nbsp;H-0129.1</FONT>&nbsp;<BR></P><BR><BR><CENTER><FONT
+        SIZE=\"2\">_____________________________________________&nbsp;<BR><BR><B>HOUSE
+        BILL 1015</B><BR>_____________________________________________</FONT></CENTER><table
+        width=\"100%\"><tr><td width=\"33%\"><b>State of Washington</b></td><td align=center
+        width=\"33%\"><b>63rd Legislature</b></td><td width=\"33%\"><b>2013 Regular
+        Session</b></td></tr></table><BR><B>By </B><!-- field: Sponsors -->Representatives
+        McCoy, Santos, Hunt, Appleton, Moscoso, Klippert, Ryu, Sells, Stanford, Haigh,
+        Tharinger, Kirby, Ormsby, and Pollet<!-- field: --><P>Prefiled 12/05/12.  Read
+        first time 01/14/13.  &nbsp;&nbsp;Referred to Committee on Education.</P><BR><BR><p><!--
+        field: Title -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AN ACT Relating to reducing
+        costs by reducing state assessment\r\nrequirements; amending RCW 28A.155.170,
+        28A.165.025, 28A.195.010,\r\n28A.200.010, 28A.230.090, 28A.230.122, 28A.230.125,
+        28A.305.130,\r\n28A.600.310, 28A.655.061, 28A.655.066, 28A.655.068, 28A.655.185,\r\n28A.655.200,
+        and 28A.655.070; reenacting and amending RCW 28B.15.067;\r\ncreating a new
+        section; and repealing RCW 28A.155.045, 28A.180.100,\r\n28A.600.405, 28A.655.0611,
+        28A.655.063, 28A.655.065, and 28B.50.534.<!-- field: --></p><p>BE IT ENACTED
+        BY THE LEGISLATURE OF THE STATE OF WASHINGTON:</p><P><!-- field: BeginningSection
+        --><u>NEW SECTION.</u>&nbsp;&nbsp;<b>Sec. 1  </b>&nbsp;&nbsp;<!-- field: --><!--
+        field: Text -->The legislature finds that in the area of\r\nstudent performance
+        assessments, a balance must be found between\r\naccountability and cost.  The
+        federal government mandates student\r\ntesting in reading and mathematics
+        at grades three through eight and\r\nhigh school, plus testing in science
+        at elementary, middle, and high\r\nschool.  Over the years, Washington has
+        incrementally added more\r\nrequirements for students and schools, starting
+        with a writing\r\nassessment, and then establishing two high school mathematics\r\nassessments.
+        \ Washington also requires students to meet the state\r\nstandard on assessments
+        in four different subjects for purposes of high\r\nschool graduation, which
+        necessitates making provisions for retakes,\r\nmultiple test administrations
+        during the year, and alternative\r\nassessment options.  Given the financial
+        challenges facing the state\r\nand school districts, the legislature finds
+        that corrective action is\r\nneeded to reduce the cost and burden of testing,
+        and therefore intends\r\nto base student and school accountability on only
+        those assessment\r\nrequirements that are mandated under federal law.<!--
+        field: --><BR></P><P><!-- field: BeginningSection --><b>Sec. 2  </b>&nbsp;&nbsp;RCW
+        28A.155.170 and 2007 c 318 s 2 are each amended to\r\nread as follows:<BR><!--
+        field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) Beginning
+        July 1, 2007, each school district that operates a\r\nhigh school shall establish
+        a policy and procedures that permit any\r\nstudent who is receiving special
+        education or related services under an\r\nindividualized education program
+        pursuant to state and federal law and\r\nwho will continue to receive such
+        services between the ages of eighteen\r\nand twenty-one to participate in
+        the graduation ceremony and activities\r\nafter four years of high school
+        attendance with his or her age-appropriate peers and receive a certificate
+        of attendance.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) Participation in a graduation
+        ceremony and receipt of a\r\ncertificate of attendance under this section
+        does not preclude a\r\nstudent from continuing to receive special education
+        and related\r\nservices under an individualized education program beyond the\r\ngraduation
+        ceremony.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) A student's participation in
+        a graduation ceremony and receipt\r\nof a certificate of attendance under
+        this section shall not be\r\nconstrued as the student's receipt of ((<STRIKE>either:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)</STRIKE>))
+        <u>a</u> high school diploma pursuant to RCW 28A.230.120((<STRIKE>; or<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        A certificate of individual achievement pursuant to RCW\r\n28A.155.045</STRIKE>)).<!--
+        field: --><BR></P><P><!-- field: BeginningSection --><b>Sec. 3  </b>&nbsp;&nbsp;RCW
+        28A.165.025 and 2009 c 556 s 1 are each amended to\r\nread as follows:<BR><!--
+        field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) A participating
+        school district shall submit the district's\r\nplan for using learning assistance
+        funds to the office of the\r\nsuperintendent of public instruction for approval,
+        to the extent\r\nrequired under subsection (2) of this section.  The program
+        plan must\r\nidentify the program activities to be implemented from RCW 28A.165.035\r\nand
+        implement all of the elements in (a) through (h) of this\r\nsubsection.  The
+        school district plan shall include the following:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        District and school-level data on reading((<STRIKE>, writing,</STRIKE>)) and\r\nmathematics
+        achievement as reported pursuant to chapter 28A.655 RCW and\r\nrelevant federal
+        law;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) Processes used for identifying the
+        underachieving students to\r\nbe served by the program, including the identification
+        of school or\r\nprogram sites providing program activities;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        How accelerated learning plans are developed and implemented\r\nfor participating
+        students.  Accelerated learning plans may be\r\ndeveloped as part of existing
+        student achievement plan process such as\r\nstudent plans for achieving state
+        high school graduation standards,\r\nindividual student academic plans, or
+        the achievement plans for groups\r\nof students.  Accelerated learning plans
+        shall include:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(i) Achievement goals for
+        the students;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ii) Roles of the student,
+        parents, or guardians and teachers in\r\nthe plan;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(iii)
+        Communication procedures regarding student accomplishment;\r\nand<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(iv)
+        Plan reviews and adjustments processes;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d)
+        How state level and classroom assessments are used to inform\r\ninstruction;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(e)
+        How focused and intentional instructional strategies have been\r\nidentified
+        and implemented;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(f) How highly qualified
+        instructional staff are developed and\r\nsupported in the program and in participating
+        schools;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(g) How other federal, state, district,
+        and school resources are\r\ncoordinated with school improvement plans and
+        the district's strategic\r\nplan to support underachieving students; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(h)
+        How a program evaluation will be conducted to determine\r\ndirection for the
+        following school year.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) If a school district
+        has received approval of its plan once, it\r\nis not required to submit a
+        plan for approval under RCW 28A.165.045 or\r\nthis section unless the district
+        has made a significant change to the\r\nplan.  If a district has made a significant
+        change to only a portion of\r\nthe plan the district need only submit a description
+        of the changes\r\nmade and not the entire plan.  Plans or descriptions of
+        changes to the\r\nplan must be submitted by July 1st as required under this
+        section.  The\r\noffice of the superintendent of public instruction shall
+        establish\r\nguidelines for what a \"significant change\" is.<!-- field: --><BR></P><P><!--
+        field: BeginningSection --><b>Sec. 4  </b>&nbsp;&nbsp;RCW 28A.195.010 and
+        2009 c 548 s 303 are each amended to\r\nread as follows:<BR><!-- field: --><!--
+        field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The legislature hereby recognizes
+        that private schools should be\r\nsubject only to those minimum state controls
+        necessary to insure the\r\nhealth and safety of all the students in the state
+        and to insure a\r\nsufficient basic education to meet usual graduation requirements.
+        \ The\r\nstate, any agency or official thereof, shall not restrict or dictate\r\nany
+        specific educational or other programs for private schools except\r\nas hereinafter
+        in this section provided.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Principals of private
+        schools or superintendents of private school\r\ndistricts shall file each
+        year with the state superintendent of public\r\ninstruction a statement certifying
+        that the minimum requirements\r\nhereinafter set forth are being met, noting
+        any deviations.  After\r\nreview of the statement, the state superintendent
+        will notify schools\r\nor school districts of those deviations which must
+        be corrected.  In\r\ncase of major deviations, the school or school district
+        may request and\r\nthe state board of education may grant provisional status
+        for one year\r\nin order that the school or school district may take action
+        to meet the\r\nrequirements.  The state board of education shall not require
+        private\r\nschool students to meet the student learning goals, ((<STRIKE>obtain
+        a\r\ncertificate of academic achievement, or a certificate of individual\r\nachievement
+        to graduate from high school,</STRIKE>)) to master the essential\r\nacademic
+        learning requirements, or to be assessed pursuant to RCW\r\n((<STRIKE>28A.655.061</STRIKE>))
+        <u>28A.655.070</u>.  However, private schools may choose, on\r\na voluntary
+        basis, to have their students master these essential\r\nacademic learning
+        requirements((<STRIKE>,</STRIKE>)) <u>or</u> take the assessments((<STRIKE>,
+        and\r\nobtain a certificate of academic achievement or a certificate of\r\nindividual
+        achievement</STRIKE>)).  Minimum requirements shall be as follows:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)
+        The minimum school year for instructional purposes shall\r\nconsist of no
+        less than one hundred eighty school days or the\r\nequivalent in annual minimum
+        instructional hour offerings, with a\r\nschool-wide annual average total instructional
+        hour offering of one\r\nthousand hours for students enrolled in grades one
+        through twelve, and\r\nat least four hundred fifty hours for students enrolled
+        in\r\nkindergarten.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) The school day shall
+        be the same as defined in RCW 28A.150.203.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
+        All classroom teachers shall hold appropriate Washington state\r\ncertification
+        except as follows:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a) Teachers for religious
+        courses or courses for which no\r\ncounterpart exists in public schools shall
+        not be required to obtain a\r\nstate certificate to teach those courses.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        In exceptional cases, people of unusual competence but without\r\ncertification
+        may teach students so long as a certified person\r\nexercises general supervision.
+        \ Annual written statements shall be\r\nsubmitted to the office of the superintendent
+        of public instruction\r\nreporting and explaining such circumstances.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
+        An approved private school may operate an extension program for\r\nparents,
+        guardians, or persons having legal custody of a child to teach\r\nchildren
+        in their custody.  The extension program shall require at a\r\nminimum that:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        The parent, guardian, or custodian be under the supervision of\r\nan employee
+        of the approved private school who is certified under\r\nchapter 28A.410 RCW;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        The planning by the certified person and the parent, guardian,\r\nor person
+        having legal custody include objectives consistent with this\r\nsubsection
+        and subsections (1), (2), (5), (6), and (7) of this section;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        The certified person spend a minimum average each month of one\r\ncontact
+        hour per week with each student under his or her supervision\r\nwho is enrolled
+        in the approved private school extension program;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d)
+        Each student's progress be evaluated by the certified person;\r\nand<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(e)
+        The certified employee shall not supervise more than thirty\r\nstudents enrolled
+        in the approved private school's extension program.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+        Appropriate measures shall be taken to safeguard all permanent\r\nrecords
+        against loss or damage.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6) The physical
+        facilities of the school or district shall be\r\nadequate to meet the program
+        offered by the school or district: \r\nPROVIDED, That each school building
+        shall meet reasonable health and\r\nfire safety requirements.  A residential
+        dwelling of the parent,\r\nguardian, or custodian shall be deemed to be an
+        adequate physical\r\nfacility when a parent, guardian, or person having legal
+        custody is\r\ninstructing his or her child under subsection (4) of this section.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7)
+        Private school curriculum shall include instruction of the\r\nbasic skills
+        of occupational education, science, mathematics, language,\r\nsocial studies,
+        history, health, reading, writing, spelling, and the\r\ndevelopment of appreciation
+        of art and music, all in sufficient units\r\nfor meeting state board of education
+        graduation requirements.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8) Each school
+        or school district shall be required to maintain\r\nup-to-date policy statements
+        related to the administration and\r\noperation of the school or school district.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;All
+        decisions of policy, philosophy, selection of books, teaching\r\nmaterial,
+        curriculum, except as in subsection (7) of this section\r\nprovided, school
+        rules and administration, or other matters not\r\nspecifically referred to
+        in this section, shall be the responsibility\r\nof the administration and
+        administrators of the particular private\r\nschool involved.<!-- field: --><BR></P><P><!--
+        field: BeginningSection --><b>Sec. 5  </b>&nbsp;&nbsp;RCW 28A.200.010 and
+        2004 c 19 s 107 are each amended to\r\nread as follows:<BR><!-- field: --><!--
+        field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) Each parent whose child is
+        receiving home-based instruction\r\nunder RCW 28A.225.010(4) shall have the
+        duty to:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a) File annually a signed declaration
+        of intent that he or she is\r\nplanning to cause his or her child to receive
+        home-based instruction. \r\nThe statement shall include the name and age of
+        the child, shall\r\nspecify whether a certificated person will be supervising
+        the\r\ninstruction, and shall be written in a format prescribed by the\r\nsuperintendent
+        of public instruction.  Each parent shall file the\r\nstatement by September
+        15th of the school year or within two weeks of\r\nthe beginning of any public
+        school quarter, trimester, or semester with\r\nthe superintendent of the public
+        school district within which the\r\nparent resides or the district that accepts
+        the transfer, and the\r\nstudent shall be deemed a transfer student of the
+        nonresident district. \r\nParents may apply for transfer under RCW 28A.225.220;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        Ensure that test scores or annual academic progress assessments\r\nand immunization
+        records, together with any other records that are kept\r\nrelating to the
+        instructional and educational activities provided, are\r\nforwarded to any
+        other public or private school to which the child\r\ntransfers.  At the time
+        of a transfer to a public school, the\r\nsuperintendent of the local school
+        district in which the child enrolls\r\nmay require a standardized achievement
+        test to be administered and\r\nshall have the authority to determine the appropriate
+        grade and course\r\nlevel placement of the child after consultation with parents
+        and review\r\nof the child's records; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        Ensure that a standardized achievement test approved by the\r\nstate board
+        of education is administered annually to the child by a\r\nqualified individual
+        or that an annual assessment of the student's\r\nacademic progress is written
+        by a certificated person who is currently\r\nworking in the field of education.
+        \ The state board of education shall\r\nnot require these children to meet
+        the student learning goals, master\r\nthe essential academic learning requirements,
+        ((<STRIKE>to</STRIKE>)) <u>or</u> take the\r\nassessments((<STRIKE>, or to
+        obtain a certificate of academic achievement or a\r\ncertificate of individual
+        achievement pursuant to RCW 28A.655.061 and\r\n28A.155.045</STRIKE>)) <u>under
+        RCW 28A.655.070</u>.  The standardized test\r\nadministered or the annual
+        academic progress assessment written shall\r\nbe made a part of the child's
+        permanent records.  If, as a result of\r\nthe annual test or assessment, it
+        is determined that the child is not\r\nmaking reasonable progress consistent
+        with his or her age or stage of\r\ndevelopment, the parent shall make a good
+        faith effort to remedy any\r\ndeficiency.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        Failure of a parent to comply with the duties in this section\r\nshall be
+        deemed a failure of such parent's child to attend school\r\nwithout valid
+        justification under RCW 28A.225.020.  Parents who do\r\ncomply with the duties
+        set forth in this section shall be presumed to\r\nbe providing home-based
+        instruction as set forth in RCW 28A.225.010(4).<!-- field: --><BR></P><P><!--
+        field: BeginningSection --><b>Sec. 6  </b>&nbsp;&nbsp;RCW 28A.230.090 and
+        2011 c 203 s 2 are each amended to\r\nread as follows:<BR><!-- field: --><!--
+        field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) The state board of education
+        shall establish high school\r\ngraduation requirements or equivalencies for
+        students, except as\r\nprovided in RCW 28A.230.122 and except those equivalencies
+        established\r\nby local high schools or school districts under RCW 28A.230.097.
+        \ The\r\npurpose of a high school diploma is to declare that a student is
+        ready\r\nfor success in postsecondary education, gainful employment, and\r\ncitizenship,
+        and is equipped with the skills to be a lifelong learner.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        Any course in Washington state history and government used to\r\nfulfill high
+        school graduation requirements shall consider including\r\ninformation on
+        the culture, history, and government of the American\r\nIndian peoples who
+        were the first inhabitants of the state.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        ((<STRIKE>The certificate of academic achievement requirements under\r\nRCW
+        28A.655.061 or the certificate of individual achievement\r\nrequirements under
+        RCW 28A.155.045 are required for graduation from a\r\npublic high school but
+        are not the only requirements for graduation.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)</STRIKE>))
+        Any decision on whether a student has met the state board's\r\nhigh school
+        graduation requirements for a high school and beyond plan\r\nshall remain
+        at the local level.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)(a) In recognition
+        of the statutory authority of the state board\r\nof education to establish
+        and enforce minimum high school graduation\r\nrequirements, the state board
+        shall periodically reevaluate the\r\ngraduation requirements and shall report
+        such findings to the\r\nlegislature in a timely manner as determined by the
+        state board.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) The state board shall reevaluate
+        the graduation requirements\r\nfor students enrolled in vocationally intensive
+        and rigorous career and\r\ntechnical education programs, particularly those
+        programs that lead to\r\na certificate or credential that is state or nationally
+        recognized. \r\nThe purpose of the evaluation is to ensure that students enrolled
+        in\r\nthese programs have sufficient opportunity to ((<STRIKE>earn a certificate
+        of\r\nacademic achievement</STRIKE>)) <u>meet the state's essential academic
+        learning\r\nrequirements</u>, complete the program and earn the program's
+        certificate\r\nor credential, and complete other state and local graduation\r\nrequirements.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        The state board shall forward any proposed changes to the high\r\nschool graduation
+        requirements to the education committees of the\r\nlegislature for review
+        and to the quality education council established\r\nunder RCW 28A.290.010.
+        \ The legislature shall have the opportunity to\r\nact during a regular legislative
+        session before the changes are adopted\r\nthrough administrative rule by the
+        state board.  Changes that have a\r\nfiscal impact on school districts, as
+        identified by a fiscal analysis\r\nprepared by the office of the superintendent
+        of public instruction,\r\nshall take effect only if formally authorized and
+        funded by the\r\nlegislature through the omnibus appropriations act or other
+        enacted\r\nlegislation.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) Pursuant to any
+        requirement for instruction in languages other\r\nthan English established
+        by the state board of education or a local\r\nschool district, or both, for
+        purposes of high school graduation,\r\nstudents who receive instruction in
+        American sign language or one or\r\nmore American Indian languages shall be
+        considered to have satisfied\r\nthe state or local school district graduation
+        requirement for\r\ninstruction in one or more languages other than English.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
+        If requested by the student and his or her family, a student\r\nwho has completed
+        high school courses before attending high school\r\nshall be given high school
+        credit which shall be applied to fulfilling\r\nhigh school graduation requirements
+        if:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a) The course was taken with high school
+        students, if the academic\r\nlevel of the course exceeds the requirements
+        for seventh and eighth\r\ngrade classes, and the student has successfully
+        passed by completing\r\nthe same course requirements and examinations as the
+        high school\r\nstudents enrolled in the class; or<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        The academic level of the course exceeds the requirements for\r\nseventh and
+        eighth grade classes and the course would qualify for high\r\nschool credit,
+        because the course is similar or equivalent to a course\r\noffered at a high
+        school in the district as determined by the school\r\ndistrict board of directors.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+        Students who have taken and successfully completed high school\r\ncourses
+        under the circumstances in subsection (4) of this section shall\r\nnot be
+        required to take an additional competency examination or perform\r\nany other
+        additional assignment to receive credit.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
+        At the college or university level, five quarter or three\r\nsemester hours
+        equals one high school credit.<!-- field: --><BR></P><P><!-- field: BeginningSection
+        --><b>Sec. 7  </b>&nbsp;&nbsp;RCW 28A.230.122 and 2011 c 203 s 1 are each
+        amended to\r\nread as follows:<BR><!-- field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)
+        A student who fulfills the requirements specified in subsection\r\n(3) of
+        this section toward completion of an international baccalaureate\r\ndiploma
+        programme is considered to have satisfied state minimum\r\nrequirements for
+        graduation from a public high school, except that((<STRIKE>:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        The provisions of RCW 28A.655.061 regarding the certificate of\r\nacademic
+        achievement or RCW 28A.155.045 regarding the certificate of\r\nindividual
+        achievement apply to students under this section; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)</STRIKE>))
+        <u>t</u>he provisions of RCW 28A.230.170 regarding study of the\r\nUnited
+        States Constitution and the Washington state Constitution apply\r\nto students
+        under this section.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) School districts
+        may require students under this section to\r\ncomplete local graduation requirements
+        that are in addition to state\r\nminimum requirements before issuing a high
+        school diploma under RCW\r\n28A.230.120.  However, school districts are encouraged
+        to waive local\r\nrequirements as necessary to encourage students to pursue
+        an\r\ninternational baccalaureate diploma.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
+        To receive a high school diploma under this section, a student\r\nmust complete
+        and pass all required international baccalaureate diploma\r\nprogramme courses
+        as scored at the local level; pass all internal\r\nassessments as scored at
+        the local level; successfully complete all\r\nrequired projects and products
+        as scored at the local level; and\r\ncomplete the final examinations administered
+        by the international\r\nbaccalaureate organization in each of the required
+        subjects under the\r\ndiploma programme.<!-- field: --><BR></P><P><!-- field:
+        BeginningSection --><b>Sec. 8  </b>&nbsp;&nbsp;RCW 28A.230.125 and 2011 1st
+        sp.s. c 11 s 130 are each\r\namended to read as follows:<BR><!-- field: --><!--
+        field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(1)</STRIKE>)) The
+        superintendent of public instruction, in consultation\r\nwith the four-year
+        institutions as defined in RCW 28B.76.020, the state\r\nboard for community
+        and technical colleges, and the workforce training\r\nand education coordinating
+        board, shall develop for use by all public\r\nschool districts a standardized
+        high school transcript.  The\r\nsuperintendent shall establish clear definitions
+        for the terms\r\n\"credits\" and \"hours\" so that school programs operating
+        on the quarter,\r\nsemester, or trimester system can be compared.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(2)
+        The standardized high school transcript shall include a\r\nnotation of whether
+        the student has earned a certificate of individual\r\nachievement or a certificate
+        of academic achievement.</STRIKE>))<!-- field: --><BR></P><P><!-- field: BeginningSection
+        --><b>Sec. 9  </b>&nbsp;&nbsp;RCW 28A.305.130 and 2011 1st sp.s. c 6 s 1 are
+        each\r\namended to read as follows:<BR><!-- field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The
+        purpose of the state board of education is to provide advocacy\r\nand strategic
+        oversight of public education; implement a standards-based accountability
+        framework that creates a unified system of\r\nincreasing levels of support
+        for schools in order to improve student\r\nacademic achievement; provide leadership
+        in the creation of a system\r\nthat personalizes education for each student
+        and respects diverse\r\ncultures, abilities, and learning styles; and promote
+        achievement of\r\nthe goals of RCW 28A.150.210.  In addition to any other
+        powers and\r\nduties as provided by law, the state board of education shall:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)
+        Hold regularly scheduled meetings at such time and place within\r\nthe state
+        as the board shall determine and may hold such special\r\nmeetings as may
+        be deemed necessary for the transaction of public\r\nbusiness;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        Form committees as necessary to effectively and efficiently\r\nconduct the
+        work of the board;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) Seek advice from the
+        public and interested parties regarding\r\nthe work of the board;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
+        For purposes of statewide accountability:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        Adopt and revise performance improvement goals in reading,\r\n((<STRIKE>writing,</STRIKE>))
+        science, and mathematics, by subject and grade level, once\r\nassessments
+        in these subjects are required statewide; academic and\r\ntechnical skills,
+        as appropriate, in secondary career and technical\r\neducation programs; and
+        student attendance, as the board deems\r\nappropriate to improve student learning.
+        \ The goals shall be consistent\r\nwith student privacy protection provisions
+        of RCW 28A.655.090(7) and\r\nshall not conflict with requirements contained
+        in Title I of the\r\nfederal elementary and secondary education act of 1965,
+        or the\r\nrequirements of the Carl D. Perkins vocational education act of
+        1998,\r\neach as amended.  The goals may be established for all students,\r\neconomically
+        disadvantaged students, limited English proficient\r\nstudents, students with
+        disabilities, and students from\r\ndisproportionately academically underachieving
+        racial and ethnic\r\nbackgrounds.  The board may establish school and school
+        district goals\r\naddressing high school graduation rates and dropout reduction
+        goals for\r\nstudents in grades seven through twelve.  The board shall adopt
+        the\r\ngoals by rule.  However, before each goal is implemented, the board\r\nshall
+        present the goal to the education committees of the house of\r\nrepresentatives
+        and the senate for the committees' review and comment\r\nin a time frame that
+        will permit the legislature to take statutory\r\naction on the goal if such
+        action is deemed warranted by the\r\nlegislature;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        Identify the scores students must achieve in order to meet the\r\nstandard
+        on the statewide student assessment ((<STRIKE>and, for high school\r\nstudents,
+        to obtain a certificate of academic achievement</STRIKE>)).  The board\r\nshall
+        also determine student scores that identify levels of student\r\nperformance
+        below and beyond the standard.  ((<STRIKE>The board shall consider\r\nthe
+        incorporation of the standard error of measurement into the\r\ndecision regarding
+        the award of the certificates.</STRIKE>))  The board shall\r\nset such performance
+        standards and levels in consultation with the\r\nsuperintendent of public
+        instruction and after consideration of any\r\nrecommendations that may be
+        developed by any advisory committees that\r\nmay be established for this purpose.
+        \ ((<STRIKE>The legislature shall be\r\nadvised of the initial performance
+        standards for the high school\r\nstatewide student assessment.  Any changes
+        recommended by the board in\r\nthe performance standards for the high school
+        assessment shall be\r\npresented to the education committees of the house
+        of representatives\r\nand the senate by November 30th of the school year in
+        which the changes\r\nwill take place to permit the legislature to take statutory
+        action\r\nbefore the changes are implemented if such action is deemed warranted\r\nby
+        the legislature.</STRIKE>))  The legislature shall be advised of the initial\r\nperformance
+        standards and any changes made to the ((<STRIKE>elementary level\r\nperformance
+        standards and the middle school level</STRIKE>)) performance\r\nstandards.
+        \ The board must provide an explanation of and rationale for\r\nall initial
+        performance standards and any changes, for all grade levels\r\nof the statewide
+        student assessment.  If the board changes the\r\nperformance standards for
+        any grade level or subject, the\r\nsuperintendent of public instruction must
+        recalculate the results from\r\nthe previous ten years of administering that
+        assessment regarding\r\nstudents below, meeting, and beyond the state standard,
+        to the extent\r\nthat this data is available, and post a comparison of the
+        original and\r\nrecalculated results on the superintendent's web site;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        Annually review the assessment reporting system to ensure\r\nfairness, accuracy,
+        timeliness, and equity of opportunity, especially\r\nwith regard to schools
+        with special circumstances and unique\r\npopulations of students, and a recommendation
+        to the superintendent of\r\npublic instruction of any improvements needed
+        to the system; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d) Include in the biennial
+        report required under RCW 28A.305.035,\r\ninformation on the progress that
+        has been made in achieving goals\r\nadopted by the board;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+        Accredit, subject to such accreditation standards and\r\nprocedures as may
+        be established by the state board of education, all\r\nprivate schools that
+        apply for accreditation, and approve, subject to\r\nthe provisions of RCW
+        28A.195.010, private schools carrying out a\r\nprogram for any or all of the
+        grades kindergarten through twelve. \r\nHowever, no private school may be
+        approved that operates a kindergarten\r\nprogram only and no private school
+        shall be placed upon the list of\r\naccredited schools so long as secret societies
+        are knowingly allowed to\r\nexist among its students by school officials;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
+        Articulate with the institutions of higher education, workforce\r\nrepresentatives,
+        and early learning policymakers and providers to\r\ncoordinate and unify the
+        work of the public school system;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7) Hire
+        an executive director and an administrative assistant to\r\nreside in the
+        office of the superintendent of public instruction for\r\nadministrative purposes.
+        \ Any other personnel of the board shall be\r\nappointed as provided by RCW
+        28A.300.020.  The board may delegate to\r\nthe executive director by resolution
+        such duties as deemed necessary to\r\nefficiently carry on the business of
+        the board including, but not\r\nlimited to, the authority to employ necessary
+        personnel and the\r\nauthority to enter into, amend, and terminate contracts
+        on behalf of\r\nthe board.  The executive director, administrative assistant,
+        and all\r\nbut one of the other personnel of the board are exempt from civil\r\nservice,
+        together with other staff as now or hereafter designated as\r\nexempt in accordance
+        with chapter 41.06 RCW; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8) Adopt a seal
+        that shall be kept in the office of the\r\nsuperintendent of public instruction.<!--
+        field: --><BR></P><P><!-- field: BeginningSection --><b>Sec. 10  </b>&nbsp;&nbsp;RCW
+        28A.600.310 and 2012 c 229 s 702 are each amended to\r\nread as follows:<BR><!--
+        field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) Eleventh and
+        twelfth grade students or students who have not\r\nyet received the credits
+        required for the award of a high school\r\ndiploma and are eligible to be
+        in the eleventh or twelfth grades may\r\napply to a participating institution
+        of higher education to enroll in\r\ncourses or programs offered by the institution
+        of higher education.  A\r\nstudent receiving home-based instruction enrolling
+        in a public high\r\nschool for the sole purpose of participating in courses
+        or programs\r\noffered by institutions of higher education shall not be counted
+        by the\r\nschool district in any required state or federal accountability\r\nreporting
+        if the student's parents or guardians filed a declaration of\r\nintent to
+        provide home-based instruction and the student received home-based instruction
+        during the school year before the school year in\r\nwhich the student intends
+        to participate in courses or programs offered\r\nby the institution of higher
+        education.  Students receiving home-based\r\ninstruction under chapter 28A.200
+        RCW and students attending private\r\nschools approved under chapter 28A.195
+        RCW shall not be required to\r\nmeet the student learning goals((<STRIKE>,
+        obtain a certificate of academic\r\nachievement or a certificate of individual
+        achievement to graduate from\r\nhigh school,</STRIKE>)) or to master the essential
+        academic learning\r\nrequirements.  However, students are eligible to enroll
+        in courses or\r\nprograms in participating universities only if the board
+        of directors\r\nof the student's school district has decided to participate
+        in the\r\nprogram.  Participating institutions of higher education, in\r\nconsultation
+        with school districts, may establish admission standards\r\nfor these students.
+        \ If the institution of higher education accepts a\r\nsecondary school pupil
+        for enrollment under this section, the\r\ninstitution of higher education
+        shall send written notice to the pupil\r\nand the pupil's school district
+        within ten days of acceptance.  The\r\nnotice shall indicate the course and
+        hours of enrollment for that\r\npupil.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)(a)
+        In lieu of tuition and fees, as defined in RCW 28B.15.020\r\nand 28B.15.041:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(i)
+        Running start students shall pay to the community or technical\r\ncollege
+        all other mandatory fees as established by each community or\r\ntechnical
+        college and, in addition, the state board for community and\r\ntechnical colleges
+        may authorize a fee of up to ten percent of tuition\r\nand fees as defined
+        in RCW 28B.15.020 and 28B.15.041; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ii)
+        All other institutions of higher education operating a running\r\nstart program
+        may charge running start students a fee of up to ten\r\npercent of tuition
+        and fees as defined in RCW 28B.15.020 and 28B.15.041\r\nin addition to technology
+        fees.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) The fees charged under this subsection
+        (2) shall be prorated\r\nbased on credit load.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)(a)
+        The institutions of higher education must make available fee\r\nwaivers for
+        low-income running start students.  Each institution must\r\nestablish a written
+        policy for the determination of low-income students\r\nbefore offering the
+        fee waiver.  A student shall be considered low\r\nincome and eligible for
+        a fee waiver upon proof that the student is\r\ncurrently qualified to receive
+        free or reduced-price lunch.  Acceptable\r\ndocumentation of low-income status
+        may also include, but is not limited\r\nto, documentation that a student has
+        been deemed eligible for free or\r\nreduced-price lunches in the last five
+        years, or other criteria\r\nestablished in the institution's policy.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        Institutions of higher education, in collaboration with\r\nrelevant student
+        associations, shall aim to have students who can\r\nbenefit from fee waivers
+        take advantage of these waivers.  Institutions\r\nshall make every effort
+        to communicate to students and their families\r\nthe benefits of the waivers
+        and provide assistance to students and\r\ntheir families on how to apply.
+        \ Information about waivers shall, to\r\nthe greatest extent possible, be
+        incorporated into financial aid\r\ncounseling, admission information, and
+        individual billing statements. \r\nInstitutions also shall, to the greatest
+        extent possible, use all means\r\nof communication, including but not limited
+        to web sites, online\r\ncatalogues, admission and registration forms, mass
+        e-mail messaging,\r\nsocial media, and outside marketing to ensure that information
+        about\r\nwaivers is visible, compelling, and reaches the maximum number of\r\nstudents
+        and families that can benefit.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4) The pupil's
+        school district shall transmit to the institution\r\nof higher education an
+        amount per each full-time equivalent college\r\nstudent at statewide uniform
+        rates for vocational and nonvocational\r\nstudents.  The superintendent of
+        public instruction shall separately\r\ncalculate and allocate moneys appropriated
+        for basic education under\r\nRCW 28A.150.260 to school districts for purposes
+        of making such\r\npayments and for granting school districts seven percent
+        thereof to\r\noffset program related costs.  The calculations and allocations
+        shall\r\nbe based upon the estimated statewide annual average per full-time\r\nequivalent
+        high school student allocations under RCW 28A.150.260,\r\nexcluding small
+        high school enhancements, and applicable rules adopted\r\nunder chapter 34.05
+        RCW.  The superintendent of public instruction,\r\nparticipating institutions
+        of higher education, and the state board for\r\ncommunity and technical colleges
+        shall consult on the calculation and\r\ndistribution of the funds.  The funds
+        received by the institution of\r\nhigher education from the school district
+        shall not be deemed tuition\r\nor operating fees and may be retained by the
+        institution of higher\r\neducation.  A student enrolled under this subsection
+        shall be counted\r\nfor the purpose of meeting enrollment targets in accordance
+        with terms\r\nand conditions specified in the omnibus appropriations act.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+        The state board for community and technical colleges, in\r\ncollaboration
+        with the other institutions of higher education that\r\nparticipate in the
+        running start program and the office of the\r\nsuperintendent of public instruction,
+        shall identify, assess, and\r\nreport on alternatives for providing ongoing
+        and adequate financial\r\nsupport for the program.  Such alternatives shall
+        include but are not\r\nlimited to student tuition, increased support from
+        local school\r\ndistricts, and reallocation of existing state financial support
+        among\r\nthe community and technical college system to account for differential\r\nrunning
+        start enrollment levels and impacts.  The state board for\r\ncommunity and
+        technical colleges shall report the assessment of\r\nalternatives to the governor
+        and to the appropriate fiscal and policy\r\ncommittees of the legislature
+        by September 1, 2010.<!-- field: --><BR></P><P><!-- field: BeginningSection
+        --><b>Sec. 11  </b>&nbsp;&nbsp;RCW 28A.655.061 and 2011 1st sp.s. c 22 s 2
+        are each\r\namended to read as follows:<BR><!-- field: --><!-- field: Text
+        -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) ((<STRIKE>The high school assessment
+        system shall include but need not\r\nbe limited to the statewide student assessment,
+        opportunities for a\r\nstudent to retake the content areas of the assessment
+        in which the\r\nstudent was not successful, and, if approved by the legislature\r\npursuant
+        to subsection (10) of this section, one or more objective\r\nalternative assessments
+        for a student to demonstrate achievement of\r\nstate academic standards.  The
+        objective alternative assessments for\r\neach content area shall be comparable
+        in rigor to the skills and\r\nknowledge that the student must demonstrate
+        on the statewide student\r\nassessment for each content area.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        Subject to the conditions in this section, a certificate of\r\nacademic achievement
+        shall be obtained by most students at about the\r\nage of sixteen, and is
+        evidence that the students have successfully met\r\nthe state standard in
+        the content areas included in the certificate. \r\nWith the exception of students
+        satisfying the provisions of RCW\r\n28A.155.045 or 28A.655.0611, acquisition
+        of the certificate is required\r\nfor graduation from a public high school
+        but is not the only\r\nrequirement for graduation.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
+        Beginning with the graduating class of 2008, with the exception\r\nof students
+        satisfying the provisions of RCW 28A.155.045, a student who\r\nmeets the state
+        standards on the reading, writing, and mathematics\r\ncontent areas of the
+        high school statewide student assessment shall\r\nearn a certificate of academic
+        achievement.  If a student does not\r\nsuccessfully meet the state standards
+        in one or more content areas\r\nrequired for the certificate of academic achievement,
+        then the student\r\nmay retake the assessment in the content area up to four
+        times at no\r\ncost to the student.  If the student successfully meets the
+        state\r\nstandards on a retake of the assessment then the student shall earn
+        a\r\ncertificate of academic achievement.  Once objective alternative\r\nassessments
+        are authorized pursuant to subsection (10) of this section,\r\na student may
+        use the objective alternative assessments to demonstrate\r\nthat the student
+        successfully meets the state standards for that\r\ncontent area if the student
+        has taken the statewide student assessment\r\nat least once.  If the student
+        successfully meets the state standards\r\non the objective alternative assessments
+        then the student shall earn a\r\ncertificate of academic achievement.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
+        Beginning with the graduating class of 2015, a student must\r\nmeet the state
+        standards in science in addition to the other content\r\nareas required under
+        subsection (3) of this section on the statewide\r\nstudent assessment or the
+        objective alternative assessments in order to\r\nearn a certificate of academic
+        achievement.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5) The state board of education
+        may not require the acquisition of\r\nthe certificate of academic achievement
+        for students in home-based\r\ninstruction under chapter 28A.200 RCW, for students
+        enrolled in private\r\nschools under chapter 28A.195 RCW, or for students
+        satisfying the\r\nprovisions of RCW 28A.155.045.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
+        A student may retain and use the highest result from each\r\nsuccessfully
+        completed content area of the high school assessment.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7)
+        School districts must make available to students the following\r\noptions:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        To retake the statewide student assessment up to four times in\r\nthe content
+        areas in which the student did not meet the state standards\r\nif the student
+        is enrolled in a public school; or<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) To
+        retake the statewide student assessment up to four times in\r\nthe content
+        areas in which the student did not meet the state standards\r\nif the student
+        is enrolled in a high school completion program at a\r\ncommunity or technical
+        college.  The superintendent of public\r\ninstruction and the state board
+        for community and technical colleges\r\nshall jointly identify means by which
+        students in these programs can be\r\nassessed.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8)
+        Students who achieve the standard in a content area of the high\r\nschool
+        assessment but who wish to improve their results shall pay for\r\nretaking
+        the assessment, using a uniform cost determined by the\r\nsuperintendent of
+        public instruction.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(9) Opportunities to
+        retake the assessment at least twice a year\r\nshall be available to each
+        school district.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(10)(a) The office of the
+        superintendent of public instruction\r\nshall develop options for implementing
+        objective alternative\r\nassessments, which may include an appeals process
+        for students' scores,\r\nfor students to demonstrate achievement of the state
+        academic\r\nstandards.  The objective alternative assessments shall be comparable\r\nin
+        rigor to the skills and knowledge that the student must demonstrate\r\non
+        the statewide student assessment and be objective in its\r\ndetermination
+        of student achievement of the state standards.  Before\r\nany objective alternative
+        assessments in addition to those authorized\r\nin RCW 28A.655.065 or (b) of
+        this subsection are used by a student to\r\ndemonstrate that the student has
+        met the state standards in a content\r\narea required to obtain a certificate,
+        the legislature shall formally\r\napprove the use of any objective alternative
+        assessments through the\r\nomnibus appropriations act or by statute or concurrent
+        resolution.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)(i) A student's score on the
+        mathematics, reading or English, or\r\nwriting portion of the SAT or the ACT
+        may be used as an objective\r\nalternative assessment under this section for
+        demonstrating that a\r\nstudent has met or exceeded the state standards for
+        the certificate of\r\nacademic achievement.  The state board of education
+        shall identify the\r\nscores students must achieve on the relevant portion
+        of the SAT or ACT\r\nto meet or exceed the state standard in the relevant
+        content area on\r\nthe statewide student assessment.  A student's score on
+        the science\r\nportion of the ACT or the science subject area tests of the
+        SAT may be\r\nused as an objective alternative assessment under this section
+        as soon\r\nas the state board of education determines that sufficient data
+        is\r\navailable to identify reliable equivalent scores for the science\r\ncontent
+        area of the statewide student assessment.  After the first\r\nscores are established,
+        the state board may increase but not decrease\r\nthe scores required for students
+        to meet or exceed the state standards.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ii)
+        A student who scores at least a three on the grading scale of\r\none to five
+        for selected AP examinations may use the score as an\r\nobjective alternative
+        assessment under this section for demonstrating\r\nthat a student has met
+        or exceeded state standards for the certificate\r\nof academic achievement.
+        \ A score of three on the AP examinations in\r\ncalculus or statistics may
+        be used as an alternative assessment for the\r\nmathematics portion of the
+        statewide student assessment.  A score of\r\nthree on the AP examinations
+        in English language and composition may be\r\nused as an alternative assessment
+        for the writing portion of the\r\nstatewide student assessment.  A score of
+        three on the AP examinations\r\nin English literature and composition, macroeconomics,
+        microeconomics,\r\npsychology, United States history, world history, United
+        States\r\ngovernment and politics, or comparative government and politics
+        may be\r\nused as an alternative assessment for the reading portion of the\r\nstatewide
+        student assessment.  A score of three on the AP examination\r\nin biology,
+        physics, chemistry, or environmental science may be used as\r\nan alternative
+        assessment for the science portion of the statewide\r\nstudent assessment.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(11)
+        By December 15, 2004, the house of representatives and senate\r\neducation
+        committees shall obtain information and conclusions from\r\nrecognized, independent,
+        national assessment experts regarding the\r\nvalidity and reliability of the
+        high school Washington assessment of\r\nstudent learning for making individual
+        student high school graduation\r\ndeterminations.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(12)</STRIKE>))
+        To help assure continued progress in academic achievement as\r\na foundation
+        for high school graduation ((<STRIKE>and to assure that students\r\nare on
+        track for high school graduation</STRIKE>)), each school district shall\r\nprepare
+        plans for and notify students and their parents or legal\r\nguardians as provided
+        in this ((<STRIKE>subsection</STRIKE>)) <u>section</u>.  Student learning\r\nplans
+        are required for eighth grade students who were not successful on\r\nany or
+        all of the content areas of the state assessment during the\r\nprevious school
+        year or who may not be on track to graduate due to\r\ncredit deficiencies
+        or absences.  The parent or legal guardian shall be\r\nnotified about the
+        information in the student learning plan, preferably\r\nthrough a parent conference
+        and at least annually.  To the extent\r\nfeasible, schools serving English
+        language learner students and their\r\nparents shall translate the plan into
+        the primary language of the\r\nfamily.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<u>(2)</u>
+        The plan shall include the following information as applicable:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        The student's results on the state assessment;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        If the student is in the transitional bilingual program, the\r\nscore on his
+        or her Washington language proficiency test II;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        Any credit deficiencies;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d) The student's
+        attendance rates over the previous two years;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(e)
+        The student's progress toward meeting state and local\r\ngraduation requirements;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(f)
+        The courses, competencies, and other steps needed to be taken\r\nby the student
+        to meet state academic standards ((<STRIKE>and stay on track for\r\ngraduation</STRIKE>));<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(g)
+        Remediation strategies and alternative education options\r\navailable to students,
+        including informing students of the option to\r\ncontinue to receive instructional
+        services after grade twelve or until\r\nthe age of twenty-one;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(h)
+        ((<STRIKE>The alternative assessment options available to students\r\nunder
+        this section and RCW 28A.655.065;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(i)</STRIKE>))
+        School district programs, high school courses, and career and\r\ntechnical
+        education options available for students to meet graduation\r\nrequirements;
+        and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(j)</STRIKE>)) <u>(i)</u> Available
+        programs offered through skill centers or\r\ncommunity and technical colleges,
+        including the college high school\r\ndiploma options under RCW 28B.50.535.<!--
+        field: --><BR></P><P><!-- field: BeginningSection --><b>Sec. 12  </b>&nbsp;&nbsp;RCW
+        28A.655.066 and 2011 c 25 s 2 are each amended to\r\nread as follows:<BR><!--
+        field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)(a) In consultation
+        with the state board of education, the\r\nsuperintendent of public instruction
+        shall develop statewide end-of-course assessments for high school mathematics
+        that measure student\r\nachievement of the state mathematics standards <u>as
+        provided in this\r\nsection</u>.  The superintendent shall take steps to ensure
+        that the\r\nlanguage of the assessments is responsive to a diverse student\r\npopulation.
+        \ The assessments shall be implemented statewide in the\r\n2010-11 school
+        year.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) The superintendent shall develop
+        end-of-course assessments for\r\nthe first year of high school mathematics
+        that include the standards\r\ncommon to algebra I and integrated mathematics
+        I ((<STRIKE>and for the second\r\nyear of high school mathematics that include
+        the standards common to\r\ngeometry and integrated mathematics II</STRIKE>)).
+        \ The assessments under this\r\nsubsection (1)(b) shall be used to demonstrate
+        that a student meets the\r\nstate standard on the mathematics content area
+        of the high school\r\n((<STRIKE>Washington</STRIKE>)) <u>statewide student</u>
+        assessment ((<STRIKE>of student learning</STRIKE>)) for\r\npurposes of ((<STRIKE>RCW
+        28A.655.061</STRIKE>)) <u>state and federal accountability</u>.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        The superintendent of public instruction shall also develop\r\nsubtests for
+        the end-of-course assessments that measure standards for\r\nthe first ((<STRIKE>two</STRIKE>))
+        year((<STRIKE>s</STRIKE>)) of high school mathematics that are unique\r\nto
+        algebra I((<STRIKE>,</STRIKE>)) <u>and</u> integrated mathematics I((<STRIKE>,
+        geometry, and\r\nintegrated mathematics II</STRIKE>)).  The results of the
+        subtests shall be\r\nreported at the student, teacher, school, and district
+        level.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) ((<STRIKE>For the graduating classes
+        of 2013 and 2014 and for purposes\r\nof the certificate of academic achievement
+        under RCW 28A.655.061, a\r\nstudent may use:  (a) Results from the end-of-course
+        assessment for the\r\nfirst year of high school mathematics or the results
+        from the end-of-course assessment for the second year of high school mathematics;
+        or\r\n(b) results from a high school mathematics retake assessment.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
+        Beginning with the graduating class of 2015 and for purposes of\r\nthe certificate
+        of academic achievement under RCW 28A.655.061, the\r\nmathematics content
+        area of the Washington assessment of student\r\nlearning shall be assessed
+        using the end-of-course assessment for the\r\nfirst year of high school mathematics
+        plus the end-of-course assessment\r\nfor the second year of high school mathematics,
+        or results from a high\r\nschool mathematics retake assessment for the end-of-course
+        assessments\r\nin which the student did not meet the standard.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
+        All of the objective alternative assessments available to\r\nstudents under
+        RCW 28A.655.061 and 28A.655.065 shall be available to\r\nany student who has
+        taken the sequence of end-of-course assessments\r\nonce but does not meet
+        the state mathematics standard on the sequence\r\nof end-of-course assessments.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)</STRIKE>))
+        The superintendent of public instruction shall report at\r\nleast annually
+        or more often if necessary to keep the education\r\ncommittees of the legislature
+        informed on each step of the development\r\nand implementation process under
+        this section.<!-- field: --><BR></P><P><!-- field: BeginningSection --><b>Sec.
+        13  </b>&nbsp;&nbsp;RCW 28A.655.068 and 2011 1st sp.s. c 22 s 3 are each\r\namended
+        to read as follows:<BR><!-- field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)
+        Beginning in the 2011-12 school year, the statewide high school\r\nassessment
+        in science shall be an end-of-course assessment for biology\r\nthat measures
+        the state standards for life sciences, in addition to\r\nsystems, inquiry,
+        and application as they pertain to life sciences.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        ((<STRIKE>The superintendent of public instruction may develop science\r\nend-of-course
+        assessments in subjects in addition to biology for\r\npurposes of RCW 28A.655.061,
+        when so directed by the legislature.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)</STRIKE>))
+        The superintendent of public instruction may participate with\r\nconsortia
+        of multiple states as common student learning standards and\r\nassessments
+        in science are developed.  The superintendent of public\r\ninstruction, in
+        consultation with the state board of education, may\r\nmodify the essential
+        academic learning requirements and statewide\r\nstudent assessments in science,
+        including the high school assessment,\r\naccording to the multistate common
+        student learning standards and\r\nassessments as long as the education committees
+        of the legislature have\r\nopportunities for review before the modifications
+        are adopted, as\r\nprovided under RCW 28A.655.070.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(4)
+        The statewide high school assessment under this section shall\r\nbe used to
+        demonstrate that a student meets the state standards in the\r\nscience content
+        area of the statewide student assessment for purposes\r\nof RCW 28A.655.061.</STRIKE>))<!--
+        field: --><BR></P><P><!-- field: BeginningSection --><b>Sec. 14  </b>&nbsp;&nbsp;RCW
+        28A.655.185 and 2005 c 495 s 1 are each amended to\r\nread as follows:<BR><!--
+        field: --><!-- field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) It is the
+        intent of the legislature, through the creation of\r\nthe apple award, to
+        honor and reward students in Washington's public\r\nelementary schools who
+        have shown significant improvement in their\r\nschool's results on the ((<STRIKE>Washington</STRIKE>))
+        <u>statewide student</u> assessment\r\n((<STRIKE>of student learning</STRIKE>)).<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        The apple award program is created to honor and reward public\r\nelementary
+        schools that have the greatest combined average increase in\r\nthe percentage
+        of students meeting the fourth grade reading((<STRIKE>,</STRIKE>)) <u>and</u>\r\nmathematics((<STRIKE>,
+        and writing</STRIKE>)) standards on the ((<STRIKE>Washington</STRIKE>)) <u>statewide\r\nstudent</u>
+        assessment ((<STRIKE>of student learning</STRIKE>)) each school year.  The\r\nprogram
+        shall be administered by the state board of education.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
+        Within the amounts appropriated for this purpose, each school\r\nthat receives
+        an apple award shall be provided with a twenty-five\r\nthousand dollar grant
+        to be used for capital construction purposes that\r\nhave been selected by
+        students in the school and approved by the\r\ndistrict's school directors.
+        \ The funds may be used exclusively for\r\ncapital construction projects on
+        school property or on other public\r\nproperty in the community, city, or
+        county in which the school is\r\nlocated.<!-- field: --><BR></P><P><!-- field:
+        BeginningSection --><b>Sec. 15  </b>&nbsp;&nbsp;RCW 28A.655.200 and 2009 c
+        539 s 1 are each amended to\r\nread as follows:<BR><!-- field: --><!-- field:
+        Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) The legislature intends to permit
+        school districts to offer\r\nnorm-referenced assessments, make diagnostic
+        tools available to school\r\ndistricts, and provide funding for diagnostic
+        assessments to enhance\r\nstudent learning at all grade levels and provide
+        early intervention\r\nbefore the high school ((<STRIKE>Washington</STRIKE>))
+        <u>statewide student</u> assessment ((<STRIKE>of\r\nstudent learning</STRIKE>)).<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        In addition to the diagnostic assessments provided under this\r\nsection,
+        school districts may, at their own expense, administer norm-referenced assessments
+        to students.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) Subject to the availability
+        of amounts appropriated for this\r\npurpose, the office of the superintendent
+        of public instruction shall\r\npost on its web site for voluntary use by school
+        districts, a guide of\r\ndiagnostic assessments.  The assessments in the guide,
+        to the extent\r\npossible, shall include the characteristics listed in subsection
+        (4) of\r\nthis section.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4) Subject to the
+        availability of amounts appropriated for this\r\npurpose, beginning September
+        1, 2007, the office of the superintendent\r\nof public instruction shall make
+        diagnostic assessments in reading,\r\n((<STRIKE>writing,</STRIKE>)) mathematics,
+        and science in elementary, middle, and high\r\nschool grades available to
+        school districts.  Subject to funds\r\nappropriated for this purpose, the
+        office of the superintendent of\r\npublic instruction shall also provide funding
+        to school districts for\r\nadministration of diagnostic assessments to help
+        improve student\r\nlearning, identify academic weaknesses, enhance student
+        planning and\r\nguidance, and develop targeted instructional strategies to
+        assist\r\nstudents before the high school ((<STRIKE>Washington</STRIKE>))
+        <u>statewide student</u>\r\nassessment ((<STRIKE>of student learning</STRIKE>)).
+        \ To the greatest extent possible,\r\nthe assessments shall be:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        Aligned to the state's grade level expectations;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        Individualized to each student's performance level;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        Administered efficiently to provide results either immediately\r\nor within
+        two weeks;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d) Capable of measuring individual
+        student growth over time and\r\nallowing student progress to be compared to
+        other students across the\r\ncountry;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(e)
+        Readily available to parents; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(f) Cost-effective.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+        The office of the superintendent of public instruction shall\r\noffer training
+        at statewide and regional staff development activities\r\nin:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        The interpretation of diagnostic assessments; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        Application of instructional strategies that will increase\r\nstudent learning
+        based on diagnostic assessment data.<!-- field: --><BR></P><P><!-- field:
+        BeginningSection --><b>Sec. 16  </b>&nbsp;&nbsp;RCW 28A.655.070 and 2008 c
+        163 s 2 are each amended to\r\nread as follows:<BR><!-- field: --><!-- field:
+        Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) The superintendent of public instruction
+        shall develop\r\nessential academic learning requirements that identify the
+        knowledge\r\nand skills all public school students need to know and be able
+        to do\r\nbased on the student learning goals in RCW 28A.150.210, develop student\r\nassessments,
+        and implement the accountability recommendations and\r\nrequests regarding
+        assistance, rewards, and recognition of the state\r\nboard of education.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        The superintendent of public instruction shall:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        Periodically revise the essential academic learning\r\nrequirements, as needed,
+        based on the student learning goals in RCW\r\n28A.150.210.  Goals one and
+        two shall be considered primary.  To the\r\nmaximum extent possible, the superintendent
+        shall integrate goal four\r\nand the knowledge and skill areas in the other
+        goals in the essential\r\nacademic learning requirements; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        Review and prioritize the essential academic learning\r\nrequirements and
+        identify, with clear and concise descriptions, the\r\ngrade level content
+        expectations to be assessed on the ((<STRIKE>Washington</STRIKE>))\r\n<u>statewide
+        student</u> assessment ((<STRIKE>of student learning</STRIKE>)) and used for
+        state\r\nor federal accountability purposes.  The review, prioritization,
+        and\r\nidentification shall result in more focus and targeting with an\r\nemphasis
+        on depth over breadth in the number of grade level content\r\nexpectations
+        assessed at each grade level.  Grade level content\r\nexpectations shall be
+        articulated over the grades as a sequence of\r\nexpectations and performances
+        that are logical, build with increasing\r\ndepth after foundational knowledge
+        and skills are acquired, and\r\nreflect, where appropriate, the sequential
+        nature of the discipline. \r\nThe office of the superintendent of public instruction,
+        within seven\r\nworking days, shall post on its web site any grade level content\r\nexpectations
+        provided to an assessment vendor for use in constructing\r\nthe ((<STRIKE>Washington</STRIKE>))
+        <u>statewide student</u> assessment ((<STRIKE>of student\r\nlearning</STRIKE>)).<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)(a)
+        In consultation with the state board of education, the\r\nsuperintendent of
+        public instruction shall maintain and continue to\r\ndevelop and revise a
+        statewide academic assessment system in the\r\ncontent areas of reading, ((<STRIKE>writing,</STRIKE>))
+        mathematics, and science for use\r\nin the elementary, middle, and high school
+        years designed to determine\r\nif each student has mastered the essential
+        academic learning\r\nrequirements identified in subsection (1) of this section.
+        \ School\r\ndistricts shall administer the assessments under guidelines adopted
+        by\r\nthe superintendent of public instruction.  The academic assessment\r\nsystem
+        may include a variety of assessment methods, including\r\ncriterion-referenced
+        and performance-based measures.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) Effective
+        with the 2009 administration of the ((<STRIKE>Washington</STRIKE>))\r\n<u>statewide
+        student</u> assessment ((<STRIKE>of student learning</STRIKE>)), the\r\nsuperintendent
+        shall redesign the assessment in the content areas of\r\nreading, mathematics,
+        and science in all grades except high school by\r\nshortening test administration
+        and reducing the number of short answer\r\nand extended response questions.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
+        If the superintendent proposes any modification to the\r\nessential academic
+        learning requirements or the statewide assessments,\r\nthen the superintendent
+        shall, upon request, provide opportunities for\r\nthe education committees
+        of the house of representatives and the senate\r\nto review the assessments
+        and proposed modifications to the essential\r\nacademic learning requirements
+        before the modifications are adopted.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+        The assessment system shall be designed so that the results\r\nunder the assessment
+        system are used by educators as tools to evaluate\r\ninstructional practices,
+        and to initiate appropriate educational\r\nsupport for students who have not
+        mastered the essential academic\r\nlearning requirements at the appropriate
+        periods in the student's\r\neducational development.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
+        By September 2007, the results for reading and mathematics\r\nshall be reported
+        in a format that will allow parents and teachers to\r\ndetermine the academic
+        gain a student has acquired in those content\r\nareas from one school year
+        to the next.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7) To assist parents and teachers
+        in their efforts to provide\r\neducational support to individual students,
+        the superintendent of\r\npublic instruction shall provide as much individual
+        student performance\r\ninformation as possible within the constraints of the
+        assessment\r\nsystem's item bank.  The superintendent shall also provide to
+        school\r\ndistricts:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a) Information on classroom-based
+        and other assessments that may\r\nprovide additional achievement information
+        for individual students; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) A collection
+        of diagnostic tools that educators may use to\r\nevaluate the academic status
+        of individual students.  The tools shall\r\nbe designed to be inexpensive,
+        easily administered, and quickly and\r\neasily scored, with results provided
+        in a format that may be easily\r\nshared with parents and students.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8)
+        To the maximum extent possible, the superintendent shall\r\nintegrate knowledge
+        and skill areas in development of the assessments.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(9)
+        Assessments for goals three and four of RCW 28A.150.210 shall\r\nbe integrated
+        in the essential academic learning requirements and\r\nassessments for goals
+        one and two.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(10) The superintendent shall
+        develop assessments that are directly\r\nrelated to the essential academic
+        learning requirements, and are not\r\nbiased toward persons with different
+        learning styles, racial or ethnic\r\nbackgrounds, or on the basis of gender.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(11)
+        The superintendent shall consider methods to address the\r\nunique needs of
+        special education students when developing the\r\nassessments under this section.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(12)
+        The superintendent shall consider methods to address the\r\nunique needs of
+        highly capable students when developing the assessments\r\nunder this section.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(13)
+        The superintendent shall post on the superintendent's web site\r\nlists of
+        resources and model assessments in social studies, the arts,\r\nand health
+        and fitness.<!-- field: --><BR></P><P><!-- field: BeginningSection --><b>Sec.
+        17  </b>&nbsp;&nbsp;RCW 28B.15.067 and 2012 2nd sp.s. c 7 s 914 and 2012 c\r\n228
+        s 6 are each reenacted and amended to read as follows:<BR><!-- field: --><!--
+        field: Text -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) Tuition fees shall be established
+        under the provisions of this\r\nchapter.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
+        Beginning in the 2011-12 academic year, reductions or increases\r\nin full-time
+        tuition fees shall be as provided in the omnibus\r\nappropriations act for
+        resident undergraduate students at community and\r\ntechnical colleges.  The
+        governing boards of the state universities,\r\nregional universities, and
+        The Evergreen State College; and the state\r\nboard for community and technical
+        colleges may reduce or increase full-time tuition fees for all students other
+        than resident undergraduates,\r\nincluding nonresident students, summer school
+        students, and students in\r\nother self-supporting degree programs.  Percentage
+        increases in full-time tuition may exceed the fiscal growth factor.  Except
+        during the\r\n2011-2013 fiscal biennium, the state board for community and
+        technical\r\ncolleges may pilot or institute differential tuition models.
+        \ The board\r\nmay define scale, scope, and rationale for the models.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)(a)
+        Beginning with the 2011-12 academic year and through the end\r\nof the 2014-15
+        academic year, the governing boards of the state\r\nuniversities, the regional
+        universities, and The Evergreen State\r\nCollege may reduce or increase full-time
+        tuition fees for all students,\r\nincluding summer school students and students
+        in other self-supporting\r\ndegree programs.  Percentage increases in full-time
+        tuition fees may\r\nexceed the fiscal growth factor.  Reductions or increases
+        may be made\r\nfor all or portions of an institution's programs, campuses,
+        courses, or\r\nstudents; however, during the 2011-2013 fiscal biennium, reductions
+        or\r\nincreases in tuition must be uniform among resident undergraduate\r\nstudents.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b)
+        Prior to reducing or increasing tuition for each academic year,\r\nthe governing
+        boards of the state universities, the regional\r\nuniversities, and The Evergreen
+        State College shall consult with\r\nexisting student associations or organizations
+        with student\r\nundergraduate and graduate representatives regarding the impacts
+        of\r\npotential tuition increases.  Each governing board shall make public\r\nits
+        proposal for tuition and fee increases twenty-one days before the\r\ngoverning
+        board of the institution considers adoption and allow\r\nopportunity for public
+        comment.  However, the requirement to make\r\npublic a proposal for tuition
+        and fee increases twenty-one days before\r\nthe governing board considers
+        adoption shall not apply if the omnibus\r\nappropriations act has not passed
+        the legislature by May 15th. \r\nGoverning boards shall be required to provide
+        data regarding the\r\npercentage of students receiving financial aid, the
+        sources of aid, and\r\nthe percentage of total costs of attendance paid for
+        by aid.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c) Prior to reducing or increasing
+        tuition for each academic year,\r\nthe state board for community and technical
+        college system shall\r\nconsult with existing student associations or organizations
+        with\r\nundergraduate student representation regarding the impacts of potential\r\ntuition
+        increases.  The state board for community and technical\r\ncolleges shall
+        provide data regarding the percentage of students\r\nreceiving financial aid,
+        the sources of aid, and the percentage of\r\ntotal costs of attendance paid
+        for by aid.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4) Beginning with the 2015-16
+        academic year through the 2018-19\r\nacademic year, the governing boards of
+        the state universities, regional\r\nuniversities, and The Evergreen State
+        College may set tuition for\r\nresident undergraduates as follows:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        If state funding for a college or university falls below the\r\nstate funding
+        provided in the operating budget for fiscal year 2011,\r\nthe governing board
+        may increase tuition up to the limits set in (d) of\r\nthis subsection, reduce
+        enrollments, or both;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) If state funding
+        for a college or university is at least at the\r\nlevel of state funding provided
+        in the operating budget for fiscal year\r\n2011, the governing board may increase
+        tuition up to the limits set in\r\n(d) of this subsection and shall continue
+        to at least maintain the\r\nactual enrollment levels for fiscal year 2011
+        or increase enrollments\r\nas required in the omnibus appropriations act;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c)
+        If state funding is increased so that combined with resident\r\nundergraduate
+        tuition the sixtieth percentile of the total per-student\r\nfunding at similar
+        public institutions of higher education in the\r\nglobal challenge states
+        under RCW 28B.15.068 is exceeded, the governing\r\nboard shall decrease tuition
+        by the amount needed for the total per-student funding to be at the sixtieth
+        percentile under RCW 28B.15.068;\r\nand<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(d)
+        The amount of tuition set by the governing board for an\r\ninstitution under
+        this subsection (4) may not exceed the sixtieth\r\npercentile of the resident
+        undergraduate tuition of similar public\r\ninstitutions of higher education
+        in the global challenge states.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5) The tuition
+        fees established under this chapter shall not apply\r\nto high school students
+        enrolling in participating institutions of\r\nhigher education under RCW 28A.600.300
+        through 28A.600.400.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6) The tuition fees
+        established under this chapter shall not apply\r\nto eligible students enrolling
+        in a dropout reengagement program\r\nthrough an interlocal agreement between
+        a school district and a\r\ncommunity or technical college under RCW 28A.175.100
+        through\r\n28A.175.110.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7) ((<STRIKE>The
+        tuition fees established under this chapter shall not\r\napply to eligible
+        students enrolling in a community or technical\r\ncollege participating in
+        the pilot program under RCW 28B.50.534 for the\r\npurpose of obtaining a high
+        school diploma.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8)</STRIKE>)) Beginning
+        in the 2019-20 academic year, reductions or\r\nincreases in full-time tuition
+        fees for resident undergraduates at\r\nfour-year institutions of higher education
+        shall be as provided in the\r\nomnibus appropriations act.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((<STRIKE>(9)</STRIKE>))
+        <u>(8)</u> The legislative advisory committee to the committee on\r\nadvanced
+        tuition payment established in RCW 28B.95.170 shall:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a)
+        Review the impact of differential tuition rates on the funded\r\nstatus and
+        future unit price of the Washington advanced college tuition\r\npayment program;
+        and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b) No later than January 14, 2013, make
+        a recommendation to the\r\nappropriate policy and fiscal committees of the
+        legislature regarding\r\nhow differential tuition should be addressed in order
+        to maintain the\r\nongoing solvency of the Washington advanced college tuition
+        payment\r\nprogram.<!-- field: --><BR></P><P><!-- field: BeginningSection
+        --><u>NEW SECTION.</u>&nbsp;&nbsp;<b>Sec. 18  </b>&nbsp;&nbsp;<!-- field:
+        --><!-- field: Text -->The following acts or parts of acts are\r\neach repealed:<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)
+        \ RCW 28A.155.045 (Certificate of individual achievement) and\r\n2007 c 354
+        s 3 & 2004 c 19 s 104;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)  RCW 28A.180.100
+        (Continuing education plan for older students)\r\nand 2004 c 19 s 105;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
+        \ RCW 28A.600.405 (Participation in high school completion pilot\r\nprogram
+        -- Eligible students -- Funding allocations -- Rules -- Information for\r\nstudents
+        and parents) and 2012 1st sp.s. c 10 s 4 & 2007 c 355 s 4;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
+        \ RCW 28A.655.0611 (Graduation without certificate of academic\r\nachievement
+        or certificate of individual achievement) and 2009 c 17 s\r\n1 & 2007 c 354
+        s 4;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)  RCW 28A.655.063 (Objective alternative
+        assessments--Reimbursement of costs -- Testing fee waivers) and 2007 c 354
+        s 7 & 2006\r\nc 115 s 5;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)  RCW 28A.655.065
+        (Objective alternative assessment methods--Appeals from assessment scores
+        -- Waivers and appeals from assessment\r\nrequirements -- Rules) and 2009
+        c 556 s 19, 2008 c 170 s 205, 2007 c 354\r\ns 6, & 2006 c 115 s 1; and<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7)
+        \ RCW 28B.50.534 (High school completion pilot program) and 2007\r\nc 355
+        s 3.<!-- field: --><BR></P><center><b>--- END ---</b></center></body>\r\n</html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '76570'
+      content-type:
+      - text/html
+      date:
+      - Tue, 22 Dec 2026 21:09:25 GMT
+      etag:
+      - '"df27b3ab6f2cd1:0"'
+      last-modified:
+      - Tue, 15 Jan 2013 00:21:14 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,338 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Session
+        Laws/Senate/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Session
+        Laws/Senate/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/\">[To
+        Parent Directory]</A><br><br> 5/22/2025  2:20 PM         9131 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5004-S.SL.htm\">5004-S.SL.htm</A><br>
+        4/10/2025  6:57 PM        42319 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5006.SL.htm\">5006.SL.htm</A><br>
+        5/23/2025  2:41 PM        40367 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5009-S.SL.htm\">5009-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        21057 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5014-S.SL.htm\">5014-S.SL.htm</A><br>
+        4/22/2025  4:56 PM         6097 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5021.SL.htm\">5021.SL.htm</A><br>
+        5/16/2025  1:36 PM        15294 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5025-S.SL.htm\">5025-S.SL.htm</A><br>
+        5/15/2025  3:20 PM        13983 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5029-S.SL.htm\">5029-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        14607 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5030-S.SL.htm\">5030-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        15325 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5032.SL.htm\">5032.SL.htm</A><br>
+        5/22/2025  2:19 PM        18385 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5033-S.SL.htm\">5033-S.SL.htm</A><br>
+        \ 5/5/2025  1:04 PM        21962 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5036.SL.htm\">5036.SL.htm</A><br>
+        4/22/2025  4:56 PM        57776 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5037.SL.htm\">5037.SL.htm</A><br>
+        4/22/2025  4:56 PM        15238 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5040-S.SL.htm\">5040-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        39366 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5041-S.SL.htm\">5041-S.SL.htm</A><br>
+        4/22/2025  4:56 PM         9020 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5049-S.SL.htm\">5049-S.SL.htm</A><br>
+        4/10/2025  6:57 PM        73223 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5051.SL.htm\">5051.SL.htm</A><br>
+        4/22/2025  4:56 PM         9560 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5065.SL.htm\">5065.SL.htm</A><br>
+        3/23/2026 10:17 AM        34878 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5068.SL.htm\">5068.SL.htm</A><br>
+        4/22/2025  4:56 PM        27769 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5074-S.SL.htm\">5074-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        48839 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5076-S.SL.htm\">5076-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        19526 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5077.SL.htm\">5077.SL.htm</A><br>
+        5/22/2025  2:20 PM         8842 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5079.SL.htm\">5079.SL.htm</A><br>
+        5/23/2025  2:41 PM        14102 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5083-S2.SL.htm\">5083-S2.SL.htm</A><br>
+        4/10/2025  6:57 PM         7193 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5084.SL.htm\">5084.SL.htm</A><br>
+        5/23/2025  2:41 PM        11398 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5093-S.SL.htm\">5093-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        35003 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5101-S.SL.htm\">5101-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        22755 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5102.SL.htm\">5102.SL.htm</A><br>
+        5/15/2025  3:20 PM        21979 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5104-S.SL.htm\">5104-S.SL.htm</A><br>
+        3/31/2026 10:51 AM        63714 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5105-S.SL.htm\">5105-S.SL.htm</A><br>
+        4/11/2025 11:16 AM        13504 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5106-S.SL.htm\">5106-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM         5884 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5110.SL.htm\">5110.SL.htm</A><br>
+        4/10/2025  6:57 PM        19606 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5118-S.SL.htm\">5118-S.SL.htm</A><br>
+        4/10/2025  6:57 PM        16276 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5122.SL.htm\">5122.SL.htm</A><br>
+        3/31/2026  9:57 AM        23866 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5124-S.SL.htm\">5124-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        23368 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5127-S.SL.htm\">5127-S.SL.htm</A><br>
+        4/10/2025  6:58 PM        21532 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5128-S.SL.htm\">5128-S.SL.htm</A><br>
+        4/22/2025  4:56 PM       268645 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5129-S.SL.htm\">5129-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        22671 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5138.SL.htm\">5138.SL.htm</A><br>
+        \ 5/5/2025  1:04 PM        10894 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5139-S.SL.htm\">5139-S.SL.htm</A><br>
+        4/10/2025  6:58 PM         7609 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5141.SL.htm\">5141.SL.htm</A><br>
+        5/15/2025  3:20 PM        10701 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5142-S.SL.htm\">5142-S.SL.htm</A><br>
+        5/23/2025  2:41 PM       204683 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5143-S.SL.htm\">5143-S.SL.htm</A><br>
+        5/16/2025  1:37 PM        68908 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5148-S2.SL.htm\">5148-S2.SL.htm</A><br>
+        4/22/2025  4:56 PM        15759 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5149-S.SL.htm\">5149-S.SL.htm</A><br>
+        3/25/2026  9:49 AM         7637 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5156-S.SL.htm\">5156-S.SL.htm</A><br>
+        4/22/2025  4:56 PM         8575 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5157-S.SL.htm\">5157-S.SL.htm</A><br>
+        5/27/2025 11:08 AM      1019904 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5161-S.SL.htm\">5161-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        17651 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5163-S.SL.htm\">5163-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        12038 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5165-S.SL.htm\">5165-S.SL.htm</A><br>
+        5/27/2025 11:07 AM      4739061 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm\">5167-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        10079 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5168-S.SL.htm\">5168-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        27959 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5175-S2.SL.htm\">5175-S2.SL.htm</A><br>
+        4/22/2025  4:56 PM         8645 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5182-S.SL.htm\">5182-S.SL.htm</A><br>
+        5/13/2025 12:28 PM        24890 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5184-S.SL.htm\">5184-S.SL.htm</A><br>
+        3/26/2026 10:13 AM        12983 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5185-S.SL.htm\">5185-S.SL.htm</A><br>
+        5/16/2025  1:37 PM        15461 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5189.SL.htm\">5189.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        32819 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5191-S.SL.htm\">5191-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        43205 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5192-S.SL.htm\">5192-S.SL.htm</A><br>
+        5/23/2025  3:24 PM        14733 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5194-S.SL.htm\">5194-S.SL.htm</A><br>
+        5/27/2025 11:08 AM      2519013 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5195-S.SL.htm\">5195-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        26564 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5199.SL.htm\">5199.SL.htm</A><br>
+        4/22/2025  4:56 PM        42138 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5200-S.SL.htm\">5200-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        66517 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5202-S.SL.htm\">5202-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        23466 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5206.SL.htm\">5206.SL.htm</A><br>
+        4/10/2025  6:58 PM        11205 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5209.SL.htm\">5209.SL.htm</A><br>
+        5/22/2025  2:19 PM        11153 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5212-S.SL.htm\">5212-S.SL.htm</A><br>
+        4/22/2025  4:56 PM         9333 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5214-S.SL.htm\">5214-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        21409 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5217-S2.SL.htm\">5217-S2.SL.htm</A><br>
+        5/23/2025  2:42 PM       144716 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5219-S.SL.htm\">5219-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        19073 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5221-S.SL.htm\">5221-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        45105 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5224.SL.htm\">5224.SL.htm</A><br>
+        5/23/2025  2:42 PM        60311 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5232-S.SL.htm\">5232-S.SL.htm</A><br>
+        4/22/2025  4:56 PM         7838 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5239-S.SL.htm\">5239-S.SL.htm</A><br>
+        4/10/2025  6:57 PM         6948 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5244.SL.htm\">5244.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        11309 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5245-S.SL.htm\">5245-S.SL.htm</A><br>
+        3/18/2026  9:56 AM         8551 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5252-S.SL.htm\">5252-S.SL.htm</A><br>
+        5/16/2025  1:36 PM        45507 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5253-S.SL.htm\">5253-S.SL.htm</A><br>
+        5/15/2025  3:20 PM        65001 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5262-S.SL.htm\">5262-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        43264 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5263-S2.SL.htm\">5263-S2.SL.htm</A><br>
+        4/22/2025  4:56 PM         8696 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5265-S.SL.htm\">5265-S.SL.htm</A><br>
+        3/26/2026 10:13 AM        12003 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5272.SL.htm\">5272.SL.htm</A><br>
+        5/15/2025  3:20 PM        30516 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5281-S.SL.htm\">5281-S.SL.htm</A><br>
+        5/22/2025  2:19 PM       250942 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5284-S2.SL.htm\">5284-S2.SL.htm</A><br>
+        4/22/2025  4:56 PM         5549 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5288.SL.htm\">5288.SL.htm</A><br>
+        5/23/2025  2:41 PM       170542 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5291-S.SL.htm\">5291-S.SL.htm</A><br>
+        3/23/2026 10:17 AM        16839 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5292-S2.SL.htm\">5292-S2.SL.htm</A><br>
+        5/15/2025  3:20 PM        16366 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5294-S.SL.htm\">5294-S.SL.htm</A><br>
+        5/13/2025 12:28 PM        18558 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5298-S.SL.htm\">5298-S.SL.htm</A><br>
+        5/22/2025  2:19 PM        22960 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5303-S.SL.htm\">5303-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        18642 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5306.SL.htm\">5306.SL.htm</A><br>
+        5/13/2025 12:28 PM        12314 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5313.SL.htm\">5313.SL.htm</A><br>
+        5/23/2025  2:42 PM        90177 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5314-S.SL.htm\">5314-S.SL.htm</A><br>
+        5/15/2025  3:20 PM        22631 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5315.SL.htm\">5315.SL.htm</A><br>
+        4/10/2025  6:58 PM       113910 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5316-S.SL.htm\">5316-S.SL.htm</A><br>
+        5/15/2025  3:20 PM         6799 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5317.SL.htm\">5317.SL.htm</A><br>
+        5/22/2025  2:20 PM        11036 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5319.SL.htm\">5319.SL.htm</A><br>
+        5/22/2025  2:19 PM         9439 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5323-S.SL.htm\">5323-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        18536 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5334.SL.htm\">5334.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        50485 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5337-S2.SL.htm\">5337-S2.SL.htm</A><br>
+        5/15/2025  3:20 PM         7861 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5343.SL.htm\">5343.SL.htm</A><br>
+        3/31/2026 10:51 AM        14896 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5346-S.SL.htm\">5346-S.SL.htm</A><br>
+        5/22/2025  2:17 PM        15701 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5351-S.SL.htm\">5351-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        17232 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5355-S2.SL.htm\">5355-S2.SL.htm</A><br>
+        4/22/2025  4:56 PM        17920 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5356-S2.SL.htm\">5356-S2.SL.htm</A><br>
+        5/23/2025  2:41 PM        51298 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5357-S.SL.htm\">5357-S.SL.htm</A><br>
+        4/22/2025  4:56 PM         9056 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5358-S2.SL.htm\">5358-S2.SL.htm</A><br>
+        5/22/2025  2:20 PM         7736 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5361.SL.htm\">5361.SL.htm</A><br>
+        5/16/2025  1:37 PM         6244 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5365-S.SL.htm\">5365-S.SL.htm</A><br>
+        5/22/2025  2:20 PM         7022 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5370-S.SL.htm\">5370-S.SL.htm</A><br>
+        \ 5/5/2025  1:04 PM        48152 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5375.SL.htm\">5375.SL.htm</A><br>
+        5/23/2025  2:41 PM        14899 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5388-S.SL.htm\">5388-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        33145 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5390-S.SL.htm\">5390-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        16390 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5391.SL.htm\">5391.SL.htm</A><br>
+        5/23/2025  2:42 PM        15212 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5393-S.SL.htm\">5393-S.SL.htm</A><br>
+        5/22/2025  2:20 PM         6749 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5394-S.SL.htm\">5394-S.SL.htm</A><br>
+        3/26/2026 10:13 AM        91414 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm\">5395-S2.SL.htm</A><br>
+        5/15/2025  3:20 PM        15183 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5403-S.SL.htm\">5403-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        13655 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5408-S.SL.htm\">5408-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        39664 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5412-S.SL.htm\">5412-S.SL.htm</A><br>
+        4/22/2025  4:56 PM        13851 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5414.SL.htm\">5414.SL.htm</A><br>
+        5/15/2025  3:20 PM        29088 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5419-S.SL.htm\">5419-S.SL.htm</A><br>
+        3/31/2026  9:57 AM        84595 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5420.SL.htm\">5420.SL.htm</A><br>
+        5/23/2025  2:42 PM        58382 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5431-S.SL.htm\">5431-S.SL.htm</A><br>
+        5/22/2025  2:19 PM        18216 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5435.SL.htm\">5435.SL.htm</A><br>
+        5/23/2025  2:41 PM       125751 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5444-S.SL.htm\">5444-S.SL.htm</A><br>
+        5/16/2025  1:36 PM        59124 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5445-S.SL.htm\">5445-S.SL.htm</A><br>
+        \ 5/5/2025  1:04 PM        28997 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5455.SL.htm\">5455.SL.htm</A><br>
+        4/10/2025  6:58 PM        12720 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5457.SL.htm\">5457.SL.htm</A><br>
+        4/22/2025  4:56 PM        11733 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5459-S.SL.htm\">5459-S.SL.htm</A><br>
+        4/10/2025  6:58 PM        13988 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5462.SL.htm\">5462.SL.htm</A><br>
+        5/22/2025  2:20 PM        16473 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5463.SL.htm\">5463.SL.htm</A><br>
+        3/17/2026 11:45 AM         8767 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5467.SL.htm\">5467.SL.htm</A><br>
+        5/23/2025  2:41 PM        17295 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5471.SL.htm\">5471.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        17968 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5473.SL.htm\">5473.SL.htm</A><br>
+        5/22/2025  2:20 PM        26893 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5478.SL.htm\">5478.SL.htm</A><br>
+        4/25/2025 12:22 PM        50678 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5480-S.SL.htm\">5480-S.SL.htm</A><br>
+        5/22/2025  2:19 PM         7624 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5485.SL.htm\">5485.SL.htm</A><br>
+        5/22/2025  2:20 PM        10766 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5486-S.SL.htm\">5486-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        18984 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5492-S.SL.htm\">5492-S.SL.htm</A><br>
+        4/25/2025 12:22 PM         5725 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5493-S.SL.htm\">5493-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        49841 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5494-S.SL.htm\">5494-S.SL.htm</A><br>
+        4/25/2025 12:22 PM         7132 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5498.SL.htm\">5498.SL.htm</A><br>
+        4/22/2025  4:56 PM         8542 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5501-S.SL.htm\">5501-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        31812 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5503-S.SL.htm\">5503-S.SL.htm</A><br>
+        5/16/2025  1:36 PM         6666 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5506.SL.htm\">5506.SL.htm</A><br>
+        5/16/2025  1:37 PM         8811 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5509-S.SL.htm\">5509-S.SL.htm</A><br>
+        5/22/2025  2:20 PM         9644 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5516-S.SL.htm\">5516-S.SL.htm</A><br>
+        3/31/2026 10:51 AM        46470 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5520-S.SL.htm\">5520-S.SL.htm</A><br>
+        5/16/2025  1:37 PM        21753 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5525-S.SL.htm\">5525-S.SL.htm</A><br>
+        5/15/2025  3:20 PM        11168 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5528-S.SL.htm\">5528-S.SL.htm</A><br>
+        5/13/2025 12:28 PM        17573 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5529.SL.htm\">5529.SL.htm</A><br>
+        5/22/2025  2:19 PM        14600 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5543.SL.htm\">5543.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        24347 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5545-S.SL.htm\">5545-S.SL.htm</A><br>
+        3/17/2026 11:45 AM        12387 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5552-S.SL.htm\">5552-S.SL.htm</A><br>
+        5/22/2025  2:19 PM        18783 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5556-S.SL.htm\">5556-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        33324 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5557-S.SL.htm\">5557-S.SL.htm</A><br>
+        4/25/2025 12:22 PM        49993 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5558-S.SL.htm\">5558-S.SL.htm</A><br>
+        5/16/2025  1:37 PM        21730 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5559.SL.htm\">5559.SL.htm</A><br>
+        5/23/2025  2:41 PM        24281 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5568-S.SL.htm\">5568-S.SL.htm</A><br>
+        5/16/2025  1:37 PM        10156 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5571.SL.htm\">5571.SL.htm</A><br>
+        4/10/2025  6:58 PM         7687 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5577.SL.htm\">5577.SL.htm</A><br>
+        5/23/2025  2:41 PM        64284 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5579-S.SL.htm\">5579-S.SL.htm</A><br>
+        5/22/2025  2:20 PM       123738 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5583-S.SL.htm\">5583-S.SL.htm</A><br>
+        5/23/2025  2:41 PM        21563 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5587-S.SL.htm\">5587-S.SL.htm</A><br>
+        5/22/2025  2:19 PM        24684 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5595.SL.htm\">5595.SL.htm</A><br>
+        5/13/2025 12:28 PM        42953 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5611-S.SL.htm\">5611-S.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        27160 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5616.SL.htm\">5616.SL.htm</A><br>
+        5/22/2025  2:19 PM        59985 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5627-S.SL.htm\">5627-S.SL.htm</A><br>
+        5/16/2025  1:36 PM        12673 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5628-S.SL.htm\">5628-S.SL.htm</A><br>
+        5/15/2025  3:20 PM        15432 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5632.SL.htm\">5632.SL.htm</A><br>
+        4/25/2025 12:22 PM         8567 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5641.SL.htm\">5641.SL.htm</A><br>
+        5/23/2025  2:41 PM        74885 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5651-S2.SL.htm\">5651-S2.SL.htm</A><br>
+        5/22/2025  2:19 PM        15404 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5653.SL.htm\">5653.SL.htm</A><br>
+        4/25/2025 12:22 PM         9156 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5655-S.SL.htm\">5655-S.SL.htm</A><br>
+        4/25/2025 12:22 PM        15682 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5656.SL.htm\">5656.SL.htm</A><br>
+        5/22/2025  2:20 PM         9041 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5662.SL.htm\">5662.SL.htm</A><br>
+        \ 5/1/2025  4:39 PM        38889 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5669.SL.htm\">5669.SL.htm</A><br>
+        5/22/2025  2:20 PM         9971 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5672.SL.htm\">5672.SL.htm</A><br>
+        5/23/2025  2:41 PM        12001 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5677-S.SL.htm\">5677-S.SL.htm</A><br>
+        5/22/2025  2:20 PM        20811 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5680.SL.htm\">5680.SL.htm</A><br>
+        5/22/2025  2:19 PM        11781 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5682.SL.htm\">5682.SL.htm</A><br>
+        5/23/2025  2:41 PM       193050 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5686-S2.SL.htm\">5686-S2.SL.htm</A><br>
+        5/15/2025  3:19 PM        21756 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5689.SL.htm\">5689.SL.htm</A><br>
+        3/23/2026 10:17 AM         6515 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5690-S2.SL.htm\">5690-S2.SL.htm</A><br>
+        5/15/2025  3:19 PM        13764 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5691-S.SL.htm\">5691-S.SL.htm</A><br>
+        4/25/2025 12:22 PM        11149 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5696.SL.htm\">5696.SL.htm</A><br>
+        5/22/2025  2:19 PM        34311 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5702.SL.htm\">5702.SL.htm</A><br>
+        5/15/2025  3:20 PM        10180 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5714-S.SL.htm\">5714-S.SL.htm</A><br>
+        5/15/2025  3:20 PM        11074 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5716.SL.htm\">5716.SL.htm</A><br>
+        3/23/2026 10:17 AM        36546 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5720-S.SL.htm\">5720-S.SL.htm</A><br>
+        5/23/2025  2:41 PM         8713 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5721.SL.htm\">5721.SL.htm</A><br>
+        5/15/2025  3:20 PM       138558 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5745-S2.SL.htm\">5745-S2.SL.htm</A><br>
+        5/23/2025  2:42 PM        67890 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5752-S.SL.htm\">5752-S.SL.htm</A><br>
+        5/23/2025  2:42 PM        15517 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5761.SL.htm\">5761.SL.htm</A><br>
+        4/25/2025 12:22 PM         5201 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5764.SL.htm\">5764.SL.htm</A><br>
+        5/22/2025  2:20 PM        16977 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5769.SL.htm\">5769.SL.htm</A><br>
+        5/23/2025  2:41 PM        32651 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5785-S.SL.htm\">5785-S.SL.htm</A><br>
+        5/22/2025  2:20 PM       286998 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5786-S2.SL.htm\">5786-S2.SL.htm</A><br>
+        5/22/2025  2:20 PM        13158 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5790-S.SL.htm\">5790-S.SL.htm</A><br>
+        5/23/2025  3:25 PM       105212 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5794-S.SL.htm\">5794-S.SL.htm</A><br>
+        5/23/2025  3:25 PM       560012 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5801-S.SL.htm\">5801-S.SL.htm</A><br>
+        5/23/2025  3:25 PM        36780 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5802-S2.SL.htm\">5802-S2.SL.htm</A><br>
+        5/23/2025  2:41 PM        35725 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5807.SL.htm\">5807.SL.htm</A><br>
+        5/23/2025  3:25 PM        67346 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5813-S.SL.htm\">5813-S.SL.htm</A><br>
+        5/23/2025  3:25 PM        79517 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5814-S.SL.htm\">5814-S.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        17702 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5820.SL.htm\">5820.SL.htm</A><br>
+        3/17/2026 11:46 AM        10834 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5825-S.SL.htm\">5825-S.SL.htm</A><br>
+        3/25/2026  9:49 AM        18932 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5827-S.SL.htm\">5827-S.SL.htm</A><br>
+        3/18/2026  9:56 AM         8434 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5834-S.SL.htm\">5834-S.SL.htm</A><br>
+        3/31/2026  9:56 AM        94870 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5837-S.SL.htm\">5837-S.SL.htm</A><br>
+        3/23/2026 10:43 AM        32883 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5841-S.SL.htm\">5841-S.SL.htm</A><br>
+        3/30/2026 12:20 PM        23458 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5845-S.SL.htm\">5845-S.SL.htm</A><br>
+        3/31/2026  9:56 AM        76653 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5847-S2.SL.htm\">5847-S2.SL.htm</A><br>
+        3/23/2026 10:17 AM        11019 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5855-S.SL.htm\">5855-S.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        10577 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5862-S.SL.htm\">5862-S.SL.htm</A><br>
+        3/31/2026  9:57 AM        11505 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5863.SL.htm\">5863.SL.htm</A><br>
+        3/31/2026 10:51 AM         5883 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5868.SL.htm\">5868.SL.htm</A><br>
+        3/17/2026 11:46 AM        22673 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5872.SL.htm\">5872.SL.htm</A><br>
+        3/17/2026 11:46 AM        12374 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5874-S.SL.htm\">5874-S.SL.htm</A><br>
+        3/23/2026 10:17 AM        32041 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5880-S2.SL.htm\">5880-S2.SL.htm</A><br>
+        3/18/2026  9:56 AM        17685 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5886-S.SL.htm\">5886-S.SL.htm</A><br>
+        3/31/2026 10:50 AM        11584 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5892.SL.htm\">5892.SL.htm</A><br>
+        3/23/2026 10:16 AM        11629 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5911-S.SL.htm\">5911-S.SL.htm</A><br>
+        3/18/2026  9:56 AM        13910 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5915.SL.htm\">5915.SL.htm</A><br>
+        3/17/2026 11:46 AM        10639 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5917-S.SL.htm\">5917-S.SL.htm</A><br>
+        3/18/2026  9:56 AM        13027 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5922.SL.htm\">5922.SL.htm</A><br>
+        3/19/2026 10:25 AM        11623 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5923-S.SL.htm\">5923-S.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        19270 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5925-S.SL.htm\">5925-S.SL.htm</A><br>
+        3/18/2026  9:56 AM        34733 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5937-S.SL.htm\">5937-S.SL.htm</A><br>
+        3/26/2026 10:13 AM         9484 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5938-S.SL.htm\">5938-S.SL.htm</A><br>
+        3/23/2026 10:17 AM        17215 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5944.SL.htm\">5944.SL.htm</A><br>
+        3/18/2026  9:56 AM        12104 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5957.SL.htm\">5957.SL.htm</A><br>
+        3/17/2026 11:46 AM        19893 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5963.SL.htm\">5963.SL.htm</A><br>
+        3/25/2026  9:49 AM        20415 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5969-S2.SL.htm\">5969-S2.SL.htm</A><br>
+        \ 4/2/2026 12:01 PM        97521 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5974-S2.SL.htm\">5974-S2.SL.htm</A><br>
+        3/23/2026 10:17 AM        20426 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5975-S.SL.htm\">5975-S.SL.htm</A><br>
+        3/31/2026 10:51 AM        44156 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5981-S2.SL.htm\">5981-S2.SL.htm</A><br>
+        3/31/2026  9:56 AM        32803 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5982-S.SL.htm\">5982-S.SL.htm</A><br>
+        3/18/2026  9:56 AM         6348 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5988.SL.htm\">5988.SL.htm</A><br>
+        3/18/2026  9:56 AM        12263 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5994.SL.htm\">5994.SL.htm</A><br>
+        3/18/2026  9:56 AM         6443 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5995.SL.htm\">5995.SL.htm</A><br>
+        \ 4/6/2026  1:35 PM      2359896 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5998-S.SL.htm\">5998-S.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        33582 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6002-S.SL.htm\">6002-S.SL.htm</A><br>
+        \ 4/2/2026  2:58 PM       903907 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6003-S.SL.htm\">6003-S.SL.htm</A><br>
+        \ 4/2/2026  2:56 PM       558613 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6005-S.SL.htm\">6005-S.SL.htm</A><br>
+        3/23/2026 10:17 AM        12788 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6011.SL.htm\">6011.SL.htm</A><br>
+        3/18/2026  9:56 AM        10894 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6014-S.SL.htm\">6014-S.SL.htm</A><br>
+        3/25/2026  3:11 PM        34272 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6019-S.SL.htm\">6019-S.SL.htm</A><br>
+        3/17/2026 11:46 AM        29489 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6025.SL.htm\">6025.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        16630 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6026-S2.SL.htm\">6026-S2.SL.htm</A><br>
+        \ 4/1/2026 11:27 AM        47836 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6027-S2.SL.htm\">6027-S2.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        16272 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6034-S.SL.htm\">6034-S.SL.htm</A><br>
+        3/31/2026 10:50 AM        14679 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6035-S2.SL.htm\">6035-S2.SL.htm</A><br>
+        3/18/2026  9:56 AM       190707 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6039-S.SL.htm\">6039-S.SL.htm</A><br>
+        3/17/2026 11:46 AM        10014 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6046.SL.htm\">6046.SL.htm</A><br>
+        3/31/2026  9:56 AM        15226 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6054-S.SL.htm\">6054-S.SL.htm</A><br>
+        3/31/2026  9:56 AM        19611 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6058.SL.htm\">6058.SL.htm</A><br>
+        3/31/2026  9:56 AM        12460 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6065.SL.htm\">6065.SL.htm</A><br>
+        3/23/2026 10:43 AM        48329 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6066-S2.SL.htm\">6066-S2.SL.htm</A><br>
+        3/31/2026  9:56 AM        27747 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6076-S.SL.htm\">6076-S.SL.htm</A><br>
+        3/18/2026  9:56 AM        55495 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6081-S.SL.htm\">6081-S.SL.htm</A><br>
+        3/19/2026 10:25 AM         8181 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6084.SL.htm\">6084.SL.htm</A><br>
+        3/17/2026 11:46 AM         8638 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6087-S.SL.htm\">6087-S.SL.htm</A><br>
+        3/18/2026  9:56 AM        20184 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6091-S.SL.htm\">6091-S.SL.htm</A><br>
+        3/23/2026 10:17 AM        11533 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6103.SL.htm\">6103.SL.htm</A><br>
+        3/19/2026 10:25 AM        22889 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6106.SL.htm\">6106.SL.htm</A><br>
+        3/26/2026 10:13 AM        15186 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6110-S.SL.htm\">6110-S.SL.htm</A><br>
+        \ 4/2/2026 11:58 AM       247717 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6113-S.SL.htm\">6113-S.SL.htm</A><br>
+        3/23/2026 10:43 AM        12262 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6132.SL.htm\">6132.SL.htm</A><br>
+        3/26/2026 10:13 AM         7294 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6134.SL.htm\">6134.SL.htm</A><br>
+        3/26/2026 10:13 AM        11690 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6136.SL.htm\">6136.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        18284 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6137.SL.htm\">6137.SL.htm</A><br>
+        3/17/2026 11:46 AM        17580 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6149-S.SL.htm\">6149-S.SL.htm</A><br>
+        3/19/2026 10:25 AM        10969 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6151.SL.htm\">6151.SL.htm</A><br>
+        3/26/2026 10:13 AM        66127 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6162-S.SL.htm\">6162-S.SL.htm</A><br>
+        3/23/2026 10:43 AM        13646 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6170-S.SL.htm\">6170-S.SL.htm</A><br>
+        3/31/2026 10:51 AM        84590 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6182-S2.SL.htm\">6182-S2.SL.htm</A><br>
+        3/17/2026 11:46 AM         8965 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6183-S.SL.htm\">6183-S.SL.htm</A><br>
+        \ 4/1/2026 10:49 AM        10486 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6188.SL.htm\">6188.SL.htm</A><br>
+        3/18/2026  9:56 AM        15276 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6189-S.SL.htm\">6189-S.SL.htm</A><br>
+        3/23/2026 10:43 AM         6299 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6194-S.SL.htm\">6194-S.SL.htm</A><br>
+        3/31/2026  9:56 AM         8366 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6197-S.SL.htm\">6197-S.SL.htm</A><br>
+        3/31/2026  9:56 AM        20756 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6200-S.SL.htm\">6200-S.SL.htm</A><br>
+        \ 4/2/2026 12:01 PM        20054 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6225-S.SL.htm\">6225-S.SL.htm</A><br>
+        3/31/2026  9:56 AM        11449 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6226-S.SL.htm\">6226-S.SL.htm</A><br>
+        \ 4/2/2026 12:01 PM        17992 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6228.SL.htm\">6228.SL.htm</A><br>
+        \ 4/2/2026 12:01 PM        67164 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6231-S.SL.htm\">6231-S.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM        18115 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6237-S.SL.htm\">6237-S.SL.htm</A><br>
+        3/26/2026 10:13 AM        11840 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6244.SL.htm\">6244.SL.htm</A><br>
+        \ 4/1/2026 12:43 PM        39089 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6246.SL.htm\">6246.SL.htm</A><br>
+        3/26/2026 10:13 AM        71304 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6248-S.SL.htm\">6248-S.SL.htm</A><br>
+        \ 4/2/2026 12:01 PM        39176 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6260-S.SL.htm\">6260-S.SL.htm</A><br>
+        3/19/2026 10:25 AM         9351 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6268-S.SL.htm\">6268-S.SL.htm</A><br>
+        3/26/2026 10:13 AM         9729 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6269-S.SL.htm\">6269-S.SL.htm</A><br>
+        3/17/2026 11:46 AM        12314 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6278.SL.htm\">6278.SL.htm</A><br>
+        3/31/2026  9:57 AM         6522 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6291.SL.htm\">6291.SL.htm</A><br>
+        3/23/2026 10:17 AM         7146 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6302-S.SL.htm\">6302-S.SL.htm</A><br>
+        3/26/2026 10:13 AM        37645 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6309-S.SL.htm\">6309-S.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM       345185 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm\">6346-S.SL.htm</A><br>
+        3/31/2026  9:57 AM        33788 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6347.SL.htm\">6347.SL.htm</A><br>
+        3/31/2026  9:56 AM        63500 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6354-S.SL.htm\">6354-S.SL.htm</A><br>
+        \ 4/1/2026 11:28 AM       111128 <A HREF=\"/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6355-S.SL.htm\">6355-S.SL.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '38607'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:07:43 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

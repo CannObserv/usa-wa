@@ -1,0 +1,62 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Pdf/Bills/House
+        Joint Memorials/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Pdf/Bills/House
+        Joint Memorials/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Pdf/Bills/\">[To
+        Parent Directory]</A><br><br>  1/9/2025 12:06 PM        59832 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4000-.pdf\">4000-.pdf</A><br>
+        1/13/2025  5:57 PM        59956 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4000-Martin%20Luther%20King,%20Jr.%20Way.pdf\">4000-Martin
+        Luther King, Jr. Way.pdf</A><br> 2/12/2025 10:48 AM        60164 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4000-S-Martin%20Luther%20King,%20Jr.%20Way.pdf\">4000-S-Martin
+        Luther King, Jr. Way.pdf</A><br> 1/16/2025  2:33 PM        63154 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4001-Russ%20Blount%20memorial%20bridge.pdf\">4001-Russ
+        Blount memorial bridge.pdf</A><br> 2/12/2025 10:48 AM        63456 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4001-S-Russ%20Blount%20memorial%20bridge.pdf\">4001-S-Russ
+        Blount memorial bridge.pdf</A><br> 1/22/2025  2:17 PM        60174 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4002-Medal%20of%20Honor%20Bridge.pdf\">4002-Medal
+        of Honor Bridge.pdf</A><br> 1/28/2025  4:20 PM        69243 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4003-Fossil%20fuel%20treaty.pdf\">4003-Fossil
+        fuel treaty.pdf</A><br>  2/3/2025  4:35 PM        61347 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4004-Marine%20mammal%20protection%20act.pdf\">4004-Marine
+        mammal protection act.pdf</A><br>  2/7/2025  2:26 PM        65418 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4005-Const.%20conv.%20applications.pdf\">4005-Const.
+        conv. applications.pdf</A><br> 2/21/2025 10:32 AM        64124 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4006-.pdf\">4006-.pdf</A><br>
+        2/24/2025  2:30 PM        64771 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4006-Banking-Glass-Steagall%20act.pdf\">4006-Banking-Glass-Steagall
+        act.pdf</A><br>  1/8/2026  3:26 PM        62459 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4007-Motor%20voter%20law.pdf\">4007-Motor
+        voter law.pdf</A><br>12/11/2025 11:51 AM        63737 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4008-.pdf\">4008-.pdf</A><br>
+        1/12/2026  7:29 PM        64275 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4008-Legal%20education.pdf\">4008-Legal
+        education.pdf</A><br> 1/12/2026  7:29 PM        63975 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4009-Federal%20wildfire%20response.pdf\">4009-Federal
+        wildfire response.pdf</A><br> 1/14/2026  2:16 PM        68479 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4010-Aysenur%20Ezgi%20Eygi%20killing.pdf\">4010-Aysenur
+        Ezgi Eygi killing.pdf</A><br> 1/14/2026  2:16 PM        80298 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4011-Free%20and%20fair%20elections.pdf\">4011-Free
+        and fair elections.pdf</A><br> 1/19/2026  2:10 PM        61098 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4012-Combat-injured%20veterans.pdf\">4012-Combat-injured
+        veterans.pdf</A><br> 1/22/2026 10:09 AM        68028 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4013-.pdf\">4013-.pdf</A><br>
+        1/23/2026  2:06 PM        68455 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4013-K-12%20federal%20tax-credits.pdf\">4013-K-12
+        federal tax-credits.pdf</A><br> 1/28/2026 10:09 AM        66964 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4014-.pdf\">4014-.pdf</A><br>
+        1/29/2026  2:44 PM        67284 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4014-Fraud%20investigation.pdf\">4014-Fraud
+        investigation.pdf</A><br> 1/30/2026 10:08 AM        65367 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4015-.pdf\">4015-.pdf</A><br>
+        \ 2/2/2026  2:08 PM        65976 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4015-Article%20V%20convention.pdf\">4015-Article
+        V convention.pdf</A><br> 2/14/2026  3:46 PM        78580 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4016-.pdf\">4016-.pdf</A><br>
+        2/23/2026  2:28 PM        66086 <A HREF=\"/biennium/2025-26/Pdf/Bills/House%20Joint%20Memorials/4017-.pdf\">4017-.pdf</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '4454'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:07:52 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

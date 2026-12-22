@@ -1,0 +1,65 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Senate
+        Joint Memorials/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/Senate
+        Joint Memorials/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Htm/Bills/\">[To
+        Parent Directory]</A><br><br> 1/14/2025  7:16 PM         3187 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8000-Martin%20Luther%20King,%20Jr.%20Way.htm\">8000-Martin
+        Luther King, Jr. Way.htm</A><br>  2/3/2025 12:50 PM         3085 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8000-S-Martin%20Luther%20King,%20Jr.%20Way.htm\">8000-S-Martin
+        Luther King, Jr. Way.htm</A><br>12/23/2024  1:37 PM         4806 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8001-.htm\">8001-.htm</A><br>
+        1/14/2025  7:16 PM         5028 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8001-Elections,%20money%20spent%20on.htm\">8001-Elections,
+        money spent on.htm</A><br>12/23/2024  1:37 PM         5038 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8002-.htm\">8002-.htm</A><br>
+        1/14/2025  7:17 PM         5241 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8002-Medicare.htm\">8002-Medicare.htm</A><br>12/23/2024
+        \ 1:37 PM         3080 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8003-.htm\">8003-.htm</A><br>
+        1/14/2025  7:17 PM         3255 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8003-I-82-Charles%20Frank%20Noble,%20Jr.htm\">8003-I-82-Charles
+        Frank Noble, Jr.htm</A><br> 2/17/2025  4:33 PM         3180 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8003-S-I-82-Charles%20Frank%20Noble,%20Jr.htm\">8003-S-I-82-Charles
+        Frank Noble, Jr.htm</A><br>12/23/2024  1:38 PM         7325 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8004-.htm\">8004-.htm</A><br>
+        1/14/2025  7:17 PM         7555 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8004-Universal%20health%20care.htm\">8004-Universal
+        health care.htm</A><br>12/23/2024  1:38 PM         5321 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8005-.htm\">8005-.htm</A><br>
+        1/14/2025  7:18 PM         5529 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8005-Banking-Glass-Steagall%20act.htm\">8005-Banking-Glass-Steagall
+        act.htm</A><br> 1/14/2025  7:18 PM         5347 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8006-Limited%20license%20legal%20tech..htm\">8006-Limited
+        license legal tech..htm</A><br> 1/13/2025  3:13 PM         7392 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8007-Nuclear%20war%20checks,%20balances.htm\">8007-Nuclear
+        war checks, balances.htm</A><br> 1/14/2025  7:18 PM         6466 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8008-Const.%20conv.%20applications.htm\">8008-Const.
+        conv. applications.htm</A><br> 1/16/2025 10:59 AM         4311 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8009-Joe%20Mentor%20memorial%20overpass.htm\">8009-Joe
+        Mentor memorial overpass.htm</A><br> 1/28/2025  1:32 PM         6186 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8010-NW%20energy%20security%20act.htm\">8010-NW
+        energy security act.htm</A><br> 1/29/2025  1:49 PM         6565 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8011-.htm\">8011-.htm</A><br>
+        \ 4/9/2025  4:12 PM         8761 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8012-.htm\">8012-.htm</A><br>
+        12/1/2025  3:28 PM         3846 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8013-.htm\">8013-.htm</A><br>
+        1/13/2026  6:58 PM         4029 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8013-Pinnipeds,%20predatory%20birds.htm\">8013-Pinnipeds,
+        predatory birds.htm</A><br> 1/13/2026  6:58 PM         8306 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8014-Aysenur%20Ezgi%20Eygi%20killing.htm\">8014-Aysenur
+        Ezgi Eygi killing.htm</A><br> 1/30/2026  2:19 PM         8158 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8014-S-Aysenur%20Ezgi%20Eygi%20killing.htm\">8014-S-Aysenur
+        Ezgi Eygi killing.htm</A><br> 2/17/2026  3:08 PM         7958 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8014-S.E-Aysenur%20Ezgi%20Eygi%20killing.htm\">8014-S.E-Aysenur
+        Ezgi Eygi killing.htm</A><br> 1/19/2026  5:08 PM         5299 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8015-Federal%20wildfire%20response.htm\">8015-Federal
+        wildfire response.htm</A><br>  2/3/2026  5:02 PM         3778 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8016-Fairfax%20bridge%20closure.htm\">8016-Fairfax
+        bridge closure.htm</A><br> 2/10/2026 12:32 PM         3787 <A HREF=\"/biennium/2025-26/Htm/Bills/Senate%20Joint%20Memorials/8016-S-Fairfax%20bridge%20closure.htm\">8016-S-Fairfax
+        bridge closure.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '4916'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:07:35 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

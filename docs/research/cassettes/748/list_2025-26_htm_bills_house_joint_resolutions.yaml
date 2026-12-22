@@ -1,0 +1,50 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/House
+        Joint Resolutions/</title></head><body><H1>lawfilesext.leg.wa.gov - /biennium/2025-26/Htm/Bills/House
+        Joint Resolutions/</H1><hr>\r\n\r\n<pre><A HREF=\"/biennium/2025-26/Htm/Bills/\">[To
+        Parent Directory]</A><br><br> 1/13/2025  5:58 PM         3509 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4200.htm\">4200.htm</A><br>
+        1/13/2025  5:58 PM         9226 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4201.htm\">4201.htm</A><br>
+        2/10/2025  2:49 PM         5753 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4202.htm\">4202.htm</A><br>
+        2/10/2025  2:49 PM         5393 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4203.htm\">4203.htm</A><br>
+        2/25/2025  2:26 PM         2429 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4204.htm\">4204.htm</A><br>
+        2/25/2025  2:26 PM         6448 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4205.htm\">4205.htm</A><br>
+        3/25/2025  3:18 PM         2519 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4206.htm\">4206.htm</A><br>
+        \ 4/9/2025  4:01 PM         3268 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4207.htm\">4207.htm</A><br>
+        4/24/2025  4:25 PM         6112 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4208.htm\">4208.htm</A><br>
+        1/12/2026  7:30 PM         8409 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4209.htm\">4209.htm</A><br>
+        1/13/2026  3:15 PM         4956 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4210.htm\">4210.htm</A><br>
+        1/13/2026  3:16 PM         5457 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4211.htm\">4211.htm</A><br>
+        1/14/2026  2:16 PM         5491 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4212.htm\">4212.htm</A><br>
+        2/19/2026  2:26 PM         3688 <A HREF=\"/biennium/2025-26/Htm/Bills/House%20Joint%20Resolutions/4213.htm\">4213.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '2048'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 22 Dec 2026 21:07:16 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
