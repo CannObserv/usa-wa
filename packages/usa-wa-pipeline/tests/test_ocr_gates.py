@@ -147,9 +147,10 @@ def test_versions_of_a_section_amended_twice_warn_nothing(tmp_path, cite) -> Non
         ["One.", "Again.", "One (as amended by 2025 c 5)."],
         ["One (as amended by 2025 c 5) and more.", "One."],  # the mark ends the caption
         ["One (as amended by the board).", "One."],
+        ["One (as amended by 2025 c 5).", "One (as amended by 2025 c 5)."],  # one version, twice
     ],
 )
-def test_more_than_one_unmarked_version_warns(tmp_path, captions) -> None:
+def test_two_unmarked_versions_or_one_twice_warns(tmp_path, captions) -> None:
     Recorder(tmp_path, STATUTE).publish(_with_cite("18.79.070", captions), at(1))
     assert _count(tmp_path, "ocr_sections_duplicate_cites.sql") == 1
 

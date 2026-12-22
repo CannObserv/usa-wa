@@ -232,12 +232,14 @@ def fell_back(resource_id: str, history: History, at: str) -> bool:
 
 
 def _names(digest: Digest, chapter: str) -> bool:
-    """Whether a title digest names ``chapter`` in any row: a retired one, or one whose cite
-    didn't read, counts (the listing then decides, and trouble stays loud)."""
+    """Whether a title digest names ``chapter`` anywhere: a retired row, a one-cell row or one
+    whose cite didn't read counts, however it pads the number (the listing then decides, and
+    trouble stays loud)."""
     if any(row.cite == chapter for row in digest.rows):
         return True
-    number = re.compile(rf"(?<![\w.-]){re.escape(chapter)}(?!\w|[.-]\w)")
-    return any(number.search(text) for text in digest.unread)
+    spelled = r"\s*".join(re.escape(part) for part in re.split(r"([.-])", chapter))
+    number = re.compile(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)")
+    return any(number.search(text) for text in (*digest.unread, *digest.headings))
 
 
 @dataclass(frozen=True)
@@ -488,15 +490,22 @@ class CodeState:
     def newest_readable_listing(self, resource_id: str) -> list[ListingEntry] | None:
         """The newest ok listing wire that reads and names something, at any time: one error
         page doesn't hand a code back to the backfill (review round 3)."""
+        read = self._newest_readable(resource_id)
+        return None if read is None else read[1]
+
+    def _newest_readable(
+        self, resource_id: str, by: str | None = None
+    ) -> tuple[Attempt, list[ListingEntry]] | None:
+        """That listing and the attempt it came from, fetched no later than ``by``."""
         for attempt in reversed(self.history(resource_id).attempts):
-            if attempt.status != ATTEMPT_OK:
+            if attempt.status != ATTEMPT_OK or (by is not None and attempt.fetched_at > by):
                 continue
             try:
                 entries = parse_listing(self.wire(attempt), attempt.url)
             except UnreadableListing:
                 continue
             if self._names_something(resource_id, entries, None):
-                return entries
+                return attempt, entries
         return None
 
     def _names_something(
@@ -550,8 +559,9 @@ class CodeState:
 
         The digest decides only when it is current as of ``at`` (the anchor, or when the
         listing was fetched: an older digest can't name a newer listing's new chapters), is
-        that title's own, and names at least one listed chapter: a caption alone reads as a
-        digest, and must not empty its title. Otherwise the listing decides."""
+        that title's own, and names at least half the listed chapters: one read only in part (a
+        caption alone reads as a digest) must not take its title's other chapters out of the
+        law. Otherwise the listing decides."""
         rid = title_digest_id(self.code.cite, title)
         history = self.history(rid)
         if contents.digest is None or history.newest_ok is None:
@@ -562,7 +572,21 @@ class CodeState:
         if digest.cite != title:
             return frozenset()
         unnamed = frozenset(c for c, _entry in contents.chapters if not _names(digest, c))
-        return unnamed if len(unnamed) < len(contents.chapters) else frozenset()
+        return unnamed if 2 * len(unnamed) <= len(contents.chapters) else frozenset()
+
+    def known_leftovers(self, title: str) -> frozenset[str]:
+        """The leftovers of ``title`` as of its newest held digest, judged against the listing
+        read before it: a newer listing's new chapters are none of them, and neither that
+        listing nor an error page served for it makes the old ones news (PR C review)."""
+        confirmed = self.history(title_digest_id(self.code.cite, title)).newest_confirmation
+        if confirmed is None:
+            return frozenset()
+        read = self._newest_readable(title_listing_id(self.code.cite, title), confirmed.fetched_at)
+        if read is None:
+            return frozenset()
+        listing, entries = read
+        contents = title_contents(entries, self.code.label, title)
+        return self.leftovers(title, contents, listing.fetched_at)
 
     def _member(
         self, resource_id: str, title: str, chapter: str | None, entry: ListingEntry, anchor: Anchor

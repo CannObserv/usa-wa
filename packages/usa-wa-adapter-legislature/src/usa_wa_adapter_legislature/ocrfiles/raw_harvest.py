@@ -553,14 +553,12 @@ class _CodeHarvest:
             return None
         count = 0
         for title, _entry in root_titles(root, label):
-            listing_id = title_listing_id(cite, title)
-            entries = self.state.newest_readable_listing(listing_id)
+            entries = self.state.newest_readable_listing(title_listing_id(cite, title))
             if entries is None:
                 count += 1
                 continue
             contents = title_contents(entries, label, title)
-            listed_at = self.state.history(listing_id).newest_ok.fetched_at
-            leftovers = self.state.leftovers(title, contents, listed_at)
+            leftovers = self.state.known_leftovers(title)
             rids = [chapter_digest_id(cite, c) for c, _ in contents.chapters if c not in leftovers]
             if contents.digest is not None:
                 rids.append(title_digest_id(cite, title))

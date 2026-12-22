@@ -363,7 +363,8 @@ date** (the spec's call).
   - A leftover isn't asked for, isn't built and doesn't warn. It is counted: `leftover` in the
     harvest's summary, and `status = 'leftover'` in staging.
   - The listing still decides where the title digest is missing, unreadable, older than the
-    publication, another title's, or names none of the listed chapters.
+    publication, another title's, or names under half the listed chapters: one read only in
+    part must not take the rest of its title out of the law.
   - A chapter named in any row counts as named, even a retired row or one whose cite didn't
     read. So a chapter the digest names and the server 404s is `absent`, and warns.
   - Measured on the RCW only. Re-measure when the WAC's digests land.

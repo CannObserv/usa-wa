@@ -443,7 +443,7 @@ models:
               arguments:
                 values: ["current", "fell-back", "never-parsed", "absent", "leftover"]
   - name: stg_statute_sections
-    description: "the RCW's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending (tests/). Key (chapter_key, ordinal) in tests/."
+    description: "the RCW's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending, or one caption repeats (tests/). Key (chapter_key, ordinal) in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]
@@ -486,7 +486,7 @@ models:
               arguments:
                 values: ["current", "fell-back", "never-parsed", "absent", "leftover"]
   - name: stg_code_sections
-    description: "the WAC's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending (tests/). Key (chapter_key, ordinal) in tests/."
+    description: "the WAC's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending, or one caption repeats (tests/). Key (chapter_key, ordinal) in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]

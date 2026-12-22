@@ -449,7 +449,7 @@ class TestAssess:
 
 
 #: The seven RCW chapters listed on 2026-12-22 that no title digest names, by title, each
-#: beside one real chapter of its title.
+#: beside two real chapters of its title.
 LEFTOVERS = {
     "35": ["35.66"],
     "42": ["42.17A", "42.62"],
@@ -461,7 +461,7 @@ LEFTOVERS = {
 
 def _rcw_with_leftovers() -> FakeCode:
     titles = {
-        title: {c: [(f"{c}.010", "Old law.")] for c in [f"{title}.04", *chapters]}
+        title: {c: [(f"{c}.010", "Old law.")] for c in [f"{title}.04", f"{title}.08", *chapters]}
         for title, chapters in LEFTOVERS.items()
     }
     unnamed = {c for chapters in LEFTOVERS.values() for c in chapters}
@@ -484,7 +484,7 @@ class TestLeftovers:
         assert assessment.leftover == [
             f"rcw-digest:{c}" for chapters in LEFTOVERS.values() for c in chapters
         ]
-        assert assessment.chapters == 5
+        assert assessment.chapters == 10
         member = assessment.member("rcw-digest:42.17A")
         assert member.verdict == VERDICT_LEFTOVER
         assert member.wire is member.wire_anchor is None
@@ -609,6 +609,33 @@ class TestLeftovers:
         assert assessment.leftover == []
         assert assessment.chapters == 3
 
+    async def test_a_digest_naming_under_half_its_chapters_decides_nothing(
+        self, tmp_path, server
+    ) -> None:
+        """One read only in part must not take the rest of its title out of the law."""
+        rcw = small_rcw()
+        rcw.titles["15"]["15.150"] = [("15.150.010", "New.")]
+        rcw.unnamed = {"15.140", "15.150"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assert state.assess(state.anchor()).leftover == []
+
+    async def test_a_chapter_in_a_one_cell_row_is_named(self, tmp_path, server) -> None:
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        body = server.files[url].body
+        server.files[url].body = body.replace(
+            b"</table>", b"<tr><td>Chapter 15.140 HEMP</td></tr></table>"
+        )
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assert state.assess(state.anchor()).leftover == []
+
     async def test_another_titles_digest_decides_nothing(self, tmp_path, server) -> None:
         rcw = small_rcw()
         rcw.unnamed = {"15.140"}
@@ -626,6 +653,7 @@ class TestLeftovers:
         [
             (("15.140", "Repealed."), True),  # named, though it says it left the code
             (("Chapter 15.140*", "HEMP"), True),  # a row that fits no shape, still its number
+            (("15 .140", "HEMP"), True),  # the listings' padding
             (("15.1401 x", "HEMP"), False),
             (("15.140A x", "HEMP"), False),
         ],

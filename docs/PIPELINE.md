@@ -201,7 +201,7 @@ and nothing else is held. Each names something to look at, so none may stand eve
 `leftover` chapter warns nowhere, and `ocr_sections_duplicate_cites` counts only the versions of
 a cite that lack an `(as amended by <year> c <n>)` ending. A section a session amended twice
 prints once per act (18.79.070, by 2025 c 58 and 2025 c 5), so one unmarked version beside marked
-ones is law; two unmarked ones are a parser's fault.
+ones is law; two unmarked ones, or one caption twice, are a parser's fault.
 
 **One snapshot per build.** The binders pass `staging.ocrfiles.pinned(store)`, the closed
 manifests (immutable once written) as the build process first saw them, so the four models of

@@ -205,6 +205,38 @@ class TestLeftovers:
         assert summary.codes["rcw"]["deferred"] is None
         assert not summary.degraded
 
+    async def test_a_run_stopped_after_relisting_strands_no_leftovers(
+        self, tmp_path, server
+    ) -> None:
+        """The new listing is newer than the title digest held: what that digest left unnamed
+        stays out of the backlog, and only a chapter it never saw listed is new."""
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        await _refresh(tmp_path, cap=5)  # probes, root, both title listings
+        summary = await _refresh(tmp_path, backfill_limit=0)
+        assert summary.codes["rcw"]["stranded"] is False
+        assert summary.codes["rcw"]["complete"] is True
+
+    async def test_an_error_page_for_a_listing_strands_no_leftovers(self, tmp_path, server):
+        rcw = small_rcw()
+        rcw.unnamed = {"15.140"}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        url = "https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2015%20%20TITLE/"
+        server.files[url].body = b"<html>Down for maintenance</html>"
+        await _refresh(tmp_path, cap=5)
+        summary = await _refresh(tmp_path, backfill_limit=0)
+        assert summary.codes["rcw"]["deferred"] is None
+        assert summary.codes["rcw"]["stranded"] is False
+
     async def test_one_whose_title_digest_failed_is_asked(self, tmp_path, server) -> None:
         rcw = small_rcw()
         rcw.unnamed = {"15.140"}
