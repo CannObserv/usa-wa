@@ -1,0 +1,1211 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2069%20%20TITLE/RCW%20%2069%20.%2050%20%20CHAPTER/RCW%20%2069%20.%2050%20%20CHAPTER.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html lang=\"en\"><head><title>RCW 69.50 CHAPTER</title></head><body><div><h3
+        style=\"margin:0;float:left;\"><!-- field: Citations -->Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50'>69.50</a>
+        RCW<!-- field: --></h3></div><div style=\"content:'';display:table;clear:both;\"
+        /><div><h3 style=\"margin-left:0;padding-top:12pt;\"><!-- field: CaptionsTitles
+        --><div style=\"font-size:12pt;font-weight:bold;margin-left:0pt;\">UNIFORM
+        CONTROLLED SUBSTANCES ACT</div><!-- field: --></h3></div><h3>Sections</h3><table
+        style=\"max-width:768px;\"><tr><td colspan=\"3\"><div style=\"text-align:center;margin:0pt;padding:0pt;\">ARTICLE
+        I<span style=\"font-family:times new roman;\">\u2014</span>DEFINITIONS</div></td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.101\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.101&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.101'>69.50.101</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Definitions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.102\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.102&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.102'>69.50.102</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Drug paraphernalia<span
+        style=\"font-family:times new roman;\">\u2014</span>Definitions.</td></tr><tr><td
+        colspan=\"3\"><div style=\"text-align:center;margin:0pt;padding:0pt;\">ARTICLE
+        II<span style=\"font-family:times new roman;\">\u2014</span>STANDARDS AND
+        SCHEDULES</div></td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.201\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.201&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.201'>69.50.201</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Enforcement
+        of chapter<span style=\"font-family:times new roman;\">\u2014</span>Authority
+        to change schedules of controlled substances.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.202\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.202&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.202'>69.50.202</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Nomenclature.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.203\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.203&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.203'>69.50.203</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        I tests.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.204\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.204&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.204'>69.50.204</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        I.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.205\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.205&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.205'>69.50.205</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        II tests.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.206\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.206&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.206'>69.50.206</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        II.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.207\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.207&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.207'>69.50.207</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        III tests.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.208\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.208&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.208'>69.50.208</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        III.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.209\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.209&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.209'>69.50.209</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        IV tests.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.210\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.210&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.210'>69.50.210</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        IV.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.211\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.211&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.211'>69.50.211</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        V tests.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.212\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.212&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.212'>69.50.212</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Schedule
+        V.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.213\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.213&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.213'>69.50.213</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Republishing
+        of schedules.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.214\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.214&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.214'>69.50.214</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Controlled
+        substance analog.</td></tr><tr><td colspan=\"3\"><div style=\"text-align:center;margin:0pt;padding:0pt;\">ARTICLE
+        III<span style=\"font-family:times new roman;\">\u2014</span>REGULATION OF
+        MANUFACTURE, DISTRIBUTION,</div><div style=\"text-align:center;margin:0pt;padding:0pt;\">AND
+        DISPENSING OF CONTROLLED SUBSTANCES</div></td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.301\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.301&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.301'>69.50.301</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Rules<span
+        style=\"font-family:times new roman;\">\u2014</span>Fees.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.302\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.302&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.302'>69.50.302</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Registration
+        requirements.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.303\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.303&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.303'>69.50.303</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Registration.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.304\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.304&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.304'>69.50.304</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Denial and
+        discipline of registration<span style=\"font-family:times new roman;\">\u2014</span>Seizure
+        or placement under seal of controlled substances.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.306\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.306&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.306'>69.50.306</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Records
+        of registrants.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.308\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.308&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.308'>69.50.308</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Prescriptions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.309\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.309&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.309'>69.50.309</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Containers.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.310\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.310&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.310'>69.50.310</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Sodium pentobarbital<span
+        style=\"font-family:times new roman;\">\u2014</span>Registration of humane
+        societies and animal control agencies for use in animal control.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.311\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.311&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.311'>69.50.311</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Triplicate
+        prescription form program<span style=\"font-family:times new roman;\">\u2014</span>Compliance
+        by health care practitioners.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.312\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.312&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.312'>69.50.312</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Electronic
+        communication of prescription information<span style=\"font-family:times new
+        roman;\">\u2014</span>Exceptions<span style=\"font-family:times new roman;\">\u2014</span>Waiver<span
+        style=\"font-family:times new roman;\">\u2014</span>Penalty<span style=\"font-family:times
+        new roman;\">\u2014</span>Commission may adopt rules.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.315\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.315&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.315'>69.50.315</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Medical
+        assistance<span style=\"font-family:times new roman;\">\u2014</span>Drug-related
+        overdose<span style=\"font-family:times new roman;\">\u2014</span>Prosecution
+        for possession.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.317\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.317&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.317'>69.50.317</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Opioid drugs<span
+        style=\"font-family:times new roman;\">\u2014</span>Communication with patient.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.320\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.320&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.320'>69.50.320</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Registration
+        of department of fish and wildlife for use in chemical capture programs<span
+        style=\"font-family:times new roman;\">\u2014</span>Rules.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        producer's license, cannabis processor's license, cannabis retailer's license.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3251\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3251&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3251'>69.50.3251</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        manufacture, sale, distribution prohibited without a license<span style=\"font-family:times
+        new roman;\">\u2014</span>Tribal agreements<span style=\"font-family:times
+        new roman;\">\u2014</span>Synthetic cannabinoids prohibited.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3255\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3255&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3255'>69.50.3255</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        producers and processors<span style=\"font-family:times new roman;\">\u2014</span>Cannabis
+        waste.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.326\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.326&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.326'>69.50.326</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        producers, processors<span style=\"font-family:times new roman;\">\u2014</span>Use
+        of additives to enhance CBD concentration of authorized products<span style=\"font-family:times
+        new roman;\">\u2014</span>Rules.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.327\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.327&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.327'>69.50.327</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        processors<span style=\"font-family:times new roman;\">\u2014</span>Incorporation
+        of characterizing flavor in vapor products.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3271\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3271&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.3271'>69.50.3271</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Products
+        combining cannabis and alcohol prohibited.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.328\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.328&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.328'>69.50.328</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        producers, processors<span style=\"font-family:times new roman;\">\u2014</span>No
+        direct or indirect financial interest in licensed cannabis retailers.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331'>69.50.331</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Application
+        for license<span style=\"font-family:times new roman;\">\u2014</span>Renewal
+        fee reimbursement, social equity plan.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.334\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.334&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.334'>69.50.334</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Denial of
+        application<span style=\"font-family:times new roman;\">\u2014</span>Opportunity
+        for hearing.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.335\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.335&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.335'>69.50.335</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        retailer, processor, producer licenses<span style=\"font-family:times new
+        roman;\">\u2014</span>Issue, reissue of licenses<span style=\"font-family:times
+        new roman;\">\u2014</span>Social equity applicants<span style=\"font-family:times
+        new roman;\">\u2014</span>Rules<span style=\"font-family:times new roman;\">\u2014</span>Definitions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.339\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.339&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.339'>69.50.339</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Transfer
+        of license to produce, process, or sell cannabis<span style=\"font-family:times
+        new roman;\">\u2014</span>Reporting of proposed sales of outstanding or issued
+        stock of a corporation.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">State liquor
+        and cannabis board<span style=\"font-family:times new roman;\">\u2014</span>Rules.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">State liquor
+        and cannabis board<span style=\"font-family:times new roman;\">\u2014</span>Rules<span
+        style=\"font-family:times new roman;\">\u2014</span>Procedures and criteria.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.346\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.346&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.346'>69.50.346</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Labels on
+        retail products.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.348\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.348&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.348'>69.50.348</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Representative
+        samples of cannabis, useable cannabis, or cannabis-infused products<span style=\"font-family:times
+        new roman;\">\u2014</span>Product testing<span style=\"font-family:times new
+        roman;\">\u2014</span>Fees.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.351\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.351&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.351'>69.50.351</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Board members
+        and employees<span style=\"font-family:times new roman;\">\u2014</span>Conflict
+        of interest.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.354\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.354&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.354'>69.50.354</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Retail outlet
+        licenses.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.357\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.357&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.357'>69.50.357</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Retail outlets<span
+        style=\"font-family:times new roman;\">\u2014</span>Rules.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.360\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.360&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.360'>69.50.360</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        retailers, employees of retail outlets<span style=\"font-family:times new
+        roman;\">\u2014</span>Certain acts not criminal or civil offenses.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.363\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.363&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.363'>69.50.363</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        processors, employees<span style=\"font-family:times new roman;\">\u2014</span>Certain
+        acts not criminal or civil offenses.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.366\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.366&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.366'>69.50.366</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        producers, employees<span style=\"font-family:times new roman;\">\u2014</span>Certain
+        acts not criminal or civil offenses.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.369\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.369&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.369'>69.50.369</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        producers, processors, researchers, retailers<span style=\"font-family:times
+        new roman;\">\u2014</span>Advertising<span style=\"font-family:times new roman;\">\u2014</span>Rules<span
+        style=\"font-family:times new roman;\">\u2014</span>Penalty. </td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.372\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.372&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.372'>69.50.372</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        research license.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.375\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.375&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.375'>69.50.375</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        retailers<span style=\"font-family:times new roman;\">\u2014</span>Medical
+        cannabis endorsement.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.378\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.378&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.378'>69.50.378</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        retailer holding medical cannabis endorsement<span style=\"font-family:times
+        new roman;\">\u2014</span>THC concentration in products.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.380\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.380&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.380'>69.50.380</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        producers, processors, retailers prohibited from making certain sales of cannabis,
+        cannabis products.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.382\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.382&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.382'>69.50.382</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Common carriers<span
+        style=\"font-family:times new roman;\">\u2014</span>Transportation or delivery
+        of cannabis, useable cannabis, cannabis concentrates, immature plants or clones,
+        cannabis seeds, and cannabis-infused products<span style=\"font-family:times
+        new roman;\">\u2014</span>Employees prohibited from carrying or using firearm
+        during such services<span style=\"font-family:times new roman;\">\u2014</span>Exceptions<span
+        style=\"font-family:times new roman;\">\u2014</span>Use of state ferry routes.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.385\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.385&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.385'>69.50.385</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Common carriers<span
+        style=\"font-family:times new roman;\">\u2014</span>Licensing<span style=\"font-family:times
+        new roman;\">\u2014</span>State liquor and cannabis board to adopt rules.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.390\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.390&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.390'>69.50.390</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Licensed
+        retailers prohibited from operating vending machines, drive-through purchase
+        facilities for the sale of cannabis products.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.395\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.395&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.395'>69.50.395</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Licensed
+        cannabis businesses, agreements<span style=\"font-family:times new roman;\">\u2014</span>Disclosure
+        to state liquor and cannabis board.</td></tr><tr><td colspan=\"3\"><div style=\"text-align:center;margin:0pt;padding:0pt;\">ARTICLE
+        IV<span style=\"font-family:times new roman;\">\u2014</span>OFFENSES AND PENALTIES</div></td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.401\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.401&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.401'>69.50.401</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Prohibited
+        acts: A<span style=\"font-family:times new roman;\">\u2014</span>Penalties.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4011\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4011&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4011'>69.50.4011</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Counterfeit
+        substances<span style=\"font-family:times new roman;\">\u2014</span>Penalties<span
+        style=\"font-family:times new roman;\">\u2014</span>Referral to assessment
+        and services.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4012\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4012&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4012'>69.50.4012</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Delivery
+        of substance in lieu of controlled substance<span style=\"font-family:times
+        new roman;\">\u2014</span>Penalty.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4013\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4013&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4013'>69.50.4013</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Possession,
+        use of controlled substance<span style=\"font-family:times new roman;\">\u2014</span>Penalty<span
+        style=\"font-family:times new roman;\">\u2014</span>Referral to assessment
+        and services<span style=\"font-family:times new roman;\">\u2014</span>Possession
+        of useable cannabis, cannabis concentrates, or cannabis-infused products<span
+        style=\"font-family:times new roman;\">\u2014</span>Delivery.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4014\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4014&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4014'>69.50.4014</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Possession
+        of forty grams or less of cannabis<span style=\"font-family:times new roman;\">\u2014</span>Penalty<span
+        style=\"font-family:times new roman;\">\u2014</span>Referral to assessment
+        and services.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4015\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4015&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4015'>69.50.4015</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Involving
+        a person under eighteen in unlawful controlled substance transaction<span
+        style=\"font-family:times new roman;\">\u2014</span>Penalty.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4016\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4016&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4016'>69.50.4016</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Provisions
+        not applicable to offenses under RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.410'>69.50.410</a>.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4017\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4017&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4017'>69.50.4017</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Alternatives
+        to prosecution<span style=\"font-family:times new roman;\">\u2014</span>Pretrial
+        diversion.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4018\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4018&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4018'>69.50.4018</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Sentencing
+        considerations.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.402\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.402&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.402'>69.50.402</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Prohibited
+        acts: B<span style=\"font-family:times new roman;\">\u2014</span>Penalties.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.403\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.403&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.403'>69.50.403</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Prohibited
+        acts: C<span style=\"font-family:times new roman;\">\u2014</span>Penalties.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.404\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.404&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.404'>69.50.404</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Penalties
+        under other laws.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.405\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.405&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.405'>69.50.405</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Bar to prosecution.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.406\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.406&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.406'>69.50.406</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Distribution
+        to persons under age eighteen.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.407\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.407&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.407'>69.50.407</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Conspiracy.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.408\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.408&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.408'>69.50.408</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Second or
+        subsequent offenses.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.410\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.410&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.410'>69.50.410</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Prohibited
+        acts: D<span style=\"font-family:times new roman;\">\u2014</span>Penalties.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.412\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.412&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.412'>69.50.412</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Prohibited
+        acts: E<span style=\"font-family:times new roman;\">\u2014</span>Penalties.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4121\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4121&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.4121'>69.50.4121</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Drug paraphernalia<span
+        style=\"font-family:times new roman;\">\u2014</span>Selling<span style=\"font-family:times
+        new roman;\">\u2014</span>Penalty.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.413\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.413&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.413'>69.50.413</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Health care
+        practitioners<span style=\"font-family:times new roman;\">\u2014</span>Suspension
+        of license for violation of chapter.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.414\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.414&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.414'>69.50.414</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Sale or
+        transfer of controlled substance to minor<span style=\"font-family:times new
+        roman;\">\u2014</span>Cause of action by parent<span style=\"font-family:times
+        new roman;\">\u2014</span>Damages.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.415\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.415&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.415'>69.50.415</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Controlled
+        substances homicide<span style=\"font-family:times new roman;\">\u2014</span>Penalty.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.416\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.416&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.416'>69.50.416</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Counterfeit
+        substances prohibited<span style=\"font-family:times new roman;\">\u2014</span>Penalties.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.418\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.418&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.418'>69.50.418</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Tableting
+        and encapsulating machines prohibited<span style=\"font-family:times new roman;\">\u2014</span>Penalties.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.420\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.420&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.420'>69.50.420</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Violations<span
+        style=\"font-family:times new roman;\">\u2014</span>Juvenile driving privileges.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.430\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.430&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.430'>69.50.430</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Additional
+        fine for certain felony violations.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.435\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.435&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.435'>69.50.435</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Violations
+        committed in or on certain public places or facilities<span style=\"font-family:times
+        new roman;\">\u2014</span>Additional penalty<span style=\"font-family:times
+        new roman;\">\u2014</span>Defenses<span style=\"font-family:times new roman;\">\u2014</span>Construction<span
+        style=\"font-family:times new roman;\">\u2014</span>Definitions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.438\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.438&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.438'>69.50.438</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cathinone
+        or methcathinone<span style=\"font-family:times new roman;\">\u2014</span>Additional
+        fine.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.440\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.440&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.440'>69.50.440</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Possession
+        with intent to manufacture<span style=\"font-family:times new roman;\">\u2014</span>Penalty.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.445\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.445&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.445'>69.50.445</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Opening
+        package of or consuming cannabis, useable cannabis, cannabis-infused products,
+        or cannabis concentrates in view of general public or public place<span style=\"font-family:times
+        new roman;\">\u2014</span>Penalty.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.450\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.450&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.450'>69.50.450</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Butane or
+        other explosive gases.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.455\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.455&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.455'>69.50.455</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Synthetic
+        cannabinoids<span style=\"font-family:times new roman;\">\u2014</span>Unfair
+        or deceptive practice under RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.86.020'>19.86.020</a>.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.460\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.460&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.460'>69.50.460</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cathinone
+        or methcathinone<span style=\"font-family:times new roman;\">\u2014</span>Unfair
+        or deceptive practice under RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.86.020'>19.86.020</a>.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.465\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.465&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.465'>69.50.465</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Conducting
+        or maintaining cannabis club<span style=\"font-family:times new roman;\">\u2014</span>Penalty.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.470\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.470&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.470'>69.50.470</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Medication
+        disposal, no penalty for compliance.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.475\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.475&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.475'>69.50.475</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        retail outlets<span style=\"font-family:times new roman;\">\u2014</span>Sale
+        to persons under the age of twenty-one<span style=\"font-family:times new
+        roman;\">\u2014</span>Penalty.</td></tr><tr><td colspan=\"3\"><div style=\"text-align:center;margin:0pt;padding:0pt;\">ARTICLE
+        V<span style=\"font-family:times new roman;\">\u2014</span>ENFORCEMENT AND</div><div
+        style=\"text-align:center;margin:0pt;padding:0pt;\">ADMINISTRATIVE PROVISIONS</div></td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.500\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.500&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.500'>69.50.500</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Powers of
+        enforcement personnel.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.501\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.501&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.501'>69.50.501</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Administrative
+        inspections.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.502\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.502&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.502'>69.50.502</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Warrants
+        for administrative inspections.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.503\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.503&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.503'>69.50.503</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Injunctions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.504\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.504&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.504'>69.50.504</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cooperative
+        arrangements.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.505\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.505&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.505'>69.50.505</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Seizure
+        and forfeiture.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.506\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.506&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.506'>69.50.506</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Burden of
+        proof; liabilities.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.507\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.507&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.507'>69.50.507</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Judicial
+        review.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.508\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.508&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.508'>69.50.508</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Education
+        and research.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.509\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.509&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.509'>69.50.509</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Search and
+        seizure of controlled substances.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.510\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.510&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.510'>69.50.510</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Search and
+        seizure at rental premises<span style=\"font-family:times new roman;\">\u2014</span>Notification
+        of landlord.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.511\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.511&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.511'>69.50.511</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cleanup
+        of hazardous substances at illegal drug manufacturing facility<span style=\"font-family:times
+        new roman;\">\u2014</span>Rules.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.515\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.515&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.515'>69.50.515</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Pharmacies<span
+        style=\"font-family:times new roman;\">\u2014</span>Cannabis<span style=\"font-family:times
+        new roman;\">\u2014</span>Notification and disposal.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.525\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.525&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.525'>69.50.525</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Diversion
+        prevention and control<span style=\"font-family:times new roman;\">\u2014</span>Report.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.530\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.530&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.530'>69.50.530</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Dedicated
+        cannabis account.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.535\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.535&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.535'>69.50.535</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        excise tax<span style=\"font-family:times new roman;\">\u2014</span>Medical
+        exemption<span style=\"font-family:times new roman;\">\u2014</span>State liquor
+        and cannabis board to review tax level<span style=\"font-family:times new
+        roman;\">\u2014</span>Reports<span style=\"font-family:times new roman;\">\u2014</span>State
+        and federal antitrust laws.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.540\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.540&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.540'>69.50.540</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Appropriations.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.550\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.550&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.550'>69.50.550</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cost-benefit
+        evaluations.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.555\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.555&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.555'>69.50.555</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Taxes, fees,
+        assessments, charges<span style=\"font-family:times new roman;\">\u2014</span>Commercial
+        activities covered by cannabis agreement between state and tribe.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.560\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.560&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.560'>69.50.560</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Controlled
+        purchase programs<span style=\"font-family:times new roman;\">\u2014</span>Persons
+        under age twenty-one<span style=\"font-family:times new roman;\">\u2014</span>Violation<span
+        style=\"font-family:times new roman;\">\u2014</span>Criminal penalty<span
+        style=\"font-family:times new roman;\">\u2014</span>Exceptions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.561\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.561&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.561'>69.50.561</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Advice and
+        consultation services<span style=\"font-family:times new roman;\">\u2014</span>Licensed
+        cannabis businesses.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.562\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.562&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.562'>69.50.562</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Licensed
+        cannabis businesses<span style=\"font-family:times new roman;\">\u2014</span>Written
+        warnings<span style=\"font-family:times new roman;\">\u2014</span>Waiver of
+        sanctions with no relationship to public safety<span style=\"font-family:times
+        new roman;\">\u2014</span>Compliance program<span style=\"font-family:times
+        new roman;\">\u2014</span>Penalties<span style=\"font-family:times new roman;\">\u2014</span>Rules.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.563\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.563&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.563'>69.50.563</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Licensed
+        cannabis businesses<span style=\"font-family:times new roman;\">\u2014</span>Civil
+        penalty<span style=\"font-family:times new roman;\">\u2014</span>Rules.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.564\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.564&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.564'>69.50.564</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Licensed
+        cannabis businesses<span style=\"font-family:times new roman;\">\u2014</span>Settlement
+        agreement.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.565\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.565&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.565'>69.50.565</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Unpaid trust
+        fund taxes<span style=\"font-family:times new roman;\">\u2014</span>Limited
+        liability business entities<span style=\"font-family:times new roman;\">\u2014</span>Liability
+        of responsible individuals<span style=\"font-family:times new roman;\">\u2014</span>Administrative
+        hearing.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.570\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.570&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.570'>69.50.570</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Bundled
+        transactions<span style=\"font-family:times new roman;\">\u2014</span>Retail
+        sales<span style=\"font-family:times new roman;\">\u2014</span>Subject to
+        tax<span style=\"font-family:times new roman;\">\u2014</span>Exception.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.575\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.575&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.575'>69.50.575</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        health and beauty aids.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.580\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.580&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.580'>69.50.580</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Applicants
+        for cannabis producer's, processor's, researcher's, or retailer's licenses<span
+        style=\"font-family:times new roman;\">\u2014</span>Signage<span style=\"font-family:times
+        new roman;\">\u2014</span>Public notice requirements.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.585\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.585&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.585'>69.50.585</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Branded
+        promotional items<span style=\"font-family:times new roman;\">\u2014</span>Nominal
+        value<span style=\"font-family:times new roman;\">\u2014</span>Personal services.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.587\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.587&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.587'>69.50.587</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cannabis
+        science task force reports<span style=\"font-family:times new roman;\">\u2014</span>Board
+        rules.</td></tr><tr><td colspan=\"3\"><div style=\"text-align:center;margin:0pt;padding:0pt;\">ARTICLE
+        VI<span style=\"font-family:times new roman;\">\u2014</span>MISCELLANEOUS</div></td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.601\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.601&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.601'>69.50.601</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Pending
+        proceedings.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.602\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.602&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.602'>69.50.602</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Continuation
+        of rules.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.603\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.603&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.603'>69.50.603</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Uniformity
+        of interpretation.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.604\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.604&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.604'>69.50.604</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Short title.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.611\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.611&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.611'>69.50.611</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">State preemption.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.612\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.612&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.612'>69.50.612</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">State preemption<span
+        style=\"font-family:times new roman;\">\u2014</span>Drug paraphernalia.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.700\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.700&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.700'>69.50.700</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Expedited
+        rule making.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.710\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.710&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.710'>69.50.710</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Federal
+        law<span style=\"font-family:times new roman;\">\u2014</span>\"Marijuana\"
+        to refer to \"cannabis.\"</td></tr></table><!-- field: Notes --><div style=\"margin-top:0.25in;margin-bottom:0.25in;\"><h3>NOTES:</h3></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"font-style:italic;\">Drug nuisances<span
+        style=\"font-family:times new roman;\">\u2014</span>Injunctions: Chapter  <a
+        href='http://app.leg.wa.gov/RCW/default.aspx?cite=7.43'>7.43</a> RCW.</div></div><!--
+        field: --></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '102478'
+      content-type:
+      - text/html
+      date:
+      - Mon, 21 Dec 2026 23:50:56 GMT
+      etag:
+      - '"9fcec8683162dd1:0"'
+      last-modified:
+      - Thu, 22 Oct 2026 14:27:04 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,150 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2015%20%20TITLE/RCW%20%2015%20.140%20%20CHAPTER/RCW%20%2015%20.140%20%20CHAPTER.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html><body><div><h3 style=\"margin:0;float:left;\"><!--
+        field: Citations -->Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140'>15.140</a>
+        RCW<!-- field: --></h3></div><div style=\"content:'';display:table;clear:both;\"
+        /><div><h3 style=\"margin-left:0;padding-top:12pt;\"><!-- field: CaptionsTitles
+        -->HEMP PRODUCTION<!-- field: --></h3></div><h3>Sections</h3><table style=\"max-width:768px;\"><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.010\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.010&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.010'>15.140.010</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Intent.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.020\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.020&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.020'>15.140.020</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Definitions.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.030\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.030&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.030'>15.140.030</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Agricultural
+        commodity program<span style=\"font-family:times new roman;\">\u2014</span>Rule-making
+        authority.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.040\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.040&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.040'>15.140.040</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">State's
+        hemp plan.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.050\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.050&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.050'>15.140.050</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Postharvest
+        test protocol.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.060\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.060&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.060'>15.140.060</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Hemp producer
+        license<span style=\"font-family:times new roman;\">\u2014</span>Hemp processor
+        registration<span style=\"font-family:times new roman;\">\u2014</span>Rules<span
+        style=\"font-family:times new roman;\">\u2014</span>Fees.</td></tr><tr><td
+        style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a style=\"margin-top:0;\"
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.070\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.070&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.070'>15.140.070</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Source of
+        hemp seeds or clones.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.080\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.080&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.080'>15.140.080</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Hemp regulatory
+        account.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.090\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.090&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.090'>15.140.090</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Internet-based
+        application.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.100\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.100&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.100'>15.140.100</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Cross-pollination<span
+        style=\"font-family:times new roman;\">\u2014</span>Hemp plants and cannabis
+        plants.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.110\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.110&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.110'>15.140.110</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Expedited
+        rule making to adopt the state hemp plan.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.120\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.120&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.120'>15.140.120</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Limitation
+        of enforcement of certain laws and rules.</td></tr><tr><td style=\"white-space:nowrap;width:1px;vertical-align:top;\"><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.900\">HTML</a><a
+        style=\"margin-top:0;\" class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.900&amp;pdf=true\"
+        target=\"_blank\">PDF</a></td><td style=\"padding-right:20px;white-space:nowrap;width:1px;vertical-align:top;\">
+        <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=15.140.900'>15.140.900</a></td><td
+        style=\"vertical-align:top;text-indent:-25px;padding-left:25px;\">Effective
+        date<span style=\"font-family:times new roman;\">\u2014</span>2019 c 158.</td></tr></table></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '9686'
+      content-type:
+      - text/html
+      date:
+      - Mon, 21 Dec 2026 22:22:59 GMT
+      etag:
+      - '"a6c9ff977d4da1:0"'
+      last-modified:
+      - Fri, 12 Jul 2024 16:24:31 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
