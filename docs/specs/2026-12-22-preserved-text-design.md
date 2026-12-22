@@ -220,9 +220,8 @@ bucket name: it doesn't load `backup.env`.
   degraded after publishing.
 - Past that, this is an ordinary dataset. A broken model or a tripped gate holds the whole
   publish, as it does for every other one.
-
-- The backup unit's file system is read-only and its user is temporary, so the file needs one writable
-  directory outside `/home`, owned by a dedicated group. The pipeline only reads it.
+- The backup unit's file system is read-only and its user is temporary, so the file needs one
+  writable directory outside `/home`, owned by a dedicated group. The pipeline only reads it.
 - **#670 needs the same thing** (upload, then a receipt, then act on it). Whichever is built first
   builds the mechanism for both.
 
