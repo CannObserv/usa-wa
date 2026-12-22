@@ -1,7 +1,7 @@
 # Preserved text: keeping the bills and amendments themselves (#748)
 
 **Status:** design. The owner decided D1–D6 on 2026-12-22 (§ Decisions). Approval of the whole
-spec, and of the request budget in § Network budget, is pending. **Issues:** #748 (this design),
+spec, of the request budget and of one freeze exemption (both in § Network budget) is pending. **Issues:** #748 (this design),
 #719 (amendments), #28 (bills) · **Waiting on it:** #762 (section text), and through it #764, #765
 and #766 · **Epics:** #642, #754 · **Builds on:**
 [the text audit](../research/2026-12-22-preserved-text-audit.md),
@@ -55,7 +55,8 @@ that says which bytes are which document.
 - **Publishing an address that doesn't resolve.** A row appears only once its bytes are in the
   bucket.
 - **Crowding the file server in session,** when the public is reading bills there.
-- **A failed text fetch holding back the nightly** for legislators, bills and everything else.
+- **A failed text fetch or upload holding back the nightly** for legislators, bills and everything
+  else.
 
 ## How it works
 
@@ -112,6 +113,10 @@ already fetches `Amendments` for the current biennium (#719). It gains `Bills`, 
 `bill-documents:<biennium>` beside `amendment-documents:<biennium>`, with #719's rule for a
 biennium WSL hasn't opened yet: counted, and not a failure.
 
+**Two `Bills` lists are already held** as research recordings, 2025-26 and 2021-22
+(`research:719:ldoc_all_<biennium>_bills`). The harvest adopts both under their own ids, as #719
+did with its three (`amendments/adoption.py`), and never asks WSL for them again.
+
 **2. The plan.** For each listed document, compare the list with what `text/` holds:
 
 | Held | Action |
@@ -127,7 +132,9 @@ biennium WSL hasn't opened yet: counted, and not a failure.
 - **The URL comes from the list,** never built from a name (audit, finding 2).
 
 **3. The record.** Resource ids are `bill-text:<biennium>:<class>:<name>`. Each entry keeps the
-URL, `ETag`, `Last-Modified` and the list's two HTM dates. A 304 is recorded as `not_modified`
+URL, `ETag` and `Last-Modified`, **the document's whole row from the list**, and when that list was
+fetched. Manifests are never rewritten, and a document can leave the list later, so what isn't
+kept at capture is lost. A 304 is recorded as `not_modified`
 with the new list date, so the document isn't asked for again. The `ocrfiles` harvest records the
 same way.
 
@@ -150,6 +157,8 @@ next run catches up.
   do.
 - When the list opens it takes over. Its dates differ in form from a listing's, so the first
   listed night re-checks each file with a conditional GET.
+- **These versions are published once the list names the document.** Until then they are held, since
+  a listing gives no bill, type or creation date.
 
 ### The upload
 
@@ -158,19 +167,33 @@ The nightly backup (`usa_wa_api.backup`) gains a third part beside the database 
 
 - **It mirrors `text/` to the text bucket,** create-only, by the same rules as `raw/`: hash first,
   refuse a mismatch, never overwrite, never delete.
-- **Objects are uploaded uncompressed,** as `<source>/objects/<aa>/<sha256>`. A reader can check
+- **Objects are uploaded uncompressed,** as `text/<source>/objects/<aa>/<sha256>`. A reader can check
   the hash against the name with no knowledge of our compression. Run manifests go up as they are.
+  Everything sits under `text/`, so a restore lists only that prefix and never meets the
+  permanent probe object (§ The bucket).
+- **It runs last, inside its own time budget of 30 minutes.** The unit stops at 60 minutes for all
+  parts together, and being killed there would lose the check-in for a database dump that did
+  ship. What is left waits for the next night, counted and not a failure. The 12-22 mirror took 10
+  minutes for 5,851 files, so a 10,000-file day fits in about 17. A backlog from before the bucket
+  exists takes a few nights; the builder may upload in parallel.
 - **It uses the existing key.** `co-usa-wa-backup` gets the same two create-only roles on the new
   bucket. There is no second credentialed unit.
 - **A failure is its own.** Any of the three parts failing fails the run and sends the email; none
   stops the others. With no text bucket configured, the part is skipped with a warning, so the
   code can ship first.
 
-**The receipt.** After a pass, the job writes the ids of the runs whose manifest and objects are
-all in the bucket, to a local file the pipeline can read. The pipeline publishes only versions from
-those runs.
+**The receipt.** The job writes, to a local file the pipeline can read, the bucket's name and the
+ids of the runs whose manifest and objects are all in it. The pipeline publishes only versions from
+those runs, and builds `raw_uri` from that bucket name: it doesn't load `backup.env`.
 
-- The unit's file system is read-only and its user is temporary, so the file needs one writable
+- **It is written as the upload goes,** so a pass that stops early still confirms what it finished.
+- **A missing or unreadable receipt never empties the dataset.** The publisher refuses *every*
+  dataset when one falls below its floor. So the pipeline keeps a copy of the last good receipt,
+  uses it, and reports the night degraded after publishing.
+- Past that, this is an ordinary dataset. A broken model or a tripped gate holds the whole
+  publish, as it does for every other one.
+
+- The backup unit's file system is read-only and its user is temporary, so the file needs one writable
   directory outside `/home`, owned by a dedicated group. The pipeline only reads it.
 - **#670 needs the same thing** (upload, then a receipt, then act on it). Whichever is built first
   builds the mechanism for both.
@@ -191,23 +214,30 @@ gets a third row.
 | `bill_id` | text | WSL's `BillId` |
 | `bill_key` | text | the bill, by (`biennium`, `bill_id`) in `bill_versions`. Null when it doesn't match |
 | `raw_sha256` | text | the address of the bytes |
-| `raw_uri` | text | `gs://<bucket>/usa_wa_bill_text/objects/<aa>/<sha256>` |
+| `raw_uri` | text | `gs://<bucket>/text/usa_wa_bill_text/objects/<aa>/<sha256>` |
 | `raw_bytes` | integer | size, uncompressed |
 | `htm_url`, `pdf_url` | text | where the document was, at capture |
-| `document_created_at`, `document_modified_at` | timestamp | the list's HTM dates at capture, as UTC |
+| `document_created_at` | timestamp | the list's HTM creation date, as UTC |
+| `document_modified_at` | timestamp | when the file last changed, as UTC (rule below) |
 | `source`, `resource_id` | text | the list the row was read from, as in every conformed dataset (#313) |
 
 - **`bill_key` is a link, not an identity.** An original bill and its engrossed text can carry the
   same `BillId`.
-- **Two columns describe the document, not the version:** `document_kind` and `bill_id` come from
-  the newest list, because WSL updates them. The URL and dates are kept as of capture.
+- **Four columns describe the document, not the version:** `document_type`, `document_kind`,
+  `bill_id` and `bill_key` follow the newest list, because WSL updates them. A document that has
+  left the list keeps the values recorded at capture. The URLs and dates stay as of capture.
+- **So a published row can change:** those four columns may move, and `superseded_at` is filled in
+  when the next version arrives. The bytes a row names never change.
 - **Times:** `captured_at` is when we looked, not when the document changed.
-  `document_modified_at` is the better date for that.
+  `document_modified_at` is the better date for that. It is the list's date, with one exception:
+  the response's own `Last-Modified` is used when it is later than the list's fetch (the file was
+  rewritten in between), or when the capture had no list.
 - **A document that leaves WSL's list keeps its rows.** Everywhere else in the catalog, absence
   means retraction. Here the row says "we hold this text", which stays true.
 - **Joining amendments:** (`biennium`, `document_name`) with `document_class = 'Amendments'` matches
   `amendments` on (`biennium`, `name`). It finds a document for all but 16 of 36,121 rows.
-- **`min_rows`** is set from the first complete 2025-26 build. The usual 10% shrink gate applies.
+- **It enters `PUBLISHED_DATASETS` only once 2025-26 is confirmed in the bucket.** `min_rows` is set
+  from that build. The usual 10% shrink gate applies.
 
 **Adding later, without a breaking change:** `text_sha256` and `text_uri` for normalized text, and
 D5's flag.
@@ -247,8 +277,12 @@ second, and every run sends the generic User-Agent.
 **The publish freeze (2027-01-08 → 01-14)** bars history-changing publishes.
 
 - **The dataset's first publish** lands by 01-07 or waits until after 01-14.
-- **Once published,** newly captured versions are added during the freeze as usual. They add rows
-  and change none. (The spec's call; the owner can override it.)
+- **Needs the owner's approval: routine updates during the freeze.** Session opens on 01-11, when
+  prefiled bills are rewritten, so new versions will arrive then. Publishing them adds rows and
+  fills in `superseded_at` on existing ones. The history run adds older bienniums too. The
+  recommendation is to allow both, since the dataset is days old and nothing reads it yet. If
+  not, the first publish waits until after 01-14, because no single dataset can be held back
+  today.
 - Fetching carries on through the freeze either way.
 
 ## The bucket: commands for the owner
@@ -279,7 +313,8 @@ gcloud storage buckets get-iam-policy "gs://$BUCKET" \
   account, on this bucket only.
 - On the host: add `USA_WA_TEXT_BUCKET=co-gcs-usa-wa-text` to `/etc/usa-wa/backup.env`.
 - Prove it as RECOVERY.md does: a create succeeds, an overwrite and a delete both answer 403. The
-  probe object stays, because nothing can delete it, so name it `probe/<timestamp>`.
+  probe object, `probe/<timestamp>`, stays: this account can't delete it, and it sits outside
+  `text/`, so nothing reads it.
 
 ## Build order
 
@@ -297,7 +332,8 @@ exists.
 - all 10,456 listed 2025-26 documents are captured or settled absent;
 - every object hashes to its name, on the host and in the bucket;
 - a published row's `raw_uri`, fetched with read-only access, hashes to its `raw_sha256`;
-- a second night asks only for what the lists say changed;
+- a second run over 2025-26 asks for nothing, and once WSL opens its 2027-28 lists, a second night
+  asks only for what they say changed;
 - `text/` restored from the bucket into an empty directory equals the original.
 
 The build also updates RECOVERY.md (provisioning, restore), COMMANDS.md, ENVIRONMENT.md,
@@ -330,8 +366,8 @@ PIPELINE-PUBLICATION.md, the unit tables in DEPLOYMENT.md, and the module refere
 
 - Section HTML goes to `text/`, not `raw/`, under `usa_wa_ocr_statute` and `usa_wa_ocr_code`. The
   chapter listings stay in `raw/`.
-- `raw_uri` is `gs://co-gcs-usa-wa-text/<source>/objects/<aa>/<sha256>`, and `text_uri` has the same
-  form. Normalized text is one more object in the same store, recorded by its own run manifest, so
+- `raw_uri` is `gs://co-gcs-usa-wa-text/text/<source>/objects/<aa>/<sha256>`, and `text_uri` has the
+  same form. Normalized text is one more object in the same store, recorded by its own run manifest, so
   it is uploaded and confirmed the same way.
 - The fallback of putting text inline in a dataset isn't needed.
 
@@ -344,7 +380,7 @@ outside project will read it.
 ## Left to the builder
 
 - Module, class and staging-model names, and how the text store shares `RawStore`'s code.
-- The receipt's exact format, directory and group. The backup user must not be able to make the
+- The receipt's exact format, directory and group, and how often it is written. The backup user must not be able to make the
   pipeline read anything but the receipt.
 - Retry and backoff values, manifest size, time budgets per run, and `min_rows`.
 - Whether the text integrity sweep is its own timer or part of the weekly one.

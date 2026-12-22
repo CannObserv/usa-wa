@@ -517,7 +517,7 @@ normalizer's rows are published. A new normalizer version re-mints the dataset a
   P5 may extend the history backward.
 
 **Dependency on #748.** `raw_uri` and `text_uri` take #748's form, decided 2026-12-22:
-`gs://co-gcs-usa-wa-text/<source>/objects/<aa>/<sha256>`
+`gs://co-gcs-usa-wa-text/text/<source>/objects/<aa>/<sha256>`
 ([design § For later issues](2026-12-22-preserved-text-design.md#for-later-issues)). An outside
 consumer reads the bucket with read-only access, so the fallback to approach B (§ Approaches) isn't
 needed. P2's build waits for #748's text store and upload.
