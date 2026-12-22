@@ -103,6 +103,7 @@ from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     parse_publish_info,
 )
 from usa_wa_adapter_legislature.ocrfiles.resources import (
+    KIND_DIGEST,
     KIND_ROOT,
     KIND_TITLE,
     chapter_digest_id,
@@ -306,6 +307,7 @@ class _CodeHarvest:
         mode: str,
         state: CodeState,
         limit_reason: str,
+        recorded_at: Callable[[], datetime] | None,
         out: dict[str, Any],
         over_budget: Callable[[], str | None],
     ) -> None:
@@ -314,6 +316,7 @@ class _CodeHarvest:
         self.mode = mode
         #: Why the client's limit is what it is: the day's cap or the run's.
         self.limit_reason = limit_reason
+        self.recorded_at = recorded_at
         self.over_budget = over_budget
         self.out = out
         self.store = RawStore(root, code.slug)
@@ -420,7 +423,13 @@ class _CodeHarvest:
             extra[LISTED_MODIFIED_KEY] = listed
         extra[MODE_KEY] = self.mode
         fetch = self.recorder.run().record(
-            rid, wire, url=url, status=status, content_type=content_type, extra=extra
+            rid,
+            wire,
+            url=url,
+            status=status,
+            content_type=content_type,
+            extra=extra,
+            fetched_at=self.recorded_at() if self.recorded_at else None,
         )
         kind = {"ok": ATTEMPT_OK, "skipped": ATTEMPT_NOT_MODIFIED, "err": ATTEMPT_ERR}[status]
         if extra.get(ABSENT_KEY):
@@ -626,13 +635,13 @@ class _CodeHarvest:
         return count
 
     def _never_fetched(self, rid: str) -> bool:
-        """No ok wire, not settled absent (review round 5), and never answered with bytes
-        (rounds 8 and 10: a page that reads as no digest was fetched)."""
+        """No ok wire, not settled absent (review round 5), and not fallen back (rounds 8 to
+        11: one unreadable answer is no fetch)."""
         history = self.state.history(rid)
         return (
             history.newest_ok is None
             and not _settled(history, "")
-            and history.unreadables_since("") == 0
+            and not _fell_back(rid, history, "")
         )
 
     async def work(self, anchor: Anchor) -> None:
@@ -684,7 +693,7 @@ class _CodeHarvest:
                     self.out["unparsed"].append(r)  # loud, asked or not (review round 10)
                 if self._need(r, e.modified, anchor) is None:
                     continue
-                if not _fell_back(history, anchor.at):
+                if not _fell_back(r, history, anchor.at):
                     outstanding += 1
             self.out["absent_held"] += [
                 r for r, _ in pairs if _settled(self.state.history(r), anchor.at)
@@ -707,6 +716,7 @@ async def harvest_ocrfiles_raw(
     daily_cap: int = DAILY_CAP,
     clock: Callable[[], float] = time.monotonic,
     now: Callable[[], datetime] = _utc_now,
+    recorded_at: Callable[[], datetime] | None = None,
 ) -> OcrHarvestSummary:
     """Probe every code, then fetch what each lacks, until done or a cap or the budget is
     spent."""
@@ -742,6 +752,7 @@ async def harvest_ocrfiles_raw(
                 mode=mode,
                 state=states[code.cite],
                 limit_reason=reason,
+                recorded_at=recorded_at,
                 out=summary.codes.setdefault(code.cite, _outcome()),
                 over_budget=over_budget,
             )
@@ -823,13 +834,18 @@ def _answers_unread(history: History, at: str) -> bool:
     return newest is not None and newest.status == ATTEMPT_UNREADABLE and newest.fetched_at >= at
 
 
-def _fell_back(history: History, at: str) -> bool:
-    """The spec's rule (§ How the gates apply: parse failures never hold the rest): a digest
-    answered with a page that reads as no digest in :data:`ABSENT_SETTLES` runs since ``at``
-    holds the snapshot incomplete no longer. Staging uses its newest wire that parses, or
-    leaves a chapter that never parsed out. One answer could be a maintenance page, so it
-    takes two (review rounds 7 to 10)."""
-    return _answers_unread(history, at) and history.unreadables_since(at) >= ABSENT_SETTLES
+def _fell_back(rid: str, history: History, at: str) -> bool:
+    """The spec's rule (§ How the gates apply: parse failures never hold the rest): a chapter
+    digest whose newest answer since ``at`` reads as no digest, as answers did on
+    :data:`ABSENT_SETTLES` UTC days, holds the snapshot incomplete no longer. Staging uses its
+    newest wire that parses, or leaves a chapter that never parsed out. One day's outage could
+    be a maintenance page, so it takes two days; a title digest never falls back, by the
+    spec's letter (review rounds 7 to 11)."""
+    return (
+        parse_resource_id(rid).kind == KIND_DIGEST
+        and _answers_unread(history, at)
+        and history.unreadable_days_since(at) >= ABSENT_SETTLES
+    )
 
 
 def _is_404(exc: Exception) -> bool:

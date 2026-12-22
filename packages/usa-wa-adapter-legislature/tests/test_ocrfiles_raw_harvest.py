@@ -59,9 +59,14 @@ async def _backfill(root, cap: int = 1000, **kwargs):
     return await harvest_ocrfiles_raw(root, mode=MODE_BACKFILL, max_requests=cap, **kwargs)
 
 
+def _day(days: int) -> datetime:
+    """A recording time ``days`` on from now."""
+    return datetime.now(UTC) + timedelta(days=days)
+
+
 def _later() -> datetime:
-    """Eleven days on: the backfill unit has been idle long enough to be retired."""
-    return datetime.now(UTC) + timedelta(days=11)
+    """Twelve days on: the backfill unit has been idle long enough to be retired."""
+    return datetime.now(UTC) + timedelta(days=12)
 
 
 async def _refresh(root, cap: int = 1000, now=_later, **kwargs):
@@ -470,8 +475,9 @@ class TestFailures:
         [bad] = [e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-digest:15.140"]
         assert bad["status"] == "err"
         assert bad["sha256"]  # the bytes are kept
-        # Fetched, so not never fetched (review round 10): the refresh takes the code.
-        assert (await _refresh(tmp_path, backfill_limit=0)).codes["rcw"]["deferred"] is None
+        # One unreadable answer is no fetch (review round 11): still the backfill's.
+        refresh = await _refresh(tmp_path, backfill_limit=0)
+        assert refresh.codes["rcw"]["deferred"] == DEFERRED_TO_BACKFILL
         published.files[url].body = good
         again = await _backfill(tmp_path)
         assert again.codes["rcw"]["complete"] is True
@@ -490,8 +496,10 @@ class TestFailures:
         assert first.degraded
         assert first.codes["rcw"]["complete"] is False  # one answer could be a maintenance page
         assert first.codes["rcw"]["unparsed"] == ["rcw-digest:15.140"]
+        same_day = await _backfill(tmp_path)
+        assert same_day.codes["rcw"]["complete"] is False  # round 11: one day's outage is one
         published.requests.clear()
-        second = await _backfill(tmp_path)
+        second = await _backfill(tmp_path, recorded_at=lambda: _day(1))
         assert second.degraded
         assert second.codes["rcw"]["complete"] is True
         assert second.codes["rcw"]["unparsed"] == ["rcw-digest:15.140"]
@@ -516,19 +524,21 @@ class TestFailures:
         rcw.publish(server)
         url = next(u for u in server.files if "15%20.%20140" in u and u.endswith(".htm"))
         server.files[url].body = b"<html><body>Service Unavailable</body></html>"
-        for complete in (False, True):
-            summary = await _refresh(tmp_path)
+        for complete, day in ((False, 0), (False, 0), (True, 1)):
+            summary = await _refresh(tmp_path, recorded_at=lambda d=day: _day(d))
             assert summary.degraded
             assert summary.codes["rcw"]["unparsed"] == ["rcw-digest:15.140"]
             assert summary.codes["rcw"]["complete"] is complete
 
-    async def test_a_title_digest_falls_back_the_same_way(self, tmp_path, published) -> None:
+    async def test_a_title_digest_never_falls_back(self, tmp_path, published) -> None:
+        """Review round 11: the spec's fall-back is a chapter's; a title digest that doesn't
+        read stays outstanding, and loud."""
         url = next(u for u in published.files if u.endswith("15%20%20%20TITLE.htm"))
         published.files[url].body = b"<html><body>Reserved.</body></html>"
-        for complete in (False, True):
-            summary = await _backfill(tmp_path)
+        for day in (0, 1, 2):
+            summary = await _backfill(tmp_path, recorded_at=lambda d=day: _day(d))
             assert summary.degraded
-            assert summary.codes["rcw"]["complete"] is complete
+            assert summary.codes["rcw"]["complete"] is False
             assert summary.codes["rcw"]["unparsed"] == ["rcw-title-digest:15"]
 
     async def test_one_404_then_the_file_is_no_absence(self, tmp_path, published) -> None:

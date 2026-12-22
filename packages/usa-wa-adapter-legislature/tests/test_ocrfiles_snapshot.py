@@ -131,6 +131,7 @@ class TestAttempts:
         assert history.absences_since("2026-12-01T08:00:00.000000Z") == 1
         assert history.unreadables_since("2026-12-03T00:00:00.000000Z") == 1
         assert history.unreadables_since("2026-12-03T09:00:00.000000Z") == 0
+        assert history.unreadable_days_since("") == 1
 
     def test_a_later_answer_ends_an_absence(self, tmp_path) -> None:
         store = _store(tmp_path)

@@ -20,8 +20,9 @@ per-resource history, oldest first:
 - ``unreadable``: a 200 that read as no digest, recorded ``err`` with its bytes and
   ``extra.unreadable`` (review round 5). It confirms no held wire and never settles, but the
   server answered: it ends a run of 404s (round 8). By the spec (§ How the gates apply) parse
-  failures never hold the rest: the harvest counts a digest answered so in two runs since the
-  anchor answered for completeness (round 10), and staging uses its newest wire that parses.
+  failures never hold the rest: the harvest counts a chapter answered so on two UTC days since
+  the anchor answered for completeness (rounds 10 and 11), and staging uses its newest wire
+  that parses.
 
 A digest's or listing's entry also carries ``listed_modified``: the directory date its listing
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
@@ -122,6 +123,17 @@ class History:
     def unreadables_since(self, at: str) -> int:
         """The answers that read as no digest landed at or after ``at``."""
         return sum(a.status == ATTEMPT_UNREADABLE and a.fetched_at >= at for a in self.attempts)
+
+    def unreadable_days_since(self, at: str) -> int:
+        """The UTC days on which an answer that read as no digest landed, at or after ``at``:
+        one day's outage is one, whichever runs it met (review round 11)."""
+        return len(
+            {
+                a.fetched_at[:10]
+                for a in self.attempts
+                if a.status == ATTEMPT_UNREADABLE and a.fetched_at >= at
+            }
+        )
 
 
 @dataclass(frozen=True)
