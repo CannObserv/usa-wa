@@ -142,6 +142,13 @@ def test_the_empty_scenario_harvests_live(rehearse) -> None:
 
     assert "usa_wa_adapter_legislature.raw_harvest" in _stages(lines)
     assert "rehearsal_roster" not in _stages(lines)
+    # The RCW and WAC refresh never runs in a rehearsal (#761 review round 5): its lock and
+    # its daily cap live in the scratch copy, so nothing would hold it to the host's.
+    assert "usa_wa_adapter_legislature.ocrfiles.raw_harvest" not in _stages(lines)
+    assert any(
+        "rehearsal skipped usa_wa_adapter_legislature.ocrfiles.raw_harvest" in line
+        for line in lines
+    )
 
 
 def test_the_partial_scenario_builds_from_a_synthesized_roster(rehearse) -> None:

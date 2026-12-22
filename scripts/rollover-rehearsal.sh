@@ -98,6 +98,10 @@ elif [ "$scenario" = partial ]; then
     --root "$scratch/raw" --from "$outgoing" --to "$biennium" --keep "$keep")
   # A live harvest would re-fetch sponsors:<next> and supersede the synthesized wire.
   export PIPELINE_NIGHTLY_SKIP="$harvests"
+else
+  # The RCW and WAC refresh never runs in a rehearsal (#761): its lock and its daily cap live
+  # in the scratch copy, so nothing would hold it to the host's.
+  export PIPELINE_NIGHTLY_SKIP="usa_wa_adapter_legislature.ocrfiles.raw_harvest"
 fi
 
 echo "rollover-rehearsal: $scenario under $biennium in $scratch"

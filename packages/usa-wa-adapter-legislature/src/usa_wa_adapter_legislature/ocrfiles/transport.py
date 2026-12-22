@@ -46,6 +46,9 @@ OCRFILES_MIN_INTERVAL_ENV = "USA_WA_OCRFILES_MIN_REQUEST_INTERVAL"
 
 #: Per-request httpx timeout (each connect and each read). The largest P1 wire recorded is the
 #: 69.50 digest, 102 KB in 0.08 s.
+#: Seconds per attempt, whole: httpx's own timeout bounds each connect and read, so a body
+#: trickled a byte a minute would never end; the attempt's total deadline is this too (review
+#: round 5).
 DEFAULT_TIMEOUT = 60.0
 
 #: Waits before the second and third attempts of a transiently failed GET.
@@ -92,6 +95,10 @@ def configure_ocrfiles_backoff(backoff: tuple[float, ...]) -> None:
     _backoff[0] = tuple(backoff)
 
 
+class RequestLimitReached(Exception):
+    """The client's request limit is spent: the request was not sent."""
+
+
 @dataclass(frozen=True)
 class OcrFetched:
     """One answer: a body (``ok``), or word that the held body is current (``not-modified``)."""
@@ -119,8 +126,12 @@ class OcrFilesClient:
         timeout: float = DEFAULT_TIMEOUT,
         backoff: tuple[float, ...] | None = None,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        limit: int | None = None,
     ) -> None:
         self._timeout = timeout
+        #: Requests this client may send, retries included; the one past it raises
+        #: :class:`RequestLimitReached` instead of going out (review round 5).
+        self.limit = limit
         self._backoff = backoff if backoff is not None else _backoff[0]
         self._sleep = sleep
         self._client: httpx.AsyncClient | None = None
@@ -177,7 +188,11 @@ class OcrFilesClient:
     ) -> httpx.Response:
         for wait in (*self._backoff, None):
             try:
-                response = await client.get(url, headers=headers)
+                async with asyncio.timeout(self._timeout):
+                    response = await client.get(url, headers=headers)
+            except TimeoutError as exc:
+                if wait is None:
+                    raise httpx.ReadTimeout(f"no whole answer within {self._timeout:g} s") from exc
             except httpx.TimeoutException:
                 if wait is None:
                     raise
@@ -190,6 +205,9 @@ class OcrFilesClient:
     async def _gate(self, _request: httpx.Request) -> None:
         """Request hook: count the send, then wait on the host limiter in a worker thread,
         since :meth:`~usa_wa_adapter_legislature.ratelimit.RateLimiter.acquire` sleeps with
-        ``time.sleep`` and would otherwise stall the event loop."""
+        ``time.sleep`` and would otherwise stall the event loop. Past :attr:`limit`, nothing
+        is sent."""
+        if self.limit is not None and self.requests >= self.limit:
+            raise RequestLimitReached(f"{self.limit} requests sent")
         self.requests += 1
         await asyncio.to_thread(ocrfiles_limiter().acquire)

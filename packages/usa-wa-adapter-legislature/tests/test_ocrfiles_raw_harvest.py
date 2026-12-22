@@ -26,6 +26,7 @@ from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
     harvest_ocrfiles_raw,
     lock_path,
 )
+from usa_wa_adapter_legislature.ocrfiles.transport import configure_ocrfiles_backoff
 
 PUBLISH_RCW = "https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/RcwPublishInfo.xml"
 
@@ -354,6 +355,36 @@ class TestDailyCap:
         assert spent.requests == 0  # not even a probe
         assert len(published.requests) == 3
 
+    async def test_every_request_counts_retries_included(self, tmp_path, published) -> None:
+        """Review round 5: an entry records the requests it took, so a day that retried
+        spends its cap as the host saw it."""
+        configure_ocrfiles_backoff((0.0,))
+        url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
+        published.files[url].fail_first = 1
+        summary = await _backfill(tmp_path)
+        assert summary.requests == 16
+        digest = next(
+            e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-digest:15.140"
+        )
+        assert digest["requests"] == 2
+        again = await _backfill(tmp_path)
+        assert again.daily_used == 16
+
+    async def test_a_cap_reached_mid_retry_is_recorded_and_paused(self, tmp_path, published):
+        configure_ocrfiles_backoff((0.0,))
+        url = next(u for u in published.files if u.endswith("15%20%20%20TITLE.htm"))
+        published.files[url].fail_first = 1  # the sixth request
+        summary = await _backfill(tmp_path, daily_cap=6)
+        assert summary.requests == 6
+        assert summary.paused == "the 6-request daily cap is spent"
+        assert not summary.degraded
+        [cut] = [
+            e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-title-digest:15"
+        ]
+        assert cut["status"] == "err"
+        assert cut["requests"] == 1
+        assert (await _backfill(tmp_path, daily_cap=6)).requests == 0
+
     async def test_a_new_day_has_its_whole_cap(self, tmp_path, published) -> None:
         await _backfill(tmp_path, daily_cap=6)
         summary = await _backfill(tmp_path, daily_cap=6, now=_later)
@@ -411,6 +442,37 @@ class TestFailures:
         assert not quiet.degraded
         assert quiet.codes["rcw"]["absent"] == []
         assert quiet.codes["rcw"]["absent_held"] == ["rcw-digest:15.140"]
+
+    async def test_a_settled_absence_is_not_never_fetched(self, tmp_path, published) -> None:
+        """Review round 5: a digest settled absent isn't the backfill's to fetch, so it never
+        strands a retired code."""
+        url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
+        del published.files[url]
+        await _backfill(tmp_path)
+        await _backfill(tmp_path)
+        summary = await _refresh(tmp_path, backfill_limit=0)
+        assert summary.codes["rcw"]["deferred"] is None
+        assert not summary.degraded
+
+    async def test_a_200_that_is_no_digest_is_unreadable_and_asked_again(
+        self, tmp_path, published
+    ) -> None:
+        """Review round 5: a maintenance page answered 200 confirms nothing."""
+        url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
+        good = published.files[url].body
+        published.files[url].body = b"<html><body>Service Unavailable</body></html>"
+        first = await _backfill(tmp_path)
+        out = first.codes["rcw"]
+        assert any(u.startswith("rcw-digest:15.140") for u in out["unreadable"])
+        assert first.degraded
+        assert out["complete"] is False
+        [bad] = [e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-digest:15.140"]
+        assert bad["status"] == "err"
+        assert bad["sha256"]  # the bytes are kept
+        published.files[url].body = good
+        again = await _backfill(tmp_path)
+        assert again.codes["rcw"]["complete"] is True
+        assert not again.degraded
 
     async def test_one_404_then_the_file_is_no_absence(self, tmp_path, published) -> None:
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
@@ -470,6 +532,26 @@ class TestFailures:
         assert not second.degraded
         assert second.codes["rcw"]["empty_titles"] == ["9A"]
         assert second.codes["rcw"]["complete"] is True
+
+    async def test_a_known_empty_title_reads_at_once_at_the_next_publication(
+        self, tmp_path, server
+    ) -> None:
+        """Review round 5: bytes once accepted as empty are accepted again, so a repealed
+        title doesn't degrade a run at every publication."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("9A%20%20TITLE/"))
+        server.files[url].body = empty_listing("/Law/RCW/RCW  9A  TITLE/")
+        await _backfill(tmp_path, codes=(STATUTE,))
+        await _backfill(tmp_path, codes=(STATUTE,))
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        server.files[url].body = empty_listing("/Law/RCW/RCW  9A  TITLE/")
+        summary = await _refresh(tmp_path, codes=(STATUTE,), backfill_limit=1000)
+        assert summary.codes["rcw"]["unreadable"] == []
+        assert not summary.degraded
+        assert summary.codes["rcw"]["empty_titles"] == ["9A"]
 
     async def test_a_failed_probe_stops_that_code_and_no_other(self, tmp_path, published) -> None:
         published.files[

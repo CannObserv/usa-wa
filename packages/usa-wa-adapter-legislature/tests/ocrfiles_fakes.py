@@ -53,6 +53,8 @@ class FakeFile:
     body: bytes
     validators: bool = True
     status: int = 200
+    #: Answers 503 this many times before the file (a transient failure).
+    fail_first: int = 0
 
     @property
     def etag(self) -> str:
@@ -72,6 +74,9 @@ class FakeOcrServer:
         found = self.files.get(str(request.url))
         if found is None:
             return httpx.Response(404, text="<html>Not Found</html>")
+        if found.fail_first > 0:
+            found.fail_first -= 1
+            return httpx.Response(503)
         if found.status != 200:
             return httpx.Response(found.status)
         headers = {}

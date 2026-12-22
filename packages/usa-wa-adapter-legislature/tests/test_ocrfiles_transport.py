@@ -3,6 +3,8 @@ one host limiter at no less than a second (the owner's ceiling), which #748 impo
 
 from __future__ import annotations
 
+import asyncio
+
 import httpx
 import pytest
 import respx
@@ -16,6 +18,7 @@ from usa_wa_adapter_legislature.ocrfiles.transport import (
     FETCHED_OK,
     MIN_REQUEST_INTERVAL_FLOOR,
     OcrFilesClient,
+    RequestLimitReached,
     configure_ocrfiles_rate_limit,
     env_min_interval,
     ocrfiles_limiter,
@@ -180,6 +183,46 @@ class TestFetch:
         async with OcrFilesClient(backoff=(1.0,), sleep=sleep) as client:
             assert (await client.get(URL)).wire == b"<x/>"
         assert route.call_count == 2
+
+    @respx.mock
+    async def test_a_limit_stops_a_retry_before_it_is_sent(self) -> None:
+        """Review round 5: the day's cap holds inside a retry, not only between fetches."""
+        route = respx.get(URL).mock(side_effect=[httpx.Response(503), httpx.Response(200)])
+
+        async def sleep(_d: float) -> None:
+            pass
+
+        async with OcrFilesClient(backoff=(1.0,), sleep=sleep, limit=1) as client:
+            with pytest.raises(RequestLimitReached):
+                await client.get(URL)
+            assert client.requests == 1
+        assert route.call_count == 1
+
+    @respx.mock
+    async def test_an_answer_past_the_total_deadline_is_a_timeout(self) -> None:
+        """Review round 5: httpx's timeout bounds each read, not the request; a trickled body
+        must not hold the nightly past its bound."""
+        calls = 0
+
+        async def answer(_request: httpx.Request) -> httpx.Response:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                await asyncio.sleep(5)
+            return httpx.Response(200, content=b"<x/>")
+
+        respx.get(URL).mock(side_effect=answer)
+
+        async def sleep(_d: float) -> None:
+            pass
+
+        async with OcrFilesClient(timeout=0.05, backoff=(1.0,), sleep=sleep) as client:
+            assert (await client.get(URL)).wire == b"<x/>"
+        assert calls == 2
+        calls = 0
+        async with OcrFilesClient(timeout=0.05, backoff=(), sleep=sleep) as client:
+            with pytest.raises(httpx.TimeoutException):
+                await client.get(URL)
 
     async def test_get_outside_the_context_is_refused(self) -> None:
         with pytest.raises(RuntimeError):

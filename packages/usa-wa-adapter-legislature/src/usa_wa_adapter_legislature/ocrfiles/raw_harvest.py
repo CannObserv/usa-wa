@@ -88,6 +88,7 @@ from usa_wa_adapter_legislature.ocrfiles.coverage import (
     STATUTE,
     OcrCode,
 )
+from usa_wa_adapter_legislature.ocrfiles.digest import parse_digest
 from usa_wa_adapter_legislature.ocrfiles.listing import (
     ListingEntry,
     TitleContents,
@@ -120,6 +121,7 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     LISTED_MODIFIED_KEY,
     MODE_KEY,
     NOT_MODIFIED_KEY,
+    REQUESTS_KEY,
     Anchor,
     Attempt,
     CodeState,
@@ -129,6 +131,7 @@ from usa_wa_adapter_legislature.ocrfiles.transport import (
     FETCHED_NOT_MODIFIED,
     OcrFetched,
     OcrFilesClient,
+    RequestLimitReached,
     configure_ocrfiles_rate_limit,
 )
 
@@ -171,7 +174,7 @@ ABSENT_SETTLES = 2
 PROVEN_DIRECTORY_DATES: frozenset[str] = frozenset()
 
 #: Entries per manifest: a crash loses at most this many records (the objects stay).
-CHUNK = 200
+CHUNK = 50
 
 #: The ``flock`` the refresh and the backfill share, in the statute store's directory.
 LOCK_NAME = ".ocrfiles.lock"
@@ -296,18 +299,15 @@ class _CodeHarvest:
         *,
         mode: str,
         state: CodeState,
-        max_requests: int,
-        daily_left: int,
-        daily_cap: int,
+        limit_reason: str,
         out: dict[str, Any],
         over_budget: Callable[[], str | None],
     ) -> None:
         self.code = code
         self.client = client
         self.mode = mode
-        self.max_requests = max_requests
-        self.daily_left = daily_left
-        self.daily_cap = daily_cap
+        #: Why the client's limit is what it is: the day's cap or the run's.
+        self.limit_reason = limit_reason
         self.over_budget = over_budget
         self.out = out
         self.store = RawStore(root, code.slug)
@@ -326,37 +326,61 @@ class _CodeHarvest:
         listed: str | None,
         conditional: bool,
         absent_ok: bool = False,
+        check: Callable[[bytes], str | None] | None = None,
     ) -> OcrFetched | None:
-        """GET one resource and record the answer; ``None`` when it failed. With
-        ``absent_ok`` (a digest), a 404 is recorded ``absent`` rather than failed."""
-        if self.client.requests >= self.daily_left:
-            raise _CapReached(f"the {self.daily_cap}-request daily cap is spent")
-        if self.client.requests >= self.max_requests:
-            raise _CapReached(f"the {self.max_requests}-request cap is spent")
+        """GET one resource and record the answer, with the requests it took; ``None`` when it
+        failed. With ``absent_ok`` (a digest), a 404 is recorded ``absent`` rather than failed;
+        a 200 that ``check`` finds wrong is recorded ``err``, its bytes kept, and unreadable."""
+        limit = self.client.limit
+        if limit is not None and self.client.requests >= limit:
+            raise _CapReached(self.limit_reason)
         if (spent := self.over_budget()) is not None:
             raise _CapReached(spent)
         self.asked.add(rid)
         held = self.state.history(rid).newest_ok if conditional else None
+        before = self.client.requests
         try:
             fetched = await self.client.get(
                 url,
                 etag=held.etag if held else None,
                 last_modified=held.last_modified if held else None,
             )
+        except RequestLimitReached as exc:  # mid-retry: a pause, recorded for the day's count
+            extra = {
+                "error": f"paused mid-retry: {exc}",
+                REQUESTS_KEY: self.client.requests - before,
+            }
+            self._record(rid, None, url=url, status="err", listed=listed, extra=extra)
+            raise _CapReached(self.limit_reason) from exc
         except (httpx.HTTPError, ValueError) as exc:
             detail = f"{type(exc).__name__}: {exc}"
+            sent = self.client.requests - before
             if absent_ok and _is_404(exc):
                 logger.warning("ocrfiles_absent", extra={"resource_id": rid, "url": url})
-                extra = {"error": detail, ABSENT_KEY: True}
+                extra = {"error": detail, ABSENT_KEY: True, REQUESTS_KEY: sent}
                 self._record(rid, None, url=url, status="err", listed=listed, extra=extra)
                 self.out["absent"].append(rid)
                 return None
             logger.warning("ocrfiles_fetch_failed", extra={"resource_id": rid, "detail": detail})
-            self._record(rid, None, url=url, status="err", listed=listed, extra={"error": detail})
+            extra = {"error": detail, REQUESTS_KEY: sent}
+            self._record(rid, None, url=url, status="err", listed=listed, extra=extra)
             self.out["errors"] += 1
             self.out["error_ids"].append(rid)
             return None
-        extra = {PROVENANCE_KEY: PROVENANCE_FETCHED, **fetched.validators}
+        extra = {
+            PROVENANCE_KEY: PROVENANCE_FETCHED,
+            REQUESTS_KEY: self.client.requests - before,
+            **fetched.validators,
+        }
+        wrong = check(fetched.wire) if check and fetched.status != FETCHED_NOT_MODIFIED else None
+        if wrong is not None:
+            logger.warning("ocrfiles_unreadable", extra={"resource_id": rid, "detail": wrong})
+            extra["error"] = wrong
+            self._record(
+                rid, fetched.wire, url=fetched.url, status="err", listed=listed, extra=extra
+            )
+            self.out["unreadable"].append(f"{rid}: {wrong} ({fetched.url})")
+            return None
         if fetched.status == FETCHED_NOT_MODIFIED:
             extra[NOT_MODIFIED_KEY] = True
             self._record(rid, None, url=fetched.url, status="skipped", listed=listed, extra=extra)
@@ -495,13 +519,13 @@ class _CodeHarvest:
         return True
 
     def _said_twice(self, rid: str, since: str | None) -> bool:
-        """Whether the two newest ok wires (since ``since``) are the same bytes."""
-        oks = [
-            a
-            for a in self.state.history(rid).attempts
-            if a.status == ATTEMPT_OK and (since is None or a.fetched_at >= since)
-        ]
-        return len(oks) >= 2 and oks[-1].sha256 == oks[-2].sha256
+        """Whether the newest ok wire (fetched since ``since``) came before, at any time: the
+        same empty listing twice is a title with nothing in it, and stays one at the next
+        publication (review round 5)."""
+        oks = [a for a in self.state.history(rid).attempts if a.status == ATTEMPT_OK]
+        if not oks or (since is not None and oks[-1].fetched_at < since):
+            return False
+        return any(a.sha256 == oks[-1].sha256 for a in oks[:-1])
 
     async def _listing(
         self, rid: str, url: str, anchor: Anchor, *, listed: str | None
@@ -548,6 +572,7 @@ class _CodeHarvest:
             listed=entry.modified,
             conditional=need == _NEED_CONFIRM,
             absent_ok=True,
+            check=self._not_a_digest,
         )
         if fetched is None:
             return
@@ -563,6 +588,10 @@ class _CodeHarvest:
         self.out["sweep"][key] += 1
         if changed and not moved:
             logger.info("ocrfiles_changed_unlisted", extra={"resource_id": rid})
+
+    def _not_a_digest(self, wire: bytes) -> str | None:
+        """Why a 200 is no digest (an error page served whole), or ``None`` (review round 5)."""
+        return None if parse_digest(wire, self.code.label).readable else "not a digest"
 
     # -- the plan ---------------------------------------------------------------------------
 
@@ -583,8 +612,13 @@ class _CodeHarvest:
             rids = [chapter_digest_id(cite, c) for c, _ in contents.chapters]
             if contents.digest is not None:
                 rids.append(title_digest_id(cite, title))
-            count += sum(self.state.history(r).newest_ok is None for r in rids)
+            count += sum(self._never_fetched(r) for r in rids)
         return count
+
+    def _never_fetched(self, rid: str) -> bool:
+        """No ok wire, and not settled absent (review round 5)."""
+        history = self.state.history(rid)
+        return history.newest_ok is None and history.absences_since("") < ABSENT_SETTLES
 
     async def work(self, anchor: Anchor) -> None:
         """Root, title listings, title digests, then chapter digests, as of ``anchor``."""
@@ -674,7 +708,12 @@ async def harvest_ocrfiles_raw(
         at - timedelta(hours=BACKFILL_RETIRED_HOURS)
     )
     summary = OcrHarvestSummary(mode=mode, max_requests=cap, daily_cap=daily_cap, daily_used=used)
-    async with OcrFilesClient() as client:
+    daily_left = max(daily_cap - used, 0)
+    if daily_left <= cap:
+        limit, reason = daily_left, f"the {daily_cap}-request daily cap is spent"
+    else:
+        limit, reason = cap, f"the {cap}-request cap is spent"
+    async with OcrFilesClient(limit=limit) as client:
         harvests = [
             _CodeHarvest(
                 root,
@@ -682,9 +721,7 @@ async def harvest_ocrfiles_raw(
                 client,
                 mode=mode,
                 state=states[code.cite],
-                max_requests=cap,
-                daily_left=max(daily_cap - used, 0),
-                daily_cap=daily_cap,
+                limit_reason=reason,
                 out=summary.codes.setdefault(code.cite, _outcome()),
                 over_budget=over_budget,
             )

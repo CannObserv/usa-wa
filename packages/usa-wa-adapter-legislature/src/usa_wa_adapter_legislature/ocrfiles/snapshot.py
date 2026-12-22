@@ -22,9 +22,10 @@ A digest's or listing's entry also carries ``listed_modified``: the directory da
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
 refresh). Anything else (a TTL skip) is no attempt.
 
-**The anchor.** A snapshot opens at the first ok fetch of a publish-info wire whose bytes differ
-from the one before; every digest fetched or confirmed at or after it belongs to it. An
-``ETag`` that moves over identical bytes opens nothing (brief review, item 10), and an
+**The anchor.** A snapshot opens at the first ok fetch of a publish-info wire that says another
+publication than the one before (its currency date, WSR issue; review round 5: other bytes
+saying the same one open nothing); every digest fetched or confirmed at or after it belongs to
+it. An ``ETag`` that moves over identical bytes opens nothing (brief review, item 10), and an
 unreadable publish-info wire never anchors.
 """
 
@@ -52,6 +53,8 @@ NOT_MODIFIED_KEY = "not_modified"
 ETAG_KEY = "etag"
 LAST_MODIFIED_KEY = "last_modified"
 LISTED_MODIFIED_KEY = "listed_modified"
+#: HTTP requests one entry took, retries included (absent: one). The daily cap sums them.
+REQUESTS_KEY = "requests"
 #: Which harvest mode asked (``refresh`` or ``backfill``): the refresh reads whether the
 #: backfill unit is running from it (review round 3).
 MODE_KEY = "mode"
@@ -71,6 +74,7 @@ class Attempt:
     last_modified: str | None = None
     listed_modified: str | None = None
     mode: str | None = None
+    requests: int = 1
 
 
 @dataclass
@@ -138,6 +142,7 @@ def _attempt(entry: dict) -> Attempt | None:
         last_modified=entry.get(LAST_MODIFIED_KEY),
         listed_modified=entry.get(LISTED_MODIFIED_KEY),
         mode=entry.get(MODE_KEY),
+        requests=int(entry.get(REQUESTS_KEY) or 1),
     )
 
 
@@ -186,9 +191,10 @@ class CodeState:
         """Requests this code's store recorded on a UTC ``day`` (``YYYY-MM-DD``): every attempt
         is one, whatever it answered."""
         return sum(
-            attempt.fetched_at.startswith(day)
+            attempt.requests
             for history in self._histories.values()
             for attempt in history.attempts
+            if attempt.fetched_at.startswith(day)
         )
 
     def newest_by(self, mode: str) -> str | None:
@@ -220,6 +226,8 @@ class CodeState:
             try:
                 info = parse_publish_info(self.wire(attempt))
             except UnreadablePublishInfo:
+                continue
+            if anchors and anchors[-1].info == info:  # other bytes, the same publication
                 continue
             anchors.append(Anchor(at=attempt.fetched_at, sha256=attempt.sha256, info=info))
         return anchors

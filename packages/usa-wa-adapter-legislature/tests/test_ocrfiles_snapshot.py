@@ -214,6 +214,16 @@ class TestAnchor:
         assert anchor.at.startswith("2026-12-07")
         assert anchor.info.currency_date == date(2026, 12, 9)
 
+    def test_new_bytes_saying_the_same_publication_move_nothing(self, tmp_path) -> None:
+        """Review round 5: the anchor follows what the wire says, so line endings or a node
+        serving its own copy never send a code into a sweep."""
+        store = _store(tmp_path)
+        self._probe(store, 1, _publish("December 9, 2026"))
+        self._probe(store, 3, _publish("December 9, 2026").replace(b"<", b"\r\n<"))
+        anchor = CodeState.load(store, STATUTE).anchor()
+        assert anchor.at.startswith("2026-12-01")
+        assert len(CodeState.load(store, STATUTE).anchors()) == 1
+
     def test_an_unreadable_wire_never_anchors(self, tmp_path) -> None:
         store = _store(tmp_path)
         self._probe(store, 1, _publish("December 9, 2026"))
