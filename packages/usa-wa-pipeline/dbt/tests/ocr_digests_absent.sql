@@ -1,5 +1,6 @@
 -- A digest its listing names that answered 404 in two runs (#761): built from nothing for
--- its publication. Loud, never blocking.
+-- its publication. A chapter its title's digest doesn't name is a leftover, not here. Loud,
+-- never blocking.
 {{ config(severity='warn') }}
 select chapter_key as key, status
 from {{ ref('stg_statute_chapters') }}

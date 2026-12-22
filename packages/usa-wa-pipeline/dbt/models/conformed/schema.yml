@@ -309,7 +309,7 @@ models:
       - name: chapter_count
         data_tests: [not_null]
   - name: statute_chapters
-    description: "the RCW's chapters (#761): those that built — current, or fell back to their newest wire that parses; never-parsed and absent ones are left out and warn in staging. section_count counts statute_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Not yet published. Key in tests/."
+    description: "the RCW's chapters (#761): those that built — current, or fell back to their newest wire that parses; never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name) is not in the code and is left out. section_count counts statute_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Not yet published. Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]
@@ -322,7 +322,7 @@ models:
               config:
                 severity: warn
   - name: statute_sections
-    description: "the RCW's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice keeps its first place. Not yet published. Key in tests/."
+    description: "the RCW's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice (a section amended twice in one session prints once per act) keeps its first place, so its caption names one amendment only. Not yet published. Key in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]
@@ -347,7 +347,7 @@ models:
       - name: chapter_count
         data_tests: [not_null]
   - name: code_chapters
-    description: "the WAC's chapters (#761): those that built — current, or fell back to their newest wire that parses; never-parsed and absent ones are left out and warn in staging. section_count counts code_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Not yet published. Key in tests/."
+    description: "the WAC's chapters (#761): those that built — current, or fell back to their newest wire that parses; never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name) is not in the code and is left out. section_count counts code_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Not yet published. Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]
@@ -360,7 +360,7 @@ models:
               config:
                 severity: warn
   - name: code_sections
-    description: "the WAC's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice keeps its first place. Not yet published. Key in tests/."
+    description: "the WAC's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice (a section amended twice in one session prints once per act) keeps its first place, so its caption names one amendment only. Not yet published. Key in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]

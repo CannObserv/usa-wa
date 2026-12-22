@@ -355,6 +355,22 @@ date** (the spec's call).
   - Once the two-refresh check proves them for a code, a listing date that hasn't moved
     confirms it too.
   - Chapters that have never parsed are excluded (§ Dataset contracts).
+- **Which chapters are in the code.** A chapter its title's digest doesn't name is **not in the
+  code**: a leftover (operator, 2026-12-22, #761 PR C). The file server keeps the directory of
+  a chapter that left, so the listing alone would hold the snapshot for a 404, or publish an
+  old page as current law. On 2026-12-22 the RCW listed seven: 35.66, 42.17A, 42.62, 47.29,
+  77.110, 82.48A and 82.70.
+  - A leftover isn't asked for, isn't built and doesn't warn. It is counted: `leftover` in the
+    harvest's summary, and `status = 'leftover'` in staging.
+  - The listing still decides where the title digest is missing, unreadable, older than the
+    publication, another title's, cut short (every digest held ends in `</html>`), or names
+    none of the listed chapters. The listing also decides on a chapter whose directory is
+    newer than the title digest's: the server may write a new chapter first. All seven above were months
+    older.
+  - A chapter named anywhere on the title digest's page counts as named, even in a retired row
+    or one the parser can't read. So a chapter the digest names and the server 404s is
+    `absent`, and warns.
+  - Measured on the RCW only. Re-measure when the WAC's digests land.
 - **What builds.** The conformed models build each code from its newest complete snapshot. The
   previous snapshot stands until the next one completes.
 - **A move mid-way.** When the currency date moves mid-backfill, the backfill re-lists and

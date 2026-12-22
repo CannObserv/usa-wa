@@ -54,6 +54,9 @@ title is unreadable; a title listing naming nothing is too, until the same bytes
 since the anchor: a title with nothing in it, ``empty_titles`` (finding 4). No resource is
 asked twice in one run. Manifests close every :data:`CHUNK` entries, so a crash loses little.
 
+**A listed chapter its title's digest doesn't name is never asked** (its directory outlived it;
+``CodeState.leftovers``): the summary lists it ``leftover``, and it degrades nothing.
+
 **One job on the host at a time.** The refresh and the backfill share one ``flock``
 (:func:`lock_path`). A refresh that finds it held skips (exit 0, logged); a backfill fails.
 
@@ -248,6 +251,7 @@ def _outcome() -> dict[str, Any]:
         "unreadable": [],
         "absent": [],
         "absent_held": [],
+        "leftover": [],
         "unparsed": [],
         "empty_titles": [],
         "titles": 0,
@@ -554,7 +558,8 @@ class _CodeHarvest:
                 count += 1
                 continue
             contents = title_contents(entries, label, title)
-            rids = [chapter_digest_id(cite, c) for c, _ in contents.chapters]
+            leftovers = self.state.known_leftovers(title)
+            rids = [chapter_digest_id(cite, c) for c, _ in contents.chapters if c not in leftovers]
             if contents.digest is not None:
                 rids.append(title_digest_id(cite, title))
             count += sum(self._never_fetched(r) for r in rids)
@@ -571,7 +576,8 @@ class _CodeHarvest:
         )
 
     async def work(self, anchor: Anchor) -> None:
-        """Root, title listings, title digests, then chapter digests, as of ``anchor``."""
+        """Root, title listings, title digests, then chapter digests, as of ``anchor``. The
+        title digests come first because they say which listed chapters are in the code."""
         cite, label = self.code.cite, self.code.label
         root = await self._listing(root_id(cite), self.code.root_url, anchor, listed=None)
         if root is None:
@@ -585,8 +591,11 @@ class _CodeHarvest:
         for title, contents in listings.items():
             if contents.digest is not None:
                 await self._digest(title_digest_id(cite, title), contents.digest, anchor)
-        for contents in listings.values():
+        for title, contents in listings.items():
+            leftovers = self.state.leftovers(title, contents, anchor.at)
             for chapter, entry in contents.chapters:
+                if chapter in leftovers:
+                    continue
                 await self._digest(chapter_digest_id(cite, chapter), entry, anchor)
 
     def tally(self, anchor: Anchor | None) -> None:
@@ -601,6 +610,7 @@ class _CodeHarvest:
         self.out["empty_titles"] = assessment.empty_titles
         self.out["unparsed"] = assessment.unparsed  # loud, asked or not (review round 10)
         self.out["absent_held"] = assessment.absent_held
+        self.out["leftover"] = assessment.leftover
         self.out["outstanding"] = assessment.outstanding
         self.out["complete"] = assessment.complete
 

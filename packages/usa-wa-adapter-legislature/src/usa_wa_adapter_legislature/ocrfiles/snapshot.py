@@ -34,17 +34,26 @@ publication than the one before (its currency date, WSR issue; review round 5: o
 saying the same one open nothing); every digest fetched or confirmed at or after it belongs to
 it. An ``ETag`` that moves over identical bytes opens nothing (brief review, item 10), and an
 unreadable publish-info wire never anchors.
+
+**Leftover chapters.** The file server keeps the directory of a chapter that left the code, so
+a listing alone doesn't say a chapter is in it. **A chapter its title's digest doesn't name is
+not in the code** (operator, 2026-12-22, #761 PR C): it is :data:`VERDICT_LEFTOVER`, never
+asked, built from nothing and counted (:meth:`CodeState.leftovers` says when the digest may
+decide).
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from html import unescape
 from pathlib import Path
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import OcrCode
+from usa_wa_adapter_legislature.ocrfiles.digest import parse_digest
 from usa_wa_adapter_legislature.ocrfiles.listing import (
     ListingEntry,
     TitleContents,
@@ -112,8 +121,15 @@ VERDICT_FELL_BACK = "fell-back"
 VERDICT_NEVER_PARSED = "never-parsed"
 #: Answered 404 in two runs since the anchor: built from nothing.
 VERDICT_ABSENT = "absent"
+#: A chapter its title's digest doesn't name: a directory left behind, not in the code.
+VERDICT_LEFTOVER = "leftover"
 #: None of the above: the snapshot isn't complete.
 VERDICT_OUTSTANDING = "outstanding"
+
+
+#: A hyphen, or a dash that stands for one in a WAC cite.
+_DASH = "[-\u2010-\u2015]"
+_TAG = re.compile(r"<[^>]*>")
 
 
 @dataclass(frozen=True)
@@ -221,6 +237,20 @@ def fell_back(resource_id: str, history: History, at: str) -> bool:
     )
 
 
+def names_chapter(wire: bytes, chapter: str) -> bool:
+    """Whether a title digest's page names ``chapter`` anywhere in its text, however it spaces
+    the number or draws its dash: a row the parser didn't keep, a heading or a note counts (the
+    listing then decides, and trouble stays loud)."""
+    text = unescape(_TAG.sub(" ", wire.decode("utf-8", errors="replace")))
+    spelled = r"\s*".join(_DASH if c == "-" else re.escape(c) for c in chapter)
+    return re.search(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)", text, re.IGNORECASE) is not None
+
+
+def _whole(wire: bytes) -> bool:
+    """Whether a page was served to its end: every digest held closes its ``html``."""
+    return wire.rstrip().lower().endswith(b"</html>")
+
+
 @dataclass(frozen=True)
 class Member:
     """One digest a snapshot's listings name: a chapter's, or a title's (``chapter`` None)."""
@@ -238,6 +268,21 @@ class Member:
     #: The publication that wire belongs to: the snapshot's own unless it fell back, then the
     #: one that last confirmed it (the owner's stamping, 2026-12-22).
     wire_anchor: Anchor | None
+
+
+def _leftover(resource_id: str, title: str, chapter: str, entry: ListingEntry) -> Member:
+    """A chapter not in the code: whatever its digest once answered, nothing is built from it
+    and nothing about it is loud."""
+    return Member(
+        resource_id=resource_id,
+        title=title,
+        chapter=chapter,
+        entry=entry,
+        verdict=VERDICT_LEFTOVER,
+        unparsed=False,
+        wire=None,
+        wire_anchor=None,
+    )
 
 
 @dataclass
@@ -265,13 +310,19 @@ class Assessment:
 
     @property
     def complete(self) -> bool:
-        """Spec § Snapshots: every listed title and chapter answered since the anchor."""
+        """Spec § Snapshots: every listed title and chapter answered since the anchor, the
+        leftovers aside."""
         return self.outstanding == 0
 
     @property
     def chapters(self) -> int:
-        """Chapters the held title listings name."""
-        return sum(m.chapter is not None for m in self.members)
+        """Chapters the held title listings name, the leftovers aside."""
+        return sum(m.chapter is not None and m.verdict != VERDICT_LEFTOVER for m in self.members)
+
+    @property
+    def leftover(self) -> list[str]:
+        """Chapter digests listed for a chapter that isn't in the code."""
+        return [m.resource_id for m in self.members if m.verdict == VERDICT_LEFTOVER]
 
     @property
     def unparsed(self) -> list[str]:
@@ -448,15 +499,22 @@ class CodeState:
     def newest_readable_listing(self, resource_id: str) -> list[ListingEntry] | None:
         """The newest ok listing wire that reads and names something, at any time: one error
         page doesn't hand a code back to the backfill (review round 3)."""
+        read = self._newest_readable(resource_id)
+        return None if read is None else read[1]
+
+    def _newest_readable(
+        self, resource_id: str, by: str | None = None
+    ) -> tuple[Attempt, list[ListingEntry]] | None:
+        """That listing and the attempt it came from, fetched no later than ``by``."""
         for attempt in reversed(self.history(resource_id).attempts):
-            if attempt.status != ATTEMPT_OK:
+            if attempt.status != ATTEMPT_OK or (by is not None and attempt.fetched_at > by):
                 continue
             try:
                 entries = parse_listing(self.wire(attempt), attempt.url)
             except UnreadableListing:
                 continue
             if self._names_something(resource_id, entries, None):
-                return entries
+                return attempt, entries
         return None
 
     def _names_something(
@@ -489,17 +547,66 @@ class CodeState:
         """What a digest its listing dates ``listed`` still needs as of ``anchor``:
         :data:`NEED_NEW`, :data:`NEED_CONFIRM`, or ``None`` (settled absent, confirmed since
         the anchor, or, once the code's directory dates are proven, its date unmoved)."""
+        return self._need(resource_id, listed, anchor.at)
+
+    def _need(self, resource_id: str, listed: str, at: str) -> str | None:
         history = self.history(resource_id)
-        if settled(history, anchor.at):
+        if settled(history, at):
             return None
         if history.newest_ok is None:
             return NEED_NEW
-        if history.confirmed_since(anchor.at):
+        if history.confirmed_since(at):
             return None
         confirmed = history.newest_confirmation
         if self.code.cite in PROVEN_DIRECTORY_DATES and confirmed.listed_modified == listed:
             return None
         return NEED_CONFIRM
+
+    def leftovers(self, title: str, contents: TitleContents, at: str) -> frozenset[str]:
+        """The listed chapters of ``title`` that its digest doesn't name: not in the code
+        (module docstring), so neither asked nor built.
+
+        The digest decides only when it is current as of ``at`` (the anchor, or when the
+        listing was fetched: an older digest can't name a newer listing's new chapters), is
+        that title's own, was served whole (:func:`_whole`), and names at least one listed
+        chapter: one cut short, or a caption alone, reads as a digest but must not take its
+        title's chapters out of the law. Nor does it decide on a chapter whose directory is
+        newer than its own: the server may write a new chapter first. Otherwise the listing
+        decides."""
+        rid = title_digest_id(self.code.cite, title)
+        history = self.history(rid)
+        if contents.digest is None or history.newest_ok is None:
+            return frozenset()
+        if settled(history, at) or self._need(rid, contents.digest.modified, at) is not None:
+            return frozenset()
+        wire = self.wire(history.newest_ok)
+        digest = parse_digest(wire, self.code.label)
+        if digest.cite != title or not _whole(wire):
+            return frozenset()
+        rows = {row.cite for row in digest.rows}
+        unnamed = {
+            chapter: entry
+            for chapter, entry in contents.chapters
+            if chapter not in rows and not names_chapter(wire, chapter)
+        }
+        if len(unnamed) == len(contents.chapters):
+            return frozenset()
+        written = contents.digest.modified
+        return frozenset(c for c, entry in unnamed.items() if entry.modified <= written)
+
+    def known_leftovers(self, title: str) -> frozenset[str]:
+        """The leftovers of ``title`` as of its newest held digest, judged against the listing
+        read before it: a newer listing's new chapters are none of them, and neither that
+        listing nor an error page served for it makes the old ones news (PR C review)."""
+        confirmed = self.history(title_digest_id(self.code.cite, title)).newest_confirmation
+        if confirmed is None:
+            return frozenset()
+        read = self._newest_readable(title_listing_id(self.code.cite, title), confirmed.fetched_at)
+        if read is None:
+            return frozenset()
+        listing, entries = read
+        contents = title_contents(entries, self.code.label, title)
+        return self.leftovers(title, contents, listing.fetched_at)
 
     def _member(
         self, resource_id: str, title: str, chapter: str | None, entry: ListingEntry, anchor: Anchor
@@ -548,9 +655,14 @@ class CodeState:
             assessment.contents[title] = contents
             if contents.digest is None and not contents.chapters:
                 assessment.empty_titles.append(title)
+            leftovers = self.leftovers(title, contents, anchor.at)
             for chapter, entry in contents.chapters:
                 rid = chapter_digest_id(cite, chapter)
-                assessment.members.append(self._member(rid, title, chapter, entry, anchor))
+                if chapter in leftovers:
+                    member = _leftover(rid, title, chapter, entry)
+                else:
+                    member = self._member(rid, title, chapter, entry, anchor)
+                assessment.members.append(member)
             if contents.digest is not None:
                 rid = title_digest_id(cite, title)
                 assessment.members.append(self._member(rid, title, None, contents.digest, anchor))

@@ -473,8 +473,10 @@ the staged snapshot: `statute_{titles,chapters,sections,publications}` and the `
 Structural keys (`rcw:69.50.4011`), no registry kind.
 
 - **Chapters that built:** `current`, or `fell-back` to their newest wire that parses. A
-  never-parsed or absent chapter is left out; its staging warn is the signal.
-- **Current sections only.** A cite a digest lists twice keeps its first place.
+  never-parsed or absent chapter is left out; its staging warn is the signal. A `leftover` (a
+  chapter its title's digest doesn't name) is not in the code, and is left out quietly.
+- **Current sections only.** A cite a digest lists twice (a section amended twice in one
+  session prints once per act) keeps its first place, so its caption names one amendment only.
 - **Counts from what is kept:** `section_count` (0 for a listed chapter with no current
   section), `chapter_count`.
 - **Two dates:** `currency_date`, the snapshot's; `wire_currency_date` on chapters and
