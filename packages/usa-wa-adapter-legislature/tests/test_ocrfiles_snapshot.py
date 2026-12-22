@@ -15,6 +15,7 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
     LISTED_MODIFIED_KEY,
+    MODE_KEY,
     NOT_MODIFIED_KEY,
     Attempt,
     CodeState,
@@ -132,6 +133,19 @@ class TestAttempts:
         state = CodeState.load(store, STATUTE)
         assert state.requests_on("2026-12-02") == 3
         assert state.requests_on("2026-12-01") == 1
+
+    def test_the_newest_attempt_a_mode_made(self, tmp_path) -> None:
+        """Which mode asked is on each entry: the refresh reads whether the backfill runs."""
+        store = _store(tmp_path)
+        run = store.open_run()
+        run.record(DIGEST, b"v1", url=DIGEST_URL, fetched_at=_at(1), extra={MODE_KEY: "backfill"})
+        run.record(DIGEST, b"v2", url=DIGEST_URL, fetched_at=_at(3), extra={MODE_KEY: "refresh"})
+        run.record("rcw-root", b"r", url=URL, fetched_at=_at(2), extra={MODE_KEY: "backfill"})
+        run.close()
+        state = CodeState.load(store, STATUTE)
+        assert state.newest_by("backfill").startswith("2026-12-02")
+        assert state.newest_by("refresh").startswith("2026-12-03")
+        assert state.newest_by("other") is None
 
     def test_attempts_order_by_time_across_runs(self, tmp_path) -> None:
         store = _store(tmp_path)

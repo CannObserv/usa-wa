@@ -4,8 +4,9 @@ Documentation=https://github.com/CannObserv/usa-wa/issues/761
 # Lands the Code Reviser's publish-info, root and title listings, title digests and chapter
 # digests for both codes into the raw store, at most 1,600 requests a run (the owner's approved
 # per-night cap, 2026-12-22: about 6,280 GETs over about four nights), less what the nightly's
-# refresh stage spent that UTC day: one daily cap over both, read from the manifests. Disable
-# the timer once a run reports both codes complete. Resumable: the store is the plan. It shares
+# refresh stage spent that UTC day: one daily cap over both, read from the manifests. While
+# this unit has asked anything in the last 36 h the refresh only probes. Disable the timer once
+# a run reports both codes complete; the refresh takes them 36 h later. Resumable: the store is the plan. It shares
 # one lock with the nightly's refresh stage, and the host limiter keeps requests a second apart.
 # Egress to lawfilesext.leg.wa.gov only (never app.leg.wa.gov).
 After=network-online.target postgresql.service usa-wa-migrate.service

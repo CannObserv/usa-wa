@@ -27,9 +27,12 @@ against the listing dates, the measurement that proves them (``sweep`` in the su
 - **refresh** (the nightly stage, the default, ``--max-requests 600``): the same planner,
   capped to fit the nightly's 30-minute bound (brief review, item 4).
 
-  While a code's backfill is outstanding (its root never fetched, or more than
-  :data:`BACKFILL_LIMIT` resources never fetched), the refresh only probes that code: the bulk
-  is the backfill unit's (brief review, item 5).
+  It only probes while the backfill unit runs (it asked anything within
+  :data:`BACKFILL_IDLE_HOURS`, read from each entry's ``mode``), so the two never share a day
+  (review round 3), and while a code's backfill is outstanding (no root that reads, or more
+  than :data:`BACKFILL_LIMIT` resources never fetched): the bulk is the backfill unit's (brief
+  review, item 5). Outstanding before the backfill ever ran is the wait for its window;
+  outstanding after it retired is ``stranded``, and degrades the run: re-enable the timer.
 
 **One day's cap over both** (review finding 3): no run takes the UTC day's requests to the
 host, both codes and both modes together, past :data:`DAILY_CAP`, the approved per-night cap,
@@ -63,7 +66,7 @@ import argparse
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -115,6 +118,7 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
     LISTED_MODIFIED_KEY,
+    MODE_KEY,
     NOT_MODIFIED_KEY,
     Anchor,
     Attempt,
@@ -153,6 +157,10 @@ DAILY_CAP = 1600
 #: handful (the chapters a publication adds) is the refresh's.
 BACKFILL_LIMIT = 100
 
+#: Hours since the backfill unit last asked anything after which it counts as retired, and the
+#: refresh takes over: a day and a half, so a run that slipped a few minutes is still running.
+BACKFILL_IDLE_HOURS = 36
+
 #: 404s in a row, in separate runs since the anchor, that settle a digest absent.
 ABSENT_SETTLES = 2
 
@@ -173,6 +181,7 @@ PROBE_FAILED = "failed"
 PROBE_UNREADABLE = "unreadable"
 
 DEFERRED_TO_BACKFILL = "the backfill is outstanding"
+DEFERRED_BACKFILL_RUNNING = "the backfill is running"
 
 _NEED_NEW = "new"
 _NEED_CONFIRM = "confirm"
@@ -183,8 +192,13 @@ def lock_path(root: Path | str) -> Path:
     return RawStore(root, STATUTE.slug).source_dir / LOCK_NAME
 
 
-def _utc_today() -> str:
-    return datetime.now(UTC).date().isoformat()
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
+def _stamp(at: datetime) -> str:
+    """A manifest's ``fetched_at`` form, for comparing against one."""
+    return at.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 class _CapReached(Exception):
@@ -208,13 +222,14 @@ class OcrHarvestSummary:
 
     @property
     def degraded(self) -> bool:
-        """A probe failed or unreadable, a listing unreadable, a fetch failed, or a digest
-        found absent."""
+        """A probe failed or unreadable, a listing unreadable, a fetch failed, a digest found
+        absent, or a code stranded."""
         return any(
             out["probe"] in (PROBE_FAILED, PROBE_UNREADABLE)
             or out["unreadable"]
             or out["errors"]
             or out["absent"]
+            or out["stranded"]
             for out in self.codes.values()
         )
 
@@ -226,6 +241,7 @@ def _outcome() -> dict[str, Any]:
         "wsr_issue": None,
         "anchor_at": None,
         "deferred": None,
+        "stranded": False,
         "fetched": 0,
         "new": 0,
         "not_modified": 0,
@@ -277,6 +293,8 @@ class _CodeHarvest:
         code: OcrCode,
         client: OcrFilesClient,
         *,
+        mode: str,
+        state: CodeState,
         max_requests: int,
         daily_left: int,
         daily_cap: int,
@@ -285,13 +303,14 @@ class _CodeHarvest:
     ) -> None:
         self.code = code
         self.client = client
+        self.mode = mode
         self.max_requests = max_requests
         self.daily_left = daily_left
         self.daily_cap = daily_cap
         self.over_budget = over_budget
         self.out = out
         self.store = RawStore(root, code.slug)
-        self.state = CodeState.load(self.store, code)
+        self.state = state
         self.recorder = _Recorder(self.store)
         #: Resources asked this run: none is asked twice.
         self.asked: set[str] = set()
@@ -367,6 +386,7 @@ class _CodeHarvest:
     ) -> None:
         if listed is not None:
             extra[LISTED_MODIFIED_KEY] = listed
+        extra[MODE_KEY] = self.mode
         fetch = self.recorder.run().record(
             rid, wire, url=url, status=status, content_type=content_type, extra=extra
         )
@@ -383,6 +403,7 @@ class _CodeHarvest:
                 etag=extra.get("etag"),
                 last_modified=extra.get("last_modified"),
                 listed_modified=listed,
+                mode=self.mode,
             )
         )
         self.recorder.roll()
@@ -445,6 +466,20 @@ class _CodeHarvest:
         except UnreadableListing:
             return None
         return entries if self._names_something(rid, entries, since) else None
+
+    def _newest_readable_listing(self, rid: str) -> list[ListingEntry] | None:
+        """The newest ok listing wire that reads and names something, at any time: one error
+        page doesn't hand a code back to the backfill (review round 3)."""
+        for attempt in reversed(self.state.history(rid).attempts):
+            if attempt.status != ATTEMPT_OK:
+                continue
+            try:
+                entries = parse_listing(self.state.wire(attempt), attempt.url)
+            except UnreadableListing:
+                continue
+            if self._names_something(rid, entries, None):
+                return entries
+        return None
 
     def _names_something(self, rid: str, entries: list[ListingEntry], since: str | None) -> bool:
         """A root names a title; a title a digest or a chapter, or said it has none twice."""
@@ -534,12 +569,12 @@ class _CodeHarvest:
         """Resources the newest listings name that were never fetched; ``None`` when the root
         never was."""
         cite, label = self.code.cite, self.code.label
-        root = self._held_listing(root_id(cite), None)
+        root = self._newest_readable_listing(root_id(cite))
         if root is None:
             return None
         count = 0
         for title, _entry in root_titles(root, label):
-            entries = self._held_listing(title_listing_id(cite, title), None)
+            entries = self._newest_readable_listing(title_listing_id(cite, title))
             if entries is None:
                 count += 1
                 continue
@@ -616,7 +651,7 @@ async def harvest_ocrfiles_raw(
     backfill_limit: int = BACKFILL_LIMIT,
     daily_cap: int = DAILY_CAP,
     clock: Callable[[], float] = time.monotonic,
-    today: Callable[[], str] = _utc_today,
+    now: Callable[[], datetime] = _utc_now,
 ) -> OcrHarvestSummary:
     """Probe every code, then fetch what each lacks, until done or a cap or the budget is
     spent."""
@@ -628,8 +663,15 @@ async def harvest_ocrfiles_raw(
     def over_budget() -> str | None:
         return f"the {minutes:g}-minute budget is spent" if clock() >= deadline else None
 
-    day = today()
-    used = sum(CodeState.load(RawStore(root, c.slug), c).requests_on(day) for c in OCR_CODES)
+    at = now()
+    states = {c.cite: CodeState.load(RawStore(root, c.slug), c) for c in OCR_CODES}
+    used = sum(state.requests_on(at.date().isoformat()) for state in states.values())
+    backfilled = max(
+        (b for state in states.values() if (b := state.newest_by(MODE_BACKFILL))), default=None
+    )
+    backfill_running = backfilled is not None and backfilled >= _stamp(
+        at - timedelta(hours=BACKFILL_IDLE_HOURS)
+    )
     summary = OcrHarvestSummary(mode=mode, max_requests=cap, daily_cap=daily_cap, daily_used=used)
     async with OcrFilesClient() as client:
         harvests = [
@@ -637,6 +679,8 @@ async def harvest_ocrfiles_raw(
                 root,
                 code,
                 client,
+                mode=mode,
+                state=states[code.cite],
                 max_requests=cap,
                 daily_left=max(daily_cap - used, 0),
                 daily_cap=daily_cap,
@@ -653,11 +697,10 @@ async def harvest_ocrfiles_raw(
                 anchor = anchors[harvest.code.cite]
                 if anchor is None:
                     continue
-                if mode == MODE_REFRESH:
-                    pending = harvest.never_fetched()
-                    if pending is None or pending > backfill_limit:
-                        harvest.out["deferred"] = DEFERRED_TO_BACKFILL
-                        continue
+                if mode == MODE_REFRESH and _defer(
+                    harvest, backfill_limit, backfilled, backfill_running
+                ):
+                    continue
                 await harvest.work(anchor)
         except _CapReached as reached:
             summary.paused = str(reached)
@@ -679,6 +722,32 @@ async def harvest_ocrfiles_raw(
         },
     )
     return summary
+
+
+def _defer(
+    harvest: _CodeHarvest, limit: int, backfilled: str | None, backfill_running: bool
+) -> bool:
+    """Whether the refresh leaves ``harvest``'s code to the backfill unit (only probes it)."""
+    out = harvest.out
+    if backfill_running:
+        out["deferred"] = DEFERRED_BACKFILL_RUNNING
+        return True
+    pending = harvest.never_fetched()
+    if pending is not None and pending <= limit:
+        return False
+    out["deferred"] = DEFERRED_TO_BACKFILL
+    if backfilled is not None:  # it ran, and is idle: nothing will take this code
+        out["stranded"] = True
+        logger.warning(
+            "ocrfiles_stranded",
+            extra={
+                "code": harvest.code.cite,
+                "never_fetched": pending,
+                "backfill_last_asked": backfilled,
+                "remedy": "sudo systemctl enable --now usa-wa-ocrfiles-backfill.timer",
+            },
+        )
+    return True
 
 
 def _is_404(exc: Exception) -> bool:

@@ -52,6 +52,9 @@ NOT_MODIFIED_KEY = "not_modified"
 ETAG_KEY = "etag"
 LAST_MODIFIED_KEY = "last_modified"
 LISTED_MODIFIED_KEY = "listed_modified"
+#: Which harvest mode asked (``refresh`` or ``backfill``): the refresh reads whether the
+#: backfill unit is running from it (review round 3).
+MODE_KEY = "mode"
 ABSENT_KEY = "absent"
 
 
@@ -67,6 +70,7 @@ class Attempt:
     etag: str | None = None
     last_modified: str | None = None
     listed_modified: str | None = None
+    mode: str | None = None
 
 
 @dataclass
@@ -133,6 +137,7 @@ def _attempt(entry: dict) -> Attempt | None:
         etag=entry.get(ETAG_KEY),
         last_modified=entry.get(LAST_MODIFIED_KEY),
         listed_modified=entry.get(LISTED_MODIFIED_KEY),
+        mode=entry.get(MODE_KEY),
     )
 
 
@@ -184,6 +189,18 @@ class CodeState:
             attempt.fetched_at.startswith(day)
             for history in self._histories.values()
             for attempt in history.attempts
+        )
+
+    def newest_by(self, mode: str) -> str | None:
+        """When the newest attempt ``mode`` made was, or ``None`` if it never asked."""
+        return max(
+            (
+                attempt.fetched_at
+                for history in self._histories.values()
+                for attempt in history.attempts
+                if attempt.mode == mode
+            ),
+            default=None,
         )
 
     def wire(self, attempt: Attempt) -> bytes:

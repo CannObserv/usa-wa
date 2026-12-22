@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
 
 import pytest
 import respx
@@ -17,6 +18,7 @@ from usa_wa_adapter_legislature.committee_actions.raw_backfill import exclusive_
 from usa_wa_adapter_legislature.ocrfiles import raw_harvest as raw_harvest_module
 from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, STATUTE
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
+    DEFERRED_BACKFILL_RUNNING,
     DEFERRED_TO_BACKFILL,
     LOCK_NAME,
     MODE_BACKFILL,
@@ -56,8 +58,13 @@ async def _backfill(root, cap: int = 1000, **kwargs):
     return await harvest_ocrfiles_raw(root, mode=MODE_BACKFILL, max_requests=cap, **kwargs)
 
 
-async def _refresh(root, cap: int = 1000, **kwargs):
-    return await harvest_ocrfiles_raw(root, mode=MODE_REFRESH, max_requests=cap, **kwargs)
+def _later() -> datetime:
+    """Two days on: the backfill unit has been idle long enough to be retired."""
+    return datetime.now(UTC) + timedelta(days=2)
+
+
+async def _refresh(root, cap: int = 1000, now=_later, **kwargs):
+    return await harvest_ocrfiles_raw(root, mode=MODE_REFRESH, max_requests=cap, now=now, **kwargs)
 
 
 RCW_ORDER = [
@@ -95,6 +102,7 @@ class TestBackfill:
     async def test_ids_validators_and_listing_dates_are_recorded(self, tmp_path, published):
         await _backfill(tmp_path)
         entries = {e["resource_id"]: e for e in _entries(tmp_path, STATUTE)}
+        assert {e["mode"] for e in entries.values()} == {"backfill"}
         assert set(entries) == {
             "rcw-publish",
             "rcw-root",
@@ -196,6 +204,62 @@ class TestRefresh:
     async def test_a_root_never_fetched_is_the_backfills(self, tmp_path, published) -> None:
         summary = await _refresh(tmp_path, codes=(CODE,), backfill_limit=1000)
         assert summary.codes["wac"]["deferred"] == DEFERRED_TO_BACKFILL
+        assert not summary.degraded  # before the window: the backfill never ran
+
+    async def test_while_the_backfill_runs_the_refresh_only_probes(self, tmp_path, server):
+        """Review round 3: a backfill that ran in the last day and a half owns the work, even
+        a nearly-done one at a late currency move, so the two modes never share a day."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path, cap=8, codes=(STATUTE,))  # all but one RCW digest
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        server.requests.clear()
+        summary = await _refresh(tmp_path, codes=(STATUTE,), now=lambda: datetime.now(UTC))
+        assert summary.codes["rcw"]["deferred"] == DEFERRED_BACKFILL_RUNNING
+        assert summary.requests == 1  # the probe
+        assert not summary.degraded
+
+    async def test_a_code_stranded_after_the_backfill_retired_is_loud(self, tmp_path, server):
+        """Review round 3: once the backfill unit is off, a code the refresh can't take (a
+        publication's worth of new chapters) degrades the run rather than going quiet."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        rcw.currency = "December 20, 2026"
+        rcw.titles["15"].update(
+            {"15.150": [("15.150.010", "A.")], "15.160": [("15.160.010", "B.")]}
+        )
+        rcw.titles["9A"]["9A.08"] = [("9A.08.010", "C.")]
+        rcw.publish(server)
+        await _refresh(tmp_path, cap=5)  # probes, root, both title listings: 3 new chapters seen
+        summary = await _refresh(tmp_path, backfill_limit=2)
+        assert summary.codes["rcw"]["deferred"] == DEFERRED_TO_BACKFILL
+        assert summary.codes["rcw"]["stranded"] is True
+        assert summary.degraded
+
+    async def test_one_unreadable_root_does_not_hand_the_code_back(self, tmp_path, server):
+        """Review round 3: the count reads the newest root that reads; an error page answered
+        once is asked again, not a reason to defer."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        root = "https://lawfilesext.leg.wa.gov/Law/RCW/"
+        good = server.files[root].body
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        server.files[root].body = b"<html>Server Error</html>"
+        first = await _refresh(tmp_path)
+        assert first.codes["rcw"]["unreadable"]
+        server.files[root].body = good
+        server.requests.clear()
+        second = await _refresh(tmp_path)
+        assert second.codes["rcw"]["deferred"] is None
+        assert "/Law/RCW/" in server.paths()
+        assert second.codes["rcw"]["complete"] is True
 
     async def test_a_currency_move_relists_and_sweeps_every_digest(self, tmp_path, server):
         rcw, wac = small_rcw(), small_wac()
@@ -271,27 +335,20 @@ class TestDailyCap:
         assert summary.daily_used == 0  # before this run
         assert not summary.degraded
 
-    async def test_a_later_run_that_day_gets_what_is_left(self, tmp_path, server) -> None:
-        """A late currency move lets the refresh sweep, but its requests and the backfill's
-        share one day's cap (review finding 3)."""
-        rcw = small_rcw()
-        rcw.publish(server)
-        small_wac().publish(server)
-        await _backfill(tmp_path, cap=8, codes=(STATUTE,))  # all but one RCW digest
-        rcw.currency = "December 20, 2026"
-        rcw.publish(server)
-        server.requests.clear()
-        refresh = await _refresh(tmp_path, codes=(STATUTE,), daily_cap=11)
-        assert refresh.requests == 3
-        assert refresh.paused == "the 11-request daily cap is spent"
+    async def test_a_later_run_that_day_gets_what_is_left(self, tmp_path, published) -> None:
+        await _backfill(tmp_path, cap=8, codes=(STATUTE,))
+        published.requests.clear()
         later = await _backfill(tmp_path, daily_cap=11)
-        assert later.requests == 0  # not even a probe
+        assert later.daily_used == 8
+        assert later.requests == 3
         assert later.paused == "the 11-request daily cap is spent"
-        assert len(server.requests) == 3
+        spent = await _backfill(tmp_path, daily_cap=11)
+        assert spent.requests == 0  # not even a probe
+        assert len(published.requests) == 3
 
     async def test_a_new_day_has_its_whole_cap(self, tmp_path, published) -> None:
         await _backfill(tmp_path, daily_cap=6)
-        summary = await _backfill(tmp_path, daily_cap=6, today=lambda: "2099-01-01")
+        summary = await _backfill(tmp_path, daily_cap=6, now=_later)
         assert summary.daily_used == 0
         assert summary.requests == 6
 
