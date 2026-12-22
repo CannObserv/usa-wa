@@ -474,24 +474,15 @@ class TestFailures:
         assert again.codes["rcw"]["complete"] is True
         assert not again.degraded
 
-    async def test_a_page_that_never_reads_as_a_digest_settles_on_the_second(
-        self, tmp_path, published
-    ) -> None:
-        """Review round 6: like a 404, an answer that is no digest in two runs settles for
-        the publication, listed, rather than degrading every run."""
+    async def test_a_page_that_never_reads_as_a_digest_stays_loud(self, tmp_path, published):
+        """Review round 7: unlike a 404, an answer that is no digest never settles: a
+        maintenance page served twice must not complete a publication over a stale wire."""
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
-        published.files[url].body = b"<html><body>Reserved.</body></html>"
-        first = await _backfill(tmp_path)
-        assert first.degraded
-        assert first.codes["rcw"]["complete"] is False
-        second = await _backfill(tmp_path)
-        assert second.degraded
-        assert second.codes["rcw"]["complete"] is True
-        assert second.codes["rcw"]["unreadable_held"] == ["rcw-digest:15.140"]
-        quiet = await _refresh(tmp_path, backfill_limit=0)
-        assert quiet.requests == 2
-        assert not quiet.degraded
-        assert quiet.codes["rcw"]["deferred"] is None
+        published.files[url].body = b"<html><body>Maintenance.</body></html>"
+        for _ in range(3):
+            summary = await _backfill(tmp_path)
+            assert summary.degraded
+            assert summary.codes["rcw"]["complete"] is False
 
     async def test_one_404_then_the_file_is_no_absence(self, tmp_path, published) -> None:
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
@@ -571,6 +562,29 @@ class TestFailures:
         assert summary.codes["rcw"]["unreadable"]
         assert summary.codes["rcw"]["empty_titles"] == []
         assert summary.codes["rcw"]["complete"] is False
+
+    async def test_an_old_empty_pair_vouches_for_nothing_later(self, tmp_path, server) -> None:
+        """Review round 7: empty twice, then chapters, then empty once: the newest two answers
+        decide, so the old pair doesn't make the blink a known empty title."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20TITLE/"))
+        good = server.files[url].body
+        empty = empty_listing("/Law/RCW/RCW  15  TITLE/")
+        server.files[url].body = empty
+        await _backfill(tmp_path, codes=(STATUTE,))
+        await _backfill(tmp_path, codes=(STATUTE,))  # empty twice: known empty
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)  # the chapters are listed again
+        await _refresh(tmp_path, codes=(STATUTE,), backfill_limit=1000)
+        rcw.currency = "December 30, 2026"
+        rcw.publish(server)
+        server.files[url].body = empty
+        summary = await _refresh(tmp_path, codes=(STATUTE,), backfill_limit=1000)
+        assert summary.codes["rcw"]["unreadable"]
+        assert summary.codes["rcw"]["empty_titles"] == []
+        assert good
 
     async def test_a_known_empty_title_reads_at_once_at_the_next_publication(
         self, tmp_path, server

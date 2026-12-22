@@ -17,8 +17,8 @@ per-resource history, oldest first:
   with ``extra.absent`` (review finding 2). It confirms no held wire; the harvest settles a
   resource for its publication on a second one (:meth:`History.absences_since`), and staging
   builds that chapter from nothing;
-- ``unreadable``: a 200 that read as no digest, recorded ``err`` with its bytes and
-  ``extra.unreadable`` (review rounds 5 and 6), settled the same way on a second.
+- a 200 that read as no digest is an ``err``, recorded with its bytes and
+  ``extra.unreadable`` (review round 5); it never settles (round 7).
 
 A digest's or listing's entry also carries ``listed_modified``: the directory date its listing
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
@@ -49,7 +49,6 @@ ATTEMPT_OK = "ok"
 ATTEMPT_NOT_MODIFIED = "not-modified"
 ATTEMPT_ERR = "err"
 ATTEMPT_ABSENT = "absent"
-ATTEMPT_UNREADABLE = "unreadable"
 
 #: The manifest ``extra`` keys the harvest writes.
 NOT_MODIFIED_KEY = "not_modified"
@@ -107,18 +106,11 @@ class History:
 
     def absences_since(self, at: str) -> int:
         """The 404s in a row, newest first and failures aside, landed at or after ``at``."""
-        return self._in_a_row(ATTEMPT_ABSENT, at)
-
-    def unreadables_since(self, at: str) -> int:
-        """The answers in a row that read as no digest, failures aside, at or after ``at``."""
-        return self._in_a_row(ATTEMPT_UNREADABLE, at)
-
-    def _in_a_row(self, status: str, at: str) -> int:
         count = 0
         for attempt in reversed(self.attempts):
             if attempt.status == ATTEMPT_ERR:
                 continue
-            if attempt.status != status or attempt.fetched_at < at:
+            if attempt.status != ATTEMPT_ABSENT or attempt.fetched_at < at:
                 break
             count += 1
         return count
@@ -140,11 +132,7 @@ def _attempt(entry: dict) -> Attempt | None:
     elif status == "skipped" and entry.get(NOT_MODIFIED_KEY):
         kind = ATTEMPT_NOT_MODIFIED
     elif status == "err":
-        kind = ATTEMPT_ERR
-        if entry.get(ABSENT_KEY):
-            kind = ATTEMPT_ABSENT
-        elif entry.get(UNREADABLE_KEY):
-            kind = ATTEMPT_UNREADABLE
+        kind = ATTEMPT_ABSENT if entry.get(ABSENT_KEY) else ATTEMPT_ERR
     else:
         return None
     return Attempt(

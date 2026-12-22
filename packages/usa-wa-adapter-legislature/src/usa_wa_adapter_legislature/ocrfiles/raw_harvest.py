@@ -118,7 +118,6 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     ATTEMPT_ERR,
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
-    ATTEMPT_UNREADABLE,
     LISTED_MODIFIED_KEY,
     MODE_KEY,
     NOT_MODIFIED_KEY,
@@ -168,8 +167,8 @@ BACKFILL_LIMIT = 100
 #: seven), at the cost of a ten-day wait once the timer is disabled (review round 4).
 BACKFILL_RETIRED_HOURS = 240
 
-#: 404s (or answers that read as no digest) in a row, in separate runs since the anchor, that
-#: settle a digest absent (or unreadable) for its publication.
+#: 404s in a row, in separate runs since the anchor, that settle a digest absent for its
+#: publication.
 ABSENT_SETTLES = 2
 
 #: The codes whose directory dates are proven a change signal: two currency changes whose sweep
@@ -258,7 +257,6 @@ def _outcome() -> dict[str, Any]:
         "unreadable": [],
         "absent": [],
         "absent_held": [],
-        "unreadable_held": [],
         "empty_titles": [],
         "titles": 0,
         "chapters": 0,
@@ -424,8 +422,6 @@ class _CodeHarvest:
         kind = {"ok": ATTEMPT_OK, "skipped": ATTEMPT_NOT_MODIFIED, "err": ATTEMPT_ERR}[status]
         if extra.get(ABSENT_KEY):
             kind = ATTEMPT_ABSENT
-        elif extra.get(UNREADABLE_KEY):
-            kind = ATTEMPT_UNREADABLE
         self.state.add(
             Attempt(
                 resource_id=rid,
@@ -527,15 +523,14 @@ class _CodeHarvest:
         return True
 
     def _said_twice(self, rid: str, since: str | None) -> bool:
-        """Whether the newest ok wire (fetched since ``since``) was ever answered twice in a
-        row: the same empty listing twice is a title with nothing in it, and stays one at
-        the next publication (review round 5), but one that blinked empty once and then
-        listed its chapters is no known empty title (round 6)."""
+        """Whether the two newest ok wires (the newest fetched since ``since``) are the same
+        bytes: the same empty listing twice is a title with nothing in it, and stays one at
+        the next publication (review round 5); a blink empty after chapters is not (rounds 6
+        and 7: only the newest two answers decide)."""
         oks = [a for a in self.state.history(rid).attempts if a.status == ATTEMPT_OK]
-        if not oks or (since is not None and oks[-1].fetched_at < since):
+        if len(oks) < 2 or (since is not None and oks[-1].fetched_at < since):
             return False
-        sha = oks[-1].sha256
-        return any(a.sha256 == b.sha256 == sha for a, b in zip(oks, oks[1:], strict=False))
+        return oks[-1].sha256 == oks[-2].sha256
 
     async def _listing(
         self, rid: str, url: str, anchor: Anchor, *, listed: str | None
@@ -626,7 +621,7 @@ class _CodeHarvest:
         return count
 
     def _never_fetched(self, rid: str) -> bool:
-        """No ok wire, and not settled absent or unreadable (review rounds 5 and 6)."""
+        """No ok wire, and not settled absent (review round 5)."""
         history = self.state.history(rid)
         return history.newest_ok is None and not _settled(history, "")
 
@@ -674,12 +669,9 @@ class _CodeHarvest:
             if contents.digest is not None:
                 pairs.append((title_digest_id(cite, title), contents.digest))
             outstanding += sum(self._need(r, e.modified, anchor) is not None for r, e in pairs)
-            for r, _ in pairs:
-                history = self.state.history(r)
-                if history.absences_since(anchor.at) >= ABSENT_SETTLES:
-                    self.out["absent_held"].append(r)
-                elif history.unreadables_since(anchor.at) >= ABSENT_SETTLES:
-                    self.out["unreadable_held"].append(r)
+            self.out["absent_held"] += [
+                r for r, _ in pairs if _settled(self.state.history(r), anchor.at)
+            ]
         self.out["outstanding"] = outstanding
         self.out["complete"] = outstanding == 0
 
@@ -800,12 +792,10 @@ def _defer(
 
 
 def _settled(history: History, at: str) -> bool:
-    """A digest answered 404, or no digest, :data:`ABSENT_SETTLES` runs in a row since ``at``:
-    settled for the publication, listed rather than asked again."""
-    return (
-        history.absences_since(at) >= ABSENT_SETTLES
-        or history.unreadables_since(at) >= ABSENT_SETTLES
-    )
+    """A digest answered 404 :data:`ABSENT_SETTLES` runs in a row since ``at``: settled absent
+    for the publication, listed rather than asked again. An answer that reads as no digest
+    never settles (review round 7): it stays outstanding, and degrades every run."""
+    return history.absences_since(at) >= ABSENT_SETTLES
 
 
 def _is_404(exc: Exception) -> bool:
