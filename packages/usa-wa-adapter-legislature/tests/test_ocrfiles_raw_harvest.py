@@ -16,6 +16,7 @@ from clearinghouse_core.rawstore import PROVENANCE_FETCHED, PROVENANCE_KEY, RawS
 from clearinghouse_core.testing import patch_job_runtime
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import exclusive_lock
 from usa_wa_adapter_legislature.ocrfiles import raw_harvest as raw_harvest_module
+from usa_wa_adapter_legislature.ocrfiles import snapshot as snapshot_module
 from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, STATUTE
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
     DEFERRED_BACKFILL_RUNNING,
@@ -319,7 +320,7 @@ class TestRefresh:
         assert summary.codes["rcw"]["complete"] is True
 
     async def test_proven_directory_dates_end_the_sweep(self, tmp_path, server, monkeypatch):
-        monkeypatch.setattr(raw_harvest_module, "PROVEN_DIRECTORY_DATES", frozenset({"rcw"}))
+        monkeypatch.setattr(snapshot_module, "PROVEN_DIRECTORY_DATES", frozenset({"rcw"}))
         rcw = small_rcw()
         rcw.publish(server)
         small_wac().publish(server)

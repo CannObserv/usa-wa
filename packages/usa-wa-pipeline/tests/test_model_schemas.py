@@ -12,6 +12,7 @@ import duckdb
 import pytest
 
 import usa_wa_pipeline
+from usa_wa_pipeline.conformed import ocrfiles as conformed_ocrfiles
 from usa_wa_pipeline.conformed.amendments import AMENDMENTS_SCHEMA
 from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA
@@ -35,6 +36,7 @@ from usa_wa_pipeline.conformed.spans import ASSIGNMENT_SCHEMA
 from usa_wa_pipeline.conformed.winners import SEAT_WINNER_SCHEMA
 from usa_wa_pipeline.matching.roster_wsl import LINK_SCHEMA
 from usa_wa_pipeline.registry_read import CROSSWALK_SCHEMA
+from usa_wa_pipeline.staging import ocrfiles as staged_ocrfiles
 from usa_wa_pipeline.staging.amendments import AMENDMENT_DOCUMENT_SCHEMA, AMENDMENT_SCHEMA
 from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
@@ -107,6 +109,27 @@ MODEL_SCHEMAS = {
     "roles": ROLE_SCHEMA,
     "role_periods": ROLE_PERIOD_SCHEMA,
     "seat_winners": SEAT_WINNER_SCHEMA,
+    **{
+        f"stg_{code}_{table}": schema
+        for code in ("statute", "code")
+        for table, schema in {
+            "titles": staged_ocrfiles.TITLE_SCHEMA,
+            "chapters": staged_ocrfiles.CHAPTER_SCHEMA,
+            "sections": staged_ocrfiles.SECTION_SCHEMA,
+            "publications": staged_ocrfiles.PUBLICATION_SCHEMA,
+        }.items()
+    },
+    **{
+        f"{code}_{table}": schema
+        for code in ("statute", "code")
+        for table, schema in {
+            "titles": conformed_ocrfiles.TITLE_SCHEMA,
+            "chapters": conformed_ocrfiles.CHAPTER_SCHEMA,
+            "sections": conformed_ocrfiles.SECTION_SCHEMA,
+        }.items()
+    },
+    "statute_publications": conformed_ocrfiles.STATUTE_PUBLICATION_SCHEMA,
+    "code_publications": conformed_ocrfiles.CODE_PUBLICATION_SCHEMA,
 }
 
 

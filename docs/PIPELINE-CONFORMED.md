@@ -465,6 +465,27 @@ and 2 of them are committee amendments. All 2,677 committee sponsors now resolve
 the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve to Pat) and
 `chamber` to 36,119 of 36,121.
 
+## Conformed: the RCW and WAC index (#761)
+
+`conformed/ocrfiles.py` builds the spec's eight P1 datasets
+([`2026-12-21-rcw-wac-design.md`](specs/2026-12-21-rcw-wac-design.md) § Dataset contracts) from
+the staged snapshot: `statute_{titles,chapters,sections,publications}` and the `code_*` four.
+Structural keys (`rcw:69.50.4011`), no registry kind.
+
+- **Chapters that built:** `current`, or `fell-back` to their newest wire that parses. A
+  never-parsed or absent chapter is left out; its staging warn is the signal.
+- **Current sections only.** A cite a digest lists twice keeps its first place.
+- **Counts from what is kept:** `section_count` (0 for a listed chapter with no current
+  section), `chapter_count`.
+- **Two dates:** `currency_date`, the snapshot's; `wire_currency_date` on chapters and
+  sections, the publication of the wire read. They differ only on a chapter that fell back.
+- **The bytes read:** `wire_sha256` on chapters and titles, the raw object each was read from;
+  a section's is its chapter's.
+- **Not published yet.** The P1 datasets join `PUBLISHED_DATASETS` once the backfill's first
+  snapshot is complete, with floors from the measured counts (spec;
+  `test_the_ocr_index_is_not_published_yet`). Until then they build, and their warns sound,
+  but no catalog entry carries them.
+
 ## Conformed: the citations chain (#313)
 
 `models/conformed/citations.py` answers *how do we know this?* for every

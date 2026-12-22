@@ -286,6 +286,16 @@ def test_the_amendment_staging_is_not_published() -> None:
     assert not {n for n in names if n.startswith("stg_wsl_amendment")}
 
 
+def test_the_ocr_index_is_not_published_yet() -> None:
+    """#761, spec § How the gates apply: the P1 datasets join the catalog only once the
+    backfill's first snapshot is complete, in a later change that sets their floors from
+    the measured counts. Until then the backfill nights publish nothing for them."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not {
+        n for n in names if n.startswith(("statute_", "code_", "stg_statute_", "stg_code_"))
+    }
+
+
 def test_the_legislation_staging_is_not_published() -> None:
     """D1: the staging models are the lineage surface; a published copy would double the
     bytes, and every conformed row carries ``source`` and ``resource_id``."""

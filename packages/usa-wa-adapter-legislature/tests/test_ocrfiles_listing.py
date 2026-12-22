@@ -120,6 +120,23 @@ def test_a_chapter_of_another_title_is_ignored_not_adopted():
     assert contents.ignored == ("RCW  16 . 04  CHAPTER", "notes.txt")
 
 
+def test_a_number_listed_twice_is_one_title_or_chapter():
+    """PR B review: two directory names can read as one number (the spacing is never read);
+    the first stands, so a snapshot counts the title once and stages each chapter once."""
+    root = [
+        ListingEntry("RCW  9A  TITLE", f"{ROOT}a/", "2024-07-12T08:13", None, True),
+        ListingEntry("RCW 9A TITLE", f"{ROOT}b/", "2024-07-12T08:13", None, True),
+    ]
+    assert [(t, e.href) for t, e in root_titles(root, "RCW")] == [("9A", f"{ROOT}a/")]
+    title = [
+        ListingEntry("RCW  15 . 04  CHAPTER", f"{ROOT}x/", "2024-07-12T08:13", None, True),
+        ListingEntry("RCW 15.04 CHAPTER", f"{ROOT}y/", "2024-07-12T08:13", None, True),
+    ]
+    contents = title_contents(title, "RCW", "15")
+    assert [(c, e.href) for c, e in contents.chapters] == [("15.04", f"{ROOT}x/")]
+    assert contents.ignored == ("RCW 15.04 CHAPTER",)
+
+
 def test_the_digest_url_is_the_directory_href_plus_its_own_name():
     contents = title_contents(_entries("rcw_title_15_listing"), "RCW", "15")
     assert digest_url(contents.digest) == ocr_url("rcw_title_15_file")

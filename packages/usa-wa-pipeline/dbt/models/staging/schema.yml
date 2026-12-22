@@ -415,3 +415,89 @@ models:
           - not_null:
               config:
                 severity: warn
+  - name: stg_statute_titles
+    description: "the RCW's titles in the newest complete snapshot (#761, spec § Snapshots): one per title the root listing names, by staging.ocrfiles over the adapter's snapshot.CodeState.assess — the harvest's own completeness rules. caption from the title digest, null when the title lists none or it was settled absent; digest_status that digest's verdict. Empty before any snapshot is complete. Key in tests/."
+    columns:
+      - name: title_key
+        data_tests: [not_null]
+      - name: currency_date
+        data_tests: [not_null]
+      - name: digest_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["current", "absent"]
+  - name: stg_statute_chapters
+    description: "the RCW's chapters in the newest complete snapshot (#761): one per chapter the title listings name, with its verdict (status): current, fell-back (built from its newest wire that parses, spec § How the gates apply), never-parsed, absent (404 in two runs). currency_date is the snapshot's; wire_currency_date the publication of the wire read (the owner's stamping, 2026-12-22), null with no wire. digest_cite and unread_rows are the digest's own cite and its rows that fit no shape (CR 57). The last three verdicts warn (tests/). Key in tests/."
+    columns:
+      - name: chapter_key
+        data_tests: [not_null]
+      - name: title_key
+        data_tests: [not_null]
+      - name: currency_date
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["current", "fell-back", "never-parsed", "absent"]
+  - name: stg_statute_sections
+    description: "the RCW's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns (tests/). Key (chapter_key, ordinal) in tests/."
+    columns:
+      - name: section_key
+        data_tests: [not_null]
+      - name: chapter_key
+        data_tests: [not_null]
+      - name: ordinal
+        data_tests: [not_null]
+  - name: stg_statute_publications
+    description: "the RCW's publications (#761): one per currency date any readable publish-info wire ever said, at the first fetch that said it, complete snapshot or not (spec § History). Key in tests/."
+    columns:
+      - name: currency_date
+        data_tests: [not_null]
+      - name: first_seen
+        data_tests: [not_null]
+  - name: stg_code_titles
+    description: "the WAC's titles in the newest complete snapshot (#761, spec § Snapshots): one per title the root listing names, by staging.ocrfiles over the adapter's snapshot.CodeState.assess — the harvest's own completeness rules. caption from the title digest, null when the title lists none or it was settled absent; digest_status that digest's verdict. Empty before any snapshot is complete. Key in tests/."
+    columns:
+      - name: title_key
+        data_tests: [not_null]
+      - name: currency_date
+        data_tests: [not_null]
+      - name: digest_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["current", "absent"]
+  - name: stg_code_chapters
+    description: "the WAC's chapters in the newest complete snapshot (#761): one per chapter the title listings name, with its verdict (status): current, fell-back (built from its newest wire that parses, spec § How the gates apply), never-parsed, absent (404 in two runs). currency_date is the snapshot's; wire_currency_date the publication of the wire read (the owner's stamping, 2026-12-22), null with no wire. digest_cite and unread_rows are the digest's own cite and its rows that fit no shape (CR 57). The last three verdicts warn (tests/). Key in tests/."
+    columns:
+      - name: chapter_key
+        data_tests: [not_null]
+      - name: title_key
+        data_tests: [not_null]
+      - name: currency_date
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["current", "fell-back", "never-parsed", "absent"]
+  - name: stg_code_sections
+    description: "the WAC's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns (tests/). Key (chapter_key, ordinal) in tests/."
+    columns:
+      - name: section_key
+        data_tests: [not_null]
+      - name: chapter_key
+        data_tests: [not_null]
+      - name: ordinal
+        data_tests: [not_null]
+  - name: stg_code_publications
+    description: "the WAC's publications (#761): one per currency date any readable publish-info wire ever said, at the first fetch that said it, complete snapshot or not (spec § History). Key in tests/."
+    columns:
+      - name: currency_date
+        data_tests: [not_null]
+      - name: first_seen
+        data_tests: [not_null]
