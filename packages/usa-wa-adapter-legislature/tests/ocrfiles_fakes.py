@@ -98,6 +98,11 @@ def _listing(path: str, lines: list[str]) -> bytes:
     ).encode()
 
 
+def empty_listing(path: str) -> bytes:
+    """A directory listing that parses and names nothing but its parent."""
+    return _listing(path, [])
+
+
 def _dir_line(modified: str, href: str, name: str) -> str:
     return f'{modified}        &lt;dir&gt; <A HREF="{quote(href)}">{name}</A><br>'
 

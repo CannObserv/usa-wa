@@ -1,7 +1,8 @@
 """The OCR Phase A harvest (#761): the paced backfill and the nightly refresh, into raw/.
 
     python -m usa_wa_adapter_legislature.ocrfiles.raw_harvest [--mode refresh|backfill]
-        [--code rcw|wac ...] [--max-requests N] [--root PATH] [--pause-seconds S]
+        [--code rcw|wac ...] [--max-requests N] [--budget-minutes M] [--root PATH]
+        [--pause-seconds S]
 
 **One planner, two modes.** Both read what the raw store holds
 (:class:`~usa_wa_adapter_legislature.ocrfiles.snapshot.CodeState`) and ask only for what it
@@ -24,33 +25,42 @@ against the listing dates, the measurement that proves them (``sweep`` in the su
 - **backfill** (``usa-wa-ocrfiles-backfill.timer``, ``--max-requests 1600``): the bulk. Resumable,
   since the store is the plan.
 - **refresh** (the nightly stage, the default, ``--max-requests 600``): the same planner,
-  capped to fit the nightly's 30-minute bound (brief review, item 4). While a code's backfill is
-  outstanding (its root never fetched, or more than :data:`BACKFILL_LIMIT` resources never
-  fetched), the refresh only probes that code: the bulk is the backfill unit's, under the
-  approved per-night cap (item 5).
+  capped to fit the nightly's 30-minute bound (brief review, item 4).
+
+**Each code is one mode's at a time** (brief review, item 5; review finding 3): the backfill's
+until a run finds the code's snapshot complete and leaves its marker
+(:func:`backfill_marker`), the refresh's after. The mode a code isn't with only probes it, so
+the two never add up past the approved per-night cap. A lost marker comes back with the next
+run that finds the code complete.
 
 **Recorded entry by entry, never through** :func:`~clearinghouse_core.rawstore.record_fetch`:
 it carries no ``extra``, and the validators live there (spec § Validators and 304s). A 200
 records the bytes with ``etag``/``last_modified`` and the ``listed_modified`` its listing
 showed; a 304 records ``skipped`` with ``not_modified``; a failure records ``err`` and is asked
-again next run. No resource is asked twice in one run. Manifests close every :data:`CHUNK`
-entries, so a crash loses little.
+again next run. A digest the server answers 404 for is ``absent`` (``err`` with ``absent``):
+the run that finds it is degraded, and it is settled until the next publication (review
+finding 2). A probe is conditional only when the held publish-info wire reads (finding 1), and
+a listing that names nothing is unreadable (finding 4). No resource is asked twice in one
+run. Manifests close every :data:`CHUNK` entries, so a crash loses little.
 
 **One job on the host at a time.** The refresh and the backfill share one ``flock``
 (:func:`lock_path`). A refresh that finds it held skips (exit 0, logged); a backfill fails.
 
-Exit ``0``: complete, paused at its cap, or deferred to the backfill. Exit ``4``
+Exit ``0``: complete, paused at its cap, or the code is the other mode's. Exit ``4``
 (:data:`~clearinghouse_core.job.EXIT_DEGRADED`): a probe failed or was unreadable, a listing was
-unreadable, or a fetch failed (each is asked again next run). Exit ``1``: a backfill found the
-lock held, or a crash.
+unreadable, or a fetch failed (each is asked again next run), or a digest was found absent.
+Exit ``1``: a backfill found the lock held, or a crash.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -86,13 +96,18 @@ from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     parse_publish_info,
 )
 from usa_wa_adapter_legislature.ocrfiles.resources import (
+    KIND_ROOT,
+    KIND_TITLE,
     chapter_digest_id,
+    parse_resource_id,
     publish_id,
     root_id,
     title_digest_id,
     title_listing_id,
 )
 from usa_wa_adapter_legislature.ocrfiles.snapshot import (
+    ABSENT_KEY,
+    ATTEMPT_ABSENT,
     ATTEMPT_ERR,
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
@@ -127,10 +142,6 @@ DEFAULT_MAX_REQUESTS = {MODE_REFRESH: 600, MODE_BACKFILL: 1600}
 #: backfill's fits its unit's TimeoutStartSec.
 DEFAULT_BUDGET_MINUTES = {MODE_REFRESH: 12.0, MODE_BACKFILL: 50.0}
 
-#: More resources never fetched than this is a backfill's worth, left to the backfill unit; a
-#: handful (the chapters a publication adds) is the refresh's.
-BACKFILL_LIMIT = 100
-
 #: The codes whose directory dates are proven a change signal: two currency changes whose sweep
 #: found no changed digest the listing dates missed (spec § Harvest and refresh). Empty until
 #: measured; a later change adds a code beside its coverage claim.
@@ -142,12 +153,17 @@ CHUNK = 200
 #: The ``flock`` the refresh and the backfill share, in the statute store's directory.
 LOCK_NAME = ".ocrfiles.lock"
 
+#: In each code's store directory once a run finds its snapshot complete: the code is the
+#: refresh's from then on.
+MARKER_NAME = ".backfill-complete.json"
+
 PROBE_OK = "ok"
 PROBE_NOT_MODIFIED = "not-modified"
 PROBE_FAILED = "failed"
 PROBE_UNREADABLE = "unreadable"
 
-DEFERRED = "the backfill is outstanding"
+DEFERRED_TO_BACKFILL = "the backfill is outstanding"
+DEFERRED_TO_REFRESH = "the backfill is complete: the refresh's"
 
 _NEED_NEW = "new"
 _NEED_CONFIRM = "confirm"
@@ -156,6 +172,15 @@ _NEED_CONFIRM = "confirm"
 def lock_path(root: Path | str) -> Path:
     """The one lock both modes take."""
     return RawStore(root, STATUTE.slug).source_dir / LOCK_NAME
+
+
+def backfill_marker(root: Path | str, code: OcrCode) -> Path:
+    """The file that hands ``code`` from the backfill to the refresh."""
+    return RawStore(root, code.slug).source_dir / MARKER_NAME
+
+
+def _now() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 class _CapReached(Exception):
@@ -176,9 +201,13 @@ class OcrHarvestSummary:
 
     @property
     def degraded(self) -> bool:
-        """A probe failed or unreadable, a listing unreadable, or a fetch failed."""
+        """A probe failed or unreadable, a listing unreadable, a fetch failed, or a digest
+        found absent."""
         return any(
-            out["probe"] in (PROBE_FAILED, PROBE_UNREADABLE) or out["unreadable"] or out["errors"]
+            out["probe"] in (PROBE_FAILED, PROBE_UNREADABLE)
+            or out["unreadable"]
+            or out["errors"]
+            or out["absent"]
             for out in self.codes.values()
         )
 
@@ -196,6 +225,8 @@ def _outcome() -> dict[str, Any]:
         "errors": 0,
         "error_ids": [],
         "unreadable": [],
+        "absent": [],
+        "absent_held": [],
         "titles": 0,
         "chapters": 0,
         "outstanding": None,
@@ -256,9 +287,16 @@ class _CodeHarvest:
     # -- requests ---------------------------------------------------------------------------
 
     async def _get(
-        self, rid: str, url: str, *, listed: str | None, conditional: bool
+        self,
+        rid: str,
+        url: str,
+        *,
+        listed: str | None,
+        conditional: bool,
+        absent_ok: bool = False,
     ) -> OcrFetched | None:
-        """GET one resource and record the answer; ``None`` when it failed."""
+        """GET one resource and record the answer; ``None`` when it failed. With
+        ``absent_ok`` (a digest), a 404 is recorded ``absent`` rather than failed."""
         if self.client.requests >= self.max_requests:
             raise _CapReached(f"the {self.max_requests}-request cap is spent")
         if (spent := self.over_budget()) is not None:
@@ -273,6 +311,12 @@ class _CodeHarvest:
             )
         except (httpx.HTTPError, ValueError) as exc:
             detail = f"{type(exc).__name__}: {exc}"
+            if absent_ok and _is_404(exc):
+                logger.warning("ocrfiles_absent", extra={"resource_id": rid, "url": url})
+                extra = {"error": detail, ABSENT_KEY: True}
+                self._record(rid, None, url=url, status="err", listed=listed, extra=extra)
+                self.out["absent"].append(rid)
+                return None
             logger.warning("ocrfiles_fetch_failed", extra={"resource_id": rid, "detail": detail})
             self._record(rid, None, url=url, status="err", listed=listed, extra={"error": detail})
             self.out["errors"] += 1
@@ -313,6 +357,8 @@ class _CodeHarvest:
             rid, wire, url=url, status=status, content_type=content_type, extra=extra
         )
         kind = {"ok": ATTEMPT_OK, "skipped": ATTEMPT_NOT_MODIFIED, "err": ATTEMPT_ERR}[status]
+        if extra.get(ABSENT_KEY):
+            kind = ATTEMPT_ABSENT
         self.state.add(
             Attempt(
                 resource_id=rid,
@@ -332,7 +378,9 @@ class _CodeHarvest:
     async def probe(self) -> Anchor | None:
         """The publish-info's conditional GET; the anchor it leaves, or ``None``."""
         rid = publish_id(self.code.cite)
-        fetched = await self._get(rid, self.code.publish_url, listed=None, conditional=True)
+        fetched = await self._get(
+            rid, self.code.publish_url, listed=None, conditional=self._held_publish_reads(rid)
+        )
         if fetched is None:
             self.out["probe"] = PROBE_FAILED
             return None
@@ -356,18 +404,42 @@ class _CodeHarvest:
             self.out["wsr_issue"] = anchor.info.wsr_issue
         return anchor
 
+    def _held_publish_reads(self, rid: str) -> bool:
+        """Whether the held publish-info wire reads. Its validators would answer the same
+        unreadable bytes with a quiet 304 (review finding 1), so only then is the probe
+        conditional."""
+        held = self.state.history(rid).newest_ok
+        if held is None:
+            return False
+        try:
+            parse_publish_info(self.state.wire(held))
+        except UnreadablePublishInfo:
+            return False
+        return True
+
     # -- listings ---------------------------------------------------------------------------
 
     def _held_listing(self, rid: str, since: str | None) -> list[ListingEntry] | None:
         """The newest ok listing wire (fetched at or after ``since``, when given), read; ``None``
-        when there is none, or the newest doesn't read as a listing."""
+        when there is none, the newest doesn't read as a listing, or it names nothing: a root
+        without a title, a title without a digest or a chapter (review finding 4)."""
         held = self.state.history(rid).newest_ok
         if held is None or (since is not None and held.fetched_at < since):
             return None
         try:
-            return parse_listing(self.state.wire(held), held.url)
+            entries = parse_listing(self.state.wire(held), held.url)
         except UnreadableListing:
             return None
+        return entries if self._names_something(rid, entries) else None
+
+    def _names_something(self, rid: str, entries: list[ListingEntry]) -> bool:
+        resource = parse_resource_id(rid)
+        if resource.kind == KIND_ROOT:
+            return bool(root_titles(entries, self.code.label))
+        if resource.kind == KIND_TITLE:
+            contents = title_contents(entries, self.code.label, resource.number)
+            return contents.digest is not None or bool(contents.chapters)
+        return True
 
     async def _listing(
         self, rid: str, url: str, anchor: Anchor, *, listed: str | None
@@ -380,7 +452,9 @@ class _CodeHarvest:
             return None
         entries = self._held_listing(rid, anchor.at)
         if entries is None:
-            self.out["unreadable"].append(f"{rid}: not a directory listing ({url})")
+            self.out["unreadable"].append(
+                f"{rid}: not a directory listing, or one naming nothing ({url})"
+            )
             logger.warning("ocrfiles_unreadable", extra={"resource_id": rid, "url": url})
         return entries
 
@@ -388,6 +462,8 @@ class _CodeHarvest:
 
     def _need(self, rid: str, listed: str, anchor: Anchor) -> str | None:
         history = self.state.history(rid)
+        if history.absent_since(anchor.at):
+            return None
         if history.newest_ok is None:
             return _NEED_NEW
         if history.confirmed_since(anchor.at):
@@ -405,7 +481,11 @@ class _CodeHarvest:
         before = history.newest_ok
         was_listed = history.newest_confirmation.listed_modified if before else None
         fetched = await self._get(
-            rid, digest_url(entry), listed=entry.modified, conditional=need == _NEED_CONFIRM
+            rid,
+            digest_url(entry),
+            listed=entry.modified,
+            conditional=need == _NEED_CONFIRM,
+            absent_ok=True,
         )
         if fetched is None:
             return
@@ -423,26 +503,6 @@ class _CodeHarvest:
             logger.info("ocrfiles_changed_unlisted", extra={"resource_id": rid})
 
     # -- the plan ---------------------------------------------------------------------------
-
-    def never_fetched(self) -> int | None:
-        """Resources the newest listings name that were never fetched; ``None`` when the root
-        never was."""
-        cite, label = self.code.cite, self.code.label
-        root = self._held_listing(root_id(cite), None)
-        if root is None:
-            return None
-        count = 0
-        for title, _entry in root_titles(root, label):
-            entries = self._held_listing(title_listing_id(cite, title), None)
-            if entries is None:
-                count += 1
-                continue
-            contents = title_contents(entries, label, title)
-            rids = [chapter_digest_id(cite, c) for c, _ in contents.chapters]
-            if contents.digest is not None:
-                rids.append(title_digest_id(cite, title))
-            count += sum(self.state.history(r).newest_ok is None for r in rids)
-        return count
 
     async def work(self, anchor: Anchor) -> None:
         """Root, title listings, title digests, then chapter digests, as of ``anchor``."""
@@ -486,8 +546,29 @@ class _CodeHarvest:
             if contents.digest is not None:
                 pairs.append((title_digest_id(cite, title), contents.digest))
             outstanding += sum(self._need(r, e.modified, anchor) is not None for r, e in pairs)
+            self.out["absent_held"] += [
+                r for r, _ in pairs if self.state.history(r).absent_since(anchor.at)
+            ]
         self.out["outstanding"] = outstanding
         self.out["complete"] = outstanding == 0
+        if self.out["complete"]:
+            self._mark(anchor)
+
+    @property
+    def marker(self) -> Path:
+        """This code's :func:`backfill_marker`."""
+        return self.store.source_dir / MARKER_NAME
+
+    def _mark(self, anchor: Anchor) -> None:
+        """Hand the code to the refresh, once (written whole, then renamed into place)."""
+        if self.marker.exists():
+            return
+        self.marker.parent.mkdir(parents=True, exist_ok=True)
+        body = {"anchor_at": anchor.at, "completed_at": _now()}
+        partial = self.marker.with_suffix(".partial")
+        partial.write_text(json.dumps(body, indent=2) + "\n")
+        os.replace(partial, self.marker)
+        logger.info("ocrfiles_backfill_complete", extra={"code": self.code.cite, **body})
 
     def close(self) -> None:
         self.recorder.close()
@@ -500,7 +581,6 @@ async def harvest_ocrfiles_raw(
     codes: Sequence[OcrCode] = OCR_CODES,
     max_requests: int | None = None,
     budget_minutes: float | None = None,
-    backfill_limit: int = BACKFILL_LIMIT,
     clock: Callable[[], float] = time.monotonic,
 ) -> OcrHarvestSummary:
     """Probe every code, then fetch what each lacks, until done or the cap or the budget is
@@ -534,11 +614,13 @@ async def harvest_ocrfiles_raw(
                 anchor = anchors[harvest.code.cite]
                 if anchor is None:
                     continue
-                if mode == MODE_REFRESH:
-                    pending = harvest.never_fetched()
-                    if pending is None or pending > backfill_limit:
-                        harvest.out["deferred"] = DEFERRED
-                        continue
+                marked = harvest.marker.exists()
+                if mode == MODE_REFRESH and not marked:
+                    harvest.out["deferred"] = DEFERRED_TO_BACKFILL
+                    continue
+                if mode == MODE_BACKFILL and marked:
+                    harvest.out["deferred"] = DEFERRED_TO_REFRESH
+                    continue
                 await harvest.work(anchor)
         except _CapReached as reached:
             summary.paused = str(reached)
@@ -559,6 +641,10 @@ async def harvest_ocrfiles_raw(
         },
     )
     return summary
+
+
+def _is_404(exc: Exception) -> bool:
+    return isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 404
 
 
 def _add_args(parser: argparse.ArgumentParser) -> None:
@@ -593,12 +679,6 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
             f"{DEFAULT_BUDGET_MINUTES[MODE_REFRESH]:g} refresh, "
             f"{DEFAULT_BUDGET_MINUTES[MODE_BACKFILL]:g} backfill)."
         ),
-    )
-    parser.add_argument(
-        "--backfill-limit",
-        type=int,
-        default=BACKFILL_LIMIT,
-        help="refresh only: defer a code with more than this many resources never fetched.",
     )
     parser.add_argument("--root", default=None, help="Raw store root (default USA_WA_RAW_ROOT).")
     parser.add_argument(
@@ -635,7 +715,6 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
             codes=codes,
             max_requests=args.max_requests,
             budget_minutes=args.budget_minutes,
-            backfill_limit=args.backfill_limit,
         )
     return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)
 
@@ -643,8 +722,9 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
 def main(argv: list[str] | None = None) -> int:
     """Harvest the RCW and the WAC's index wires into the raw store.
 
-    Exit ``0`` complete, paused or deferred · ``1`` a backfill found the lock held, or a crash
-    · ``4`` (:data:`~clearinghouse_core.job.EXIT_DEGRADED`) a probe, listing or fetch failed.
+    Exit ``0`` complete, paused or the other mode's · ``1`` a backfill found the lock held, or a
+    crash · ``4`` (:data:`~clearinghouse_core.job.EXIT_DEGRADED`) a probe, listing or fetch
+    failed, or a digest was found absent.
     """
     return run_job(
         JOB_SLUG,

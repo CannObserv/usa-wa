@@ -8,7 +8,7 @@ from collections.abc import Iterator
 
 import pytest
 import respx
-from ocrfiles_fakes import HOST, NEW, FakeOcrServer, small_rcw, small_wac
+from ocrfiles_fakes import HOST, NEW, FakeCode, FakeOcrServer, empty_listing, small_rcw, small_wac
 
 from clearinghouse_core.job import EXIT_DEGRADED, EXIT_FAILED, EXIT_OK
 from clearinghouse_core.rawstore import PROVENANCE_FETCHED, PROVENANCE_KEY, RawStore
@@ -17,12 +17,17 @@ from usa_wa_adapter_legislature.committee_actions.raw_backfill import exclusive_
 from usa_wa_adapter_legislature.ocrfiles import raw_harvest as raw_harvest_module
 from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, STATUTE
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
+    DEFERRED_TO_BACKFILL,
+    DEFERRED_TO_REFRESH,
     LOCK_NAME,
     MODE_BACKFILL,
     MODE_REFRESH,
+    backfill_marker,
     harvest_ocrfiles_raw,
     lock_path,
 )
+
+PUBLISH_RCW = "https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/RcwPublishInfo.xml"
 
 
 @pytest.fixture
@@ -179,20 +184,51 @@ class TestRefresh:
     async def test_while_the_backfill_is_outstanding_it_only_probes(self, tmp_path, published):
         summary = await _refresh(tmp_path)
         assert summary.requests == 2
-        assert summary.codes["rcw"]["deferred"] == "the backfill is outstanding"
+        assert summary.codes["rcw"]["deferred"] == DEFERRED_TO_BACKFILL
         assert not summary.degraded
 
-    async def test_a_few_new_resources_are_its_own_to_fetch(self, tmp_path, published) -> None:
-        """A handful never fetched (new chapters after the backfill) is the refresh's; a
-        backfill's worth is left to the backfill unit."""
-        await _backfill(tmp_path, cap=6, codes=(STATUTE,))  # every RCW chapter outstanding
-        summary = await _refresh(tmp_path, codes=(STATUTE,), backfill_limit=3)
-        assert summary.codes["rcw"]["deferred"] is None
-        assert summary.codes["rcw"]["complete"]
+    async def test_a_nearly_done_backfill_is_still_the_backfills(self, tmp_path, server):
+        """Review finding 3: a currency move late in the backfill must not hand the sweep to
+        the refresh, whose 600 would ride on top of the backfill's approved 1,600 a day."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path, cap=8, codes=(STATUTE,))  # all but one RCW digest
+        assert not backfill_marker(tmp_path, STATUTE).exists()
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        server.requests.clear()
+        summary = await _refresh(tmp_path, codes=(STATUTE,))
+        assert summary.codes["rcw"]["deferred"] == DEFERRED_TO_BACKFILL
+        assert summary.requests == 1  # the probe
 
-    async def test_a_root_never_fetched_is_the_backfills(self, tmp_path, published) -> None:
-        summary = await _refresh(tmp_path, codes=(CODE,), backfill_limit=1000)
-        assert summary.codes["wac"]["deferred"] == "the backfill is outstanding"
+    async def test_a_complete_backfill_hands_the_code_to_the_refresh(self, tmp_path, server):
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        marker = json.loads(backfill_marker(tmp_path, STATUTE).read_text())
+        assert marker["anchor_at"] and marker["completed_at"]
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)
+        server.requests.clear()
+        backfill = await _backfill(tmp_path)
+        assert backfill.codes["rcw"]["deferred"] == DEFERRED_TO_REFRESH
+        assert backfill.requests == 2  # the probes: the sweep is the refresh's
+        refresh = await _refresh(tmp_path)
+        assert refresh.codes["rcw"]["deferred"] is None
+        assert refresh.codes["rcw"]["complete"] is True
+
+    async def test_a_lost_marker_comes_back_with_the_next_complete_tally(
+        self, tmp_path, published
+    ) -> None:
+        """A restored store without its marker costs one probe-only night, not the code."""
+        await _backfill(tmp_path)
+        backfill_marker(tmp_path, STATUTE).unlink()
+        summary = await _refresh(tmp_path)
+        assert summary.codes["rcw"]["deferred"] == DEFERRED_TO_BACKFILL
+        assert summary.codes["rcw"]["complete"] is True
+        assert backfill_marker(tmp_path, STATUTE).exists()
 
     async def test_a_currency_move_relists_and_sweeps_every_digest(self, tmp_path, server):
         rcw, wac = small_rcw(), small_wac()
@@ -260,7 +296,7 @@ class TestRefresh:
 class TestFailures:
     async def test_a_failed_digest_is_recorded_counted_and_retried(self, tmp_path, published):
         url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
-        held = published.files.pop(url)
+        published.files[url].status = 500
         summary = await _backfill(tmp_path)
         out = summary.codes["rcw"]
         assert out["errors"] == 1
@@ -269,14 +305,72 @@ class TestFailures:
         assert summary.degraded
         [err] = [e for e in _entries(tmp_path, STATUTE) if e["status"] == "err"]
         assert err["resource_id"] == "rcw-digest:15.140"
-        assert "404" in err["error"]
-        published.files[url] = held
+        assert "500" in err["error"]
+        published.files[url].status = 200
         published.requests.clear()
         again = await _backfill(tmp_path)
         assert again.codes["rcw"]["complete"] is True
         assert [p for p in published.paths() if p.endswith(".htm")] == [
             "/Law/RCW/RCW  15  TITLE/RCW  15 . 140  CHAPTER/RCW  15 . 140  CHAPTER.htm"
         ]
+
+    async def test_a_404_digest_is_absent_alerts_once_and_stays_listed(self, tmp_path, published):
+        """Review finding 2: a digest the listing names but the server lacks degrades the run
+        that finds it, then is settled for that publication (listed, never re-asked)."""
+        url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
+        del published.files[url]
+        summary = await _backfill(tmp_path)
+        out = summary.codes["rcw"]
+        assert out["absent"] == ["rcw-digest:15.140"]
+        assert out["errors"] == 0
+        assert summary.degraded
+        assert out["complete"] is True
+        assert out["absent_held"] == ["rcw-digest:15.140"]
+        published.requests.clear()
+        quiet = await _refresh(tmp_path)
+        assert quiet.requests == 2
+        assert not quiet.degraded
+        assert quiet.codes["rcw"]["absent"] == []
+        assert quiet.codes["rcw"]["absent_held"] == ["rcw-digest:15.140"]
+
+    async def test_an_absent_digest_is_asked_again_at_the_next_publication(
+        self, tmp_path, server
+    ) -> None:
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if "15%20.%20140" in u and u.endswith(".htm"))
+        del server.files[url]
+        await _backfill(tmp_path)
+        rcw.currency = "December 20, 2026"
+        rcw.publish(server)  # the digest is back
+        summary = await _refresh(tmp_path)
+        assert summary.codes["rcw"]["new"] == 1
+        assert summary.codes["rcw"]["absent_held"] == []
+
+    async def test_a_root_listing_no_titles_is_unreadable(self, tmp_path, server) -> None:
+        """Review finding 4: a listing that parses but names nothing is no complete code."""
+        FakeCode("RCW", "December 9, 2026", {}).publish(server)
+        small_wac().publish(server)
+        summary = await _backfill(tmp_path, codes=(STATUTE,))
+        out = summary.codes["rcw"]
+        assert out["unreadable"]
+        assert summary.degraded
+        assert out["complete"] is False
+        assert out["outstanding"] is None
+        assert not backfill_marker(tmp_path, STATUTE).exists()
+        small_rcw().publish(server)
+        server.requests.clear()
+        again = await _backfill(tmp_path, codes=(STATUTE,))
+        assert "/Law/RCW/" in server.paths()  # asked again, not held
+        assert again.codes["rcw"]["complete"] is True
+
+    async def test_an_empty_title_listing_is_unreadable(self, tmp_path, published) -> None:
+        url = next(u for u in published.files if u.endswith("9A%20%20TITLE/"))
+        published.files[url].body = empty_listing("/Law/RCW/RCW  9A  TITLE/")
+        summary = await _backfill(tmp_path, codes=(STATUTE,))
+        assert summary.codes["rcw"]["unreadable"]
+        assert summary.codes["rcw"]["complete"] is False
 
     async def test_a_failed_probe_stops_that_code_and_no_other(self, tmp_path, published) -> None:
         published.files[
@@ -289,11 +383,27 @@ class TestFailures:
         assert summary.degraded
 
     async def test_an_unreadable_probe_is_degraded(self, tmp_path, published) -> None:
-        url = "https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/RcwPublishInfo.xml"
-        published.files[url].body = b"<html>maintenance</html>"
+        published.files[PUBLISH_RCW].body = b"<html>maintenance</html>"
         summary = await _backfill(tmp_path)
         assert summary.codes["rcw"]["probe"] == "unreadable"
         assert summary.degraded
+
+    async def test_an_unreadable_probe_is_asked_in_full_until_it_reads(self, tmp_path, published):
+        """Review finding 1: the held wire's validators would turn tomorrow's same bad answer
+        into a quiet 304; an unreadable held wire is asked for unconditionally."""
+        good = published.files[PUBLISH_RCW].body
+        published.files[PUBLISH_RCW].body = b"<html>maintenance</html>"
+        await _backfill(tmp_path)
+        published.requests.clear()
+        again = await _backfill(tmp_path)
+        assert again.codes["rcw"]["probe"] == "unreadable"
+        assert again.degraded
+        rcw_probe = next(r for r in published.requests if r.url.path.endswith("RcwPublishInfo.xml"))
+        assert "if-none-match" not in rcw_probe.headers
+        published.files[PUBLISH_RCW].body = good
+        healed = await _backfill(tmp_path)
+        assert healed.codes["rcw"]["probe"] == "ok"
+        assert healed.codes["rcw"]["complete"] is True
 
     async def test_an_unreadable_listing_is_degraded_and_asked_again(self, tmp_path, published):
         url = next(u for u in published.files if u.endswith("9A%20%20TITLE/"))

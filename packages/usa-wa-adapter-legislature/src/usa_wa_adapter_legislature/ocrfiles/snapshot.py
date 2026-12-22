@@ -12,7 +12,10 @@ per-resource history, oldest first:
   server sent them;
 - ``not-modified``: a 304, recorded ``skipped`` with ``extra.not_modified`` (spec § Validators
   and 304s), which keeps the previous body as the newest ok wire;
-- ``err``: a failed fetch.
+- ``err``: a failed fetch;
+- ``absent``: a digest its listing named that the server answered 404 for, recorded ``err``
+  with ``extra.absent`` (review finding 2). It confirms no held wire, but settles the resource
+  for the publication it was asked in: staging builds that chapter from nothing.
 
 A digest's or listing's entry also carries ``listed_modified``: the directory date its listing
 showed when it was fetched, which the directory-date check compares (spec § Harvest and
@@ -41,12 +44,14 @@ from usa_wa_adapter_legislature.ocrfiles.resources import publish_id
 ATTEMPT_OK = "ok"
 ATTEMPT_NOT_MODIFIED = "not-modified"
 ATTEMPT_ERR = "err"
+ATTEMPT_ABSENT = "absent"
 
 #: The manifest ``extra`` keys the harvest writes.
 NOT_MODIFIED_KEY = "not_modified"
 ETAG_KEY = "etag"
 LAST_MODIFIED_KEY = "last_modified"
 LISTED_MODIFIED_KEY = "listed_modified"
+ABSENT_KEY = "absent"
 
 
 @dataclass(frozen=True)
@@ -77,12 +82,20 @@ class History:
     @property
     def newest_confirmation(self) -> Attempt | None:
         """The newest attempt that showed the held wire current: a 200 or a 304."""
-        return next((a for a in reversed(self.attempts) if a.status != ATTEMPT_ERR), None)
+        return next(
+            (a for a in reversed(self.attempts) if a.status in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED)),
+            None,
+        )
 
     def confirmed_since(self, at: str) -> bool:
         """Whether a 200 or a 304 landed at or after ``at`` (a manifest timestamp)."""
         newest = self.newest_confirmation
         return newest is not None and newest.fetched_at >= at
+
+    def absent_since(self, at: str) -> bool:
+        """Whether the newest answer (failures aside) is a 404 landed at or after ``at``."""
+        newest = next((a for a in reversed(self.attempts) if a.status != ATTEMPT_ERR), None)
+        return newest is not None and newest.status == ATTEMPT_ABSENT and newest.fetched_at >= at
 
 
 @dataclass(frozen=True)
@@ -101,7 +114,7 @@ def _attempt(entry: dict) -> Attempt | None:
     elif status == "skipped" and entry.get(NOT_MODIFIED_KEY):
         kind = ATTEMPT_NOT_MODIFIED
     elif status == "err":
-        kind = ATTEMPT_ERR
+        kind = ATTEMPT_ABSENT if entry.get(ABSENT_KEY) else ATTEMPT_ERR
     else:
         return None
     return Attempt(

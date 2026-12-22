@@ -9,6 +9,8 @@ from ocrfiles_fakes import ocr_wire
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.ocrfiles.coverage import STATUTE
 from usa_wa_adapter_legislature.ocrfiles.snapshot import (
+    ABSENT_KEY,
+    ATTEMPT_ABSENT,
     ATTEMPT_ERR,
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
@@ -68,6 +70,39 @@ class TestAttempts:
         assert history.newest_confirmation.status == ATTEMPT_NOT_MODIFIED
         assert history.confirmed_since("2026-12-02T08:00:00.000000Z")
         assert not history.confirmed_since("2026-12-02T09:00:00.000000Z")
+
+    def test_a_404_is_absent_and_resolves_its_publication_only(self, tmp_path) -> None:
+        """A digest the listing names but the server 404s (review finding 2) is ``absent``:
+        no confirmation of a held wire, but settled for the publication it was asked in."""
+        store = _store(tmp_path)
+        run = store.open_run()
+        run.record(DIGEST, b"<html>v1</html>", url=DIGEST_URL, fetched_at=_at(1))
+        run.record(
+            DIGEST,
+            None,
+            url=DIGEST_URL,
+            status="err",
+            fetched_at=_at(3),
+            extra={"error": "HTTPStatusError: 404", ABSENT_KEY: True},
+        )
+        run.close()
+        history = CodeState.load(store, STATUTE).history(DIGEST)
+        assert [a.status for a in history.attempts] == [ATTEMPT_OK, ATTEMPT_ABSENT]
+        assert history.newest_confirmation.status == ATTEMPT_OK
+        assert not history.confirmed_since("2026-12-02T08:00:00.000000Z")
+        assert history.absent_since("2026-12-02T08:00:00.000000Z")
+        assert not history.absent_since("2026-12-04T08:00:00.000000Z")
+
+    def test_a_later_answer_ends_an_absence(self, tmp_path) -> None:
+        store = _store(tmp_path)
+        run = store.open_run()
+        run.record(
+            DIGEST, None, url=DIGEST_URL, status="err", fetched_at=_at(1), extra={ABSENT_KEY: True}
+        )
+        run.record(DIGEST, b"<html>v1</html>", url=DIGEST_URL, fetched_at=_at(2))
+        run.close()
+        history = CodeState.load(store, STATUTE).history(DIGEST)
+        assert not history.absent_since("2026-11-30T08:00:00.000000Z")
 
     def test_attempts_order_by_time_across_runs(self, tmp_path) -> None:
         store = _store(tmp_path)
