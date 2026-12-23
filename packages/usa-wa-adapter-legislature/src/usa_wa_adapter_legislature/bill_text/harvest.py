@@ -24,7 +24,9 @@ is new or changed.
 **Politeness.** The client and its one-a-second limiter are ``ocrfiles``', and so is the lock, so
 one job at a time asks the host; a held lock is waited for (:data:`LOCK_WAIT`), then reported. No
 run takes the UTC day past :data:`DAILY_CAP` requests, both modes and every retry counted, read
-from the manifests. :data:`MAX_FAILURES_IN_A_ROW` stops a run against a failing server.
+from the manifests; history leaves the nightly what it still needs of the day.
+:data:`MAX_FAILURES_IN_A_ROW` stops a run against a failing server; a document already known to
+fail doesn't count, so a few bad files can't hold up the rest.
 
 **The change check sends the date and never the** ``ETag``, which this server changes from one
 answer to the next for one unchanged file (audit, finding 8).
@@ -32,7 +34,10 @@ answer to the next for one unchanged file (audit, finding 8).
 **Every request is recorded** with the list row that led to it, the date sent, the answer's
 validators and the HTTP requests it took. A 200 with no ``Last-Modified``, or no bytes, is not a
 file: ``err``, asked again. A 404 is ``absent``: the first degrades the run, the second settles
-it. Manifests close every :data:`CHUNK` entries, so a crash loses little.
+it. Before a second 404, or the fifth in a row, is believed, the server is asked for a file it is
+known to hold (:meth:`_Harvest._server_check`); if that is gone too, the 404 is the server's
+fault, not the file's, and the run stops. Manifests close every :data:`CHUNK` entries, so a
+crash loses little.
 
 Exit ``0``: done, paused at a cap, the budget or the guard, or history in a quiet period. Exit
 ``4`` (:data:`~clearinghouse_core.job.EXIT_DEGRADED`): a fetch or a list failed, a list was
@@ -50,7 +55,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from datetime import time as clock_time
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 import httpx
 
@@ -82,10 +87,14 @@ from usa_wa_adapter_legislature.bill_text.plan import (
     MODE_KEY,
     NOT_MODIFIED_KEY,
     REQUESTS_KEY,
+    UNREADABLE_KEY,
     Ask,
     ListedDocument,
     TextState,
     attempt_from_entry,
+    awaits_second_404,
+    is_failing,
+    is_known_unreadable,
     is_lagging,
     is_settled_absent,
     plan,
@@ -120,8 +129,11 @@ from usa_wa_common.legislative_calendar import SITE_TZ, harvest_biennium
 
 logger = get_logger(__name__)
 
-#: Stable ledger identity (#178), both modes: each run's counters name its ``mode``.
+#: Stable ledger identity (#178), the nightly's.
 JOB_SLUG = "bill-text-harvest"
+#: History's own: ``/health/jobs`` shows a slug's latest run, and history's would hide a failed
+#: nightly every afternoon.
+HISTORY_JOB_SLUG = "bill-text-history"
 
 MODE_NIGHTLY = "nightly"
 MODE_HISTORY = "history"
@@ -153,12 +165,23 @@ PIPELINE_TIME = clock_time(8, 0)
 #: How long the nightly waits for a running pipeline to fetch its lists: past the pipeline's own
 #: TimeoutStartSec (30 minutes).
 LIST_WAIT = timedelta(minutes=35)
+#: How long it waits for a pipeline that hasn't started. After a reboot both timers catch up at
+#: once, each after its own random delay of up to 5 minutes.
+START_WAIT = timedelta(minutes=6)
 #: How long either mode waits for the host's lock.
 LOCK_WAIT = timedelta(minutes=10)
 POLL_SECONDS = 30.0
 
 #: Failed fetches in a row, retries spent, after which the server is left alone until next run.
 MAX_FAILURES_IN_A_ROW = 5
+
+#: Held files asked for, at most, to tell a missing file from a server that finds none.
+CHECK_FILES = 3
+SERVER_CHECK_KEY = "server_check"
+
+#: Days on which an empty list is believed: every biennium listed has documents of its class, as
+#: far as we know, so one empty answer is more likely an outage.
+EMPTY_SETTLES = 2
 
 #: Entries per manifest: a crash loses at most this many records (the objects stay).
 CHUNK = 200
@@ -173,7 +196,8 @@ LIST_MISSING = "missing"
 LIST_HELD = "held"
 LIST_FETCHED = "fetched"
 LIST_FAILED = "failed"
-_LIST_FAULTS = frozenset({LIST_STALE, LIST_MISSING, LIST_FAILED})
+LIST_EMPTY = "empty"
+_LIST_FAULTS = frozenset({LIST_STALE, LIST_MISSING, LIST_FAILED, LIST_EMPTY})
 
 _sleep = asyncio.sleep
 
@@ -242,11 +266,15 @@ class BienniumCounts:
     lagging: int = 0
     errors: int = 0
     error_ids: list[str] = field(default_factory=list)
+    #: Documents whose last fetch failed, this run or an earlier one.
+    failing: int = 0
     #: 404s this run that aren't settled yet.
     absent: list[str] = field(default_factory=list)
     absent_settled: int = 0
     #: List rows naming a file somewhere else.
     unreadable_rows: int = 0
+    #: Those seen for the first time, the only ones that degrade the run.
+    unreadable_new: int = 0
     #: Listed with no URL: nothing to ask for.
     no_url: int = 0
     bytes: int = 0
@@ -259,9 +287,14 @@ class BienniumCounts:
         return bool(
             self.errors
             or self.absent
-            or self.unreadable_rows
+            or self.unreadable_new
             or _LIST_FAULTS.intersection(self.lists.values())
         )
+
+    @property
+    def complete(self) -> bool:
+        """Nothing left to fetch. A lagging document has a copy, and is only watched."""
+        return not (self.degraded or self.outstanding or self.failing)
 
 
 @dataclass
@@ -275,6 +308,8 @@ class TextHarvestSummary:
     daily_used: int = 0
     requests: int = 0
     paused: str | None = None
+    #: Every biennium the run was given is finished: the sign to retire the history timer.
+    complete: bool = False
     bienniums: dict[str, BienniumCounts] = field(default_factory=dict)
 
     @property
@@ -312,6 +347,7 @@ class _Harvest:
         self.text = text
         self.roller = RunRoller(text, every=CHUNK, guard=guard, clock=clock)
         self._failures = 0
+        self._absences = 0
 
     def _check(self) -> None:
         """Raise :class:`Paused` when the run may ask nothing more."""
@@ -330,7 +366,8 @@ class _Harvest:
     async def _history_list(self, kind: _DocumentClass, biennium: str) -> str:
         """The list held, or asked of WSL once."""
         rid = kind.resource_id(biennium)
-        if rid in self.raw.latest():
+        held = self.raw.latest().get(rid)
+        if held is not None and (rid in CLOSED or not self._is_doubtful(kind, rid, held)):
             return LIST_HELD
         self._check()
         self.raw.source_dir.mkdir(parents=True, exist_ok=True)
@@ -353,25 +390,39 @@ class _Harvest:
                 )
             finally:
                 run.close()
-        return LIST_FAILED if outcome.error else LIST_FETCHED
+        if outcome.error:
+            return LIST_FAILED
+        doubtful = self._is_doubtful(kind, rid, self.raw.latest()[rid])
+        return LIST_EMPTY if doubtful else LIST_FETCHED
+
+    def _is_doubtful(self, kind: _DocumentClass, rid: str, held: dict[str, Any]) -> bool:
+        """Whether a held list is empty and WSL hasn't said so on another day too."""
+        if kind.parse(self.raw.read_object(held["sha256"])):
+            return False
+        days = {
+            entry["fetched_at"][:10]
+            for path in self.raw.manifest_paths()
+            for entry in self.raw.read_manifest(path)["entries"]
+            if entry["resource_id"] == rid and entry["sha256"] == held["sha256"]
+        }
+        return len(days) < EMPTY_SETTLES
 
     def _documents(
         self, kind: _DocumentClass, biennium: str, counts: BienniumCounts
     ) -> list[ListedDocument]:
-        """The held list's documents; a row naming a file elsewhere is counted, never asked."""
-        held = self.raw.latest().get(kind.resource_id(biennium))
-        if held is None:
-            return []
-        documents = []
-        for row in kind.parse(self.raw.read_object(held["sha256"])):
-            try:
-                document = ListedDocument.from_row(row, list_fetched_at=held["fetched_at"])
-            except ValueError as exc:
-                counts.unreadable_rows += 1
-                logger.warning("bill_text_row_unreadable", extra={"detail": str(exc)})
+        """The held list's documents; a row naming a file elsewhere is recorded once and never
+        asked for."""
+        documents, unreadable = read_list(self.raw, kind, biennium)
+        for document, url, detail in unreadable:
+            counts.unreadable_rows += 1
+            if is_known_unreadable(document, self.state.of(document)):
                 continue
-            counts.no_url += document.url is None
-            documents.append(document)
+            counts.unreadable_new += 1
+            logger.warning("bill_text_row_unreadable", extra={"detail": detail})
+            extra = {**self._extra(document), UNREADABLE_KEY: True, "error": detail}
+            self._record(document, None, "err", {**extra, REQUESTS_KEY: 0}, url=url)
+            self.roller.tick()
+        counts.no_url += sum(d.url is None for d in documents)
         return documents
 
     # -- a biennium ---------------------------------------------------------------------------
@@ -404,42 +455,38 @@ class _Harvest:
                 counts.captured += any(a.kind == ATTEMPT_OK for a in tries)
                 counts.lagging += is_lagging(document, tries)
                 counts.absent_settled += is_settled_absent(document, tries)
+                counts.failing += is_failing(document, tries)
         if LIST_FAILED in counts.lists.values():
             # Its biennium isn't finished, and the next one's list would ask WSL again.
             raise Paused(f"WSL didn't answer a document list for {biennium}")
 
     # -- a document ---------------------------------------------------------------------------
 
-    async def _ask(self, ask: Ask, counts: BienniumCounts) -> None:
-        """GET one document and record the answer."""
-        document = ask.document
-        before = self.client.requests
-        extra: dict[str, Any] = {
+    def _extra(self, document: ListedDocument) -> dict[str, Any]:
+        """What every entry says of the list row that led to it."""
+        return {
             MODE_KEY: self.summary.mode,
             LISTED_MODIFIED_KEY: document.modified.isoformat() if document.modified else None,
             LISTED_DOCUMENT_KEY: document.row,
             LIST_FETCHED_AT_KEY: document.list_fetched_at,
         }
+
+    async def _ask(self, ask: Ask, counts: BienniumCounts) -> None:
+        """GET one document and record the answer."""
+        document = ask.document
+        before = self.client.requests
+        extra = self._extra(document)
         if ask.if_modified_since is not None:
             extra[IF_MODIFIED_SINCE_KEY] = ask.if_modified_since
         try:
             fetched = await self.client.get(document.url, last_modified=ask.if_modified_since)
-        except RequestLimitReached as exc:  # mid-retry: a pause, recorded for the day's count
-            extra[REQUESTS_KEY] = self.client.requests - before
-            extra["error"] = f"paused mid-retry: {exc}"
-            self._record(document, None, "err", extra)
-            raise Paused(self.limit_reason) from exc
+        except RequestLimitReached as exc:
+            self._cut_short(document, extra, before, exc)
         except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             extra[REQUESTS_KEY] = self.client.requests - before
             extra["error"] = f"{type(exc).__name__}: {exc}"
             if _is_404(exc):
-                extra[ABSENT_KEY] = True
-                self._failures = 0
-                self._record(document, None, "err", extra)
-                if not is_settled_absent(document, self.state.of(document)):
-                    self._show(counts.absent, document)
-                    logger.warning("bill_text_absent", extra={"resource_id": document.resource_id})
-                self.roller.tick()
+                await self._not_found(document, extra, counts, before)
                 return
             self._failed(document, None, extra, counts)
             return
@@ -456,8 +503,66 @@ class _Harvest:
             return
         else:
             self._count_version(document, fetched, extra, counts)
-        self._failures = 0
+        self._failures = self._absences = 0
         self.roller.tick()
+
+    def _cut_short(
+        self, document: ListedDocument, extra: dict[str, Any], before: int, exc: Exception
+    ) -> NoReturn:
+        """The cap was spent partway through: a pause, recorded for the day's count."""
+        extra[REQUESTS_KEY] = self.client.requests - before
+        extra["error"] = f"paused partway: {exc}"
+        self._record(document, None, "err", extra)
+        raise Paused(self.limit_reason) from exc
+
+    async def _not_found(
+        self, document: ListedDocument, extra: dict[str, Any], counts: BienniumCounts, before: int
+    ) -> None:
+        """Record a 404 as the file's absence, once the server is known to be finding files."""
+        self._failures = 0
+        self._absences += 1
+        if (
+            awaits_second_404(document, self.state.of(document))
+            or self._absences >= MAX_FAILURES_IN_A_ROW
+        ):
+            try:
+                finds, extra[SERVER_CHECK_KEY] = await self._server_check()
+            except RequestLimitReached as exc:
+                self._cut_short(document, extra, before, exc)
+            extra[REQUESTS_KEY] = self.client.requests - before
+            if not finds:
+                extra["error"] += "; no file held before was served either"
+                self._record(document, None, "err", extra)
+                counts.errors += 1
+                self._show(counts.error_ids, document)
+                raise Paused("the file server answers 404, and for no file it is known to hold")
+            self._absences = 0
+        extra[ABSENT_KEY] = True
+        self._record(document, None, "err", extra)
+        if not is_settled_absent(document, self.state.of(document)):
+            self._show(counts.absent, document)
+            logger.warning("bill_text_absent", extra={"resource_id": document.resource_id})
+        self.roller.tick()
+
+    async def _server_check(self) -> tuple[bool, list[dict[str, str]]]:
+        """Whether the server still answers for a file it is known to hold, by date, and what it
+        said. The next is tried only after a 404: one held file may have been withdrawn."""
+        said = []
+        for held in self.state.newest_held(CHECK_FILES):
+            try:
+                fetched = await self.client.get(held.url, last_modified=held.served)
+            except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
+                said.append({"url": held.url, "answer": f"{type(exc).__name__}: {exc}"})
+                if _is_404(exc):
+                    continue
+                return False, said
+            if fetched.status == FETCHED_NOT_MODIFIED:
+                said.append({"url": held.url, "answer": "304"})
+                return True, said
+            wrong = _not_a_file(fetched)
+            said.append({"url": held.url, "answer": wrong or "200"})
+            return wrong is None, said
+        return False, said
 
     def _count_version(
         self,
@@ -486,7 +591,9 @@ class _Harvest:
         extra: dict[str, Any],
         counts: BienniumCounts,
     ) -> None:
-        """Record a failure; :class:`Paused` once the server has done nothing else for a while."""
+        """Record a failure; :class:`Paused` once the server has done nothing else for a while.
+        A document that failed before says nothing new about the server, so it isn't counted."""
+        known = is_failing(document, self.state.of(document))
         logger.warning(
             "bill_text_fetch_failed",
             extra={"resource_id": document.resource_id, "detail": extra["error"]},
@@ -494,8 +601,8 @@ class _Harvest:
         self._record(document, fetched, "err", extra)
         counts.errors += 1
         self._show(counts.error_ids, document)
-        self._failures += 1
-        if self._failures >= MAX_FAILURES_IN_A_ROW:
+        self._failures += not known
+        if not known and self._failures >= MAX_FAILURES_IN_A_ROW:
             raise Paused(f"{self._failures} fetches in a row failed")
         self.roller.tick()
 
@@ -510,13 +617,15 @@ class _Harvest:
         fetched: OcrFetched | None,
         status: str,
         extra: dict[str, Any],
+        *,
+        url: str | None = None,
     ) -> str | None:
         """Record one answer in the open manifest and in the state the plan reads."""
         at = self.now()
         fetch = self.roller.run.record(
             document.resource_id,
             fetched.wire if fetched is not None else None,
-            url=document.url or "",
+            url=url or document.url or "",
             status=status,
             content_type=fetched.content_type if fetched is not None else None,
             fetched_at=at,
@@ -531,6 +640,27 @@ class _Harvest:
         }
         self.state.add(document.resource_id, attempt_from_entry(entry))
         return fetch.sha256
+
+
+def read_list(
+    raw: RawStore, kind: _DocumentClass, biennium: str
+) -> tuple[list[ListedDocument], list[tuple[ListedDocument, str, str]]]:
+    """The held list's documents, and apart from them the rows whose URL isn't one of the file
+    server's: each with that URL and what is wrong with it."""
+    held = raw.latest().get(kind.resource_id(biennium))
+    if held is None:
+        return [], []
+    documents, unreadable = [], []
+    for row in kind.parse(raw.read_object(held["sha256"])):
+        try:
+            documents.append(ListedDocument.from_row(row, list_fetched_at=held["fetched_at"]))
+        except ValueError as exc:
+            document = ListedDocument.from_row(
+                {**row, "HtmUrl": None}, list_fetched_at=held["fetched_at"]
+            )
+            document.row["HtmUrl"] = row["HtmUrl"]
+            unreadable.append((document, row["HtmUrl"], str(exc)))
+    return documents, unreadable
 
 
 def _is_404(exc: Exception) -> bool:
@@ -585,13 +715,15 @@ async def harvest_text(
     max_requests: int | None = None,
     budget_minutes: float | None = None,
     daily_cap: int = DAILY_CAP,
+    reserve: Callable[[TextState], int] | None = None,
     guard: Callable[[], str | None] | None = None,
     clock: Callable[[], float] = time.monotonic,
     now: Callable[[], datetime] = _utc_now,
     wsl: Any | None = None,
 ) -> TextHarvestSummary:
     """Bring ``bienniums`` up to date in order, until done or something pauses the run. The
-    caller holds the host's lock."""
+    caller holds the host's lock. ``reserve`` says how many of the day's requests to leave
+    alone."""
     raw = RawStore(raw_root, WSL_SOURCE_SLUG)
     text = TextStore(text_root, BILL_TEXT_SOURCE_SLUG)
     cap = DEFAULT_MAX_REQUESTS[mode] if max_requests is None else max_requests
@@ -600,9 +732,12 @@ async def harvest_text(
     state = TextState.load(text)
     used = state.requests_on(now().astimezone(UTC).date().isoformat())
     summary = TextHarvestSummary(mode=mode, max_requests=cap, daily_cap=daily_cap, daily_used=used)
-    daily_left = max(daily_cap - used, 0)
+    kept = reserve(state) if reserve is not None else 0
+    daily_left = max(daily_cap - used - kept, 0)
     if daily_left <= cap:
         limit, reason = daily_left, f"the {daily_cap}-request daily cap is spent"
+        if kept:
+            reason += f", but for {kept} kept for the nightly"
     else:
         limit, reason = cap, f"the {cap}-request cap is spent"
     async with OcrFilesClient(limit=limit) as client:
@@ -624,6 +759,7 @@ async def harvest_text(
         try:
             for biennium in dict.fromkeys(bienniums):
                 await run.biennium(biennium)
+            summary.complete = all(c.complete for c in summary.bienniums.values())
         except Paused as paused:
             summary.paused = str(paused)
         finally:
@@ -636,6 +772,7 @@ async def harvest_text(
             "requests": summary.requests,
             "daily_used": summary.daily_used,
             "paused": summary.paused,
+            "complete": summary.complete,
             "outstanding": {b: c.outstanding for b, c in summary.bienniums.items()},
             "store": str(text.root),
         },
@@ -656,14 +793,19 @@ def _pipeline_state() -> str:
 
 
 async def _await_lists(raw: RawStore, biennium: str) -> None:
-    """Wait while a running pipeline hasn't asked for ``biennium``'s lists yet."""
+    """Wait while a pipeline that is running, or may be about to start, hasn't asked for
+    ``biennium``'s lists yet."""
     rids = [kind.resource_id(biennium) for kind in DOCUMENT_CLASSES]
     began = pipeline_began(_utc_now())
-    give_up = _utc_now() + LIST_WAIT
+    start_by, give_up = _utc_now() + START_WAIT, _utc_now() + LIST_WAIT
+    ran = False
     while True:
         # The state first: a pipeline that ends between the two has already closed its lists.
         running = _pipeline_state() in RUNNING_STATES
-        if not running or set(rids) <= set(_answers_since(raw, began)):
+        ran = ran or running
+        if set(rids) <= set(_answers_since(raw, began)):
+            return
+        if not running and (ran or _utc_now() >= start_by):
             return
         if _utc_now() >= give_up:
             logger.warning("bill_text_lists_not_awaited", extra={"biennium": biennium})
@@ -679,6 +821,18 @@ def _history_conflict() -> str | None:
     )
 
 
+def nightly_reserve(raw: RawStore, state: TextState, now: datetime) -> int:
+    """How many of the day's requests the nightly may still need: what its lists leave due, or
+    its whole share when this morning's lists aren't in."""
+    share = DEFAULT_MAX_REQUESTS[MODE_NIGHTLY]
+    biennium = harvest_biennium(now.astimezone(SITE_TZ).date())
+    rids = [kind.resource_id(biennium) for kind in DOCUMENT_CLASSES]
+    if _LIST_FAULTS.intersection(list_states(raw, rids, since=pipeline_began(now)).values()):
+        return share
+    documents = [d for kind in DOCUMENT_CLASSES for d in read_list(raw, kind, biennium)[0]]
+    return min(share, len(plan(documents, state.attempts, now)))
+
+
 def _history_bienniums(today: date) -> list[str]:
     """Every closed biennium, newest first."""
     return bienniums_in_range(HISTORY_FLOOR, default_last(today))[::-1]
@@ -690,11 +844,15 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
     text_root = Path(args.text_root) if args.text_root else get_text_root()
     raw = RawStore(raw_root, WSL_SOURCE_SLUG)
     today = _utc_now().astimezone(SITE_TZ).date()
-    guard = None
+    guard = reserve = None
     if args.mode == MODE_HISTORY:
         if (until := quiet_until(today)) is not None:
             return JobResult.ok({"mode": args.mode, "refused": f"history is quiet until {until}"})
         guard = _history_conflict
+
+        def reserve(state: TextState) -> int:
+            return nightly_reserve(raw, state, _utc_now())
+
         if (reason := guard()) is not None:
             logger.warning("bill_text_history_refused", extra={"reason": reason})
             return JobResult.degraded({"mode": args.mode, "refused": reason})
@@ -721,6 +879,7 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
                     bienniums=bienniums,
                     max_requests=args.max_requests,
                     budget_minutes=args.budget_minutes,
+                    reserve=reserve,
                     guard=guard,
                     now=_utc_now,
                 )
@@ -732,13 +891,28 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
         await _sleep(POLL_SECONDS)
 
 
-def _add_args(parser: argparse.ArgumentParser) -> None:
+def _add_mode(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--mode",
         choices=(MODE_NIGHTLY, MODE_HISTORY),
         default=MODE_NIGHTLY,
         help="nightly (the open biennium, default) or history (closed ones, newest first).",
     )
+
+
+def job_slug(argv: list[str] | None) -> str:
+    """The ledger slug a run records under, by its ``--mode``. Read before the job's own parser,
+    which runs inside ``run_job`` once the slug is fixed."""
+    parser = argparse.ArgumentParser(
+        prog="python -m usa_wa_adapter_legislature.bill_text.harvest", add_help=False
+    )
+    _add_mode(parser)
+    mode = parser.parse_known_args(argv)[0].mode
+    return HISTORY_JOB_SLUG if mode == MODE_HISTORY else JOB_SLUG
+
+
+def _add_args(parser: argparse.ArgumentParser) -> None:
+    _add_mode(parser)
     parser.add_argument(
         "--biennium",
         action="append",
@@ -779,7 +953,7 @@ def main(argv: list[str] | None = None) -> int:
     (:data:`~clearinghouse_core.job.EXIT_DEGRADED`) something the operator should hear about.
     """
     return run_job(
-        JOB_SLUG,
+        job_slug(argv),
         _harvest_job,
         argv=argv,
         prog="python -m usa_wa_adapter_legislature.bill_text.harvest",

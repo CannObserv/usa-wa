@@ -9,11 +9,12 @@ with the date the list showed when it was last asked for, never with the server'
 
 **A new list date is handled only once the server has caught up** (:func:`reached`): the file it
 serves is at least as new as the list says, to the minute. A server still serving the older file,
-by a 304 or a 200, is *lagging*: asked again on each of the next :data:`LAG_RETRIES` runs, then
-once a week.
+by a 304 or a 200, is *lagging*: asked again on each of the next :data:`RETRIES` runs, then
+once a week. A document whose fetch keeps failing is asked for at the same pace.
 
 **A 404 is believed the second time.** Two at one list date settle a document as absent until
-that date moves.
+that date moves. The harvest records a 404 as one only while the server still answers for a file
+it is known to hold.
 """
 
 from __future__ import annotations
@@ -22,6 +23,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from email.utils import format_datetime, parsedate_to_datetime
+from heapq import nlargest
+from itertools import takewhile
 from typing import Any
 
 from clearinghouse_core.rawstore import RawStore
@@ -38,6 +41,7 @@ REQUESTS_KEY = "requests"
 MODE_KEY = "mode"
 NOT_MODIFIED_KEY = "not_modified"
 ABSENT_KEY = "absent"
+UNREADABLE_KEY = "unreadable"
 
 #: A 200 whose bytes were kept.
 ATTEMPT_OK = "ok"
@@ -47,6 +51,8 @@ ATTEMPT_NOT_MODIFIED = "not-modified"
 ATTEMPT_ABSENT = "absent"
 #: No usable answer: asked again next run.
 ATTEMPT_ERR = "err"
+#: Never asked for: the list's row names no file on the server. Recorded once a list date.
+ATTEMPT_UNREADABLE = "unreadable"
 
 #: Why a document is asked for, most urgent first.
 ASK_NEW = "new"
@@ -54,10 +60,10 @@ ASK_CHANGED = "changed"
 ASK_LAGGING = "lagging"
 _URGENCY = {ASK_NEW: 0, ASK_CHANGED: 1, ASK_LAGGING: 2}
 
-#: Runs that ask a lagging document again before it drops to once a week.
-LAG_RETRIES = 3
+#: Runs that ask a lagging or failing document again before it drops to once a week.
+RETRIES = 3
 #: "Once a week", less half a day, so a timer's jitter can't stretch it to the eighth night.
-LAG_INTERVAL = timedelta(days=6, hours=12)
+RETRY_INTERVAL = timedelta(days=6, hours=12)
 
 #: 404s at one list date that settle a document as absent.
 ABSENT_SETTLES = 2
@@ -155,6 +161,20 @@ def _lagging_tries(document: ListedDocument, attempts: Sequence[Attempt]) -> lis
     ]
 
 
+def _failed_tries(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
+    """The failures at this list date since the server last answered, newest first."""
+    return list(
+        takewhile(
+            lambda a: a.kind == ATTEMPT_ERR and a.listed == document.modified, reversed(attempts)
+        )
+    )
+
+
+def _rests(tries: int, last: Attempt, now: datetime) -> bool:
+    """Whether a document tried ``tries`` times without success waits for its weekly turn."""
+    return tries > RETRIES and now - last.fetched_at < RETRY_INTERVAL
+
+
 def _newest_ok(attempts: Sequence[Attempt]) -> Attempt | None:
     return next((a for a in reversed(attempts) if a.kind == ATTEMPT_OK), None)
 
@@ -182,9 +202,28 @@ def is_lagging(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
     return bool(_lagging_tries(document, attempts)) and not is_handled(document, attempts)
 
 
+def is_failing(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+    """Whether the last fetch at this list date got no usable answer."""
+    return bool(_failed_tries(document, attempts))
+
+
+def is_known_unreadable(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+    """Whether this row was recorded as naming no file, at this list date."""
+    return any(a.kind == ATTEMPT_UNREADABLE and a.listed == document.modified for a in attempts)
+
+
+def awaits_second_404(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+    """Whether one more 404 would settle ``document`` as absent."""
+    absent = [a for a in attempts if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
+    return len(absent) == ABSENT_SETTLES - 1
+
+
 def ask_for(document: ListedDocument, attempts: Sequence[Attempt], now: datetime) -> Ask | None:
     """Whether to ask for ``document`` now, given its attempts, oldest first."""
     if document.url is None or is_settled_absent(document, attempts):
+        return None
+    failed = _failed_tries(document, attempts)
+    if failed and _rests(len(failed), failed[0], now):
         return None
     held = _newest_ok(attempts)
     if held is None:
@@ -196,9 +235,9 @@ def ask_for(document: ListedDocument, attempts: Sequence[Attempt], now: datetime
     lagging = _lagging_tries(document, attempts)
     if not lagging:
         return Ask(document, ASK_CHANGED, since)
-    if len(lagging) <= LAG_RETRIES or now - lagging[-1].fetched_at >= LAG_INTERVAL:
-        return Ask(document, ASK_LAGGING, since)
-    return None
+    if _rests(len(lagging), lagging[-1], now):
+        return None
+    return Ask(document, ASK_LAGGING, since)
 
 
 def plan(
@@ -239,6 +278,16 @@ class TextState:
         """``document``'s attempts, oldest first."""
         return self.attempts.get(document.resource_id, ())
 
+    def newest_held(self, count: int) -> list[Attempt]:
+        """The ``count`` files the server most recently answered for, by URL, newest first."""
+        newest = {}
+        for tries in self.attempts.values():
+            for a in reversed(tries):
+                if a.kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED):
+                    newest[a.url] = a
+                    break
+        return nlargest(count, newest.values(), key=lambda a: a.fetched_at)
+
     def requests_on(self, day: str) -> int:
         """HTTP requests recorded on a UTC ``day`` (``YYYY-MM-DD``), retries included."""
         return sum(
@@ -257,6 +306,8 @@ def attempt_from_entry(entry: Mapping[str, Any]) -> Attempt:
         kind = ATTEMPT_NOT_MODIFIED
     elif entry.get(ABSENT_KEY):
         kind = ATTEMPT_ABSENT
+    elif entry.get(UNREADABLE_KEY):
+        kind = ATTEMPT_UNREADABLE
     else:
         kind = ATTEMPT_ERR
     listed = entry.get(LISTED_MODIFIED_KEY)

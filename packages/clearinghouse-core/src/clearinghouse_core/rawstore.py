@@ -288,6 +288,11 @@ class RawRun:
     def manifest_path(self) -> Path:
         return self.store.runs_dir / f"{self.run_id}.json"
 
+    @property
+    def recorded(self) -> int:
+        """Entries recorded so far: none are in the store until :meth:`close`."""
+        return len(self._entries)
+
     def record(
         self,
         resource_id: str,

@@ -173,7 +173,7 @@ sudo systemctl enable --now usa-wa-legislation-backfill.timer               # da
 # at most 1,600 lawfilesext requests a run; enable only inside an approved window (#761)
 sudo systemctl enable --now usa-wa-ocrfiles-backfill.timer                  # daily 12:15 UTC (#761)
 
-# Bill and amendment text history (daily, until a run leaves nothing outstanding; then disable
+# Bill and amendment text history (daily, until a run reports complete=true; then disable
 # it) — closed bienniums, newest first; quiet by itself 2027-01-11 → 2027-04-25
 sudo systemctl enable --now usa-wa-bill-text-history.timer                  # daily 13:30 UTC (#748)
 

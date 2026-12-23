@@ -18,6 +18,7 @@ from usa_wa_adapter_legislature.bill_text.plan import (
     ListedDocument,
     ask_for,
     http_date,
+    is_failing,
     is_settled_absent,
     plan,
     reached,
@@ -48,8 +49,18 @@ def test_a_document_never_captured_is_asked_for_whole() -> None:
     assert (ask.kind, ask.if_modified_since) == (ASK_NEW, None)
 
 
-def test_a_failed_document_is_asked_again() -> None:
-    assert ask_for(_doc(), [_attempt(ATTEMPT_ERR, B)] * 4, NOW).kind == ASK_NEW
+def test_a_failed_document_is_asked_on_three_more_runs_then_weekly() -> None:
+    failed = _attempt(ATTEMPT_ERR, B)
+    assert ask_for(_doc(), [failed] * 3, NOW).kind == ASK_NEW
+    assert is_failing(_doc(), [failed])
+    assert ask_for(_doc(), [failed] * 4, NOW) is None
+    assert ask_for(_doc(), [failed] * 4, NOW + timedelta(days=6)).kind == ASK_NEW
+
+
+def test_a_new_list_date_or_an_answer_ends_a_run_of_failures() -> None:
+    assert ask_for(_doc(), [_attempt(ATTEMPT_ERR, A)] * 9, NOW).kind == ASK_NEW
+    answered = [*[_attempt(ATTEMPT_ERR, B)] * 9, _attempt(ATTEMPT_OK, B, served_at(B))]
+    assert not is_failing(_doc(), answered)
 
 
 def test_a_captured_document_whose_list_date_stands_needs_nothing() -> None:
@@ -113,7 +124,7 @@ def test_a_lagging_server_that_catches_up_is_done() -> None:
 def test_a_failure_isnt_one_of_the_lagging_tries() -> None:
     tries = [
         _attempt(ATTEMPT_OK, A, served_at(A)),
-        *[_attempt(ATTEMPT_ERR, B)] * 5,
+        *[_attempt(ATTEMPT_ERR, B)] * 3,
     ]
     assert ask_for(_doc(), tries, NOW).kind == ASK_CHANGED
 

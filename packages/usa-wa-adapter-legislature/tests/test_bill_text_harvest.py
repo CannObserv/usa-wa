@@ -58,9 +58,12 @@ def roots(tmp_path):
     return tmp_path / "raw", tmp_path / "text"
 
 
-def _hold(roots, rows, *, biennium=OPEN, amendments=(), at=LISTED_AT) -> None:
+def _hold(roots, rows, *, biennium=OPEN, amendments=None, at=LISTED_AT) -> None:
+    """Hold both lists; by default the amendments' names one document, with nothing to fetch."""
+    if amendments is None:
+        amendments = [document(biennium=biennium, document_class="Amendments", HtmUrl=None)]
     hold_list(roots[0], biennium, "Bills", rows, at=at)
-    hold_list(roots[0], biennium, "Amendments", list(amendments), at=at)
+    hold_list(roots[0], biennium, "Amendments", amendments, at=at)
 
 
 async def _run(roots, *, mode=MODE_NIGHTLY, bienniums=(OPEN,), now=NOW, **over):
@@ -162,16 +165,71 @@ async def test_a_server_behind_its_list_is_counted_and_asked_again(roots, server
 
 
 async def test_a_404_degrades_once_and_the_second_settles_it(roots, server) -> None:
-    _hold(roots, [document()])
+    """The second is believed because the server still answers for a file it is known to hold."""
+    held = document("1001")
+    _hold(roots, [document(), held])
+    server.serve(held)
     first = await _run(roots)
     assert first.degraded
     assert first.bienniums[OPEN].absent == ["bill-text:2027-28:Bills:1000"]
     second = await _run(roots, now=NOW + timedelta(hours=1))
     assert not second.degraded
     assert second.bienniums[OPEN].absent_settled == 1
+    assert server.names()[-2:] == ["1000", "1001"]
+    entry = entries(_text(roots))[-1]
+    assert (entry["absent"], entry["requests"]) == (True, 2)
+    assert entry["server_check"] == [{"url": entry["url"].replace("1000", "1001"), "answer": "304"}]
     third = await _run(roots, now=NOW + timedelta(hours=2))
     assert third.requests == 0
     assert third.bienniums[OPEN].absent_settled == 1
+
+
+async def test_a_server_that_404s_everything_settles_nothing(roots, server) -> None:
+    """A moved or broken path answers 404 for every file, held ones too. No night of that may
+    mark a document absent, or it would never be asked for again."""
+    held = document("0999")
+    rows = [document(str(n)) for n in range(1000, 1020)]
+    _hold(roots, [held])
+    server.serve(held)
+    await _run(roots)
+    _hold(roots, [held, *rows], at=LISTED_AT + timedelta(hours=1))
+    server.files.clear()
+    for night in (1, 2, 3):
+        before = len(server.requests)
+        summary = await _run(roots, now=NOW + timedelta(days=night))
+        assert summary.degraded
+        assert "404" in summary.paused
+        assert summary.bienniums[OPEN].absent_settled == 0
+        assert len(server.requests) - before <= 2 * harvest_module.MAX_FAILURES_IN_A_ROW
+    for row in [held, *rows]:
+        server.serve(row)
+    healed = await _run(roots, now=NOW + timedelta(days=12))
+    assert healed.bienniums[OPEN].captured == 21
+
+
+async def test_many_missing_files_on_a_healthy_server_dont_stop_the_run(roots, server) -> None:
+    held, gone = document("0999"), [document(str(n)) for n in range(1000, 1012)]
+    last = document("2000", modified=LISTED - timedelta(days=1))
+    _hold(roots, [held])
+    server.serve(held)
+    await _run(roots)
+    _hold(roots, [held, *gone, last], at=LISTED_AT + timedelta(hours=1))
+    server.serve(last)
+    summary = await _run(roots, now=NOW + timedelta(days=1))
+    assert summary.paused is None
+    assert (summary.bienniums[OPEN].captured, len(summary.bienniums[OPEN].absent)) == (2, 12)
+
+
+async def test_a_404_with_no_request_left_to_check_it_settles_nothing(roots, server) -> None:
+    held = document("1001")
+    _hold(roots, [document(), held])
+    server.serve(held)
+    await _run(roots)
+    second = await _run(roots, now=NOW + timedelta(hours=1), max_requests=1)
+    assert second.requests == 1
+    assert "cap" in second.paused
+    assert second.bienniums[OPEN].absent_settled == 0
+    assert entries(_text(roots))[-1]["requests"] == 1, "what was sent is on the record"
 
 
 async def test_a_failed_fetch_is_contained_and_asked_again(roots, server) -> None:
@@ -209,6 +267,58 @@ async def test_a_server_that_only_fails_is_left_alone(roots, server) -> None:
     assert summary.requests == harvest_module.MAX_FAILURES_IN_A_ROW
     assert "in a row" in summary.paused
     assert summary.degraded
+
+
+async def test_files_that_always_fail_dont_hold_the_rest(roots, server) -> None:
+    """Five of them in a row on every run would stop history at their biennium for good."""
+    bad = [document(str(n), biennium="2025-26") for n in range(1000, 1005)]
+    old = document("1", biennium="2023-24")
+    _hold(roots, bad, biennium="2025-26")
+    _hold(roots, [old], biennium="2023-24")
+    for row in bad:
+        server.serve(row, status=500)
+    server.serve(old)
+    walk = {"mode": MODE_HISTORY, "bienniums": ("2025-26", "2023-24")}
+    first = await _run(roots, **walk)
+    assert "in a row" in first.paused
+    second = await _run(roots, now=NOW + timedelta(days=1), **walk)
+    assert second.paused is None
+    assert second.bienniums["2023-24"].captured == 1
+    assert (second.bienniums["2025-26"].failing, second.complete) == (5, False)
+
+
+async def test_the_answer_that_stops_a_run_is_still_recorded(roots, server, monkeypatch) -> None:
+    """Alone in its manifest, it was once dropped, and its requests left out of the day's count."""
+    monkeypatch.setattr(transport_module, "_backoff", [(0.0, 0.0)])
+    _hold(roots, [document()])
+    server.serve(document(), fail_first=9)
+    summary = await _run(roots, max_requests=1)
+    assert summary.requests == 1
+    again = await _run(roots, now=NOW + timedelta(hours=1), max_requests=1)
+    assert again.daily_used == 1
+
+
+async def test_a_run_says_when_nothing_is_left(roots, server) -> None:
+    """The operator retires history on this, so a pause or a gap must not read as done."""
+    rows = {b: document("1", biennium=b) for b in ("2025-26", "2023-24")}
+    for biennium, row in rows.items():
+        _hold(roots, [row], biennium=biennium)
+        server.serve(row)
+    walk = {"mode": MODE_HISTORY, "bienniums": tuple(rows)}
+    paused = await _run(roots, max_requests=1, **walk)
+    assert (paused.complete, paused.paused is None) == (False, False)
+    done = await _run(roots, now=NOW + timedelta(hours=1), **walk)
+    assert (done.complete, done.paused) == (True, None)
+
+
+async def test_the_nightlys_share_is_kept_back(roots, server) -> None:
+    rows = [document(str(n)) for n in range(1000, 1005)]
+    _hold(roots, rows)
+    for row in rows:
+        server.serve(row)
+    summary = await _run(roots, daily_cap=5, reserve=lambda state: 2)
+    assert summary.requests == 3
+    assert "2 kept for the nightly" in summary.paused
 
 
 async def test_the_run_cap_leaves_the_rest_for_the_next(roots, server) -> None:
@@ -298,6 +408,24 @@ async def test_a_row_off_the_file_server_is_an_error_and_never_asked(roots, serv
     assert server.names() == ["1001"]
 
 
+async def test_a_bad_row_is_reported_once(roots, server) -> None:
+    """Closed lists never change: an alert every day would bury a real one."""
+    bad = document(HtmUrl="https://app.leg.wa.gov/x.htm")
+    _hold(roots, [bad])
+    first = await _run(roots)
+    assert (first.degraded, first.daily_used, first.requests) == (True, 0, 0)
+    [entry] = entries(_text(roots))
+    assert (entry["unreadable"], entry["requests"]) == (True, 0)
+    assert entry["url"] == "https://app.leg.wa.gov/x.htm"
+    second = await _run(roots, now=NOW + timedelta(hours=1))
+    assert (second.degraded, second.bienniums[OPEN].unreadable_rows) == (False, 1)
+    fixed = document()
+    _hold(roots, [fixed], at=LISTED_AT + timedelta(days=1))
+    server.serve(fixed)
+    third = await _run(roots, now=NOW + timedelta(days=1))
+    assert third.bienniums[OPEN].captured == 1
+
+
 async def test_the_recorded_server_answers_a_file_then_a_304(roots, wsl_vcr) -> None:
     """#748's probe of HB 1000 (2027-28), 2026-12-22: the whole file, then a 304 by date, which
     repeats no ``Last-Modified``."""
@@ -332,7 +460,8 @@ class _WSL:
         self.calls.append((kind, biennium))
         if biennium in self.faults:
             raise RuntimeError("faulted")
-        rows = self.rows.get((kind, biennium), [])
+        listed = document(biennium=biennium, document_class=kind, HtmUrl=None)
+        rows = self.rows.get((kind, biennium), [listed])  # by default nothing to fetch
         return Fetched(rows, list_wire(rows))
 
     async def fetch_bill_documents(self, biennium: str) -> Fetched:
@@ -364,6 +493,23 @@ async def test_a_list_wsl_refuses_degrades_and_the_other_still_runs(roots, serve
     assert summary.degraded
     assert summary.bienniums["2019-20"].lists["Amendments"] == "failed"
     assert summary.bienniums["2019-20"].captured == 1
+
+
+async def test_an_empty_list_is_asked_for_again_and_believed_another_day(roots, server) -> None:
+    """A closed biennium had documents; one empty answer must not close it for good."""
+    wsl = _WSL()
+    wsl.rows[("Bills", "2019-20")] = []
+    walk = {"mode": MODE_HISTORY, "bienniums": ("2019-20",), "wsl": wsl}
+    first = await _run(roots, **walk)
+    assert first.bienniums["2019-20"].lists == {"Bills": "empty", "Amendments": "fetched"}
+    assert (first.degraded, first.complete) == (True, False)
+    second = await _run(roots, **walk)
+    assert second.degraded, "two answers on one day are one outage"
+    assert wsl.calls.count(("Bills", "2019-20")) == 2
+    hold_list(roots[0], "2019-20", "Bills", [], at=LISTED_AT)
+    third = await _run(roots, **walk)
+    assert (third.degraded, third.bienniums["2019-20"].lists["Bills"]) == (False, "held")
+    assert wsl.calls.count(("Bills", "2019-20")) == 2
 
 
 async def test_no_list_is_fetched_once_the_day_is_spent(roots, server) -> None:
@@ -424,6 +570,7 @@ def job(roots, server, monkeypatch):
 
     host = Host()
     host.slept, host.conflicts, host.wsl = [], {}, _WSL()
+    host.monkeypatch = monkeypatch
     monkeypatch.delenv("USA_WA_BIENNIUM", raising=False)
     monkeypatch.setattr(harvest_module, "_utc_now", lambda: host.now)
     monkeypatch.setattr(harvest_module, "_sleep", host.sleep)
@@ -463,6 +610,49 @@ async def test_the_nightly_waits_for_a_running_pipelines_lists(roots, server, jo
     result = await job.run()
     assert len(job.slept) == 3
     assert result.outcome == "ok"
+
+
+async def test_after_a_reboot_the_nightly_waits_for_the_pipeline_to_start(
+    roots, server, job
+) -> None:
+    """Both timers catch up at boot, each after its own random delay."""
+    _hold(roots, [document()], at=LISTED_AT - timedelta(days=1))
+    server.serve(document())
+
+    def boot() -> None:
+        job.pipeline = "activating" if len(job.slept) >= 8 else "inactive"
+        if len(job.slept) == 12:
+            _hold(roots, [document()], at=job.now)
+
+    job.on_sleep = boot
+    result = await job.run()
+    assert (len(job.slept), result.outcome) == (12, "ok")
+
+
+async def test_a_pipeline_that_died_before_its_lists_isnt_waited_for_again(
+    roots, server, job
+) -> None:
+    _hold(roots, [document()], at=LISTED_AT - timedelta(days=1))
+    server.serve(document())
+    job.pipeline = "activating"
+    job.on_sleep = lambda: setattr(job, "pipeline", "failed")
+    assert (await job.run()).outcome == "degraded"
+    assert len(job.slept) == 1
+
+
+async def test_history_leaves_the_nightly_what_it_still_needs(roots, server, job) -> None:
+    """A nightly started again in the evening must not find the day spent."""
+    kept = []
+
+    async def _harvest(*args, reserve, **kwargs):
+        kept.append(reserve(harvest_module.TextState()))
+        return harvest_module.TextHarvestSummary(mode=MODE_HISTORY, max_requests=1)
+
+    job.monkeypatch.setattr(harvest_module, "harvest_text", _harvest)
+    await job.run(mode=MODE_HISTORY)
+    _hold(roots, [document("1000"), document("1001")])
+    await job.run(mode=MODE_HISTORY)
+    assert kept == [1000, 2], "its whole share while its lists aren't in, then what is due"
 
 
 async def test_a_stale_list_is_worked_from_and_reported(roots, server, job) -> None:
@@ -586,6 +776,23 @@ def test_the_caps_are_the_owners() -> None:
     """Approved 2026-12-22: 5,000 requests a day, the nightly's up to 1,000 included."""
     assert DAILY_CAP == 5000
     assert harvest_module.DEFAULT_MAX_REQUESTS == {MODE_NIGHTLY: 1000, MODE_HISTORY: 5000}
+
+
+@pytest.mark.parametrize(
+    ("argv", "slug"),
+    [
+        ([], "bill-text-harvest"),
+        (["--mode", "nightly"], "bill-text-harvest"),
+        (["--mode=history"], "bill-text-history"),
+        (["--mode", "history", "--biennium", "2025-26"], "bill-text-history"),
+    ],
+)
+def test_each_mode_has_its_own_ledger_line(monkeypatch, argv, slug) -> None:
+    """``/health/jobs`` shows a slug's latest run: history's would hide a failed nightly."""
+    seen = []
+    monkeypatch.setattr(harvest_module, "run_job", lambda name, *a, **k: seen.append(name) or 0)
+    harvest_module.main(argv)
+    assert seen == [slug]
 
 
 def test_the_cli_refuses_a_label_that_is_no_biennium() -> None:
