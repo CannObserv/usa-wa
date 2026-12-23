@@ -238,6 +238,41 @@ async def test_a_404_in_a_folder_with_nothing_held_takes_a_week_to_settle(roots,
     assert server.names().count("1000 AMH B 2") == 7
 
 
+async def test_a_missing_folder_costs_a_run_little(roots, server) -> None:
+    """Thousands of files may be listed in it: a few 404s a run, one check, and on to the rest."""
+    bill = document("1000")
+    lost = [document(f"{n} AMH A", document_class="Amendments") for n in range(1000, 1200)]
+    old = document("1", modified=LISTED - timedelta(days=90))
+    _hold(roots, [bill], at=LISTED_AT - timedelta(days=1))
+    server.serve(bill)
+    server.serve(old)
+    await _run(roots, now=NOW - timedelta(days=1))
+    for night in range(2):
+        _hold(roots, [bill, old], amendments=lost, at=LISTED_AT + timedelta(days=night))
+        before = len(server.requests)
+        summary = await _run(roots, now=NOW + timedelta(days=night))
+        assert len(server.requests) - before <= harvest_module.UNVOUCHED_A_RUN + 7
+        assert (summary.paused, summary.degraded, summary.complete) == (None, True, False)
+        assert summary.bienniums[OPEN].captured == 2, "what is listed behind it is fetched"
+        assert summary.bienniums[OPEN].outstanding >= 170
+
+
+async def test_a_404_whose_folder_is_in_trouble_rests_too(roots, server) -> None:
+    good = document("1000")
+    lost, held = (document(n, document_class="Amendments") for n in ("1 AMH A", "2 AMH B"))
+    _hold(roots, [good], amendments=[lost, held])
+    server.serve(good)
+    server.serve(held)
+    await _run(roots)
+    server.serve(held, status=500)
+    asked = []
+    for night in range(1, 8):
+        _hold(roots, [good], amendments=[lost, held], at=LISTED_AT + timedelta(days=night))
+        await _run(roots, now=NOW + timedelta(days=night))
+        asked.append(server.names().count("1 AMH A"))
+    assert asked == [2, 3, 4, 5, 5, 5, 5]
+
+
 async def test_a_withdrawn_file_doesnt_vouch_against_itself(roots, server) -> None:
     """The only file held in its folder: asking for it again proves nothing about the server."""
     bill, gone = document("1000"), document("1000 AMH A 1", document_class="Amendments")

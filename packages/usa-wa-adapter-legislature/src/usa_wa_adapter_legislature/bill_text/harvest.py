@@ -181,6 +181,9 @@ MAX_FAILURES_IN_A_ROW = 5
 
 #: Held files asked for, at most, to tell a missing file from a server that finds none.
 CHECK_FILES = 3
+#: 404s a run takes from one folder nothing is held from, before leaving the rest of it for the
+#: next: the whole folder may be missing, with thousands of files listed in it.
+UNVOUCHED_A_RUN = 20
 SERVER_CHECK_KEY = "server_check"
 CHECK_FINDS = "a file held from the same folder is still served"
 CHECK_UP = "nothing else is held from its folder, and the server serves others"
@@ -357,6 +360,8 @@ class _Harvest:
         self._failures = 0
         self._absences = 0
         self._looked = False
+        #: 404s this run from each folder nothing is held from, while the server serves others.
+        self._unvouched: dict[str, int] = {}
 
     def _check(self) -> None:
         """Raise :class:`Paused` when the run may ask nothing more."""
@@ -454,6 +459,8 @@ class _Harvest:
         done = 0
         try:
             for ask in asks:
+                if self._unvouched.get(_folder(ask.document), 0) >= UNVOUCHED_A_RUN:
+                    continue
                 self._check()
                 done += 1
                 await self._ask(ask, counts)
@@ -513,6 +520,7 @@ class _Harvest:
         else:
             self._count_version(document, fetched, extra, counts)
         self._failures = self._absences = 0
+        self._unvouched.pop(_folder(document), None)
         self.roller.tick()
 
     def _cut_short(
@@ -530,7 +538,11 @@ class _Harvest:
     ) -> None:
         """Record a 404 as the file's absence, once the server is known to be finding files."""
         self._absences += 1
-        if has_404(document, self.state.of(document)) or self._absences >= MAX_FAILURES_IN_A_ROW:
+        folder = _folder(document)
+        if folder in self._unvouched:
+            self._absences = 0
+            extra[SERVER_UP_KEY] = True
+        elif has_404(document, self.state.of(document)) or self._absences >= MAX_FAILURES_IN_A_ROW:
             try:
                 verdict, extra[SERVER_CHECK_KEY] = await self._server_check(document)
             except RequestLimitReached as exc:
@@ -538,13 +550,17 @@ class _Harvest:
             extra[REQUESTS_KEY] = self.client.requests - before
             if verdict not in (CHECK_FINDS, CHECK_UP):
                 extra["error"] += f"; {verdict}"
-                await self._failed(document, None, extra, counts)
+                await self._failed(document, None, extra, counts, look=verdict != CHECK_LOST)
                 if verdict == CHECK_LOST:
                     raise Paused(f"the file server answers 404: {verdict}")
                 return
             self._absences = 0
             extra[SERVER_UP_KEY] = True
             extra[VOUCHED_KEY] = verdict == CHECK_FINDS
+            if verdict == CHECK_UP:
+                self._unvouched[folder] = 0
+        if folder in self._unvouched:
+            self._unvouched[folder] += 1
         self._failures = 0
         extra[ABSENT_KEY] = True
         self._record(document, None, "err", extra)
@@ -561,7 +577,8 @@ class _Harvest:
             return
         before = self.client.requests
         try:
-            verdict, extra[SERVER_CHECK_KEY] = await self._ask_held(besides=document.url or "")
+            verdict, said = await self._ask_held(besides=document.url or "")
+            extra[SERVER_CHECK_KEY] = [*extra.get(SERVER_CHECK_KEY, ()), *said]
             extra[SERVER_UP_KEY] = verdict == CHECK_FINDS
         except RequestLimitReached:
             pass  # the cap is spent: the next check pauses the run
@@ -572,7 +589,7 @@ class _Harvest:
         from the same folder, or, with none held there, for any it is known to hold. With what it
         said for each one asked."""
         url = document.url or ""
-        verdict, said = await self._ask_held(besides=url, folder=url.rpartition("/")[0])
+        verdict, said = await self._ask_held(besides=url, folder=_folder(document))
         if said:
             return verdict, said
         verdict, said = await self._ask_held(besides=url)
@@ -626,11 +643,14 @@ class _Harvest:
         fetched: OcrFetched | None,
         extra: dict[str, Any],
         counts: BienniumCounts,
+        *,
+        look: bool = True,
     ) -> None:
         """Record a failure; :class:`Paused` once the server has done nothing else for a while.
-        A document that failed before says nothing new about the server, so it isn't counted."""
+        A document that failed before says nothing new about the server, so it isn't counted.
+        ``look``: whether an outage is still to be told from this document's own trouble."""
         known = is_failing(document, self.state.of(document))
-        if SERVER_CHECK_KEY not in extra and not self._looked:
+        if look and not self._looked:
             await self._look_for_an_outage(document, extra)
         logger.warning(
             "bill_text_fetch_failed",
@@ -699,6 +719,11 @@ def read_list(
             document.row["HtmUrl"] = row["HtmUrl"]
             unreadable.append((document, row["HtmUrl"], str(exc)))
     return documents, unreadable
+
+
+def _folder(document: ListedDocument) -> str:
+    """The URL of the server's folder ``document`` is in."""
+    return (document.url or "").rpartition("/")[0]
 
 
 def _is_404(exc: Exception) -> bool:
