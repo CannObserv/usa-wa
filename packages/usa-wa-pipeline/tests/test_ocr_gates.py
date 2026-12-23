@@ -113,7 +113,7 @@ def test_a_404_an_older_page_stands_in_for_warns_as_fallen_back(tmp_path) -> Non
 
 
 def test_a_chapter_its_title_lists_and_its_listing_does_not_warns(tmp_path) -> None:
-    """A listing cut short still reads; only the title's digest says what it lost."""
+    """Only the title's digest says what the listing left out."""
     tree = _tree()
     tree.unlisted = {"15.160"}
     Recorder(tmp_path, STATUTE).publish(tree, at(1))
