@@ -154,6 +154,19 @@ def test_69_50_lists_133_sections_and_drops_six_article_markers():
     assert not any(c.endswith("999") for c in cites)
 
 
+def test_a_chapter_listing_keeps_hyphenated_sections():
+    """Title 62A cites 62A.1-101 (#761). Its listings are not held yet, so the names here are
+    the other titles' padding around that cite."""
+    names = [
+        "RCW  62A.  1  CHAPTER.htm",
+        "RCW  62A.  1 -101.htm",
+        "RCW  62A. 10 -101.htm",
+        "RCW  62A.  1 -100999.htm",
+    ]
+    entries = [ListingEntry(n, f"{ROOT}{n}", "2026-07-16T05:29", 1, False) for n in names]
+    assert [c for c, _ in chapter_sections(entries, "RCW", "62A.1")] == ["62A.1-101"]
+
+
 @pytest.mark.parametrize(
     "wire",
     [b"", b"<html><body>Server Error</body></html>", b"<pre>nothing here</pre>"],

@@ -17,7 +17,7 @@ from ocrfiles_store import OcrTree, Recorder, at, digest
 
 import usa_wa_pipeline
 from clearinghouse_core.rawstore import RawStore
-from usa_wa_adapter_legislature.ocrfiles.coverage import OCR_CODES, STATUTE
+from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, OCR_CODES, STATUTE
 from usa_wa_pipeline.frames import typed_relation
 from usa_wa_pipeline.staging import ocrfiles
 
@@ -81,6 +81,7 @@ def test_a_clean_snapshot_warns_nothing(tmp_path, gate) -> None:
         ("ocr_chapters_never_parsed.sql", 1),
         ("ocr_digests_absent.sql", 1),
         ("ocr_chapters_cite_mismatch.sql", 0),
+        ("ocr_chapters_unread_rows.sql", 0),
         ("ocr_sections_duplicate_cites.sql", 0),
     ],
 )
@@ -125,6 +126,12 @@ _VERSIONS = {
         "Public works assistance account (as amended by 2011 1st sp.s. c 48).",
         "Public works assistance account (as amended by 2017 c 3 (Initiative Measure No. 5))",
     ],
+    # The page's own markup lists one act's version twice (2026-12-23).
+    "82.04.050": [
+        '"Sale at retail" (as amended by 2026 c 238).',
+        '"Sale at retail" (as amended by 2026 c 250).',
+        '"Sale at retail" (as amended by 2026 c 238).',
+    ],
 }
 
 
@@ -147,10 +154,18 @@ def test_versions_of_a_section_amended_twice_warn_nothing(tmp_path, cite) -> Non
         ["One.", "Again.", "One (as amended by 2025 c 5)."],
         ["One (as amended by 2025 c 5) and more.", "One."],  # the mark ends the caption
         ["One (as amended by the board).", "One."],
-        ["One (as amended by 2025 c 5).", "One (as amended by 2025 c 5)."],  # one version, twice
+        ["One.", "One."],  # one version, twice
+        ["One (as amended by 2025 c 5).", "One (as amended by 2025 c 5)."],
+        ["One.", "One.", "One (as amended by 2025 c 5)."],
+        [  # a page read twice repeats every version, marked or not
+            "One (as amended by 2025 c 5).",
+            "One (as amended by 2025 c 58).",
+            "One (as amended by 2025 c 5).",
+            "One (as amended by 2025 c 58).",
+        ],
     ],
 )
-def test_two_unmarked_versions_or_one_twice_warns(tmp_path, captions) -> None:
+def test_two_unmarked_versions_or_every_one_twice_warns(tmp_path, captions) -> None:
     Recorder(tmp_path, STATUTE).publish(_with_cite("18.79.070", captions), at(1))
     assert _count(tmp_path, "ocr_sections_duplicate_cites.sql") == 1
 
@@ -174,3 +189,38 @@ def test_a_digest_filed_under_another_chapter_warns(tmp_path) -> None:
     run.record("rcw-digest:15.14", wire, url="https://x/15.14.htm", fetched_at=at(1, 9))
     run.close()
     assert _count(tmp_path, "ocr_chapters_cite_mismatch.sql") == 1
+
+
+def _article(rows: list[tuple[str, str]]) -> OcrTree:
+    """Title 62A's first chapter: its digest's heading names no chapter (#761)."""
+    tree = OcrTree(STATUTE, "December 9, 2026", {"62A": {"62A.1": ("GENERAL PROVISIONS", rows)}})
+    tree.headings = {"62A.1": "Article 1"}
+    return tree
+
+
+def test_an_article_of_its_own_sections_warns_nothing(tmp_path) -> None:
+    tree = _article([("62A.1-101", "Short titles."), ("62A.1-102", "Scope.")])
+    Recorder(tmp_path, STATUTE).publish(tree, at(1))
+    assert {gate: _count(tmp_path, gate) for gate in GATES} == dict.fromkeys(GATES, 0)
+
+
+def test_another_articles_sections_warn_though_the_heading_names_no_chapter(tmp_path) -> None:
+    """One row per chapter, whatever it lists; 62A.10 is not 62A.1."""
+    tree = _article([("62A.10-101", "Effective date."), ("62A.10-102", "Repealer.")])
+    Recorder(tmp_path, STATUTE).publish(tree, at(1))
+    assert _count(tmp_path, "ocr_chapters_cite_mismatch.sql") == 1
+
+
+@pytest.mark.parametrize(
+    ("code", "title", "chapter", "cites"),
+    [
+        (STATUTE, "15", "15.14", ["15.14.010", "15.14.0x0", "Subject"]),
+        (CODE, "314", "314-55", ["314-55-010", "314-55-0x0", "Subject"]),
+    ],
+)
+def test_a_row_that_fits_no_shape_warns(tmp_path, code, title, chapter, cites) -> None:
+    """656 sections went unread and nothing said so (#761)."""
+    rows = [(cite, "A caption.") for cite in cites]
+    tree = OcrTree(code, "December 9, 2026", {title: {chapter: ("C", rows)}})
+    Recorder(tmp_path, code).publish(tree, at(1))
+    assert _count(tmp_path, "ocr_chapters_unread_rows.sql") == 1

@@ -22,8 +22,11 @@ Each row keeps its **ordinal**, its place in the digest from 1: legal order, whi
 sort gives (``.401`` < ``.4011`` < ``.402``).
 
 **A cite that doesn't fit** its shape (or belongs to another chapter) is counted in
-:attr:`Digest.unread`, never dropped silently (CR 57). A digest with **no caption and no rows
-of any kind** is unreadable (:attr:`Digest.readable`): the spec's "newest wire that parses".
+:attr:`Digest.unread`, never dropped silently (CR 57). Title 62A's chapters are headed
+``Article 1``, which names no chapter: :attr:`Digest.cite` is then ``None`` and the rows' own
+cites say whose they are (the pipeline's ``ocr_chapters_cite_mismatch`` checks them). A digest
+with **no caption and no rows of any kind** is unreadable (:attr:`Digest.readable`): the spec's
+"newest wire that parses".
 
 **Links are never followed.** Every one points to ``app.leg.wa.gov``, which ``robots.txt``
 disallows; only their text is read. A caption keeps its ``—`` and becomes one space for each
@@ -36,7 +39,12 @@ import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
-from usa_wa_adapter_legislature.ocrfiles.resources import is_chapter, is_section, is_title
+from usa_wa_adapter_legislature.ocrfiles.resources import (
+    is_chapter,
+    is_section,
+    is_title,
+    within,
+)
 
 #: A row in the block of sections formerly codified (the WAC's dispositions).
 RETIRED_FORMERLY_CODIFIED = "formerly-codified"
@@ -157,14 +165,14 @@ def _own_cite(citation: str | None, label: str) -> str | None:
     return number if is_title(number) or is_chapter(code, number) else None
 
 
-def _fits(code: str, label: str, own: str | None, cite: str) -> bool:
-    """A row's cite fits the digest: a chapter of this title, or a section of this chapter."""
-    separator = "." if label == "RCW" else "-"
+def _fits(code: str, own: str | None, cite: str) -> bool:
+    """A row's cite fits the digest: a chapter of this title, or a section of this chapter.
+    With no cite of its own (Title 62A's ``Article 1``), any that has a shape."""
     if own is None:
         return is_chapter(code, cite) or is_section(code, cite)
     if is_title(own):
-        return is_chapter(code, cite) and cite.startswith(f"{own}{separator}")
-    return is_section(code, cite) and cite.startswith(f"{own}{separator}")
+        return is_chapter(code, cite) and within(own, cite)
+    return is_section(code, cite) and within(own, cite)
 
 
 def _retired_word(caption: str) -> str | None:
@@ -194,7 +202,7 @@ def parse_digest(wire: bytes, label: str) -> Digest:
             headings.append(texts[0])
             continue
         cite, caption = cells[-2], cells[-1]
-        if not _fits(code, label, own, cite):
+        if not _fits(code, own, cite):
             unread.append(" ".join(texts))
             continue
         if first_table is None:

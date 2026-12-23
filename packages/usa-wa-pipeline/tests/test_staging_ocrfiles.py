@@ -116,6 +116,23 @@ class TestComplete:
         keys = {r["section_key"] for r in ocrfiles.section_rows(_store(tmp_path), STATUTE)}
         assert "rcw:9A.04.010" in keys
 
+    def test_the_uniform_commercial_codes_sections_keep_their_hyphen(self, tmp_path) -> None:
+        """Title 62A's digests are headed ``Article 1`` and cite ``62A.1-101`` (#761)."""
+        rows = [("62A.1-101", "Short titles."), ("62A.1-102", "Scope of Article.")]
+        tree = OcrTree(
+            STATUTE, "December 9, 2026", {"62A": {"62A.1": ("GENERAL PROVISIONS", rows)}}
+        )
+        tree.headings = {"62A.1": "Article 1"}
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        [chapter] = ocrfiles.chapter_rows(_store(tmp_path), STATUTE)
+        assert (chapter["digest_cite"], chapter["unread_rows"]) == (None, 0)
+        sections = ocrfiles.section_rows(_store(tmp_path), STATUTE)
+        assert [(s["section_key"], s["cite"], s["ordinal"]) for s in sections] == [
+            ("rcw:62A.1-101", "62A.1-101", 1),
+            ("rcw:62A.1-102", "62A.1-102", 2),
+        ]
+        assert {(s["chapter_key"], s["title_key"]) for s in sections} == {("rcw:62A.1", "rcw:62A")}
+
     def test_the_wac_keys_and_its_issue(self, tmp_path) -> None:
         wac = OcrTree(
             CODE,

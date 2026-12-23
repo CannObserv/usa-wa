@@ -55,15 +55,24 @@ def _dir_line(href: str, name: str) -> str:
     return f'{OLD}        &lt;dir&gt; <A HREF="{quote(href)}">{name}</A><br>'
 
 
-def digest(label: str, kind: str, number: str, caption: str, rows: list[tuple[str, str]]) -> bytes:
-    """A title or chapter digest, as the audit found them."""
+def digest(
+    label: str,
+    kind: str,
+    number: str,
+    caption: str,
+    rows: list[tuple[str, str]],
+    heading: str | None = None,
+) -> bytes:
+    """A title or chapter digest, as the audit found them; ``heading`` for one that names itself
+    another way."""
     cells = "".join(
         f'<tr><td><a href="http://app.leg.wa.gov/x?cite={cite}">HTML</a></td>'
         f"<td>{cite}</td><td>{text}</td></tr>"
         for cite, text in rows
     )
     return (
-        f"\ufeff<html><body><h3><!-- field: Citations -->{kind} {number} {label}"
+        "\ufeff<html><body><h3><!-- field: Citations -->"
+        f"{heading or f'{kind} {number} {label}'}"
         f"<!-- field: --></h3><h3><!-- field: CaptionsTitles -->{caption}<!-- field: --></h3>"
         f"<table>{cells}</table></body></html>"
     ).encode()
@@ -81,6 +90,9 @@ class OcrTree:
     captions: dict[str, str] = field(default_factory=dict)
     #: Chapters the title listing names and the title digest doesn't: leftover directories.
     unnamed: set[str] = field(default_factory=set)
+    #: A chapter digest's heading, by chapter (default ``Chapter <n> <label>``): Title 62A's
+    #: chapters say ``Article 1``.
+    headings: dict[str, str] = field(default_factory=dict)
 
     @property
     def sep(self) -> str:
@@ -133,7 +145,8 @@ class OcrTree:
 
     def chapter_wire(self, title: str, chapter: str) -> bytes:
         caption, rows = self.titles[title][chapter]
-        return digest(self.code.label, "Chapter", chapter, caption, rows)
+        heading = self.headings.get(chapter)
+        return digest(self.code.label, "Chapter", chapter, caption, rows, heading)
 
 
 class Recorder:
