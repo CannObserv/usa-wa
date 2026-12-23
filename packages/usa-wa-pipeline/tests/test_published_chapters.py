@@ -7,13 +7,12 @@ from __future__ import annotations
 import os
 import re
 import shutil
-from datetime import date
 from pathlib import Path
 
 import duckdb
 import pytest
 from dbt.cli.main import dbtRunner
-from ocrfiles_store import OcrTree, Recorder, at
+from ocrfiles_store import OcrTree, Recorder, _listing, at, digest
 from test_published_read import VERSION, publish
 
 import usa_wa_pipeline
@@ -23,7 +22,7 @@ from usa_wa_pipeline.build_warnings import INFORMATIONAL_NODES
 from usa_wa_pipeline.conformed.published_chapters import GONE_SCHEMA, gone_rows
 from usa_wa_pipeline.frames import typed_relation
 from usa_wa_pipeline.published_read import PublishedRows
-from usa_wa_pipeline.staging import ocrfiles
+from usa_wa_pipeline.staging import fetches, ocrfiles
 
 TESTS = Path(usa_wa_pipeline.PROJECT_DIR) / "tests"
 #: Each gate, by the severity it runs at.
@@ -41,7 +40,11 @@ def _published(*chapters: str, currency: str = "2026-12-09") -> PublishedRows:
         {
             "chapter_key": f"rcw:{c}",
             "title_key": f"rcw:{c.split('.')[0]}",
+            "chapter": c,
+            "section_count": "1",
             "currency_date": currency,
+            "source": STATUTE.slug,
+            "resource_id": f"rcw-digest:{c}",
         }
         for c in chapters or CHAPTERS
     ]
@@ -69,8 +72,17 @@ def _gone(root, published: PublishedRows | None = None) -> list[dict]:
         published or _published(),
         ocrfiles.title_rows(store, STATUTE),
         ocrfiles.chapter_rows(store, STATUTE),
-        ocrfiles.publication_rows(store, STATUTE),
+        fetches.fetch_rows(root),
     )
+
+
+def _held(root, chapter: str) -> PublishedRows:
+    """The published chapters, ``chapter``'s page held from some earlier night."""
+    run = RawStore(root, STATUTE.slug).open_run(run_id="earlier")
+    wire = digest("RCW", "Chapter", chapter, "C", [(f"{chapter}.010", "S.")])
+    run.record(f"rcw-digest:{chapter}", wire, url="https://x/", fetched_at=at(1, 1))
+    run.close()
+    return _published()
 
 
 def _reasons(rows: list[dict]) -> dict[str, str]:
@@ -144,25 +156,78 @@ class TestReasons:
             "rcw:15.140": "title-unlisted",
         }
 
-    @pytest.mark.parametrize("digest_status", [None, "absent"])
-    def test_one_unlisted_with_no_title_digest_to_ask_is_unconfirmed(self, digest_status) -> None:
-        """A title's listing served empty twice completes a snapshot and names no digest, so
-        ``ocr_titles_unlisted_chapters`` can't say that its chapters are still law."""
-        titles = [
-            {"title_key": "rcw:15", "digest_status": digest_status},
-            {"title_key": "rcw:9A", "digest_status": "current"},
-        ]
-        titles = [t | {"currency_date": date(2026, 12, 20)} for t in titles]
-        rows = gone_rows("statute_chapters", _published(), titles, [], [])
-        assert _reasons(rows) == {
+    def test_one_whose_title_digest_cannot_say_is_unconfirmed(self, tmp_path) -> None:
+        """Left its listing, and its title's digest names it in a row that doesn't read: neither
+        gone nor kept, so not quiet."""
+        tree = _tree()
+        del tree.titles["15"]["15.140"]
+        tree.titles["15"]["Chapter 15.140*"] = ("HEMP", [])
+        tree.unlisted = {"Chapter 15.140*"}
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        assert _reasons(_gone(tmp_path, _held(tmp_path, "15.140"))) == {"rcw:15.140": "unconfirmed"}
+
+    def test_one_whose_title_lists_no_digest_is_unconfirmed(self, tmp_path) -> None:
+        """A title's listing served empty twice completes a snapshot and names no digest."""
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_tree(), at(1))
+        recorder.publish(_tree("December 20, 2026"), at(5))
+        empty = _listing("/Law/RCW/RCW  15  TITLE/", [])
+        for day in (5, 6):
+            run = recorder.store.open_run(run_id=f"empty-{day}")
+            run.record("rcw-title:15", empty, url="https://x/", fetched_at=at(day, 9))
+            run.close()
+        assert _reasons(_gone(tmp_path)) == {
             "rcw:15.14": "unconfirmed",
             "rcw:15.140": "unconfirmed",
-            "rcw:9A.04": "unlisted",
         }
 
-    def test_one_added_by_a_publication_the_store_no_longer_holds_is_lost(self, tmp_path) -> None:
+    def test_one_its_title_still_lists_keeps_its_page(self, tmp_path) -> None:
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_tree(), at(1))
+        newer = _tree("December 20, 2026")
+        newer.unlisted = {"15.140"}
+        recorder.publish(newer, at(5))
+        assert _gone(tmp_path) == []
+
+    def test_one_its_title_still_lists_and_no_page_is_held_of_is_lost(self, tmp_path) -> None:
+        tree = _tree()
+        tree.unlisted = {"15.140"}
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        assert _reasons(_gone(tmp_path)) == {"rcw:15.140": "lost"}
+
+    @pytest.mark.parametrize("how", ["unreadable", "absent"])
+    def test_one_its_title_prints_as_repealed_is_never_lost(self, tmp_path, how) -> None:
+        """Else a store refetched after a loss fails every build for a page nobody can get back
+        and nobody needs."""
+        tree = _tree()
+        tree.repealed = {"15.140"}
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(tree, at(1), skip={"rcw-digest:15.140"})
+        for day in (1, 2):
+            recorder.answer("rcw-digest:15.140", at(day, 9), how)
+        status = {"unreadable": "never-parsed", "absent": "absent"}[how]
+        assert _reasons(_gone(tmp_path)) == {"rcw:15.140": status}
+
+    def test_one_whose_page_came_back_with_no_rows_is_emptied(self, tmp_path) -> None:
+        """A page of its heading alone reads: ten RCW chapters are so. One that had sections and
+        now prints none, not even retired, isn't quiet."""
+        tree = _tree()
+        tree.titles["15"]["15.140"] = ("HEMP", [])
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        assert _reasons(_gone(tmp_path)) == {"rcw:15.140": "emptied"}
+        published = _published()
+        published.rows[1]["section_count"] = "0"  # it had none before either
+        assert _gone(tmp_path, published) == []
+
+    def test_one_whose_every_section_was_repealed_is_not_emptied(self, tmp_path) -> None:
+        tree = _tree()
+        tree.titles["15"]["15.140"] = ("HEMP", [("15.140.010", "Repealed.")])
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        assert _gone(tmp_path) == []
+
+    def test_one_missing_from_an_older_snapshot_with_no_page_held_is_lost(self, tmp_path) -> None:
         """A store restored from a backup made before the published publication stages the one
-        before it, whose listings never named a chapter added since: no page of it is held."""
+        before it, whose listings never named a chapter added since."""
         Recorder(tmp_path, STATUTE).publish(_tree(), at(1))
         published = _published(*CHAPTERS, "15.150", "7.01", currency="2026-12-20")
         assert _reasons(_gone(tmp_path, published)) == {
@@ -171,16 +236,20 @@ class TestReasons:
             "rcw:7.01": "lost",  # its title came with it
         }
 
-    def test_an_older_snapshot_of_a_store_that_holds_the_published_one_is_unconfirmed(
-        self, tmp_path
-    ) -> None:
-        """The newer publication is known and its snapshot isn't complete any more: which
-        chapters it had can't be told."""
+    def test_so_is_one_of_a_store_restored_from_the_middle_of_a_sweep(self, tmp_path) -> None:
+        """The newer publication is known, and some of its pages: not this chapter's."""
         recorder = Recorder(tmp_path, STATUTE)
         recorder.publish(_tree(), at(1))
-        recorder.publish(_tree("December 20, 2026"), at(5), skip={"rcw-digest:15.14"})
-        published = _published(*CHAPTERS, "15.150", currency="2026-12-20")
-        assert _reasons(_gone(tmp_path, published)) == {None: "older", "rcw:15.150": "unconfirmed"}
+        newer = _tree("December 20, 2026")
+        newer.titles["15"]["15.150"] = ("NEW", [])
+        newer.titles["15"]["15.160"] = ("NEWER", [])
+        recorder.publish(newer, at(5), skip={"rcw-digest:15.150"})
+        published = _published(*CHAPTERS, "15.150", "15.160", currency="2026-12-20")
+        assert _reasons(_gone(tmp_path, published)) == {
+            None: "older",
+            "rcw:15.150": "lost",
+            "rcw:15.160": "unconfirmed",
+        }
 
     def test_an_older_snapshot_is_said_even_when_no_chapter_is_missing(self, tmp_path) -> None:
         """Its chapters may still have lost the sections the newer one added."""
@@ -221,6 +290,8 @@ def _count(gate: str, reason: str) -> int:
         ("unconfirmed", "published_chapters_left.sql"),
         ("unread", "published_chapters_left.sql"),
         ("older", "published_chapters_left.sql"),
+        ("emptied", "published_chapters_left.sql"),
+        ("never-parsed", None),  # as ocr_chapters_never_parsed does
         ("unlisted", "published_chapters_unlisted.sql"),
         ("absent", None),  # ocr_digests_absent names it already
     ],
@@ -244,9 +315,9 @@ def test_a_real_build_finds_the_last_catalog_at_the_default_root(tmp_path, monke
     Recorder(raw, STATUTE).publish(_tree(), at(1))
     Recorder(raw, CODE)  # nothing held, nothing published: no row
     root = tmp_path / "data" / "datasets"
-    header = "chapter_key,title_key,currency_date\n"
-    rows = [f"rcw:{c},rcw:15,2026-12-09\n" for c in ("15.14", "15.150")]
-    publish(root, "statute_chapters", header + "".join(rows))
+    rows = _published("15.14", "15.150").rows
+    lines = [",".join(rows[0]), *(",".join(r.values()) for r in rows)]
+    publish(root, "statute_chapters", "\n".join(lines) + "\n")
     monkeypatch.chdir(tmp_path)
     for name in ("USA_WA_DATASETS_ROOT", "USA_WA_PIPELINE_HERMETIC"):
         monkeypatch.delenv(name, raising=False)

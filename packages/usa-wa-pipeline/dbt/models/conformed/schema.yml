@@ -325,7 +325,7 @@ models:
       - name: companion_bill_id
         data_tests: [not_null]
   - name: published_chapters_gone
-    description: "The chapters the catalog's last statute_chapters / code_chapters has and this build doesn't (#761, spec § How the gates apply), each with its reason: lost (no page that read is held: fails the build, published_chapters_lost), leftover, title-unlisted, unconfirmed (left its title's listing, with no title digest to ask, or in an older snapshot than was published), unread or older (one row, no chapter: the published file is gone, or the staged snapshot is older) (warn, published_chapters_left), unlisted (left its title's listing: counted, published_chapters_unlisted), absent (404; ocr_digests_absent warns). Reads the publisher's tree (USA_WA_DATASETS_ROOT); empty in a hermetic build. Not published."
+    description: "The chapters the catalog's last statute_chapters / code_chapters has and this build leaves out or empties (#761, spec § How the gates apply), each with its reason (conformed/published_chapters.py): lost fails the build (published_chapters_lost); leftover, title-unlisted, unconfirmed, emptied, and the one-row older and unread warn (published_chapters_left); unlisted is counted (published_chapters_unlisted); absent and never-parsed warn in their own ocr_ tests. Reads the publisher's tree (USA_WA_DATASETS_ROOT); empty in a hermetic build. Not published."
     columns:
       - name: dataset
         data_tests: [not_null]
@@ -334,7 +334,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["lost", "leftover", "title-unlisted", "unlisted", "unconfirmed", "absent", "unread", "older"]
+                values: ["lost", "leftover", "title-unlisted", "unconfirmed", "emptied", "older", "unread", "unlisted", "absent", "never-parsed"]
   - name: statute_titles
     description: "the RCW's titles (#761, spec § Dataset contracts), from stg_statute_titles: chapter_count counts the chapters statute_chapters keeps. Key in tests/."
     columns:
@@ -343,7 +343,7 @@ models:
       - name: chapter_count
         data_tests: [not_null]
   - name: statute_chapters
-    description: "the RCW's chapters (#761): those that built — current, or fell back to their newest wire that parses (their newest answers didn't read, or were 404s though their title's digest lists them as current); never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name, or heads as formerly codified) is not in the code and is left out. section_count counts statute_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Key in tests/."
+    description: "the RCW's chapters (#761): those that built — current, or fell back to their newest wire that parses (their newest answers didn't read, or were 404s, or their title's listing left them out, though its digest lists them as current); never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name, or heads as formerly codified) is not in the code and is left out. section_count counts statute_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]
@@ -381,7 +381,7 @@ models:
       - name: chapter_count
         data_tests: [not_null]
   - name: code_chapters
-    description: "the WAC's chapters (#761): those that built — current, or fell back to their newest wire that parses (their newest answers didn't read, or were 404s though their title's digest lists them as current); never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name, or heads as formerly codified) is not in the code and is left out. section_count counts code_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Key in tests/."
+    description: "the WAC's chapters (#761): those that built — current, or fell back to their newest wire that parses (their newest answers didn't read, or were 404s, or their title's listing left them out, though its digest lists them as current); never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name, or heads as formerly codified) is not in the code and is left out. section_count counts code_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]

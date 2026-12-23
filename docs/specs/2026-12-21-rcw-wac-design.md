@@ -339,12 +339,13 @@ resource a row was read from, as the catalog's other conformed datasets do (#313
     absence would silently delete facts. As built (#761 PR D), a conformed-tier dbt test
     compares the catalog's last `*_chapters` with the staged snapshot. A chapter that left for
     another reason never fails the build. It warns for a night if its title's digest stopped
-    naming it, its whole title left, or its title has no digest to ask; one that left its
-    title's listing is counted. A snapshot older than the published one warns too.
+    naming it, its whole title left, or its title's digest can't say; one that its title's
+    listing and digest both stopped naming is counted. A snapshot older than the published one
+    warns too, and so does a published chapter whose page came back with no rows.
   - **A chapter page cut short** (no closing `</html>`) reads as a shorter chapter, so it counts
     as one that doesn't parse (#761 PR D).
-  - **A chapter answered 404 whose title's digest lists it as current** falls back the same way,
-    and warns (#761 PR D). A `Repealed.` row, or one that fits no shape, doesn't count: an old
+  - **A chapter answered 404, or left out of its title's listing, whose title's digest lists it
+    as current** falls back the same way, and warns (#761 PR D). A `Repealed.` row, or one that fits no shape, doesn't count: an old
     page must not publish repealed law.
   - A chapter whose digest hasn't been fetched yet is not a failure. It is outside the snapshot
     (§ Snapshots).
@@ -395,7 +396,7 @@ date** (the spec's call).
     warns: `fell-back` where the digest lists it as current and an older page is held (§ How the
     gates apply), else `absent`.
   - A chapter the digest lists as current and the title's listing doesn't name has no file to
-    read. It holds nothing incomplete, and warns (#761 PR D): a listing cut short looks so.
+    ask for. It holds nothing incomplete, falls back to a page held, and warns (#761 PR D).
   - Measured on every RCW digest (2026-12-22) and every WAC title digest (2026-12-24).
     Re-measure once the WAC's chapter digests are all held.
 - **What builds.** The conformed models build each code from its newest complete snapshot. The

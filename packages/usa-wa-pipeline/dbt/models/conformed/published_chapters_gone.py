@@ -16,20 +16,21 @@ from usa_wa_pipeline.published_read import latest_published
 
 def model(dbt, session):
     dbt.config(materialized="table")
+    fetched = records(dbt.ref("stg_raw_fetches").select("source", "resource_id"))
     rows = [
         *published_chapters.gone_rows(
             "statute_chapters",
             latest_published("statute_chapters"),
             records(dbt.ref("stg_statute_titles")),
             records(dbt.ref("stg_statute_chapters")),
-            records(dbt.ref("stg_statute_publications")),
+            fetched,
         ),
         *published_chapters.gone_rows(
             "code_chapters",
             latest_published("code_chapters"),
             records(dbt.ref("stg_code_titles")),
             records(dbt.ref("stg_code_chapters")),
-            records(dbt.ref("stg_code_publications")),
+            fetched,
         ),
     ]
     return typed_relation(session, rows, published_chapters.GONE_SCHEMA)
