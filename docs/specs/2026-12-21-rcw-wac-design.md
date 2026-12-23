@@ -336,7 +336,13 @@ resource a row was read from, as the catalog's other conformed datasets do (#313
     incomplete.
   - **The build fails only when a chapter in the previous published snapshot has no parseable
     wire left.** That can happen only if the raw store lost its wires. It is the CR 57 case:
-    absence would silently delete facts.
+    absence would silently delete facts. As built (#761 PR D), a conformed-tier dbt test
+    compares the catalog's last `*_chapters` with the staged snapshot. A chapter that left for
+    another reason never fails the build: one its title's digest stopped naming, or whose whole
+    title left, warns for a night; one that left its title's listing is counted.
+  - **A chapter answered 404 whose title's digest lists it as current** falls back the same way,
+    and warns (#761 PR D). A `Repealed.` row, or one that fits no shape, doesn't count: an old
+    page must not publish repealed law.
   - A chapter whose digest hasn't been fetched yet is not a failure. It is outside the snapshot
     (§ Snapshots).
 - **The P1 datasets enter `PUBLISHED_DATASETS` only once the backfill's first snapshot is
@@ -383,7 +389,10 @@ date** (the spec's call).
     write a new chapter first. All seven above were months older.
   - Otherwise a chapter named anywhere on the title digest's page counts as named, even in a
     retired row or one the parser can't read. So a chapter the digest names and the server 404s
-    is `absent`, and warns.
+    warns: `fell-back` where the digest lists it as current and an older page is held (§ How the
+    gates apply), else `absent`.
+  - A chapter the digest lists as current and the title's listing doesn't name has no file to
+    read. It holds nothing incomplete, and warns (#761 PR D): a listing cut short looks so.
   - Measured on every RCW digest (2026-12-22) and every WAC title digest (2026-12-24).
     Re-measure once the WAC's chapter digests are all held.
 - **What builds.** The conformed models build each code from its newest complete snapshot. The

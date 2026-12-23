@@ -746,6 +746,119 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
     **_LEGISLATION_PROVENANCE,
 }
 
+#: The RCW and WAC index (#761, epic #754): the same columns for both codes, but the
+#: publications' WSR issue.
+_OCR_PROVENANCE: dict[str, FieldDoc] = {
+    "source": FieldDoc(
+        "The raw-store source the row was read from: the Code Reviser's file server, one source "
+        "per code."
+    ),
+    "resource_id": FieldDoc(
+        "The raw resource the row was read from; joins stg_raw_fetches, whose sha256 is that "
+        "resource's newest page (wire_sha256 names the one read)."
+    ),
+}
+_OCR_CURRENCY = FieldDoc(
+    "The currency date of the publication this row belongs to. Every row of a code's titles, "
+    "chapters and sections carries one date: a version is one complete snapshot, and the last "
+    "one stands until the next is complete."
+)
+_OCR_WIRE_CURRENCY = FieldDoc(
+    "The currency date of the publication whose page this row was read from. It equals "
+    "currency_date unless the chapter's file couldn't be read or was missing at the newer "
+    "publication while the title still listed it: then the last good page stands in, and this "
+    "is that page's date."
+)
+_OCR_WIRE_SHA256 = FieldDoc("The sha256 of the page the row was read from.")
+
+OCR_TITLE_FIELDS: dict[str, FieldDoc] = {
+    "title_key": FieldDoc("The key: rcw:9A, wac:314."),
+    "title": FieldDoc("The title as cited: 9A, 314. Text, never a number."),
+    "caption": FieldDoc(
+        "The title's name as printed (AGRICULTURE AND MARKETING); null where the server lists or "
+        "serves no title page."
+    ),
+    "chapter_count": FieldDoc("How many of its chapters the chapters dataset holds."),
+    "currency_date": _OCR_CURRENCY,
+    "source_url": FieldDoc("The title page on lawfilesext, a citation; null where there is none."),
+    "wire_sha256": FieldDoc("The sha256 of the title page read; null where there is none."),
+    **_OCR_PROVENANCE,
+}
+
+OCR_CHAPTER_FIELDS: dict[str, FieldDoc] = {
+    "chapter_key": FieldDoc("The key: rcw:15.140, wac:314-55."),
+    "title_key": FieldDoc("The chapter's title, in the titles dataset."),
+    "chapter": FieldDoc("The chapter as cited: 15.140, 314-55. Text: 15.14 and 15.140 differ."),
+    "caption": FieldDoc("The chapter's name as printed (HEMP PRODUCTION)."),
+    "section_count": FieldDoc(
+        "How many of its sections the sections dataset holds. 0 is real: a chapter still in the "
+        "code with no current section."
+    ),
+    "digest_modified": FieldDoc(
+        "The chapter page's HTTP Last-Modified, UTC; null where the server sent none. When the "
+        "file was written, not when the law changed."
+    ),
+    "currency_date": _OCR_CURRENCY,
+    "wire_currency_date": _OCR_WIRE_CURRENCY,
+    "source_url": FieldDoc("The chapter page on lawfilesext: a citation."),
+    "wire_sha256": _OCR_WIRE_SHA256,
+    **_OCR_PROVENANCE,
+}
+
+OCR_SECTION_FIELDS: dict[str, FieldDoc] = {
+    "section_key": FieldDoc("The key: rcw:69.50.4011, rcw:62A.1-101, wac:314-55-083."),
+    "chapter_key": FieldDoc(
+        "The section's chapter, in the chapters dataset, whose wire_sha256 names the page read."
+    ),
+    "title_key": FieldDoc("The section's title, in the titles dataset."),
+    "cite": FieldDoc(
+        "The section as cited, as printed: 69.50.4011, 62A.1-101 (the Uniform Commercial Code), "
+        "314-55-083. Current sections only: one repealed, expired, decodified or recodified has "
+        "no row."
+    ),
+    "caption": FieldDoc(
+        "The section's caption as printed. A section amended more than once without reference to "
+        "the other acts is printed once per version; the first is kept, so its caption may end "
+        "(as amended by <year> c <chapter>) and name one act of several."
+    ),
+    "ordinal": FieldDoc(
+        "Its place in the chapter's list, from 1: legal order, which no sort of the cites gives. "
+        "Gaps are rows no longer current."
+    ),
+    "currency_date": _OCR_CURRENCY,
+    "wire_currency_date": _OCR_WIRE_CURRENCY,
+    "source_url": FieldDoc("The chapter page that lists it, on lawfilesext: a citation."),
+    **_OCR_PROVENANCE,
+}
+
+_PUBLICATION_SEEN: dict[str, FieldDoc] = {
+    "first_seen": FieldDoc("When this harvest first fetched a page that showed the date, UTC."),
+    "last_modified": FieldDoc(
+        "The publish-info file's HTTP Last-Modified at that fetch, UTC; null where none was sent."
+    ),
+    **_OCR_PROVENANCE,
+}
+
+STATUTE_PUBLICATION_FIELDS: dict[str, FieldDoc] = {
+    "currency_date": FieldDoc(
+        "The key: a date the Code Reviser gave the RCW's files as current through. Every one "
+        "observed, including any whose snapshot was never completed."
+    ),
+    **_PUBLICATION_SEEN,
+}
+
+CODE_PUBLICATION_FIELDS: dict[str, FieldDoc] = {
+    "currency_date": FieldDoc(
+        "The key: a date the Code Reviser gave the WAC's files as current through. Every one "
+        "observed, including any whose snapshot was never completed."
+    ),
+    "wsr_issue": FieldDoc("The Washington State Register issue it is current through (26-24)."),
+    **_PUBLICATION_SEEN,
+}
+
+#: Why the RCW and WAC datasets' first release exists.
+_OCR_NOTE = "#761: first release — the Code Reviser's file server, one complete snapshot"
+
 #: Why the legislation datasets' first release exists.
 _LEGISLATION_NOTE = "#28: first release — WSL LegislationService, 1991-92 on, one file per biennium"
 
@@ -1886,6 +1999,67 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         fields=AMENDMENT_FIELDS,
         partition_by="biennium",
     ),
+    # The RCW's index (#761, spec § Dataset contracts), one file each: Observo reads data.csv
+    # (observo#1087). Floors at about 95% of the first complete build, 2026-12-23: 101 titles,
+    # 2,785 chapters, 52,037 sections. A publications table only grows.
+    PublishedDataset(
+        "statute_titles",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(OCR_TITLE_FIELDS), _OCR_NOTE),),
+        min_rows=95,
+        fields=OCR_TITLE_FIELDS,
+    ),
+    PublishedDataset(
+        "statute_chapters",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(OCR_CHAPTER_FIELDS), _OCR_NOTE),),
+        min_rows=2640,
+        fields=OCR_CHAPTER_FIELDS,
+    ),
+    PublishedDataset(
+        "statute_sections",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(OCR_SECTION_FIELDS), _OCR_NOTE),),
+        min_rows=49400,
+        fields=OCR_SECTION_FIELDS,
+    ),
+    PublishedDataset(
+        "statute_publications",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(STATUTE_PUBLICATION_FIELDS), _OCR_NOTE),),
+        min_rows=1,
+        fields=STATUTE_PUBLICATION_FIELDS,
+    ),
+    # The WAC's. No floor yet, on purpose: it is measured from the first complete WAC, and until
+    # then test_every_published_dataset_declares_a_floor holds the merge.
+    PublishedDataset(
+        "code_titles",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(OCR_TITLE_FIELDS), _OCR_NOTE),),
+        min_rows=None,
+        fields=OCR_TITLE_FIELDS,
+    ),
+    PublishedDataset(
+        "code_chapters",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(OCR_CHAPTER_FIELDS), _OCR_NOTE),),
+        min_rows=None,
+        fields=OCR_CHAPTER_FIELDS,
+    ),
+    PublishedDataset(
+        "code_sections",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(OCR_SECTION_FIELDS), _OCR_NOTE),),
+        min_rows=None,
+        fields=OCR_SECTION_FIELDS,
+    ),
+    PublishedDataset(
+        "code_publications",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(CODE_PUBLICATION_FIELDS), _OCR_NOTE),),
+        min_rows=1,
+        fields=CODE_PUBLICATION_FIELDS,
+    ),
     # The `cutover` tier is EMPTY, and `test_the_cutover_tier_is_empty` keeps it
     # that way (#314). It carried exactly one dataset for its whole life:
     # `pm_anchors` (#354, power-map#495), the PM crosswalk seed, materialized
@@ -1967,6 +2141,18 @@ def pipeline_db_path(explicit: str | Path | None) -> Path:
     if explicit:
         return Path(explicit)
     return Path(os.environ.get(PIPELINE_DB_ENV, _DEFAULT_PIPELINE_DB))
+
+
+DATASETS_ROOT_ENV = "USA_WA_DATASETS_ROOT"
+_DEFAULT_DATASETS_ROOT = "data/datasets"
+
+
+def datasets_root(explicit: str | Path | None) -> Path:
+    """Resolve the published tree: explicit flag, then env, then the default. Shared with
+    :mod:`usa_wa_pipeline.published_read`, which must read the tree this writes (#761)."""
+    if explicit:
+        return Path(explicit)
+    return Path(os.environ.get(DATASETS_ROOT_ENV, _DEFAULT_DATASETS_ROOT))
 
 
 _TYPE_MAP = {
@@ -2496,7 +2682,7 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
 
 async def _publish_job(ctx: JobContext) -> JobResult:
     db_path = pipeline_db_path(ctx.args.db)
-    out_root = Path(ctx.args.out or os.environ.get("USA_WA_DATASETS_ROOT", "data/datasets"))
+    out_root = datasets_root(ctx.args.out)
     manifest = Path(ctx.args.manifest or db_path.parent / "target" / "manifest.json")
     try:
         counters = publish(db_path, out_root, manifest, max_shrink=ctx.args.max_shrink)

@@ -11,12 +11,16 @@ snapshot at one currency date, and the previous one stands until the next comple
 any is complete, titles, chapters and sections stage nothing.
 
 **Every listed digest stages, with its verdict** (``status`` on a chapter, ``digest_status``
-on a title): ``current``; ``fell-back``, a chapter whose newest answers don't read, built from
-its newest wire that parses (spec § How the gates apply); ``never-parsed``, a chapter with no
-such wire; ``absent``, answered 404 in two runs; ``leftover``, a chapter its title's digest
+on a title): ``current``; ``fell-back``, a chapter whose newest answers don't read, or are 404s
+though its title's digest still lists it as current, built from its newest wire that parses
+(spec § How the gates apply); ``never-parsed``, a chapter with no such wire; ``absent``,
+answered 404 in two runs with none to stand in; ``leftover``, a chapter its title's digest
 doesn't name, or heads as formerly codified, so not in the code (spec § Snapshots): counted
 here, its ``resource_id`` the title digest that says so. The conformed models build the first
-two only; the dbt tests make ``fell-back``, ``never-parsed`` and ``absent`` loud.
+two only; the dbt tests make ``fell-back``, ``never-parsed`` and ``absent`` loud. A chapter only its
+title's digest names has no file to stage: the title says so (``unlisted_chapters``), and that warns
+too. ``has_wire`` is whether the store holds any page of the chapter that read, built from or not: a
+published chapter without one is a loss (``conformed.published_chapters``).
 
 **Two dates on a chapter and its sections** (the owner's stamping, 2026-12-22):
 ``currency_date`` is the snapshot's; ``wire_currency_date`` is the publication of the wire the
@@ -69,6 +73,7 @@ TITLE_SCHEMA = {
     "title": "VARCHAR",
     "caption": "VARCHAR",
     "digest_status": "VARCHAR",
+    "unlisted_chapters": "VARCHAR",
     "currency_date": "DATE",
     "source_url": "VARCHAR",
     "wire_sha256": "VARCHAR",
@@ -80,6 +85,7 @@ CHAPTER_SCHEMA = {
     "chapter": "VARCHAR",
     "caption": "VARCHAR",
     "status": "VARCHAR",
+    "has_wire": "BOOLEAN",
     "digest_cite": "VARCHAR",
     "unread_rows": "BIGINT",
     "unread_after_list": "BIGINT",
@@ -249,6 +255,7 @@ class _Builder:
                     "title": title,
                     "caption": read.caption if read else None,
                     "digest_status": member.verdict if member else None,
+                    "unlisted_chapters": " ".join(self.assessment.unlisted.get(title, ())) or None,
                     "currency_date": self.currency,
                     "source_url": member.wire.url if member and member.wire else None,
                     "wire_sha256": self._sha(member),
@@ -271,6 +278,7 @@ class _Builder:
                     "chapter": member.chapter,
                     "caption": read.caption if read else None,
                     "status": member.verdict,
+                    "has_wire": self.state.history(member.resource_id).newest_ok is not None,
                     "digest_cite": read.cite if read else None,
                     "unread_rows": len(read.unread) if read else None,
                     "unread_after_list": len(read.unread_after_list) if read else None,
