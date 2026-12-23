@@ -286,7 +286,7 @@ models:
               arguments:
                 values: ["resolved", "ambiguous", "unmatched", "none"]
   - name: legislative_document_versions
-    description: "One row per preserved version of a bill or amendment text (#748), keyed (biennium, document_class, document_name, captured_at): stg_bill_text_versions whose bytes are confirmed in the bucket ⨝ WSL's newest document lists (type, kind, bill_id; a document that left its list keeps what was recorded) ⨝ bill_versions on (biennium, bill_id) (null bill_key when none matches). superseded_at is null on the newest version held; the version that replaced a row may not be confirmed, so not here yet. Not yet published: it joins PUBLISHED_DATASETS once 2025-26 is confirmed in the bucket (spec). Key in tests/."
+    description: "One row per preserved version of a bill or amendment text (#748), keyed (biennium, document_class, document_name, captured_at): stg_bill_text_versions whose bytes are confirmed in the bucket ⨝ WSL's newest document lists (type, kind, bill_id; a document that left its list keeps what was recorded) ⨝ bill_versions on (biennium, bill_id) (null bill_key when none matches). superseded_at is null on the newest version held; the version that replaced a row may not be confirmed, so not here yet. Published, partitioned by biennium. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]

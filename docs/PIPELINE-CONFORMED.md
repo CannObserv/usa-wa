@@ -497,8 +497,14 @@ document_class, document_name, captured_at)`. A file that changes and changes ba
   `BillId`. Null where `bill_versions` has none: a few resolutions WSL's bill feed doesn't list.
 - **Joining amendments:** `(biennium, document_name)` with `document_class = 'Amendments'` is
   `amendments` on `(biennium, name)`.
-- **Not published yet.** It joins `PUBLISHED_DATASETS` once 2025-26 is confirmed in the bucket,
-  its floor set from that build (`test_the_document_versions_are_not_published_yet`).
+- **Published, one file per biennium** ([PIPELINE-PUBLICATION.md](PIPELINE-PUBLICATION.md)
+  § Partitioned datasets). `document_class` is a declared `enum`, so a new class is a version
+  bump. The floor is about 95% of the first nightly build that holds all of 2025-26. The two
+  staging models are not published: they hold versions with no confirmed address.
+- **Its floor makes the kept receipt matter to every dataset.** With the duckdb and
+  `text-receipt.json` both lost, nothing is confirmed, the dataset builds empty and the
+  publisher refuses the run. Run the backup before the pipeline
+  ([RECOVERY-RESTORE.md](RECOVERY-RESTORE.md), step 6).
 
 Measured 2026-12-23 on the first day's captures: 4,999 versions, all confirmed; no list date and
 served date more than a minute apart; all 1,915 amendments join; 3 bill documents with no

@@ -747,6 +747,87 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
     **_LEGISLATION_PROVENANCE,
 }
 
+#: The preserved bill and amendment text (#748, spec § The dataset): one row per version held.
+DOCUMENT_VERSION_FIELDS: dict[str, FieldDoc] = {
+    "biennium": FieldDoc(
+        "The biennium whose WSL document list names the document, YYYY-YY. Each biennium is its "
+        "own file."
+    ),
+    "document_class": FieldDoc(
+        "WSL's Class: Bills (bills in every version, resolutions, memorials, texts as passed, "
+        "session laws) or Amendments.",
+        enum=("Bills", "Amendments"),
+    ),
+    "document_name": FieldDoc(
+        "WSL's Name for the document (1217-S.E, 1217-S AMH THAR H2391.1): opaque, never parsed. "
+        "With biennium and document_class, the document; with captured_at too, the key. For "
+        "Amendments it is amendments.name."
+    ),
+    "captured_at": FieldDoc(
+        "When this service first fetched this version, UTC: an upper bound on when the text "
+        "appeared, never its date. A document that returns to earlier bytes gets a new row."
+    ),
+    "superseded_at": FieldDoc(
+        "When this service first fetched the document's next version, UTC; null on the newest "
+        "held. The next version's row waits until its bytes are confirmed in the bucket, so for "
+        "a day or more a document can have no open row: its newest text is held, not yet "
+        "published."
+    ),
+    "document_type": FieldDoc(
+        "WSL's Type, trimmed: a kind of document for Bills (House Bills, Session Laws), the "
+        "chamber for Amendments (House, Senate). From WSL's newest list, so it is the same on "
+        "all of a document's rows and can change on a published one."
+    ),
+    "document_kind": FieldDoc(
+        "WSL's ShortFriendlyName: the version for Bills (Substitute Bill, Session Law), a short "
+        "description for Amendments. From WSL's newest list, as document_type is."
+    ),
+    "bill_id": FieldDoc(
+        "WSL's BillId (SHB 1217), from its newest list; null where it gives none. It doesn't "
+        "tell an original bill from its engrossed text: document_name does."
+    ),
+    "bill_key": FieldDoc(
+        "The bill, through bill_versions on (biennium, bill_id): a link, not an identity, since "
+        "many documents share one. Null where no version matches (a few resolutions WSL's bill "
+        "feed doesn't list) or bill_id is null."
+    ),
+    "raw_sha256": FieldDoc(
+        "The sha256 of the text's bytes as served. The bytes a row names never change."
+    ),
+    "raw_uri": FieldDoc(
+        "Where the bytes are kept: a gs:// object, uncompressed, whose bytes hash to raw_sha256. "
+        "The bucket is private. Every row's object was confirmed there before it was published."
+    ),
+    "raw_bytes": FieldDoc("The text's size in bytes, uncompressed."),
+    "htm_url": FieldDoc(
+        "Where the text was fetched from on lawfilesext: a citation. The server rewrites files "
+        "in place, so it may serve a later version now."
+    ),
+    "pdf_url": FieldDoc(
+        "The same document as PDF, from the list at capture: a citation; the PDF is not kept. "
+        "Null where WSL lists none."
+    ),
+    "document_created_at": FieldDoc(
+        "WSL's creation date for the HTM file, from the list at capture, UTC; null where it "
+        "gives none."
+    ),
+    "listed_modified_at": FieldDoc(
+        "WSL's change date for the HTM file, from the list at capture, UTC; null where it gives "
+        "none. A file rewritten after the list was read has a later served_modified_at."
+    ),
+    "served_modified_at": FieldDoc(
+        "The response's HTTP Last-Modified at capture, UTC; null where none was sent. When the "
+        "server last wrote the file, not when the text changed: old files were rewritten in "
+        "bulk, years after listed_modified_at."
+    ),
+    "source": FieldDoc("The raw-store source of the list the row cites: the WSL SOAP source."),
+    "resource_id": FieldDoc(
+        "The WSL document list for the row's biennium and class, which names the document, or "
+        "did: one that leaves the list keeps its rows. Joins stg_raw_fetches, whose sha256 is "
+        "the list's; the text's is raw_sha256."
+    ),
+}
+
 #: The RCW and WAC index (#761, epic #754): the same columns for both codes, but the
 #: publications' WSR issue.
 _OCR_PROVENANCE: dict[str, FieldDoc] = {
@@ -1998,6 +2079,24 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         ),
         min_rows=34300,
         fields=AMENDMENT_FIELDS,
+        partition_by="biennium",
+    ),
+    # #748: the text itself, one row per version the bucket is confirmed to hold. No floor yet,
+    # on purpose: it is measured from the first nightly that builds all of 2025-26, and until
+    # then test_every_published_dataset_declares_a_floor holds the merge.
+    PublishedDataset(
+        "legislative_document_versions",
+        "conformed",
+        (
+            ContractRelease(
+                "1.0.0",
+                tuple(DOCUMENT_VERSION_FIELDS),
+                "#748: first release — bill and amendment text, every version held, one file "
+                "per biennium",
+            ),
+        ),
+        min_rows=None,
+        fields=DOCUMENT_VERSION_FIELDS,
         partition_by="biennium",
     ),
     # The RCW's index (#761, spec § Dataset contracts), one file each: Observo reads data.csv

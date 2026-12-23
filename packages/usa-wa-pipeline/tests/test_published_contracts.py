@@ -37,6 +37,7 @@ from clearinghouse_domain_legislative.span_kinds import (
 )
 from usa_wa_pipeline.conformed.amendments import SPONSOR_RESOLUTIONS
 from usa_wa_pipeline.conformed.capacity import MAX_HOLDERS_BASES
+from usa_wa_pipeline.conformed.documents import DOCUMENT_CLASSES, DOCUMENT_VERSION_SCHEMA
 from usa_wa_pipeline.conformed.legislation import (
     BILL_NAMESPACES,
     SPONSOR_KINDS,
@@ -203,6 +204,7 @@ DECLARED_ENUMS = {
     ("bill_sponsorships", "sponsor_kind"): SPONSOR_KINDS,
     ("amendments", "sponsor_kind"): SPONSOR_KINDS,
     ("amendments", "sponsor_resolution"): SPONSOR_RESOLUTIONS,
+    ("legislative_document_versions", "document_class"): DOCUMENT_CLASSES,
 }
 
 #: The #28 datasets (D1), each one resource per biennium (D1b S2).
@@ -268,6 +270,7 @@ def test_only_the_new_vocabularies_declare_an_enum() -> None:
         *LEGISLATION_DATASETS,
         "amendments",
         *OCR_DATASETS,
+        "legislative_document_versions",
         "stg_wsl_sponsors",
         "stg_wsl_first_seen",
     ],
@@ -346,15 +349,37 @@ def test_the_statute_floors_are_the_first_complete_build_less_a_margin() -> None
     assert _dataset("code_publications").min_rows == 1
 
 
-def test_the_document_versions_are_not_published_yet() -> None:
-    """#748, spec § The dataset: it joins the catalog once 2025-26 is confirmed in the bucket,
-    in a later change that sets its floor from that build. Its staging never does."""
+def test_the_document_versions_are_a_conformed_first_release_one_file_per_biennium() -> None:
+    """#748, spec § The dataset. Its floor is held by
+    ``test_every_published_dataset_declares_a_floor``, as every dataset's is."""
+    dataset = _dataset("legislative_document_versions")
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert dataset.partition_by == "biennium"
+    assert dataset.columns == tuple(DOCUMENT_VERSION_SCHEMA)
+
+
+def test_the_document_version_docs_say_what_a_reader_would_get_wrong() -> None:
+    """#748: which clock each of the five times is, that the bill is a link, and that a
+    document can have no open row."""
+    fields = _dataset("legislative_document_versions").fields
+    said = {column: doc.description for column, doc in fields.items()}
+    assert "this service first fetched" in said["captured_at"]
+    assert "no open row" in said["superseded_at"]
+    assert "a link, not an identity" in said["bill_key"] and "Null" in said["bill_key"]
+    assert "creation date" in said["document_created_at"]
+    assert "change date" in said["listed_modified_at"]
+    assert "Last-Modified" in said["served_modified_at"]
+    assert all(
+        "UTC" in said[column]
+        for column, type_ in DOCUMENT_VERSION_SCHEMA.items()
+        if type_ == "TIMESTAMP"
+    )
+
+
+def test_the_document_version_staging_is_not_published() -> None:
+    """Staging holds versions the bucket isn't confirmed to have, with no address."""
     names = {d.name for d in PUBLISHED_DATASETS}
-    assert not names & {
-        "legislative_document_versions",
-        "stg_bill_text_versions",
-        "stg_wsl_bill_documents",
-    }
+    assert not names & {"stg_bill_text_versions", "stg_wsl_bill_documents"}
 
 
 def test_the_legislation_staging_is_not_published() -> None:
