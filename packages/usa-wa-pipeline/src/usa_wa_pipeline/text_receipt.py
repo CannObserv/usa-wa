@@ -16,8 +16,8 @@ deleted, so a lost confirmation means a receipt that knows less, never a bucket 
 To accept one for good, delete the copy: the next run keeps whatever receipt is there.
 
 **It also checks that every run can be read.** With one damaged or gone from this host, the
-build keeps the versions it last built (:mod:`usa_wa_pipeline.staging.bill_text`), and only this
-step would say so. It names them in ``unread_runs`` and exits ``4``. Repair: docs/RECOVERY.md.
+build keeps the versions that run gave (:mod:`usa_wa_pipeline.staging.bill_text`), and only
+this step would say so. It names them in ``unread_runs`` and exits ``4``. Repair: docs/RECOVERY.md.
 
 Exit ``0`` a new receipt is in use and the history is whole · ``4`` either is not so.
 """

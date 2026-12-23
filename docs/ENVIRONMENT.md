@@ -63,7 +63,8 @@ Currently defined:
 
 Test seams, unset in real use ([RUNBOOK-ROLLOVER.md](RUNBOOK-ROLLOVER.md)):
 `ROLLOVER_REHEARSAL_SOURCE` (the checkout whose `raw/` and `data/datasets/` are
-copied; default `/home/exedev/usa-wa`), `ROLLOVER_REHEARSAL_ENV_FILES` (env files
+copied, and whose `text/` is read in place unless `USA_WA_TEXT_ROOT` names another; default
+`/home/exedev/usa-wa`), `ROLLOVER_REHEARSAL_ENV_FILES` (env files
 read literally before the overrides; default `/etc/usa-wa/.env` and the source's
 `.env`), `ROLLOVER_REHEARSAL_DIR` (the scratch dir, which must not exist yet;
 default `~/rehearsal/<biennium>-<scenario>-<UTC stamp>`),

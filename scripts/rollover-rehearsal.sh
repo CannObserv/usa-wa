@@ -19,7 +19,8 @@
 # this script sets USA_WA_JOB_LEDGER=0 so no run reaches /health/jobs. This script also
 # refuses an existing scratch dir and a running nightly. What it still READS from
 # production: the registry crosswalk and operator events (DATABASE_URL), because the build
-# joins them — read-only, as every nightly does.
+# joins them — read-only, as every nightly does; and the text store's manifests (#748), which
+# are read where they are: the store is large, and the chain never writes to it.
 #
 # The code that runs is this checkout's (so a worktree rehearses its branch); the data copied
 # is the production checkout's. Seams for the suite, unset in real use:
@@ -83,6 +84,7 @@ export USA_WA_BIENNIUM="$biennium"
 export USA_WA_RAW_ROOT="$scratch/raw"
 export USA_WA_PIPELINE_DB="$scratch/pipeline.duckdb"
 export USA_WA_DATASETS_ROOT="$scratch/datasets"
+export USA_WA_TEXT_ROOT="${USA_WA_TEXT_ROOT:-$source_root/text}"
 export USA_WA_JOB_LEDGER=0
 export PIPELINE_NIGHTLY_REHEARSAL="$scratch"
 export PIPELINE_NIGHTLY_ROOT="$code_root"

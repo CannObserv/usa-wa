@@ -93,7 +93,13 @@ def test_a_confirmed_version_publishes_with_its_bill() -> None:
         "resource_id": f"bill-documents:{B}",
     }
     assert list(row) == list(documents.DOCUMENT_VERSION_SCHEMA)
-    assert counters == {"published": 1, "unconfirmed": 0, "unlisted": 0, "bill_unmatched": 0}
+    assert counters == {
+        "published": 1,
+        "unconfirmed": 0,
+        "unlisted": 0,
+        "bill_unmatched": 0,
+        "unknown_class": 0,
+    }
 
 
 def test_an_unconfirmed_version_is_left_out_and_counted() -> None:
@@ -138,11 +144,12 @@ def test_an_amendment_takes_its_own_list() -> None:
     assert row["resource_id"] == f"amendment-documents:{B}"
 
 
-def test_a_padded_name_still_finds_its_list_row() -> None:
-    """The lists stage trimmed names; the store keeps WSL's own."""
-    [row], counters = build([version("X ")], bills=[bill_document("X", bill_id="HB 9")])
-    assert (row["document_name"], row["bill_id"]) == ("X ", "HB 9")
-    assert counters["unlisted"] == 0
+def test_a_class_nobody_has_seen_is_left_out_and_counted() -> None:
+    """It names no list to cite, and must not fail a build every other dataset waits on;
+    staging warns."""
+    rows, counters = build([version(document_class="Digests"), version()], bills=[bill_document()])
+    assert [r["document_class"] for r in rows] == ["Bills"]
+    assert counters["unknown_class"] == 1
 
 
 def test_a_document_with_no_bill_is_not_unmatched() -> None:

@@ -375,12 +375,18 @@ models:
       - name: name
         data_tests: [not_null]
   - name: stg_bill_text_versions
-    description: "One row per version held of a bill or amendment text (#748 D5: an unbroken run of identical bytes), keyed (biennium, document_class, document_name, captured_at), from the text store's run manifests. raw_uri is null until the kept receipt confirms the bytes in the bucket. document_type, document_kind and bill_id are the document's newest recorded list row; the URLs and dates are as of capture. superseded_at counts unconfirmed versions too. Not published. Key in tests/."
+    description: "One row per version held of a bill or amendment text (#748 D5: an unbroken run of identical bytes), keyed (biennium, document_class, document_name, captured_at), from the text store's run manifests. raw_uri is null until the kept receipt confirms the bytes in the bucket. document_type, document_kind and bill_id are the document's newest recorded list row; the URLs and dates are as of capture. superseded_at counts unconfirmed versions too. run_id is the run that brought the version: a row whose run can't be read now is carried from the build before. Not published. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]
       - name: document_class
-        data_tests: [not_null]
+        description: "WSL's Class. One it has never listed warns, and is left out of legislative_document_versions."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Bills", "Amendments"]
+              config:
+                severity: warn
       - name: document_name
         data_tests: [not_null]
       - name: captured_at

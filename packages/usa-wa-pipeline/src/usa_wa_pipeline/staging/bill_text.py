@@ -13,16 +13,19 @@ bucket is confirmed to hold its bytes, and the conformed tier publishes only the
 - **``superseded_at`` counts every version held,** confirmed or not: what was replaced was
   replaced, and a date once published doesn't move when the newer bytes reach the bucket.
 
-**A history with a run missing is not rebuilt.** Without the run that held a newer version, the
-older one would read as the newest again. So when a manifest is damaged, or one the receipt
-confirms is gone from this host, the versions last built stand until it is repaired. A damaged
-manifest never fails the build, which would hold back every other dataset. The nightly's
-``text_receipt`` step names the run and reports the night.
+**A run that can't be read keeps the versions it gave.** Without the run that brought a newer
+version, the one before it would read as the newest again. So each row names its run
+(``run_id``, not published), and a row last built from a run that is damaged now, or gone from
+this host, joins the history as if the run were still there. A run that can be read is always
+read, so nothing wrong is carried past its repair. A damaged manifest never fails the build,
+which would hold back every other dataset; the nightly's ``text_receipt`` step names it.
+
+**With no receipt at all, an address given before stands:** nothing in the bucket is deleted.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -62,17 +65,34 @@ VERSION_SCHEMA = {
     "document_created_at": "TIMESTAMP",
     "listed_modified_at": "TIMESTAMP",
     "served_modified_at": "TIMESTAMP",
+    "run_id": "VARCHAR",
     **PROVENANCE_SCHEMA,
 }
 
-
 Row = dict[str, Any]
+#: ``(biennium, class, name)``, trimmed as every WSL code is staged.
+Key = tuple[str, str | None, str | None]
+
+#: What a row says of the document, and what it says as of the capture.
+_DESCRIBED = ("document_type", "document_kind", "bill_id")
+_CAPTURED = (
+    "raw_bytes",
+    "htm_url",
+    "pdf_url",
+    "document_created_at",
+    "listed_modified_at",
+    "served_modified_at",
+)
+#: Without these a row last built can't be placed in a history.
+_PLACED = ("biennium", "document_class", "document_name", "captured_at", "raw_sha256", "run_id")
 
 
 @dataclass(slots=True)
 class _Entry:
-    """What one manifest entry says, read once."""
+    """What one manifest entry says, read once; or a row last built from one."""
 
+    key: Key
+    run_id: str
     resource_id: str
     at: datetime
     #: The document as WSL's list then described it: type, kind and bill.
@@ -94,11 +114,18 @@ class _Document:
 class _History:
     """The store as its manifests tell it."""
 
-    documents: dict[str, _Document] = field(default_factory=dict)
-    #: The hashes the receipt confirms in the bucket.
-    confirmed: set[str] = field(default_factory=set)
+    documents: dict[Key, _Document] = field(default_factory=dict)
+    #: The runs read whole.
+    read: set[str] = field(default_factory=set)
     #: Runs that should be here and can't be read.
     unread: list[str] = field(default_factory=list)
+
+    def add(self, entry: _Entry) -> None:
+        document = self.documents.setdefault(entry.key, _Document())
+        if document.newest is None or entry.at >= document.newest.at:
+            document.newest = entry
+        if entry.sha256 is not None:
+            document.captures.append(entry)
 
 
 def _utc(stamp: str) -> datetime:
@@ -128,11 +155,13 @@ def _pdf_url(listed: str | None) -> str | None:
         return listed
 
 
-def _entry(entry: Mapping[str, Any]) -> _Entry:
+def _entry(run_id: str, entry: Mapping[str, Any]) -> _Entry:
     listed = entry[LISTED_DOCUMENT_KEY]
-    parse_text_id(entry["resource_id"])
+    biennium, document_class, name = parse_text_id(entry["resource_id"])
     captured = entry["status"] == "ok"
     return _Entry(
+        key=(biennium, trimmed(document_class), trimmed(name)),
+        run_id=run_id,
         resource_id=entry["resource_id"],
         at=_utc(entry["fetched_at"]),
         described={
@@ -158,7 +187,7 @@ def _entries(store: RawStore, path: Path) -> list[_Entry] | None:
     """A manifest's entries, or ``None`` for one that is damaged in any way: a run is read
     whole or not at all."""
     try:
-        return [_entry(entry) for entry in store.read_manifest(path)["entries"]]
+        return [_entry(path.stem, entry) for entry in store.read_manifest(path)["entries"]]
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         logger.error(
             "bill_text_manifest_unreadable",
@@ -167,30 +196,51 @@ def _entries(store: RawStore, path: Path) -> list[_Entry] | None:
         return None
 
 
+def _built_entry(row: Row) -> _Entry:
+    """A row last built, as the capture it was built from."""
+    return _Entry(
+        key=(row["biennium"], row["document_class"], row["document_name"]),
+        run_id=row["run_id"],
+        resource_id=row["resource_id"],
+        at=row["captured_at"],
+        described={column: row[column] for column in _DESCRIBED},
+        sha256=row["raw_sha256"],
+        capture={column: row[column] for column in _CAPTURED},
+    )
+
+
 def _read(store: RawStore, receipt: StoreReceipt | None) -> _History:
-    """Every run's entries. A hash is confirmed by any run the receipt names, unless it is
-    listed there as missing: the address names the bytes, not the run that sent them."""
+    """Every run's entries, and the runs that should be here and can't be read."""
     history = _History()
-    runs = receipt.runs.get(store.source, {}) if receipt else {}
-    here = set()
+    unread = set(receipt.runs.get(store.source, {})) if receipt else set()
     for path in store.manifest_paths():
-        run_id = path.stem
-        here.add(run_id)
         entries = _entries(store, path)
         if entries is None:
-            history.unread.append(run_id)
+            unread.add(path.stem)
             continue
+        history.read.add(path.stem)
         for entry in entries:
-            document = history.documents.setdefault(entry.resource_id, _Document())
-            if document.newest is None or entry.at >= document.newest.at:
-                document.newest = entry
-            if entry.sha256 is not None:
-                document.captures.append(entry)
-                if run_id in runs:
-                    history.confirmed.add(entry.sha256)
-    history.confirmed.difference_update(*runs.values())
-    history.unread = sorted({*history.unread, *(runs.keys() - here)})
+            history.add(entry)
+    history.unread = sorted(unread - history.read)
     return history
+
+
+def _addresses(
+    store: RawStore, receipt: StoreReceipt | None, history: _History, built: list[Row]
+) -> dict[str, str]:
+    """Confirmed hash → its address in the bucket. A hash is confirmed by any run the receipt
+    names, unless it is listed there as missing: the address names the bytes, not the run that
+    sent them. With no receipt, by the build before."""
+    if receipt is None:
+        return {row["raw_sha256"]: row["raw_uri"] for row in built if row["raw_uri"]}
+    runs = receipt.runs.get(store.source, {})
+    confirmed = {
+        capture.sha256
+        for document in history.documents.values()
+        for capture in document.captures
+        if capture.run_id in runs
+    }
+    return {sha: _raw_uri(store, receipt, sha) for sha in confirmed.difference(*runs.values())}
 
 
 def _versions(document: _Document) -> list[_Entry]:
@@ -213,42 +263,48 @@ def unread_runs(store: RawStore, receipt: StoreReceipt | None) -> list[str]:
 
 
 def last_built(session: duckdb.DuckDBPyConnection, relation: str) -> list[Row]:
-    """The rows ``relation`` holds from the build before; none if it isn't there, or has
-    another shape."""
+    """The rows ``relation`` holds from the build before, in today's columns: one it lacks is
+    null. None if it isn't there, or its rows couldn't be placed in a history."""
     try:
-        table = session.sql(f"select * from {relation}")  # noqa: S608
+        held = set(session.sql(f"select * from {relation} limit 0").columns)  # noqa: S608
     except duckdb.CatalogException:
         return []
-    if table.columns != list(VERSION_SCHEMA):
+    if not held.issuperset(_PLACED):
         return []
-    return [dict(zip(table.columns, row, strict=True)) for row in table.fetchall()]
+    columns = ", ".join(
+        f"try_cast({column if column in held else 'null'} as {type_}) as {column}"
+        for column, type_ in VERSION_SCHEMA.items()
+    )
+    rows = session.sql(f"select {columns} from {relation}").fetchall()  # noqa: S608
+    return [dict(zip(VERSION_SCHEMA, row, strict=True)) for row in rows]
 
 
 def version_rows(
-    store: RawStore,
-    receipt: StoreReceipt | None,
-    *,
-    last_good: Callable[[], list[Row]] = list,
+    store: RawStore, receipt: StoreReceipt | None, *, built: list[Row] | None = None
 ) -> list[Row]:
-    """Every version of every document held, by document, oldest first.
-
-    ``last_good`` gives the rows built before: they stand in for a history with a run missing.
-    With none built before, what can be read is staged."""
+    """Every version of every document held, by document, oldest first. ``built`` is the rows
+    of the build before, for the runs that can't be read now."""
+    built = built or []
     history = _read(store, receipt)
-    if history.unread:
-        kept = last_good()
-        logger.error(
+    carried = [row for row in built if row["run_id"] not in history.read]
+    for row in carried:
+        history.add(_built_entry(row))
+    if history.unread or carried:
+        # Nothing unread means a loss the operator knows of: the run was moved out.
+        log = logger.error if history.unread else logger.warning
+        log(
             "bill_text_history_incomplete",
-            extra={"unread_runs": history.unread, "rows_kept": len(kept)},
+            extra={
+                "unread_runs": history.unread,
+                "carried_runs": sorted({row["run_id"] for row in carried}),
+                "versions_carried": len(carried),
+            },
         )
-        if kept:
-            return kept
+    addresses = _addresses(store, receipt, history, built)
     rows = []
-    for resource_id, document in history.documents.items():
-        biennium, document_class, name = parse_text_id(resource_id)
+    for (biennium, document_class, name), document in history.documents.items():
         versions = _versions(document)
         for place, version in enumerate(versions, start=1):
-            confirmed = receipt is not None and version.sha256 in history.confirmed
             row = {
                 "biennium": biennium,
                 "document_class": document_class,
@@ -257,9 +313,10 @@ def version_rows(
                 "superseded_at": versions[place].at if place < len(versions) else None,
                 **document.newest.described,
                 "raw_sha256": version.sha256,
-                "raw_uri": _raw_uri(store, receipt, version.sha256) if confirmed else None,
+                "raw_uri": addresses.get(version.sha256),
                 **version.capture,
-                **provenance(store, resource_id),
+                "run_id": version.run_id,
+                **provenance(store, version.resource_id),
             }
             rows.append({column: row[column] for column in VERSION_SCHEMA})
     rows.sort(

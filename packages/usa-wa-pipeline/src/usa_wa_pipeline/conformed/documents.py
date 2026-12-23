@@ -11,6 +11,8 @@ document_name, captured_at)``. The key is structural: no registry kind.
   stays true, so here absence upstream is no retraction.
 - **``bill_key`` is a link, not an identity:** an original bill and its engrossed text can carry
   one ``BillId``. Null when no bill version answers to it (WSL's few unlisted resolutions).
+- **A class WSL has never listed is left out and counted.** It names no list to cite, and must
+  not fail a build every other dataset waits on; staging warns.
 - **A row cites its list,** as every conformed row cites a raw resource (#313); the text store
   itself is named by ``raw_uri``.
 """
@@ -36,10 +38,11 @@ LISTS = {
     CLASS_AMENDMENTS: amendment_documents_resource_id,
 }
 
-#: The staged columns, ``bill_key`` beside the id it resolves.
+#: The staged columns, less the store's run, ``bill_key`` beside the id it resolves.
 DOCUMENT_VERSION_SCHEMA = {
     name: type_
     for column, staged in VERSION_SCHEMA.items()
+    if column != "run_id"
     for name, type_ in (
         [(column, staged), ("bill_key", "VARCHAR")] if column == "bill_id" else [(column, staged)]
     )
@@ -75,7 +78,9 @@ def document_version_rows(
     bill_versions: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], Counter]:
     """Staged versions → published rows, in staged (key) order, and what was counted."""
-    counters: Counter = Counter(published=0, unconfirmed=0, unlisted=0, bill_unmatched=0)
+    counters: Counter = Counter(
+        published=0, unconfirmed=0, unlisted=0, bill_unmatched=0, unknown_class=0
+    )
     listed = _index(bill_documents, amendment_documents)
     bills = {(b["biennium"], b["bill_id"]): b["bill_key"] for b in bill_versions}
     rows = []
@@ -84,8 +89,10 @@ def document_version_rows(
             counters["unconfirmed"] += 1
             continue
         biennium, document_class = version["biennium"], version["document_class"]
-        # The lists stage trimmed names; the store keeps WSL's own.
-        named = listed.get((biennium, document_class, version["document_name"].strip()))
+        if document_class not in LISTS:
+            counters["unknown_class"] += 1
+            continue
+        named = listed.get((biennium, document_class, version["document_name"]))
         if named is None:
             counters["unlisted"] += 1
             named = (version["document_type"], version["document_kind"], version["bill_id"])

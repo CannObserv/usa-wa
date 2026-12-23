@@ -105,7 +105,10 @@ failure). Then:
   newest text can come back this way. An older version, or an error page kept as evidence, is
   lost, and the backup goes on saying so each night: there is no way yet to accept a loss.
 - **A run manifest** (`…/runs/…`): copy it back from a `--text-into` restore if the bucket has it.
-  If not, the harvest fetches that run's documents again.
+  If not, move the damaged file out: the harvest fetches that run's documents again, and the
+  pipeline goes on carrying the versions it built from the run, with their dates. If the receipt
+  had confirmed the run, also delete `data/text-receipt.json`, or every later receipt is refused
+  for no longer naming it.
 
 **The receipt**, `/var/lib/usa-wa-receipts/text.json`, tells the pipeline what it may publish;
 the pipeline has no key to ask the bucket itself. It holds the bucket's name, every run whose
@@ -113,8 +116,8 @@ manifest is there, and beside each run any object that is not. It is worked out 
 bucket's listing each night, never from the last receipt, so deleting it costs nothing: the
 next run writes it whole. A run in the bucket that this host doesn't hold is not named.
 The pipeline keeps its own copy of the last good one, `data/text-receipt.json`, and goes on with
-that when this one is missing, unreadable or confirms less. It also keeps the versions it last
-built while a run manifest is damaged or missing here. Either way it reports the night
+that when this one is missing, unreadable or confirms less. It also carries the
+versions it built from a run whose manifest is damaged or missing here. Either way it reports the night
 ([PIPELINE-CONFORMED.md](PIPELINE-CONFORMED.md) § preserved text).
 
 **Who can touch it.** The directory is root's, writable by the group `usa-wa-receipts` and

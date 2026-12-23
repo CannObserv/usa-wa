@@ -481,11 +481,15 @@ document_class, document_name, captured_at)`. A file that changes and changes ba
   copy does is refused: the copy stays, and the step exits 4, which the nightly counts and
   mails after publishing. Without this, one bad receipt would empty the dataset and the floor
   would refuse every other. To accept the loss for good, delete the copy.
-- **A history with a run missing is not rebuilt.** Without the run that held a newer version,
-  the replaced one would read as the newest again. When a run manifest is damaged, or the
-  receipt confirms one this host no longer has, the staged versions last built stand, nothing
-  new is added, and the same step names the run (`unread_runs`) and exits 4 until it is
-  repaired ([RECOVERY.md](RECOVERY.md) § The text store).
+- **A run that can't be read keeps the versions it gave.** Without the run that brought a newer
+  version, the replaced one would read as the newest again. Each staged row names its run
+  (`run_id`), and a row last built from a run whose manifest is damaged or gone joins the
+  history as if it were there, while new runs go on adding theirs. The step names a run that is
+  damaged, or confirmed and gone (`unread_runs`), and exits 4 until it is repaired
+  ([RECOVERY.md](RECOVERY.md) § The text store). With no receipt to read at all, addresses given
+  before stand. The memory is the staged table: after a lost duckdb, only what can be read is
+  built.
+- **An unknown `Class` never fails the build.** Staging warns, and the version is left out.
 - **`superseded_at`** is when the next version was first fetched, confirmed or not. So a document
   can briefly have no open row: its newest text is held but not in the bucket yet.
 - **Type, kind and bill follow WSL's newest list**, the same on every version of a document; the

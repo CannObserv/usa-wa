@@ -100,6 +100,7 @@ def test_a_captured_document_stages_one_version(tmp_path) -> None:
         "document_created_at": datetime(2025, 2, 1, 18),
         "listed_modified_at": datetime(2025, 2, 2, 18),
         "served_modified_at": datetime(2025, 2, 2, 18),
+        "run_id": run,
         "source": SOURCE,
         "resource_id": RID,
     }
@@ -264,48 +265,92 @@ def test_a_damaged_manifest_never_fails_the_build(tmp_path, body) -> None:
     assert bill_text.unread_runs(store, _receipt({run: []})) == ["20270102"]
 
 
-def test_a_history_with_a_run_missing_keeps_the_last_good_versions(tmp_path) -> None:
-    """Built from the rest, a replaced text would be the newest one again (CR 1)."""
-    store = _store(tmp_path)
-    _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
-    second = _run(store, "2027-01-02T08:45:00", (RID, b"two", {}))
-    good = _rows(store)
-    assert [r["superseded_at"] is None for r in good] == [False, True]
-    (store.runs_dir / f"{second}.json").write_text("{")
-    assert bill_text.version_rows(store, None, last_good=lambda: good) == good
-    # With nothing built before, what can be read is better than nothing.
-    assert len(bill_text.version_rows(store, None, last_good=list)) == 1
-
-
-def test_a_confirmed_run_this_host_has_lost_is_a_missing_run(tmp_path) -> None:
+def _two_versions(tmp_path) -> tuple[TextStore, str, str, list[dict[str, Any]]]:
+    """A document captured twice, and the rows built from both runs, both confirmed."""
     store = _store(tmp_path)
     first = _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
-    receipt = _receipt({first: [], "20270102": []})
-    assert bill_text.unread_runs(store, receipt) == ["20270102"]
-    assert bill_text.version_rows(store, receipt, last_good=lambda: [{"kept": 1}]) == [{"kept": 1}]
+    second = _run(store, "2027-01-02T08:45:00", (RID, b"two", {}))
+    return store, first, second, _rows(store, _receipt({first: [], second: []}))
 
 
-def test_a_whole_history_never_asks_for_the_last_good_versions(tmp_path) -> None:
+@pytest.mark.parametrize("in_receipt", [True, False], ids=["confirmed", "never uploaded"])
+@pytest.mark.parametrize("damage", ["damaged", "gone"])
+def test_a_run_that_cannot_be_read_keeps_the_versions_it_gave(tmp_path, damage, in_receipt) -> None:
+    """Built from the rest alone, a replaced text would be the newest one again (CR 1, 2)."""
+    store, first, second, built = _two_versions(tmp_path)
+    path = store.runs_dir / f"{second}.json"
+    path.write_text("{") if damage == "damaged" else path.unlink()
+    receipt = _receipt({first: [], **({second: []} if in_receipt else {})})
+    old, new = bill_text.version_rows(store, receipt, built=built)
+    assert old == built[0]
+    assert {**new, "raw_uri": built[1]["raw_uri"]} == built[1]
+    assert (new["raw_uri"] is not None) == in_receipt
+
+
+def test_a_document_goes_on_from_a_version_whose_run_is_lost(tmp_path) -> None:
+    """The repair for a damaged manifest is to move it out and fetch its documents again: the
+    dates already published must not move, and the bytes get their address back."""
+    store, first, second, built = _two_versions(tmp_path)
+    (store.runs_dir / f"{second}.json").unlink()
+    again = _run(store, "2027-01-05T08:45:00", (RID, b"two", {}))
+    last = _run(store, "2027-01-06T08:45:00", (RID, b"three", {}))
+    rows = bill_text.version_rows(store, _receipt({first: [], again: [], last: []}), built=built)
+    assert [(r["captured_at"].day, r["superseded_at"]) for r in rows] == [
+        (1, datetime(2027, 1, 2, 8, 45)),
+        (2, datetime(2027, 1, 6, 8, 45)),
+        (6, None),
+    ]
+    assert all(r["raw_uri"] for r in rows)
+
+
+def test_a_run_that_can_be_read_is_never_taken_from_the_last_build(tmp_path) -> None:
+    """So a mistake in a past build is corrected by the next, not carried for good."""
+    store, first, second, built = _two_versions(tmp_path)
+    wrong = [{**row, "captured_at": datetime(2020, 1, 1), "bill_id": "WRONG"} for row in built]
+    receipt = _receipt({first: [], second: []})
+    assert bill_text.version_rows(store, receipt, built=wrong) == built
+
+
+def test_with_no_receipt_at_all_what_was_confirmed_keeps_its_address(tmp_path) -> None:
+    """Nothing in the bucket is ever deleted; an empty dataset would hold back every other."""
+    store, _, _, built = _two_versions(tmp_path)
+    _run(store, "2027-01-03T08:45:00", (RID, b"three", {}))
+    rows = bill_text.version_rows(store, None, built=built)
+    assert [r["raw_uri"] for r in rows] == [built[0]["raw_uri"], built[1]["raw_uri"], None]
+
+
+def test_a_confirmed_run_this_host_has_lost_is_unread(tmp_path) -> None:
     store = _store(tmp_path)
-    run = _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
-
-    def _never() -> list[dict[str, Any]]:
-        raise AssertionError("asked for")
-
-    assert len(bill_text.version_rows(store, _receipt({run: []}), last_good=_never)) == 1
-    assert bill_text.unread_runs(store, _receipt({run: []})) == []
+    first = _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
+    assert bill_text.unread_runs(store, _receipt({first: []})) == []
+    assert bill_text.unread_runs(store, _receipt({first: [], "20270102": []})) == ["20270102"]
 
 
-def test_the_last_good_versions_are_the_table_built_before(tmp_path) -> None:
-    store = _store(tmp_path)
-    _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
-    rows = _rows(store)
+def test_the_last_build_is_read_whatever_columns_it_lacks(tmp_path) -> None:
+    """A column added while a run is unread must not cost the versions carried (CR 2)."""
+    store, first, second, built = _two_versions(tmp_path)
     con = duckdb.connect()
-    assert bill_text.last_built(con, '"memory"."main"."v"') == []
-    typed_relation(con, rows, bill_text.VERSION_SCHEMA).create("v")
-    assert bill_text.last_built(con, '"memory"."main"."v"') == rows
+    relation = '"memory"."main"."v"'
+    assert bill_text.last_built(con, relation) == []
+    typed_relation(con, built, bill_text.VERSION_SCHEMA).create("v")
+    assert bill_text.last_built(con, relation) == built
+    con.execute("alter table v drop column pdf_url")
+    (store.runs_dir / f"{second}.json").unlink()
+    rows = bill_text.version_rows(
+        store, _receipt({first: []}), built=bill_text.last_built(con, relation)
+    )
+    assert [(r["captured_at"].day, r["pdf_url"] is None) for r in rows] == [(1, False), (2, True)]
     con.execute("create table old as select 1 as another_shape")
     assert bill_text.last_built(con, "old") == []
+
+
+def test_padding_in_wsl_s_codes_makes_no_second_document(tmp_path) -> None:
+    store = _store(tmp_path)
+    _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
+    _run(store, "2027-01-02T08:45:00", (f"bill-text:{B}:Bills :1217-S ", b"two", {}))
+    rows = _rows(store)
+    assert [(r["document_class"], r["document_name"]) for r in rows] == [("Bills", "1217-S")] * 2
+    assert rows[0]["superseded_at"] == rows[1]["captured_at"]
 
 
 def test_rows_sort_by_document_then_time_and_an_empty_store_is_empty(tmp_path) -> None:
