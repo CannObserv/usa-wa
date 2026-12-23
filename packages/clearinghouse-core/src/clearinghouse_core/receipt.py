@@ -49,8 +49,8 @@ class StoreReceipt:
     bucket: str
     #: When the receipt was written, ISO 8601 UTC.
     written_at: str
-    #: Distinct objects confirmed, over every run named: a falling count is a reader's
-    #: sign that this receipt knows less than the last.
+    #: Distinct objects confirmed, over every run named. For people: it can rise while a run
+    #: drops out, so a reader compares two receipts run by run.
     objects: int
     #: ``source -> run id -> the sha256 of each object the run names that is not there``.
     runs: dict[str, dict[str, list[str]]]
