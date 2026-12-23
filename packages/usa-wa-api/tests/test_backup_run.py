@@ -1,4 +1,4 @@
-"""The #434 nightly job: preflight, dump + ship, mirror the raw store."""
+"""The #434 nightly job: preflight, dump + ship, mirror the raw store, upload the text."""
 
 from __future__ import annotations
 
@@ -7,15 +7,18 @@ import json
 from datetime import UTC, datetime
 
 import pytest
-from backup_fakes import FakeRunner, harvest
+from backup_fakes import FakeRunner, harvest, harvest_text
 from gcs_fakes import FakeBucket, FakeClient
 
 from clearinghouse_core.job import EXIT_CONFIG, EXIT_FAILED, EXIT_OK
+from clearinghouse_core.receipt import read_receipt
 from usa_wa_api.backup import run as backup_run
 from usa_wa_api.backup.gcs import BackupError
-from usa_wa_api.backup.run import run_backup
+from usa_wa_api.backup.run import TextTarget, run_backup
 
 BUCKET = "a-backup-bucket"
+TEXT_BUCKET = "a-text-bucket"
+TEXT_RUN = "20261223T084700-aaaaaa"
 NOW = datetime(2026, 10, 1, 10, 17, 3, tzinfo=UTC)
 
 
@@ -119,6 +122,138 @@ class TestRunBackup:
         assert counters["raw"]["planned"] == 2
 
 
+class Clock:
+    """A monotonic clock that moves only when told, or by ``step`` at every reading."""
+
+    def __init__(self, step: float = 0) -> None:
+        self.at, self.step = 1000.0, step
+
+    def __call__(self) -> float:
+        self.at += self.step
+        return self.at
+
+
+class TestTheTextPart:
+    """The third part (#748): ``text/`` to its own bucket, last, in its own time."""
+
+    @pytest.fixture
+    def text(self, tmp_path):
+        """One harvested run, and where it goes."""
+        harvest_text(tmp_path / "text", {"a": b"one", "b": b"two"}, run_id=TEXT_RUN)
+        (tmp_path / "receipts").mkdir()
+        return TextTarget(
+            bucket=TEXT_BUCKET,
+            root=tmp_path / "text",
+            receipt=tmp_path / "receipts" / "text.json",
+        )
+
+    def ship(self, tmp_path, text, **overrides):
+        main, texts = FakeBucket(), FakeBucket(TEXT_BUCKET)
+        kwargs = {"client": FakeClient(main, texts), "text": text} | overrides
+        return backup(tmp_path, **kwargs), main, texts
+
+    def test_it_ships_to_its_own_bucket_and_writes_the_receipt(self, tmp_path, text) -> None:
+        counters, main, texts = self.ship(tmp_path, text)
+        assert counters["failures"] == []
+        assert counters["text"]["uploaded"] == 3
+        assert counters["text"]["left"] == 0
+        assert not any(name.startswith("text/") for name in main.objects)
+        assert all(name.startswith("text/") for name in texts.objects)
+        assert read_receipt(text.receipt).bucket == TEXT_BUCKET
+
+    def test_without_a_bucket_it_is_skipped_with_a_warning(self, tmp_path, caplog) -> None:
+        with caplog.at_level("WARNING", logger="usa_wa_api.backup.run"):
+            counters = backup(tmp_path)
+        assert counters["failures"] == []
+        assert counters["text"] == {"skipped": "USA_WA_TEXT_BUCKET not set"}
+        assert "backup_text_unconfigured" in [r.message for r in caplog.records]
+
+    def test_a_missing_bucket_costs_only_this_part(self, tmp_path, text) -> None:
+        class NoTextBucket(FakeClient):
+            def list_blobs(self, name, **kwargs):
+                if name == TEXT_BUCKET:
+                    return FakeClient(FakeBucket(TEXT_BUCKET), missing=True).list_blobs(name)
+                return super().list_blobs(name, **kwargs)
+
+        counters, _, _ = self.ship(tmp_path, text, client=NoTextBucket())
+        assert counters["db"]["outcome"] == "uploaded"
+        assert counters["raw"]["uploaded"] == 2
+        [failure] = counters["failures"]
+        assert failure.startswith(f"text: bucket {TEXT_BUCKET!r} not found")
+
+    def test_failed_first_parts_never_stop_it(self, tmp_path, text) -> None:
+        counters, _, texts = self.ship(
+            tmp_path, text, runner=FakeRunner(fail="pg_dump"), raw_root=tmp_path / "nowhere"
+        )
+        assert [f.partition(":")[0] for f in counters["failures"]] == ["db", "raw"]
+        assert len(texts.objects) == 3
+
+    @pytest.mark.parametrize("make", [False, True])
+    def test_an_absent_or_empty_store_is_a_failure(self, tmp_path, text, make) -> None:
+        root = tmp_path / "elsewhere"
+        if make:
+            root.mkdir()
+        text = TextTarget(bucket=TEXT_BUCKET, root=root, receipt=text.receipt)
+        counters, _, _ = self.ship(tmp_path, text)
+        said = "holds nothing" if make else "no text store"
+        [failure] = counters["failures"]
+        assert failure.startswith("text: ") and said in failure and str(root) in failure
+
+    def test_a_refused_object_is_a_failure_that_names_it(self, tmp_path, text) -> None:
+        digest = hashlib.sha256(b"one").hexdigest()
+        path = tmp_path / "text" / "usa_wa_bill_text" / "objects" / digest[:2] / f"{digest}.gz"
+        path.write_bytes(b"damaged")
+        counters, _, texts = self.ship(tmp_path, text)
+        assert counters["text"]["refused"] == 1
+        [failure] = counters["failures"]
+        assert failure.startswith("text: 1 file(s) damaged or missing here, not shipped: ")
+        assert digest in failure
+        assert len(texts.objects) == 2
+
+    def test_a_file_outside_the_layout_is_a_failure(self, tmp_path, text) -> None:
+        (tmp_path / "text" / "stray.json").write_text("{}")
+        counters, _, _ = self.ship(tmp_path, text)
+        [failure] = counters["failures"]
+        assert "outside the mirrored layout" in failure and "stray.json" in failure
+
+    def test_a_receipt_that_cannot_be_written_is_a_failure(self, tmp_path, text) -> None:
+        lost = TextTarget(
+            bucket=TEXT_BUCKET, root=text.root, receipt=tmp_path / "nowhere" / "text.json"
+        )
+        counters, _, texts = self.ship(tmp_path, lost)
+        [failure] = counters["failures"]
+        assert failure.startswith("text: the receipt was not written: ")
+        assert len(texts.objects) == 3
+
+    def test_out_of_time_is_counted_not_failed(self, tmp_path, text) -> None:
+        """Each reading of the clock costs 12 minutes: two uploads fit in the 30."""
+        counters, _, texts = self.ship(tmp_path, text, clock=Clock(step=12 * 60))
+        assert counters["failures"] == []
+        assert counters["text"]["left"] == 3 - len(texts.objects) > 0
+
+    def test_slow_earlier_parts_shorten_it_so_the_unit_never_kills_the_run(
+        self, tmp_path, text
+    ) -> None:
+        """A run killed at the unit's hour loses the check-in for a dump that shipped. And a
+        night that sends nothing at all says so, or the store would quietly go unshipped."""
+        clock = Clock()
+
+        def slow_dump(argv, **kwargs):
+            clock.at += 50 * 60 if argv[0] == "pg_dump" else 0
+            return FakeRunner()(argv, **kwargs)
+
+        counters, _, texts = self.ship(tmp_path, text, clock=clock, runner=slow_dump)
+        assert texts.objects == {}
+        assert counters["failures"] == ["text: no time left to ship any of the 3 file(s) waiting"]
+
+    def test_a_dry_run_plans_and_writes_nothing(self, tmp_path, text) -> None:
+        counters, _, texts = self.ship(tmp_path, text, dry_run=True)
+        assert counters["text"]["planned"] == 3
+        assert counters["failures"] == []
+        assert texts.objects == {}
+        assert not text.receipt.exists()
+
+
 class CheckIns:
     """Stands in for :func:`usa_wa_api.backup.checkin.post_checkin`, which has its own
     tests; here only what the job reports, and when."""
@@ -147,6 +282,7 @@ def wired(tmp_path, monkeypatch, checkins):
     monkeypatch.setenv("USA_WA_RAW_ROOT", str(tmp_path / "raw"))
     monkeypatch.setenv("USA_WA_BACKUP_BUCKET", BUCKET)
     monkeypatch.setenv("USA_WA_BACKUP_PREFIX", "usa-wa")
+    monkeypatch.delenv("USA_WA_TEXT_BUCKET", raising=False)
     monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
     monkeypatch.setattr(backup_run, "post_checkin", checkins)
     monkeypatch.setattr(backup_run.socket, "gethostname", lambda: "usa-wa")
@@ -179,6 +315,24 @@ class TestMain:
         monkeypatch.setattr(backup_run, "make_client", broken)
         assert backup_run.main([]) == EXIT_FAILED
 
+    def test_the_text_part_is_configured_by_the_environment(
+        self, wired, checkins, tmp_path, monkeypatch
+    ) -> None:
+        harvest_text(tmp_path / "text", {"a": b"one"}, run_id=TEXT_RUN)
+        (tmp_path / "receipts").mkdir()
+        texts = FakeBucket(TEXT_BUCKET)
+        monkeypatch.setattr(backup_run, "make_client", lambda: FakeClient(wired, texts))
+        monkeypatch.setenv("USA_WA_TEXT_BUCKET", f" {TEXT_BUCKET} ")
+        monkeypatch.setenv("USA_WA_TEXT_ROOT", str(tmp_path / "text"))
+        monkeypatch.setenv("USA_WA_RECEIPTS_DIR", str(tmp_path / "receipts"))
+        assert backup_run.main([]) == EXIT_OK
+        assert len(texts.objects) == 2
+        assert read_receipt(tmp_path / "receipts" / "text.json").objects == 1
+        [(status, variables)] = checkins.calls
+        assert status == "ok"
+        assert (variables["text_uploaded"], variables["text_local"]) == (2, 2)
+        assert variables["text_left"] == 0
+
     def test_dry_run_ships_nothing(self, wired) -> None:
         assert backup_run.main(["--dry-run"]) == EXIT_OK
         assert wired.objects == {}
@@ -197,6 +351,7 @@ class TestCheckIn:
         assert variables["object"].startswith(f"gs://{BUCKET}/db/usa-wa/")
         assert variables["alembic_head"] == "abc123"
         assert variables["raw_uploaded"] == 2
+        assert not any(name.startswith("text_") for name in variables)  # not configured
 
     def test_a_failed_half_checks_in_alert_naming_it(self, wired, checkins, monkeypatch) -> None:
         monkeypatch.setattr(backup_run, "run_command", FakeRunner(fail="pg_dump"))

@@ -20,7 +20,10 @@ from pathlib import Path
 
 from systemd_units import DEPLOY, unit_value, unit_values
 
+from clearinghouse_core.receipt import _DEFAULT_DIR, RECEIPTS_DIR_ENV
 from usa_wa_api.backup.checkin import KEY_CREDENTIAL
+from usa_wa_api.backup.gcs import UPLOAD_TIMEOUT_SECONDS
+from usa_wa_api.backup.run import TEXT_BUDGET_SECONDS, TEXT_STOP_SECONDS
 
 SERVICE = DEPLOY / "usa-wa-backup.service"
 TIMER = DEPLOY / "usa-wa-backup.timer"
@@ -100,10 +103,29 @@ def test_both_guards_run_inside_the_sandbox() -> None:
     assert env["GIT_CONFIG_VALUE_0"] == CHECKOUT
 
 
-def test_it_mirrors_the_store_the_harvests_write() -> None:
+def test_it_mirrors_the_stores_the_harvests_write() -> None:
     match = NIGHTLY_ROOT_RE.search(NIGHTLY_SCRIPT.read_text())
     assert match, f"{NIGHTLY_SCRIPT.name} no longer changes into a default root"
     assert _environment()["USA_WA_RAW_ROOT"] == f"{match['root']}/raw"
+    assert _environment()["USA_WA_TEXT_ROOT"] == f"{match['root']}/text"
+
+
+def test_the_receipts_directory_is_the_one_place_it_can_write() -> None:
+    """The pipeline reads the receipt (#748) from the directory's default, so the unit names
+    that same one. Its group is what lets a temporary user write there. The ``-`` keeps a
+    missing directory from costing the night its database dump: the job reports it."""
+    assert _service("ReadWritePaths") == [f"-{_DEFAULT_DIR}"]
+    assert _environment()[RECEIPTS_DIR_ENV] == _DEFAULT_DIR
+    assert _service("SupplementaryGroups") == ["usa-wa-receipts"]
+    assert not _service("StateDirectory"), "hidden under /var/lib/private from every reader"
+
+
+def test_the_text_part_ends_before_the_unit_does() -> None:
+    """Killed at the unit's limit, a run never checks in, and a dump that shipped reads as
+    a dead job. A last upload may still be running when the part's time is up."""
+    timeout = int(unit_value(SERVICE, "Service", "TimeoutStartSec"))
+    assert TEXT_BUDGET_SECONDS == 30 * 60
+    assert TEXT_STOP_SECONDS + UPLOAD_TIMEOUT_SECONDS < timeout
 
 
 def test_it_runs_the_venv_interpreter_not_uv() -> None:

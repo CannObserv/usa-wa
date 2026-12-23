@@ -11,7 +11,7 @@ import uuid
 from datetime import UTC, datetime
 
 import pytest
-from backup_fakes import FULL, FakeRunner, data_sql, harvest
+from backup_fakes import FULL, FakeRunner, data_sql, harvest, harvest_text
 from gcs_fakes import CREATED, FakeBucket, FakeClient
 from ulid import ULID
 
@@ -28,6 +28,7 @@ from usa_wa_api.backup.restore import (
     latest_key,
     list_snapshots,
 )
+from usa_wa_api.backup.text_upload import upload_text
 
 BUCKET = "a-backup-bucket"
 ARCHIVE = b"PGDMP-archive-bytes"
@@ -369,6 +370,8 @@ class TestMain:
             ["--list", "--download-only", "/tmp/x"],
             ["--raw-into", "/tmp/r", "--into", "scratch"],
             ["--raw-into", "/tmp/r", "--download-only", "/tmp/x"],
+            ["--text-into", "/tmp/t", "--into", "scratch"],
+            ["--text-into", "/tmp/t", "--download-only", "/tmp/x"],
         ],
     )
     def test_a_destination_the_mode_would_ignore_is_refused(self, wired, argv) -> None:
@@ -480,3 +483,37 @@ class TestMain:
 
     def test_a_failed_raw_fetch_fails(self, wired, tmp_path) -> None:
         assert restore.main(["--raw-into", str(tmp_path / "restored")]) == EXIT_FAILED
+
+    @pytest.fixture
+    def text_bucket(self, wired, monkeypatch, tmp_path) -> FakeBucket:
+        """The text bucket, as one backup run left it — the only bucket configured."""
+        texts = FakeBucket("a-text-bucket")
+        harvest_text(tmp_path / "live", {"a": b"one"}, run_id="20261223T084700-aaaaaa")
+        (tmp_path / "work").mkdir()
+        upload_text(
+            FakeClient(texts),
+            texts.name,
+            tmp_path / "live",
+            receipt_path=tmp_path / "text.json",
+            workdir=tmp_path / "work",
+            host="usa-wa",
+            out_of_time=lambda: False,
+        )
+        monkeypatch.setattr(restore, "make_client", lambda: FakeClient(texts))
+        monkeypatch.delenv("USA_WA_BACKUP_BUCKET")
+        monkeypatch.setenv("USA_WA_TEXT_BUCKET", texts.name)
+        return texts
+
+    def test_text_into_brings_back_what_the_backup_sent(self, text_bucket, tmp_path) -> None:
+        assert restore.main(["--text-into", str(tmp_path / "restored")]) == EXIT_OK
+        live = {p.relative_to(tmp_path / "live") for p in (tmp_path / "live").rglob("*.*")}
+        back = {p.relative_to(tmp_path / "restored") for p in (tmp_path / "restored").rglob("*.*")}
+        assert back == live
+        assert any(p.suffix == ".gz" for p in back)
+
+    def test_text_into_needs_the_text_bucket(self, text_bucket, tmp_path, monkeypatch, capsys):
+        """Never the backup's own: the name says which bucket is missing."""
+        monkeypatch.delenv("USA_WA_TEXT_BUCKET")
+        monkeypatch.setenv("USA_WA_BACKUP_BUCKET", BUCKET)
+        assert restore.main(["--text-into", str(tmp_path / "restored")]) == EXIT_CONFIG
+        assert "USA_WA_TEXT_BUCKET not set" in capsys.readouterr().err

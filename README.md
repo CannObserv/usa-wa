@@ -161,8 +161,8 @@ sudo systemctl enable --now usa-wa-wsl-availability-probe.timer             # da
 # vanished, unreadable, or the cycle closed (then disable it, or roll the cycle)
 sudo systemctl enable --now usa-wa-caucus-coc-recheck.timer                 # daily 09:40 UTC (#647)
 
-# Backup (daily) — the database dump + the raw store to GCS, create-only; needs the bucket,
-# the key and the role first (docs/RECOVERY.md § Install and first run)
+# Backup (daily) — the database dump + the raw and text stores to GCS, create-only; needs the buckets,
+# the key, the role and the receipts group first (docs/RECOVERY.md § Install and first run)
 sudo systemctl enable --now usa-wa-backup.timer                             # daily 10:17 UTC (#434)
 
 # Legislation backfill (daily, until a run reports complete=true; then disable it) — 55 min a

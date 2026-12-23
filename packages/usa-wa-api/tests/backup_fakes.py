@@ -3,7 +3,8 @@
 The command-line half of the doubles: ``FakeRunner`` stands in for ``subprocess.run``
 across ``pg_dump``, ``pg_restore`` and ``psql``, shaped on their real output (the
 db-tier ``test_backup_rehearsal`` checks the parsers against the real binaries);
-``harvest`` lands one raw-store run. The bucket's doubles are ``gcs_fakes``.
+``harvest`` lands one raw-store run, ``harvest_text`` one text-store
+run. The bucket's doubles are ``gcs_fakes``.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import subprocess
 from datetime import UTC, datetime
 
 from clearinghouse_core.rawstore import RawStore
+from clearinghouse_core.textstore import TextStore
 from usa_wa_api.backup.dump import REQUIRED_TABLES
 
 TOC_HEADER = """\
@@ -100,6 +102,18 @@ def harvest(root, source: str, bodies: dict[str, bytes]) -> RawStore:
     for resource, body in bodies.items():
         run.record(
             resource, body, url=f"urn:{resource}", fetched_at=datetime(2026, 9, 1, tzinfo=UTC)
+        )
+    run.close()
+    return store
+
+
+def harvest_text(root, bodies: dict[str, bytes], *, run_id: str) -> TextStore:
+    """One closed bill-text run recording ``bodies``, under a run id that sorts as given."""
+    store = TextStore(root, "usa_wa_bill_text")
+    run = store.open_run(run_id)
+    for resource, body in bodies.items():
+        run.record(
+            resource, body, url=f"urn:{resource}", fetched_at=datetime(2026, 12, 23, tzinfo=UTC)
         )
     run.close()
     return store

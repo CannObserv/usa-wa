@@ -57,6 +57,19 @@ sudo test ! -e /home/exedev/usa-wa/raw && sudo mv /root/usa-wa-raw /home/exedev/
   || echo "raw/ still exists — refusing to nest the restored store inside it"
 ```
 
+**`--text-into`** does the same for the text store (#748), from its own bucket, and compresses
+each object again. Fetched one at a time, as `raw/` is: about 1,000 files a minute, so the whole
+of history (about 180,000) takes some three hours:
+
+```bash
+sudo env GOOGLE_APPLICATION_CREDENTIALS=/etc/usa-wa/co-usa-wa-backup.json \
+   USA_WA_TEXT_BUCKET=co-gcs-usa-wa-text .venv/bin/python -m usa_wa_api.backup.restore \
+   --text-into /root/usa-wa-text
+sudo chown -R exedev:exedev /root/usa-wa-text && sudo chmod -R u=rwX,go=rX /root/usa-wa-text
+sudo test ! -e /home/exedev/usa-wa/text && sudo mv /root/usa-wa-text /home/exedev/usa-wa/text \
+  || echo "text/ still exists — move it aside first"
+```
+
 ### In place — the host survives, the database does not
 
 The likeliest incident. Stop every writer first — `dropdb` and `RENAME` both refuse
@@ -101,18 +114,20 @@ order:
    sudo -u postgres createdb -O usa_wa_owner -E UTF8 --locale=C.UTF-8 -T template0 usa_wa
    ```
 2. `scripts/setup-backup-role.sql`, both key files and `backup.env` ([RECOVERY.md](RECOVERY.md)
-   § Provisioning); the tailnet join (RECOVERY.md § The dead-man monitor, step 1) under the same node name, or the
+   § Provisioning); the receipts group and directory (RECOVERY.md § The text store); the tailnet join (RECOVERY.md § The dead-man monitor, step 1) under the same node name, or the
    check-ins stop and the monitor says so.
 3. `$R --latest --prefix <old host> --into usa_wa --run-as postgres` — `usa_wa` is new
    and empty here.
 4. `sudo systemctl restart usa-wa-migrate` — alembic is already at head; it re-applies
    `scripts/grants.sql`.
-5. `$R --raw-into …`, moved into place as above; then
+5. `$R --raw-into …` and `--text-into …`, moved into place as above; then
    `sudo systemctl start usa-wa-integrity-sweep.service` and read its journal — one run
-   covers the whole store, well inside its 256 MiB slice. (Not a bare
+   covers the whole raw store, well inside its 256 MiB slice. (Not a bare
    `python -m clearinghouse_core.raw_integrity`: the unit carries the environment its
    ledger row needs.)
-6. `sudo systemctl start usa-wa-pipeline` — rebuilds duckdb, republishes, reloads
+6. `sudo systemctl start usa-wa-backup.service` — writes the text store's receipt, which the
+   pipeline reads. **Before** the first pipeline run.
+7. `sudo systemctl start usa-wa-pipeline` — rebuilds duckdb, republishes, reloads
    `serving`. Then enable the API and the timers (README § Deploy).
 
 ## Rehearsals

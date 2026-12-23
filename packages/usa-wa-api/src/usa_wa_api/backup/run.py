@@ -1,11 +1,12 @@
-"""The nightly backup to GCS (#434): the database dump and the raw store, create-only.
+"""The nightly backup to GCS (#434): the database dump, the raw store and the text store,
+create-only.
 
 Run by ``deploy/usa-wa-backup.service``, after the 08:00 pipeline, as its own
 dynamic user with no capabilities and no database credential; docs/RECOVERY.md
 explains the sandbox and the runbook. Built on CannObserv/watcher's
 ``src/ops/backup.py``.
 
-One run, two independent halves, after a bucket preflight that fails before
+One run, three independent parts, after a bucket preflight that fails before
 anything costs a ``pg_dump`` of production:
 
 1. **The database** (:mod:`usa_wa_api.backup.dump`) — dumped, verified, shipped as
@@ -13,8 +14,12 @@ anything costs a ``pg_dump`` of production:
    row counts as metadata.
 2. **The raw store** (:mod:`usa_wa_api.backup.raw_mirror`) — whatever the bucket
    does not list yet, under ``raw/``.
+3. **The text store** (:mod:`usa_wa_api.backup.text_upload`, #748) — to its own bucket,
+   under ``text/``, with a receipt on this host of what is confirmed there. Last, and in
+   a time budget: what is left waits for the next night and is not a failure. Skipped with
+   a warning when ``USA_WA_TEXT_BUCKET`` is not set.
 
-A failure in one does not cost the night the other; either one fails the run
+A failure in one does not cost the night the others; any one fails the run
 (exit 1, the ``OnFailure=`` email). A missing bucket name or a misplaced key is a
 configuration error (exit 2) that ships nothing. ``--dry-run`` dumps, verifies and
 hashes everything but uploads nothing — the rehearsal for a new host or a changed
@@ -35,8 +40,9 @@ import os
 import socket
 import subprocess
 import tempfile
+import time
 from collections.abc import Callable
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -46,12 +52,15 @@ from google.cloud import storage
 from clearinghouse_core.job import EXIT_CONFIG, JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import get_raw_root
+from clearinghouse_core.receipt import get_receipts_dir
 from clearinghouse_core.runs import OUTCOME_OK
+from clearinghouse_core.textstore import get_text_root
 from usa_wa_api.backup.checkin import post_checkin
 from usa_wa_api.backup.dump import Runner, dump_key, dump_metadata, take_dump
 from usa_wa_api.backup.gcs import (
     BUCKET_ENV,
     PREFIX_ENV,
+    TEXT_BUCKET_ENV,
     BackupError,
     create_object,
     iso,
@@ -59,6 +68,7 @@ from usa_wa_api.backup.gcs import (
     preflight,
 )
 from usa_wa_api.backup.raw_mirror import mirror
+from usa_wa_api.backup.text_upload import upload_text
 
 logger = get_logger(__name__)
 
@@ -66,7 +76,14 @@ logger = get_logger(__name__)
 #: the job holds no database credential that could write one.
 JOB_SLUG = "backup"
 DEFAULT_DATABASE = "usa_wa"
-#: How many unshippable raw files a failure names before it counts the rest.
+#: The text part's own time (#748).
+TEXT_BUDGET_SECONDS = 30 * 60
+#: And how far into the run it may go on, whatever the first two parts took: the unit is
+#: killed at an hour, and a killed run never checks in for the dump it shipped.
+TEXT_STOP_SECONDS = 45 * 60
+#: The text store's receipt, in the receipts directory.
+TEXT_RECEIPT = "text.json"
+#: How many unshippable files a failure names before it counts the rest.
 _NAMED = 3
 
 
@@ -80,12 +97,21 @@ def make_client() -> Any:
     return storage.Client()
 
 
-def _record(failures: list[str], half: str, exc: BaseException) -> None:
+@dataclass(frozen=True)
+class TextTarget:
+    """Where the text store is, where it goes, and where its receipt is written."""
+
+    bucket: str
+    root: Path
+    receipt: Path
+
+
+def _record(failures: list[str], part: str, exc: BaseException) -> None:
     """One line for the email; and for anything but a :class:`BackupError` — a
     programming error, an SDK surprise — the traceback in the journal too."""
     if not isinstance(exc, BackupError):
-        logger.exception("backup_unexpected_error", extra={"half": half})
-    failures.append(f"{half}: {_describe(exc)}")
+        logger.exception("backup_unexpected_error", extra={"part": part})
+    failures.append(f"{part}: {_describe(exc)}")
 
 
 def _describe(exc: BaseException) -> str:
@@ -159,6 +185,53 @@ def _mirror_raw(
     }
 
 
+def _upload_text(
+    *,
+    client: Any,
+    text: TextTarget,
+    workdir: Path,
+    host: str,
+    out_of_time: Callable[[], bool],
+    dry_run: bool,
+    failures: list[str],
+) -> dict[str, Any]:
+    if not text.root.is_dir():
+        failures.append(f"text: no text store at {text.root}")
+        return {}
+    preflight(client, text.bucket)
+    result = upload_text(
+        client,
+        text.bucket,
+        text.root,
+        receipt_path=text.receipt,
+        workdir=workdir,
+        host=host,
+        out_of_time=out_of_time,
+        dry_run=dry_run,
+    )
+    if not result.local:
+        failures.append(f"text: the store at {text.root} holds nothing")
+    if result.refused:
+        failures.append(
+            f"text: {len(result.refused)} file(s) damaged or missing here, not shipped: "
+            f"{_name_some(result.refused)} — move each aside, then restore or fetch it again"
+        )
+    if result.unrecognized:
+        failures.append(
+            f"text: {len(result.unrecognized)} file(s) outside the mirrored layout, not "
+            f"shipped: {_name_some(result.unrecognized)}"
+        )
+    if result.receipt_error:
+        failures.append(f"text: the receipt was not written: {result.receipt_error}")
+    if result.left and not (result.uploaded or result.unchanged or result.planned):
+        failures.append(f"text: no time left to ship any of the {result.left} file(s) waiting")
+    return {
+        **asdict(result),
+        "refused": len(result.refused),
+        "unrecognized": len(result.unrecognized),
+    }
+
+
 def _name_some(paths: list[str]) -> str:
     """The first few of ``paths``, and a count of the rest."""
     named = ", ".join(paths[:_NAMED])
@@ -175,11 +248,14 @@ def run_backup(
     workdir: Path,
     runner: Runner,
     host: str,
+    text: TextTarget | None = None,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
+    clock: Callable[[], float] = time.monotonic,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     """One run. Raises :class:`BackupError` only when the bucket preflight fails;
     otherwise returns counters whose ``failures`` list says what did not ship."""
+    started = clock()
     preflight(client, bucket)
     failures: list[str] = []
     counters: dict[str, Any] = {"bucket": bucket, "source_host": host, "dry_run": dry_run}
@@ -208,6 +284,23 @@ def run_backup(
         )
     except Exception as exc:
         _record(failures, "raw", exc)
+    if text is None:
+        logger.warning("backup_text_unconfigured", extra={"missing": TEXT_BUCKET_ENV})
+        counters["text"] = {"skipped": f"{TEXT_BUCKET_ENV} not set"}
+    else:
+        deadline = min(clock() + TEXT_BUDGET_SECONDS, started + TEXT_STOP_SECONDS)
+        try:
+            counters["text"] = _upload_text(
+                client=client,
+                text=text,
+                workdir=workdir,
+                host=host,
+                out_of_time=lambda: clock() >= deadline,
+                dry_run=dry_run,
+                failures=failures,
+            )
+        except Exception as exc:
+            _record(failures, "text", exc)
     counters["failures"] = failures
     return counters
 
@@ -238,7 +331,7 @@ def _check_in(ctx: JobContext, host: str, result: JobResult) -> None:
             environ=os.environ,
         )
         return
-    db, raw = result.counters["db"], result.counters["raw"]
+    db, raw, text = (result.counters[part] for part in ("db", "raw", "text"))
     post_checkin(
         "ok",
         {
@@ -250,6 +343,11 @@ def _check_in(ctx: JobContext, host: str, result: JobResult) -> None:
             "alembic_head": db["alembic_head"],
             "raw_uploaded": raw["uploaded"],
             "raw_local": raw["local"],
+            **(
+                {}
+                if "skipped" in text
+                else {f"text_{name}": text[name] for name in ("uploaded", "local", "left")}
+            ),
         },
         environ=os.environ,
     )
@@ -266,6 +364,7 @@ def _backup(ctx: JobContext, host: str) -> JobResult:
         logger.error("backup_config_error", extra={"error": misplaced})
         return JobResult.failed({"error": misplaced}, exit_code=EXIT_CONFIG)
     prefix = environ.get(PREFIX_ENV, "").strip() or host
+    text_bucket = environ.get(TEXT_BUCKET_ENV, "").strip()
     try:
         # Built first, so a missing or unreadable key fails before the dump.
         client = make_client()
@@ -283,6 +382,11 @@ def _backup(ctx: JobContext, host: str) -> JobResult:
                 workdir=Path(work),
                 runner=run_command,
                 host=host,
+                text=(
+                    TextTarget(text_bucket, get_text_root(), get_receipts_dir() / TEXT_RECEIPT)
+                    if text_bucket
+                    else None
+                ),
                 dry_run=ctx.dry_run,
             )
         except Exception as exc:
@@ -292,7 +396,7 @@ def _backup(ctx: JobContext, host: str) -> JobResult:
         logger.error("backup_failed", extra={"error": failure, "bucket": bucket})
     if counters["failures"]:
         return JobResult.failed(counters)
-    logger.info("backup_shipped", extra={"db": counters["db"], "raw": counters["raw"]})
+    logger.info("backup_shipped", extra={part: counters[part] for part in ("db", "raw", "text")})
     return JobResult.ok(counters)
 
 
@@ -305,16 +409,17 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Timer entrypoint. Exit 0 only when the dump and every raw file are in the bucket."""
+    """Timer entrypoint. Exit 0 only when the dump and every raw file are in the bucket
+    and the text store's part went as far as its time allowed."""
     return run_job(
         JOB_SLUG,
         _handler,
         argv=argv,
-        description="Nightly backup of the database and the raw store to GCS (#434)",
+        description="Nightly backup of the database and the raw and text stores to GCS (#434)",
         prog="python -m usa_wa_api.backup.run",
         extra_args=_add_args,
         needs_db=False,
-        dry_run_help="Dump and verify the database and hash the raw store, but upload nothing.",
+        dry_run_help="Dump and verify the database and hash the stores, but upload nothing.",
     )
 
 

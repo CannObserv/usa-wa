@@ -100,18 +100,22 @@ class FakeBucket:
 
 
 class FakeClient:
-    """A client over one bucket, with the listing the preflight probes through."""
+    """A client over one bucket — or several, by name — with the listing the preflight
+    probes through."""
 
-    def __init__(self, bucket: FakeBucket | None = None, *, missing: bool = False) -> None:
+    def __init__(
+        self, bucket: FakeBucket | None = None, *others: FakeBucket, missing: bool = False
+    ) -> None:
         self._bucket = bucket if bucket is not None else FakeBucket()
+        self._buckets = {b.name: b for b in (self._bucket, *others)}
         # "This bucket is not there" — the state a misspelled USA_WA_BACKUP_BUCKET
         # puts the job in, and the one the listing preflight exists to report.
         self._missing = missing
         self.listings: list[dict] = []
 
     def bucket(self, name: str) -> FakeBucket:
-        assert name == self._bucket.name, f"unexpected bucket {name!r}"
-        return self._bucket
+        assert name in self._buckets, f"unexpected bucket {name!r}"
+        return self._buckets[name]
 
     def list_blobs(
         self,
@@ -122,16 +126,16 @@ class FakeClient:
     ) -> Iterator[FakeBlob]:
         """Lazy, like the real one — the request happens when it is iterated."""
         name = bucket_or_name if isinstance(bucket_or_name, str) else bucket_or_name.name
-        assert name == self._bucket.name, f"unexpected bucket {name!r}"
+        bucket = self.bucket(name)
         self.listings.append({"max_results": max_results, "prefix": prefix})
 
         def _iter() -> Iterator[FakeBlob]:
             if self._missing:
                 raise NotFound(f"bucket {name} not found")
-            names = sorted(k for k in self._bucket.objects if not prefix or k.startswith(prefix))
+            names = sorted(k for k in bucket.objects if not prefix or k.startswith(prefix))
             if max_results is not None:
                 names = names[:max_results]
             for key in names:
-                yield self._bucket._described(key)
+                yield bucket._described(key)
 
         return _iter()
