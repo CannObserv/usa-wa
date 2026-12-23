@@ -268,6 +268,26 @@ async def test_a_missing_folder_costs_a_run_little(roots, server, interleaved) -
     assert len(set(server.names())) == 2 + len(others) + 40, "each run asks for others of it"
 
 
+async def test_a_working_folder_isnt_dropped_for_its_missing_files(roots, server) -> None:
+    """25 new amendments still missing, with a served bill after each: one held amendment shows
+    the folder works, so the one listed last is fetched the same night."""
+    held = document("1 AMH A", document_class="Amendments")
+    server.serve(held)
+    _hold(roots, [], amendments=[held], at=LISTED_AT - timedelta(days=1))
+    await _run(roots, now=NOW - timedelta(days=1))
+    bills, gone = [], []
+    for n in range(25):
+        at = LISTED - timedelta(minutes=2 * n)
+        gone.append(document(f"{n} AMS B", document_class="Amendments", modified=at))
+        bills.append(document(str(n), modified=at - timedelta(minutes=1)))
+        server.serve(bills[-1])
+    last = document("9 AMH Z", document_class="Amendments", modified=LISTED - timedelta(days=1))
+    server.serve(last)
+    _hold(roots, bills, amendments=[held, *gone, last])
+    counts = (await _run(roots)).bienniums[OPEN]
+    assert (counts.captured, counts.outstanding) == (27, 0)
+
+
 async def test_a_folders_missing_files_dont_stand_before_its_others(roots, server) -> None:
     held = document("1 AMH A", document_class="Amendments")
     gone = [document(str(n)) for n in range(1000, 1030)]

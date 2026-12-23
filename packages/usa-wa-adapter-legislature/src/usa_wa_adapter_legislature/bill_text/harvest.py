@@ -537,10 +537,15 @@ class _Harvest:
     async def _not_found(
         self, document: ListedDocument, extra: dict[str, Any], counts: BienniumCounts, before: int
     ) -> None:
-        """Record a 404 as the file's absence, once the server is known to be finding files."""
+        """Record a 404 as the file's absence. A repeat, a streak, or a folder about to be left
+        for the next run is checked first against files the server is known to hold."""
         self._absences += 1
         self._missing[_folder(document)] += 1
-        if has_404(document, self.state.of(document)) or self._absences >= MAX_FAILURES_IN_A_ROW:
+        if (
+            has_404(document, self.state.of(document))
+            or self._absences >= MAX_FAILURES_IN_A_ROW
+            or self._missing[_folder(document)] >= FOLDER_404S
+        ):
             try:
                 verdict, extra[SERVER_CHECK_KEY] = await self._server_check(document)
             except RequestLimitReached as exc:
