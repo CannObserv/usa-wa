@@ -285,6 +285,29 @@ models:
           - accepted_values:
               arguments:
                 values: ["resolved", "ambiguous", "unmatched", "none"]
+  - name: legislative_document_versions
+    description: "One row per preserved version of a bill or amendment text (#748), keyed (biennium, document_class, document_name, captured_at): stg_bill_text_versions whose bytes are confirmed in the bucket ⨝ WSL's newest document lists (type, kind, bill_id; a document that left its list keeps what was recorded) ⨝ bill_versions on (biennium, bill_id) (null bill_key when none matches). superseded_at is null on the newest version held; the version that replaced a row may not be confirmed, so not here yet. Not yet published: it joins PUBLISHED_DATASETS once 2025-26 is confirmed in the bucket (spec). Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: document_class
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Bills", "Amendments"]
+      - name: document_name
+        data_tests: [not_null]
+      - name: captured_at
+        data_tests: [not_null]
+      - name: raw_sha256
+        data_tests: [not_null]
+      - name: raw_uri
+        data_tests: [not_null]
+      - name: raw_bytes
+        data_tests: [not_null]
+      - name: resource_id
+        data_tests: [not_null]
   - name: bill_actions
     description: "One row per action (#28 D1/D2), keyed (biennium, bill_id, action_date, ordinal); bill_key from the staged version, null for one staging lacks. No chamber: the wire carries none. Published, partitioned by biennium. Key in tests/."
     columns:

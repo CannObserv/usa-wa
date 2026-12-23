@@ -296,6 +296,17 @@ def test_the_ocr_index_is_not_published_yet() -> None:
     }
 
 
+def test_the_document_versions_are_not_published_yet() -> None:
+    """#748, spec § The dataset: it joins the catalog once 2025-26 is confirmed in the bucket,
+    in a later change that sets its floor from that build. Its staging never does."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not names & {
+        "legislative_document_versions",
+        "stg_bill_text_versions",
+        "stg_wsl_bill_documents",
+    }
+
+
 def test_the_legislation_staging_is_not_published() -> None:
     """D1: the staging models are the lineage surface; a published copy would double the
     bytes, and every conformed row carries ``source`` and ``resource_id``."""

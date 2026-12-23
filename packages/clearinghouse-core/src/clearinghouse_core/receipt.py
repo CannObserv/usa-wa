@@ -26,6 +26,9 @@ from typing import Any
 RECEIPTS_DIR_ENV = "USA_WA_RECEIPTS_DIR"
 _DEFAULT_DIR = "/var/lib/usa-wa-receipts"
 
+#: The text store's receipt, in that directory.
+TEXT_RECEIPT = "text.json"
+
 #: The document's shape. A reader refuses any other.
 VERSION = 1
 #: Far past any real receipt: a run is about 30 bytes, and one with nothing missing is most.

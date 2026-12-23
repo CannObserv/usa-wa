@@ -325,6 +325,7 @@ def test_the_registrar_runs_between_the_two_builds(run_nightly):
     assert code == 0
     stages = _stages(lines)
     chain = [
+        "usa_wa_pipeline.text_receipt",
         DBT_INPUTS,
         GATE_INPUTS,
         "usa_wa_pipeline.registrar",
@@ -334,6 +335,19 @@ def test_the_registrar_runs_between_the_two_builds(run_nightly):
     ]
     assert [stage for stage in stages if stage in chain] == chain
     assert "dbt" not in stages  # no unselected build left over
+
+
+def test_a_refused_text_receipt_is_counted_and_the_night_still_publishes(run_nightly):
+    """#748, spec § The receipt: a bad receipt reports the night degraded after publishing;
+    the build reads the last good copy, so it holds nothing back."""
+    code, lines = run_nightly(STUB_FAIL="usa_wa_pipeline.text_receipt", STUB_RC="4")
+
+    assert code == 1
+    stages = _stages(lines)
+    assert stages.index("usa_wa_pipeline.text_receipt") < stages.index(DBT_INPUTS)
+    assert "usa_wa_pipeline.publish" in stages
+    assert any("failed stage: usa_wa_pipeline.text_receipt (exit 4)" in line for line in lines)
+    assert "--db data/pipeline.duckdb" in _argv(lines, "usa_wa_pipeline.text_receipt")
 
 
 def test_a_failed_registrar_inputs_build_never_reaches_the_registrar(run_nightly):
@@ -506,13 +520,14 @@ def test_a_rehearsal_writes_only_under_its_scratch_dir(run_nightly, scratch):
     publish = _argv(lines, "usa_wa_pipeline.publish")
     assert f"--db {root}/pipeline.duckdb" in publish
     assert f"--manifest {root}/target/manifest.json" in publish
-    for probe in (
+    for stage in (
+        "usa_wa_pipeline.text_receipt",  # #748: its copy sits beside the duckdb it is given
         "usa_wa_pipeline.registry_coverage",
         "usa_wa_pipeline.parity_citations",
         "usa_wa_pipeline.multi_person_folds",
         "usa_wa_pipeline.chamber_move_departures",
     ):
-        assert f"--db {root}/pipeline.duckdb" in _argv(lines, probe)
+        assert f"--db {root}/pipeline.duckdb" in _argv(lines, stage)
     assert not [line for line in lines if line.startswith("stub-argv") and "/data/" in line]
 
 

@@ -52,7 +52,7 @@ from google.cloud import storage
 from clearinghouse_core.job import EXIT_CONFIG, JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import get_raw_root
-from clearinghouse_core.receipt import get_receipts_dir
+from clearinghouse_core.receipt import TEXT_RECEIPT, get_receipts_dir
 from clearinghouse_core.runs import OUTCOME_OK
 from clearinghouse_core.textstore import get_text_root
 from usa_wa_api.backup.checkin import post_checkin
@@ -81,8 +81,6 @@ TEXT_BUDGET_SECONDS = 30 * 60
 #: And how far into the run it may go on, whatever the first two parts took: the unit is
 #: killed at an hour, and a killed run never checks in for the dump it shipped.
 TEXT_STOP_SECONDS = 45 * 60
-#: The text store's receipt, in the receipts directory.
-TEXT_RECEIPT = "text.json"
 #: How many unshippable files a failure names before it counts the rest.
 _NAMED = 3
 

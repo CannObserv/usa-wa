@@ -9,8 +9,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export USA_WA_PIPELINE_DB="$tmp/gate.duckdb"
 # Hermetic: an empty raw root, so the gate validates compilation + schema/data
-# tests without parsing the checkout's live store (or fetching WSDLs) (#306).
+# tests without parsing the checkout's live store (or fetching WSDLs) (#306). The text
+# store likewise (#748).
 export USA_WA_RAW_ROOT="$tmp/raw"
+export USA_WA_TEXT_ROOT="$tmp/text"
 # Hermetic marker (#302 CR): the ONLY way the conformed crosswalk models may
 # build with no database — a prod run missing DATABASE_URL fails loudly instead.
 export USA_WA_PIPELINE_HERMETIC=1

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
+from datetime import UTC, date, datetime
 from typing import Any
 
 from clearinghouse_core.rawstore import RawStore
+from usa_wa_common.legislative_calendar import SITE_TZ
 
 #: The raw-store coordinates every staging row carries (#313). Appended last by
 #: each builder's column list, so the published staging schemas stay additive.
@@ -35,6 +37,25 @@ def latest_wires(store: RawStore, prefix: str) -> Iterator[tuple[str, bytes]]:
 def text(value: Any) -> str | None:
     """Source ids as text, uniformly — sources render ints, resource ids carry strings."""
     return None if value is None else str(value)
+
+
+def trimmed(value: Any) -> str | None:
+    """A padded WSL code as its text; blank is null."""
+    return (str(value).strip() or None) if value is not None else None
+
+
+def pacific_moment(value: datetime | date | None) -> datetime | None:
+    """A WSL wire time as a naive UTC instant, or ``None`` for WSL's ``0001-01-01`` null.
+
+    WSL serves no offset, and its clock is the Legislature's: the times of day it carries
+    (2007-2015) peak at 10:00-21:00, the Pacific floor's hours (#719 CR 1). So the value is
+    read as Pacific wall-clock and converted, DST included; a date-only value is midnight
+    Pacific. Naive, as every staged TIMESTAMP is UTC by convention."""
+    if value is None or value.year == 1:
+        return None
+    if not isinstance(value, datetime):
+        value = datetime(value.year, value.month, value.day)
+    return value.replace(tzinfo=SITE_TZ).astimezone(UTC).replace(tzinfo=None)
 
 
 def first_fetches(store: RawStore, prefix: str) -> dict[tuple[str, str], str]:

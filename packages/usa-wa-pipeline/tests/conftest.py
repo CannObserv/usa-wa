@@ -10,6 +10,7 @@ _HERMETIC_ENV = (
     "USA_WA_PIPELINE_DB",
     "USA_WA_PIPELINE_HERMETIC",
     "USA_WA_RAW_ROOT",
+    "USA_WA_TEXT_ROOT",
     "DATABASE_URL",
 )
 
@@ -30,6 +31,7 @@ def hermetic_build(tmp_path_factory):
     os.environ["USA_WA_PIPELINE_DB"] = str(tmp_path / "test.duckdb")
     os.environ["USA_WA_PIPELINE_HERMETIC"] = "1"
     os.environ["USA_WA_RAW_ROOT"] = str(tmp_path / "raw")
+    os.environ["USA_WA_TEXT_ROOT"] = str(tmp_path / "text")
     os.environ.pop("DATABASE_URL", None)
     try:
         result = dbtRunner().invoke(

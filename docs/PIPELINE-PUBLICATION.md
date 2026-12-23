@@ -24,7 +24,7 @@ the window sees a slow nightly decay, the floors a drift slower than the window)
 from it; a floor moves only by a commit.
 The API serves the tree at `/datasets/*` with `/health/datasets` as the
 publication probe. The nightly systemd chain (`scripts/pipeline-nightly.sh`,
-`usa-wa-pipeline.timer`, daily 08:00 UTC) runs harvests → `dbt build --selector
+`usa-wa-pipeline.timer`, daily 08:00 UTC) runs harvests → `text_receipt` (#748) → `dbt build --selector
 registrar_inputs` → `build_warnings` → registrar → `dbt build --selector conformed` →
 `build_warnings` → publish → serving load → `coverage_seed` → probes
 (`registry_coverage`, `parity_citations`, `multi_person_folds` #548, then `chamber_move_departures` #518); any counted failure exits 1 so `OnFailure=` emails
