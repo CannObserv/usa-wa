@@ -26,6 +26,9 @@ from typing import Any
 RECEIPTS_DIR_ENV = "USA_WA_RECEIPTS_DIR"
 _DEFAULT_DIR = "/var/lib/usa-wa-receipts"
 
+#: The text store's receipt, in that directory.
+TEXT_RECEIPT = "text.json"
+
 #: The document's shape. A reader refuses any other.
 VERSION = 1
 #: Far past any real receipt: a run is about 30 bytes, and one with nothing missing is most.
@@ -46,8 +49,8 @@ class StoreReceipt:
     bucket: str
     #: When the receipt was written, ISO 8601 UTC.
     written_at: str
-    #: Distinct objects confirmed, over every run named: a falling count is a reader's
-    #: sign that this receipt knows less than the last.
+    #: Distinct objects confirmed, over every run named. For people: it can rise while a run
+    #: drops out, so a reader compares two receipts run by run.
     objects: int
     #: ``source -> run id -> the sha256 of each object the run names that is not there``.
     runs: dict[str, dict[str, list[str]]]

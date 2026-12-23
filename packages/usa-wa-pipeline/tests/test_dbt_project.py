@@ -68,6 +68,7 @@ def test_dbt_data_test_failure_is_red(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("USA_WA_PIPELINE_DB", str(tmp_path / "test.duckdb"))
     monkeypatch.setenv("USA_WA_PIPELINE_HERMETIC", "1")
     monkeypatch.setenv("USA_WA_RAW_ROOT", str(tmp_path / "raw"))
+    monkeypatch.setenv("USA_WA_TEXT_ROOT", str(tmp_path / "text"))
     # hermetic: the conformed crosswalk models read the registry only when a
     # DATABASE_URL is present, and this in-process build must never touch one
     # (nor call asyncio.run inside pytest's loop)
@@ -150,6 +151,7 @@ def test_a_real_dbt_invocation_makes_no_outside_lookup(
     monkeypatch.setenv("USA_WA_PIPELINE_DB", str(tmp_path / "test.duckdb"))
     monkeypatch.setenv("USA_WA_PIPELINE_HERMETIC", "1")
     monkeypatch.setenv("USA_WA_RAW_ROOT", str(tmp_path / "raw"))
+    monkeypatch.setenv("USA_WA_TEXT_ROOT", str(tmp_path / "text"))
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("DBT_SEND_ANONYMOUS_USAGE_STATS", raising=False)
     monkeypatch.delenv("DO_NOT_TRACK", raising=False)

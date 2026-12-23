@@ -328,3 +328,31 @@ def test_document_rows_sort_by_biennium_and_name_and_read_only_document_wires(tm
         ("2025-26", "A"),
         ("2025-26", "B"),
     ]
+
+
+# --- stg_wsl_bill_documents (#748) --------------------------------------------------------
+
+
+def test_a_bill_document_stages_with_its_type(tmp_path) -> None:
+    listed = _document("1217-S", Class="Bills", Type="House Bills ", BillId="SHB 1217")
+    store = _store(
+        tmp_path,
+        {
+            "bill-documents:2025-26": _wire(listed),
+            "amendment-documents:2025-26": _wire(_document()),
+        },
+    )
+    [row] = amendments.bill_document_rows(store, parse=_parse)
+    assert (row["biennium"], row["name"], row["document_type"], row["bill_id"]) == (
+        "2025-26",
+        "1217-S",
+        "House Bills",
+        "SHB 1217",
+    )
+    assert (row["source"], row["resource_id"]) == ("usa_wa_legislature", "bill-documents:2025-26")
+    assert list(row) == list(amendments.BILL_DOCUMENT_SCHEMA)
+
+
+def test_the_two_document_lists_stage_the_same_columns_but_one() -> None:
+    bills, amends = amendments.BILL_DOCUMENT_SCHEMA, amendments.AMENDMENT_DOCUMENT_SCHEMA
+    assert ["chamber" if c == "document_type" else c for c in bills] == list(amends)

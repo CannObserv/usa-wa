@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nightly #302 pipeline chain (#311): raw harvests → dbt build registrar_inputs →
+# Nightly #302 pipeline chain (#311): raw harvests → text receipt → dbt build registrar_inputs →
 # build warnings → registrar → dbt build conformed → build warnings → publish →
 # serving load → coverage seed → probes.
 # ExecStart of usa-wa-pipeline.service.
@@ -24,6 +24,8 @@
 #   ACCEPTED_ROSTER_FAULTS, #452) — that is deliberate: a nightly email
 #   nobody can act on is how alerting stops being read. The outage is still in
 #   the journal, and the acceptance fails the run once upstream recovers;
+# - a TEXT RECEIPT refused, or a run of the text store unreadable (exit 4, #748), is counted:
+#   the build uses the last good copy and the versions it had, and nothing else is held back;
 # - a BUILD failure aborts. A failed registrar_inputs build never reaches the
 #   registrar: nothing is minted from a half-built input. A failed conformed
 #   build aborts before publish (owner, 2026-12-02), after the registrar has
@@ -225,6 +227,14 @@ if ! skipped "$job"; then
     echo "pipeline-nightly: harvest failed (contained): $job" >&2
     failures=$((failures + 1))
   fi
+fi
+
+# #748: the backup's receipt of the text bucket, vetted into $DB's directory before the build
+# reads it there. Its copy is this chain's own, so a rehearsal keeps one in its scratch.
+job=usa_wa_pipeline.text_receipt
+if ! skipped "$job" && ! run_stage "$job" $UV python -m "$job" --db "$DB"; then
+  echo "pipeline-nightly: text receipt refused, or a text run unreadable (what was built before stands)" >&2
+  failures=$((failures + 1))
 fi
 
 # dbt_build SELECTOR TARGET — one of the two builds (#661), into its own target dir.

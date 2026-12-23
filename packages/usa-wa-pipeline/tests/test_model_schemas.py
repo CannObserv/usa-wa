@@ -16,6 +16,7 @@ from usa_wa_pipeline.conformed import ocrfiles as conformed_ocrfiles
 from usa_wa_pipeline.conformed.amendments import AMENDMENTS_SCHEMA
 from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA
+from usa_wa_pipeline.conformed.documents import DOCUMENT_VERSION_SCHEMA
 from usa_wa_pipeline.conformed.entities import ORG_SCHEMA, PERSON_SCHEMA
 from usa_wa_pipeline.conformed.legislation import (
     BILL_ACTION_SCHEMA,
@@ -37,7 +38,12 @@ from usa_wa_pipeline.conformed.winners import SEAT_WINNER_SCHEMA
 from usa_wa_pipeline.matching.roster_wsl import LINK_SCHEMA
 from usa_wa_pipeline.registry_read import CROSSWALK_SCHEMA
 from usa_wa_pipeline.staging import ocrfiles as staged_ocrfiles
-from usa_wa_pipeline.staging.amendments import AMENDMENT_DOCUMENT_SCHEMA, AMENDMENT_SCHEMA
+from usa_wa_pipeline.staging.amendments import (
+    AMENDMENT_DOCUMENT_SCHEMA,
+    AMENDMENT_SCHEMA,
+    BILL_DOCUMENT_SCHEMA,
+)
+from usa_wa_pipeline.staging.bill_text import VERSION_SCHEMA
 from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.directory import DIRECTORY_OFFICER_SCHEMA
 from usa_wa_pipeline.staging.fetches import FETCH_SCHEMA
@@ -63,6 +69,7 @@ from usa_wa_pipeline.staging.wsl import (
 )
 
 MODEL_SCHEMAS = {
+    "stg_bill_text_versions": VERSION_SCHEMA,
     "stg_directory_committee_officers": DIRECTORY_OFFICER_SCHEMA,
     "stg_journal_committee_officers": JOURNAL_OFFICER_SCHEMA,
     "stg_journal_presiding_officers": PRESIDING_SCHEMA,
@@ -78,6 +85,7 @@ MODEL_SCHEMAS = {
     "stg_wsl_amendments": AMENDMENT_SCHEMA,
     "stg_wsl_bill_actions": ACTION_SCHEMA,
     "stg_wsl_bill_companions": COMPANION_SCHEMA,
+    "stg_wsl_bill_documents": BILL_DOCUMENT_SCHEMA,
     "stg_wsl_bill_sponsors": BILL_SPONSOR_SCHEMA,
     "stg_wsl_committee_members": COMMITTEE_MEMBER_SCHEMA,
     "stg_wsl_committee_officers": COMMITTEE_OFFICER_SCHEMA,
@@ -96,6 +104,7 @@ MODEL_SCHEMAS = {
     "bill_versions": BILL_VERSION_SCHEMA,
     "bills": BILL_SCHEMA,
     "citations": CITATION_SCHEMA,
+    "legislative_document_versions": DOCUMENT_VERSION_SCHEMA,
     "org_crosswalk": CROSSWALK_SCHEMA,
     "organizations": ORG_SCHEMA,
     "org_lineage": LINEAGE_SCHEMA,

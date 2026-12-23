@@ -465,6 +465,46 @@ and 2 of them are committee amendments. All 2,677 committee sponsors now resolve
 the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve to Pat) and
 `chamber` to 36,119 of 36,121.
 
+## Conformed: preserved bill and amendment text (#748)
+
+`conformed/documents.py` builds `legislative_document_versions`
+([`2026-12-22-preserved-text-design.md`](specs/2026-12-22-preserved-text-design.md) § The dataset):
+one row per document per unbroken run of identical bytes, keyed structurally `(biennium,
+document_class, document_name, captured_at)`. A file that changes and changes back is three rows.
+
+- **Only confirmed bytes.** A version is left out until the bucket is confirmed to hold it, so
+  every published `raw_uri` resolves. The pipeline can't ask the bucket: the backup's receipt
+  says ([RECOVERY.md](RECOVERY.md) § The text store).
+- **The receipt is vetted first.** `python -m usa_wa_pipeline.text_receipt`, the step before the
+  first build, copies a good receipt to `text-receipt.json` beside the duckdb, and the build
+  reads the copy. One that is missing, unreadable or no longer confirms a run or an object the
+  copy does is refused: the copy stays, and the step exits 4, which the nightly counts and
+  mails after publishing. Without this, one bad receipt would empty the dataset and the floor
+  would refuse every other. To accept the loss for good, delete the copy.
+- **A run that can't be read keeps the versions it gave.** Without the run that brought a newer
+  version, the replaced one would read as the newest again. Each staged row names its run
+  (`run_id`), and a row last built from a run whose manifest is damaged or gone joins the history
+  as if it were there, while new runs go on adding theirs. The step names a run that is damaged, or
+  confirmed and gone (`unread_runs`), and exits 4 until it is repaired ([RECOVERY.md](RECOVERY.md)
+  § The text store). An address once given stands unless the receipt lists the object as missing.
+  The memory is the staged table: after a lost duckdb, only what can be read is built.
+- **An unknown `Class` never fails the build.** Staging warns, and the version is left out.
+- **`superseded_at`** is when the next version was first fetched, confirmed or not. So a document
+  can briefly have no open row: its newest text is held but not in the bucket yet.
+- **Type, kind and bill follow WSL's newest list**, the same on every version of a document; the
+  URLs and the three dates are the version's own. A document that left the list keeps its rows.
+- **`bill_key` is a link, not an identity:** an original bill and its engrossed text can share a
+  `BillId`. Null where `bill_versions` has none: a few resolutions WSL's bill feed doesn't list.
+- **Joining amendments:** `(biennium, document_name)` with `document_class = 'Amendments'` is
+  `amendments` on `(biennium, name)`.
+- **Not published yet.** It joins `PUBLISHED_DATASETS` once 2025-26 is confirmed in the bucket,
+  its floor set from that build (`test_the_document_versions_are_not_published_yet`).
+
+Measured 2026-12-23 on the first day's captures: 4,999 versions, all confirmed; no list date and
+served date more than a minute apart; all 1,915 amendments join; 3 bill documents with no
+`bill_key`. The three models add 5 s to the build. 190,000 synthetic versions, about all of
+history, take 9 s and peak at 1.2 GB of memory with as many read back from the build before.
+
 ## Conformed: the RCW and WAC index (#761)
 
 `conformed/ocrfiles.py` builds the spec's eight P1 datasets

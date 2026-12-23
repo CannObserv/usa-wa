@@ -31,7 +31,7 @@ done
 echo "stub-argv $stage $*"
 echo "stub-log $stage"
 for var in USA_WA_BIENNIUM USA_WA_RAW_ROOT USA_WA_PIPELINE_DB USA_WA_DATASETS_ROOT \
-    USA_WA_JOB_LEDGER PIPELINE_NIGHTLY_REHEARSAL DATABASE_URL; do
+    USA_WA_TEXT_ROOT USA_WA_JOB_LEDGER PIPELINE_NIGHTLY_REHEARSAL DATABASE_URL; do
   echo "stub-env $stage $var=${!var:-}"
 done
 case " ${STUB_FAIL:-} " in *" $stage "*) exit 1 ;; esac
@@ -119,6 +119,19 @@ def test_every_stage_sees_the_next_biennium_and_only_scratch_roots(rehearse) -> 
         assert env["USA_WA_DATASETS_ROOT"] == f"{scratch}/datasets"
         assert env["USA_WA_JOB_LEDGER"] == "0"
         assert env["PIPELINE_NIGHTLY_REHEARSAL"] == str(scratch)
+
+
+def test_the_text_store_is_read_where_it_is(rehearse, source, tmp_path) -> None:
+    """#748: never copied (it is large) and never written, and not the worktree's, which has
+    none: the receipt names runs that must be found."""
+    stage = "usa_wa_pipeline.text_receipt"
+    _, lines, _ = rehearse("replay")
+    assert _env(lines, stage)["USA_WA_TEXT_ROOT"] == f"{source}/text"
+
+    env_file = source / "env"
+    env_file.write_text(f"{env_file.read_text()}USA_WA_TEXT_ROOT={tmp_path}/elsewhere\n")
+    _, lines, _ = rehearse("replay")
+    assert _env(lines, stage)["USA_WA_TEXT_ROOT"] == f"{tmp_path}/elsewhere"
 
 
 def test_the_scratch_dir_starts_as_a_copy_of_production(rehearse, source) -> None:

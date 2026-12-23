@@ -367,6 +367,36 @@ models:
                 values: ["House", "Senate"]
               config:
                 severity: warn
+  - name: stg_wsl_bill_documents
+    description: "One row per LegislativeDocumentService GetAllDocumentsByClass(biennium, 'Bills') document (#748), keyed (biennium, name): stg_wsl_amendment_documents' columns, with document_type (House Bills, Session Laws) for its chamber. Not published: legislative_document_versions reads its type, kind and bill. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: name
+        description: "WSL has never listed a blank one; it would warn, never hold the nightly."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+  - name: stg_bill_text_versions
+    description: "One row per version held of a bill or amendment text (#748 D5: an unbroken run of identical bytes), keyed (biennium, document_class, document_name, captured_at), from the text store's run manifests. raw_uri is null until the kept receipt confirms the bytes in the bucket. document_type, document_kind and bill_id are the document's newest recorded list row; the URLs and dates are as of capture. superseded_at counts unconfirmed versions too. run_id is the run that brought the version: a row whose run can't be read now is carried from the build before. Not published. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: document_class
+        description: "WSL's Class. One it has never listed warns, and is left out of legislative_document_versions."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Bills", "Amendments"]
+              config:
+                severity: warn
+      - name: document_name
+        data_tests: [not_null]
+      - name: captured_at
+        data_tests: [not_null]
+      - name: raw_sha256
+        data_tests: [not_null]
   - name: stg_wsl_bill_actions
     description: "One row per action (#28 D2), keyed (biennium, bill_id, action_date, ordinal). ordinal is the row's 1-based place among its version's rows that day, in the one status wire authoritative for the day: the newest whose window covers it, else (WSL applies windows loosely, #641 Q5) the newest that returned rows for it, so in_window false. The biennium is the request's. No chamber: the wire carries none. Key in tests/."
     columns:
