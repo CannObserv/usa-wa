@@ -58,6 +58,8 @@ class TextResult:
     refused: list[str] = field(default_factory=list)
     unrecognized: list[str] = field(default_factory=list)
     receipt_error: str | None = None
+    #: The upload failure that ended the pass; ``None`` when it ran its course.
+    stopped_by: str | None = None
 
 
 @dataclass(frozen=True)
@@ -223,8 +225,8 @@ def upload_text(
     here or there.
 
     A receipt that can't be written is reported, never a reason to stop: the text off the
-    host matters more. An upload that fails past the SDK's own retries (two minutes) raises,
-    and the next night starts from there.
+    host matters more. An upload that fails past the SDK's own retries (two minutes) ends the
+    pass, which still reports what it did and what it refused; the next night starts there.
     """
     work = _Pass(client, bucket, root, workdir=workdir, host=host)
 
@@ -243,10 +245,14 @@ def upload_text(
         write()
     for batch in [*((*run.objects, run.manifest) for run in work.runs), work.loose()]:
         todo = work.waiting(batch)
-        for key in todo:
-            if out_of_time():
-                break
-            work.send(key, dry_run=dry_run)
+        try:
+            for key in todo:
+                if out_of_time():
+                    break
+                work.send(key, dry_run=dry_run)
+        except Exception as exc:
+            logger.exception("backup_text_upload_stopped")
+            work.result.stopped_by = f"{type(exc).__name__}: {exc}"
         if todo and not dry_run:
             write()
         if work.waiting(batch):

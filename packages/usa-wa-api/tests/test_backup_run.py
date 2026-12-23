@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 
 import pytest
 from backup_fakes import FakeRunner, harvest, harvest_text
-from gcs_fakes import FakeBucket, FakeClient
+from gcs_fakes import FakeBlob, FakeBucket, FakeClient
 
 from clearinghouse_core.job import EXIT_CONFIG, EXIT_FAILED, EXIT_OK
 from clearinghouse_core.receipt import read_receipt
@@ -224,6 +224,24 @@ class TestTheTextPart:
         [failure] = counters["failures"]
         assert failure.startswith("text: the receipt was not written: ")
         assert len(texts.objects) == 3
+
+    def test_an_upload_that_fails_is_a_failure_with_its_traceback(
+        self, tmp_path, text, monkeypatch, caplog
+    ) -> None:
+        def down(*_a, **_k):
+            raise ConnectionError("reset")
+
+        real = FakeBlob.upload_from_filename
+        monkeypatch.setattr(
+            FakeBlob,
+            "upload_from_filename",
+            lambda blob, *a, **k: (down if blob.name.startswith("text/") else real)(blob, *a, **k),
+        )
+        with caplog.at_level("ERROR"):
+            counters, _, _ = self.ship(tmp_path, text)
+        assert counters["failures"] == ["text: the upload stopped: ConnectionError: reset"]
+        assert counters["text"]["left"] == 3
+        assert [r for r in caplog.records if r.exc_info]
 
     def test_out_of_time_is_counted_not_failed(self, tmp_path, text) -> None:
         """Each reading of the clock costs 12 minutes: two uploads fit in the 30."""

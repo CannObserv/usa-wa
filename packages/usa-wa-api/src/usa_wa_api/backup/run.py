@@ -209,6 +209,8 @@ def _upload_text(
         out_of_time=out_of_time,
         dry_run=dry_run,
     )
+    if result.stopped_by:
+        failures.append(f"text: the upload stopped: {result.stopped_by}")
     if not result.local:
         failures.append(f"text: the store at {text.root} holds nothing")
     if result.refused:
@@ -223,7 +225,8 @@ def _upload_text(
         )
     if result.receipt_error:
         failures.append(f"text: the receipt was not written: {result.receipt_error}")
-    if result.left and not (result.uploaded or result.unchanged or result.planned):
+    sent = result.uploaded or result.unchanged or result.planned
+    if result.left and not sent and not result.stopped_by:
         failures.append(f"text: no time left to ship any of the {result.left} file(s) waiting")
     return {
         **asdict(result),

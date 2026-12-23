@@ -258,6 +258,24 @@ class TestABadObject:
         assert upload().refused == [manifest_key(R1)]
         assert set(bucket.objects) == {object_key(b"one")}
 
+    def test_it_is_named_on_a_night_an_upload_fails_too(
+        self, root, bucket, upload, receipt_path, monkeypatch
+    ) -> None:
+        self.damage(root, b"not gzip")
+        harvest_text(root, {"c": b"three"}, run_id=R2)
+        real = FakeBlob.upload_from_filename
+
+        def fails_on_the_second_run(blob, *args, **kwargs):
+            if blob.name == object_key(b"three"):
+                raise ServiceUnavailable("503")
+            return real(blob, *args, **kwargs)
+
+        monkeypatch.setattr(FakeBlob, "upload_from_filename", fails_on_the_second_run)
+        result = upload()
+        assert result.stopped_by
+        assert result.refused == [object_key(b"one")]
+        assert (result.uploaded, result.left) == (2, 2)
+
 
 class TestReceipt:
     def test_it_is_written_from_the_listing_before_the_first_upload(
@@ -273,8 +291,7 @@ class TestReceipt:
             raise ServiceUnavailable("503")
 
         monkeypatch.setattr(FakeBlob, "upload_from_filename", down)
-        with pytest.raises(ServiceUnavailable):
-            upload()
+        assert upload().stopped_by == "ServiceUnavailable: 503 503"
         assert read_receipt(receipt_path).runs == {SOURCE: {R1: []}}
 
     def test_a_pass_that_dies_midway_confirms_the_runs_it_finished(
@@ -290,8 +307,7 @@ class TestReceipt:
             return real(blob, *args, **kwargs)
 
         monkeypatch.setattr(FakeBlob, "upload_from_filename", fails_on_the_second_run)
-        with pytest.raises(ServiceUnavailable):
-            upload()
+        assert upload().stopped_by == "ServiceUnavailable: 503 503"
         assert read_receipt(receipt_path).runs == {SOURCE: {R1: []}}
 
     def test_it_names_the_bucket_the_time_and_the_distinct_objects(
