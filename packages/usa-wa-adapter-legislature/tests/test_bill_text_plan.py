@@ -34,7 +34,9 @@ def _doc(modified=B, **over) -> ListedDocument:
     return ListedDocument.from_row(document(modified=modified, **over), list_fetched_at="t")
 
 
-def _attempt(kind, listed, served=None, *, at=NOW - timedelta(days=1), url=None) -> Attempt:
+def _attempt(
+    kind, listed, served=None, *, at=NOW - timedelta(days=1), url=None, vouched=True
+) -> Attempt:
     return Attempt(
         fetched_at=at,
         kind=kind,
@@ -42,6 +44,7 @@ def _attempt(kind, listed, served=None, *, at=NOW - timedelta(days=1), url=None)
         served=http_date(served) if served else None,
         sha256="s" if kind == ATTEMPT_OK else None,
         url=url or _doc().url,
+        vouched=vouched,
     )
 
 
@@ -70,6 +73,15 @@ def test_a_fetch_cut_short_by_the_cap_is_no_failure() -> None:
     assert ask_for(_doc(), [cut] * 9, NOW).kind == ASK_NEW
     assert not is_failing(_doc(), [cut])
     assert is_failing(_doc(), [_attempt(ATTEMPT_ERR, B), cut])
+
+
+def test_404s_no_held_file_vouched_for_settle_on_a_seventh_day() -> None:
+    days = [
+        _attempt(ATTEMPT_ABSENT, B, at=NOW - timedelta(days=n), vouched=False) for n in range(7)
+    ]
+    assert not is_settled_absent(_doc(), days[:6])
+    assert not is_settled_absent(_doc(), days[:1] * 9), "nine on one day are one"
+    assert is_settled_absent(_doc(), days)
 
 
 def test_a_new_list_date_or_an_answer_ends_a_run_of_failures() -> None:

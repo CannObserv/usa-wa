@@ -223,15 +223,48 @@ async def test_one_broken_folder_isnt_vouched_for_by_another(roots, server) -> N
     assert second.bienniums[OPEN].absent_settled == 0
 
 
-async def test_a_404_in_a_folder_with_nothing_held_settles_nothing(roots, server) -> None:
+async def test_a_404_in_a_folder_with_nothing_held_takes_a_week_to_settle(roots, server) -> None:
+    """No file there can vouch for the folder: only time can, while the server is up elsewhere."""
     bill, lost = document("1000"), document("1000 AMH B 2", document_class="Amendments")
-    _hold(roots, [bill], amendments=[lost])
     server.serve(bill)
+    settled = []
+    for night in range(8):
+        _hold(roots, [bill], amendments=[lost], at=LISTED_AT + timedelta(days=night))
+        summary = await _run(roots, now=NOW + timedelta(days=night))
+        assert summary.paused is None
+        settled.append(summary.bienniums[OPEN].absent_settled)
+        assert summary.degraded == (settled[-1] == 0)
+    assert settled == [0, 0, 0, 0, 0, 0, 1, 1]
+    assert server.names().count("1000 AMH B 2") == 7
+
+
+async def test_a_withdrawn_file_doesnt_vouch_against_itself(roots, server) -> None:
+    """The only file held in its folder: asking for it again proves nothing about the server."""
+    bill, gone = document("1000"), document("1000 AMH A 1", document_class="Amendments")
+    _hold(roots, [bill], amendments=[gone])
+    server.serve(bill)
+    server.serve(gone)
     await _run(roots)
-    second = await _run(roots, now=NOW + timedelta(hours=1))
-    assert (second.degraded, second.paused) == (True, None)
-    assert second.bienniums[OPEN].absent_settled == 0
-    assert entries(_text(roots))[-1]["server_check"] == []
+    server.files.pop(gone["HtmUrl"].removeprefix("http://lawfilesext.leg.wa.gov"))
+    moved = {**gone, "HtmLastModifiedDate": LISTED + timedelta(days=1)}
+    for night in (1, 2, 3):
+        _hold(roots, [bill], amendments=[moved], at=LISTED_AT + timedelta(days=night))
+        assert (await _run(roots, now=NOW + timedelta(days=night))).paused is None
+
+
+async def test_a_lone_failing_document_drops_to_once_a_week_too(roots, server) -> None:
+    """Nothing else is due, so a held file is asked for to tell its trouble from an outage."""
+    good, bad = document("1000"), document("9")
+    server.serve(good)
+    _hold(roots, [good], at=LISTED_AT - timedelta(days=1))
+    await _run(roots, now=NOW - timedelta(days=1))
+    server.serve(bad, status=500)
+    asked = []
+    for night in range(7):
+        _hold(roots, [good, bad], at=LISTED_AT + timedelta(days=night))
+        await _run(roots, now=NOW + timedelta(days=night))
+        asked.append(server.names().count("9"))
+    assert asked == [1, 2, 3, 4, 4, 4, 4]
 
 
 async def test_one_held_file_in_trouble_doesnt_stop_the_run(roots, server) -> None:

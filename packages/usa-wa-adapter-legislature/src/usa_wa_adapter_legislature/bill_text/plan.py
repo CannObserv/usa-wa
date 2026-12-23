@@ -14,8 +14,8 @@ once a week. A document whose fetch keeps failing is asked for at the same pace,
 the days when the server answered for something else: an outage says nothing about one document.
 
 **A 404 is believed the second time.** Two at one list date settle a document as absent until
-that date moves. The harvest records a 404 as one only while the server still answers for a file
-it is known to hold.
+that date moves, if the server still answers for a file held from the same folder. With none held
+there, it takes 404s on :data:`UNVOUCHED_SETTLES` days.
 """
 
 from __future__ import annotations
@@ -44,6 +44,8 @@ NOT_MODIFIED_KEY = "not_modified"
 ABSENT_KEY = "absent"
 UNREADABLE_KEY = "unreadable"
 CUT_SHORT_KEY = "cut_short"
+VOUCHED_KEY = "vouched"
+SERVER_UP_KEY = "server_up"
 
 #: A 200 whose bytes were kept.
 ATTEMPT_OK = "ok"
@@ -69,8 +71,11 @@ RETRIES = 3
 #: "Once a week", less half a day, so a timer's jitter can't stretch it to the eighth night.
 RETRY_INTERVAL = timedelta(days=6, hours=12)
 
-#: 404s at one list date that settle a document as absent.
+#: 404s at one list date that settle a document as absent, when a file held from its folder
+#: vouches for the server on the last of them.
 ABSENT_SETTLES = 2
+#: Days with a 404 that settle it when nothing is held from its folder to vouch.
+UNVOUCHED_SETTLES = 7
 
 
 @dataclass(frozen=True)
@@ -121,6 +126,10 @@ class Attempt:
     sha256: str | None
     url: str
     requests: int = 1
+    #: A 404 while a file held from the same folder was still served.
+    vouched: bool = False
+    #: The server answered for some file: this one, or one asked for to check on it.
+    server_up: bool = False
 
 
 @dataclass(frozen=True)
@@ -194,10 +203,18 @@ def is_handled(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
     )
 
 
+def _absences(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
+    return [a for a in attempts if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
+
+
 def is_settled_absent(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
     """Whether the server has answered 404 often enough at this list date to be believed."""
-    absent = [a for a in attempts if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
-    return len(absent) >= ABSENT_SETTLES and not is_handled(document, attempts)
+    absent = _absences(document, attempts)
+    if not absent or is_handled(document, attempts):
+        return False
+    if absent[-1].vouched and len(absent) >= ABSENT_SETTLES:
+        return True
+    return len({a.fetched_at.date() for a in absent}) >= UNVOUCHED_SETTLES
 
 
 def is_lagging(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
@@ -215,10 +232,9 @@ def is_known_unreadable(document: ListedDocument, attempts: Sequence[Attempt]) -
     return any(a.kind == ATTEMPT_UNREADABLE and a.listed == document.modified for a in attempts)
 
 
-def awaits_second_404(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
-    """Whether one more 404 would settle ``document`` as absent."""
-    absent = [a for a in attempts if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
-    return len(absent) == ABSENT_SETTLES - 1
+def has_404(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+    """Whether the server has already answered 404 for ``document`` at this list date."""
+    return bool(_absences(document, attempts))
 
 
 def ask_for(
@@ -295,21 +311,21 @@ class TextState:
     def add(self, resource_id: str, attempt: Attempt) -> None:
         """Append an attempt, the newest of its document."""
         self.attempts.setdefault(resource_id, []).append(attempt)
-        if attempt.kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED):
+        if attempt.server_up:
             self.up_days.add(attempt.fetched_at.date())
 
     def of(self, document: ListedDocument) -> Sequence[Attempt]:
         """``document``'s attempts, oldest first."""
         return self.attempts.get(document.resource_id, ())
 
-    def newest_held(self, folder: str, count: int) -> list[Attempt]:
-        """The ``count`` files under the URL ``folder`` the server most recently answered for,
-        newest first."""
+    def newest_held(self, count: int, *, besides: str, folder: str | None = None) -> list[Attempt]:
+        """The ``count`` files the server most recently answered for, newest first: never the one
+        at the URL ``besides``, and only those under the URL ``folder`` when it is given."""
         newest = {}
         for tries in self.attempts.values():
             for a in reversed(tries):
                 if a.kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED):
-                    if a.url.rpartition("/")[0] == folder:
+                    if a.url != besides and folder in (None, a.url.rpartition("/")[0]):
                         newest[a.url] = a
                     break
         return nlargest(count, newest.values(), key=lambda a: a.fetched_at)
@@ -349,4 +365,6 @@ def attempt_from_entry(entry: Mapping[str, Any]) -> Attempt:
         sha256=entry["sha256"] if kind == ATTEMPT_OK else None,
         url=entry["url"],
         requests=entry.get(REQUESTS_KEY, 1),
+        vouched=bool(entry.get(VOUCHED_KEY)),
+        server_up=kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED) or bool(entry.get(SERVER_UP_KEY)),
     )
