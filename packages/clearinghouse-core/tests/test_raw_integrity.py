@@ -12,6 +12,7 @@ from clearinghouse_core.job import EXIT_DEGRADED
 from clearinghouse_core.raw_integrity import JOB_SLUG, main
 from clearinghouse_core.rawstore import RawStore
 from clearinghouse_core.testing import patch_job_runtime
+from clearinghouse_core.textstore import TextStore
 
 
 def _seed(tmp_path, bodies: list[bytes]) -> RawStore:
@@ -164,3 +165,69 @@ def test_expect_objects_passes_once_the_cursor_wraps(tmp_path, monkeypatch) -> N
     assert main(argv) == 0
     assert main(argv) == 0
     assert main(argv) == 0
+
+
+# --- the text store, swept by the same weekly run (#748) ---------------------------------
+
+
+def _both(tmp_path, monkeypatch, *, text: list[bytes] | None) -> TextStore:
+    patch_job_runtime(monkeypatch)
+    monkeypatch.setenv("USA_WA_RAW_ROOT", str(tmp_path / "raw"))
+    monkeypatch.setenv("USA_WA_TEXT_ROOT", str(tmp_path / "text"))
+    _seed(tmp_path / "raw", [b"one"])
+    store = TextStore(tmp_path / "text", "src-t")
+    if text is not None:
+        run = store.open_run()
+        for i, body in enumerate(text):
+            run.record(f"t{i}", body, url="u")
+        run.close()
+    return store
+
+
+def test_a_bare_run_sweeps_both_stores(tmp_path, monkeypatch, capsys) -> None:
+    _both(tmp_path, monkeypatch, text=[b"alpha", b"beta"])
+    assert main(["--expect-objects", "--json"]) == 0
+    out = capsys.readouterr().out
+    assert '"objects_verified": 1' in out
+    assert '"text"' in out
+
+
+def test_a_damaged_text_object_fails_the_sweep(tmp_path, monkeypatch) -> None:
+    store = _both(tmp_path, monkeypatch, text=[b"alpha"])
+    [obj] = [p for p in store.objects_dir.rglob("*") if p.is_file()]
+    obj.write_bytes(b"tampered")
+    assert main(["--json"]) == 1
+
+
+def test_a_damaged_raw_object_doesnt_stop_the_text_sweep(tmp_path, monkeypatch) -> None:
+    _both(tmp_path, monkeypatch, text=[b"aaaa", b"bbbb"])
+    raw = RawStore(tmp_path / "raw", "src-a")
+    [obj] = [p for p in raw.objects_dir.rglob("*") if p.is_file()]
+    obj.write_bytes(b"tampered")
+    assert main(["--text-byte-budget", "4", "--json"]) == 1
+    assert json.loads((tmp_path / "text" / ".raw_integrity_state.json").read_text())["cursors"][""]
+
+
+def test_the_text_store_keeps_its_own_cursor_and_budget(tmp_path, monkeypatch) -> None:
+    _both(tmp_path, monkeypatch, text=[b"aaaa", b"bbbb"])
+    assert main(["--text-byte-budget", "4", "--json"]) == 0
+    text_state = tmp_path / "text" / ".raw_integrity_state.json"
+    assert json.loads(text_state.read_text())["cursors"][""]
+    raw_state = tmp_path / "raw" / ".raw_integrity_state.json"
+    assert json.loads(raw_state.read_text())["cursors"].get("") is None
+
+
+def test_an_absent_text_store_is_degraded_only_when_objects_are_expected(
+    tmp_path, monkeypatch
+) -> None:
+    _both(tmp_path, monkeypatch, text=None)
+    assert main(["--json"]) == 0
+    assert main(["--expect-objects", "--json"]) == EXIT_DEGRADED
+
+
+def test_an_explicit_root_sweeps_that_store_alone(tmp_path, monkeypatch, capsys) -> None:
+    store = _both(tmp_path, monkeypatch, text=[b"alpha"])
+    [obj] = [p for p in store.objects_dir.rglob("*") if p.is_file()]
+    obj.write_bytes(b"tampered")
+    assert main(["--root", str(tmp_path / "raw"), "--json"]) == 0
+    assert '"text"' not in capsys.readouterr().out

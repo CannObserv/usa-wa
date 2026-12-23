@@ -151,9 +151,20 @@ def parse_amendments(wire: bytes) -> list[dict[str, Any]]:
         return _amendment_client._replay("GetAmendments", wire)
 
 
-def parse_amendment_documents(wire: bytes) -> list[dict[str, Any]]:
-    """Archived ``GetAllDocumentsByClass`` envelope → ``LegislativeDocument`` dicts."""
+def _documents(wire: bytes) -> list[dict[str, Any]]:
     if not wire:
         return []
     with _parse_lock:
         return _document_client._replay("GetAllDocumentsByClass", wire)
+
+
+def parse_amendment_documents(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetAllDocumentsByClass(…, "Amendments")`` envelope → ``LegislativeDocument``
+    dicts."""
+    return _documents(wire)
+
+
+def parse_bill_documents(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetAllDocumentsByClass(…, "Bills")`` envelope → ``LegislativeDocument``
+    dicts (#748)."""
+    return _documents(wire)

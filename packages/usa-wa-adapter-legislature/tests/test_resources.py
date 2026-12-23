@@ -30,6 +30,7 @@ from usa_wa_adapter_legislature.resources import (
     SPONSORS_RESOURCE_PREFIX,
     amendment_documents_resource_id,
     amendments_resource_id,
+    bill_documents_resource_id,
     bill_sponsors_resource_id,
     bill_sponsors_settled_resource_id,
     committee_exec_actions_resource_id,
@@ -42,6 +43,7 @@ from usa_wa_adapter_legislature.resources import (
     legislation_types_resource_id,
     parse_amendment_documents_resource_id,
     parse_amendments_resource_id,
+    parse_bill_documents_resource_id,
     parse_bill_sponsors_resource_id,
     parse_committee_exec_actions_resource_id,
     parse_committee_reported_resource_id,
@@ -174,8 +176,18 @@ def test_an_amendment_document_list_round_trips() -> None:
     assert parse_amendment_documents_resource_id("amendment-documents:2025-26") == "2025-26"
 
 
+def test_a_bill_document_list_round_trips() -> None:
+    assert bill_documents_resource_id("2027-28") == "bill-documents:2027-28"
+    assert parse_bill_documents_resource_id("bill-documents:2027-28") == "2027-28"
+
+
 @pytest.mark.parametrize(
-    "parse", [parse_amendments_resource_id, parse_amendment_documents_resource_id]
+    "parse",
+    [
+        parse_amendments_resource_id,
+        parse_amendment_documents_resource_id,
+        parse_bill_documents_resource_id,
+    ],
 )
 def test_an_amendment_parse_refuses_a_foreign_id(parse) -> None:
     with pytest.raises(ValueError):

@@ -10,6 +10,7 @@ from usa_wa_adapter_legislature.coverage import (
     AMENDMENT_DOCUMENTS,
     AMENDMENTS,
     BILL_COMMITTEE_SPONSORS,
+    BILL_DOCUMENTS,
     BILL_SPONSORS,
     COMMITTEE_MEMBERSHIP,
     COMMITTEE_MEMBERSHIP_COVERAGE,
@@ -45,6 +46,7 @@ def test_one_wsl_source_publishes_two_dimensions_with_different_floors():
         BILL_COMMITTEE_SPONSORS,
         AMENDMENTS,
         AMENDMENT_DOCUMENTS,
+        BILL_DOCUMENTS,
     }
 
 
@@ -78,6 +80,15 @@ def test_the_amendment_claims_are_the_719_audit_s():
     assert (empty.range_start, empty.range_end) == ("2001", "2002")
     documents = claim_for(WSL_COVERAGE, AMENDMENT_DOCUMENTS)
     assert (documents.range_start, documents.status) == ("1991-92", CoverageStatus.verified)
+
+
+def test_the_bill_document_claims_say_which_lists_answered():
+    """#748: 2021-22, 2025-26 and 2027-28 answered; older ones are files seen on the server,
+    whose lists were never asked."""
+    served = claim_for(WSL_COVERAGE, BILL_DOCUMENTS, status=CoverageStatus.verified)
+    assert (served.range_start, served.range_end) == ("2021-22", None)
+    older = claim_for(WSL_COVERAGE, BILL_DOCUMENTS, status=CoverageStatus.assumed)
+    assert (older.range_start, older.range_end) == ("1991-92", "2019-20")
 
 
 def test_the_amendment_floors_are_the_claims():

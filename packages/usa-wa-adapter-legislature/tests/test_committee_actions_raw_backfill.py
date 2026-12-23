@@ -63,6 +63,15 @@ class TestPipelineConflict:
         run = _systemctl(next_at=NOW + timedelta(minutes=10))
         assert "12:10Z" in pipeline_conflict(NOW, margin=self.MARGIN, run=run)
 
+    def test_another_daily_unit_can_be_named(self) -> None:
+        """#748's text history keeps clear of the nightly text harvest too."""
+        run = _systemctl(next_at=NOW + timedelta(minutes=10))
+        named = {"service": "usa-wa-bill-text.service", "timer": "usa-wa-bill-text.timer"}
+        assert "cannot read usa-wa-bill-text.timer" in pipeline_conflict(
+            NOW, margin=self.MARGIN, run=run, **named
+        )
+        assert ["systemctl", "show", "usa-wa-bill-text.service", "-P", "ActiveState"] in run.calls
+
     def test_an_unreadable_schedule_fails_closed(self) -> None:
         assert "cannot read" in pipeline_conflict(
             NOW, margin=self.MARGIN, run=_systemctl(fail=True)

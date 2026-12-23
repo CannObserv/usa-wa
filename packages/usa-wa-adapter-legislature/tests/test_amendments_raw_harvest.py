@@ -36,6 +36,9 @@ def _unpublished(**over) -> dict:
         "amendments": 0,
         "documents": None,
         "documents_held": False,
+        # The Bills list (#748), open since the first bill was prefiled.
+        "bill_documents": 292,
+        "bill_documents_held": True,
     }
     counters.update(over)
     return counters
@@ -58,6 +61,24 @@ def test_a_list_fault_is_an_outage_once_a_list_was_held() -> None:
 def test_a_list_fault_beside_another_error_is_an_outage() -> None:
     assert job_outcome(_unpublished(errors=2)).outcome == "degraded"
     assert job_outcome(_unpublished(amendments=None)).outcome == "degraded"
+
+
+def test_both_lists_refused_is_a_biennium_not_open_yet() -> None:
+    """The rollover's first nights (#748): no bill prefiled, no list ever held."""
+    result = job_outcome(_unpublished(errors=2, bill_documents=None, bill_documents_held=False))
+    assert result.outcome == "ok"
+    assert result.counters["documents_unpublished"] == "2027-28"
+
+
+def test_a_bill_list_fault_is_an_outage_once_held_or_once_the_other_list_answers() -> None:
+    held = _unpublished(errors=2, bill_documents=None, bill_documents_held=True)
+    assert job_outcome(held).outcome == "degraded"
+    alone = _unpublished(documents=4, bill_documents=None, bill_documents_held=False)
+    assert job_outcome(alone).outcome == "degraded"
+    in_session = _unpublished(
+        errors=2, amendments=3, bill_documents=None, bill_documents_held=False
+    )
+    assert job_outcome(in_session).outcome == "degraded"
 
 
 def test_an_accepted_list_fault_still_degrades_on_drift() -> None:

@@ -1,12 +1,13 @@
 """Held research recordings, adopted under the harvest's own ids instead of asked for again
-(#719).
+(#719, #748).
 
 #728 imported #641's 24 amendment years (2003 → 2026) under ``research:641:<name>``, and #719's
 audit imported its amendment document lists for 1991-92, 2001-02 and 2025-26 under
 ``research:719:<name>``. Each is exactly a request the harvest makes. Adopting one writes a
 manifest entry under the harvest id citing the same object: no copy, no request. A target is
 closed for good: the nightly never asks it again (owner, 12-18: never re-fetch a recorded
-year). #719's 2025-26 bill list is #748's, not adopted here.
+year). #719's two bill document lists, 2021-22 and 2025-26, are adopted the same way for #748's
+text harvest, which reads them under ``bill-documents:<biennium>``.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from clearinghouse_core.rawstore import RawRun, adopt_recording, research_resour
 from usa_wa_adapter_legislature.resources import (
     amendment_documents_resource_id,
     amendments_resource_id,
+    bill_documents_resource_id,
 )
 
 logger = get_logger(__name__)
@@ -30,6 +32,10 @@ ADOPTIONS: tuple[tuple[int, str, str], ...] = (
     *(
         (719, f"ldoc_all_{biennium}_amendments", amendment_documents_resource_id(biennium))
         for biennium in ("1991-92", "2001-02", "2025-26")
+    ),
+    *(
+        (719, f"ldoc_all_{biennium}_bills", bill_documents_resource_id(biennium))
+        for biennium in ("2021-22", "2025-26")
     ),
 )
 

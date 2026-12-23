@@ -1,0 +1,65 @@
+interactions:
+- request:
+    body: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetAllDocumentsByClass
+      xmlns="http://WSLWebServices.leg.wa.gov/"><biennium>2027-28</biennium><documentClass>Bills</documentClass></GetAllDocumentsByClass></soap:Body></soap:Envelope>
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '302'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetAllDocumentsByClass"'
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/LegislativeDocumentService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetAllDocumentsByClassResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetAllDocumentsByClassResult><LegislativeDocument><Name>1000</Name><ShortFriendlyName>Original
+        Bill</ShortFriendlyName><Biennium>2027-28</Biennium><LongFriendlyName>House
+        Bill 1000</LongFriendlyName><Description /><Type>House Bills</Type><Class>Bills</Class><HtmUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/House
+        Bills/1000.htm</HtmUrl><HtmCreateDate>2026-12-08T11:39:13.58</HtmCreateDate><HtmLastModifiedDate>2026-12-18T10:58:22.797</HtmLastModifiedDate><PdfUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Pdf/Bills/House
+        Bills/1000.pdf</PdfUrl><PdfCreateDate>2026-12-08T11:39:13.767</PdfCreateDate><PdfLastModifiedDate>2026-12-18T10:58:23.03</PdfLastModifiedDate><BillId>HB
+        1000</BillId></LegislativeDocument><LegislativeDocument><Name>4000</Name><ShortFriendlyName>Original
+        Bill</ShortFriendlyName><Biennium>2027-28</Biennium><LongFriendlyName>House
+        Joint Memorial 4000</LongFriendlyName><Description /><Type>House Joint Memorials</Type><Class>Bills</Class><HtmUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/House
+        Joint Memorials/4000-Free and fair elections.htm</HtmUrl><HtmCreateDate>2026-12-09T12:19:54.3</HtmCreateDate><HtmLastModifiedDate>2026-12-18T10:59:45.663</HtmLastModifiedDate><PdfUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Pdf/Bills/House
+        Joint Memorials/4000-Free and fair elections.pdf</PdfUrl><PdfCreateDate>2026-12-09T12:19:54.437</PdfCreateDate><PdfLastModifiedDate>2026-12-18T10:59:45.813</PdfLastModifiedDate><BillId>HJM
+        4000</BillId></LegislativeDocument><LegislativeDocument><Name>5000</Name><ShortFriendlyName>Original
+        Bill</ShortFriendlyName><Biennium>2027-28</Biennium><LongFriendlyName>Senate
+        Bill 5000</LongFriendlyName><Description /><Type>Senate Bills</Type><Class>Bills</Class><HtmUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/Senate
+        Bills/5000.htm</HtmUrl><HtmCreateDate>2026-12-07T14:20:32.67</HtmCreateDate><HtmLastModifiedDate>2026-12-07T14:20:32.603</HtmLastModifiedDate><PdfUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Pdf/Bills/Senate
+        Bills/5000.pdf</PdfUrl><PdfCreateDate>2026-12-07T14:20:32.82</PdfCreateDate><PdfLastModifiedDate>2026-12-07T14:20:32.76</PdfLastModifiedDate><BillId>SB
+        5000</BillId></LegislativeDocument><LegislativeDocument><Name>8600</Name><ShortFriendlyName>Original
+        Bill</ShortFriendlyName><Biennium>2027-28</Biennium><LongFriendlyName>Senate
+        Resolution 8600</LongFriendlyName><Description /><Type>Senate Resolutions</Type><Class>Bills</Class><HtmUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Htm/Bills/Senate
+        Resolutions/8600-.htm</HtmUrl><HtmCreateDate>2026-12-08T14:04:42.227</HtmCreateDate><HtmLastModifiedDate>2026-12-08T14:04:42.177</HtmLastModifiedDate><PdfUrl>http://lawfilesext.leg.wa.gov/biennium/2027-28/Pdf/Bills/Senate
+        Resolutions/8600-.pdf</PdfUrl><PdfCreateDate>2026-12-08T14:04:42.357</PdfCreateDate><PdfLastModifiedDate>2026-12-08T14:04:42.307</PdfLastModifiedDate><BillId>SR
+        8600</BillId></LegislativeDocument></GetAllDocumentsByClassResult></GetAllDocumentsByClassResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3342'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Tue, 22 Dec 2026 22:07:11 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="c21c46eff8831d56fbbb6a64cacbf091", dtSInfo;desc="0", dtRpid;desc="396916785"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

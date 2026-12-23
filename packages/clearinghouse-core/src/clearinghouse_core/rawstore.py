@@ -114,6 +114,10 @@ class VerifyResult:
         return not self.mismatched and not self.missing
 
 
+class UnreadableObject(ValueError):
+    """A stored object's file can't be turned back into bytes: damage, whatever its name says."""
+
+
 @dataclass(frozen=True)
 class RecordOutcome:
     """What one :func:`record_fetch` did: exactly one of the three shapes —
@@ -148,13 +152,26 @@ class RawStore:
             return sha, False
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_name(f".{path.name}.{secrets.token_hex(4)}.tmp")
-        tmp.write_bytes(body)
+        tmp.write_bytes(self._encode(body))
         tmp.replace(path)
         return sha, True
 
     def object_path(self, sha256: str) -> Path:
         """Sharded on-disk path of the object stored under ``sha256``."""
         return self.objects_dir / sha256[:2] / sha256
+
+    def read_object(self, sha256: str) -> bytes:
+        """The bytes stored under ``sha256``, unverified. :class:`UnreadableObject` when the
+        file is there but damaged past reading; ``FileNotFoundError`` when it isn't."""
+        return self._decode(self.object_path(sha256).read_bytes())
+
+    def _encode(self, body: bytes) -> bytes:
+        """``body`` as its object file holds it: here, the bytes themselves
+        (:class:`~clearinghouse_core.textstore.TextStore` compresses them)."""
+        return body
+
+    def _decode(self, stored: bytes) -> bytes:
+        return stored
 
     def open_run(self, run_id: str | None = None) -> RawRun:
         """Start recording one harvest run (buffered; visible on ``close``)."""
@@ -165,6 +182,11 @@ class RawStore:
         if not self.runs_dir.is_dir():
             return []
         return sorted(self.runs_dir.glob("*.json"))
+
+    @staticmethod
+    def read_manifest(path: Path) -> dict:
+        """One closed manifest: its run id, its times and its ``entries``."""
+        return json.loads(path.read_text())
 
     def latest(self) -> dict[str, dict]:
         """The resource_id → newest-ok-fetch index. Empty when nothing succeeded yet."""
@@ -546,7 +568,7 @@ def adopt_recording(run: RawRun, research_id: str, resource_id: str) -> RawFetch
         for e in manifest["entries"]
         if e["resource_id"] == research_id and e["sha256"] == held["sha256"]
     ]
-    body = store.object_path(held["sha256"]).read_bytes()
+    body = store.read_object(held["sha256"])
     if hashlib.sha256(body).hexdigest() != held["sha256"]:
         raise ValueError(f"{research_id}: the held object's bytes do not match its sha256")
     return run.record(
@@ -624,6 +646,7 @@ def verify_store(
     *,
     byte_budget: int | None = None,
     after: tuple[str, str] | None = None,
+    store_class: type[RawStore] = RawStore,
 ) -> VerifyResult:
     """Re-hash every manifest-referenced object against its name.
 
@@ -632,14 +655,16 @@ def verify_store(
     (the sweep's rolling-slice idiom); ``exhausted_budget`` says the pass was
     partial, not that the store is clean. ``after`` resumes strictly past a
     ``(source, sha)`` key from an earlier pass's ``last_key`` — the caller owns
-    persisting the cursor and wrapping at the tail.
+    persisting the cursor and wrapping at the tail. ``store_class`` is how the objects are
+    read (#748: :class:`~clearinghouse_core.textstore.TextStore`); budgets count the bytes
+    hashed, not the bytes on disk.
     """
     root = Path(root)
     sources = [source] if source else sorted(p.name for p in root.iterdir() if p.is_dir())
     result = VerifyResult()
     expected: dict[tuple[str, str], int] = {}
     for src in sources:
-        store = RawStore(root, src)
+        store = store_class(root, src)
         for manifest_path in store.manifest_paths():
             manifest = json.loads(manifest_path.read_text())
             for entry in manifest["entries"]:
@@ -652,11 +677,16 @@ def verify_store(
             result.exhausted_budget = True
             break
         result.last_key = (src, sha)
-        path = RawStore(root, src).object_path(sha)
-        if not path.is_file():
+        store = store_class(root, src)
+        if not store.object_path(sha).is_file():
             result.missing.append(sha)
             continue
-        body = path.read_bytes()
+        try:
+            body = store.read_object(sha)
+        except UnreadableObject:
+            result.mismatched.append(sha)
+            result.objects_verified += 1
+            continue
         if hashlib.sha256(body).hexdigest() != sha:
             result.mismatched.append(sha)
         result.objects_verified += 1

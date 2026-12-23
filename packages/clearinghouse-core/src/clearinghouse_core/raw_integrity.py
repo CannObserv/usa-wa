@@ -2,6 +2,7 @@
 
     python -m clearinghouse_core.raw_integrity [--root PATH] [--source SLUG]
                                                [--byte-budget BYTES] [--expect-objects]
+                                               [--text-byte-budget BYTES]
 
 The file-store successor to ``clearinghouse_core.integrity`` (#54/#55), for
 the #302 raw tier: every manifest-referenced object is re-hashed against the
@@ -17,6 +18,11 @@ past a mismatch, so one corruption emails once per coverage cycle).
 instead of a clean pass — the scheduled unit sets it, so a moved store cannot
 report green every week (#412). Runs on
 the #179 job harness for the ledger row; the database session goes unused.
+
+**The text store too (#748).** A run without ``--root`` or ``--source`` sweeps ``text/``
+(:mod:`clearinghouse_core.textstore`) after ``raw/``, whatever ``raw/`` answered: its own
+cursor (in its own root), its own ``--text-byte-budget``, counted uncompressed, and its own
+counters under ``text``. The run's outcome is the worse of the two.
 """
 
 from __future__ import annotations
@@ -29,7 +35,9 @@ from pathlib import Path
 
 from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
-from clearinghouse_core.rawstore import get_raw_root, verify_store
+from clearinghouse_core.rawstore import RawStore, VerifyResult, get_raw_root, verify_store
+from clearinghouse_core.runs import OUTCOME_FAILED, OUTCOME_OK
+from clearinghouse_core.textstore import TextStore, get_text_root
 
 logger = get_logger(__name__)
 
@@ -38,6 +46,8 @@ logger = get_logger(__name__)
 JOB_SLUG = "raw-integrity-sweep"
 
 DEFAULT_BYTE_BUDGET = 256 * 1024 * 1024
+#: The text store's slice, in uncompressed bytes: about 6.5 GB of history (#748) in 7 weeks.
+DEFAULT_TEXT_BYTE_BUDGET = 1024 * 1024 * 1024
 STATE_FILENAME = ".raw_integrity_state.json"
 
 
@@ -93,6 +103,12 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
         help="Bytes to verify this run (rolling slice, #55 idiom). 0 = unbounded.",
     )
     parser.add_argument(
+        "--text-byte-budget",
+        type=int,
+        default=DEFAULT_TEXT_BYTE_BUDGET,
+        help="The same for the text store (#748), in uncompressed bytes. 0 = unbounded.",
+    )
+    parser.add_argument(
         "--expect-objects",
         action="store_true",
         help="Exit 4 (degraded) when the store is missing or holds no objects.",
@@ -109,24 +125,43 @@ def _nothing_to_verify(ctx: JobContext, root: Path, counters: dict) -> JobResult
 
 
 async def _sweep_job(ctx: JobContext) -> JobResult:
-    """Harness handler. Write-free on the store except the cursor file."""
+    """Harness handler. Write-free on the stores except their cursor files."""
     root = Path(ctx.args.root) if ctx.args.root else get_raw_root()
+    raw = _sweep(ctx, root, RawStore, ctx.args.byte_budget)
+    if ctx.args.root or ctx.args.source:
+        return raw
+    text = _sweep(ctx, get_text_root(), TextStore, ctx.args.text_byte_budget)
+    counters = {**raw.counters, "text": text.counters}
+    if OUTCOME_FAILED in (raw.outcome, text.outcome):
+        return JobResult.failed(counters, exit_code=1)
+    if raw.outcome == text.outcome == OUTCOME_OK:
+        return JobResult.ok(counters)
+    return JobResult.degraded(counters)
+
+
+def _sweep(ctx: JobContext, root: Path, store_class: type[RawStore], byte_budget: int) -> JobResult:
+    """One store's pass: a rolling slice from its own cursor."""
     if not root.is_dir():
         logger.info("raw_integrity_empty_root", extra={"root": str(root)})
         return _nothing_to_verify(ctx, root, {"objects_verified": 0, "empty_root": True})
     state_path = root / STATE_FILENAME
     scope = ctx.args.source or ""
-    budget = ctx.args.byte_budget or None
+    budget = byte_budget or None
     cursor = _load_cursor(state_path, scope) if budget else None
 
-    result = verify_store(root, ctx.args.source, byte_budget=budget, after=cursor)
+    def verify(after: tuple[str, str] | None) -> VerifyResult:
+        return verify_store(
+            root, ctx.args.source, byte_budget=budget, after=after, store_class=store_class
+        )
+
+    result = verify(cursor)
     if cursor is not None and result.objects_verified == 0 and not result.exhausted_budget:
         # cursor sat at the tail — wrap and start a fresh coverage cycle.
         # Merge, never replace: a missing-only tail is exactly the state that
         # lands here (missing objects verify nothing), and the wrap pass may
         # exhaust its budget before re-reaching it (#302 CR).
         tail = result
-        result = verify_store(root, ctx.args.source, byte_budget=budget, after=None)
+        result = verify(None)
         result.missing.extend(sha for sha in tail.missing if sha not in result.missing)
         result.mismatched.extend(sha for sha in tail.mismatched if sha not in result.mismatched)
 
@@ -148,19 +183,22 @@ async def _sweep_job(ctx: JobContext) -> JobResult:
         logger.error(
             "raw_integrity_mismatch",
             extra={
+                "root": str(root),
+                **counters,
                 "mismatched": result.mismatched[:20],
                 "missing": result.missing[:20],
-                **counters,
             },
         )
         return JobResult.failed(counters, exit_code=1)
-    logger.info("raw_integrity_clean", extra=counters)
+    logger.info("raw_integrity_clean", extra={"root": str(root), **counters})
     return JobResult.ok(counters)
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Verify the raw store. Exit ``0`` clean · ``1`` mismatch/missing · ``2`` config ·
-    ``4`` nothing to verify under ``--expect-objects``."""
+    """Verify the raw store and the text store.
+
+    Exit ``0`` clean · ``1`` mismatch/missing · ``2`` config · ``4`` nothing to
+    verify under ``--expect-objects``."""
     return run_job(
         JOB_SLUG,
         _sweep_job,

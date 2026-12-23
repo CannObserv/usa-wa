@@ -104,6 +104,8 @@ def _vendored_fingerprint(service: str) -> str:
 #: The ``LegislativeDocumentService`` class that lists amendment documents (#719 Q7), as
 #: ``GetDocumentClasses`` names it from 1991-92 on.
 AMENDMENT_DOCUMENT_CLASS = "Amendments"
+#: The class of every bill text: each version, session laws and resolutions included (#748).
+BILL_DOCUMENT_CLASS = "Bills"
 
 
 #: Courtesy floor between **any two** WSL SOAP operation calls, across all `WSLClient`
@@ -933,10 +935,10 @@ class WSLClient:
     def _fetch_amendments_sync(self, year: int) -> WireFetch:
         return self._archived(self._ensure_client().service.GetAmendments(year=year))
 
-    def _fetch_amendment_documents_sync(self, biennium: str) -> WireFetch:
+    def _fetch_documents_sync(self, biennium: str, document_class: str) -> WireFetch:
         return self._archived(
             self._ensure_client().service.GetAllDocumentsByClass(
-                biennium=biennium, documentClass=AMENDMENT_DOCUMENT_CLASS
+                biennium=biennium, documentClass=document_class
             )
         )
 
@@ -955,7 +957,16 @@ class WSLClient:
         """``GetAllDocumentsByClass(biennium, "Amendments")``: one ``LegislativeDocument`` per
         amendment of ``biennium`` (#719 Q7: from 1991-92), with its chamber and dates."""
         self._require_service("LegislativeDocumentService", "fetch_amendment_documents")
-        return await asyncio.to_thread(self._fetch_amendment_documents_sync, biennium)
+        return await asyncio.to_thread(
+            self._fetch_documents_sync, biennium, AMENDMENT_DOCUMENT_CLASS
+        )
+
+    async def fetch_bill_documents(self, biennium: str) -> WireFetch:
+        """``GetAllDocumentsByClass(biennium, "Bills")``: one ``LegislativeDocument`` per bill
+        text of ``biennium`` (#748), every version, session law and resolution, with its file's
+        URL and the time the file last changed."""
+        self._require_service("LegislativeDocumentService", "fetch_bill_documents")
+        return await asyncio.to_thread(self._fetch_documents_sync, biennium, BILL_DOCUMENT_CLASS)
 
     async def get_document_classes(self, biennium: str) -> list[str]:
         """``GetDocumentClasses(biennium)``: the document class names WSL lists. Not archived:

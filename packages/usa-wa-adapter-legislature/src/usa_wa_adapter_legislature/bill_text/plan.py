@@ -1,0 +1,273 @@
+"""What to ask the file server for (#748, spec § The harvest): WSL's list against what is held.
+
+Pure. :class:`TextState` reads the store's manifests; :func:`ask_for` decides one document and
+:func:`plan` a run.
+
+**The list says what changed.** A document's list date (``HtmLastModifiedDate``) is compared
+with the date the list showed when it was last asked for, never with the server's
+``Last-Modified``: on old files those two disagree (audit, finding 2).
+
+**A new list date is handled only once the server has caught up** (:func:`reached`): the file it
+serves is at least as new as the list says, to the minute. A server still serving the older file,
+by a 304 or a 200, is *lagging*: asked again on each of the next :data:`LAG_RETRIES` runs, then
+once a week.
+
+**A 404 is believed the second time.** Two at one list date settle a document as absent until
+that date moves.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+from email.utils import format_datetime, parsedate_to_datetime
+from typing import Any
+
+from clearinghouse_core.rawstore import RawStore
+from usa_wa_adapter_legislature.bill_text.resources import file_url, text_id
+from usa_wa_common.legislative_calendar import SITE_TZ
+
+#: Manifest-entry keys, beside the store's own.
+LISTED_MODIFIED_KEY = "listed_modified"
+LISTED_DOCUMENT_KEY = "listed_document"
+LIST_FETCHED_AT_KEY = "list_fetched_at"
+IF_MODIFIED_SINCE_KEY = "if_modified_since"
+LAST_MODIFIED_KEY = "last_modified"
+REQUESTS_KEY = "requests"
+MODE_KEY = "mode"
+NOT_MODIFIED_KEY = "not_modified"
+ABSENT_KEY = "absent"
+
+#: A 200 whose bytes were kept.
+ATTEMPT_OK = "ok"
+#: A 304: the held copy is what the server has.
+ATTEMPT_NOT_MODIFIED = "not-modified"
+#: A 404.
+ATTEMPT_ABSENT = "absent"
+#: No usable answer: asked again next run.
+ATTEMPT_ERR = "err"
+
+#: Why a document is asked for, most urgent first.
+ASK_NEW = "new"
+ASK_CHANGED = "changed"
+ASK_LAGGING = "lagging"
+_URGENCY = {ASK_NEW: 0, ASK_CHANGED: 1, ASK_LAGGING: 2}
+
+#: Runs that ask a lagging document again before it drops to once a week.
+LAG_RETRIES = 3
+#: "Once a week", less half a day, so a timer's jitter can't stretch it to the eighth night.
+LAG_INTERVAL = timedelta(days=6, hours=12)
+
+#: 404s at one list date that settle a document as absent.
+ABSENT_SETTLES = 2
+
+
+@dataclass(frozen=True)
+class ListedDocument:
+    """One document as WSL's list names it."""
+
+    biennium: str
+    document_class: str
+    name: str
+    #: The request URL, or ``None`` when the list gives none.
+    url: str | None
+    #: ``HtmLastModifiedDate``: Pacific wall-clock, no offset, as WSL prints it.
+    modified: datetime | None
+    #: The list's whole row, JSON-ready: what isn't kept at capture is lost.
+    row: dict[str, Any] = field(compare=False, repr=False)
+    #: When the list was fetched.
+    list_fetched_at: str = field(compare=False)
+
+    @classmethod
+    def from_row(cls, row: Mapping[str, Any], *, list_fetched_at: str) -> ListedDocument:
+        """Read a ``LegislativeDocument``; ``ValueError`` for a URL off the file server."""
+        return cls(
+            biennium=row["Biennium"],
+            document_class=row["Class"],
+            name=row["Name"],
+            url=file_url(row["HtmUrl"]) if row["HtmUrl"] else None,
+            modified=row["HtmLastModifiedDate"],
+            row={k: v.isoformat() if isinstance(v, datetime) else v for k, v in row.items()},
+            list_fetched_at=list_fetched_at,
+        )
+
+    @property
+    def resource_id(self) -> str:
+        return text_id(self.biennium, self.document_class, self.name)
+
+
+@dataclass(frozen=True, slots=True)
+class Attempt:
+    """One time a document was asked for, as its manifest entry records it."""
+
+    fetched_at: datetime
+    kind: str
+    #: The list date it was asked for at.
+    listed: datetime | None
+    #: The HTTP date of the file the server had: a 200's ``Last-Modified``, or the date a 304
+    #: confirmed (this server's 304s carry none).
+    served: str | None
+    sha256: str | None
+    url: str
+    requests: int = 1
+
+
+@dataclass(frozen=True)
+class Ask:
+    """One document to ask for, why, and the date to send."""
+
+    document: ListedDocument
+    kind: str
+    if_modified_since: str | None = None
+
+
+def http_date(at: datetime) -> str:
+    """``at`` as an HTTP header prints it."""
+    return format_datetime(at.astimezone(UTC), usegmt=True)
+
+
+def _minute(at: datetime) -> datetime:
+    return at.astimezone(UTC).replace(second=0, microsecond=0)
+
+
+def reached(listed: datetime | None, served: str | None) -> bool:
+    """Whether a file served as of ``served`` is at least as new as the list's date, to the
+    minute. The hour that repeats each autumn reads as the earlier one."""
+    if listed is None:
+        return True
+    try:
+        at = parsedate_to_datetime(served) if served else None
+    except ValueError:
+        at = None
+    if at is None or at.tzinfo is None:
+        return False
+    return _minute(at) >= _minute(listed.replace(tzinfo=SITE_TZ, fold=0))
+
+
+def _lagging_tries(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
+    return [
+        a
+        for a in attempts
+        if a.kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED)
+        and a.listed == document.modified
+        and not reached(a.listed, a.served)
+    ]
+
+
+def _newest_ok(attempts: Sequence[Attempt]) -> Attempt | None:
+    return next((a for a in reversed(attempts) if a.kind == ATTEMPT_OK), None)
+
+
+def is_handled(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+    """Whether the held copy is the file the list describes."""
+    newest = next(
+        (a for a in reversed(attempts) if a.kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED)), None
+    )
+    return (
+        newest is not None
+        and newest.listed == document.modified
+        and reached(newest.listed, newest.served)
+    )
+
+
+def is_settled_absent(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+    """Whether the server has answered 404 often enough at this list date to be believed."""
+    absent = [a for a in attempts if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
+    return len(absent) >= ABSENT_SETTLES and not is_handled(document, attempts)
+
+
+def is_lagging(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+    """Whether the server still serves an older file than the list describes."""
+    return bool(_lagging_tries(document, attempts)) and not is_handled(document, attempts)
+
+
+def ask_for(document: ListedDocument, attempts: Sequence[Attempt], now: datetime) -> Ask | None:
+    """Whether to ask for ``document`` now, given its attempts, oldest first."""
+    if document.url is None or is_settled_absent(document, attempts):
+        return None
+    held = _newest_ok(attempts)
+    if held is None:
+        return Ask(document, ASK_NEW)
+    if is_handled(document, attempts):
+        return None
+    # A date speaks for the file it came from: a renamed file is asked for whole.
+    since = held.served if held.url == document.url else None
+    lagging = _lagging_tries(document, attempts)
+    if not lagging:
+        return Ask(document, ASK_CHANGED, since)
+    if len(lagging) <= LAG_RETRIES or now - lagging[-1].fetched_at >= LAG_INTERVAL:
+        return Ask(document, ASK_LAGGING, since)
+    return None
+
+
+def plan(
+    documents: Iterable[ListedDocument],
+    attempts: Mapping[str, Sequence[Attempt]],
+    now: datetime,
+) -> list[Ask]:
+    """Every document to ask for, most urgent first: never captured, then changed, then
+    lagging; within each, the newest list date first."""
+    asks = [ask for d in documents if (ask := ask_for(d, attempts.get(d.resource_id, ()), now))]
+    asks.sort(key=lambda a: a.document.modified or datetime.min, reverse=True)
+    asks.sort(key=lambda a: _URGENCY[a.kind])  # stable: keeps the date order within each
+    return asks
+
+
+class TextState:
+    """What the text store holds, read from its manifests: every attempt, by document."""
+
+    def __init__(self) -> None:
+        self.attempts: dict[str, list[Attempt]] = {}
+
+    @classmethod
+    def load(cls, store: RawStore) -> TextState:
+        """Read every manifest of ``store``, one at a time, keeping only what the plan needs."""
+        state = cls()
+        for path in store.manifest_paths():
+            for entry in store.read_manifest(path)["entries"]:
+                state.add(entry["resource_id"], attempt_from_entry(entry))
+        for tries in state.attempts.values():
+            tries.sort(key=lambda a: a.fetched_at)
+        return state
+
+    def add(self, resource_id: str, attempt: Attempt) -> None:
+        """Append an attempt, the newest of its document."""
+        self.attempts.setdefault(resource_id, []).append(attempt)
+
+    def of(self, document: ListedDocument) -> Sequence[Attempt]:
+        """``document``'s attempts, oldest first."""
+        return self.attempts.get(document.resource_id, ())
+
+    def requests_on(self, day: str) -> int:
+        """HTTP requests recorded on a UTC ``day`` (``YYYY-MM-DD``), retries included."""
+        return sum(
+            a.requests
+            for tries in self.attempts.values()
+            for a in tries
+            if a.fetched_at.date().isoformat() == day
+        )
+
+
+def attempt_from_entry(entry: Mapping[str, Any]) -> Attempt:
+    """A manifest entry as an :class:`Attempt`."""
+    if entry["status"] == "ok":
+        kind = ATTEMPT_OK
+    elif entry.get(NOT_MODIFIED_KEY):
+        kind = ATTEMPT_NOT_MODIFIED
+    elif entry.get(ABSENT_KEY):
+        kind = ATTEMPT_ABSENT
+    else:
+        kind = ATTEMPT_ERR
+    listed = entry.get(LISTED_MODIFIED_KEY)
+    return Attempt(
+        fetched_at=datetime.fromisoformat(entry["fetched_at"]),
+        kind=kind,
+        listed=datetime.fromisoformat(listed) if listed else None,
+        served=entry.get(
+            IF_MODIFIED_SINCE_KEY if kind == ATTEMPT_NOT_MODIFIED else LAST_MODIFIED_KEY
+        ),
+        sha256=entry["sha256"] if kind == ATTEMPT_OK else None,
+        url=entry["url"],
+        requests=entry.get(REQUESTS_KEY, 1),
+    )
