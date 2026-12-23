@@ -497,8 +497,14 @@ document_class, document_name, captured_at)`. A file that changes and changes ba
   `BillId`. Null where `bill_versions` has none: a few resolutions WSL's bill feed doesn't list.
 - **Joining amendments:** `(biennium, document_name)` with `document_class = 'Amendments'` is
   `amendments` on `(biennium, name)`.
-- **Not published yet.** It joins `PUBLISHED_DATASETS` once 2025-26 is confirmed in the bucket,
-  its floor set from that build (`test_the_document_versions_are_not_published_yet`).
+- **Published, one file per biennium** ([PIPELINE-PUBLICATION.md](PIPELINE-PUBLICATION.md)
+  § Partitioned datasets). `document_class` is a declared `enum`, so a new class is a version
+  bump. The floor is about 95% of the first nightly build that holds all of 2025-26. The two
+  staging models are not published: they hold versions with no confirmed address.
+- **Its floor makes the receipt matter to every dataset.** On a rebuilt host, with no duckdb and
+  no receipt, nothing is confirmed: the dataset builds empty and the publisher refuses the
+  run. Run the backup, which writes the receipt, before the pipeline
+  ([RECOVERY-RESTORE.md](RECOVERY-RESTORE.md), step 6).
 
 Measured 2026-12-23 on the first day's captures: 4,999 versions, all confirmed; no list date and
 served date more than a minute apart; all 1,915 amendments join; 3 bill documents with no
@@ -513,21 +519,47 @@ the staged snapshot: `statute_{titles,chapters,sections,publications}` and the `
 Structural keys, the cite as printed (`rcw:69.50.4011`, and `rcw:62A.1-101` in the Uniform
 Commercial Code), no registry kind.
 
-- **Chapters that built:** `current`, or `fell-back` to their newest wire that parses. A
+- **Chapters that built:** `current`, or `fell-back` to their newest wire that parses: their
+  newest answers didn't read; or were 404s, or their title's listing left them out, though its
+  digest lists them as current. A
   never-parsed or absent chapter is left out; its staging warn is the signal. A `leftover` (a
-  chapter its title's digest doesn't name) is not in the code, and is left out quietly.
-- **Current sections only.** A cite a digest lists twice (a section amended twice in one
-  session prints once per act) keeps its first place, so its caption names one amendment only.
+  chapter its title's digest doesn't name) is not in the code, and is left out.
+- **Current sections only.** A cite a digest lists twice (a section amended more than once
+  prints once per version) keeps its first place, so its caption names one amendment only.
 - **Counts from what is kept:** `section_count` (0 for a listed chapter with no current
   section), `chapter_count`.
 - **Two dates:** `currency_date`, the snapshot's; `wire_currency_date` on chapters and
   sections, the publication of the wire read. They differ only on a chapter that fell back.
 - **The bytes read:** `wire_sha256` on chapters and titles, the raw object each was read from;
   a section's is its chapter's.
-- **Not published yet.** The P1 datasets join `PUBLISHED_DATASETS` once the backfill's first
-  snapshot is complete, with floors from the measured counts (spec;
-  `test_the_ocr_index_is_not_published_yet`). Until then they build, and their warns sound,
-  but no catalog entry carries them.
+- **Published** at `1.0.0`, one `data.csv` each: Observo reads that path, and refuses two
+  currency dates in one version (observo#1087). Floors at about 95% of each code's first
+  complete build.
+
+**A published chapter leaves only for a reason the source gives.** Absence retracts, and the
+shrink gate passes anything under 10%, so `published_chapters_gone`
+(`conformed/published_chapters.py`, not published) lists each chapter of the catalog's last
+`*_chapters` that this build leaves out or empties. It reads the publisher's tree
+(`published_read.latest_published`); a hermetic build, or one before the first publish, compares
+nothing.
+
+| Reason | What happened | Sounds as |
+|---|---|---|
+| `lost` | no page of it that read is held, and nothing current says it left the code: the raw store lost wires | `published_chapters_lost` **fails the build**, so nothing publishes |
+| `leftover` | its title's digest stopped naming it: it left, or that digest looks whole and isn't | `published_chapters_left` warns |
+| `title-unlisted` | its whole title left the root listing | the same |
+| `unconfirmed` | its title's listing stopped naming it, and the title's digest can't say (missing, cut short, a row unread, none of the title's chapters listed) or the snapshot is older than the published one | the same |
+| `emptied` | still published, but it had sections and its page has no row of any kind | the same |
+| `older` | the snapshot is older than the published one, so newer sections go too: one row, no chapter | the same |
+| `unread` | the catalog's version has no file, so nothing was compared: one row, no chapter | the same |
+| `unlisted` | its title's listing and digest both stopped naming it: how a chapter properly leaves | `published_chapters_unlisted`, counted only (`INFORMATIONAL_NODES`) |
+| `absent`, `never-parsed` | no page may stand in, or none ever read | their own `ocr_` warns |
+
+**Repairing a `lost`:** restore a newer `raw/` ([RECOVERY.md](RECOVERY.md)), or fetch again
+(`ocrfiles.raw_harvest --mode backfill` until `complete`). If nobody can get the page back,
+except that chapter in `published_chapters_lost.sql`, in a reviewed commit that says why.
+
+A departure sounds for one night: the version published after it no longer has the chapter.
 
 ## Conformed: the citations chain (#313)
 

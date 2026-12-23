@@ -45,7 +45,7 @@ tier is published rather than inferred:
 | Tier | Datasets | Contract |
 |---|---|---|
 | `staging` | `stg_*` | The triage/lineage surface — one row per wire, source coordinates attached |
-| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719) | The subscriber contract; schema-stable, semver'd |
+| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719), the RCW and WAC index (`statute_*` and `code_*`: `titles`, `chapters`, `sections`, `publications`, #761), `legislative_document_versions` (#748) | The subscriber contract; schema-stable, semver'd |
 | `internal` | `citations` | Published bytes, no stability promise; its columns follow the API, not consumers |
 
 A fourth tier, `cutover`, held one dataset — `pm_anchors`, the PM crosswalk
@@ -70,13 +70,14 @@ A `TIMESTAMP` column is written `YYYY-MM-DDTHH:MM:SS.ffffffZ` (`publish.CSV_TIME
 UTC by convention, and declared a Frictionless `datetime`: duckdb's `COPY` default
 (`2025-04-27 00:00:00`) is neither. A source that serves local time is converted in staging:
 WSL's clock is Pacific, so `floor_action_date` midnight Pacific publishes as `07:00Z`/`08:00Z`. `amendments.floor_action_date` is the first published one;
-no earlier dataset carried a `TIMESTAMP`, so no prior bytes moved.
+no earlier dataset carried a `TIMESTAMP`, so no prior bytes moved. `legislative_document_versions` (#748) carries
+five: WSL's two list dates are converted the same way, the other three are UTC as recorded.
 
 ## Partitioned datasets (#28 D1b)
 
 A dataset declared with `partition_by` publishes **one resource per value** of that column,
-`data-<value>.csv`, instead of one `data.csv`: the five legislation datasets and
-`amendments` (#719), one file per biennium (`bills/<version>/data-2025-26.csv`). Each file is a full resource in
+`data-<value>.csv`, instead of one `data.csv`: the five legislation datasets,
+`amendments` (#719) and `legislative_document_versions` (#748), one file per biennium (`bills/<version>/data-2025-26.csv`). Each file is a full resource in
 `datapackage.json` (name `<dataset>-<value>`, its own `hash`, `bytes`, `rows`, `dialect` and
 `schema`), and the catalog entry names `partition_by`. The labels are stable: a biennium's
 file keeps its name forever, never "current" or "history".
@@ -124,9 +125,11 @@ catalog is not part of the contract.
 **Why skip-if-unchanged is not enough.** It stops a *quiet* dataset from minting,
 but not every dataset is quiet. `stg_raw_fetches` is the ledger of the daily
 fetches, so it mints every day by construction (106 versions by 2026-11-30). The
-answer is one uniform rule with no per-dataset exemption, for the same reason a
-parser never keys on an exact upstream string: an exemption by name does not
-survive a rename.
+RCW and WAC index is the opposite case, quiet but whole: every row carries its publication's
+`currency_date`, so one new publication rewrites the file (`statute_sections`, 15 MB; the WAC
+republishes twice a month). The answer is one uniform rule with no per-dataset
+exemption, for the same reason a parser never keys on an exact upstream string: an
+exemption by name does not survive a rename.
 
 **The rule.** A pruner may remove a version only if it is none of the following:
 
@@ -169,6 +172,10 @@ one always, and hard-links the rest. Through the backfill that is most of the le
 the backfill's own resources land in December and January; after it, a closed month costs
 a new version no bytes. The legislation datasets likewise re-mint only the bienniums that
 changed.
+`legislative_document_versions` (#748) is about 636 B a row (3.2 M for 4,999 rows, 2026-12-23),
+so about 120 M for all of history's 190,000 `[estimate]`, held once: a closed biennium hard-links.
+It mints on any night that confirmed new text, re-writing the bienniums it touched, at about 6.6 M for
+one the size of 2025-26 (10,456 documents). In session that is 2027-28, nearly every night.
 
 ## Schema versions are per-dataset (#385)
 

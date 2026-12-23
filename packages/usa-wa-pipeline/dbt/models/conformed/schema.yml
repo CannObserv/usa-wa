@@ -286,7 +286,7 @@ models:
               arguments:
                 values: ["resolved", "ambiguous", "unmatched", "none"]
   - name: legislative_document_versions
-    description: "One row per preserved version of a bill or amendment text (#748), keyed (biennium, document_class, document_name, captured_at): stg_bill_text_versions whose bytes are confirmed in the bucket ⨝ WSL's newest document lists (type, kind, bill_id; a document that left its list keeps what was recorded) ⨝ bill_versions on (biennium, bill_id) (null bill_key when none matches). superseded_at is null on the newest version held; the version that replaced a row may not be confirmed, so not here yet. Not yet published: it joins PUBLISHED_DATASETS once 2025-26 is confirmed in the bucket (spec). Key in tests/."
+    description: "One row per preserved version of a bill or amendment text (#748), keyed (biennium, document_class, document_name, captured_at): stg_bill_text_versions whose bytes are confirmed in the bucket ⨝ WSL's newest document lists (type, kind, bill_id; a document that left its list keeps what was recorded) ⨝ bill_versions on (biennium, bill_id) (null bill_key when none matches). superseded_at is null on the newest version held; the version that replaced a row may not be confirmed, so not here yet. Published, partitioned by biennium. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]
@@ -324,15 +324,26 @@ models:
         data_tests: [not_null]
       - name: companion_bill_id
         data_tests: [not_null]
+  - name: published_chapters_gone
+    description: "The chapters the catalog's last statute_chapters / code_chapters has and this build leaves out or empties (#761, spec § How the gates apply), each with its reason (conformed/published_chapters.py): lost fails the build (published_chapters_lost); leftover, title-unlisted, unconfirmed, emptied, and the one-row older and unread warn (published_chapters_left); unlisted is counted (published_chapters_unlisted); absent and never-parsed warn in their own ocr_ tests. Reads the publisher's tree (USA_WA_DATASETS_ROOT); empty in a hermetic build. Not published."
+    columns:
+      - name: dataset
+        data_tests: [not_null]
+      - name: reason
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["lost", "leftover", "title-unlisted", "unconfirmed", "emptied", "older", "unread", "unlisted", "absent", "never-parsed"]
   - name: statute_titles
-    description: "the RCW's titles (#761, spec § Dataset contracts), from stg_statute_titles: chapter_count counts the chapters statute_chapters keeps. Not yet published: the P1 datasets join PUBLISHED_DATASETS once the backfill's first snapshot is complete (spec). Key in tests/."
+    description: "the RCW's titles (#761, spec § Dataset contracts), from stg_statute_titles: chapter_count counts the chapters statute_chapters keeps. Key in tests/."
     columns:
       - name: title_key
         data_tests: [not_null]
       - name: chapter_count
         data_tests: [not_null]
   - name: statute_chapters
-    description: "the RCW's chapters (#761): those that built — current, or fell back to their newest wire that parses; never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name) is not in the code and is left out. section_count counts statute_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Not yet published. Key in tests/."
+    description: "the RCW's chapters (#761): those that built — current, or fell back to their newest wire that parses (their newest answers didn't read, or were 404s, or their title's listing left them out, though its digest lists them as current); never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name) is not in the code and is left out. section_count counts statute_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]
@@ -345,7 +356,7 @@ models:
               config:
                 severity: warn
   - name: statute_sections
-    description: "the RCW's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice (a section amended twice in one session prints once per act) keeps its first place, so its caption names one amendment only. Not yet published. Key in tests/."
+    description: "the RCW's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice (a section amended more than once prints once per version) keeps its first place, so its caption names one amendment only. Key in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]
@@ -358,19 +369,19 @@ models:
               config:
                 severity: warn
   - name: statute_publications
-    description: "the RCW's publications (#761): every currency date observed. Not yet published. Key in tests/."
+    description: "the RCW's publications (#761): every currency date observed. Key in tests/."
     columns:
       - name: currency_date
         data_tests: [not_null]
   - name: code_titles
-    description: "the WAC's titles (#761, spec § Dataset contracts), from stg_code_titles: chapter_count counts the chapters code_chapters keeps. Not yet published: the P1 datasets join PUBLISHED_DATASETS once the backfill's first snapshot is complete (spec). Key in tests/."
+    description: "the WAC's titles (#761, spec § Dataset contracts), from stg_code_titles: chapter_count counts the chapters code_chapters keeps. Key in tests/."
     columns:
       - name: title_key
         data_tests: [not_null]
       - name: chapter_count
         data_tests: [not_null]
   - name: code_chapters
-    description: "the WAC's chapters (#761): those that built — current, or fell back to their newest wire that parses; never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name) is not in the code and is left out. section_count counts code_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Not yet published. Key in tests/."
+    description: "the WAC's chapters (#761): those that built — current, or fell back to their newest wire that parses (their newest answers didn't read, or were 404s, or their title's listing left them out, though its digest lists them as current); never-parsed and absent ones are left out and warn in staging. A leftover (a chapter its title's digest doesn't name) is not in the code and is left out. section_count counts code_sections; 0 for a chapter with no current section. wire_currency_date differs from currency_date only on a chapter that fell back (the owner's stamping, 2026-12-22). Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]
@@ -383,7 +394,7 @@ models:
               config:
                 severity: warn
   - name: code_sections
-    description: "the WAC's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice (a section amended twice in one session prints once per act) keeps its first place, so its caption names one amendment only. Not yet published. Key in tests/."
+    description: "the WAC's current sections (#761): the built chapters' rows that left no code, in legal order (ordinal); a cite listed twice (a section amended more than once prints once per version) keeps its first place, so its caption names one amendment only. Key in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]
@@ -396,7 +407,7 @@ models:
               config:
                 severity: warn
   - name: code_publications
-    description: "the WAC's publications (#761): every currency date observed, with its WSR issue. Not yet published. Key in tests/."
+    description: "the WAC's publications (#761): every currency date observed, with its WSR issue. Key in tests/."
     columns:
       - name: currency_date
         data_tests: [not_null]

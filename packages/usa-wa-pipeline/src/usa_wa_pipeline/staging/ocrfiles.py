@@ -11,12 +11,26 @@ snapshot at one currency date, and the previous one stands until the next comple
 any is complete, titles, chapters and sections stage nothing.
 
 **Every listed digest stages, with its verdict** (``status`` on a chapter, ``digest_status``
-on a title): ``current``; ``fell-back``, a chapter whose newest answers don't read, built from
-its newest wire that parses (spec § How the gates apply); ``never-parsed``, a chapter with no
-such wire; ``absent``, answered 404 in two runs; ``leftover``, a chapter its title's digest
-doesn't name, so not in the code (spec § Snapshots): counted here, its ``resource_id`` the
-title digest that says so. The conformed models build the first two only; the dbt tests make
-``fell-back``, ``never-parsed`` and ``absent`` loud.
+on a title):
+
+- ``current``;
+- ``fell-back``, built from its newest wire that parses (spec § How the gates apply): a chapter
+  whose newest answers don't read; or one its title's digest lists as current that answers 404,
+  or that the title's listing left out;
+- ``never-parsed``, a chapter with no such wire;
+- ``absent``, answered 404 in two runs with none to stand in;
+- ``leftover``, a chapter its title's digest doesn't name, so not in the code (spec
+  § Snapshots): counted here, its ``resource_id`` the title digest that says so.
+
+The conformed models build the first two only; the dbt tests make ``fell-back``,
+``never-parsed`` and ``absent`` loud. A chapter only its title's digest names has no file to
+fetch: the title names it (``unlisted_chapters``), which warns too, and with no page held it
+stages no row.
+
+**For the gate on published chapters** (``conformed.published_chapters``): ``digest_decides``,
+whether a title's digest may say which chapters are in the code and its every row read;
+``listed_current``, whether it lists the chapter as current law; ``digest_rows``, the rows of any
+kind on the chapter's page.
 
 **Two dates on a chapter and its sections** (the owner's stamping, 2026-12-22):
 ``currency_date`` is the snapshot's; ``wire_currency_date`` is the publication of the wire the
@@ -69,6 +83,8 @@ TITLE_SCHEMA = {
     "title": "VARCHAR",
     "caption": "VARCHAR",
     "digest_status": "VARCHAR",
+    "digest_decides": "BOOLEAN",
+    "unlisted_chapters": "VARCHAR",
     "currency_date": "DATE",
     "source_url": "VARCHAR",
     "wire_sha256": "VARCHAR",
@@ -80,7 +96,9 @@ CHAPTER_SCHEMA = {
     "chapter": "VARCHAR",
     "caption": "VARCHAR",
     "status": "VARCHAR",
+    "listed_current": "BOOLEAN",
     "digest_cite": "VARCHAR",
+    "digest_rows": "BIGINT",
     "unread_rows": "BIGINT",
     "unread_after_list": "BIGINT",
     "digest_modified": "TIMESTAMP",
@@ -249,6 +267,8 @@ class _Builder:
                     "title": title,
                     "caption": read.caption if read else None,
                     "digest_status": member.verdict if member else None,
+                    "digest_decides": title in self.assessment.decided,
+                    "unlisted_chapters": " ".join(self.assessment.unlisted.get(title, ())) or None,
                     "currency_date": self.currency,
                     "source_url": member.wire.url if member and member.wire else None,
                     "wire_sha256": self._sha(member),
@@ -271,7 +291,9 @@ class _Builder:
                     "chapter": member.chapter,
                     "caption": read.caption if read else None,
                     "status": member.verdict,
+                    "listed_current": member.listed_current,
                     "digest_cite": read.cite if read else None,
+                    "digest_rows": len(read.rows) if read else None,
                     "unread_rows": len(read.unread) if read else None,
                     "unread_after_list": len(read.unread_after_list) if read else None,
                     "digest_modified": _http_date(member.wire.last_modified)

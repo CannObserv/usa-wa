@@ -557,6 +557,23 @@ class TestFailures:
         assert again.codes["rcw"]["unparsed"] == []
         assert not again.degraded
 
+    async def test_a_digest_cut_short_is_unreadable_not_a_shorter_chapter(
+        self, tmp_path, published
+    ) -> None:
+        """A page the server hadn't finished writing still parses, short of its last sections:
+        kept as the chapter, it would take them out of the published code."""
+        url = next(u for u in published.files if "15%20.%20140" in u and u.endswith(".htm"))
+        good = published.files[url].body
+        published.files[url].body = good[: good.rindex(b"</table>")]
+        first = await _backfill(tmp_path)
+        assert first.codes["rcw"]["unparsed"] == ["rcw-digest:15.140"]
+        assert first.codes["rcw"]["complete"] is False
+        [bad] = [e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-digest:15.140"]
+        assert (bad["status"], bad["error"]) == ("err", "a digest cut short")
+        published.files[url].body = good
+        again = await _backfill(tmp_path)
+        assert again.codes["rcw"]["complete"] is True
+
     async def test_a_page_that_never_reads_as_a_digest_is_loud_but_holds_nothing(
         self, tmp_path, published
     ) -> None:
