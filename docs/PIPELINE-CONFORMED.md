@@ -538,9 +538,11 @@ nothing.
 
 | Reason | What happened | Sounds as |
 |---|---|---|
-| `lost` | no page of it that read is held, or its code stages no snapshot: the raw store lost wires | `published_chapters_lost` **fails the build**, so nothing publishes. Restore `raw/` ([RECOVERY.md](RECOVERY.md)) |
+| `lost` | no page of it that read is held, or its code stages no snapshot, or it came with a publication the store no longer holds (`raw/` restored from an earlier backup) | `published_chapters_lost` **fails the build**, so nothing publishes. Restore a newer `raw/` ([RECOVERY.md](RECOVERY.md)), or fetch again: `ocrfiles.raw_harvest --mode backfill` until `complete` |
 | `leftover` | its title's digest stopped naming it | `published_chapters_left` warns. The one check on a digest that looks whole and isn't |
 | `title-unlisted` | its whole title left the root listing | the same |
+| `unconfirmed` | its title's listing stopped naming it, and the title has no digest to ask (a listing served empty) or the snapshot is older than the published one, which the store still knows | the same |
+| `older` | the snapshot is older than the published one: sections may go with no chapter missing | the same, one row |
 | `unread` | the catalog's version has no file, so nothing was compared | the same |
 | `unlisted` | its title's listing stopped naming it: how a chapter properly leaves | `published_chapters_unlisted`, counted only (`INFORMATIONAL_NODES`) |
 | `absent` | 404 in two runs, and no older page may stand in | `ocr_digests_absent` warns already |

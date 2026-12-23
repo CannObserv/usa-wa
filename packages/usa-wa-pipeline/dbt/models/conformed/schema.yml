@@ -325,7 +325,7 @@ models:
       - name: companion_bill_id
         data_tests: [not_null]
   - name: published_chapters_gone
-    description: "The chapters the catalog's last statute_chapters / code_chapters has and this build doesn't (#761, spec § How the gates apply), each with its reason: lost (no page that read is held: fails the build, published_chapters_lost), leftover, title-unlisted or unread (warn, published_chapters_left), unlisted (left its title's listing: counted, published_chapters_unlisted), absent (404; ocr_digests_absent warns). Reads the publisher's tree (USA_WA_DATASETS_ROOT); empty in a hermetic build. Not published."
+    description: "The chapters the catalog's last statute_chapters / code_chapters has and this build doesn't (#761, spec § How the gates apply), each with its reason: lost (no page that read is held: fails the build, published_chapters_lost), leftover, title-unlisted, unconfirmed (left its title's listing, with no title digest to ask, or in an older snapshot than was published), unread or older (one row, no chapter: the published file is gone, or the staged snapshot is older) (warn, published_chapters_left), unlisted (left its title's listing: counted, published_chapters_unlisted), absent (404; ocr_digests_absent warns). Reads the publisher's tree (USA_WA_DATASETS_ROOT); empty in a hermetic build. Not published."
     columns:
       - name: dataset
         data_tests: [not_null]
@@ -334,7 +334,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["lost", "leftover", "title-unlisted", "unlisted", "absent", "unread"]
+                values: ["lost", "leftover", "title-unlisted", "unlisted", "unconfirmed", "absent", "unread", "older"]
   - name: statute_titles
     description: "the RCW's titles (#761, spec § Dataset contracts), from stg_statute_titles: chapter_count counts the chapters statute_chapters keeps. Key in tests/."
     columns:

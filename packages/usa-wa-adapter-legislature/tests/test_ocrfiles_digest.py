@@ -61,6 +61,33 @@ def test_the_wac_digest_stops_its_current_list_at_the_dispositions_block():
     assert "314-55-081" not in {r.cite for r in digest.current}
 
 
+def test_a_digest_of_dispositions_alone_lists_nothing_current():
+    """A WAC chapter whose every section left has no list before its dispositions: its first
+    table is the block, and repealed rules must not read as current."""
+    wire = ocr_wire("wac_chapter_314_55_file").replace(b"<h3>WAC Sections</h3><table", b"<cut", 1)
+    start = wire.index(b"<cut")
+    wire = wire[:start] + wire[wire.index(b"</table>", start) + len(b"</table>") :]
+    digest = parse_digest(wire, "WAC")
+    assert digest.current == ()
+    assert [r.retired for r in digest.retired] == [RETIRED_FORMERLY_CODIFIED] * 8
+    assert digest.unread == ()
+
+
+def test_a_title_digest_of_dispositions_alone_lists_no_current_chapter():
+    wire = (
+        b"<html><body><h3><!-- field: Citations -->Title 12 WAC<!-- field: --></h3>"
+        b"<h3><!-- field: CaptionsTitles -->AERONAUTICS<!-- field: --></h3>"
+        b"<div>Disposition of chapters\r\n formerly codified in this title</div>"
+        b"<table><tr><td>12-12</td><td>Rules. Repealed by WSR 96-17-018.</td></tr>"
+        b"<tr><td>12:16</td><td>Odd.</td></tr></table></body></html>"
+    )
+    digest = parse_digest(wire, "WAC")
+    assert digest.current == ()
+    assert [r.cite for r in digest.retired] == ["12-12"]
+    assert digest.unread == ()
+    assert digest.unread_after_list == ("12:16 Odd.",)
+
+
 def test_the_title_digest_lists_the_chapters_its_listing_does():
     digest = parse_digest(ocr_wire("rcw_title_15_file"), "RCW")
     assert digest.cite == "15"

@@ -73,6 +73,7 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -107,7 +108,9 @@ from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     parse_publish_info,
 )
 from usa_wa_adapter_legislature.ocrfiles.resources import (
+    KIND_DIGEST,
     chapter_digest_id,
+    parse_resource_id,
     publish_id,
     root_id,
     title_digest_id,
@@ -132,6 +135,7 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     CodeState,
     fell_back,
     settled,
+    whole,
 )
 from usa_wa_adapter_legislature.ocrfiles.transport import (
     DEFAULT_OCRFILES_MIN_REQUEST_INTERVAL,
@@ -521,7 +525,7 @@ class _CodeHarvest:
             listed=entry.modified,
             conditional=need == NEED_CONFIRM,
             absent_ok=True,
-            check=self._not_a_digest,
+            check=partial(self._not_a_digest, rid),
         )
         if fetched is None:
             return
@@ -538,9 +542,14 @@ class _CodeHarvest:
         if changed and not moved:
             logger.info("ocrfiles_changed_unlisted", extra={"resource_id": rid})
 
-    def _not_a_digest(self, wire: bytes) -> str | None:
-        """Why a 200 is no digest (an error page served whole), or ``None`` (review round 5)."""
-        return None if parse_digest(wire, self.code.label).readable else "not a digest"
+    def _not_a_digest(self, rid: str, wire: bytes) -> str | None:
+        """Why a 200 is no digest (an error page served whole, review round 5), or a chapter's
+        cut short, which parses without its last sections; else ``None``. A title's cut short
+        loses no section, and decides nothing (``CodeState.leftovers``)."""
+        if not parse_digest(wire, self.code.label).readable:
+            return "not a digest"
+        short = parse_resource_id(rid).kind == KIND_DIGEST and not whole(wire)
+        return "a digest cut short" if short else None
 
     # -- the plan ---------------------------------------------------------------------------
 
