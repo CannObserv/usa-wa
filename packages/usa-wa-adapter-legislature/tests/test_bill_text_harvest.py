@@ -238,36 +238,66 @@ async def test_a_404_in_a_folder_with_nothing_held_takes_a_week_to_settle(roots,
     assert server.names().count("1000 AMH B 2") == 7
 
 
-async def test_a_missing_folder_costs_a_run_little(roots, server) -> None:
-    """Thousands of files may be listed in it: a few 404s a run, one check, and on to the rest."""
+@pytest.mark.parametrize("interleaved", [False, True])
+async def test_a_missing_folder_costs_a_run_little(roots, server, interleaved) -> None:
+    """Thousands of files may be listed in it: a few 404s a run, and on to the rest. Served files
+    of another folder in between make no difference."""
     bill = document("1000")
     lost = [document(f"{n} AMH A", document_class="Amendments") for n in range(1000, 1200)]
     old = document("1", modified=LISTED - timedelta(days=90))
     _hold(roots, [bill], at=LISTED_AT - timedelta(days=1))
     server.serve(bill)
     server.serve(old)
+    others = []
+    if interleaved:
+        for n, row in enumerate(lost):
+            row["HtmLastModifiedDate"] = LISTED - timedelta(minutes=2 * n)
+            others.append(document(str(2000 + n), modified=LISTED - timedelta(minutes=2 * n + 1)))
+            server.serve(others[-1])
     await _run(roots, now=NOW - timedelta(days=1))
     for night in range(2):
-        _hold(roots, [bill, old], amendments=lost, at=LISTED_AT + timedelta(days=night))
+        _hold(roots, [bill, old, *others], amendments=lost, at=LISTED_AT + timedelta(days=night))
         before = len(server.requests)
         summary = await _run(roots, now=NOW + timedelta(days=night))
-        assert len(server.requests) - before <= harvest_module.UNVOUCHED_A_RUN + 7
+        missing = [p for p in server.paths()[before:] if "/Amendments/" in p]
+        assert len(missing) == harvest_module.FOLDER_404S
+        assert len(server.requests) - before <= 2 * harvest_module.FOLDER_404S + len(others) + 1
         assert (summary.paused, summary.degraded, summary.complete) == (None, True, False)
-        assert summary.bienniums[OPEN].captured == 2, "what is listed behind it is fetched"
-        assert summary.bienniums[OPEN].outstanding >= 170
+        assert summary.bienniums[OPEN].captured == 2 + len(others), "the rest is fetched"
+        assert summary.bienniums[OPEN].outstanding == 180
+    assert len(set(server.names())) == 2 + len(others) + 40, "each run asks for others of it"
+
+
+async def test_a_folders_missing_files_dont_stand_before_its_others(roots, server) -> None:
+    held = document("1 AMH A", document_class="Amendments")
+    gone = [document(str(n)) for n in range(1000, 1030)]
+    there = document("1", modified=LISTED - timedelta(days=9))
+    server.serve(held)
+    server.serve(there)
+    _hold(roots, [], amendments=[held], at=LISTED_AT - timedelta(days=1))
+    await _run(roots, now=NOW - timedelta(days=1))
+    left = []
+    for night in range(2):
+        _hold(roots, [*gone, there], amendments=[held], at=LISTED_AT + timedelta(days=night))
+        summary = await _run(roots, now=NOW + timedelta(days=night))
+        left.append((summary.bienniums[OPEN].outstanding, summary.bienniums[OPEN].captured))
+    assert left == [(11, 1), (0, 2)]
 
 
 async def test_a_404_whose_folder_is_in_trouble_rests_too(roots, server) -> None:
     good = document("1000")
-    lost, held = (document(n, document_class="Amendments") for n in ("1 AMH A", "2 AMH B"))
-    _hold(roots, [good], amendments=[lost, held])
-    server.serve(good)
-    server.serve(held)
+    lost, *held = (
+        document(n, document_class="Amendments") for n in ("1 AMH A", "2 AMH B", "3 AMH C", "4 D")
+    )
+    _hold(roots, [good], amendments=[lost, *held])
+    for row in (good, *held):
+        server.serve(row)
     await _run(roots)
-    server.serve(held, status=500)
+    for row in held:
+        server.serve(row, status=500)
     asked = []
     for night in range(1, 8):
-        _hold(roots, [good], amendments=[lost, held], at=LISTED_AT + timedelta(days=night))
+        _hold(roots, [good], amendments=[lost, *held], at=LISTED_AT + timedelta(days=night))
         await _run(roots, now=NOW + timedelta(days=night))
         asked.append(server.names().count("1 AMH A"))
     assert asked == [2, 3, 4, 5, 5, 5, 5]

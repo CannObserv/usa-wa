@@ -278,7 +278,8 @@ def plan(
     up_days: Container[date] | None = None,
 ) -> list[Ask]:
     """Every document to ask for, most urgent first: never captured, then changed, then
-    lagging; within each, the newest list date first."""
+    lagging; within each, the newest list date first. A document that has answered 404 waits
+    behind the others, so that a missing few can't stand in front of the files there are."""
     asks = [
         ask
         for d in documents
@@ -286,6 +287,7 @@ def plan(
     ]
     asks.sort(key=lambda a: a.document.modified or datetime.min, reverse=True)
     asks.sort(key=lambda a: _URGENCY[a.kind])  # stable: keeps the date order within each
+    asks.sort(key=lambda a: has_404(a.document, attempts.get(a.document.resource_id, ())))
     return asks
 
 
@@ -318,14 +320,16 @@ class TextState:
         """``document``'s attempts, oldest first."""
         return self.attempts.get(document.resource_id, ())
 
-    def newest_held(self, count: int, *, besides: str, folder: str | None = None) -> list[Attempt]:
-        """The ``count`` files the server most recently answered for, newest first: never the one
-        at the URL ``besides``, and only those under the URL ``folder`` when it is given."""
+    def newest_held(
+        self, count: int, *, besides: Container[str], folder: str | None = None
+    ) -> list[Attempt]:
+        """The ``count`` files the server most recently answered for, newest first: never one
+        whose URL is in ``besides``, and only those under the URL ``folder`` when it is given."""
         newest = {}
         for tries in self.attempts.values():
             for a in reversed(tries):
                 if a.kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED):
-                    if a.url != besides and folder in (None, a.url.rpartition("/")[0]):
+                    if a.url not in besides and folder in (None, a.url.rpartition("/")[0]):
                         newest[a.url] = a
                     break
         return nlargest(count, newest.values(), key=lambda a: a.fetched_at)

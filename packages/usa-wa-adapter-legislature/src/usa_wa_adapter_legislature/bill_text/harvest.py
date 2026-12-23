@@ -51,7 +51,8 @@ from __future__ import annotations
 import argparse
 import asyncio
 import time
-from collections.abc import Callable, Sequence
+from collections import Counter
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from datetime import time as clock_time
@@ -181,9 +182,9 @@ MAX_FAILURES_IN_A_ROW = 5
 
 #: Held files asked for, at most, to tell a missing file from a server that finds none.
 CHECK_FILES = 3
-#: 404s a run takes from one folder nothing is held from, before leaving the rest of it for the
+#: 404s a run takes from one folder that serves it nothing, before leaving the rest of it for the
 #: next: the whole folder may be missing, with thousands of files listed in it.
-UNVOUCHED_A_RUN = 20
+FOLDER_404S = 20
 SERVER_CHECK_KEY = "server_check"
 CHECK_FINDS = "a file held from the same folder is still served"
 CHECK_UP = "nothing else is held from its folder, and the server serves others"
@@ -360,8 +361,8 @@ class _Harvest:
         self._failures = 0
         self._absences = 0
         self._looked = False
-        #: 404s this run from each folder nothing is held from, while the server serves others.
-        self._unvouched: dict[str, int] = {}
+        #: This run's 404s from each folder since it last served a file.
+        self._missing: Counter[str] = Counter()
 
     def _check(self) -> None:
         """Raise :class:`Paused` when the run may ask nothing more."""
@@ -459,8 +460,8 @@ class _Harvest:
         done = 0
         try:
             for ask in asks:
-                if self._unvouched.get(_folder(ask.document), 0) >= UNVOUCHED_A_RUN:
-                    continue
+                if self._missing[_folder(ask.document)] >= FOLDER_404S:
+                    continue  # left outstanding
                 self._check()
                 done += 1
                 await self._ask(ask, counts)
@@ -520,7 +521,7 @@ class _Harvest:
         else:
             self._count_version(document, fetched, extra, counts)
         self._failures = self._absences = 0
-        self._unvouched.pop(_folder(document), None)
+        self._missing[_folder(document)] = 0
         self.roller.tick()
 
     def _cut_short(
@@ -538,11 +539,8 @@ class _Harvest:
     ) -> None:
         """Record a 404 as the file's absence, once the server is known to be finding files."""
         self._absences += 1
-        folder = _folder(document)
-        if folder in self._unvouched:
-            self._absences = 0
-            extra[SERVER_UP_KEY] = True
-        elif has_404(document, self.state.of(document)) or self._absences >= MAX_FAILURES_IN_A_ROW:
+        self._missing[_folder(document)] += 1
+        if has_404(document, self.state.of(document)) or self._absences >= MAX_FAILURES_IN_A_ROW:
             try:
                 verdict, extra[SERVER_CHECK_KEY] = await self._server_check(document)
             except RequestLimitReached as exc:
@@ -557,10 +555,8 @@ class _Harvest:
             self._absences = 0
             extra[SERVER_UP_KEY] = True
             extra[VOUCHED_KEY] = verdict == CHECK_FINDS
-            if verdict == CHECK_UP:
-                self._unvouched[folder] = 0
-        if folder in self._unvouched:
-            self._unvouched[folder] += 1
+            if verdict == CHECK_FINDS:
+                self._missing[_folder(document)] = 0
         self._failures = 0
         extra[ABSENT_KEY] = True
         self._record(document, None, "err", extra)
@@ -577,8 +573,11 @@ class _Harvest:
             return
         before = self.client.requests
         try:
-            verdict, said = await self._ask_held(besides=document.url or "")
-            extra[SERVER_CHECK_KEY] = [*extra.get(SERVER_CHECK_KEY, ()), *said]
+            asked = extra.get(SERVER_CHECK_KEY, [])
+            verdict, said = await self._ask_held(
+                besides={document.url or "", *(a["url"] for a in asked)}
+            )
+            extra[SERVER_CHECK_KEY] = [*asked, *said]
             extra[SERVER_UP_KEY] = verdict == CHECK_FINDS
         except RequestLimitReached:
             pass  # the cap is spent: the next check pauses the run
@@ -589,14 +588,14 @@ class _Harvest:
         from the same folder, or, with none held there, for any it is known to hold. With what it
         said for each one asked."""
         url = document.url or ""
-        verdict, said = await self._ask_held(besides=url, folder=_folder(document))
+        verdict, said = await self._ask_held(besides={url}, folder=_folder(document))
         if said:
             return verdict, said
-        verdict, said = await self._ask_held(besides=url)
+        verdict, said = await self._ask_held(besides={url})
         return CHECK_UP if verdict == CHECK_FINDS else verdict, said
 
     async def _ask_held(
-        self, *, besides: str, folder: str | None = None
+        self, *, besides: Collection[str], folder: str | None = None
     ) -> tuple[str, list[dict[str, str]]]:
         """Ask by date for the newest files held until one is answered for. The budget still
         holds between requests."""
