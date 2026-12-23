@@ -207,13 +207,18 @@ def is_handled(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
 
 
 def _absences(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
-    return [a for a in attempts if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
+    """The 404s at this list date since the server last had the file."""
+    since = takewhile(
+        lambda a: a.kind not in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED), reversed(attempts)
+    )
+    found = [a for a in since if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
+    return found[::-1]
 
 
 def is_settled_absent(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
     """Whether the server has answered 404 often enough at this list date to be believed."""
     absent = _absences(document, attempts)
-    if not absent or is_handled(document, attempts):
+    if not absent:
         return False
     if absent[-1].vouched and len(absent) >= ABSENT_SETTLES:
         return True

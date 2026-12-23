@@ -177,6 +177,15 @@ def test_a_second_404_settles_a_document_until_its_list_date_moves() -> None:
     assert ask_for(moved, twice, NOW).kind == ASK_NEW
 
 
+def test_a_text_whose_file_is_gone_from_the_server_too_settles() -> None:
+    held, absent = _attempt(ATTEMPT_OK, B, served_at(B)), _attempt(ATTEMPT_ABSENT, B)
+    assert ask_for(_doc(), [held, absent], NOW, missing={"s"}).kind == ASK_NEW
+    assert ask_for(_doc(), [held, absent, absent], NOW, missing={"s"}) is None
+    assert is_settled_absent(_doc(), [held, absent, absent])
+    # 404s from before the server had it say nothing about now.
+    assert ask_for(_doc(), [absent, absent, held], NOW, missing={"s"}).kind == ASK_NEW
+
+
 def test_a_held_document_that_leaves_the_server_settles_too() -> None:
     held = _attempt(ATTEMPT_OK, A, served_at(A))
     assert ask_for(_doc(), [held, _attempt(ATTEMPT_ABSENT, B)], NOW).kind == ASK_CHANGED
