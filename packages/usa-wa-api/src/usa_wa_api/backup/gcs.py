@@ -25,6 +25,8 @@ from google.api_core.exceptions import NotFound, PreconditionFailed
 BUCKET_ENV = "USA_WA_BACKUP_BUCKET"
 #: The database dumps' per-host prefix; defaults to this host's name.
 PREFIX_ENV = "USA_WA_BACKUP_PREFIX"
+#: The text store's own bucket (#748), under the same key.
+TEXT_BUCKET_ENV = "USA_WA_TEXT_BUCKET"
 #: Where the GCS SDK finds its key. The unit points it at its credential copy.
 KEY_PATH_ENV = "GOOGLE_APPLICATION_CREDENTIALS"
 #: Set by systemd for a unit with ``LoadCredential=``.

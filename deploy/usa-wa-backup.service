@@ -1,8 +1,8 @@
 [Unit]
-Description=usa-wa — nightly backup of the database and the raw store to GCS, create-only (#434) one-shot
+Description=usa-wa — nightly backup of the database, the raw store and the text store to GCS, create-only (#434) one-shot
 Documentation=https://github.com/CannObserv/usa-wa/issues/434
-# Not bound to usa-wa.service: the artifacts are the database and the raw store,
-# and a stopped service still has both worth shipping. After postgresql so a
+# Not bound to usa-wa.service: the artifacts are the database and the two stores,
+# and a stopped service still has them worth shipping. After postgresql so a
 # boot-time catch-up run (Persistent=true on the timer) does not race the server.
 After=network-online.target postgresql.service usa-wa-migrate.service
 Wants=network-online.target
@@ -17,8 +17,9 @@ After=tailscaled.service
 # nothing from here: that is the co-status dead-man monitor's to notice (#455).
 OnFailure=usa-wa-notify-failure@%n.service
 # What the failure email (#656) says each code means. systemd ignores X- keys.
-X-ExitMeaning=1 a half did not ship: the database dump or the raw-store mirror failed, a raw object no longer hashes to its name, or the bucket or key is not there
+X-ExitMeaning=1 a part did not ship: the database dump, the raw-store mirror or the text-store upload failed, a stored object no longer hashes to its name, the text receipt could not be written, or a bucket or key is not there
 X-ExitMeaning=2 USA_WA_BACKUP_BUCKET is unset or the GCS key is misplaced
+X-ExitMeaning=216 the usa-wa-receipts group does not exist (docs/RECOVERY.md, Provisioning)
 X-ExitMeaning=243 a LoadCredential= source is missing: /etc/usa-wa/co-usa-wa-backup.json (the GCS key) or /etc/usa-wa/backup-checkin.key (#455)
 X-Runbook=docs/RECOVERY.md
 
@@ -31,6 +32,9 @@ Type=oneshot
 # so no database credential exists for this job at all.
 DynamicUser=yes
 User=usa_wa_backup
+# Lets that temporary user write the receipts directory (ReadWritePaths= below), and
+# nothing else: the group owns no other file. A missing group fails the start (216/GROUP).
+SupplementaryGroups=usa-wa-receipts
 WorkingDirectory=/home/exedev/usa-wa
 
 # The two guards every code-running unit carries (#87, #279), run as the dynamic
@@ -53,13 +57,16 @@ Environment=GOOGLE_APPLICATION_CREDENTIALS=%d/gcs
 # monitor exists; the job reads empty as unconfigured and warns.
 LoadCredential=checkin-key:/etc/usa-wa/backup-checkin.key
 
-# USA_WA_BACKUP_BUCKET, and the check-in's USA_WA_BACKUP_CHECKIN_BASE_URL and
+# USA_WA_BACKUP_BUCKET, the text store's USA_WA_TEXT_BUCKET (#748), and the check-in's USA_WA_BACKUP_CHECKIN_BASE_URL and
 # USA_WA_BACKUP_MONITOR_ID — no secret. NOT /etc/usa-wa/.env: the database URLs are
 # in it, and this unit needs none of them. No leading '-': a backup unit without its
 # configuration must fail loudly.
 EnvironmentFile=/etc/usa-wa/backup.env
 # The store the nightly harvests write (pipeline-nightly.sh's root + raw/).
 Environment=USA_WA_RAW_ROOT=/home/exedev/usa-wa/raw
+# The store the bill-text harvests write (#748), and where its receipt goes.
+Environment=USA_WA_TEXT_ROOT=/home/exedev/usa-wa/text
+Environment=USA_WA_RECEIPTS_DIR=/var/lib/usa-wa-receipts
 Environment=PATH=/usr/bin:/bin
 # The tree is read-only to this unit anyway; say so rather than let Python try.
 Environment=PYTHONDONTWRITEBYTECODE=1
@@ -71,6 +78,11 @@ Environment=PYTHONDONTWRITEBYTECODE=1
 ProtectSystem=strict
 ProtectHome=tmpfs
 BindReadOnlyPaths=/home/exedev/usa-wa
+# The one writable place: what this run confirmed in the bucket, for the pipeline to read
+# (#748). Not StateDirectory=, which a dynamic user gets under /var/lib/private, closed to
+# every reader. The '-': a missing directory must not cost the night its database dump;
+# the job reports the receipt it could not write.
+ReadWritePaths=-/var/lib/usa-wa-receipts
 InaccessiblePaths=-/home/exedev/usa-wa/.env -/home/exedev/usa-wa/.worktrees
 PrivateTmp=yes
 NoNewPrivileges=yes
@@ -86,7 +98,8 @@ CapabilityBoundingSet=
 
 # The dump measured 13.2 MB in 2.2 s and the raw store 52 MB (2026-09-26/10-01). An
 # hour is generous for the dump, the first night's full raw upload and the rest, and
-# short enough that a wedged run is a failed unit, not a hang.
+# short enough that a wedged run is a failed unit, not a hang. The text store (#748) stops
+# itself 45 minutes in, so its backlog never runs into this.
 TimeoutStartSec=3600
 
 # The venv's interpreter directly rather than `uv run --frozen --no-sync`: uv wants

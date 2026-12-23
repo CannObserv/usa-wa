@@ -18,6 +18,10 @@ never rewritten, and a run manifest lands once, by rename, after its objects.
 - **No host in the path.** The objects are content-addressed and the run ids carry
   a random suffix, so one mirror serves any host; a new host's first run finds
   everything already there.
+
+**The text store (#748) shares the layout and the way back**, not the way up:
+:func:`scan` and :func:`fetch_mirror` take a :class:`Layout`, and
+:mod:`usa_wa_api.backup.text_upload` does its own uploading.
 """
 
 from __future__ import annotations
@@ -32,6 +36,7 @@ from typing import Any
 from google.api_core.exceptions import NotFound
 
 from clearinghouse_core.rawstore import RawStore
+from clearinghouse_core.textstore import TextStore
 from usa_wa_api.backup.gcs import (
     LIST_TIMEOUT_SECONDS,
     UPLOAD_TIMEOUT_SECONDS,
@@ -42,10 +47,35 @@ from usa_wa_api.backup.gcs import (
 )
 
 RAW_PREFIX = "raw"
+TEXT_PREFIX = "text"
 
-_SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 _SOURCE_RE = re.compile(r"^[a-z0-9_]+$")
 _RUN_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
+
+
+@dataclass(frozen=True)
+class Layout:
+    """One store and its mirror. The bucket holds every object as the bytes its name
+    hashes; ``suffix`` is what the file on disk is called beyond that name, for a store
+    that keeps them some other way."""
+
+    prefix: str
+    store_class: type[RawStore]
+    suffix: str = ""
+
+    def mirrored_parts(self, parts: tuple[str, ...]) -> tuple[str, ...]:
+        """A local path's place in the bucket. A path without the suffix an object should
+        carry gets a name no object has, and so is reported as outside the layout."""
+        if len(parts) != 4 or not self.suffix:
+            return parts
+        name = parts[3]
+        bare = name.removesuffix(self.suffix)
+        return (*parts[:3], bare if bare != name else f"{name} (no {self.suffix})")
+
+
+RAW = Layout(RAW_PREFIX, RawStore)
+TEXT = Layout(TEXT_PREFIX, TextStore, suffix=".gz")
 
 
 @dataclass
@@ -76,7 +106,7 @@ def _is_object(parts: tuple[str, ...]) -> bool:
     return (
         len(parts) == 4
         and parts[1] == "objects"
-        and bool(_SHA_RE.match(parts[3]))
+        and bool(SHA_RE.match(parts[3]))
         and parts[2] == parts[3][:2]
     )
 
@@ -117,7 +147,7 @@ def _others(root: Path) -> list[Path]:
     return [path for path in root.rglob("*") if not _is_manifest_path(root, path)]
 
 
-def scan(root: Path) -> tuple[dict[str, Path], list[str]]:
+def scan(root: Path, layout: Layout = RAW) -> tuple[dict[str, Path], list[str]]:
     """One walk of the store: every mirrorable file by the object name it is mirrored
     to, and every file that is neither mirrored nor deliberately excluded.
 
@@ -136,10 +166,11 @@ def scan(root: Path) -> tuple[dict[str, Path], list[str]]:
         parts = path.relative_to(root).parts
         if _excluded(parts):
             continue
-        if path.is_symlink() or not _mirrored(parts):
+        there = layout.mirrored_parts(parts)
+        if path.is_symlink() or not _mirrored(there):
             stray.append("/".join(parts))
         else:
-            files["/".join((RAW_PREFIX, *parts))] = path
+            files["/".join((layout.prefix, *there))] = path
     return dict(sorted(files.items())), sorted(stray)
 
 
@@ -221,24 +252,29 @@ def _write_new(path: Path, blob: Any) -> None:
         raise
 
 
-def fetch_mirror(client: Any, bucket: str, dest: Path) -> FetchResult:
+def fetch_mirror(client: Any, bucket: str, dest: Path, *, layout: Layout = RAW) -> FetchResult:
     """Bring the whole mirror back into ``dest``, an empty private directory, and
     rebuild each source's ``latest.json``.
 
     Every object must hash to its name and every manifest to its recorded sha256;
     the first that does not stops the fetch, since a store restored around a bad
-    object is a store whose integrity sweep fails the first night.
+    object is a store whose integrity sweep fails the first night. An object is stored
+    as ``layout``'s store keeps it, which for the text store means compressed again.
     """
     private_dir(dest)
     if any(dest.iterdir()):
-        raise BackupError(f"{dest} is not empty; restore the raw store into a new directory")
+        raise BackupError(
+            f"{dest} is not empty; restore the {layout.prefix} store into a new directory"
+        )
     result = FetchResult()
     sources: set[str] = set()
-    blobs = client.list_blobs(bucket, prefix=f"{RAW_PREFIX}/", timeout=LIST_TIMEOUT_SECONDS)
+    blobs = client.list_blobs(bucket, prefix=f"{layout.prefix}/", timeout=LIST_TIMEOUT_SECONDS)
     for blob in blobs:
         parts = PurePosixPath(blob.name).parts[1:]
         if not _mirrored(tuple(parts)):
-            raise BackupError(f"{blob.name} is outside the raw mirror's layout; refusing it")
+            raise BackupError(
+                f"{blob.name} is outside the {layout.prefix} mirror's layout; refusing it"
+            )
         path = dest.joinpath(*parts)
         try:
             _write_new(path, blob)
@@ -253,8 +289,11 @@ def fetch_mirror(client: Any, bucket: str, dest: Path) -> FetchResult:
         sources.add(parts[0])
         result.fetched += 1
         result.bytes += path.stat().st_size
+        if layout.suffix and _is_object(tuple(parts)):
+            layout.store_class(dest, parts[0]).put_object(path.read_bytes())
+            path.unlink()
     if not result.fetched:
-        raise BackupError(f"no raw objects under gs://{bucket}/{RAW_PREFIX}/")
+        raise BackupError(f"no {layout.prefix} objects under gs://{bucket}/{layout.prefix}/")
     for source in sorted(sources):
-        result.latest_entries[source] = RawStore(dest, source).rebuild_latest()
+        result.latest_entries[source] = layout.store_class(dest, source).rebuild_latest()
     return result

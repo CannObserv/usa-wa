@@ -456,7 +456,13 @@ class _Harvest:
             d for kind in DOCUMENT_CLASSES for d in self._documents(kind, biennium, counts)
         ]
         counts.listed = len(documents)
-        asks = plan(documents, self.state.attempts, self.now(), up_days=self.state.up_days)
+        asks = plan(
+            documents,
+            self.state.attempts,
+            self.now(),
+            up_days=self.state.up_days,
+            missing=self.state.missing,
+        )
         done = 0
         try:
             for ask in asks:
@@ -899,7 +905,8 @@ def nightly_reserve(raw: RawStore, state: TextState, now: datetime) -> int:
     if _LIST_FAULTS.intersection(list_states(raw, rids, since=pipeline_began(now)).values()):
         return share
     documents = [d for kind in DOCUMENT_CLASSES for d in read_list(raw, kind, biennium)[0]]
-    return min(share, len(plan(documents, state.attempts, now, up_days=state.up_days)))
+    due = plan(documents, state.attempts, now, up_days=state.up_days, missing=state.missing)
+    return min(share, len(due))
 
 
 def _history_bienniums(today: date) -> list[str]:

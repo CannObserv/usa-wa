@@ -16,6 +16,9 @@ the days when the server answered for something else: an outage says nothing abo
 **A 404 is believed the second time.** Two at one list date settle a document as absent until
 that date moves, if the server still answers for a file held from the same folder. With none held
 there, it takes 404s on :data:`UNVOUCHED_SETTLES` days.
+
+**A text whose file has gone from the store is asked for whole**, whatever the list says: moving
+a damaged file out is how it is repaired.
 """
 
 from __future__ import annotations
@@ -204,13 +207,18 @@ def is_handled(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
 
 
 def _absences(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
-    return [a for a in attempts if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
+    """The 404s at this list date since the server last had the file."""
+    since = takewhile(
+        lambda a: a.kind not in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED), reversed(attempts)
+    )
+    found = [a for a in since if a.kind == ATTEMPT_ABSENT and a.listed == document.modified]
+    return found[::-1]
 
 
 def is_settled_absent(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
     """Whether the server has answered 404 often enough at this list date to be believed."""
     absent = _absences(document, attempts)
-    if not absent or is_handled(document, attempts):
+    if not absent:
         return False
     if absent[-1].vouched and len(absent) >= ABSENT_SETTLES:
         return True
@@ -243,9 +251,13 @@ def ask_for(
     now: datetime,
     *,
     up_days: Container[date] | None = None,
+    missing: Container[str] = (),
 ) -> Ask | None:
-    """Whether to ask for ``document`` now, given its attempts, oldest first. A failure on a day
-    outside ``up_days`` (:attr:`TextState.up_days`; ``None``: every day) doesn't count."""
+    """Whether to ask for ``document`` now, given its attempts, oldest first.
+
+    A failure on a day outside ``up_days`` (:attr:`TextState.up_days`; ``None``: every day)
+    doesn't count. ``missing`` names the texts whose file is gone (:attr:`TextState.missing`).
+    """
     if document.url is None or is_settled_absent(document, attempts):
         return None
     failed = [
@@ -256,7 +268,7 @@ def ask_for(
     if failed and _rests(len(failed), failed[0], now):
         return None
     held = _newest_ok(attempts)
-    if held is None:
+    if held is None or held.sha256 in missing:
         return Ask(document, ASK_NEW)
     if is_handled(document, attempts):
         return None
@@ -276,6 +288,7 @@ def plan(
     now: datetime,
     *,
     up_days: Container[date] | None = None,
+    missing: Container[str] = (),
 ) -> list[Ask]:
     """Every document to ask for, most urgent first: never captured, then changed, then
     lagging; within each, the newest list date first. A document that has answered 404 waits
@@ -283,7 +296,11 @@ def plan(
     asks = [
         ask
         for d in documents
-        if (ask := ask_for(d, attempts.get(d.resource_id, ()), now, up_days=up_days))
+        if (
+            ask := ask_for(
+                d, attempts.get(d.resource_id, ()), now, up_days=up_days, missing=missing
+            )
+        )
     ]
     asks.sort(key=lambda a: a.document.modified or datetime.min, reverse=True)
     asks.sort(key=lambda a: _URGENCY[a.kind])  # stable: keeps the date order within each
@@ -298,6 +315,8 @@ class TextState:
         self.attempts: dict[str, list[Attempt]] = {}
         #: The UTC days on which the server answered for at least one document.
         self.up_days: set[date] = set()
+        #: The newest text of a document, where its file is not in the store.
+        self.missing: set[str] = set()
 
     @classmethod
     def load(cls, store: RawStore) -> TextState:
@@ -308,6 +327,9 @@ class TextState:
                 state.add(entry["resource_id"], attempt_from_entry(entry))
         for tries in state.attempts.values():
             tries.sort(key=lambda a: a.fetched_at)
+            held = _newest_ok(tries)
+            if held is not None and not store.object_path(held.sha256).is_file():
+                state.missing.add(held.sha256)
         return state
 
     def add(self, resource_id: str, attempt: Attempt) -> None:

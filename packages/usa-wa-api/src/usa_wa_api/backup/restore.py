@@ -1,4 +1,5 @@
-"""Bring a #434 backup back: the database from a dump, or the raw store from its mirror.
+"""Bring a #434 backup back: the database from a dump, or the raw or text store from its
+mirror.
 
 Run by hand, as root — it reads the root-only key — and every step refuses rather
 than guesses. docs/RECOVERY-RESTORE.md is the runbook. Built on CannObserv/watcher's
@@ -20,6 +21,9 @@ half-loaded and ``--into usa_wa`` by mistake loads nothing at all; then *check* 
 directory, proves every object hashes to its name and every manifest to its
 recorded digest, and rebuilds each source's ``latest.json`` from the manifests.
 
+**The text store** (#748) comes back the same way with ``--text-into DIR``, from its own
+bucket (``USA_WA_TEXT_BUCKET``), each object compressed again as the store keeps it.
+
 **The source host is always named.** A restore runs on a different host from the one
 that shipped — an incident's replacement — so this host's name is the one prefix
 never wanted. ``--latest`` takes ``--prefix``; ``--list`` without one shows every
@@ -30,6 +34,7 @@ host's dumps.
     python -m usa_wa_api.backup.restore --latest --prefix usa-wa --into usa_wa_restore \
         --run-as postgres
     python -m usa_wa_api.backup.restore --raw-into /root/usa-wa-raw
+    python -m usa_wa_api.backup.restore --text-into /root/usa-wa-text
 """
 
 from __future__ import annotations
@@ -70,12 +75,13 @@ from usa_wa_api.backup.dump import (
 from usa_wa_api.backup.gcs import (
     BUCKET_ENV,
     LIST_TIMEOUT_SECONDS,
+    TEXT_BUCKET_ENV,
     UPLOAD_TIMEOUT_SECONDS,
     BackupError,
     iso,
     sha256_file,
 )
-from usa_wa_api.backup.raw_mirror import fetch_mirror, private_dir
+from usa_wa_api.backup.raw_mirror import RAW, TEXT, fetch_mirror, private_dir
 
 logger = get_logger(__name__)
 
@@ -528,9 +534,9 @@ def _restore_database(ctx: JobContext, client: Any, bucket: str) -> JobResult:
 
 
 def _usage_error(args: argparse.Namespace) -> str | None:
-    if (args.list or args.raw_into) and (args.into or args.download_only):
+    if (args.list or args.raw_into or args.text_into) and (args.into or args.download_only):
         # Mid-incident, an ignored --into reads as a load that happened.
-        mode = "--list" if args.list else "--raw-into"
+        mode = "--list" if args.list else "--raw-into" if args.raw_into else "--text-into"
         return f"{mode} takes no --into or --download-only; a database restore is --latest/--object"
     if args.latest and not args.prefix:
         return (
@@ -548,8 +554,9 @@ def _usage_error(args: argparse.Namespace) -> str | None:
 
 async def _handler(ctx: JobContext) -> JobResult:
     args = ctx.args
-    bucket = os.environ.get(BUCKET_ENV, "").strip()
-    error = f"{BUCKET_ENV} not set" if not bucket else _usage_error(args)
+    bucket_env = TEXT_BUCKET_ENV if args.text_into else BUCKET_ENV
+    bucket = os.environ.get(bucket_env, "").strip()
+    error = f"{bucket_env} not set" if not bucket else _usage_error(args)
     if error:
         print(error, file=sys.stderr)
         return JobResult.failed({"error": error}, exit_code=EXIT_CONFIG)
@@ -558,9 +565,13 @@ async def _handler(ctx: JobContext) -> JobResult:
     client = make_client()
     if args.list:
         return JobResult.ok({"dumps": _print_listing(client, bucket, args.prefix)})
-    if args.raw_into:
-        fetched = fetch_mirror(client, bucket, args.raw_into)
-        return JobResult.ok({"raw_into": str(args.raw_into), **asdict(fetched)})
+    for name, dest, layout in (
+        ("raw_into", args.raw_into, RAW),
+        ("text_into", args.text_into, TEXT),
+    ):
+        if dest:
+            fetched = fetch_mirror(client, bucket, dest, layout=layout)
+            return JobResult.ok({name: str(dest), **asdict(fetched)})
     return _restore_database(ctx, client, bucket)
 
 
@@ -571,6 +582,12 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
     which.add_argument("--object", metavar="KEY", help="a dump by its object key")
     which.add_argument(
         "--raw-into", metavar="DIR", type=Path, help="fetch the raw-store mirror into a new DIR"
+    )
+    which.add_argument(
+        "--text-into",
+        metavar="DIR",
+        type=Path,
+        help=f"fetch the text store from {TEXT_BUCKET_ENV} into a new DIR",
     )
     where = parser.add_mutually_exclusive_group()
     where.add_argument("--into", metavar="DATABASE", help="restore into this new, empty database")
@@ -593,7 +610,7 @@ def main(argv: list[str] | None = None) -> int:
         JOB_SLUG,
         _handler,
         argv=argv,
-        description="Restore the #434 backup: a database dump, or the raw-store mirror",
+        description="Restore the #434 backup: a database dump, or a store's mirror",
         prog="python -m usa_wa_api.backup.restore",
         extra_args=_add_args,
         needs_db=False,

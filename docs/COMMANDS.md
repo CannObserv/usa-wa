@@ -106,8 +106,8 @@ Both hold no database credential and write no `job_runs` row (`needs_db=False`).
 
 | Command | Purpose |
 |---|---|
-| `python -m usa_wa_api.backup.run` | Nightly backup (#434): the database dump to `gs://<bucket>/db/<host>/<stamp>.dump`, verified, with the registry's row counts as metadata, and the raw store's new objects and manifests mirrored under `raw/` — create-only. `--dry-run` dumps, verifies and hashes but uploads nothing. Exit 1 = either half did not ship; 2 = no `USA_WA_BACKUP_BUCKET`, or a misplaced key. Daily on `usa-wa-backup.timer`, sandboxed |
-| `python -m usa_wa_api.backup.restore` | By hand, as root: `--list` the dumps; `--latest --prefix HOST` or `--object KEY` with `--download-only DIR` (fetch + prove) or `--into DB --run-as postgres` (load into an **empty** database, then check schema version, registry row counts and the published crosswalks' ULIDs); `--raw-into DIR` the raw store, `latest.json` rebuilt. Exit 1 = any refusal or failed check |
+| `python -m usa_wa_api.backup.run` | Nightly backup (#434): the database dump to `gs://<bucket>/db/<host>/<stamp>.dump`, verified, with the registry's row counts as metadata, and the raw store's new objects and manifests mirrored under `raw/` — create-only; then the text store to `gs://<text bucket>/text/`, up to 30 minutes a night, with a local receipt of what is confirmed there (#748). `--dry-run` dumps, verifies and hashes but uploads nothing. Exit 1 = a part did not ship; 2 = no `USA_WA_BACKUP_BUCKET`, or a misplaced key. Daily on `usa-wa-backup.timer`, sandboxed |
+| `python -m usa_wa_api.backup.restore` | By hand, as root: `--list` the dumps; `--latest --prefix HOST` or `--object KEY` with `--download-only DIR` (fetch + prove) or `--into DB --run-as postgres` (load into an **empty** database, then check schema version, registry row counts and the published crosswalks' ULIDs); `--raw-into DIR` the raw store, or `--text-into DIR` the text store (needs `USA_WA_TEXT_BUCKET`), `latest.json` rebuilt. Exit 1 = any refusal or failed check |
 
 ### Probes
 

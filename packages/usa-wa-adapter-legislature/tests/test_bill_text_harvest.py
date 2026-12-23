@@ -116,6 +116,22 @@ async def test_a_second_night_with_the_same_list_asks_for_nothing(roots, server)
     assert len(_text(roots).manifest_paths()) == 1, "an idle night writes no manifest"
 
 
+async def test_a_file_moved_out_of_the_store_is_fetched_again(roots, server) -> None:
+    """How a damaged object is repaired (docs/RECOVERY.md): the store never overwrites one."""
+    bill = document()
+    _hold(roots, [bill])
+    server.serve(bill, b"the bill")
+    await _run(roots)
+    store = _text(roots)
+    path = store.object_path(hashlib.sha256(b"the bill").hexdigest())
+    path.unlink()
+    again = await _run(roots, now=NOW + timedelta(hours=1))
+    assert (again.requests, again.degraded) == (1, False)
+    assert "if-modified-since" not in server.requests[-1].headers
+    assert path.is_file()
+    assert (await _run(roots, now=NOW + timedelta(hours=2))).requests == 0
+
+
 async def test_a_rewritten_file_is_a_second_version_and_the_first_stays(roots, server) -> None:
     before, after = document(), document(modified=LISTED + timedelta(days=30))
     _hold(roots, [before])

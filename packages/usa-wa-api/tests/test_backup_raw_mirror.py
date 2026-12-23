@@ -7,13 +7,14 @@ import json
 import os
 
 import pytest
-from backup_fakes import harvest
+from backup_fakes import harvest, harvest_text
 from gcs_fakes import FakeBucket, FakeClient
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_api.backup import raw_mirror
 from usa_wa_api.backup.gcs import BackupError
 from usa_wa_api.backup.raw_mirror import (
+    TEXT,
     fetch_mirror,
     local_inventory,
     mirror,
@@ -211,6 +212,59 @@ class TestFetchMirror:
         bucket.put("raw/usa_wa_sos/../../etc/passwd", b"x", {"sha256": sha(b"x")})
         with pytest.raises(BackupError, match="layout"):
             fetch_mirror(FakeClient(bucket), BUCKET, tmp_path / "restored")
+
+
+class TestFetchText:
+    """The text store comes back the same way (#748), compressed again on this side."""
+
+    def shipped(self, bodies: dict[str, bytes]) -> FakeBucket:
+        bucket = FakeBucket()
+        for name, body in bodies.items():
+            bucket.put(name, body, {"sha256": sha(body)})
+        return bucket
+
+    def test_round_trip_equals_the_original_file_for_file(self, tmp_path) -> None:
+        live, dest = tmp_path / "live", tmp_path / "restored"
+        store = harvest_text(live, {"a": b"<html>one", "b": b"\xff two"}, run_id="r1")
+        harvest_text(live, {"a": b"<html>new"}, run_id="r2")
+        bucket = self.shipped(
+            {
+                f"text/usa_wa_bill_text/objects/{sha(b)[:2]}/{sha(b)}": b
+                for b in (b"<html>one", b"\xff two", b"<html>new")
+            }
+            | {
+                f"text/usa_wa_bill_text/runs/{p.name}": p.read_bytes()
+                for p in store.manifest_paths()
+            }
+        )
+        bucket.put("probe/20261223T051945Z", b"probe")
+
+        result = fetch_mirror(FakeClient(bucket), BUCKET, dest, layout=TEXT)
+
+        def files(root):
+            return {
+                str(p.relative_to(root)): p.read_bytes()
+                for p in root.rglob("*")
+                if p.is_file() and not p.name.startswith(".")
+            }
+
+        assert files(dest) == files(live)
+        assert result.fetched == 5
+        assert result.latest_entries == {"usa_wa_bill_text": 2}
+
+    def test_bytes_that_do_not_hash_to_the_name_are_refused(self, tmp_path) -> None:
+        bucket = FakeBucket()
+        digest = sha(b"one")
+        bucket.put(
+            f"text/usa_wa_bill_text/objects/{digest[:2]}/{digest}", b"no", {"sha256": digest}
+        )
+        with pytest.raises(BackupError, match="does not hash to its name"):
+            fetch_mirror(FakeClient(bucket), BUCKET, tmp_path / "restored", layout=TEXT)
+        assert not list((tmp_path / "restored").rglob("*.gz"))
+
+    def test_an_empty_bucket_is_a_failure(self, tmp_path) -> None:
+        with pytest.raises(BackupError, match="no text objects"):
+            fetch_mirror(FakeClient(FakeBucket()), BUCKET, tmp_path / "restored", layout=TEXT)
 
 
 def stat_mode(path) -> int:
