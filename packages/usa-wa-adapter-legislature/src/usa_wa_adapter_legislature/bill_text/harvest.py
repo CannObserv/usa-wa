@@ -35,8 +35,9 @@ answer to the next for one unchanged file (audit, finding 8).
 validators and the HTTP requests it took. A 200 with no ``Last-Modified``, or no bytes, is not a
 file: ``err``, asked again. A 404 is ``absent``: the first degrades the run, the second settles
 it. Before a second 404, or the fifth in a row, is believed, the server is asked for a file it is
-known to hold (:meth:`_Harvest._server_check`); if that is gone too, the 404 is the server's
-fault, not the file's, and the run stops. Manifests close every :data:`CHUNK` entries, so a
+known to hold in the same folder (:meth:`_Harvest._server_check`). If those are gone too, the 404
+is the server's fault, not the file's, and the run stops; if it can't tell, the 404 is one more
+failed fetch. Manifests close every :data:`CHUNK` entries, so a
 crash loses little.
 
 Exit ``0``: done, paused at a cap, the budget or the guard, or history in a quiet period. Exit
@@ -80,6 +81,7 @@ from usa_wa_adapter_legislature.bill_text.coverage import BILL_TEXT_SOURCE_SLUG
 from usa_wa_adapter_legislature.bill_text.plan import (
     ABSENT_KEY,
     ATTEMPT_OK,
+    CUT_SHORT_KEY,
     IF_MODIFIED_SINCE_KEY,
     LIST_FETCHED_AT_KEY,
     LISTED_DOCUMENT_KEY,
@@ -178,6 +180,9 @@ MAX_FAILURES_IN_A_ROW = 5
 #: Held files asked for, at most, to tell a missing file from a server that finds none.
 CHECK_FILES = 3
 SERVER_CHECK_KEY = "server_check"
+CHECK_FINDS = "a file held before is still served"
+CHECK_LOST = "no file held from the same folder is served either"
+CHECK_UNSURE = "no file held from the same folder could vouch for the server"
 
 #: Days on which an empty list is believed: every biennium listed has documents of its class, as
 #: far as we know, so one empty answer is more likely an outage.
@@ -441,7 +446,7 @@ class _Harvest:
             d for kind in DOCUMENT_CLASSES for d in self._documents(kind, biennium, counts)
         ]
         counts.listed = len(documents)
-        asks = plan(documents, self.state.attempts, self.now())
+        asks = plan(documents, self.state.attempts, self.now(), up_days=self.state.up_days)
         done = 0
         try:
             for ask in asks:
@@ -512,6 +517,7 @@ class _Harvest:
         """The cap was spent partway through: a pause, recorded for the day's count."""
         extra[REQUESTS_KEY] = self.client.requests - before
         extra["error"] = f"paused partway: {exc}"
+        extra[CUT_SHORT_KEY] = True
         self._record(document, None, "err", extra)
         raise Paused(self.limit_reason) from exc
 
@@ -519,24 +525,24 @@ class _Harvest:
         self, document: ListedDocument, extra: dict[str, Any], counts: BienniumCounts, before: int
     ) -> None:
         """Record a 404 as the file's absence, once the server is known to be finding files."""
-        self._failures = 0
         self._absences += 1
         if (
             awaits_second_404(document, self.state.of(document))
             or self._absences >= MAX_FAILURES_IN_A_ROW
         ):
             try:
-                finds, extra[SERVER_CHECK_KEY] = await self._server_check()
+                verdict, extra[SERVER_CHECK_KEY] = await self._server_check(document)
             except RequestLimitReached as exc:
                 self._cut_short(document, extra, before, exc)
             extra[REQUESTS_KEY] = self.client.requests - before
-            if not finds:
-                extra["error"] += "; no file held before was served either"
-                self._record(document, None, "err", extra)
-                counts.errors += 1
-                self._show(counts.error_ids, document)
-                raise Paused("the file server answers 404, and for no file it is known to hold")
+            if verdict != CHECK_FINDS:
+                extra["error"] += f"; {verdict}"
+                self._failed(document, None, extra, counts)
+                if verdict == CHECK_LOST:
+                    raise Paused(f"the file server answers 404: {verdict}")
+                return
             self._absences = 0
+        self._failures = 0
         extra[ABSENT_KEY] = True
         self._record(document, None, "err", extra)
         if not is_settled_absent(document, self.state.of(document)):
@@ -544,25 +550,27 @@ class _Harvest:
             logger.warning("bill_text_absent", extra={"resource_id": document.resource_id})
         self.roller.tick()
 
-    async def _server_check(self) -> tuple[bool, list[dict[str, str]]]:
-        """Whether the server still answers for a file it is known to hold, by date, and what it
-        said. The next is tried only after a 404: one held file may have been withdrawn."""
-        said = []
-        for held in self.state.newest_held(CHECK_FILES):
+    async def _server_check(self, document: ListedDocument) -> tuple[str, list[dict[str, str]]]:
+        """Whether the server still answers, by date, for a file it is known to hold in
+        ``document``'s folder, and what it said for each one asked. One good answer is enough;
+        the budget still holds between requests."""
+        said, lost = [], 0
+        folder = (document.url or "").rpartition("/")[0]
+        for held in self.state.newest_held(folder, CHECK_FILES):
+            if self.over_budget() is not None:
+                break
             try:
                 fetched = await self.client.get(held.url, last_modified=held.served)
             except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
+                lost += _is_404(exc)
                 said.append({"url": held.url, "answer": f"{type(exc).__name__}: {exc}"})
-                if _is_404(exc):
-                    continue
-                return False, said
-            if fetched.status == FETCHED_NOT_MODIFIED:
-                said.append({"url": held.url, "answer": "304"})
-                return True, said
-            wrong = _not_a_file(fetched)
-            said.append({"url": held.url, "answer": wrong or "200"})
-            return wrong is None, said
-        return False, said
+                continue
+            wrong = None if fetched.status == FETCHED_NOT_MODIFIED else _not_a_file(fetched)
+            answer = "304" if fetched.status == FETCHED_NOT_MODIFIED else "200"
+            said.append({"url": held.url, "answer": wrong or answer})
+            if wrong is None:
+                return CHECK_FINDS, said
+        return CHECK_LOST if said and lost == len(said) else CHECK_UNSURE, said
 
     def _count_version(
         self,
@@ -825,12 +833,14 @@ def nightly_reserve(raw: RawStore, state: TextState, now: datetime) -> int:
     """How many of the day's requests the nightly may still need: what its lists leave due, or
     its whole share when this morning's lists aren't in."""
     share = DEFAULT_MAX_REQUESTS[MODE_NIGHTLY]
+    if pipeline_began(now).date() < now.astimezone(UTC).date():
+        return share  # before 08:00: the day's nightly is still to come
     biennium = harvest_biennium(now.astimezone(SITE_TZ).date())
     rids = [kind.resource_id(biennium) for kind in DOCUMENT_CLASSES]
     if _LIST_FAULTS.intersection(list_states(raw, rids, since=pipeline_began(now)).values()):
         return share
     documents = [d for kind in DOCUMENT_CLASSES for d in read_list(raw, kind, biennium)[0]]
-    return min(share, len(plan(documents, state.attempts, now)))
+    return min(share, len(plan(documents, state.attempts, now, up_days=state.up_days)))
 
 
 def _history_bienniums(today: date) -> list[str]:

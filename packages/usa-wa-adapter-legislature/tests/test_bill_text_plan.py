@@ -11,6 +11,7 @@ from usa_wa_adapter_legislature.bill_text.plan import (
     ASK_LAGGING,
     ASK_NEW,
     ATTEMPT_ABSENT,
+    ATTEMPT_CUT_SHORT,
     ATTEMPT_ERR,
     ATTEMPT_NOT_MODIFIED,
     ATTEMPT_OK,
@@ -55,6 +56,20 @@ def test_a_failed_document_is_asked_on_three_more_runs_then_weekly() -> None:
     assert is_failing(_doc(), [failed])
     assert ask_for(_doc(), [failed] * 4, NOW) is None
     assert ask_for(_doc(), [failed] * 4, NOW + timedelta(days=6)).kind == ASK_NEW
+
+
+def test_a_failure_counts_only_on_a_day_the_server_answered_something() -> None:
+    failed = _attempt(ATTEMPT_ERR, B)
+    day = failed.fetched_at.date()
+    assert ask_for(_doc(), [failed] * 4, NOW, up_days={day}) is None
+    assert ask_for(_doc(), [failed] * 4, NOW, up_days=set()).kind == ASK_NEW
+
+
+def test_a_fetch_cut_short_by_the_cap_is_no_failure() -> None:
+    cut = _attempt(ATTEMPT_CUT_SHORT, B)
+    assert ask_for(_doc(), [cut] * 9, NOW).kind == ASK_NEW
+    assert not is_failing(_doc(), [cut])
+    assert is_failing(_doc(), [_attempt(ATTEMPT_ERR, B), cut])
 
 
 def test_a_new_list_date_or_an_answer_ends_a_run_of_failures() -> None:

@@ -207,6 +207,44 @@ async def test_a_server_that_404s_everything_settles_nothing(roots, server) -> N
     assert healed.bienniums[OPEN].captured == 21
 
 
+async def test_one_broken_folder_isnt_vouched_for_by_another(roots, server) -> None:
+    amendment = document("1000 AMH A 1", document_class="Amendments")
+    lost = document("1000 AMH B 2", document_class="Amendments")
+    bill = document("1000")
+    _hold(roots, [bill], amendments=[amendment, lost])
+    server.serve(bill)
+    server.serve(amendment)
+    await _run(roots)
+    del server.files[amendment["HtmUrl"].removeprefix("http://lawfilesext.leg.wa.gov")]
+    server.serve(document("1001"))
+    _hold(roots, [bill, document("1001")], amendments=[amendment, lost])
+    second = await _run(roots, now=NOW + timedelta(hours=1))
+    assert second.degraded
+    assert second.bienniums[OPEN].absent_settled == 0
+
+
+async def test_a_404_in_a_folder_with_nothing_held_settles_nothing(roots, server) -> None:
+    bill, lost = document("1000"), document("1000 AMH B 2", document_class="Amendments")
+    _hold(roots, [bill], amendments=[lost])
+    server.serve(bill)
+    await _run(roots)
+    second = await _run(roots, now=NOW + timedelta(hours=1))
+    assert (second.degraded, second.paused) == (True, None)
+    assert second.bienniums[OPEN].absent_settled == 0
+    assert entries(_text(roots))[-1]["server_check"] == []
+
+
+async def test_one_held_file_in_trouble_doesnt_stop_the_run(roots, server) -> None:
+    gone, first, newest = document("1000"), document("1001"), document("1002")
+    _hold(roots, [gone, first, newest])
+    server.serve(first)
+    server.serve(newest)
+    await _run(roots)
+    server.serve(newest, status=500)
+    second = await _run(roots, now=NOW + timedelta(hours=1))
+    assert (second.paused, second.bienniums[OPEN].absent_settled) == (None, 1)
+
+
 async def test_many_missing_files_on_a_healthy_server_dont_stop_the_run(roots, server) -> None:
     held, gone = document("0999"), [document(str(n)) for n in range(1000, 1012)]
     last = document("2000", modified=LISTED - timedelta(days=1))
@@ -285,6 +323,31 @@ async def test_files_that_always_fail_dont_hold_the_rest(roots, server) -> None:
     assert second.paused is None
     assert second.bienniums["2023-24"].captured == 1
     assert (second.bienniums["2025-26"].failing, second.complete) == (5, False)
+
+
+async def test_an_outage_doesnt_put_a_new_bill_off(roots, server) -> None:
+    """Nights when the server answered nothing say nothing about one document."""
+    _hold(roots, [document()])
+    server.serve(document(), status=503)
+    for night in range(6):
+        await _run(roots, now=NOW + timedelta(days=night))
+    server.serve(document())
+    healed = await _run(roots, now=NOW + timedelta(days=6))
+    assert healed.bienniums[OPEN].captured == 1
+
+
+async def test_a_document_failing_beside_others_drops_to_once_a_week(roots, server) -> None:
+    bad = document("9")
+    server.serve(bad, status=500)
+    asked = []
+    for night in range(8):
+        fresh = document(str(1000 + night))
+        server.serve(fresh)
+        _hold(roots, [bad, fresh], at=LISTED_AT + timedelta(days=night))
+        summary = await _run(roots, now=NOW + timedelta(days=night))
+        asked.append(server.names().count("9"))
+        assert summary.bienniums[OPEN].failing == 1, "still counted while it rests"
+    assert asked == [1, 2, 3, 4, 4, 4, 4, 4]
 
 
 async def test_the_answer_that_stops_a_run_is_still_recorded(roots, server, monkeypatch) -> None:
@@ -495,21 +558,31 @@ async def test_a_list_wsl_refuses_degrades_and_the_other_still_runs(roots, serve
     assert summary.bienniums["2019-20"].captured == 1
 
 
-async def test_an_empty_list_is_asked_for_again_and_believed_another_day(roots, server) -> None:
-    """A closed biennium had documents; one empty answer must not close it for good."""
+async def test_an_empty_list_for_a_closed_biennium_is_not_the_end_of_it(roots, server) -> None:
+    """A closed biennium had documents: one empty answer is more likely an outage."""
+    wsl = _WSL()
+    wsl.rows[("Bills", "2019-20")] = []
+    summary = await _run(roots, mode=MODE_HISTORY, bienniums=("2019-20",), wsl=wsl)
+    assert summary.bienniums["2019-20"].lists == {"Bills": "empty", "Amendments": "fetched"}
+    assert (summary.degraded, summary.complete) == (True, False)
+
+
+async def test_an_empty_list_is_believed_on_a_second_day(roots, server) -> None:
+    """Fetches are stamped by the real clock, so the first day is one safely past."""
     wsl = _WSL()
     wsl.rows[("Bills", "2019-20")] = []
     walk = {"mode": MODE_HISTORY, "bienniums": ("2019-20",), "wsl": wsl}
-    first = await _run(roots, **walk)
-    assert first.bienniums["2019-20"].lists == {"Bills": "empty", "Amendments": "fetched"}
-    assert (first.degraded, first.complete) == (True, False)
-    second = await _run(roots, **walk)
-    assert second.degraded, "two answers on one day are one outage"
-    assert wsl.calls.count(("Bills", "2019-20")) == 2
-    hold_list(roots[0], "2019-20", "Bills", [], at=LISTED_AT)
-    third = await _run(roots, **walk)
-    assert (third.degraded, third.bienniums["2019-20"].lists["Bills"]) == (False, "held")
-    assert wsl.calls.count(("Bills", "2019-20")) == 2
+    for hour in (8, 13):  # two answers on one day are one outage
+        hold_list(roots[0], "2019-20", "Bills", [], at=datetime(2026, 6, 1, hour, tzinfo=UTC))
+    second_day = await _run(roots, **walk)
+    assert wsl.calls.count(("Bills", "2019-20")) == 1
+    assert (second_day.degraded, second_day.bienniums["2019-20"].lists["Bills"]) == (
+        False,
+        "fetched",
+    )
+    after = await _run(roots, **walk)
+    assert after.bienniums["2019-20"].lists["Bills"] == "held"
+    assert wsl.calls.count(("Bills", "2019-20")) == 1
 
 
 async def test_no_list_is_fetched_once_the_day_is_spent(roots, server) -> None:
@@ -652,7 +725,9 @@ async def test_history_leaves_the_nightly_what_it_still_needs(roots, server, job
     await job.run(mode=MODE_HISTORY)
     _hold(roots, [document("1000"), document("1001")])
     await job.run(mode=MODE_HISTORY)
-    assert kept == [1000, 2], "its whole share while its lists aren't in, then what is due"
+    job.now = NOW.replace(day=6, hour=1)
+    await job.run(mode=MODE_HISTORY)
+    assert kept == [1000, 2, 1000], "its whole share until this morning's lists are in"
 
 
 async def test_a_stale_list_is_worked_from_and_reported(roots, server, job) -> None:
