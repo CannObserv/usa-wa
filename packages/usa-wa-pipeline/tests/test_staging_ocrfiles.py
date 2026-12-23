@@ -241,6 +241,55 @@ class TestSnapshots:
         assert chapter["status"] == "absent"
         assert chapter["caption"] is None
 
+    def _gone(self, tmp_path, **tree) -> dict:
+        """15.140 held at one publication, answered 404 twice at the next."""
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_rcw(), at(1))
+        newer = _rcw("December 20, 2026")
+        for name, value in tree.items():
+            setattr(newer, name, value)
+        recorder.publish(newer, at(5), skip={"rcw-digest:15.140"})
+        for day in (5, 6):
+            recorder.answer("rcw-digest:15.140", at(day, 9), "absent")
+        return _by(ocrfiles.chapter_rows(_store(tmp_path), STATUTE), "chapter_key")["rcw:15.140"]
+
+    def test_a_404_its_title_digest_still_lists_falls_back(self, tmp_path) -> None:
+        """#761 PR D: its sections stay, dated by the publication they were read from."""
+        chapter = self._gone(tmp_path)
+        assert chapter["status"] == "fell-back"
+        assert chapter["caption"] == "HEMP PRODUCTION"
+        assert chapter["wire_currency_date"] == date(2026, 12, 9)
+        assert chapter["currency_date"] == date(2026, 12, 20)
+        assert chapter["has_wire"] is True
+        sections = ocrfiles.section_rows(_store(tmp_path), STATUTE)
+        assert {r["wire_currency_date"] for r in sections if r["chapter_key"] == "rcw:15.140"} == {
+            date(2026, 12, 9)
+        }
+
+    def test_a_404_its_title_digest_prints_as_repealed_is_absent(self, tmp_path) -> None:
+        """Nothing is built from its old page, though the store still holds it."""
+        chapter = self._gone(tmp_path, repealed={"15.140"})
+        assert chapter["status"] == "absent"
+        assert chapter["caption"] is None
+        assert chapter["has_wire"] is True
+
+    def test_has_wire_says_whether_a_page_that_read_is_held_at_all(self, tmp_path) -> None:
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_rcw(), at(1), skip={"rcw-digest:15.140"})
+        for day in (1, 2):
+            recorder.answer("rcw-digest:15.140", at(day, 9), "unreadable")
+        chapters = _by(ocrfiles.chapter_rows(_store(tmp_path), STATUTE), "chapter_key")
+        assert chapters["rcw:15.140"]["has_wire"] is False
+        assert chapters["rcw:15.14"]["has_wire"] is True
+
+    def test_a_title_names_the_chapters_its_listing_leaves_out(self, tmp_path) -> None:
+        tree = _rcw()
+        tree.unlisted = {"15.140"}
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        titles = _by(ocrfiles.title_rows(_store(tmp_path), STATUTE), "title_key")
+        assert titles["rcw:15"]["unlisted_chapters"] == "15.140"
+        assert titles["rcw:9A"]["unlisted_chapters"] is None
+
     def test_a_title_digest_settled_absent_has_no_source_url(self, tmp_path) -> None:
         """Spec § Dataset contracts: caption and source_url are null (PR B review)."""
         recorder = Recorder(tmp_path, STATUTE)
