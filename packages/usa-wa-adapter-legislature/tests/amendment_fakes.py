@@ -25,6 +25,9 @@ class FakeWSL:
     years: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     documents: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     faults: set[Any] = field(default_factory=set)
+    #: The ``Bills`` list's own answers (#748), apart from the amendment list's.
+    bills: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    bill_faults: set[str] = field(default_factory=set)
     calls: list[tuple[str, Any]] = field(default_factory=list)
 
     def _answer(self, op: str, arg: Any, rows: list[dict[str, Any]]) -> Fetched:
@@ -38,6 +41,13 @@ class FakeWSL:
 
     async def fetch_amendment_documents(self, biennium: str) -> Fetched:
         return self._answer("GetAllDocumentsByClass", biennium, self.documents.get(biennium, []))
+
+    async def fetch_bill_documents(self, biennium: str) -> Fetched:
+        self.calls.append(("GetAllDocumentsByClass:Bills", biennium))
+        if biennium in self.bill_faults:
+            raise RuntimeError(f"Bills({biennium}) faulted")
+        rows = self.bills.get(biennium, [])
+        return Fetched(rows, json.dumps(rows, default=str).encode())
 
 
 def amendment(name: str = "1000 AMH SMIT H1.1", **over: Any) -> dict[str, Any]:

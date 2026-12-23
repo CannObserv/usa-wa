@@ -1,0 +1,16 @@
+[Unit]
+Description=usa-wa — daily bill and amendment text history
+Documentation=https://github.com/CannObserv/usa-wa/issues/748
+
+[Timer]
+# Daily at 13:30 UTC: after the 12:15 RCW and WAC backfill, which shares the file server's lock,
+# and done before the 16:00 patch window. It stays enabled through the session: the harvest
+# refuses by itself until 2027-04-26. Disable it once a run reports complete=true.
+OnCalendar=*-*-* 13:30:00 UTC
+# Run on next boot if the box was down at the scheduled time.
+Persistent=true
+# Jitter to avoid hammering lawfilesext on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

@@ -11,6 +11,8 @@ Cassettes are real recordings, cookies and the research ``User-Agent`` dropped:
   ``GetAllDocumentsByClass(2025-26, "Amendments")``, trimmed to 5 of its 4,051 documents to stay
   under the 256 K ceiling. The full body was 3,713,048 bytes, sha256 ``4ca4de1d…``, held as
   ``research:719:ldoc_all_2025-26_amendments``.
+- ``legislative_document_service_get_all_documents_by_class_2027-28_bills`` is #748's
+  ``GetAllDocumentsByClass(2027-28, "Bills")``, trimmed to 4 of its 292 documents.
 
 ``fixtures/amendments/amendments_2025_sample.xml`` is the held ``research:641:
 amd_get_amendments_2025`` wire trimmed to 7 of its 2,217 rows (both conference pairs of EHB 1217,
@@ -21,6 +23,7 @@ sent them.
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -80,6 +83,36 @@ async def test_the_document_list_names_each_amendment_with_its_chamber(wsl_vcr) 
     assert by_name["1264-S AMS TRAN S2768.1"]["BillId"] == "SHB 1264"
 
 
+async def test_the_bill_document_list_names_each_version_with_its_file(wsl_vcr) -> None:
+    """#748's probe of the open biennium, trimmed to 4 of its 292 documents: a House bill
+    already rewritten since it was prefiled, a Senate one, and two resolutions, one of whose
+    file names carries its title."""
+    cassette = "legislative_document_service_get_all_documents_by_class_2027-28_bills.yaml"
+    with wsl_vcr.use_cassette(cassette):
+        client = WSLClient(DOCUMENTS, wsdl=vendored_wsdl(DOCUMENTS))
+        fetched = await client.fetch_bill_documents("2027-28")
+    assert parsing.parse_bill_documents(fetched.wire) == fetched.records
+    assert {r["Class"] for r in fetched.records} == {"Bills"}
+    by_name = {r["Name"]: r for r in fetched.records}
+    assert by_name["1000"]["BillId"] == "HB 1000"
+    assert by_name["1000"]["HtmLastModifiedDate"] > by_name["1000"]["HtmCreateDate"]
+
+
+@pytest.mark.parametrize(
+    ("method", "document_class"),
+    [("fetch_amendment_documents", "Amendments"), ("fetch_bill_documents", "Bills")],
+)
+async def test_each_list_asks_for_its_own_class(monkeypatch, method, document_class) -> None:
+    """The cassettes match on the path alone, so the class sent is pinned here."""
+    asked: list[dict] = []
+    client = WSLClient(DOCUMENTS, wsdl=vendored_wsdl(DOCUMENTS))
+    service = SimpleNamespace(GetAllDocumentsByClass=lambda **kwargs: asked.append(kwargs))
+    monkeypatch.setattr(client, "_ensure_client", lambda: SimpleNamespace(service=service))
+    monkeypatch.setattr(client, "_archived", lambda result: result)
+    await getattr(client, method)("2027-28")
+    assert asked == [{"biennium": "2027-28", "documentClass": document_class}]
+
+
 async def test_the_class_list_loads_the_live_wsdl_and_names_amendments(wsl_vcr) -> None:
     with wsl_vcr.use_cassette("legislative_document_service_get_document_classes_2025-26.yaml"):
         classes = await WSLClient(DOCUMENTS).get_document_classes("2025-26")
@@ -92,6 +125,7 @@ async def test_the_class_list_loads_the_live_wsdl_and_names_amendments(wsl_vcr) 
     [
         ("LegislationService", "fetch_amendments", (2025,)),
         ("AmendmentService", "fetch_amendment_documents", ("2025-26",)),
+        ("AmendmentService", "fetch_bill_documents", ("2027-28",)),
         ("AmendmentService", "get_document_classes", ("2025-26",)),
     ],
 )
@@ -103,3 +137,4 @@ async def test_each_operation_refuses_another_service(service, method, args) -> 
 def test_an_empty_wire_parses_empty() -> None:
     assert parsing.parse_amendments(b"") == []
     assert parsing.parse_amendment_documents(b"") == []
+    assert parsing.parse_bill_documents(b"") == []

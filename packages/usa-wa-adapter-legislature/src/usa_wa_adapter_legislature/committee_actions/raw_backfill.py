@@ -87,31 +87,41 @@ RUNNING_STATES = frozenset({"active", "activating", "reloading", "deactivating"}
 DEFAULT_MARGIN_MINUTES = 20
 
 
+def unit_state(
+    service: str, *, run: Callable[..., subprocess.CompletedProcess] = subprocess.run
+) -> str:
+    """``service``'s systemd ``ActiveState``; one of :data:`RUNNING_STATES` while it runs."""
+    return run(
+        ["systemctl", "show", service, "-P", "ActiveState"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
 def pipeline_conflict(
     now: datetime,
     *,
     margin: timedelta,
+    service: str = PIPELINE_SERVICE,
+    timer: str = PIPELINE_TIMER,
     run: Callable[..., subprocess.CompletedProcess] = subprocess.run,
 ) -> str | None:
     """Why the backfill must not ask WSL now, or ``None``: the nightly is running, or its timer
-    elapses within ``margin``. Fails closed — a schedule it cannot read is a reason too."""
+    elapses within ``margin``. Fails closed — a schedule it cannot read is a reason too.
+    ``service`` and ``timer`` name another daily unit to keep clear of (#748's text harvest)."""
     try:
-        state = run(
-            ["systemctl", "show", PIPELINE_SERVICE, "-P", "ActiveState"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
+        state = unit_state(service, run=run)
         if state in RUNNING_STATES:
-            return f"{PIPELINE_SERVICE} is {state}"
+            return f"{service} is {state}"
         listed = run(
-            ["systemctl", "list-timers", PIPELINE_TIMER, "--all", "--output=json"],
+            ["systemctl", "list-timers", timer, "--all", "--output=json"],
             capture_output=True,
             text=True,
             check=False,
         )
         timers = json.loads(listed.stdout or "[]")
-        next_us = next(t["next"] for t in timers if t.get("unit") == PIPELINE_TIMER)
+        next_us = next(t["next"] for t in timers if t.get("unit") == timer)
     except (
         OSError,
         ValueError,
@@ -120,10 +130,10 @@ def pipeline_conflict(
         TypeError,
         subprocess.CalledProcessError,
     ) as exc:
-        return f"cannot read {PIPELINE_TIMER}'s schedule ({type(exc).__name__})"
+        return f"cannot read {timer}'s schedule ({type(exc).__name__})"
     due = datetime.fromtimestamp(next_us / 1_000_000, UTC)
     if due - now <= margin:
-        return f"the nightly starts at {due:%H:%MZ}"
+        return f"{timer} starts at {due:%H:%MZ}"
     return None
 
 

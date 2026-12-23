@@ -17,6 +17,7 @@ from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.resources import (
     parse_amendment_documents_resource_id,
     parse_amendments_resource_id,
+    parse_bill_documents_resource_id,
 )
 
 REPO = Path(__file__).resolve().parents[3]
@@ -33,11 +34,12 @@ def _ledger(issue: int) -> dict[str, tuple[str, dict]]:
         }
 
 
-def test_twenty_four_years_and_three_document_lists_stand_in_for_a_request() -> None:
+def test_twenty_four_years_and_five_document_lists_stand_in_for_a_request() -> None:
     """2003 → 2026 (#641; 2001–2002 answer empty and are not adopted), and #719's 1991-92,
-    2001-02 and 2025-26 amendment document lists. #719's 2025-26 bill list is #748's."""
-    assert len(ADOPTIONS) == 27
-    assert len({target for _, _, target in ADOPTIONS}) == 27
+    2001-02 and 2025-26 amendment document lists, with its 2021-22 and 2025-26 bill document
+    lists (#748)."""
+    assert len(ADOPTIONS) == 29
+    assert len({target for _, _, target in ADOPTIONS}) == 29
 
 
 @pytest.mark.parametrize(("issue", "name", "target"), ADOPTIONS)
@@ -47,8 +49,11 @@ def test_each_adoption_is_the_request_the_ledger_records(issue, name, target) ->
         assert parse_amendments_resource_id(target) == int(args["year"])
     else:
         assert op == "GetAllDocumentsByClass"
-        assert args["documentClass"] == "Amendments"
-        assert parse_amendment_documents_resource_id(target) == args["biennium"]
+        parse = {
+            "Amendments": parse_amendment_documents_resource_id,
+            "Bills": parse_bill_documents_resource_id,
+        }[args["documentClass"]]
+        assert parse(target) == args["biennium"]
 
 
 def _store_holding(tmp_path, held: list[tuple[int, str]]) -> RawStore:

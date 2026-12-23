@@ -31,17 +31,28 @@ def test_the_nightly_asks_the_current_year_only(biennium, today, year) -> None:
     assert amendment_year(biennium, today) == year
 
 
-async def test_a_night_lands_the_year_and_the_biennium_s_list(tmp_path) -> None:
+async def test_a_night_lands_the_year_and_the_biennium_s_two_lists(tmp_path) -> None:
     store = RawStore(tmp_path, WSL_SOURCE_SLUG)
-    client = FakeWSL(years={2027: [amendment()]}, documents={"2027-28": [{"Name": "x"}]})
+    client = FakeWSL(
+        years={2027: [amendment()]},
+        documents={"2027-28": [{"Name": "x"}]},
+        bills={"2027-28": [{"Name": "1000"}, {"Name": "1001"}]},
+    )
     counters = await harvest_nightly(
         store, client, client, biennium="2027-28", today=date(2027, 2, 1)
     )
-    assert client.calls == [("GetAmendments", 2027), ("GetAllDocumentsByClass", "2027-28")]
+    assert client.calls == [
+        ("GetAmendments", 2027),
+        ("GetAllDocumentsByClass", "2027-28"),
+        ("GetAllDocumentsByClass:Bills", "2027-28"),
+    ]
     assert counters["year"] == 2027
-    assert (counters["fetched"], counters["errors"]) == (2, 0)
+    assert (counters["fetched"], counters["errors"]) == (3, 0)
     assert (counters["amendments"], counters["documents"]) == (1, 1)
-    assert {"amendments:2027", "amendment-documents:2027-28"} <= set(store.latest())
+    assert counters["bill_documents"] == 2
+    assert {"amendments:2027", "amendment-documents:2027-28", "bill-documents:2027-28"} <= set(
+        store.latest()
+    )
 
 
 async def test_an_empty_year_is_a_valid_night(tmp_path) -> None:
@@ -50,7 +61,7 @@ async def test_an_empty_year_is_a_valid_night(tmp_path) -> None:
     counters = await harvest_nightly(
         store, FakeWSL(), FakeWSL(), biennium="2027-28", today=date(2026, 12, 18)
     )
-    assert (counters["fetched"], counters["errors"], counters["amendments"]) == (2, 0, 0)
+    assert (counters["fetched"], counters["errors"], counters["amendments"]) == (3, 0, 0)
     assert "amendments:2027" in store.latest()
 
 
@@ -60,25 +71,28 @@ async def test_a_fault_is_contained_and_counted(tmp_path) -> None:
     counters = await harvest_nightly(
         store, client, client, biennium="2027-28", today=date(2027, 2, 1)
     )
-    assert (counters["fetched"], counters["errors"]) == (1, 1)
+    assert (counters["fetched"], counters["errors"]) == (2, 1)
     assert counters["amendments"] is None
 
 
 async def test_a_night_says_whether_the_biennium_s_list_was_held_before_it(tmp_path) -> None:
     """The unpublished-biennium signature needs it: a list once landed can't be unpublished."""
     store = RawStore(tmp_path, WSL_SOURCE_SLUG)
-    client = FakeWSL(faults={"2027-28"})
+    client = FakeWSL(faults={"2027-28"}, bill_faults={"2027-28"})
     first = await harvest_nightly(
         store, client, client, biennium="2027-28", today=date(2026, 12, 18)
     )
     assert first["documents_held"] is False
+    assert first["bill_documents_held"] is False
     client.faults.clear()
+    client.bill_faults.clear()
     await harvest_nightly(store, client, client, biennium="2027-28", today=date(2026, 12, 19))
     client.faults.add("2027-28")
     third = await harvest_nightly(
         store, client, client, biennium="2027-28", today=date(2026, 12, 20)
     )
     assert third["documents_held"] is True
+    assert third["bill_documents_held"] is True
 
 
 async def test_an_adopted_year_is_never_asked_again(tmp_path) -> None:
@@ -89,7 +103,7 @@ async def test_an_adopted_year_is_never_asked_again(tmp_path) -> None:
         store, client, client, biennium="2025-26", today=date(2026, 3, 1)
     )
     assert client.calls == []
-    assert counters["closed"] == 2
+    assert counters["closed"] == 3
 
 
 def test_the_adopted_targets_are_what_the_nightly_treats_as_closed() -> None:

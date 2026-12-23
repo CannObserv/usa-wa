@@ -5,8 +5,8 @@
 
 Runs :func:`~.passes.harvest_nightly` over the filing biennium (``USA_WA_BIENNIUM`` when
 pinned), on the site's (Pacific) day: the current year's ``GetAmendments`` and the biennium's
-amendment document list. Its own job and ledger slug, beside the legislation harvest, so an
-amendment failure is contained and named on its own (#331).
+amendment and bill (#748) document lists. Its own job and ledger slug, beside the legislation
+harvest, so an amendment failure is contained and named on its own (#331).
 
 ``--documents-history`` is the operator's one-shot instead (E1, owner 12-18): every amendment
 document list from 2003-04 to the biennium before the filing one that the store lacks, through
@@ -16,8 +16,8 @@ the same paced transport. It refuses while the nightly runs or is about to (#649
 Outcome: ``degraded`` when a fetch failed or the ``AmendmentService`` /
 ``LegislativeDocumentService`` binding drifted from the vendored WSDL (#563) or the check
 crashed; ``failed`` when the history is refused; else ``ok``. A 0-row year is ``ok``, and so is
-the document list's fault while its biennium is unpublished (no amendment yet, no list ever
-held): the rollover window, when WSL refuses the next biennium's list.
+a document list's fault while its biennium is unpublished (no amendment yet, no such list ever
+held): the rollover window, when WSL refuses the next biennium's lists.
 """
 
 from __future__ import annotations
@@ -62,15 +62,21 @@ def _previous(biennium: str) -> str:
 def _documents_unpublished(counters: dict[str, Any]) -> bool:
     """The night failed exactly as a biennium not yet open to ``LegislativeDocumentService``
     makes it fail (live, 2026-12-18: ``GetAllDocumentsByClass("2027-28")`` faulted while
-    ``GetAmendments(2027)`` answered 0 rows): the list's fault is the only error, the year
-    answered with no rows, and no list for the biennium was ever held. Read from the counters,
-    never the fault's text. Once the year has an amendment or a list has landed, a fault is an
-    outage."""
+    ``GetAmendments(2027)`` answered 0 rows): the lists' faults are the only errors, the year
+    answered with no rows, and no faulted list was ever held. Read from the counters,
+    never the fault's text. Once the year has an amendment or a list has landed, its fault is an
+    outage. The ``Bills`` list opens first, with the first prefiled bill (#748: open on
+    2026-12-22, the ``Amendments`` list still refused), so its fault beside an amendment list
+    that answered is an outage too."""
+
+    def refused(kind: str) -> bool:
+        return counters.get(kind) is None and counters.get(f"{kind}_held") is False
+
+    amendments, bills = refused("documents"), refused("bill_documents")
     return (
-        counters.get("errors") == 1
-        and counters.get("documents") is None
+        amendments
         and counters.get("amendments") == 0
-        and counters.get("documents_held") is False
+        and counters.get("errors") == amendments + bills
     )
 
 
@@ -139,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         argv=argv,
         prog="python -m usa_wa_adapter_legislature.amendments.raw_harvest",
         description="Fetch the current year's WSL amendments and the biennium's amendment "
-        "document list into the raw store (#719).",
+        "and bill document lists into the raw store (#719, #748).",
         extra_args=_add_args,
         dry_run=False,
     )

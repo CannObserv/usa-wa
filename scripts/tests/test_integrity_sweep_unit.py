@@ -22,6 +22,7 @@ from systemd_units import DEPLOY, unit_value, unit_values
 from clearinghouse_core.raw_integrity import STATE_FILENAME, main
 from clearinghouse_core.rawstore import RawStore
 from clearinghouse_core.testing import patch_job_runtime
+from clearinghouse_core.textstore import TextStore
 
 SERVICE = DEPLOY / "usa-wa-integrity-sweep.service"
 TIMER = DEPLOY / "usa-wa-integrity-sweep.timer"
@@ -47,8 +48,8 @@ def _sweep_argv() -> list[str]:
     return tokens[tokens.index("-m") + 2 :]
 
 
-def _seed(root, body: bytes) -> RawStore:
-    store = RawStore(root, "src-a")
+def _seed(root, body: bytes, store_class: type[RawStore] = RawStore) -> RawStore:
+    store = store_class(root, "src-a")
     run = store.open_run()
     run.record("r0", body, url="u")
     run.close()
@@ -57,17 +58,22 @@ def _seed(root, body: bytes) -> RawStore:
 
 def test_the_unit_runs_the_raw_store_sweep_and_persists_its_cursor(tmp_path, monkeypatch) -> None:
     """Not a dry run: the rolling cursor must advance between weekly runs, or a store larger
-    than one byte budget would re-verify its first slice forever."""
+    than one byte budget would re-verify its first slice forever. The text store (#748) is
+    swept by the same bare command, from its own cursor."""
     patch_job_runtime(monkeypatch)
     monkeypatch.setenv("USA_WA_RAW_ROOT", str(tmp_path))
+    text_root = tmp_path / "text-root"
+    monkeypatch.setenv("USA_WA_TEXT_ROOT", str(text_root))
     for index in range(3):
         _seed(tmp_path, f"body-{index}".encode())
+        _seed(text_root, f"text-{index}".encode(), TextStore)
 
     argv = _sweep_argv()
     assert "--dry-run" not in argv
     assert "--expect-objects" in argv, "a missing or empty store must alert, not pass"
-    assert main([*argv, "--byte-budget", "1"]) == 0
-    assert json.loads((tmp_path / STATE_FILENAME).read_text())["cursors"][""]
+    assert main([*argv, "--byte-budget", "1", "--text-byte-budget", "1"]) == 0
+    for root in (tmp_path, text_root):
+        assert json.loads((root / STATE_FILENAME).read_text())["cursors"][""]
 
 
 def test_a_tampered_object_exits_one_so_the_alert_fires(tmp_path, monkeypatch) -> None:

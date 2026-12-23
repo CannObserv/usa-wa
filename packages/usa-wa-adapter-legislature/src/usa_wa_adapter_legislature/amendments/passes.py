@@ -1,12 +1,15 @@
-"""The amendment harvest's passes (#719): the nightly, and the operator's document history.
+"""The amendment harvest's passes (#719): the nightly, with #748's bill document list, and the
+operator's document history.
 
 **The nightly** (:func:`harvest_nightly`) adopts held recordings (:mod:`.adoption`), then asks
-two things through the paced transport: ``GetAmendments`` for the harvest biennium's current
+these through the paced transport: ``GetAmendments`` for the harvest biennium's current
 year (:func:`amendment_year`; owner, 12-18: the current year only), and the biennium's amendment
-document list, whose ``Type`` is the chamber a committee amendment's wire lacks (E1). A year
+document list, whose ``Type`` is the chamber a committee amendment's wire lacks (E1). It asks one
+thing more for #748: the biennium's **bill** document list, which with the amendment list names
+every text file and when it last changed, the text harvest's plan. A year
 that answers 0 rows is a valid night: 2027 before its session opens. A closed resource, one an
-adoption stands for, is never asked. ``documents_held`` says whether the biennium's list was
-held before the night, for the job's unpublished-biennium signature.
+adoption stands for, is never asked. ``documents_held`` and ``bill_documents_held`` say whether
+the biennium's lists were held before the night, for the job's unpublished-biennium signature.
 
 **The history** (:func:`documents_history`) is the operator's one-shot: each biennium's document
 list from :data:`DOCUMENTS_FLOOR` up to ``last`` that the store does not hold, a closed one never
@@ -33,6 +36,7 @@ from usa_wa_adapter_legislature.coverage import AMENDMENTS_COVERAGE
 from usa_wa_adapter_legislature.resources import (
     amendment_documents_resource_id,
     amendments_resource_id,
+    bill_documents_resource_id,
 )
 from usa_wa_adapter_legislature.transport import WSL_BASE_URL
 
@@ -55,6 +59,16 @@ def amendment_year(biennium: str, today: date) -> int:
     first year is asked and the closing year, recorded and adopted, is not asked again."""
     years = parse_biennium(biennium)
     return today.year if today.year in years else years[0]
+
+
+def amendment_documents_url(biennium: str) -> str:
+    """What an amendment document list's entry records as its request."""
+    return f"{DOCUMENTS_URL}?biennium={biennium}&documentClass=Amendments#GetAllDocumentsByClass"
+
+
+def bill_documents_url(biennium: str) -> str:
+    """What a bill document list's entry records as its request."""
+    return f"{DOCUMENTS_URL}?biennium={biennium}&documentClass=Bills#GetAllDocumentsByClass"
 
 
 def _counters() -> dict[str, Any]:
@@ -87,6 +101,7 @@ async def harvest_nightly(
     """The nightly over harvest ``biennium`` on Pacific day ``today``. A failed fetch is
     contained and counted (``errors``); the run's manifest is closed whatever happens."""
     year = amendment_year(biennium, today)
+    landed = store.latest()
     counters = {
         **_counters(),
         "biennium": biennium,
@@ -95,7 +110,9 @@ async def harvest_nightly(
         "closed": 0,
         "amendments": None,
         "documents": None,
-        "documents_held": amendment_documents_resource_id(biennium) in store.latest(),
+        "documents_held": amendment_documents_resource_id(biennium) in landed,
+        "bill_documents": None,
+        "bill_documents_held": bill_documents_resource_id(biennium) in landed,
     }
     run = store.open_run()
     try:
@@ -110,9 +127,14 @@ async def harvest_nightly(
             (
                 "documents",
                 amendment_documents_resource_id(biennium),
-                f"{DOCUMENTS_URL}?biennium={biennium}&documentClass=Amendments"
-                "#GetAllDocumentsByClass",
+                amendment_documents_url(biennium),
                 lambda: documents.fetch_amendment_documents(biennium),
+            ),
+            (
+                "bill_documents",
+                bill_documents_resource_id(biennium),
+                bill_documents_url(biennium),
+                lambda: documents.fetch_bill_documents(biennium),
             ),
         )
         for kind, resource_id, url, fetch in asks:
@@ -146,8 +168,7 @@ async def documents_history(store: RawStore, documents: Any, *, last: str) -> di
                 run,
                 store,
                 resource_id,
-                f"{DOCUMENTS_URL}?biennium={biennium}&documentClass=Amendments"
-                "#GetAllDocumentsByClass",
+                amendment_documents_url(biennium),
                 lambda b=biennium: documents.fetch_amendment_documents(b),
                 counters,
             )

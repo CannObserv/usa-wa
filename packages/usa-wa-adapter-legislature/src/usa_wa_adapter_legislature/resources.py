@@ -221,6 +221,9 @@ AMENDMENTS_RESOURCE_PREFIX = "amendments:"
 #: ``amendment-documents:<biennium>`` drives
 #: ``LegislativeDocumentService.GetAllDocumentsByClass(biennium, "Amendments")``.
 AMENDMENT_DOCUMENTS_RESOURCE_PREFIX = "amendment-documents:"
+#: ``bill-documents:<biennium>`` drives
+#: ``LegislativeDocumentService.GetAllDocumentsByClass(biennium, "Bills")`` (#748).
+BILL_DOCUMENTS_RESOURCE_PREFIX = "bill-documents:"
 
 
 def amendments_resource_id(year: int) -> str:
@@ -241,6 +244,16 @@ def amendment_documents_resource_id(biennium: str) -> str:
 def parse_amendment_documents_resource_id(resource_id: str) -> str:
     """Parse ``amendment-documents:<biennium>`` → biennium."""
     return _without_prefix(resource_id, AMENDMENT_DOCUMENTS_RESOURCE_PREFIX)
+
+
+def bill_documents_resource_id(biennium: str) -> str:
+    """Build ``bill-documents:<biennium>``."""
+    return f"{BILL_DOCUMENTS_RESOURCE_PREFIX}{biennium}"
+
+
+def parse_bill_documents_resource_id(resource_id: str) -> str:
+    """Parse ``bill-documents:<biennium>`` → biennium."""
+    return _without_prefix(resource_id, BILL_DOCUMENTS_RESOURCE_PREFIX)
 
 
 def _without_prefix(resource_id: str, prefix: str) -> str:

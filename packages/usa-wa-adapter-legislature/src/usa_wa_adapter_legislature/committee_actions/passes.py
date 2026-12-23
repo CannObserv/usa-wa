@@ -127,7 +127,7 @@ class RunRoller:
                     raise Paused(reason)
 
     def close(self) -> None:
-        """Close the open chunk, if it recorded anything."""
+        """Close the open chunk, if it recorded anything, counted by :meth:`tick` or not."""
         self._close()
 
     def _ask(self, now: float) -> str | None:
@@ -135,7 +135,7 @@ class RunRoller:
         return self.guard() if self.guard else None
 
     def _close(self) -> None:
-        if self._run is not None and self._count:
+        if self._run is not None and self._run.recorded:
             self._run.close()
         self._run = None
         self._count = 0

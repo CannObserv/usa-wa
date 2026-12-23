@@ -59,6 +59,12 @@ AMENDMENT_DOCUMENTS = "amendment_documents"
 
 _AMENDMENTS_AUDIT = date(2026, 12, 18)
 
+#: ``LegislativeDocumentService.GetAllDocumentsByClass(biennium, "Bills")``, by biennium: every
+#: bill text, session laws and resolutions included (#748's audit, 2026-12-22).
+BILL_DOCUMENTS = "bill_documents"
+
+_TEXT_AUDIT = date(2026, 12, 22)
+
 
 def _legislation(
     dimension: str, start: str, end: str | None, status: CoverageStatus, notes: str
@@ -221,6 +227,31 @@ WSL_COVERAGE: tuple[CoverageClaim, ...] = (
             "GetAllDocumentsByClass(biennium, Amendments): 1991-92, 2001-02 and 2025-26 "
             "answered; one document per amendment Name, with its chamber (Type), BillId, URLs "
             "and dates. Action and sponsor are free text. The bienniums between were not asked."
+        ),
+    ),
+    CoverageClaim(
+        source_slug=WSL_SOURCE_SLUG,
+        dimension=BILL_DOCUMENTS,
+        range_start="2021-22",
+        range_end=None,
+        status=CoverageStatus.verified,
+        audited_at=_TEXT_AUDIT,
+        notes=(
+            "GetAllDocumentsByClass(biennium, Bills): 2021-22 (4,896 documents), 2025-26 (6,405) "
+            "and 2027-28 (292, before its session) answered; one document per bill text, with "
+            "its BillId, URLs and dates. 2023-24 was not asked."
+        ),
+    ),
+    CoverageClaim(
+        source_slug=WSL_SOURCE_SLUG,
+        dimension=BILL_DOCUMENTS,
+        range_start="1991-92",
+        range_end="2019-20",
+        status=CoverageStatus.assumed,
+        audited_at=_TEXT_AUDIT,
+        notes=(
+            "The files exist (bills of 1991-92, 2003-04 and 2013-14 were read from the file "
+            "server); the lists were not asked for."
         ),
     ),
 )

@@ -37,6 +37,7 @@ from pathlib import Path
 
 import yaml
 
+from usa_wa_adapter_legislature.bill_text.coverage import BILL_TEXT_SOURCE_SLUG
 from usa_wa_adapter_legislature.caucus.coverage import (
     HDC_SOURCE_SLUG,
     HRC_SOURCE_SLUG,
@@ -64,7 +65,7 @@ REPO = Path(__file__).parent.parent.parent  # scripts/tests/ → repo
 #: and do not match — which is why a leading ``/`` is not accepted.
 SLUG_LITERAL = re.compile(
     r"""["'](usa_wa_legislature(?:_roster|_directory|_journal)?|usa_wa_pdc|usa_wa_sos(?:_results(?:_archive)?)?|wa_pdc"""
-    r"""|usa_wa_caucus_(?:sdc|src|hdc|hrc)|usa_wa_ocr_(?:statute|code))(?=["':/])"""
+    r"""|usa_wa_caucus_(?:sdc|src|hdc|hrc)|usa_wa_ocr_(?:statute|code)|usa_wa_bill_text)(?=["':/])"""
 )
 
 _SCANNED_SUFFIXES = {".py", ".sql", ".yml", ".yaml"}
@@ -91,6 +92,10 @@ ALLOWED: dict[str, Counter[str]] = {
     # The RCW and WAC sources (#761), declared together in one coverage module.
     "packages/usa-wa-adapter-legislature/src/usa_wa_adapter_legislature/ocrfiles/coverage.py": (
         Counter({STATUTE_SOURCE_SLUG: 1, CODE_SOURCE_SLUG: 1})
+    ),
+    # Bill and amendment text (#748), in the text store.
+    "packages/usa-wa-adapter-legislature/src/usa_wa_adapter_legislature/bill_text/coverage.py": (
+        Counter({BILL_TEXT_SOURCE_SLUG: 1})
     ),
     "packages/usa-wa-adapter-pdc/src/usa_wa_adapter_pdc/coverage.py": Counter(
         {PDC_SOURCE_SLUG: 1, PDC_KEY_NAMESPACE: 1}
@@ -155,6 +160,7 @@ def test_the_pattern_matches_every_copy_shape():
         "'usa_wa_legislature_journal:' || resource_id",
         'RawStore(root, "usa_wa_ocr_statute")',
         "'usa_wa_ocr_code:' || resource_id",
+        'TextStore(root, "usa_wa_bill_text")',
     ]
     assert [SLUG_LITERAL.findall(shape) for shape in shapes] == [
         ["usa_wa_legislature"],
@@ -176,6 +182,7 @@ def test_the_pattern_matches_every_copy_shape():
         ["usa_wa_legislature_journal"],
         ["usa_wa_ocr_statute"],
         ["usa_wa_ocr_code"],
+        ["usa_wa_bill_text"],
     ]
     assert SLUG_LITERAL.findall("the ``usa_wa_legislature`` source") == []
     # A different identifier that merely contains a slug is not a copy of it.

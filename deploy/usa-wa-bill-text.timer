@@ -1,0 +1,15 @@
+[Unit]
+Description=usa-wa — nightly bill and amendment text harvest
+Documentation=https://github.com/CannObserv/usa-wa/issues/748
+
+[Timer]
+# Daily at 08:45 UTC: after the 08:00 pipeline, which fetches the lists this reads, and done
+# before the 10:17 backup.
+OnCalendar=*-*-* 08:45:00 UTC
+# Run on next boot if the box was down at the scheduled time.
+Persistent=true
+# Jitter to avoid hammering lawfilesext on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
