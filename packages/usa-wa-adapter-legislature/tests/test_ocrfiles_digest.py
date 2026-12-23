@@ -114,6 +114,68 @@ def test_a_row_whose_cite_does_not_fit_is_counted_never_dropped_silently():
     assert digest.unread == ("15.99.0x0 Odd.",)
 
 
+#: Title 62A's Article 1 as served (2026-12-23, raw store): no chapter in its heading, a part's
+#: name in a row of one cell, and the sections hyphenated.
+_ARTICLE = (
+    b'<html><body><h3 style="margin:0;"><!-- field: Citations -->Article 1<!-- field: --></h3>'
+    b"<h3><!-- field: CaptionsTitles --><div>GENERAL PROVISIONS</div><!-- field: --></h3>"
+    b'<h3>Sections</h3><table><tr><td colspan="3"><div>PART 1</div></td></tr>'
+    b"<tr><td><a>HTML</a><a>PDF</a></td><td> <a>62A.1-101</a></td><td>Short titles.</td></tr>"
+    b"<tr><td><a>HTML</a><a>PDF</a></td><td> <a>62A.1-102</a></td><td>Scope of Article.</td></tr>"
+    b"</table></body></html>"
+)
+
+
+def test_the_uniform_commercial_codes_hyphenated_sections_are_read():
+    """62A.1-101, not 62A.1.101 (#761): 656 sections were lost to the shape."""
+    digest = parse_digest(_ARTICLE, "RCW")
+    assert digest.caption == "GENERAL PROVISIONS"
+    assert digest.headings == ("PART 1",)
+    assert digest.current == (
+        DigestRow(1, "62A.1-101", "Short titles.", None),
+        DigestRow(2, "62A.1-102", "Scope of Article.", None),
+    )
+    assert digest.unread == ()
+    assert digest.cite is None  # "Article 1" is all the page says
+
+
+def test_a_hyphenated_section_of_another_chapter_does_not_fit():
+    wire = _ARTICLE.replace(b"Article 1<", b"Chapter 62A.1 RCW<").replace(
+        b"62A.1-102", b"62A.10-102"
+    )
+    digest = parse_digest(wire, "RCW")
+    assert digest.cite == "62A.1"
+    assert [r.cite for r in digest.current] == ["62A.1-101"]
+    assert digest.unread == ("HTMLPDF 62A.10-102 Scope of Article.",)
+
+
+def test_an_unread_row_after_the_current_list_is_counted_apart():
+    """The WAC's dispositions are not current law: an odd cite there loses no section (#761)."""
+    wire = ocr_wire("wac_chapter_314_55_file").replace(b"314-55-081", b"314-55-081-A")
+    digest = parse_digest(wire, "WAC")
+    assert len(digest.current) == 85
+    assert digest.unread == ()
+    [row] = digest.unread_after_list
+    assert row.startswith("314-55-081-A Who can apply")
+    assert len(digest.retired) == 7
+    assert digest.retired[0].ordinal == 87  # the unread row keeps its place
+
+
+def test_unread_rows_are_the_lists_own_when_no_row_fits():
+    """A list lost whole is loud, whatever table it is in: nothing marks where it ended."""
+    rows = "<tr><td>15.99:010</td><td>One.</td></tr></table><table>"
+    digest = parse_digest(_digest(rows + "<tr><td>15.99:020</td><td>Two.</td></tr>"), "RCW")
+    assert digest.unread == ("15.99:010 One.", "15.99:020 Two.")
+    assert digest.unread_after_list == ()
+
+
+def test_an_unread_table_before_the_list_is_loud():
+    rows = "<tr><td>15.99:010</td><td>One.</td></tr></table><table>"
+    digest = parse_digest(_digest(rows + "<tr><td>15.99.020</td><td>Two.</td></tr>"), "RCW")
+    assert [r.cite for r in digest.current] == ["15.99.020"]
+    assert digest.unread == ("15.99:010 One.",)
+
+
 def test_a_wac_cite_is_not_read_under_the_rcw():
     wire = _digest("<tr><td>314-55-005</td><td>Purpose.</td></tr>")
     digest = parse_digest(wire, "RCW")

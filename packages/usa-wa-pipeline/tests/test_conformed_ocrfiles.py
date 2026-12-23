@@ -26,6 +26,7 @@ def _chapter(chapter: str, status: str = "current", **over: Any) -> dict[str, An
         "status": status,
         "digest_cite": chapter,
         "unread_rows": 0,
+        "unread_after_list": 0,
         "digest_modified": datetime(2026, 12, 9, 16, 18, 8),
         "currency_date": D20,
         "wire_currency_date": D20 if status == "current" else D9,

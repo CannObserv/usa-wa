@@ -37,6 +37,7 @@ from usa_wa_adapter_legislature.ocrfiles.resources import (
     is_chapter,
     is_section,
     is_title,
+    within,
 )
 
 KIND_TITLE = "TITLE"
@@ -165,11 +166,6 @@ def root_titles(entries: list[ListingEntry], label: str) -> list[tuple[str, List
     return list(titles.items())
 
 
-def _belongs(label: str, chapter: str, title: str) -> bool:
-    separator = "." if label == "RCW" else "-"
-    return chapter.startswith(f"{title}{separator}")
-
-
 def title_contents(entries: list[ListingEntry], label: str, title: str) -> TitleContents:
     """A title's digest directory (the one directory with the title's own number) and its
     chapter directories, ``(chapter, entry)`` in listed order. Every other entry is named in
@@ -185,9 +181,7 @@ def title_contents(entries: list[ListingEntry], label: str, title: str) -> Title
         elif read.kind == KIND_TITLE and read.number == title and digest is None:
             digest = entry
         elif (
-            read.kind == KIND_CHAPTER
-            and _belongs(label, read.number, title)
-            and read.number not in chapters
+            read.kind == KIND_CHAPTER and within(title, read.number) and read.number not in chapters
         ):
             chapters[read.number] = entry
         else:
@@ -207,7 +201,7 @@ def chapter_sections(
         if match is None or match[1] != label:
             continue
         cite = _number(match[2])
-        if not is_section(code, cite) or not _belongs(label, cite, chapter):
+        if not is_section(code, cite) or not within(chapter, cite):
             continue
         if _ARTICLE_MARKER.match(re.split(r"[.-]", cite)[-1]):
             continue

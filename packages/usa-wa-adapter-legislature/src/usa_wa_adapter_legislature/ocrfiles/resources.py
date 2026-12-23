@@ -13,7 +13,8 @@ P2 adds ``rcw-chapter:<chapter>`` (a chapter's listing) and ``rcw-section:<cite>
 
 **A cite is text, never a number** (spec § Entities): ``15.14`` and ``15.140`` are different
 chapters, leading zeros stay (``15.04``) and letters stay, upper case (``9A``, ``43.20A``). The
-shape check is tolerant: a run of digits with optional letters per part.
+shape check is tolerant: a run of digits with optional letters per part. A section's hyphen
+stays too (``62A.1-101``), so never split a cite on ``.`` alone: ask :func:`within`.
 
 Only the two entry points are URLs built here: every other URL is an href the server's own
 listing gave (:func:`~usa_wa_adapter_legislature.ocrfiles.listing.digest_url`), because its
@@ -48,9 +49,10 @@ _PART = r"\d+[A-Z]*"
 _TITLE = re.compile(rf"^{_PART}$")
 #: A chapter is a title and one more part: ``15.140`` in the RCW, ``314-55`` in the WAC.
 _CHAPTER = {RCW: re.compile(rf"^{_PART}\.{_PART}$"), WAC: re.compile(rf"^{_PART}-{_PART}$")}
-#: A section is a chapter and one more part: ``69.50.4011``, ``314-55-083``.
+#: A section is a chapter and one more part: ``69.50.4011``, ``314-55-083``. The RCW's last part
+#: may follow a hyphen: Title 62A keeps the Uniform Commercial Code's own numbers, ``62A.1-101``.
 _SECTION = {
-    RCW: re.compile(rf"^{_PART}\.{_PART}\.{_PART}$"),
+    RCW: re.compile(rf"^{_PART}\.{_PART}[.-]{_PART}$"),
     WAC: re.compile(rf"^{_PART}-{_PART}-{_PART}$"),
 }
 
@@ -88,6 +90,13 @@ def is_section(code: str, number: str) -> bool:
     """Whether ``number`` has a section's shape in ``code``."""
     _check_code(code)
     return bool(_SECTION[code].match(number))
+
+
+def within(parent: str, number: str) -> bool:
+    """Whether ``number`` belongs to ``parent``: a chapter to its title, a section to its
+    chapter. Either separator counts, as both follow an RCW chapter (``69.50.401``,
+    ``62A.1-101``); whether ``number`` has its code's shape is the shape checks' to say."""
+    return number.startswith((f"{parent}.", f"{parent}-"))
 
 
 def _numbered(code: str, kind: str, number: str) -> str:

@@ -428,7 +428,7 @@ models:
               arguments:
                 values: ["current", "absent"]
   - name: stg_statute_chapters
-    description: "the RCW's chapters in the newest complete snapshot (#761): one per chapter the title listings name, with its verdict (status): current, fell-back (built from its newest wire that parses, spec § How the gates apply), never-parsed, absent (404 in two runs), leftover (a chapter its title's digest doesn't name, so not in the code: counted here, never asked or published; resource_id is that title digest). currency_date is the snapshot's; wire_currency_date the publication of the wire read (the owner's stamping, 2026-12-22), null with no wire. digest_cite and unread_rows are the digest's own cite and its rows that fit no shape (CR 57). fell-back, never-parsed and absent warn (tests/). Key in tests/."
+    description: "the RCW's chapters in the newest complete snapshot (#761): one per chapter the title listings name, with its verdict (status): current, fell-back (built from its newest wire that parses, spec § How the gates apply), never-parsed, absent (404 in two runs), leftover (a chapter its title's digest doesn't name, so not in the code: counted here, never asked or published; resource_id is that title digest). currency_date is the snapshot's; wire_currency_date the publication of the wire read (the owner's stamping, 2026-12-22), null with no wire. digest_cite and unread_rows are the digest's own cite and its current list's rows that fit no shape (CR 57), unread_after_list those in a later table (the WAC's dispositions), which lose no current section; digest_cite is null where the heading names no chapter (Title 62A's Article 1). fell-back, never-parsed, absent and any unread_rows warn (tests/). Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]
@@ -443,7 +443,7 @@ models:
               arguments:
                 values: ["current", "fell-back", "never-parsed", "absent", "leftover"]
   - name: stg_statute_sections
-    description: "the RCW's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending, or one caption repeats (tests/). Key (chapter_key, ordinal) in tests/."
+    description: "the RCW's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending, or every version repeats (tests/). Key (chapter_key, ordinal) in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]
@@ -471,7 +471,7 @@ models:
               arguments:
                 values: ["current", "absent"]
   - name: stg_code_chapters
-    description: "the WAC's chapters in the newest complete snapshot (#761): one per chapter the title listings name, with its verdict (status): current, fell-back (built from its newest wire that parses, spec § How the gates apply), never-parsed, absent (404 in two runs), leftover (a chapter its title's digest doesn't name, so not in the code: counted here, never asked or published; resource_id is that title digest). currency_date is the snapshot's; wire_currency_date the publication of the wire read (the owner's stamping, 2026-12-22), null with no wire. digest_cite and unread_rows are the digest's own cite and its rows that fit no shape (CR 57). fell-back, never-parsed and absent warn (tests/). Key in tests/."
+    description: "the WAC's chapters in the newest complete snapshot (#761): one per chapter the title listings name, with its verdict (status): current, fell-back (built from its newest wire that parses, spec § How the gates apply), never-parsed, absent (404 in two runs), leftover (a chapter its title's digest doesn't name, so not in the code: counted here, never asked or published; resource_id is that title digest). currency_date is the snapshot's; wire_currency_date the publication of the wire read (the owner's stamping, 2026-12-22), null with no wire. digest_cite and unread_rows are the digest's own cite and its current list's rows that fit no shape (CR 57), unread_after_list those in a later table (the WAC's dispositions), which lose no current section; digest_cite is null where the heading names no chapter (Title 62A's Article 1). fell-back, never-parsed, absent and any unread_rows warn (tests/). Key in tests/."
     columns:
       - name: chapter_key
         data_tests: [not_null]
@@ -486,7 +486,7 @@ models:
               arguments:
                 values: ["current", "fell-back", "never-parsed", "absent", "leftover"]
   - name: stg_code_sections
-    description: "the WAC's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending, or one caption repeats (tests/). Key (chapter_key, ordinal) in tests/."
+    description: "the WAC's digest rows in the newest complete snapshot (#761): every row of every chapter with a wire, in legal order (ordinal, from 1), the retired kept for P3 (retired names why: repealed, expired, decodified, recodified, formerly-codified). A cite listed twice as current warns when more than one version lacks an (as amended by <year> c <n>) ending, or every version repeats (tests/). Key (chapter_key, ordinal) in tests/."
     columns:
       - name: section_key
         data_tests: [not_null]
