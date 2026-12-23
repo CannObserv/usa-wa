@@ -211,6 +211,19 @@ def test_another_articles_sections_warn_though_the_heading_names_no_chapter(tmp_
     assert _count(tmp_path, "ocr_chapters_cite_mismatch.sql") == 1
 
 
+def test_another_chapters_dispositions_warn_nothing_though_the_heading_names_no_chapter(
+    tmp_path,
+) -> None:
+    """The block is the title's ("formerly codified in this title"), so it may name another
+    chapter's sections: not current law, never a warn that would stand every night (#761)."""
+    rows = [("314-55-005", "Purpose.")]
+    tree = OcrTree(CODE, "December 9, 2026", {"314": {"314-55": ("CANNABIS", rows)}})
+    tree.headings = {"314-55": "See chapter 314-56 WAC"}
+    tree.dispositions = {"314-55": [("314-12-010", "Repealed by WSR 18-22-055.")]}
+    Recorder(tmp_path, CODE).publish(tree, at(1))
+    assert {gate: _count(tmp_path, gate) for gate in GATES} == dict.fromkeys(GATES, 0)
+
+
 @pytest.mark.parametrize(
     ("code", "title", "chapter", "cites"),
     [
