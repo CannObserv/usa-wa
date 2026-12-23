@@ -7,7 +7,7 @@ a chapter may leave only for a reason the source gives (spec § How the gates ap
 **Fails the build**, so nothing publishes:
 
 - ``lost``: no page of it that read is held any more, and nothing current says it left the code:
-  its title's digest lists it or can't say, or the snapshot is older than the published one, or
+  its title's digest lists it, or can't say; or the snapshot is older than the published one, or
   its code stages none. Only a raw store that lost its wires does that.
 
 **Warns**, for one night: the version published after it no longer has the chapter.
@@ -99,7 +99,8 @@ class _Staged:
 
     titles: Mapping[str, Mapping[str, Any]]
     chapters: Mapping[str, Mapping[str, Any]]
-    #: (source, resource id) of every resource with a page held.
+    #: (source, resource id) of every resource with a page held, in a run whose manifest is
+    #: there to say so (``stg_raw_fetches`` has no URL without it): staging reads no other.
     held: frozenset[tuple[str, str]]
     #: Whether the snapshot's currency date is before the published version's.
     older: bool
@@ -117,7 +118,9 @@ class _Staged:
         return cls(
             titles={t["title_key"]: t for t in titles},
             chapters={c["chapter_key"]: c for c in chapters},
-            held=frozenset((f["source"], f["resource_id"]) for f in fetched),
+            held=frozenset(
+                (f["source"], f["resource_id"]) for f in fetched if f["url"] is not None
+            ),
             older=stands is not None and stands < stood,
         )
 
@@ -125,26 +128,30 @@ class _Staged:
         """Why a published chapter isn't built, or is built empty; ``None`` when it is whole."""
         if not self.titles:
             return LOST
-        held = (was["source"], was["resource_id"]) in self.held
         chapter = self.chapters.get(was["chapter_key"])
-        title = self.titles.get(was["title_key"])
-        if chapter is None:
-            return self._unstaged(was, title, held)
-        if chapter["status"] in BUILT:
+        if chapter is not None and chapter["status"] in BUILT:
             emptied = int(was["section_count"]) > 0 and chapter["digest_rows"] == 0
             return EMPTIED if emptied else None
-        if chapter["status"] == VERDICT_LEFTOVER or held:
-            return chapter["status"]
-        left = title is not None and title["digest_decides"] and not chapter["listed_current"]
-        return chapter["status"] if left else LOST
-
-    def _unstaged(self, was: Mapping[str, str], title: Mapping[str, Any] | None, held: bool) -> str:
-        """Why a published chapter has no staged row: no listing names it, and either its title's
-        digest doesn't list it as current or no page of it is held."""
-        if self.older:
-            return UNCONFIRMED if held else LOST
-        if title is None:
-            return TITLE_UNLISTED
-        if was["chapter"] in (title["unlisted_chapters"] or "").split():
+        left = self._left(was, chapter)
+        if not left and (was["source"], was["resource_id"]) not in self.held:
             return LOST
-        return UNLISTED if title["digest_decides"] else UNCONFIRMED
+        if chapter is not None:
+            return chapter["status"]
+        if was["title_key"] not in self.titles and not self.older:
+            return TITLE_UNLISTED
+        return UNLISTED if left else UNCONFIRMED
+
+    def _left(self, was: Mapping[str, str], chapter: Mapping[str, Any] | None) -> bool:
+        """Whether a snapshot no older than the published one says the chapter left the code: its
+        whole title left the root listing, or its title's digest can say, and doesn't list it as
+        current. A leftover is that by its own rule."""
+        if self.older:
+            return False
+        title = self.titles.get(was["title_key"])
+        if title is None or (chapter is not None and chapter["status"] == VERDICT_LEFTOVER):
+            return True
+        if chapter is None:
+            listed = was["chapter"] in (title["unlisted_chapters"] or "").split()
+        else:
+            listed = chapter["listed_current"]
+        return title["digest_decides"] and not listed
