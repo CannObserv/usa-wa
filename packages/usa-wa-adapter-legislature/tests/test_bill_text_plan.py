@@ -94,6 +94,16 @@ def test_a_captured_document_whose_list_date_stands_needs_nothing() -> None:
     assert ask_for(_doc(), [_attempt(ATTEMPT_OK, B, served_at(B))], NOW) is None
 
 
+def test_a_text_whose_file_is_gone_is_asked_for_whole() -> None:
+    """The repair for a damaged file: move it out of the store, and the next run fetches it."""
+    held = _attempt(ATTEMPT_OK, B, served_at(B))
+    ask = ask_for(_doc(), [held], NOW, missing={"s"})
+    assert (ask.kind, ask.if_modified_since) == (ASK_NEW, None)
+    assert ask_for(_doc(), [held], NOW, missing={"another"}) is None
+    failed = _attempt(ATTEMPT_ERR, B)
+    assert ask_for(_doc(), [held, *[failed] * 4], NOW, missing={"s"}) is None, "weekly, as ever"
+
+
 def test_a_document_listed_with_no_date_is_captured_once() -> None:
     doc = _doc(modified=None)
     assert ask_for(doc, [], NOW).kind == ASK_NEW

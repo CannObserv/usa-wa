@@ -18,12 +18,13 @@ anywhere confirms what it finished, and a rebuilt host gets a full one from its 
 
 **One bad file holds back only itself.** An object that is missing, unreadable or no longer
 matches its name is refused, reported every night, and named beside its runs in the receipt.
-The repair is by hand: move the file aside, then restore it or fetch it again.
+The repair is by hand: move the file out of the store, and the harvest fetches it again.
 """
 
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 from collections.abc import Callable, Iterable
@@ -35,7 +36,7 @@ from typing import Any
 from clearinghouse_core.rawstore import UnreadableObject
 from clearinghouse_core.receipt import StoreReceipt, write_receipt
 from clearinghouse_core.textstore import TextStore
-from usa_wa_api.backup.gcs import create_object, iso, list_names
+from usa_wa_api.backup.gcs import UPLOAD_TIMEOUT_SECONDS, create_object, iso, list_names
 from usa_wa_api.backup.raw_mirror import SHA_RE, TEXT, scan
 
 
@@ -66,10 +67,10 @@ class _Run:
     objects: tuple[str, ...]
 
 
-def _read_run(key: str, path: Path) -> _Run:
-    """The run whose manifest is ``path``. Raises on a manifest that is damaged."""
+def _read_run(key: str, manifest: bytes) -> _Run:
+    """The run whose ``manifest`` goes by ``key``. Raises on one that is damaged."""
     _, source, _, name = PurePosixPath(key).parts
-    shas = {entry["sha256"] for entry in json.loads(path.read_text())["entries"]} - {None}
+    shas = {entry["sha256"] for entry in json.loads(manifest)["entries"]} - {None}
     if bad := [sha for sha in shas if not SHA_RE.fullmatch(sha)]:
         raise ValueError(f"{key}: not a sha256: {bad[0]!r}")
     prefix = f"{TEXT.prefix}/{source}/objects"
@@ -99,17 +100,27 @@ class _Pass:
         self.runs = self._read_runs()
 
     def _read_runs(self) -> list[_Run]:
-        """Every readable run, oldest first. A damaged manifest is refused here; its objects
-        still go up, as text no run names."""
+        """Every readable run, oldest first. A damaged manifest is refused here. If the bucket
+        holds a copy, that one speaks for the run; if not, its objects go up as text no run
+        names."""
         runs = []
         for key, path in self.files.items():
             if "/runs/" not in key:
                 continue
             try:
-                runs.append(_read_run(key, path))
+                runs.append(_read_run(key, path.read_bytes()))
             except (OSError, ValueError, KeyError, TypeError):
                 self.refused[key] = None
+                if key in self.held:
+                    runs.append(_read_run(key, self._remote(key)))
         return sorted(runs, key=lambda run: (run.run_id, run.source))
+
+    def _remote(self, key: str) -> bytes:
+        """The bucket's copy of ``key``."""
+        body = io.BytesIO()
+        blob = self.client.bucket(self.bucket).blob(key)
+        blob.download_to_file(body, timeout=UPLOAD_TIMEOUT_SECONDS)
+        return body.getvalue()
 
     def loose(self) -> list[str]:
         """The objects here that no readable run names."""

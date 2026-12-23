@@ -64,6 +64,21 @@ def test_a_failed_write_keeps_the_last_receipt(tmp_path, monkeypatch) -> None:
     assert read_receipt(path) == RECEIPT
 
 
+def test_a_receipt_replaced_while_it_is_read_is_still_read(tmp_path, monkeypatch) -> None:
+    """The backup replaces it after every run it uploads: the opened file then has no name
+    left, and is whole all the same."""
+    path = tmp_path / "text.json"
+    write_receipt(path, RECEIPT)
+    real = os.fstat
+
+    def replaced_first(fd):
+        write_receipt(path, RECEIPT)
+        return real(fd)
+
+    monkeypatch.setattr(receipt.os, "fstat", replaced_first)
+    assert read_receipt(path) == RECEIPT
+
+
 def test_a_missing_receipt_says_so(tmp_path) -> None:
     with pytest.raises(FileNotFoundError):
         read_receipt(tmp_path / "text.json")
@@ -89,6 +104,11 @@ class TestTheReaderTrustsNothing:
 
     def test_a_pipe_is_refused_without_waiting_for_a_writer(self, tmp_path) -> None:
         os.mkfifo(tmp_path / "text.json")
+        with pytest.raises(BadReceipt, match="not a plain file"):
+            read_receipt(tmp_path / "text.json")
+
+    def test_a_directory_is_refused(self, tmp_path) -> None:
+        (tmp_path / "text.json").mkdir()
         with pytest.raises(BadReceipt, match="not a plain file"):
             read_receipt(tmp_path / "text.json")
 

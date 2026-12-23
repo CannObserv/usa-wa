@@ -92,9 +92,18 @@ mirror's rules, except:
   60). What is left waits for the next night: `text.left` in the summary, not a failure. A
   night with time for none of it *is* one. About 5,000 files take 9 minutes.
 - **A damaged or missing file holds back only itself.** It is refused, reported every night
-  and named in the receipt. Repair by hand: move the file aside, then copy it from a restore,
-  or let the harvest fetch it again.
+  and named in the receipt. Repair: § below.
 - **No bucket configured** (`USA_WA_TEXT_BUCKET`): skipped, with a warning.
+
+**Repairing a refused file.** Move it out of `text/` (a renamed file inside it is one more
+failure). Then:
+
+- **An object** (`…/objects/…`): the bucket never had it. The harvest asks again for a text whose
+  file is gone: the nightly run for the open biennium, `--mode history --biennium` for an older
+  one ([COMMANDS.md](COMMANDS.md)). If WSL has replaced the text meanwhile, the old one is lost,
+  and the backup goes on saying so each night: there is no way yet to accept a loss.
+- **A run manifest** (`…/runs/…`): copy it back from a `--text-into` restore if the bucket has it.
+  If not, the harvest fetches that run's documents again.
 
 **The receipt**, `/var/lib/usa-wa-receipts/text.json`, tells the pipeline what it may publish;
 the pipeline has no key to ask the bucket itself. It holds the bucket's name, every run whose

@@ -214,6 +214,16 @@ class TestABadObject:
         assert manifest_key(R1) not in bucket.objects
         assert read_receipt(receipt_path).runs == {SOURCE: {R2: []}}
 
+    def test_a_damaged_manifest_the_bucket_holds_keeps_its_run_confirmed(
+        self, root, upload, receipt_path
+    ) -> None:
+        """The bucket's copy says what the run named. The damage is still reported."""
+        harvest_text(root, {"a": b"one"}, run_id=R1)
+        upload()
+        (root / SOURCE / "runs" / f"{R1}.json").write_text("{")
+        assert upload().refused == [manifest_key(R1)]
+        assert read_receipt(receipt_path).runs == {SOURCE: {R1: []}}
+
 
 class TestReceipt:
     def test_it_is_written_from_the_listing_before_the_first_upload(

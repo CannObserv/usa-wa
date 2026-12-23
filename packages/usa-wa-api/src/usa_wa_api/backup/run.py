@@ -213,8 +213,8 @@ def _upload_text(
         failures.append(f"text: the store at {text.root} holds nothing")
     if result.refused:
         failures.append(
-            f"text: {len(result.refused)} file(s) damaged or missing here, not shipped: "
-            f"{_name_some(result.refused)} — move each aside, then restore or fetch it again"
+            f"text: {len(result.refused)} file(s) damaged or missing here: "
+            f"{_name_some(result.refused)} — repair: docs/RECOVERY.md, The text store"
         )
     if result.unrecognized:
         failures.append(

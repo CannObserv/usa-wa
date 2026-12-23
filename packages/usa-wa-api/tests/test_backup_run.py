@@ -206,7 +206,7 @@ class TestTheTextPart:
         counters, _, texts = self.ship(tmp_path, text)
         assert counters["text"]["refused"] == 1
         [failure] = counters["failures"]
-        assert failure.startswith("text: 1 file(s) damaged or missing here, not shipped: ")
+        assert failure.startswith("text: 1 file(s) damaged or missing here: ")
         assert digest in failure
         assert len(texts.objects) == 2
 

@@ -90,7 +90,7 @@ def read_receipt(path: Path) -> StoreReceipt:
 
 
 def _read_plain(path: Path) -> bytes:
-    """The bytes of ``path`` itself: a regular file with one name, of a sane size."""
+    """The bytes of ``path`` itself: a regular file under no other name, of a sane size."""
     try:
         # O_NONBLOCK: opening a pipe would otherwise wait for a writer that never comes.
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
@@ -98,11 +98,15 @@ def _read_plain(path: Path) -> bytes:
         raise
     except OSError as exc:
         raise BadReceipt(f"{path}: not a plain file this user can read: {exc.strerror}") from exc
-    with os.fdopen(fd, "rb") as handle:
+    try:
         info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        # No name left is a receipt replaced since it was opened, and as good as ever.
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink > 1:
             raise BadReceipt(f"{path}: not a plain file")
-        body = handle.read(MAX_BYTES + 1)
+        with os.fdopen(fd, "rb", closefd=False) as handle:
+            body = handle.read(MAX_BYTES + 1)
+    finally:
+        os.close(fd)
     if len(body) > MAX_BYTES:
         raise BadReceipt(f"{path}: more than {MAX_BYTES} bytes")
     return body
