@@ -338,8 +338,11 @@ resource a row was read from, as the catalog's other conformed datasets do (#313
     wire left.** That can happen only if the raw store lost its wires. It is the CR 57 case:
     absence would silently delete facts. As built (#761 PR D), a conformed-tier dbt test
     compares the catalog's last `*_chapters` with the staged snapshot. A chapter that left for
-    another reason never fails the build: one its title's digest stopped naming, or whose whole
-    title left, warns for a night; one that left its title's listing is counted.
+    another reason never fails the build. It warns for a night if its title's digest stopped
+    naming it, its whole title left, or its title has no digest to ask; one that left its
+    title's listing is counted. A snapshot older than the published one warns too.
+  - **A chapter page cut short** (no closing `</html>`) reads as a shorter chapter, so it counts
+    as one that doesn't parse (#761 PR D).
   - **A chapter answered 404 whose title's digest lists it as current** falls back the same way,
     and warns (#761 PR D). A `Repealed.` row, or one that fits no shape, doesn't count: an old
     page must not publish repealed law.

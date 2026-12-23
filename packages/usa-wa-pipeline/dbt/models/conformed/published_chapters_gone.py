@@ -22,12 +22,14 @@ def model(dbt, session):
             latest_published("statute_chapters"),
             records(dbt.ref("stg_statute_titles")),
             records(dbt.ref("stg_statute_chapters")),
+            records(dbt.ref("stg_statute_publications")),
         ),
         *published_chapters.gone_rows(
             "code_chapters",
             latest_published("code_chapters"),
             records(dbt.ref("stg_code_titles")),
             records(dbt.ref("stg_code_chapters")),
+            records(dbt.ref("stg_code_publications")),
         ),
     ]
     return typed_relation(session, rows, published_chapters.GONE_SCHEMA)
