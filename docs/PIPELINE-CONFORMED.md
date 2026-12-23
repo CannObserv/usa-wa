@@ -483,12 +483,11 @@ document_class, document_name, captured_at)`. A file that changes and changes ba
   would refuse every other. To accept the loss for good, delete the copy.
 - **A run that can't be read keeps the versions it gave.** Without the run that brought a newer
   version, the replaced one would read as the newest again. Each staged row names its run
-  (`run_id`), and a row last built from a run whose manifest is damaged or gone joins the
-  history as if it were there, while new runs go on adding theirs. The step names a run that is
-  damaged, or confirmed and gone (`unread_runs`), and exits 4 until it is repaired
-  ([RECOVERY.md](RECOVERY.md) § The text store). An address once given
-  stands unless the receipt lists the object as missing. The memory is the staged table: after a lost duckdb, only what can be read is
-  built.
+  (`run_id`), and a row last built from a run whose manifest is damaged or gone joins the history
+  as if it were there, while new runs go on adding theirs. The step names a run that is damaged, or
+  confirmed and gone (`unread_runs`), and exits 4 until it is repaired ([RECOVERY.md](RECOVERY.md)
+  § The text store). An address once given stands unless the receipt lists the object as missing.
+  The memory is the staged table: after a lost duckdb, only what can be read is built.
 - **An unknown `Class` never fails the build.** Staging warns, and the version is left out.
 - **`superseded_at`** is when the next version was first fetched, confirmed or not. So a document
   can briefly have no open row: its newest text is held but not in the bucket yet.
@@ -504,7 +503,7 @@ document_class, document_name, captured_at)`. A file that changes and changes ba
 Measured 2026-12-23 on the first day's captures: 4,999 versions, all confirmed; no list date and
 served date more than a minute apart; all 1,915 amendments join; 3 bill documents with no
 `bill_key`. The three models add 5 s to the build. 190,000 synthetic versions, about all of
-history, take 9 s.
+history, take 9 s and peak at 1.2 GB of memory with as many read back from the build before.
 
 ## Conformed: the RCW and WAC index (#761)
 
