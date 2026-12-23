@@ -1,6 +1,6 @@
 -- Chapters a title's digest lists as current and its directory listing doesn't name (#761 PR D):
--- no file to read, so their sections are missing. A listing cut short looks like this, and
--- nothing else would say so. Loud, never blocking.
+-- no file to read. One whose page is held falls back to it (ocr_chapters_fell_back); the sections
+-- of any other are missing, and nothing else would say so. Loud, never blocking.
 {{ config(severity='warn') }}
 select title_key, unlisted_chapters
 from {{ ref('stg_statute_titles') }}

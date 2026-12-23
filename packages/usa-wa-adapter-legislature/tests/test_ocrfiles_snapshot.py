@@ -774,8 +774,8 @@ class TestLeftovers:
 
 
 class TestUnlisted:
-    """A chapter the title's digest lists as current and the title's listing doesn't name: a
-    listing cut short reads as one, and nothing else would miss the chapter (#761 PR D)."""
+    """A chapter the title's digest lists as current and the title's listing doesn't name:
+    nothing else would miss it (#761 PR D)."""
 
     async def test_none_where_the_two_agree(self, tmp_path, server) -> None:
         small_rcw().publish(server)
@@ -796,6 +796,46 @@ class TestUnlisted:
         assessment = state.assess(state.anchor())
         assert assessment.unlisted == {"15": ("15.150",)}
         assert assessment.complete  # there is no file to ask for
+        assert "rcw-digest:15.150" not in _verdicts(assessment)  # nor any page held
+
+    async def test_one_whose_page_is_held_falls_back_to_it(self, tmp_path, server) -> None:
+        """As a 404 would: its title says it is current law, so its sections stay."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        old = _state(tmp_path).anchor()
+        rcw.currency = "December 20, 2026"
+        del rcw.titles["15"]["15.140"]
+        rcw.extra_rows = {"15": [("15.140", "HEMP")]}
+        rcw.publish(server)
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        assert assessment.unlisted == {"15": ("15.140",)}
+        member = assessment.member("rcw-digest:15.140")
+        assert (member.verdict, member.wire_anchor) == (VERDICT_FELL_BACK, old)
+        assert member.wire == state.history("rcw-digest:15.140").newest_ok
+        assert member.listed_current
+        assert assessment.absent_held == assessment.unparsed == []
+
+    @pytest.mark.parametrize("how", ["whole", "short", "a row out of shape"])
+    async def test_only_a_digest_read_in_full_says_what_its_title_holds(
+        self, tmp_path, server, how
+    ) -> None:
+        rcw = small_rcw()
+        if how == "a row out of shape":
+            rcw.extra_rows = {"15": [("Chapter 15.150*", "NEW")]}
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        if how == "short":
+            server.files[url].body = server.files[url].body.replace(b"</html>", b"")
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.decided == ({"15", "9A"} if how == "whole" else {"9A"})
 
 
 @pytest.mark.parametrize(

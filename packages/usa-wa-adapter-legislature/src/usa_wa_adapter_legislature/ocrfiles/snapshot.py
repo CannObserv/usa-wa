@@ -18,7 +18,7 @@ per-resource history, oldest first:
   with ``extra.absent`` (review finding 2). It confirms no held wire; the harvest settles a
   resource for its publication on a second one (:meth:`History.absences_since`), and staging
   leaves that chapter out, unless its title's digest still lists it as current: then its newest
-  wire stands in (:meth:`CodeState.lists_as_current`, PR D);
+  wire stands in (PR D);
 - ``unreadable``: a 200 that read as no digest, or a chapter's cut short (:func:`whole`),
   recorded ``err`` with its bytes and ``extra.unreadable`` (review round 5). It
   confirms no held wire and never settles, but the server answered: it ends a run
@@ -117,8 +117,9 @@ NEED_CONFIRM = "confirm"
 #: Confirmed since the anchor (or, once directory dates are proven, its listing date unmoved).
 VERDICT_CURRENT = "current"
 #: A chapter whose newest answer doesn't read, as answers didn't on two UTC days, or that was
-#: answered 404 in two runs while its title's digest still lists it as current: its newest wire
-#: that parses stands in, from the publication that last confirmed it.
+#: answered 404 in two runs, or left out of its title's listing, while its title's digest still
+#: lists it as current: its newest wire that parses stands in, from the publication that last
+#: confirmed it.
 VERDICT_FELL_BACK = "fell-back"
 #: The same, for a chapter with no wire that ever parsed: left out of the snapshot.
 VERDICT_NEVER_PARSED = "never-parsed"
@@ -261,13 +262,13 @@ class Member:
     resource_id: str
     title: str
     chapter: str | None
-    #: The listing's line for it: the digest's URL and directory date.
-    entry: ListingEntry
     verdict: str
     #: Its newest answer since the anchor read as no digest: loud, whatever the verdict.
     unparsed: bool
     #: Answered 404 in two runs since the anchor, whether an older wire stands in or not.
     settled_absent: bool
+    #: Whether its title's digest lists it as current law (a chapter's; :meth:`CodeState.assess`).
+    listed_current: bool
     #: The wire to build from (current or fell back): the newest that parses.
     wire: Attempt | None
     #: The publication that wire belongs to: the snapshot's own unless it fell back, then the
@@ -275,17 +276,17 @@ class Member:
     wire_anchor: Anchor | None
 
 
-def _leftover(resource_id: str, title: str, chapter: str, entry: ListingEntry) -> Member:
+def _leftover(resource_id: str, title: str, chapter: str) -> Member:
     """A chapter not in the code: whatever its digest once answered, nothing is built from it
     and nothing about it is loud."""
     return Member(
         resource_id=resource_id,
         title=title,
         chapter=chapter,
-        entry=entry,
         verdict=VERDICT_LEFTOVER,
         unparsed=False,
         settled_absent=False,
+        listed_current=False,
         wire=None,
         wire_anchor=None,
     )
@@ -304,9 +305,13 @@ class Assessment:
     members: list[Member] = field(default_factory=list)
     #: Titles whose listing said, twice, that they hold nothing (review finding 4).
     empty_titles: list[str] = field(default_factory=list)
-    #: By title, the chapters its digest lists as current and its listing doesn't name: nothing
-    #: to fetch, so they hold nothing incomplete, and staging makes them loud (PR D).
+    #: By title, the chapters its digest lists as current and its listing doesn't name (PR D):
+    #: nothing to fetch, so they hold nothing incomplete, and staging makes them loud. One whose
+    #: page is held falls back to it.
     unlisted: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    #: The titles whose digest says which chapters are in the code: it may decide, and its every
+    #: row read. Elsewhere its silence about a chapter means nothing (PR D review).
+    decided: set[str] = field(default_factory=set)
 
     @property
     def outstanding(self) -> int | None:
@@ -586,22 +591,6 @@ class CodeState:
         digest = parse_digest(wire, self.code.label)
         return (wire, digest) if digest.cite == title and whole(wire) else None
 
-    def lists_as_current(self, title: str, chapter: str, contents: TitleContents, at: str) -> bool:
-        """Whether the title's digest lists ``chapter`` as current law. Stricter than the
-        leftovers' "names it anywhere": a ``Repealed.`` row, or one that fits no shape, never
-        puts an older page back into the published code (PR D)."""
-        decides = self._deciding_digest(title, contents, at)
-        return decides is not None and chapter in {row.cite for row in decides[1].current}
-
-    def _unlisted(self, title: str, contents: TitleContents, at: str) -> tuple[str, ...]:
-        """The chapters the title's digest lists as current and ``contents`` doesn't name: a
-        listing cut short still reads as one (PR D)."""
-        decides = self._deciding_digest(title, contents, at)
-        if decides is None:
-            return ()
-        listed = {chapter for chapter, _entry in contents.chapters}
-        return tuple(row.cite for row in decides[1].current if row.cite not in listed)
-
     def leftovers(self, title: str, contents: TitleContents, at: str) -> frozenset[str]:
         """The listed chapters of ``title`` that its digest doesn't name: not in the code
         (module docstring), so neither asked nor built.
@@ -613,7 +602,11 @@ class CodeState:
         title's chapters out of the law. Nor does it decide on a chapter whose directory is
         newer than its own: the server may write a new chapter first. Otherwise the listing
         decides."""
-        decides = self._deciding_digest(title, contents, at)
+        return self._unnamed(self._deciding_digest(title, contents, at), contents)
+
+    @staticmethod
+    def _unnamed(decides: tuple[bytes, Digest] | None, contents: TitleContents) -> frozenset[str]:
+        """:meth:`leftovers`, of a digest that may decide."""
         if decides is None:
             return frozenset()
         wire, digest = decides
@@ -649,14 +642,18 @@ class CodeState:
         chapter: str | None,
         entry: ListingEntry,
         anchor: Anchor,
-        contents: TitleContents,
+        *,
+        listed_current: bool = False,
     ) -> Member:
+        """A listed digest's standing as of ``anchor``. ``listed_current``: its title's digest
+        lists it as current law, on which a chapter answered 404 keeps its older page. Stricter
+        than the leftovers' "names it anywhere": a ``Repealed.`` row, or one that fits no shape,
+        never puts an old page back into the published code (PR D)."""
         history = self.history(resource_id)
         wire, wire_anchor = history.newest_ok, None
         gone = settled(history, anchor.at)
         if gone:
-            stands_in = chapter is not None and wire is not None
-            stands_in = stands_in and self.lists_as_current(title, chapter, contents, anchor.at)
+            stands_in = listed_current and wire is not None
             verdict = VERDICT_FELL_BACK if stands_in else VERDICT_ABSENT
         elif self.need(resource_id, entry.modified, anchor) is None:
             verdict = VERDICT_CURRENT
@@ -674,12 +671,31 @@ class CodeState:
             resource_id=resource_id,
             title=title,
             chapter=chapter,
-            entry=entry,
             verdict=verdict,
             unparsed=answers_unread(history, anchor.at),
             settled_absent=gone,
+            listed_current=listed_current,
             wire=wire,
             wire_anchor=wire_anchor,
+        )
+
+    def _undirected(self, title: str, chapter: str) -> Member | None:
+        """A chapter the title's digest lists as current and its listing doesn't name: its newest
+        page stands in, as for one answered 404; ``None`` with none held (PR D review)."""
+        rid = chapter_digest_id(self.code.cite, chapter)
+        history = self.history(rid)
+        if history.newest_ok is None:
+            return None
+        return Member(
+            resource_id=rid,
+            title=title,
+            chapter=chapter,
+            verdict=VERDICT_FELL_BACK,
+            unparsed=False,
+            settled_absent=False,
+            listed_current=True,
+            wire=history.newest_ok,
+            wire_anchor=self.anchor_at(history.newest_confirmation.fetched_at),
         )
 
     # -- the snapshot -----------------------------------------------------------------------
@@ -702,22 +718,29 @@ class CodeState:
             assessment.contents[title] = contents
             if contents.digest is None and not contents.chapters:
                 assessment.empty_titles.append(title)
-            unlisted = self._unlisted(title, contents, anchor.at)
-            if unlisted:
-                assessment.unlisted[title] = unlisted
-            leftovers = self.leftovers(title, contents, anchor.at)
+            decides = self._deciding_digest(title, contents, anchor.at)
+            current = {} if decides is None else {row.cite: None for row in decides[1].current}
+            if decides is not None and not decides[1].unread:
+                assessment.decided.add(title)
+            leftovers = self._unnamed(decides, contents)
             for chapter, entry in contents.chapters:
                 rid = chapter_digest_id(cite, chapter)
                 if chapter in leftovers:
-                    member = _leftover(rid, title, chapter, entry)
+                    member = _leftover(rid, title, chapter)
                 else:
-                    member = self._member(rid, title, chapter, entry, anchor, contents)
+                    member = self._member(
+                        rid, title, chapter, entry, anchor, listed_current=chapter in current
+                    )
                 assessment.members.append(member)
+            listed = {chapter for chapter, _entry in contents.chapters}
+            unlisted = tuple(chapter for chapter in current if chapter not in listed)
+            if unlisted:
+                assessment.unlisted[title] = unlisted
+                held = (self._undirected(title, chapter) for chapter in unlisted)
+                assessment.members += [member for member in held if member is not None]
             if contents.digest is not None:
                 rid = title_digest_id(cite, title)
-                assessment.members.append(
-                    self._member(rid, title, None, contents.digest, anchor, contents)
-                )
+                assessment.members.append(self._member(rid, title, None, contents.digest, anchor))
         return assessment
 
     def newest_complete(self) -> Assessment | None:

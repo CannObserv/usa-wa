@@ -514,7 +514,8 @@ Structural keys, the cite as printed (`rcw:69.50.4011`, and `rcw:62A.1-101` in t
 Commercial Code), no registry kind.
 
 - **Chapters that built:** `current`, or `fell-back` to their newest wire that parses: their
-  newest answers didn't read, or were 404s though their title's digest lists them as current. A
+  newest answers didn't read; or were 404s, or their title's listing left them out, though its
+  digest lists them as current. A
   never-parsed or absent chapter is left out; its staging warn is the signal. A `leftover` (a
   chapter its title's digest doesn't name) is not in the code, and is left out.
 - **Current sections only.** A cite a digest lists twice (a section amended more than once
@@ -532,20 +533,25 @@ Commercial Code), no registry kind.
 **A published chapter leaves only for a reason the source gives.** Absence retracts, and the
 shrink gate passes anything under 10%, so `published_chapters_gone`
 (`conformed/published_chapters.py`, not published) lists each chapter of the catalog's last
-`*_chapters` that this build doesn't have. It reads the publisher's tree
+`*_chapters` that this build leaves out or empties. It reads the publisher's tree
 (`published_read.latest_published`); a hermetic build, or one before the first publish, compares
 nothing.
 
 | Reason | What happened | Sounds as |
 |---|---|---|
-| `lost` | no page of it that read is held, or its code stages no snapshot, or it came with a publication the store no longer holds (`raw/` restored from an earlier backup) | `published_chapters_lost` **fails the build**, so nothing publishes. Restore a newer `raw/` ([RECOVERY.md](RECOVERY.md)), or fetch again: `ocrfiles.raw_harvest --mode backfill` until `complete` |
-| `leftover` | its title's digest stopped naming it | `published_chapters_left` warns. The one check on a digest that looks whole and isn't |
+| `lost` | no page of it that read is held, and nothing current says it left the code: the raw store lost wires | `published_chapters_lost` **fails the build**, so nothing publishes |
+| `leftover` | its title's digest stopped naming it: it left, or that digest looks whole and isn't | `published_chapters_left` warns |
 | `title-unlisted` | its whole title left the root listing | the same |
-| `unconfirmed` | its title's listing stopped naming it, and the title has no digest to ask (a listing served empty) or the snapshot is older than the published one, which the store still knows | the same |
-| `older` | the snapshot is older than the published one: sections may go with no chapter missing | the same, one row |
-| `unread` | the catalog's version has no file, so nothing was compared | the same |
-| `unlisted` | its title's listing stopped naming it: how a chapter properly leaves | `published_chapters_unlisted`, counted only (`INFORMATIONAL_NODES`) |
-| `absent` | 404 in two runs, and no older page may stand in | `ocr_digests_absent` warns already |
+| `unconfirmed` | its title's listing stopped naming it, and the title's digest can't say (missing, cut short, a row unread) or the snapshot is older than the published one | the same |
+| `emptied` | still published, but it had sections and its page has no row of any kind | the same |
+| `older` | the snapshot is older than the published one, so newer sections go too: one row, no chapter | the same |
+| `unread` | the catalog's version has no file, so nothing was compared: one row, no chapter | the same |
+| `unlisted` | its title's listing and digest both stopped naming it: how a chapter properly leaves | `published_chapters_unlisted`, counted only (`INFORMATIONAL_NODES`) |
+| `absent`, `never-parsed` | no page may stand in, or none ever read | their own `ocr_` warns |
+
+**Repairing a `lost`:** restore a newer `raw/` ([RECOVERY.md](RECOVERY.md)), or fetch again
+(`ocrfiles.raw_harvest --mode backfill` until `complete`). If nobody can get the page back,
+except that chapter in `published_chapters_lost.sql`, in a reviewed commit that says why.
 
 A departure sounds for one night: the version published after it no longer has the chapter.
 

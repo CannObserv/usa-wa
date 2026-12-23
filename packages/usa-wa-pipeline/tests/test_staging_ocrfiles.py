@@ -260,7 +260,7 @@ class TestSnapshots:
         assert chapter["caption"] == "HEMP PRODUCTION"
         assert chapter["wire_currency_date"] == date(2026, 12, 9)
         assert chapter["currency_date"] == date(2026, 12, 20)
-        assert chapter["has_wire"] is True
+        assert chapter["listed_current"] is True
         sections = ocrfiles.section_rows(_store(tmp_path), STATUTE)
         assert {r["wire_currency_date"] for r in sections if r["chapter_key"] == "rcw:15.140"} == {
             date(2026, 12, 9)
@@ -271,16 +271,20 @@ class TestSnapshots:
         chapter = self._gone(tmp_path, repealed={"15.140"})
         assert chapter["status"] == "absent"
         assert chapter["caption"] is None
-        assert chapter["has_wire"] is True
+        assert chapter["listed_current"] is False
 
-    def test_has_wire_says_whether_a_page_that_read_is_held_at_all(self, tmp_path) -> None:
+    def test_digest_rows_counts_every_row_of_the_page_read(self, tmp_path) -> None:
+        tree = _rcw()
+        tree.titles["9A"]["9A.04"] = ("RESERVED", [])
+        Recorder(tmp_path, STATUTE).publish(tree, at(1), skip={"rcw-digest:15.14"})
         recorder = Recorder(tmp_path, STATUTE)
-        recorder.publish(_rcw(), at(1), skip={"rcw-digest:15.140"})
         for day in (1, 2):
-            recorder.answer("rcw-digest:15.140", at(day, 9), "unreadable")
+            recorder._runs += 10
+            recorder.answer("rcw-digest:15.14", at(day, 9), "unreadable")
         chapters = _by(ocrfiles.chapter_rows(_store(tmp_path), STATUTE), "chapter_key")
-        assert chapters["rcw:15.140"]["has_wire"] is False
-        assert chapters["rcw:15.14"]["has_wire"] is True
+        assert chapters["rcw:15.140"]["digest_rows"] == 3  # the repealed one too
+        assert chapters["rcw:9A.04"]["digest_rows"] == 0
+        assert chapters["rcw:15.14"]["digest_rows"] is None  # no page read
 
     def test_a_title_names_the_chapters_its_listing_leaves_out(self, tmp_path) -> None:
         tree = _rcw()
@@ -289,6 +293,16 @@ class TestSnapshots:
         titles = _by(ocrfiles.title_rows(_store(tmp_path), STATUTE), "title_key")
         assert titles["rcw:15"]["unlisted_chapters"] == "15.140"
         assert titles["rcw:9A"]["unlisted_chapters"] is None
+        assert titles["rcw:15"]["digest_decides"] is True
+
+    def test_a_title_whose_digest_leaves_a_row_unread_decides_nothing(self, tmp_path) -> None:
+        tree = _rcw()
+        tree.titles["15"]["Chapter 15.150*"] = ("NEW", [])
+        tree.unlisted = {"Chapter 15.150*"}
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        titles = _by(ocrfiles.title_rows(_store(tmp_path), STATUTE), "title_key")
+        assert titles["rcw:15"]["digest_decides"] is False
+        assert titles["rcw:9A"]["digest_decides"] is True
 
     def test_a_title_digest_settled_absent_has_no_source_url(self, tmp_path) -> None:
         """Spec § Dataset contracts: caption and source_url are null (PR B review)."""
