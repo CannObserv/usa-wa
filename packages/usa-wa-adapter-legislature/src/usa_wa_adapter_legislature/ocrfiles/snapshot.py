@@ -314,8 +314,9 @@ class Assessment:
     #: nothing to fetch, so they hold nothing incomplete, and staging makes them loud. One whose
     #: page is held falls back to it.
     unlisted: dict[str, tuple[str, ...]] = field(default_factory=dict)
-    #: The titles whose digest says which chapters are in the code: it may decide, and its every
-    #: row read. Elsewhere its silence about a chapter means nothing (PR D review).
+    #: The titles whose digest says which chapters are in the code: it may decide, it lists one
+    #: of the listing's own, and its every row read. Elsewhere its silence about a chapter means
+    #: nothing (PR D review).
     decided: set[str] = field(default_factory=set)
 
     @property
@@ -736,7 +737,8 @@ class CodeState:
                 assessment.empty_titles.append(title)
             decides = self._deciding_digest(title, contents, anchor.at)
             current = {} if decides is None else {row.cite: None for row in decides[1].current}
-            if decides is not None and not decides[1].unread:
+            listed = {chapter for chapter, _entry in contents.chapters}
+            if not listed.isdisjoint(current) and not decides[1].unread:
                 assessment.decided.add(title)
             leftovers = self._unnamed(decides, contents)
             for chapter, entry in contents.chapters:
@@ -748,7 +750,6 @@ class CodeState:
                         rid, title, chapter, entry, anchor, listed_current=chapter in current
                     )
                 assessment.members.append(member)
-            listed = {chapter for chapter, _entry in contents.chapters}
             unlisted = tuple(chapter for chapter in current if chapter not in listed)
             if unlisted:
                 assessment.unlisted[title] = unlisted

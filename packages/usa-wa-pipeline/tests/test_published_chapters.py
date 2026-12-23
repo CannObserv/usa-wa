@@ -164,6 +164,7 @@ class TestReasons:
         tree.titles["15"]["Chapter 15.140*"] = ("HEMP", [])
         tree.unlisted = {"Chapter 15.140*"}
         Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        assert _reasons(_gone(tmp_path)) == {"rcw:15.140": "lost"}  # and no page of it is held
         assert _reasons(_gone(tmp_path, _held(tmp_path, "15.140"))) == {"rcw:15.140": "unconfirmed"}
 
     def test_one_whose_title_lists_no_digest_is_unconfirmed(self, tmp_path) -> None:
@@ -250,6 +251,31 @@ class TestReasons:
             "rcw:15.150": "lost",
             "rcw:15.160": "unconfirmed",
         }
+
+    @pytest.mark.parametrize("how", ["leftover", "absent"])
+    def test_an_older_title_digest_says_nothing_of_a_chapter_added_since(
+        self, tmp_path, how
+    ) -> None:
+        """Its directory was there before its title named it, and no page of it is held."""
+        tree = _tree()
+        tree.unnamed = {"15.140"} if how == "leftover" else set()
+        tree.repealed = {"15.140"} if how == "absent" else set()
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(tree, at(1), skip={"rcw-digest:15.140"})
+        for day in (1, 2):
+            recorder.answer("rcw-digest:15.140", at(day, 9), "absent")
+        published = _published(currency="2026-12-20")
+        assert _reasons(_gone(tmp_path, published)) == {None: "older", "rcw:15.140": "lost"}
+
+    def test_a_page_whose_manifest_is_gone_is_not_held(self, tmp_path) -> None:
+        """``latest.json`` still names it; staging reads the manifests, and can't see it."""
+        recorder = Recorder(tmp_path, STATUTE)
+        recorder.publish(_tree(), at(1))
+        published = _held(tmp_path, "15.150")
+        published.rows[:] = _published(*CHAPTERS, "15.150", currency="2026-12-20").rows
+        assert _reasons(_gone(tmp_path, published))["rcw:15.150"] == "unconfirmed"
+        (recorder.store.root / STATUTE.slug / "runs" / "earlier.json").unlink()
+        assert _reasons(_gone(tmp_path, published))["rcw:15.150"] == "lost"
 
     def test_an_older_snapshot_is_said_even_when_no_chapter_is_missing(self, tmp_path) -> None:
         """Its chapters may still have lost the sections the newer one added."""
