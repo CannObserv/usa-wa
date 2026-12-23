@@ -273,18 +273,47 @@ def _two_versions(tmp_path) -> tuple[TextStore, str, str, list[dict[str, Any]]]:
     return store, first, second, _rows(store, _receipt({first: [], second: []}))
 
 
-@pytest.mark.parametrize("in_receipt", [True, False], ids=["confirmed", "never uploaded"])
+@pytest.mark.parametrize("uploaded", [True, False], ids=["confirmed", "never uploaded"])
 @pytest.mark.parametrize("damage", ["damaged", "gone"])
-def test_a_run_that_cannot_be_read_keeps_the_versions_it_gave(tmp_path, damage, in_receipt) -> None:
+def test_a_run_that_cannot_be_read_keeps_the_versions_it_gave(tmp_path, damage, uploaded) -> None:
     """Built from the rest alone, a replaced text would be the newest one again (CR 1, 2)."""
-    store, first, second, built = _two_versions(tmp_path)
+    store, first, second, _ = _two_versions(tmp_path)
+    receipt = _receipt({first: [], **({second: []} if uploaded else {})})
+    built = _rows(store, receipt)
+    assert (built[1]["raw_uri"] is not None) == uploaded
     path = store.runs_dir / f"{second}.json"
     path.write_text("{") if damage == "damaged" else path.unlink()
-    receipt = _receipt({first: [], **({second: []} if in_receipt else {})})
-    old, new = bill_text.version_rows(store, receipt, built=built)
-    assert old == built[0]
-    assert {**new, "raw_uri": built[1]["raw_uri"]} == built[1]
-    assert (new["raw_uri"] is not None) == in_receipt
+    assert bill_text.version_rows(store, receipt, built=built) == built
+
+
+def test_an_address_once_given_stands_though_no_receipt_names_its_run(tmp_path) -> None:
+    """Nothing in the bucket is deleted, so a published version isn't withdrawn because its
+    run was lost here and the loss accepted (CR 3)."""
+    store, first, second, built = _two_versions(tmp_path)
+    (store.runs_dir / f"{first}.json").unlink()
+    assert bill_text.version_rows(store, _receipt({second: []}), built=built) == built
+
+
+def test_an_address_stands_when_the_run_that_confirmed_it_is_damaged(tmp_path) -> None:
+    """The version names the run that first brought its bytes, lost before its upload; a later
+    run confirmed them, and is the one damaged now (CR 3)."""
+    store = _store(tmp_path)
+    lost = _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
+    built = _rows(store, _receipt({}))
+    (store.runs_dir / f"{lost}.json").unlink()
+    again = _run(store, "2027-01-02T08:45:00", (RID, b"one", {}))
+    receipt = _receipt({again: []})
+    built = bill_text.version_rows(store, receipt, built=built)
+    assert (built[0]["run_id"], built[0]["raw_uri"] is not None) == (lost, True)
+    (store.runs_dir / f"{again}.json").write_text("{")
+    assert bill_text.version_rows(store, receipt, built=built) == built
+
+
+def test_an_address_the_receipt_says_is_missing_is_withdrawn(tmp_path) -> None:
+    store, first, second, built = _two_versions(tmp_path)
+    receipt = _receipt({first: [built[0]["raw_sha256"]], second: []})
+    rows = bill_text.version_rows(store, receipt, built=built)
+    assert [r["raw_uri"] for r in rows] == [None, built[1]["raw_uri"]]
 
 
 def test_a_document_goes_on_from_a_version_whose_run_is_lost(tmp_path) -> None:

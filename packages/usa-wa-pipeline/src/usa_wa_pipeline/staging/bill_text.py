@@ -20,7 +20,8 @@ this host, joins the history as if the run were still there. A run that can be r
 read, so nothing wrong is carried past its repair. A damaged manifest never fails the build,
 which would hold back every other dataset; the nightly's ``text_receipt`` step names it.
 
-**With no receipt at all, an address given before stands:** nothing in the bucket is deleted.
+**An address once given stands,** whatever run or receipt is lost, because nothing in the bucket
+is deleted. Only a receipt that lists the object as missing takes it away.
 """
 
 from __future__ import annotations
@@ -229,18 +230,18 @@ def _addresses(
     store: RawStore, receipt: StoreReceipt | None, history: _History, built: list[Row]
 ) -> dict[str, str]:
     """Confirmed hash → its address in the bucket. A hash is confirmed by any run the receipt
-    names, unless it is listed there as missing: the address names the bytes, not the run that
-    sent them. With no receipt, by the build before."""
+    names: the address names the bytes, not the run that sent them. One given an address by the
+    build before keeps it. The receipt takes one away only by listing it as missing."""
+    addresses = {row["raw_sha256"]: row["raw_uri"] for row in built if row["raw_uri"]}
     if receipt is None:
-        return {row["raw_sha256"]: row["raw_uri"] for row in built if row["raw_uri"]}
+        return addresses
     runs = receipt.runs.get(store.source, {})
-    confirmed = {
-        capture.sha256
-        for document in history.documents.values()
-        for capture in document.captures
-        if capture.run_id in runs
-    }
-    return {sha: _raw_uri(store, receipt, sha) for sha in confirmed.difference(*runs.values())}
+    for document in history.documents.values():
+        for capture in document.captures:
+            if capture.run_id in runs:
+                addresses[capture.sha256] = _raw_uri(store, receipt, capture.sha256)
+    missing = set().union(*runs.values())
+    return {sha: uri for sha, uri in addresses.items() if sha not in missing}
 
 
 def _versions(document: _Document) -> list[_Entry]:
@@ -283,7 +284,7 @@ def version_rows(
     store: RawStore, receipt: StoreReceipt | None, *, built: list[Row] | None = None
 ) -> list[Row]:
     """Every version of every document held, by document, oldest first. ``built`` is the rows
-    of the build before, for the runs that can't be read now."""
+    of the build before, for the runs that can't be read now and the addresses given."""
     built = built or []
     history = _read(store, receipt)
     carried = [row for row in built if row["run_id"] not in history.read]

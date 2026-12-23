@@ -106,9 +106,11 @@ failure). Then:
   lost, and the backup goes on saying so each night: there is no way yet to accept a loss.
 - **A run manifest** (`…/runs/…`): copy it back from a `--text-into` restore if the bucket has it.
   If not, move the damaged file out: the harvest fetches that run's documents again, and the
-  pipeline goes on carrying the versions it built from the run, with their dates. If the receipt
-  had confirmed the run, also delete `data/text-receipt.json`, or every later receipt is refused
-  for no longer naming it.
+  pipeline goes on carrying the versions it built from the run, with their dates and addresses.
+  If the receipt had confirmed the run, every later one is refused for no longer naming it:
+  delete `data/text-receipt.json` too, but only **after the next backup**, or the next pipeline
+  run copies the old receipt back. A text the run brought that was replaced before the run was
+  uploaded is never published: its bytes may reach the bucket, but no run there names them.
 
 **The receipt**, `/var/lib/usa-wa-receipts/text.json`, tells the pipeline what it may publish;
 the pipeline has no key to ask the bucket itself. It holds the bucket's name, every run whose
