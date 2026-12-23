@@ -191,13 +191,14 @@ nothing.
 
 | Model | Key | Notes |
 |---|---|---|
-| `stg_{statute,code}_titles` | title_key | one per title the root listing names; `caption` from the title digest; `digest_status` `current` or `absent` (404 in two runs), null when the title lists no digest |
-| `stg_{statute,code}_chapters` | chapter_key | one per chapter the title listings name, with its verdict: `current`; `fell-back`, built from its newest wire that parses (its newest answers didn't read, on two UTC days); `never-parsed`; `absent`; `leftover`, a chapter its title's digest doesn't name, so not in the code (spec § Snapshots): never asked, no sections, `resource_id` that title digest. `wire_currency_date` is the publication of the wire read (the owner's stamping, 2026-12-22), `currency_date` the snapshot's. `digest_cite` and `unread_rows`: the digest's own cite (null where its heading names no chapter: Title 62A's `Article 1`), and its current list's rows that fit no shape (CR 57); `unread_after_list` counts those in a later table |
+| `stg_{statute,code}_titles` | title_key | one per title the root listing names; `caption` from the title digest; `digest_status` `current` or `absent` (404 in two runs), null when the title lists no digest; `unlisted_chapters`, the chapters that digest lists as current and the title's listing doesn't name |
+| `stg_{statute,code}_chapters` | chapter_key | one per chapter the title listings name, with its verdict: `current`; `fell-back`, built from its newest wire that parses (its newest answers didn't read, on two UTC days, or were 404s in two runs though its title's digest lists it as current); `never-parsed`; `absent`; `leftover`, a chapter its title's digest doesn't name, so not in the code (spec § Snapshots): never asked, no sections, `resource_id` that title digest. `has_wire`: whether any page of it that read is held. `wire_currency_date` is the publication of the wire read (the owner's stamping, 2026-12-22), `currency_date` the snapshot's. `digest_cite` and `unread_rows`: the digest's own cite (null where its heading names no chapter: Title 62A's `Article 1`), and its current list's rows that fit no shape (CR 57); `unread_after_list` counts those in a later table |
 | `stg_{statute,code}_sections` | (chapter_key, ordinal) | every row of every chapter with a wire, in legal order, the retired kept for P3 (`retired`: `repealed`, `expired`, `decodified`, `recodified`, `formerly-codified`) |
 | `stg_{statute,code}_publications` | currency_date | every currency date a readable publish-info wire said, at its first fetch, complete or not |
 
 **Loud, never blocking** (spec § How the gates apply): `ocr_chapters_fell_back`,
 `ocr_chapters_never_parsed`, `ocr_chapters_unread_rows`, `ocr_digests_absent`,
+`ocr_titles_unlisted_chapters` (a listing cut short still reads as one),
 `ocr_chapters_cite_mismatch` and `ocr_sections_duplicate_cites` are warns, so `build_warnings`
 fails the nightly after publish and nothing else is held. An unread row may be a lost section
 (Title 62A lost 656 until its hyphenated cites were read), so any is loud, but one past the

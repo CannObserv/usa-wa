@@ -28,12 +28,13 @@ biennium: while the built duckdb stages no sponsors for it, the warning is count
 stage. Once sponsors stage, the entry is stale and degrades the stage until it is removed —
 the #333 ``ACCEPTED_OUTAGES`` pattern.
 
-**Informational nodes (#501 D7).** One warn is a list, not news: the seat-occupancy MAY
+**Informational nodes (#501 D7).** Some warns are a list, not news. The seat-occupancy MAY
 tier names every pair whose outer bounds overlap — power-map's like-for-like cross-check —
 and is never empty, since a succession dated only to a month, or not at all, may overlap
-by the width of what is unknown. ``INFORMATIONAL_NODES`` names it; its warn is counted in
-``informational`` and logged ``dbt_build_informational_warning`` with its row count, and
-does not fail the stage. Any other status on it still does.
+by the width of what is unknown. A chapter that left the RCW's or the WAC's listings (#761) is
+the source's own change. ``INFORMATIONAL_NODES`` names both; their warns are counted in
+``informational`` and logged ``dbt_build_informational_warning`` with their row counts, and
+do not fail the stage. Any other status on them still does.
 
 Exit ``0`` every node passed (or warned under an acceptance, or informationally) · ``1`` a
 node warned (or any other non-clean status) · ``4`` degraded — no results file, no nodes
@@ -107,6 +108,10 @@ INFORMATIONAL_NODES: dict[str, str] = {
     "test.usa_wa_pipeline.assignments_seat_occupancy_may": (
         "the may tier lists every seat pair whose outer bounds overlap (#501 D7): "
         "power-map's cross-check, never empty; the certain tier is the gate"
+    ),
+    "test.usa_wa_pipeline.published_chapters_unlisted": (
+        "a chapter that left its title's listing has left the code (#761): expected news of the "
+        "source, counted; a loss fails the build and a doubtful departure warns"
     ),
 }
 

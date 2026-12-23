@@ -32,6 +32,7 @@ from usa_wa_pipeline.conformed.namesakes import (
     STALE_ENTRY_SCHEMA,
     STALE_NAMESAKE_SCHEMA,
 )
+from usa_wa_pipeline.conformed.published_chapters import GONE_SCHEMA
 from usa_wa_pipeline.conformed.roles import ROLE_SCHEMA
 from usa_wa_pipeline.conformed.spans import ASSIGNMENT_SCHEMA
 from usa_wa_pipeline.conformed.winners import SEAT_WINNER_SCHEMA
@@ -115,6 +116,7 @@ MODEL_SCHEMAS = {
     "person_name_collisions": COLLISION_SCHEMA,
     "person_namesake_stale_entries": STALE_NAMESAKE_SCHEMA,
     "persons": PERSON_SCHEMA,
+    "published_chapters_gone": GONE_SCHEMA,
     "roles": ROLE_SCHEMA,
     "role_periods": ROLE_PERIOD_SCHEMA,
     "seat_winners": SEAT_WINNER_SCHEMA,

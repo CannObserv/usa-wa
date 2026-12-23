@@ -43,6 +43,13 @@ from usa_wa_pipeline.conformed.legislation import (
     SPONSOR_OBSERVATIONS,
     SPONSOR_TYPES,
 )
+from usa_wa_pipeline.conformed.ocrfiles import (
+    CHAPTER_SCHEMA,
+    CODE_PUBLICATION_SCHEMA,
+    SECTION_SCHEMA,
+    STATUTE_PUBLICATION_SCHEMA,
+    TITLE_SCHEMA,
+)
 from usa_wa_pipeline.conformed.roles import OFFICER_ROLES
 from usa_wa_pipeline.publish import PUBLISHED_DATASETS
 from usa_wa_pipeline.staging.caucus import CAUCUS_OFFICER_SCHEMA
@@ -208,6 +215,14 @@ LEGISLATION_DATASETS = (
 )
 
 
+#: The RCW and WAC index (#761), P1's eight.
+OCR_DATASETS = tuple(
+    f"{code}_{table}"
+    for code in ("statute", "code")
+    for table in ("titles", "chapters", "sections", "publications")
+)
+
+
 def _accepted_values(model: str, column: str) -> tuple[str, ...]:
     schema = yaml.safe_load(_SCHEMA_YML.read_text())
     (entry,) = [m for m in schema["models"] if m["name"] == model]
@@ -252,6 +267,7 @@ def test_only_the_new_vocabularies_declare_an_enum() -> None:
         "role_periods",
         *LEGISLATION_DATASETS,
         "amendments",
+        *OCR_DATASETS,
         "stg_wsl_sponsors",
         "stg_wsl_first_seen",
     ],
@@ -286,14 +302,48 @@ def test_the_amendment_staging_is_not_published() -> None:
     assert not {n for n in names if n.startswith("stg_wsl_amendment")}
 
 
-def test_the_ocr_index_is_not_published_yet() -> None:
-    """#761, spec § How the gates apply: the P1 datasets join the catalog only once the
-    backfill's first snapshot is complete, in a later change that sets their floors from
-    the measured counts. Until then the backfill nights publish nothing for them."""
-    names = {d.name for d in PUBLISHED_DATASETS}
-    assert not {
-        n for n in names if n.startswith(("statute_", "code_", "stg_statute_", "stg_code_"))
+@pytest.mark.parametrize("name", OCR_DATASETS)
+def test_the_ocr_index_is_a_conformed_first_release_in_one_file(name: str) -> None:
+    """#761, spec § Dataset contracts. Unpartitioned: the statute_/code_ split divides them
+    already, and Observo reads ``<name>/<version>/data.csv`` (observo#1087)."""
+    dataset = _dataset(name)
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert dataset.partition_by is None
+
+
+def test_the_ocr_releases_are_the_models_columns() -> None:
+    tables = {
+        "titles": TITLE_SCHEMA,
+        "chapters": CHAPTER_SCHEMA,
+        "sections": SECTION_SCHEMA,
     }
+    schemas = {f"{code}_{t}": s for code in ("statute", "code") for t, s in tables.items()}
+    schemas["statute_publications"] = STATUTE_PUBLICATION_SCHEMA
+    schemas["code_publications"] = CODE_PUBLICATION_SCHEMA
+    assert set(schemas) == set(OCR_DATASETS)
+    for name, schema in schemas.items():
+        assert _dataset(name).columns == tuple(schema), name
+
+
+def test_the_ocr_staging_and_its_gate_are_not_published() -> None:
+    """Staging keeps the retired rows and the verdicts, as the lineage surface; the gate's
+    table is a work order."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not {n for n in names if n.startswith(("stg_statute_", "stg_code_"))}
+    assert "published_chapters_gone" not in names
+
+
+def test_the_statute_floors_are_the_first_complete_build_less_a_margin() -> None:
+    """The RCW of 2026-12-09, complete: 101 titles, 2,785 chapters, 52,037 sections (#472: about
+    95%). A publications table only grows, so its floor is that there is one."""
+    floors = {d.name: d.min_rows for d in PUBLISHED_DATASETS if d.name.startswith("statute_")}
+    assert floors == {
+        "statute_titles": 95,
+        "statute_chapters": 2640,
+        "statute_sections": 49400,
+        "statute_publications": 1,
+    }
+    assert _dataset("code_publications").min_rows == 1
 
 
 def test_the_document_versions_are_not_published_yet() -> None:

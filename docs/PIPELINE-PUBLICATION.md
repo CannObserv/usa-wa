@@ -45,7 +45,7 @@ tier is published rather than inferred:
 | Tier | Datasets | Contract |
 |---|---|---|
 | `staging` | `stg_*` | The triage/lineage surface — one row per wire, source coordinates attached |
-| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719) | The subscriber contract; schema-stable, semver'd |
+| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719), the RCW and WAC index (`statute_*` and `code_*`: `titles`, `chapters`, `sections`, `publications`, #761) | The subscriber contract; schema-stable, semver'd |
 | `internal` | `citations` | Published bytes, no stability promise; its columns follow the API, not consumers |
 
 A fourth tier, `cutover`, held one dataset — `pm_anchors`, the PM crosswalk
@@ -124,9 +124,11 @@ catalog is not part of the contract.
 **Why skip-if-unchanged is not enough.** It stops a *quiet* dataset from minting,
 but not every dataset is quiet. `stg_raw_fetches` is the ledger of the daily
 fetches, so it mints every day by construction (106 versions by 2026-11-30). The
-answer is one uniform rule with no per-dataset exemption, for the same reason a
-parser never keys on an exact upstream string: an exemption by name does not
-survive a rename.
+RCW and WAC index is the opposite case, quiet but whole: every row carries its publication's
+`currency_date`, so one new publication rewrites the file (`statute_sections`, 15 MB; the WAC
+republishes twice a month). The answer is one uniform rule with no per-dataset
+exemption, for the same reason a parser never keys on an exact upstream string: an
+exemption by name does not survive a rename.
 
 **The rule.** A pruner may remove a version only if it is none of the following:
 
