@@ -10,8 +10,12 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import duckdb
+import pytest
+
 from clearinghouse_core.receipt import StoreReceipt
 from clearinghouse_core.textstore import TextStore
+from usa_wa_pipeline.frames import typed_relation
 from usa_wa_pipeline.staging import bill_text
 
 B = "2025-26"
@@ -237,11 +241,71 @@ def test_a_pdf_off_the_file_server_keeps_its_listed_url(tmp_path) -> None:
     assert _rows(store)[0]["pdf_url"] == "http://example.test/a b.pdf"
 
 
-def test_a_manifest_that_does_not_parse_costs_its_own_rows_only(tmp_path) -> None:
+DAMAGE = {
+    "cut short": b'{"entries": [',
+    "not text": b'{"entries": "\xff"}',
+    "another shape": b"[]",
+    "no entries": b'{"run_id": "r"}',
+    "an entry without its list row": (
+        b'{"run_id": "r", "entries": [{"resource_id": "bill-text:2025-26:Bills:1", "sha256": "a",'
+        b' "status": "ok", "bytes": 1, "url": "u", "fetched_at": "2027-01-02T08:45:00Z"}]}'
+    ),
+}
+
+
+@pytest.mark.parametrize("body", DAMAGE.values(), ids=DAMAGE)
+def test_a_damaged_manifest_never_fails_the_build(tmp_path, body) -> None:
+    """A failed staging model would hold back every dataset, the legislators' included."""
+    store = _store(tmp_path)
+    run = _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
+    (store.runs_dir / "20270102.json").write_bytes(body)
+    assert [r["resource_id"] for r in _rows(store)] == [RID]
+    assert bill_text.unread_runs(store, None) == ["20270102"]
+    assert bill_text.unread_runs(store, _receipt({run: []})) == ["20270102"]
+
+
+def test_a_history_with_a_run_missing_keeps_the_last_good_versions(tmp_path) -> None:
+    """Built from the rest, a replaced text would be the newest one again (CR 1)."""
     store = _store(tmp_path)
     _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
-    (store.runs_dir / "20270102.json").write_text('{"entries": [')
-    assert len(_rows(store)) == 1
+    second = _run(store, "2027-01-02T08:45:00", (RID, b"two", {}))
+    good = _rows(store)
+    assert [r["superseded_at"] is None for r in good] == [False, True]
+    (store.runs_dir / f"{second}.json").write_text("{")
+    assert bill_text.version_rows(store, None, last_good=lambda: good) == good
+    # With nothing built before, what can be read is better than nothing.
+    assert len(bill_text.version_rows(store, None, last_good=list)) == 1
+
+
+def test_a_confirmed_run_this_host_has_lost_is_a_missing_run(tmp_path) -> None:
+    store = _store(tmp_path)
+    first = _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
+    receipt = _receipt({first: [], "20270102": []})
+    assert bill_text.unread_runs(store, receipt) == ["20270102"]
+    assert bill_text.version_rows(store, receipt, last_good=lambda: [{"kept": 1}]) == [{"kept": 1}]
+
+
+def test_a_whole_history_never_asks_for_the_last_good_versions(tmp_path) -> None:
+    store = _store(tmp_path)
+    run = _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
+
+    def _never() -> list[dict[str, Any]]:
+        raise AssertionError("asked for")
+
+    assert len(bill_text.version_rows(store, _receipt({run: []}), last_good=_never)) == 1
+    assert bill_text.unread_runs(store, _receipt({run: []})) == []
+
+
+def test_the_last_good_versions_are_the_table_built_before(tmp_path) -> None:
+    store = _store(tmp_path)
+    _run(store, "2027-01-01T08:45:00", (RID, b"one", {}))
+    rows = _rows(store)
+    con = duckdb.connect()
+    assert bill_text.last_built(con, '"memory"."main"."v"') == []
+    typed_relation(con, rows, bill_text.VERSION_SCHEMA).create("v")
+    assert bill_text.last_built(con, '"memory"."main"."v"') == rows
+    con.execute("create table old as select 1 as another_shape")
+    assert bill_text.last_built(con, "old") == []
 
 
 def test_rows_sort_by_document_then_time_and_an_empty_store_is_empty(tmp_path) -> None:

@@ -13,18 +13,23 @@ bucket is confirmed to hold its bytes, and the conformed tier publishes only the
 - **``superseded_at`` counts every version held,** confirmed or not: what was replaced was
   replaced, and a date once published doesn't move when the newer bytes reach the bucket.
 
-A manifest that doesn't parse costs its own rows and is logged. The harvest and the backup
-each fail on one, so it is never quiet.
+**A history with a run missing is not rebuilt.** Without the run that held a newer version, the
+older one would read as the newest again. So when a manifest is damaged, or one the receipt
+confirms is gone from this host, the versions last built stand until it is repaired. A damaged
+manifest never fails the build, which would hold back every other dataset. The nightly's
+``text_receipt`` step names the run and reports the night.
 """
 
 from __future__ import annotations
 
-import json
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from typing import Any
+
+import duckdb
 
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import RawStore
@@ -61,14 +66,39 @@ VERSION_SCHEMA = {
 }
 
 
+Row = dict[str, Any]
+
+
+@dataclass(slots=True)
+class _Entry:
+    """What one manifest entry says, read once."""
+
+    resource_id: str
+    at: datetime
+    #: The document as WSL's list then described it: type, kind and bill.
+    described: Row
+    #: The bytes a 200 brought, and what the entry says as of that capture.
+    sha256: str | None
+    capture: Row
+
+
 @dataclass(slots=True)
 class _Document:
-    """One document's captures, and its row in the list its newest entry was asked from."""
+    """One document's captures, and how its newest entry describes it."""
 
-    #: ``(fetched_at, sha256, what the entry says as of capture)``.
-    captures: list[tuple[datetime, str, dict[str, Any]]] = field(default_factory=list)
-    newest: datetime = datetime.min
-    listed: Mapping[str, Any] = field(default_factory=dict)
+    captures: list[_Entry] = field(default_factory=list)
+    newest: _Entry | None = None
+
+
+@dataclass(slots=True)
+class _History:
+    """The store as its manifests tell it."""
+
+    documents: dict[str, _Document] = field(default_factory=dict)
+    #: The hashes the receipt confirms in the bucket.
+    confirmed: set[str] = field(default_factory=set)
+    #: Runs that should be here and can't be read.
+    unread: list[str] = field(default_factory=list)
 
 
 def _utc(stamp: str) -> datetime:
@@ -98,52 +128,76 @@ def _pdf_url(listed: str | None) -> str | None:
         return listed
 
 
-def _as_of_capture(entry: Mapping[str, Any]) -> dict[str, Any]:
+def _entry(entry: Mapping[str, Any]) -> _Entry:
     listed = entry[LISTED_DOCUMENT_KEY]
-    return {
-        "raw_bytes": entry["bytes"],
-        "htm_url": entry["url"],
-        "pdf_url": _pdf_url(listed["PdfUrl"]),
-        "document_created_at": _listed_moment(listed["HtmCreateDate"]),
-        "listed_modified_at": _listed_moment(listed["HtmLastModifiedDate"]),
-        "served_modified_at": _served(entry.get(LAST_MODIFIED_KEY)),
-    }
+    parse_text_id(entry["resource_id"])
+    captured = entry["status"] == "ok"
+    return _Entry(
+        resource_id=entry["resource_id"],
+        at=_utc(entry["fetched_at"]),
+        described={
+            "document_type": trimmed(listed["Type"]),
+            "document_kind": listed["ShortFriendlyName"],
+            "bill_id": listed["BillId"],
+        },
+        sha256=entry["sha256"] if captured else None,
+        capture={
+            "raw_bytes": entry["bytes"],
+            "htm_url": entry["url"],
+            "pdf_url": _pdf_url(listed["PdfUrl"]),
+            "document_created_at": _listed_moment(listed["HtmCreateDate"]),
+            "listed_modified_at": _listed_moment(listed["HtmLastModifiedDate"]),
+            "served_modified_at": _served(entry.get(LAST_MODIFIED_KEY)),
+        }
+        if captured
+        else {},
+    )
 
 
-def _manifests(store: RawStore) -> Iterator[dict[str, Any]]:
-    for path in store.manifest_paths():
-        try:
-            yield store.read_manifest(path)
-        except json.JSONDecodeError:
-            logger.error("bill_text_manifest_unreadable", extra={"path": str(path)})
+def _entries(store: RawStore, path: Path) -> list[_Entry] | None:
+    """A manifest's entries, or ``None`` for one that is damaged in any way: a run is read
+    whole or not at all."""
+    try:
+        return [_entry(entry) for entry in store.read_manifest(path)["entries"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        logger.error(
+            "bill_text_manifest_unreadable",
+            extra={"path": str(path), "error": f"{type(exc).__name__}: {exc}"},
+        )
+        return None
 
 
-def _read(store: RawStore, receipt: StoreReceipt | None) -> tuple[dict[str, _Document], set[str]]:
-    """Every document the manifests name, and the hashes the receipt confirms: those of each
-    run it names, less any it lists as missing. The address names the bytes, so it doesn't
-    matter which run sent them."""
+def _read(store: RawStore, receipt: StoreReceipt | None) -> _History:
+    """Every run's entries. A hash is confirmed by any run the receipt names, unless it is
+    listed there as missing: the address names the bytes, not the run that sent them."""
+    history = _History()
     runs = receipt.runs.get(store.source, {}) if receipt else {}
-    documents: dict[str, _Document] = {}
-    confirmed: set[str] = set()
-    for manifest in _manifests(store):
-        in_bucket = manifest["run_id"] in runs
-        for entry in manifest["entries"]:
-            document = documents.setdefault(entry["resource_id"], _Document())
-            at = _utc(entry["fetched_at"])
-            if at >= document.newest:
-                document.newest, document.listed = at, entry[LISTED_DOCUMENT_KEY]
-            if entry["status"] == "ok":
-                document.captures.append((at, entry["sha256"], _as_of_capture(entry)))
-                if in_bucket:
-                    confirmed.add(entry["sha256"])
-    return documents, confirmed.difference(*runs.values())
+    here = set()
+    for path in store.manifest_paths():
+        run_id = path.stem
+        here.add(run_id)
+        entries = _entries(store, path)
+        if entries is None:
+            history.unread.append(run_id)
+            continue
+        for entry in entries:
+            document = history.documents.setdefault(entry.resource_id, _Document())
+            if document.newest is None or entry.at >= document.newest.at:
+                document.newest = entry
+            if entry.sha256 is not None:
+                document.captures.append(entry)
+                if run_id in runs:
+                    history.confirmed.add(entry.sha256)
+    history.confirmed.difference_update(*runs.values())
+    history.unread = sorted({*history.unread, *(runs.keys() - here)})
+    return history
 
 
-def _versions(document: _Document) -> list[tuple[datetime, str, dict[str, Any]]]:
+def _versions(document: _Document) -> list[_Entry]:
     """The first capture of each unbroken run of identical bytes, oldest first."""
-    versions: list[tuple[datetime, str, dict[str, Any]]] = []
-    for capture in sorted(document.captures, key=lambda c: c[0]):
-        if not versions or versions[-1][1] != capture[1]:
+    versions: list[_Entry] = []
+    for capture in sorted(document.captures, key=lambda c: c.at):
+        if not versions or versions[-1].sha256 != capture.sha256:
             versions.append(capture)
     return versions
 
@@ -153,29 +207,58 @@ def _raw_uri(store: RawStore, receipt: StoreReceipt, sha256: str) -> str:
     return f"gs://{receipt.bucket}/text/{store.source}/objects/{sha256[:2]}/{sha256}"
 
 
-def version_rows(store: RawStore, receipt: StoreReceipt | None) -> list[dict[str, Any]]:
-    """Every version of every document held, by document, oldest first."""
-    documents, confirmed = _read(store, receipt)
+def unread_runs(store: RawStore, receipt: StoreReceipt | None) -> list[str]:
+    """The runs missing from the history: damaged here, or confirmed in the bucket and gone."""
+    return _read(store, receipt).unread
+
+
+def last_built(session: duckdb.DuckDBPyConnection, relation: str) -> list[Row]:
+    """The rows ``relation`` holds from the build before; none if it isn't there, or has
+    another shape."""
+    try:
+        table = session.sql(f"select * from {relation}")  # noqa: S608
+    except duckdb.CatalogException:
+        return []
+    if table.columns != list(VERSION_SCHEMA):
+        return []
+    return [dict(zip(table.columns, row, strict=True)) for row in table.fetchall()]
+
+
+def version_rows(
+    store: RawStore,
+    receipt: StoreReceipt | None,
+    *,
+    last_good: Callable[[], list[Row]] = list,
+) -> list[Row]:
+    """Every version of every document held, by document, oldest first.
+
+    ``last_good`` gives the rows built before: they stand in for a history with a run missing.
+    With none built before, what can be read is staged."""
+    history = _read(store, receipt)
+    if history.unread:
+        kept = last_good()
+        logger.error(
+            "bill_text_history_incomplete",
+            extra={"unread_runs": history.unread, "rows_kept": len(kept)},
+        )
+        if kept:
+            return kept
     rows = []
-    for resource_id, document in documents.items():
+    for resource_id, document in history.documents.items():
         biennium, document_class, name = parse_text_id(resource_id)
         versions = _versions(document)
-        ends = [at for at, _, _ in versions[1:]] + [None]
-        for (captured_at, sha256, capture), superseded_at in zip(versions, ends, strict=False):
+        for place, version in enumerate(versions, start=1):
+            confirmed = receipt is not None and version.sha256 in history.confirmed
             row = {
                 "biennium": biennium,
                 "document_class": document_class,
                 "document_name": name,
-                "captured_at": captured_at,
-                "superseded_at": superseded_at,
-                "document_type": trimmed(document.listed["Type"]),
-                "document_kind": document.listed["ShortFriendlyName"],
-                "bill_id": document.listed["BillId"],
-                "raw_sha256": sha256,
-                "raw_uri": (
-                    _raw_uri(store, receipt, sha256) if receipt and sha256 in confirmed else None
-                ),
-                **capture,
+                "captured_at": version.at,
+                "superseded_at": versions[place].at if place < len(versions) else None,
+                **document.newest.described,
+                "raw_sha256": version.sha256,
+                "raw_uri": _raw_uri(store, receipt, version.sha256) if confirmed else None,
+                **version.capture,
                 **provenance(store, resource_id),
             }
             rows.append({column: row[column] for column in VERSION_SCHEMA})

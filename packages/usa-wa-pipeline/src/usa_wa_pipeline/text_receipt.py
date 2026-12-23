@@ -9,14 +9,17 @@ that file. This step, which runs before it, copies a good receipt to ``text-rece
 beside the pipeline duckdb, and ``stg_bill_text_versions`` reads the copy.
 
 **A bad receipt never empties the dataset.** The publisher refuses *every* dataset when one
-falls below its floor. So a receipt that is missing, unreadable or confirms fewer objects than
-the copy is refused, the copy stays in use, and the step exits ``4``: the nightly counts it,
-publishes, and reports the night degraded. Nothing in the bucket is ever deleted, so a falling
-count means a receipt that knows less, never a bucket that holds less.
+falls below its floor. So a receipt that is missing or unreadable, or that no longer confirms
+something the copy does, is refused, the copy stays in use, and the step exits ``4``: the
+nightly counts it, publishes, and reports the night degraded. Nothing in the bucket is ever
+deleted, so a lost confirmation means a receipt that knows less, never a bucket that holds less.
+To accept one for good, delete the copy: the next run keeps whatever receipt is there.
 
-To accept a lower count for good, delete the copy: the next run keeps whatever receipt is there.
+**It also checks that every run can be read.** With one damaged or gone from this host, the
+build keeps the versions it last built (:mod:`usa_wa_pipeline.staging.bill_text`), and only this
+step would say so. It names them in ``unread_runs`` and exits ``4``. Repair: docs/RECOVERY.md.
 
-Exit ``0`` a new receipt is in use · ``4`` the copy is, or there is neither.
+Exit ``0`` a new receipt is in use and the history is whole · ``4`` either is not so.
 """
 
 from __future__ import annotations
@@ -35,7 +38,10 @@ from clearinghouse_core.receipt import (
     read_receipt,
     write_receipt,
 )
+from clearinghouse_core.textstore import TextStore, get_text_root
+from usa_wa_adapter_legislature.bill_text.coverage import BILL_TEXT_SOURCE_SLUG
 from usa_wa_pipeline.publish import pipeline_db_path
+from usa_wa_pipeline.staging.bill_text import unread_runs
 
 logger = get_logger(__name__)
 
@@ -68,14 +74,26 @@ def kept_receipt() -> StoreReceipt | None:
     return kept
 
 
+def _lost(held: StoreReceipt, new: StoreReceipt) -> str | None:
+    """The first thing ``held`` confirms and ``new`` doesn't, or ``None``. By run, never by the
+    receipt's own total, which can rise while a run drops out."""
+    for source, runs in held.runs.items():
+        for run_id, missing in runs.items():
+            now = new.runs.get(source, {}).get(run_id)
+            if now is None:
+                return f"no longer confirms run {source}/{run_id}"
+            if gone := set(now) - set(missing):
+                return f"no longer confirms {len(gone)} objects of run {source}/{run_id}"
+    return None
+
+
 def adopt(published: Path, kept: Path) -> JobResult:
     """Copy the receipt at ``published`` over ``kept``, unless it knows less."""
     new, refused = _read(published)
     had_copy = kept.exists()
     held, unreadable = _read(kept)
-    if new is not None and held is not None and new.objects < held.objects:
-        refused = f"{published}: confirms {new.objects} objects, the copy {held.objects}"
-        new = None
+    if new is not None and held is not None and (lost := _lost(held, new)):
+        new, refused = None, f"{published}: {lost}"
     if new is not None:
         write_receipt(kept, new)
     using = new or held
@@ -103,7 +121,12 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
 
 
 async def _receipt_job(ctx: JobContext) -> JobResult:
-    return adopt(get_receipts_dir() / TEXT_RECEIPT, kept_path(ctx.args.db))
+    kept = kept_path(ctx.args.db)
+    result = adopt(get_receipts_dir() / TEXT_RECEIPT, kept)
+    store = TextStore(get_text_root(), BILL_TEXT_SOURCE_SLUG)
+    if unread := unread_runs(store, _read(kept)[0]):
+        return JobResult.degraded({**result.counters, "unread_runs": unread})
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:

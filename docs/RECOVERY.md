@@ -113,7 +113,8 @@ manifest is there, and beside each run any object that is not. It is worked out 
 bucket's listing each night, never from the last receipt, so deleting it costs nothing: the
 next run writes it whole. A run in the bucket that this host doesn't hold is not named.
 The pipeline keeps its own copy of the last good one, `data/text-receipt.json`, and goes on with
-that when this one is missing, unreadable or confirms less, reporting the night
+that when this one is missing, unreadable or confirms less. It also keeps the versions it last
+built while a run manifest is damaged or missing here. Either way it reports the night
 ([PIPELINE-CONFORMED.md](PIPELINE-CONFORMED.md) § preserved text).
 
 **Who can touch it.** The directory is root's, writable by the group `usa-wa-receipts` and

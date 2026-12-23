@@ -477,10 +477,15 @@ document_class, document_name, captured_at)`. A file that changes and changes ba
   says ([RECOVERY.md](RECOVERY.md) § The text store).
 - **The receipt is vetted first.** `python -m usa_wa_pipeline.text_receipt`, the step before the
   first build, copies a good receipt to `text-receipt.json` beside the duckdb, and the build
-  reads the copy. One that is missing, unreadable or confirms fewer objects is refused: the
-  copy stays, and the step exits 4, which the nightly counts and mails after publishing.
-  Without this, one bad receipt would empty the dataset and the floor would refuse every
-  other. To accept a lower count for good, delete the copy.
+  reads the copy. One that is missing, unreadable or no longer confirms a run or an object the
+  copy does is refused: the copy stays, and the step exits 4, which the nightly counts and
+  mails after publishing. Without this, one bad receipt would empty the dataset and the floor
+  would refuse every other. To accept the loss for good, delete the copy.
+- **A history with a run missing is not rebuilt.** Without the run that held a newer version,
+  the replaced one would read as the newest again. When a run manifest is damaged, or the
+  receipt confirms one this host no longer has, the staged versions last built stand, nothing
+  new is added, and the same step names the run (`unread_runs`) and exits 4 until it is
+  repaired ([RECOVERY.md](RECOVERY.md) § The text store).
 - **`superseded_at`** is when the next version was first fetched, confirmed or not. So a document
   can briefly have no open row: its newest text is held but not in the bucket yet.
 - **Type, kind and bill follow WSL's newest list**, the same on every version of a document; the
