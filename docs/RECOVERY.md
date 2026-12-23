@@ -16,6 +16,11 @@ Two things here cannot be rebuilt from anything else:
 | **The registry** | Postgres `registry` schema (~2.8 MB) | `entities` + `entity_keys` hold the **ULIDs** PM's crosswalk is keyed on — re-seeding mints new ones. `adjudications` are merges a person decided; their `merged_into` tombstones are contract (#302 spec). `operator_events` and `committee_succession_events` are attested by hand. |
 | **The raw store** | `USA_WA_RAW_ROOT` (`raw/`, ~52 MB) | The input every dataset is rebuilt from. Re-harvesting does not reproduce it: sources drift and disappear, which is why it is archival (#54). Since #412 it also holds every operator attestation's body (`usa_wa_operator`). |
 
+**The text store is not backed up yet** (#748). `USA_WA_TEXT_ROOT` (`text/`) holds bill and
+amendment documents, one gzipped file per distinct text. Its upload to `co-gcs-usa-wa-text` is
+#748's next change. Until then a lost disk loses it: the current files can be fetched again (all
+of history is about 180,000, five weeks at 5,000 a day), but not a text WSL has since replaced.
+
 Everything else is derived. `serving` reloads from `data/datasets/`; the datasets and
 `data/pipeline.duckdb` rebuild from the raw store plus the registry (one nightly run).
 `clearinghouse_core` is run history (`job_runs`) plus the source and jurisdiction

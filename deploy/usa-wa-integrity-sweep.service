@@ -5,6 +5,7 @@ Description=usa-wa — raw-store integrity sweep (re-hash file objects vs their 
 # is only the #178 ledger row, so usa-wa-migrate.service still orders it —
 # ordering only, a failed/absent migrate must not wedge the timer on an
 # already-migrated box. No egress, so plain network.target.
+# The compressed text store (#748) is swept after it, on its own cursor.
 After=network.target postgresql.service usa-wa-migrate.service
 # Alert the operator on failure (#49). A mismatch (exit 1 — corruption/tamper)
 # on the weekly timer would otherwise wait ≤7 days to be seen; this sweep IS the
@@ -12,8 +13,8 @@ After=network.target postgresql.service usa-wa-migrate.service
 # expands to this unit's full name (the notify handler's instance).
 OnFailure=usa-wa-notify-failure@%n.service
 # What the failure email (#656) says each code means. systemd ignores X- keys.
-X-ExitMeaning=1 a raw-store object no longer hashes to its name: corruption or tamper (#54)
-X-ExitMeaning=4 nothing to verify: the raw store is missing or empty under --expect-objects (a misconfiguration)
+X-ExitMeaning=1 an object in the raw or text store no longer hashes to its name, or is gone: corruption or tamper (#54)
+X-ExitMeaning=4 nothing to verify: the raw or text store is missing or empty under --expect-objects (a misconfiguration)
 
 [Service]
 Type=oneshot
@@ -36,8 +37,8 @@ Environment=PATH=/usr/local/bin:/usr/bin:/bin
 
 # App role only: DATABASE_URL carries the ledger row. USA_WA_RAW_ROOT names the
 # store; unset, it is raw/ under WorkingDirectory — the same store the nightly
-# harvests write. Its one write is the rolling cursor at
-# <root>/.raw_integrity_state.json.
+# harvests write; USA_WA_TEXT_ROOT likewise, text/. Its one write in each is the
+# rolling cursor at <root>/.raw_integrity_state.json.
 EnvironmentFile=/etc/usa-wa/.env
 
 # --frozen --no-sync: run against the installed venv as-is; never re-lock or sync
@@ -46,7 +47,8 @@ EnvironmentFile=/etc/usa-wa/.env
 # USA_WA_RAW_ROOT cannot pass as a clean sweep every week.
 ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m clearinghouse_core.raw_integrity --expect-objects
 
-# Backstop the bounded rolling slice (#55 idiom, default 256 MiB) so a stuck
+# Backstop the bounded rolling slice (#55 idiom, default 256 MiB, and 1 GiB
+# uncompressed of text) so a stuck
 # disk fails deterministically rather than hanging the manager; the timer
 # retries next fire. The per-run byte budget keeps a routine run far inside this.
 TimeoutStartSec=600

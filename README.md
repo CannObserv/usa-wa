@@ -98,7 +98,7 @@ environment) are indexed under **Detail Docs** in [`AGENTS.md`](AGENTS.md).
 ## Deploy
 
 The systemd units live under [`deploy/`](deploy/) — the live API, a migrate
-oneshot, and ten timer-driven oneshots. (The PM sync sidecar and its three weekly
+oneshot, and twelve timer-driven oneshots. (The PM sync sidecar and its three weekly
 committee reconcilers were four more until usa-wa#314 retired the PM sync stack, and
 the Postgres canonical tier's refreshes and invariant gates nine more until #412.)
 
@@ -151,6 +151,9 @@ edition is published — the alert is the only notice that one exists.
 # Dataset pipeline (daily) — the #302 publish chain
 sudo systemctl enable --now usa-wa-pipeline.timer                           # daily 08:00 UTC (#311)
 
+# Bill and amendment text (daily) — the open biennium's new and changed documents from lawfilesext
+sudo systemctl enable --now usa-wa-bill-text.timer                          # daily 08:45 UTC (#748)
+
 # Rollover measurement (daily, through 2027-02-28) — write-free; exit 4 = a WSL 2027-28 roster changed state
 sudo systemctl enable --now usa-wa-wsl-availability-probe.timer             # daily 09:20 UTC (#135)
 
@@ -169,6 +172,10 @@ sudo systemctl enable --now usa-wa-legislation-backfill.timer               # da
 # RCW and WAC index backfill (daily, until a run reports both codes complete; then disable it) —
 # at most 1,600 lawfilesext requests a run; enable only inside an approved window (#761)
 sudo systemctl enable --now usa-wa-ocrfiles-backfill.timer                  # daily 12:15 UTC (#761)
+
+# Bill and amendment text history (daily, until a run leaves nothing outstanding; then disable
+# it) — closed bienniums, newest first; quiet by itself 2027-01-11 → 2027-04-25
+sudo systemctl enable --now usa-wa-bill-text-history.timer                  # daily 13:30 UTC (#748)
 
 # Sweep (weekly)
 sudo systemctl enable --now usa-wa-integrity-sweep.timer                    # weekly Sun 08:00 UTC

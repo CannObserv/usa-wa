@@ -298,6 +298,25 @@ async def test_a_row_off_the_file_server_is_an_error_and_never_asked(roots, serv
     assert server.names() == ["1001"]
 
 
+async def test_the_recorded_server_answers_a_file_then_a_304(roots, wsl_vcr) -> None:
+    """#748's probe of HB 1000 (2027-28), 2026-12-22: the whole file, then a 304 by date, which
+    repeats no ``Last-Modified``."""
+    listed = datetime(2026, 12, 18, 10, 58, 22, 797000)
+    moved = listed + timedelta(minutes=5)
+    _hold(roots, [document("1000", modified=listed)])
+    with wsl_vcr.use_cassette("bill_text_hb_1000_2027-28.yaml") as recorded:
+        first = await _run(roots)
+        _hold(roots, [document("1000", modified=moved)], at=LISTED_AT + timedelta(days=1))
+        second = await _run(roots, now=NOW + timedelta(days=1))
+        assert recorded.all_played
+    assert (first.bienniums[OPEN].new, second.bienniums[OPEN].not_modified) == (1, 1)
+    assert second.bienniums[OPEN].lagging == 1, "the list moved, and the file didn't"
+    whole, not_modified = entries(_text(roots))
+    assert whole["last_modified"] == not_modified["if_modified_since"]
+    assert "last_modified" not in not_modified
+    assert b"HOUSE BILL 1000" in _text(roots).read_object(whole["sha256"])
+
+
 # --- the lists ------------------------------------------------------------------------------
 
 

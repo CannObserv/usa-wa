@@ -1,0 +1,46 @@
+[Unit]
+Description=usa-wa — nightly bill and amendment text harvest (#748: the open biennium) one-shot
+Documentation=https://github.com/CannObserv/usa-wa/issues/748
+# Reads the open biennium's two document lists, which tonight's pipeline fetched, and asks
+# lawfilesext.leg.wa.gov for each document that is new or changed: at most 1,000 requests, a
+# second apart, by date (If-Modified-Since). Into the text store, compressed.
+# Not ordered After= the pipeline: the harvest waits for a running pipeline's lists itself, and
+# an edge would only hold this behind a pipeline run someone started by hand.
+# Egress to lawfilesext.leg.wa.gov only (never app.leg.wa.gov).
+After=network-online.target postgresql.service usa-wa-migrate.service
+Wants=network-online.target
+# %n → this unit.
+OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=4 a document fetch failed or answered 404, tonight's document lists are stale or missing, or another job held the file server's lock for 10 minutes (the next run asks again)
+X-ExitMeaning=1 bad arguments, or the run crashed
+
+[Service]
+Type=oneshot
+User=exedev
+WorkingDirectory=/home/exedev/usa-wa
+
+# Refuse to start off a non-main checkout (#87).
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-main-checkout.sh
+
+# Refuse to start against a venv whose editable installs resolve outside
+# /home/exedev/usa-wa/packages/ (#279).
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-venv-integrity.sh
+
+# Pin PATH so `uv` resolves regardless of the inherited systemd default.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# App role only (the job ledger). USA_WA_RAW_ROOT names the store that holds WSL's lists,
+# USA_WA_TEXT_ROOT the one that holds the text (unset: text/ under WorkingDirectory).
+EnvironmentFile=/etc/usa-wa/.env
+
+# --frozen --no-sync: run against the installed venv as-is (AGENTS.md § Server Lifecycle, #30).
+# Bare: the harvest's own defaults are the limits, pinned by scripts/tests/test_bill_text_units.py.
+ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.bill_text.harvest --mode nightly
+
+# A oneshot is bounded here (RuntimeMaxSec= does not apply to one): up to 35 minutes waiting for
+# the pipeline's lists, 10 for the lock, the 25-minute budget and one slow request. Ends before
+# the 10:17 backup.
+TimeoutStartSec=4800
+
+# This unit is started by usa-wa-bill-text.timer; no [Install] WantedBy.

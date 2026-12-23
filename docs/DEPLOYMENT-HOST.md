@@ -358,6 +358,6 @@ sudo install -D -m 0644 deploy/cannobserv-disk-gc.service.d/on-failure.conf /etc
 sudo systemctl daemon-reload
 ```
 
-It never touches repo data (`data/`, `raw/`, the dbt logs, the duckdb: #396) or a
+It never touches repo data (`data/`, `raw/`, `text/`, the dbt logs, the duckdb: #396) or a
 registered worktree; `du -sh` measures them now. patching-hosts reads the sensor's
 `alert_at_percent` as a floor for a patch step.

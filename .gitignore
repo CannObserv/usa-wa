@@ -46,3 +46,5 @@ packages/usa-wa-pipeline/dbt/.user.yml
 .coverage.*
 # Raw-tier file store (#304) when rooted in the checkout (USA_WA_RAW_ROOT default)
 raw/
+# The compressed text store beside it (#748, USA_WA_TEXT_ROOT default); anchored
+/text/
