@@ -130,7 +130,8 @@ async def _receipt_job(ctx: JobContext) -> JobResult:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Keep the newest good receipt. Exit ``0`` it is new · ``4`` the last one stands."""
+    """Keep the newest good receipt. Exit ``0`` it is new and every run can be read · ``4``
+    the last one stands (``refused``), or a run can't be read (``unread_runs``)."""
     return run_job(
         JOB_SLUG,
         _receipt_job,

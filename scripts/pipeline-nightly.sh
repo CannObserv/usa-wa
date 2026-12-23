@@ -24,8 +24,8 @@
 #   ACCEPTED_ROSTER_FAULTS, #452) — that is deliberate: a nightly email
 #   nobody can act on is how alerting stops being read. The outage is still in
 #   the journal, and the acceptance fails the run once upstream recovers;
-# - a TEXT RECEIPT refused (exit 4, #748) is counted: the build reads the last good copy, so
-#   the preserved text publishes as of then, and nothing else is held back;
+# - a TEXT RECEIPT refused, or a run of the text store unreadable (exit 4, #748), is counted:
+#   the build uses the last good copy and the versions it had, and nothing else is held back;
 # - a BUILD failure aborts. A failed registrar_inputs build never reaches the
 #   registrar: nothing is minted from a half-built input. A failed conformed
 #   build aborts before publish (owner, 2026-12-02), after the registrar has
@@ -233,7 +233,7 @@ fi
 # reads it there. Its copy is this chain's own, so a rehearsal keeps one in its scratch.
 job=usa_wa_pipeline.text_receipt
 if ! skipped "$job" && ! run_stage "$job" $UV python -m "$job" --db "$DB"; then
-  echo "pipeline-nightly: text receipt refused (the last good copy stands)" >&2
+  echo "pipeline-nightly: text receipt refused, or a text run unreadable (what was built before stands)" >&2
   failures=$((failures + 1))
 fi
 

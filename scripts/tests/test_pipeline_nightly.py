@@ -348,6 +348,8 @@ def test_a_refused_text_receipt_is_counted_and_the_night_still_publishes(run_nig
     assert "usa_wa_pipeline.publish" in stages
     assert any("failed stage: usa_wa_pipeline.text_receipt (exit 4)" in line for line in lines)
     assert "--db data/pipeline.duckdb" in _argv(lines, "usa_wa_pipeline.text_receipt")
+    # Exit 4 has two causes, and the operator's repair differs (CR 13).
+    assert any("text receipt refused, or a text run unreadable" in line for line in lines)
 
 
 def test_a_failed_registrar_inputs_build_never_reaches_the_registrar(run_nightly):
