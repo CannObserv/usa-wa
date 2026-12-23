@@ -820,7 +820,7 @@ class TestUnlisted:
         assert member.listed_current
         assert assessment.absent_held == assessment.unparsed == []
 
-    @pytest.mark.parametrize("how", ["whole", "short", "a row out of shape"])
+    @pytest.mark.parametrize("how", ["whole", "short", "a row out of shape", "no rows"])
     async def test_only_a_digest_read_in_full_says_what_its_title_holds(
         self, tmp_path, server, how
     ) -> None:
@@ -830,8 +830,12 @@ class TestUnlisted:
         rcw.publish(server)
         small_wac().publish(server)
         url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        body = server.files[url].body
         if how == "short":
-            server.files[url].body = server.files[url].body.replace(b"</html>", b"")
+            server.files[url].body = body.replace(b"</html>", b"")
+        elif how == "no rows":
+            start, end = body.index(b"<table>") + len(b"<table>"), body.index(b"</table>")
+            server.files[url].body = body[:start] + body[end:]
         await _backfill(tmp_path)
         state = _state(tmp_path)
         assessment = state.assess(state.anchor())

@@ -16,7 +16,7 @@ from usa_wa_pipeline.published_read import latest_published
 
 def model(dbt, session):
     dbt.config(materialized="table")
-    fetched = records(dbt.ref("stg_raw_fetches").select("source", "resource_id"))
+    fetched = records(dbt.ref("stg_raw_fetches").select("source", "resource_id", "url"))
     rows = [
         *published_chapters.gone_rows(
             "statute_chapters",
