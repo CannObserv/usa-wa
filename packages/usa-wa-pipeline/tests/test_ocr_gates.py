@@ -224,3 +224,15 @@ def test_a_row_that_fits_no_shape_warns(tmp_path, code, title, chapter, cites) -
     tree = OcrTree(code, "December 9, 2026", {title: {chapter: ("C", rows)}})
     Recorder(tmp_path, code).publish(tree, at(1))
     assert _count(tmp_path, "ocr_chapters_unread_rows.sql") == 1
+
+
+def test_an_odd_cite_among_the_dispositions_warns_nothing(tmp_path) -> None:
+    """Not current law, so no section is lost: counted in staging, never a warn that would
+    stand every night (#761)."""
+    rows = [("314-55-005", "Purpose.")]
+    tree = OcrTree(CODE, "December 9, 2026", {"314": {"314-55": ("CANNABIS", rows)}})
+    tree.dispositions = {"314-55": [("314-55-081", "Repealed."), ("314-55-081-A", "Repealed.")]}
+    Recorder(tmp_path, CODE).publish(tree, at(1))
+    assert {gate: _count(tmp_path, gate) for gate in GATES} == dict.fromkeys(GATES, 0)
+    [chapter] = ocrfiles.chapter_rows(RawStore(tmp_path, CODE.slug), CODE)
+    assert (chapter["unread_rows"], chapter["unread_after_list"]) == (0, 1)

@@ -22,7 +22,9 @@ Each row keeps its **ordinal**, its place in the digest from 1: legal order, whi
 sort gives (``.401`` < ``.4011`` < ``.402``).
 
 **A cite that doesn't fit** its shape (or belongs to another chapter) is counted in
-:attr:`Digest.unread`, never dropped silently (CR 57). Title 62A's chapters are headed
+:attr:`Digest.unread`, never dropped silently (CR 57); in a table after the current list's (a
+disposition, a table of session laws in a title's notes) it loses no section, and is counted
+apart in :attr:`Digest.unread_after_list`. Title 62A's chapters are headed
 ``Article 1``, which names no chapter: :attr:`Digest.cite` is then ``None`` and the rows' own
 cites say whose they are (the pipeline's ``ocr_chapters_cite_mismatch`` checks them). A digest
 with **no caption and no rows of any kind** is unreadable (:attr:`Digest.readable`): the spec's
@@ -76,7 +78,10 @@ class Digest:
     caption: str | None
     rows: tuple[DigestRow, ...]
     headings: tuple[str, ...]
+    #: Rows that fit no shape, in the current list's table or before it: a section may be lost.
     unread: tuple[str, ...]
+    #: Those in a later table, which holds nothing current.
+    unread_after_list: tuple[str, ...]
 
     @property
     def current(self) -> tuple[DigestRow, ...]:
@@ -194,6 +199,7 @@ def parse_digest(wire: bytes, label: str) -> Digest:
     rows: list[DigestRow] = []
     headings: list[str] = []
     unread: list[str] = []
+    unread_after_list: list[str] = []
     for table, cells in collected.rows:
         texts = [c for c in cells if c]
         if not texts:
@@ -203,16 +209,19 @@ def parse_digest(wire: bytes, label: str) -> Digest:
             continue
         cite, caption = cells[-2], cells[-1]
         if not _fits(code, own, cite):
-            unread.append(" ".join(texts))
+            after = first_table is not None and table > first_table
+            (unread_after_list if after else unread).append(" ".join(texts))
             continue
         if first_table is None:
             first_table = table
         retired = RETIRED_FORMERLY_CODIFIED if table != first_table else _retired_word(caption)
-        rows.append(DigestRow(len(rows) + len(unread) + 1, cite, caption, retired))
+        ordinal = len(rows) + len(unread) + len(unread_after_list) + 1
+        rows.append(DigestRow(ordinal, cite, caption, retired))
     return Digest(
         cite=own,
         caption=_field_text(collected, "CaptionsTitles"),
         rows=tuple(rows),
         headings=tuple(headings),
         unread=tuple(unread),
+        unread_after_list=tuple(unread_after_list),
     )

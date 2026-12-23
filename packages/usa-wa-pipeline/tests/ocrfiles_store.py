@@ -62,19 +62,24 @@ def digest(
     caption: str,
     rows: list[tuple[str, str]],
     heading: str | None = None,
+    after: list[tuple[str, str]] = (),
 ) -> bytes:
     """A title or chapter digest, as the audit found them; ``heading`` for one that names itself
-    another way."""
-    cells = "".join(
-        f'<tr><td><a href="http://app.leg.wa.gov/x?cite={cite}">HTML</a></td>'
-        f"<td>{cite}</td><td>{text}</td></tr>"
-        for cite, text in rows
-    )
+    another way, ``after`` for a second table's rows (the WAC's dispositions)."""
+
+    def table(rows: list[tuple[str, str]]) -> str:
+        cells = "".join(
+            f'<tr><td><a href="http://app.leg.wa.gov/x?cite={cite}">HTML</a></td>'
+            f"<td>{cite}</td><td>{text}</td></tr>"
+            for cite, text in rows
+        )
+        return f"<table>{cells}</table>"
+
     return (
         "\ufeff<html><body><h3><!-- field: Citations -->"
         f"{heading or f'{kind} {number} {label}'}"
         f"<!-- field: --></h3><h3><!-- field: CaptionsTitles -->{caption}<!-- field: --></h3>"
-        f"<table>{cells}</table></body></html>"
+        f"{table(rows)}{table(after) if after else ''}</body></html>"
     ).encode()
 
 
@@ -93,6 +98,8 @@ class OcrTree:
     #: A chapter digest's heading, by chapter (default ``Chapter <n> <label>``): Title 62A's
     #: chapters say ``Article 1``.
     headings: dict[str, str] = field(default_factory=dict)
+    #: A chapter digest's second table, by chapter: the WAC's sections formerly codified.
+    dispositions: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
 
     @property
     def sep(self) -> str:
@@ -146,7 +153,8 @@ class OcrTree:
     def chapter_wire(self, title: str, chapter: str) -> bytes:
         caption, rows = self.titles[title][chapter]
         heading = self.headings.get(chapter)
-        return digest(self.code.label, "Chapter", chapter, caption, rows, heading)
+        after = self.dispositions.get(chapter, [])
+        return digest(self.code.label, "Chapter", chapter, caption, rows, heading, after)
 
 
 class Recorder:

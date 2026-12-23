@@ -149,6 +149,33 @@ def test_a_hyphenated_section_of_another_chapter_does_not_fit():
     assert digest.unread == ("HTMLPDF 62A.10-102 Scope of Article.",)
 
 
+def test_an_unread_row_after_the_current_list_is_counted_apart():
+    """The WAC's dispositions are not current law: an odd cite there loses no section (#761)."""
+    wire = ocr_wire("wac_chapter_314_55_file").replace(b"314-55-081", b"314-55-081-A")
+    digest = parse_digest(wire, "WAC")
+    assert len(digest.current) == 85
+    assert digest.unread == ()
+    [row] = digest.unread_after_list
+    assert row.startswith("314-55-081-A Who can apply")
+    assert len(digest.retired) == 7
+    assert digest.retired[0].ordinal == 87  # the unread row keeps its place
+
+
+def test_unread_rows_are_the_lists_own_when_no_row_fits():
+    """A list lost whole is loud, whatever table it is in: nothing marks where it ended."""
+    rows = "<tr><td>15.99:010</td><td>One.</td></tr></table><table>"
+    digest = parse_digest(_digest(rows + "<tr><td>15.99:020</td><td>Two.</td></tr>"), "RCW")
+    assert digest.unread == ("15.99:010 One.", "15.99:020 Two.")
+    assert digest.unread_after_list == ()
+
+
+def test_an_unread_table_before_the_list_is_loud():
+    rows = "<tr><td>15.99:010</td><td>One.</td></tr></table><table>"
+    digest = parse_digest(_digest(rows + "<tr><td>15.99.020</td><td>Two.</td></tr>"), "RCW")
+    assert [r.cite for r in digest.current] == ["15.99.020"]
+    assert digest.unread == ("15.99:010 One.",)
+
+
 def test_a_wac_cite_is_not_read_under_the_rcw():
     wire = _digest("<tr><td>314-55-005</td><td>Purpose.</td></tr>")
     digest = parse_digest(wire, "RCW")
