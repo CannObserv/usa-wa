@@ -769,9 +769,8 @@ DOCUMENT_VERSION_FIELDS: dict[str, FieldDoc] = {
     ),
     "superseded_at": FieldDoc(
         "When this service first fetched the document's next version, UTC; null on the newest "
-        "held. The next version's row waits until its bytes are confirmed in the bucket, so for "
-        "a day or more a document can have no open row: its newest text is held, not yet "
-        "published."
+        "held. The next version's row waits until its bytes are confirmed in the bucket, so a "
+        "document can briefly have no open row: its newest text is held, not yet published."
     ),
     "document_type": FieldDoc(
         "WSL's Type, trimmed: a kind of document for Bills (House Bills, Session Laws), the "
@@ -817,8 +816,8 @@ DOCUMENT_VERSION_FIELDS: dict[str, FieldDoc] = {
     ),
     "served_modified_at": FieldDoc(
         "The response's HTTP Last-Modified at capture, UTC; null where none was sent. When the "
-        "server last wrote the file, not when the text changed: old files were rewritten in "
-        "bulk, years after listed_modified_at."
+        "server last wrote the file, not when the text changed: a file from 2005 was served as "
+        "written in 2012."
     ),
     "source": FieldDoc("The raw-store source of the list the row cites: the WSL SOAP source."),
     "resource_id": FieldDoc(

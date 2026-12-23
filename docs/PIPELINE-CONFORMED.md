@@ -501,9 +501,9 @@ document_class, document_name, captured_at)`. A file that changes and changes ba
   § Partitioned datasets). `document_class` is a declared `enum`, so a new class is a version
   bump. The floor is about 95% of the first nightly build that holds all of 2025-26. The two
   staging models are not published: they hold versions with no confirmed address.
-- **Its floor makes the kept receipt matter to every dataset.** With the duckdb and
-  `text-receipt.json` both lost, nothing is confirmed, the dataset builds empty and the
-  publisher refuses the run. Run the backup before the pipeline
+- **Its floor makes the receipt matter to every dataset.** On a rebuilt host, with no duckdb and
+  no receipt, nothing is confirmed: the dataset builds empty and the publisher refuses the
+  run. Run the backup, which writes the receipt, before the pipeline
   ([RECOVERY-RESTORE.md](RECOVERY-RESTORE.md), step 6).
 
 Measured 2026-12-23 on the first day's captures: 4,999 versions, all confirmed; no list date and
