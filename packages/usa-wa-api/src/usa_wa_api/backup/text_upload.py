@@ -33,11 +33,14 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import UnreadableObject
 from clearinghouse_core.receipt import StoreReceipt, write_receipt
 from clearinghouse_core.textstore import TextStore
-from usa_wa_api.backup.gcs import UPLOAD_TIMEOUT_SECONDS, create_object, iso, list_names
+from usa_wa_api.backup.gcs import LIST_TIMEOUT_SECONDS, create_object, iso, list_names
 from usa_wa_api.backup.raw_mirror import SHA_RE, TEXT, scan
+
+logger = get_logger(__name__)
 
 
 @dataclass
@@ -97,6 +100,7 @@ class _Pass:
             remote_only=len(self.held - self.files.keys()),
             unrecognized=unrecognized,
         )
+        self.digests: dict[str, str] = {}  # each manifest, as it was when read
         self.runs = self._read_runs()
 
     def _read_runs(self) -> list[_Run]:
@@ -108,19 +112,27 @@ class _Pass:
             if "/runs/" not in key:
                 continue
             try:
-                runs.append(_read_run(key, path.read_bytes()))
+                manifest = path.read_bytes()
+                runs.append(_read_run(key, manifest))
+                self.digests[key] = hashlib.sha256(manifest).hexdigest()
             except (OSError, ValueError, KeyError, TypeError):
                 self.refused[key] = None
-                if key in self.held:
-                    runs.append(_read_run(key, self._remote(key)))
+                if (run := self._remote_run(key)) is not None:
+                    runs.append(run)
         return sorted(runs, key=lambda run: (run.run_id, run.source))
 
-    def _remote(self, key: str) -> bytes:
-        """The bucket's copy of ``key``."""
-        body = io.BytesIO()
+    def _remote_run(self, key: str) -> _Run | None:
+        """The run by the bucket's copy of its manifest; ``None`` without a readable one."""
+        if key not in self.held:
+            return None
+        manifest = io.BytesIO()
         blob = self.client.bucket(self.bucket).blob(key)
-        blob.download_to_file(body, timeout=UPLOAD_TIMEOUT_SECONDS)
-        return body.getvalue()
+        try:
+            blob.download_to_file(manifest, timeout=LIST_TIMEOUT_SECONDS)
+            return _read_run(key, manifest.getvalue())
+        except Exception:  # whatever it is, it is this one run's trouble
+            logger.exception("backup_text_manifest_unreadable", extra={"key": key})
+            return None
 
     def loose(self) -> list[str]:
         """The objects here that no readable run names."""
@@ -138,9 +150,10 @@ class _Pass:
             return None
         try:
             if "/runs/" in key:
-                return path.read_bytes()
-            _, source, _, _, sha = PurePosixPath(key).parts
-            body = TextStore(self.root, source).read_object(sha)
+                body, sha = path.read_bytes(), self.digests[key]
+            else:
+                _, source, _, _, sha = PurePosixPath(key).parts
+                body = TextStore(self.root, source).read_object(sha)
         except (OSError, UnreadableObject):
             return None
         return body if hashlib.sha256(body).hexdigest() == sha else None

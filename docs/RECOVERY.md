@@ -100,7 +100,8 @@ failure). Then:
 
 - **An object** (`…/objects/…`): the bucket never had it. The harvest asks again for a text whose
   file is gone: the nightly run for the open biennium, `--mode history --biennium` for an older
-  one ([COMMANDS.md](COMMANDS.md)). If WSL has replaced the text meanwhile, the old one is lost,
+  one ([COMMANDS.md](COMMANDS.md)), which refuses to run in session (2027-01-11 to 04-25): the
+  nightly failure stands until then. If WSL has replaced the text meanwhile, the old one is lost,
   and the backup goes on saying so each night: there is no way yet to accept a loss.
 - **A run manifest** (`…/runs/…`): copy it back from a `--text-into` restore if the bucket has it.
   If not, the harvest fetches that run's documents again.
@@ -122,7 +123,7 @@ that is not a receipt, so the backup's user can't aim it at another file.
 ```bash
 sudo groupadd --system usa-wa-receipts
 sudo install -d -m 0775 -o root -g usa-wa-receipts /var/lib/usa-wa-receipts
-echo 'USA_WA_TEXT_BUCKET=co-gcs-usa-wa-text' | sudo tee -a /etc/usa-wa/backup.env >/dev/null
+grep USA_WA_TEXT_BUCKET /etc/usa-wa/backup.env    # must print one; § Provisioning writes it
 ```
 
 The bucket (created 2026-12-23: the same key and the same two roles, no lifecycle rule) is in
@@ -185,7 +186,8 @@ secret and **no `GOOGLE_APPLICATION_CREDENTIALS`**:
 sudo install -m 0400 -o root -g root ~/co-usa-wa-backup.json /etc/usa-wa/co-usa-wa-backup.json
 shred -u ~/co-usa-wa-backup.json
 sudo install -m 0644 -o root -g root /dev/null /etc/usa-wa/backup.env
-echo 'USA_WA_BACKUP_BUCKET=co-gcs-usa-wa-backup' | sudo tee /etc/usa-wa/backup.env >/dev/null
+printf '%s\n' USA_WA_BACKUP_BUCKET=co-gcs-usa-wa-backup USA_WA_TEXT_BUCKET=co-gcs-usa-wa-text \
+  | sudo tee /etc/usa-wa/backup.env >/dev/null
 # The check-in key: empty until the dead-man monitor exists, but it must exist (#455).
 sudo install -m 0400 -o root -g root /dev/null /etc/usa-wa/backup-checkin.key
 ```

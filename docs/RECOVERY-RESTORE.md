@@ -113,7 +113,7 @@ order:
    ```bash
    sudo -u postgres createdb -O usa_wa_owner -E UTF8 --locale=C.UTF-8 -T template0 usa_wa
    ```
-2. `scripts/setup-backup-role.sql`, both key files and `backup.env` ([RECOVERY.md](RECOVERY.md)
+2. `scripts/setup-backup-role.sql`, both key files and `backup.env`, both bucket names in it ([RECOVERY.md](RECOVERY.md)
    § Provisioning); the receipts group and directory (RECOVERY.md § The text store); the tailnet join (RECOVERY.md § The dead-man monitor, step 1) under the same node name, or the
    check-ins stop and the monitor says so.
 3. `$R --latest --prefix <old host> --into usa_wa --run-as postgres` — `usa_wa` is new

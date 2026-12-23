@@ -224,6 +224,40 @@ class TestABadObject:
         assert upload().refused == [manifest_key(R1)]
         assert read_receipt(receipt_path).runs == {SOURCE: {R1: []}}
 
+    @pytest.mark.parametrize("theirs", [b"{", None])
+    def test_a_manifest_damaged_here_and_unreadable_there_stops_nothing(
+        self, root, bucket, upload, receipt_path, monkeypatch, theirs
+    ) -> None:
+        harvest_text(root, {"a": b"one"}, run_id=R1)
+        upload()
+        (root / SOURCE / "runs" / f"{R1}.json").write_text("{")
+        if theirs is None:
+
+            def down(*_a, **_k):
+                raise ServiceUnavailable("503")
+
+            monkeypatch.setattr(FakeBlob, "download_to_file", down)
+        else:
+            bucket.objects[manifest_key(R1)] = theirs
+        harvest_text(root, {"b": b"two"}, run_id=R2)
+        assert upload().refused == [manifest_key(R1)]
+        assert read_receipt(receipt_path).runs == {SOURCE: {R2: []}}
+
+    def test_a_manifest_that_changes_during_the_pass_is_refused(
+        self, root, bucket, upload, monkeypatch
+    ) -> None:
+        """The bucket keeps the first copy it gets, so a damaged one could never be put right."""
+        harvest_text(root, {"a": b"one"}, run_id=R1)
+        real = FakeBlob.upload_from_filename
+
+        def damaged_meanwhile(blob, *args, **kwargs):
+            (root / SOURCE / "runs" / f"{R1}.json").write_text("{")
+            return real(blob, *args, **kwargs)
+
+        monkeypatch.setattr(FakeBlob, "upload_from_filename", damaged_meanwhile)
+        assert upload().refused == [manifest_key(R1)]
+        assert set(bucket.objects) == {object_key(b"one")}
+
 
 class TestReceipt:
     def test_it_is_written_from_the_listing_before_the_first_upload(
