@@ -19,10 +19,11 @@ per-resource history, oldest first:
   resource for its publication on a second one (:meth:`History.absences_since`), and staging
   leaves that chapter out, unless its title's digest still lists it as current: then its newest
   wire stands in (:meth:`CodeState.lists_as_current`, PR D);
-- ``unreadable``: a 200 that read as no digest, recorded ``err`` with its bytes and
-  ``extra.unreadable`` (review round 5). It confirms no held wire and never settles, but the
-  server answered: it ends a run of 404s (round 8). By the spec (§ How the gates apply) parse
-  failures never hold the rest: the harvest counts a chapter answered so on two UTC days since
+- ``unreadable``: a 200 that read as no digest, or a chapter's cut short (:func:`whole`),
+  recorded ``err`` with its bytes and ``extra.unreadable`` (review round 5). It
+  confirms no held wire and never settles, but the server answered: it ends a run
+  of 404s (round 8). By the spec (§ How the gates apply) parse failures never
+  hold the rest: the harvest counts a chapter answered so on two UTC days since
   the anchor answered for completeness (rounds 10 and 11), and staging uses its newest wire
   that parses.
 
@@ -253,7 +254,7 @@ def _names(text: str, chapter: str) -> bool:
     return re.search(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)", text, re.IGNORECASE) is not None
 
 
-def _whole(wire: bytes) -> bool:
+def whole(wire: bytes) -> bool:
     """Whether a page was served to its end: every digest held closes its ``html``."""
     return wire.rstrip().lower().endswith(b"</html>")
 
@@ -579,7 +580,7 @@ class CodeState:
         self, title: str, contents: TitleContents, at: str
     ) -> tuple[bytes, Digest] | None:
         """The title's digest, where it may say which chapters are in the code: current as of
-        ``at``, that title's own, and served whole (:func:`_whole`); else ``None``."""
+        ``at``, that title's own, and served whole (:func:`whole`); else ``None``."""
         rid = title_digest_id(self.code.cite, title)
         history = self.history(rid)
         if contents.digest is None or history.newest_ok is None:
@@ -588,7 +589,7 @@ class CodeState:
             return None
         wire = self.wire(history.newest_ok)
         digest = parse_digest(wire, self.code.label)
-        return (wire, digest) if digest.cite == title and _whole(wire) else None
+        return (wire, digest) if digest.cite == title and whole(wire) else None
 
     def lists_as_current(self, title: str, chapter: str, contents: TitleContents, at: str) -> bool:
         """Whether the title's digest lists ``chapter`` as current law. Stricter than the
@@ -612,7 +613,7 @@ class CodeState:
 
         The digest decides only when it is current as of ``at`` (the anchor, or when the
         listing was fetched: an older digest can't name a newer listing's new chapters), is
-        that title's own, and was served whole (:func:`_whole`): one cut short reads as a
+        that title's own, and was served whole (:func:`whole`): one cut short reads as a
         digest but must not take its title's chapters out of the law. Otherwise the listing
         decides. It says so two ways:
 
