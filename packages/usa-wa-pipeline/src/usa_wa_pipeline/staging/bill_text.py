@@ -72,7 +72,7 @@ VERSION_SCHEMA = {
 
 Row = dict[str, Any]
 #: ``(biennium, class, name)``, trimmed as every WSL code is staged.
-Key = tuple[str, str | None, str | None]
+Key = tuple[str, str, str]
 
 #: What a row says of the document, and what it says as of the capture.
 _DESCRIBED = ("document_type", "document_kind", "bill_id")
@@ -161,7 +161,8 @@ def _entry(run_id: str, entry: Mapping[str, Any]) -> _Entry:
     biennium, document_class, name = parse_text_id(entry["resource_id"])
     captured = entry["status"] == "ok"
     return _Entry(
-        key=(biennium, trimmed(document_class), trimmed(name)),
+        # A blank one stays as it is: null, it would fail the build.
+        key=(biennium, trimmed(document_class) or document_class, trimmed(name) or name),
         run_id=run_id,
         resource_id=entry["resource_id"],
         at=_utc(entry["fetched_at"]),

@@ -382,6 +382,13 @@ def test_padding_in_wsl_s_codes_makes_no_second_document(tmp_path) -> None:
     assert rows[0]["superseded_at"] == rows[1]["captured_at"]
 
 
+def test_a_blank_name_stages_as_it_is_and_never_fails_the_build(tmp_path) -> None:
+    """CR 11: trimmed to null, it couldn't be sorted, and every dataset waited."""
+    store = _store(tmp_path)
+    _run(store, "2027-01-01T08:45:00", (RID, b"one", {}), (f"bill-text:{B}:Bills:  ", b"x", {}))
+    assert [r["document_name"] for r in _rows(store)] == ["  ", "1217-S"]
+
+
 def test_rows_sort_by_document_then_time_and_an_empty_store_is_empty(tmp_path) -> None:
     store = _store(tmp_path)
     assert _rows(store) == []
