@@ -13,6 +13,8 @@ from usa_wa_adapter_legislature.ocrfiles.resources import (
     OcrResource,
     chapter_digest_id,
     https_url,
+    is_chapter,
+    is_section,
     parse_resource_id,
     publish_id,
     publish_info_url,
@@ -20,6 +22,7 @@ from usa_wa_adapter_legislature.ocrfiles.resources import (
     root_url,
     title_digest_id,
     title_listing_id,
+    within,
 )
 
 
@@ -37,6 +40,50 @@ def test_a_cite_is_text_never_a_number():
     assert chapter_digest_id("rcw", "15.14") != chapter_digest_id("rcw", "15.140")
     assert chapter_digest_id("rcw", "15.04") == "rcw-digest:15.04"
     assert chapter_digest_id("rcw", "43.20A") == "rcw-digest:43.20A"
+
+
+@pytest.mark.parametrize(
+    ("code", "cite", "ok"),
+    [
+        ("rcw", "69.50.4011", True),
+        ("rcw", "62A.1-101", True),  # the Uniform Commercial Code's own numbering
+        ("rcw", "62A.9A-501", True),
+        ("rcw", "62A.5-1013", True),
+        ("wac", "314-55-083", True),
+        ("rcw", "314-55-083", False),  # a WAC section: the RCW's chapter always has its dot
+        ("rcw", "62A-1-101", False),
+        ("rcw", "62A.1--101", False),
+        ("rcw", "62A.1-", False),
+        ("rcw", "62A.1", False),
+        ("wac", "62A.1-101", False),
+        ("wac", "314-55.083", False),
+    ],
+)
+def test_a_section_is_a_chapter_and_one_more_part(code, cite, ok):
+    """An RCW section's last part follows a dot, or in Title 62A a hyphen (#761)."""
+    assert is_section(code, cite) is ok
+
+
+def test_a_hyphenated_section_is_no_chapter():
+    assert is_chapter("rcw", "62A.1")
+    assert not is_chapter("rcw", "62A.1-101")
+
+
+@pytest.mark.parametrize(
+    ("parent", "number", "ok"),
+    [
+        ("62A.1", "62A.1-101", True),
+        ("69.50", "69.50.4011", True),
+        ("314-55", "314-55-083", True),
+        ("15", "15.140", True),
+        ("62A.1", "62A.10-101", False),
+        ("62A.9", "62A.9A-501", False),
+        ("15.14", "15.140.010", False),
+        ("62A.1", "62A.1", False),
+    ],
+)
+def test_a_number_is_within_its_parent_whichever_separator_follows(parent, number, ok):
+    assert within(parent, number) is ok
 
 
 @pytest.mark.parametrize(

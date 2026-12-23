@@ -510,7 +510,8 @@ history, take 9 s and peak at 1.2 GB of memory with as many read back from the b
 `conformed/ocrfiles.py` builds the spec's eight P1 datasets
 ([`2026-12-21-rcw-wac-design.md`](specs/2026-12-21-rcw-wac-design.md) § Dataset contracts) from
 the staged snapshot: `statute_{titles,chapters,sections,publications}` and the `code_*` four.
-Structural keys (`rcw:69.50.4011`), no registry kind.
+Structural keys, the cite as printed (`rcw:69.50.4011`, and `rcw:62A.1-101` in the Uniform
+Commercial Code), no registry kind.
 
 - **Chapters that built:** `current`, or `fell-back` to their newest wire that parses. A
   never-parsed or absent chapter is left out; its staging warn is the signal. A `leftover` (a

@@ -117,6 +117,9 @@ wac:314               wac:314-55             wac:314-55-083
   - `15.14` and `15.140` are different chapters, and `.401` and `.4011` different sections.
   - Leading zeros stay (`rcw:15.04`, `.010`).
   - Letters stay, upper case as cited (`rcw:9A.04.010`, `rcw:43.20A`).
+  - **Separators stay as well.** Title 62A, the Uniform Commercial Code, keeps that code's own
+    numbers: section `rcw:62A.1-101` of chapter `rcw:62A.1` (#761, 2026-12-23). Never
+    split a section key on `.` alone, and keep the hyphen in any URL or file name built from it.
 - **A tolerant shape check:** a run of digits with optional letters per part. A cite that
   doesn't fit is counted and reported, never dropped silently (CR 57).
 - **The prefix is the citation's, not the dataset's.** The datasets are named `statute_*` and
@@ -259,7 +262,7 @@ Eight datasets, conformed tier, each at schema `1.0.0`. They are unpartitioned: 
 | `section_key` | text, key | `rcw:69.50.4011` / `wac:314-55-083` |
 | `chapter_key` | text | `rcw:69.50` |
 | `title_key` | text | `rcw:69` |
-| `cite` | text | `69.50.4011`, as the digest prints it |
+| `cite` | text | `69.50.4011`, `62A.1-101`, as the digest prints it |
 | `caption` | text | `Definitions.` (one space for each run of whitespace, and the `—` kept) |
 | `ordinal` | integer | its place in the chapter digest, from 1. Legal order, which no numeric sort gives (`.401` < `.4011` < `.402`) |
 | `currency_date` | date | the currency date of the complete snapshot this row belongs to (§ Snapshots) |
