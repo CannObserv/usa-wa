@@ -240,7 +240,7 @@ def private_dir(dest: Path) -> None:
         )
 
 
-def _write_new(path: Path, blob: Any) -> None:
+def write_new(path: Path, blob: Any) -> None:
     """Download ``blob`` to ``path``, created ``O_EXCL | O_NOFOLLOW`` at 0600."""
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
@@ -277,7 +277,7 @@ def fetch_mirror(client: Any, bucket: str, dest: Path, *, layout: Layout = RAW) 
             )
         path = dest.joinpath(*parts)
         try:
-            _write_new(path, blob)
+            write_new(path, blob)
         except NotFound as exc:
             raise BackupError(f"gs://{bucket}/{blob.name} vanished mid-fetch") from exc
         digest = sha256_file(path)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Nightly #302 pipeline chain (#311): raw harvests → text receipt → dbt build registrar_inputs →
 # build warnings → registrar → dbt build conformed → build warnings → publish →
-# serving load → coverage seed → probes.
+# serving load → coverage seed → datasets size → probes.
 # ExecStart of usa-wa-pipeline.service.
 #
 # The PM anchor export sat between registrar and publish until #314 retired it
@@ -46,6 +46,8 @@
 # - a COVERAGE SEED failure is counted: /sources keeps yesterday's claims. The
 #   seed reconciles each adapter's declared coverage (#180), which the canonical
 #   refreshes did until #412 PR E disabled them;
+# - a DATASETS SIZE past its limit (exit 4, #670) is counted: the tree wants pruning, and what
+#   published stands;
 # - a PROBE failure is counted — observational, runs after publish.
 #   registry_coverage (#412 PR B) re-reads the registry against every span the
 #   build derives: a gap the registrar did not close. parity_citations gates
@@ -298,6 +300,12 @@ fi
 if ! skipped usa_wa_pipeline.coverage_seed \
     && ! run_stage usa_wa_pipeline.coverage_seed $UV python -m usa_wa_pipeline.coverage_seed; then
   echo "pipeline-nightly: coverage seed failed (/sources keeps yesterday's claims)" >&2
+  failures=$((failures + 1))
+fi
+
+# #670: nothing prunes the published tree yet, and this is what watches it.
+if ! run_stage usa_wa_pipeline.datasets_size $UV python -m usa_wa_pipeline.datasets_size; then
+  echo "pipeline-nightly: the published tree is past its size limit, or missing (what published stands)" >&2
   failures=$((failures + 1))
 fi
 

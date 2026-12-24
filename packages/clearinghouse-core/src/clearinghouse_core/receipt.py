@@ -1,4 +1,4 @@
-"""The receipt (#748): what one job has confirmed off the host, for another job to act on.
+"""The receipt (#748, #670): what one job has confirmed off the host, for another to act on.
 
 The nightly backup holds the only key to the buckets, so nothing else can ask what is in
 them. It writes the answer to a local file, ``<receipts dir>/<name>.json``: the bucket's
@@ -28,6 +28,9 @@ _DEFAULT_DIR = "/var/lib/usa-wa-receipts"
 
 #: The text store's receipt, in that directory.
 TEXT_RECEIPT = "text.json"
+#: The published datasets' (#670): the dataset is the source, and a version of it the run.
+#: Only versions still on this host are named, so it names fewer once they are pruned.
+DATASETS_RECEIPT = "datasets.json"
 
 #: The document's shape. A reader refuses any other.
 VERSION = 1
@@ -71,6 +74,13 @@ def write_receipt(path: Path, receipt: StoreReceipt) -> None:
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
+
+
+def unwritable(path: Path) -> str | None:
+    """Why a receipt could not be written at ``path``, for a dry run that writes none."""
+    if os.access(path.parent, os.W_OK | os.X_OK):
+        return None
+    return f"{path.parent} is missing, or not writable by this user"
 
 
 def read_receipt(path: Path) -> StoreReceipt:

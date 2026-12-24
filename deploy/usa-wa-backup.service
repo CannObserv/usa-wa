@@ -1,7 +1,7 @@
 [Unit]
-Description=usa-wa — nightly backup of the database, the raw store and the text store to GCS, create-only (#434) one-shot
+Description=usa-wa — nightly backup of the database, the raw and text stores and the published datasets to GCS, create-only (#434) one-shot
 Documentation=https://github.com/CannObserv/usa-wa/issues/434
-# Not bound to usa-wa.service: the artifacts are the database and the two stores,
+# Not bound to usa-wa.service: the artifacts are the database and files on disk,
 # and a stopped service still has them worth shipping. After postgresql so a
 # boot-time catch-up run (Persistent=true on the timer) does not race the server.
 After=network-online.target postgresql.service usa-wa-migrate.service
@@ -17,7 +17,7 @@ After=tailscaled.service
 # nothing from here: that is the co-status dead-man monitor's to notice (#455).
 OnFailure=usa-wa-notify-failure@%n.service
 # What the failure email (#656) says each code means. systemd ignores X- keys.
-X-ExitMeaning=1 a part did not ship: the database dump, the raw-store mirror or the text-store upload failed, a stored object no longer hashes to its name, the text receipt could not be written, or a bucket or key is not there
+X-ExitMeaning=1 a part did not ship: the database dump, the raw-store mirror, the text-store upload or the datasets upload failed, a stored file no longer hashes to its name, a receipt could not be written, or a bucket or key is not there
 X-ExitMeaning=2 USA_WA_BACKUP_BUCKET is unset or the GCS key is misplaced
 X-ExitMeaning=216 the usa-wa-receipts group does not exist (docs/RECOVERY.md, Provisioning)
 X-ExitMeaning=243 a LoadCredential= source is missing: /etc/usa-wa/co-usa-wa-backup.json (the GCS key) or /etc/usa-wa/backup-checkin.key (#455)
@@ -64,8 +64,12 @@ LoadCredential=checkin-key:/etc/usa-wa/backup-checkin.key
 EnvironmentFile=/etc/usa-wa/backup.env
 # The store the nightly harvests write (pipeline-nightly.sh's root + raw/).
 Environment=USA_WA_RAW_ROOT=/home/exedev/usa-wa/raw
-# The store the bill-text harvests write (#748), and where its receipt goes.
+# The store the bill-text harvests write (#748).
 Environment=USA_WA_TEXT_ROOT=/home/exedev/usa-wa/text
+# The tree the pipeline publishes (#670). This line is what turns its upload on: without it the
+# part is skipped with a warning.
+Environment=USA_WA_DATASETS_ROOT=/home/exedev/usa-wa/data/datasets
+# Where the text's and the datasets' receipts go.
 Environment=USA_WA_RECEIPTS_DIR=/var/lib/usa-wa-receipts
 Environment=PATH=/usr/bin:/bin
 # The tree is read-only to this unit anyway; say so rather than let Python try.
@@ -79,7 +83,7 @@ ProtectSystem=strict
 ProtectHome=tmpfs
 BindReadOnlyPaths=/home/exedev/usa-wa
 # The one writable place: what this run confirmed in the bucket, for the pipeline to read
-# (#748). Not StateDirectory=, which a dynamic user gets under /var/lib/private, closed to
+# (#748, #670). Not StateDirectory=, which a dynamic user gets under /var/lib/private, closed to
 # every reader. The '-': a missing directory must not cost the night its database dump;
 # the job reports the receipt it could not write.
 ReadWritePaths=-/var/lib/usa-wa-receipts
@@ -99,7 +103,7 @@ CapabilityBoundingSet=
 # The dump measured 13.2 MB in 2.2 s and the raw store 52 MB (2026-09-26/10-01). An
 # hour is generous for the dump, the first night's full raw upload and the rest, and
 # short enough that a wedged run is a failed unit, not a hang. The text store (#748) stops
-# itself 45 minutes in, so its backlog never runs into this.
+# itself 45 minutes in and the datasets (#670) 46, so no backlog runs into this.
 TimeoutStartSec=3600
 
 # The venv's interpreter directly rather than `uv run --frozen --no-sync`: uv wants

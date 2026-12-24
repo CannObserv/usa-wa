@@ -50,17 +50,16 @@ that only advances, so an emptied month moved rather than vanished:
   ``derived_from`` edge names one. Skip-if-unchanged hashes a DETERMINISTIC
   export (``order by all``), so a quiet dataset mints nothing on a quiet day.
   Not every dataset is quiet, though: ``stg_raw_fetches`` is the ledger of the
-  daily fetches, so it mints daily by construction. Any future pruner is
-  therefore bound by one uniform rule, keyed on no dataset name. It keeps the
+  daily fetches, so it mints daily by construction. The pruner to come (#670)
+  removes only a version the backup's receipt proves is in the bucket. It keeps the
   latest version; the newest :data:`SHRINK_WINDOW` (the floor: the #472
   baseline is read from these dirs, and because the override replay reads
   further back, a prune that would move :func:`_shrink_baseline` is refused);
-  every version that was latest within the backup's ``db/`` lifecycle (90
-  days today; the restore's crosswalk check reads a non-latest version); and each
-  calendar month's first version. It lives here and runs in this step, after
-  the catalog flip: it is a second writer of this tree under #357. The
-  trigger for building one (``data/datasets/`` > 1 G, or the #394 headroom
-  alert) and the full contract: ``docs/PIPELINE-PUBLICATION.md`` § Retention.
+  and, of the two crosswalks, every version that was latest within the backup's
+  ``db/`` lifecycle (90 days today; the restore's check reads a non-latest one).
+  It lives here and runs in this step, after the catalog flip: it is a second
+  writer of this tree under #357. ``datasets_size`` watches the tree's size. The
+  full contract: ``docs/PIPELINE-PUBLICATION.md`` § Retention.
 """
 
 from __future__ import annotations

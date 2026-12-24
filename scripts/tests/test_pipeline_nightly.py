@@ -277,6 +277,18 @@ def test_the_chamber_move_probe_runs_last_and_is_counted(run_nightly):
     )
 
 
+def test_the_datasets_size_is_measured_after_publish_and_counted(run_nightly):
+    """#670: past its limit the tree wants an operator, and nothing is wrong with what
+    published. So it is counted, and every probe after it still runs."""
+    code, lines = run_nightly(STUB_FAIL="usa_wa_pipeline.datasets_size", STUB_RC="4")
+
+    assert code == 1
+    stages = _stages(lines)
+    assert stages.index("usa_wa_pipeline.publish") < stages.index("usa_wa_pipeline.datasets_size")
+    assert stages[-1] == "usa_wa_pipeline.chamber_move_departures"
+    assert any("failed stage: usa_wa_pipeline.datasets_size (exit 4)" in line for line in lines)
+
+
 def test_the_multi_person_folds_probe_runs_after_publish_and_is_counted(run_nightly):
     """#548: a roster identity holding two people. In the probe loop, after publish,
     so a hit emails the operator and never holds the catalog back."""

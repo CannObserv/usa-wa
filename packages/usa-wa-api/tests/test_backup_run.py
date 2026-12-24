@@ -1,4 +1,5 @@
-"""The #434 nightly job: preflight, dump + ship, mirror the raw store, upload the text."""
+"""The #434 nightly job: preflight, dump + ship, mirror the raw store, upload the text and
+the published datasets."""
 
 from __future__ import annotations
 
@@ -7,18 +8,19 @@ import json
 from datetime import UTC, datetime
 
 import pytest
-from backup_fakes import FakeRunner, harvest, harvest_text
+from backup_fakes import FakeRunner, harvest, harvest_text, publish_version
 from gcs_fakes import FakeBlob, FakeBucket, FakeClient
 
 from clearinghouse_core.job import EXIT_CONFIG, EXIT_FAILED, EXIT_OK
 from clearinghouse_core.receipt import read_receipt
 from usa_wa_api.backup import run as backup_run
 from usa_wa_api.backup.gcs import BackupError
-from usa_wa_api.backup.run import TextTarget, run_backup
+from usa_wa_api.backup.run import DatasetsTarget, TextTarget, run_backup
 
 BUCKET = "a-backup-bucket"
 TEXT_BUCKET = "a-text-bucket"
 TEXT_RUN = "20261223T084700-aaaaaa"
+VERSION = "v20261223T080500Z-aaaaaa"
 NOW = datetime(2026, 10, 1, 10, 17, 3, tzinfo=UTC)
 
 
@@ -272,6 +274,174 @@ class TestTheTextPart:
         assert not text.receipt.exists()
 
 
+class TestTheDatasetsPart:
+    """The fourth part (#670): ``data/datasets/`` to the backup bucket, after the text."""
+
+    @pytest.fixture
+    def datasets(self, tmp_path):
+        """One published version, and where its receipt goes."""
+        publish_version(tmp_path / "datasets", "persons", VERSION, {"data.csv": b"id\n1\n"})
+        (tmp_path / "receipts").mkdir()
+        return DatasetsTarget(
+            root=tmp_path / "datasets", receipt=tmp_path / "receipts" / "datasets.json"
+        )
+
+    def shipped(self, bucket) -> list[str]:
+        return [name for name in bucket.objects if name.startswith("datasets/")]
+
+    def test_it_ships_to_the_backup_bucket_and_writes_the_receipt(self, tmp_path, datasets) -> None:
+        bucket = FakeBucket()
+        counters = backup(tmp_path, bucket, datasets=datasets)
+        assert counters["failures"] == []
+        assert counters["datasets"]["uploaded"] == 2
+        assert counters["datasets"]["confirmed_versions"] == 1
+        assert len(self.shipped(bucket)) == 2
+        receipt = read_receipt(datasets.receipt)
+        assert (receipt.bucket, receipt.runs) == (BUCKET, {"persons": {VERSION: []}})
+
+    def test_without_a_root_it_is_skipped_with_a_warning(self, tmp_path, caplog) -> None:
+        with caplog.at_level("WARNING", logger="usa_wa_api.backup.run"):
+            counters = backup(tmp_path)
+        assert counters["failures"] == []
+        assert counters["datasets"] == {"skipped": "USA_WA_DATASETS_ROOT not set"}
+        assert "backup_datasets_unconfigured" in [r.message for r in caplog.records]
+
+    def test_it_goes_last(self, tmp_path, datasets) -> None:
+        harvest_text(tmp_path / "text", {"a": b"one"}, run_id=TEXT_RUN)
+        order = []
+
+        class Watched(FakeClient):
+            def list_blobs(self, name, **kwargs):
+                order.append((name, kwargs.get("prefix")))
+                return super().list_blobs(name, **kwargs)
+
+        counters = backup(
+            tmp_path,
+            client=Watched(FakeBucket(), FakeBucket(TEXT_BUCKET)),
+            datasets=datasets,
+            text=TextTarget(TEXT_BUCKET, tmp_path / "text", tmp_path / "receipts" / "text.json"),
+        )
+        assert counters["failures"] == []
+        assert order.index((TEXT_BUCKET, "text/")) < order.index((BUCKET, "datasets/"))
+
+    def test_failed_earlier_parts_never_stop_it(self, tmp_path, datasets) -> None:
+        bucket = FakeBucket()
+        counters = backup(
+            tmp_path,
+            bucket,
+            datasets=datasets,
+            runner=FakeRunner(fail="pg_dump"),
+            raw_root=tmp_path / "nowhere",
+        )
+        assert [f.partition(":")[0] for f in counters["failures"]] == ["db", "raw"]
+        assert len(self.shipped(bucket)) == 2
+
+    def test_its_failure_costs_only_itself(self, tmp_path, datasets) -> None:
+        (datasets.root / "catalog.json").unlink()
+        counters = backup(tmp_path, datasets=datasets)
+        assert counters["db"]["outcome"] == "uploaded"
+        assert counters["raw"]["uploaded"] == 2
+        [failure] = counters["failures"]
+        assert failure.startswith("datasets: ") and "catalog.json" in failure
+
+    def test_an_absent_tree_is_a_failure(self, tmp_path, datasets) -> None:
+        lost = DatasetsTarget(root=tmp_path / "nowhere", receipt=datasets.receipt)
+        counters = backup(tmp_path, datasets=lost)
+        assert counters["failures"] == [f"datasets: no published tree at {tmp_path / 'nowhere'}"]
+
+    def test_an_empty_one_too(self, tmp_path, datasets) -> None:
+        empty = tmp_path / "empty"
+        empty.mkdir()
+        (empty / "catalog.json").write_text(
+            '{"checked_at": "2026-12-23T08:05:00.000000Z", "datasets": []}'
+        )
+        counters = backup(tmp_path, datasets=DatasetsTarget(root=empty, receipt=datasets.receipt))
+        assert counters["failures"] == [f"datasets: the tree at {empty} holds no version"]
+
+    def test_a_refused_version_is_a_failure_that_names_the_file(self, tmp_path, datasets) -> None:
+        (datasets.root / "persons" / VERSION / "data.csv").write_bytes(b"rot")
+        counters = backup(tmp_path, datasets=datasets)
+        assert counters["datasets"]["refused"] == 1
+        [failure] = counters["failures"]
+        assert f"persons/{VERSION}/data.csv" in failure and "docs/RECOVERY.md" in failure
+
+    def test_other_bytes_under_the_name_are_a_failure(self, tmp_path, datasets) -> None:
+        bucket = FakeBucket()
+        key = f"datasets/persons/versions/{VERSION}.json"
+        bucket.put(key, b"{}")
+        counters = backup(tmp_path, bucket, datasets=datasets)
+        assert counters["datasets"]["conflicts"] == 1
+        [failure] = counters["failures"]
+        assert key in failure and "other bytes" in failure
+
+    def test_a_file_outside_the_layout_is_a_failure(self, tmp_path, datasets) -> None:
+        (datasets.root / "stray.json").write_text("{}")
+        [failure] = backup(tmp_path, datasets=datasets)["failures"]
+        assert "stray.json" in failure
+
+    def test_an_unlisted_version_is_counted_and_logged_not_failed(
+        self, tmp_path, datasets, caplog
+    ) -> None:
+        later = "v20261224T080500Z-bbbbbb"
+        publish_version(datasets.root, "persons", later, {"data.csv": b"x"}, listed=False)
+        with caplog.at_level("WARNING", logger="usa_wa_api.backup.run"):
+            counters = backup(tmp_path, datasets=datasets)
+        assert counters["failures"] == []
+        assert counters["datasets"]["uncatalogued"] == 1
+        [record] = [r for r in caplog.records if r.message == "backup_datasets_uncatalogued"]
+        assert record.versions == [f"persons/{later}"]
+
+    def test_a_receipt_that_cannot_be_written_is_a_failure(self, tmp_path, datasets) -> None:
+        lost = DatasetsTarget(root=datasets.root, receipt=tmp_path / "nowhere" / "datasets.json")
+        [failure] = backup(tmp_path, datasets=lost)["failures"]
+        assert failure.startswith("datasets: the receipt was not written: ")
+
+    def test_an_upload_that_fails_is_a_failure(self, tmp_path, datasets, monkeypatch) -> None:
+        def down(*_a, **_k):
+            raise ConnectionError("reset")
+
+        real = FakeBlob.upload_from_filename
+        monkeypatch.setattr(
+            FakeBlob,
+            "upload_from_filename",
+            lambda blob, *a, **k: (down if blob.name.startswith("datasets/") else real)(
+                blob, *a, **k
+            ),
+        )
+        counters = backup(tmp_path, datasets=datasets)
+        assert counters["failures"] == ["datasets: the upload stopped: ConnectionError: reset"]
+
+    def test_out_of_time_is_counted_not_failed(self, tmp_path, datasets) -> None:
+        """Each reading of the clock costs 4 minutes: some of the four fit in the 10."""
+        publish_version(datasets.root, "persons", "v20261224T080500Z-bbbbbb", {"data.csv": b"2"})
+        bucket = FakeBucket()
+        counters = backup(tmp_path, bucket, datasets=datasets, clock=Clock(step=4 * 60))
+        assert counters["failures"] == []
+        assert counters["datasets"]["left"] == 4 - len(self.shipped(bucket)) > 0
+
+    def test_no_time_for_any_of_it_is_a_failure(self, tmp_path, datasets) -> None:
+        clock = Clock()
+
+        def slow_dump(argv, **kwargs):
+            clock.at += 50 * 60 if argv[0] == "pg_dump" else 0
+            return FakeRunner()(argv, **kwargs)
+
+        bucket = FakeBucket()
+        counters = backup(tmp_path, bucket, datasets=datasets, clock=clock, runner=slow_dump)
+        assert self.shipped(bucket) == []
+        assert counters["failures"] == [
+            "datasets: no time left to ship any of the 2 file(s) waiting"
+        ]
+
+    def test_a_dry_run_plans_and_writes_nothing(self, tmp_path, datasets) -> None:
+        bucket = FakeBucket()
+        counters = backup(tmp_path, bucket, datasets=datasets, dry_run=True)
+        assert counters["datasets"]["planned"] == 2
+        assert counters["failures"] == []
+        assert bucket.objects == {}
+        assert not datasets.receipt.exists()
+
+
 class CheckIns:
     """Stands in for :func:`usa_wa_api.backup.checkin.post_checkin`, which has its own
     tests; here only what the job reports, and when."""
@@ -301,6 +471,7 @@ def wired(tmp_path, monkeypatch, checkins):
     monkeypatch.setenv("USA_WA_BACKUP_BUCKET", BUCKET)
     monkeypatch.setenv("USA_WA_BACKUP_PREFIX", "usa-wa")
     monkeypatch.delenv("USA_WA_TEXT_BUCKET", raising=False)
+    monkeypatch.delenv("USA_WA_DATASETS_ROOT", raising=False)
     monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
     monkeypatch.setattr(backup_run, "post_checkin", checkins)
     monkeypatch.setattr(backup_run.socket, "gethostname", lambda: "usa-wa")
@@ -351,6 +522,24 @@ class TestMain:
         assert (variables["text_uploaded"], variables["text_local"]) == (2, 2)
         assert variables["text_left"] == 0
 
+    def test_the_datasets_part_is_configured_by_the_environment(
+        self, wired, checkins, tmp_path, monkeypatch
+    ) -> None:
+        publish_version(tmp_path / "datasets", "persons", VERSION, {"data.csv": b"id\n"})
+        (tmp_path / "receipts").mkdir()
+        monkeypatch.setenv("USA_WA_DATASETS_ROOT", f" {tmp_path / 'datasets'} ")
+        monkeypatch.setenv("USA_WA_RECEIPTS_DIR", str(tmp_path / "receipts"))
+        assert backup_run.main([]) == EXIT_OK
+        assert read_receipt(tmp_path / "receipts" / "datasets.json").objects == 1
+        [(status, variables)] = checkins.calls
+        assert status == "ok"
+        assert {k: v for k, v in variables.items() if k.startswith("datasets_")} == {
+            "datasets_uploaded": 2,
+            "datasets_versions": 1,
+            "datasets_confirmed_versions": 1,
+            "datasets_left": 0,
+        }
+
     def test_dry_run_ships_nothing(self, wired) -> None:
         assert backup_run.main(["--dry-run"]) == EXIT_OK
         assert wired.objects == {}
@@ -369,7 +558,9 @@ class TestCheckIn:
         assert variables["object"].startswith(f"gs://{BUCKET}/db/usa-wa/")
         assert variables["alembic_head"] == "abc123"
         assert variables["raw_uploaded"] == 2
-        assert not any(name.startswith("text_") for name in variables)  # not configured
+        assert not any(
+            name.startswith(("text_", "datasets_")) for name in variables
+        )  # neither is on
 
     def test_a_failed_half_checks_in_alert_naming_it(self, wired, checkins, monkeypatch) -> None:
         monkeypatch.setattr(backup_run, "run_command", FakeRunner(fail="pg_dump"))

@@ -13,11 +13,15 @@ The calls this repo makes, and nothing it does not:
 - ``Client.list_blobs(bucket, prefix=, max_results=)`` — lazy: the request happens on
   iteration, and a missing bucket raises ``NotFound`` there, not at the call.
 - ``Bucket.get_blob(name)`` — ``None`` for an absent object, not ``NotFound``.
+- ``Blob.md5_hash`` — base64, computed by the service: on a listed or fetched object, never
+  on a local handle. ``Blob.storage_class`` — sent with a create when it is set first.
 - ``Blob.download_to_file(handle)`` — ``NotFound`` for an object deleted under it.
 """
 
 from __future__ import annotations
 
+import base64
+import hashlib
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
@@ -38,6 +42,8 @@ class FakeBlob:
         self.metadata: dict[str, str] | None = None
         self.size: int | None = None
         self.time_created: datetime | None = None
+        self.md5_hash: str | None = None
+        self.storage_class: str | None = None
 
     def upload_from_filename(
         self,
@@ -53,6 +59,7 @@ class FakeBlob:
             raise PreconditionFailed("object already exists")
         self._bucket.put(self.name, Path(filename).read_bytes(), dict(self.metadata or {}))
         self._bucket.content_types[self.name] = content_type
+        self._bucket.storage_classes[self.name] = self.storage_class
         self._bucket.preconditions.append(if_generation_match)
 
     def download_to_file(self, handle: BinaryIO, timeout: float | None = None) -> None:
@@ -69,6 +76,8 @@ class FakeBucket:
         self.created: dict[str, datetime] = {}
         self.content_types: dict[str, str | None] = {}
         self.preconditions: list[int | None] = []
+        #: Only what an upload asked for: ``None`` is the bucket's default.
+        self.storage_classes: dict[str, str | None] = {}
 
     def put(
         self,
@@ -96,6 +105,9 @@ class FakeBucket:
         blob.metadata = dict(self.metadata.get(name, {})) or None
         blob.size = len(self.objects[name])
         blob.time_created = self.created.get(name)
+        digest = hashlib.md5(self.objects[name], usedforsecurity=False).digest()
+        blob.md5_hash = base64.b64encode(digest).decode()
+        blob.storage_class = self.storage_classes.get(name) or "STANDARD"
         return blob
 
 

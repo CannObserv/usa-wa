@@ -21,9 +21,18 @@ from pathlib import Path
 from systemd_units import DEPLOY, unit_value, unit_values
 
 from clearinghouse_core.receipt import _DEFAULT_DIR, RECEIPTS_DIR_ENV
-from usa_wa_api.backup.checkin import KEY_CREDENTIAL
-from usa_wa_api.backup.gcs import UPLOAD_TIMEOUT_SECONDS
-from usa_wa_api.backup.run import TEXT_BUDGET_SECONDS, TEXT_STOP_SECONDS
+from usa_wa_api.backup.checkin import _ATTEMPTS, KEY_CREDENTIAL, TIMEOUT_SECONDS
+from usa_wa_api.backup.gcs import (
+    DATASETS_ROOT_ENV,
+    LIST_TIMEOUT_SECONDS,
+    UPLOAD_TIMEOUT_SECONDS,
+)
+from usa_wa_api.backup.run import (
+    DATASETS_BUDGET_SECONDS,
+    DATASETS_STOP_SECONDS,
+    TEXT_BUDGET_SECONDS,
+    TEXT_STOP_SECONDS,
+)
 
 SERVICE = DEPLOY / "usa-wa-backup.service"
 TIMER = DEPLOY / "usa-wa-backup.timer"
@@ -126,6 +135,25 @@ def test_the_text_part_ends_before_the_unit_does() -> None:
     timeout = int(unit_value(SERVICE, "Service", "TimeoutStartSec"))
     assert TEXT_BUDGET_SECONDS == 30 * 60
     assert TEXT_STOP_SECONDS + UPLOAD_TIMEOUT_SECONDS < timeout
+
+
+def test_the_datasets_part_does_too_and_still_has_time_after_the_text() -> None:
+    """#670: last of the four. A night whose text part ran to its limit still leaves it some."""
+    timeout = int(unit_value(SERVICE, "Service", "TimeoutStartSec"))
+    assert DATASETS_BUDGET_SECONDS == 10 * 60
+    assert TEXT_STOP_SECONDS < DATASETS_STOP_SECONDS
+    # After a last upload at its limit: the listing that confirms it (retried once, say), then
+    # the check-in.
+    after = 2 * LIST_TIMEOUT_SECONDS + _ATTEMPTS * TIMEOUT_SECONDS
+    assert DATASETS_STOP_SECONDS + UPLOAD_TIMEOUT_SECONDS + after < timeout
+
+
+def test_it_uploads_the_tree_the_pipeline_publishes() -> None:
+    """#670. Set here and nowhere else: an unset root skips the part, so installing this unit
+    is what turns the upload on."""
+    match = NIGHTLY_ROOT_RE.search(NIGHTLY_SCRIPT.read_text())
+    assert match
+    assert _environment()[DATASETS_ROOT_ENV] == f"{match['root']}/data/datasets"
 
 
 def test_it_runs_the_venv_interpreter_not_uv() -> None:
