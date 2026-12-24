@@ -390,6 +390,51 @@ class TestMain:
         assert restore.main(argv) == EXIT_CONFIG
         assert runner.calls == []
 
+    @pytest.mark.parametrize("key", ["", "  "])
+    @pytest.mark.parametrize("where", [None, "--into", "--download-only"])
+    def test_a_blank_object_is_refused_before_the_bucket(
+        self, wired, monkeypatch, tmp_path, capsys, key, where
+    ) -> None:
+        """``--object "$KEY"`` with KEY unset (#785): never a dump the restore picked, least
+        of all another host's."""
+        bucket, runner = wired
+        ship(bucket, "db/usa-wa/20261001T101703Z.dump")
+        ship(bucket, "db/watcher/20261001T101500Z.dump")
+        clients = []
+        monkeypatch.setattr(restore, "make_client", lambda: clients.append(1) or FakeClient(bucket))
+        dest = {
+            None: [],
+            "--into": ["--into", "scratch", "--run-as", "postgres"],
+            "--download-only": ["--download-only", str(tmp_path / "d")],
+        }[where]
+        assert restore.main(["--object", key, *dest]) == EXIT_CONFIG
+        assert "--object needs a dump's key" in capsys.readouterr().err
+        assert (clients, runner.calls) == ([], [])
+        assert not (tmp_path / "d").exists()
+
+    def test_only_latest_picks_a_dump(self, wired, monkeypatch, tmp_path) -> None:
+        """The second guard: past the usage check, a blank key is still no dump's name."""
+        bucket, runner = wired
+        ship(bucket, "db/usa-wa/20261001T101703Z.dump")
+        monkeypatch.setattr(restore, "_usage_error", lambda args: None)
+        argv = ["--object", "", "--download-only", str(tmp_path / "d")]
+        assert restore.main(argv) == EXIT_FAILED
+        assert runner.calls == []
+
+    def test_object_uses_the_dump_it_names(self, wired, tmp_path, capsys) -> None:
+        """The older of two, so it is not the one --latest would pick."""
+        bucket, runner = wired
+        older, newer = "db/usa-wa/20260930T101500Z.dump", "db/usa-wa/20261001T101703Z.dump"
+        ship(bucket, older, b"PGDMP-older")
+        ship(bucket, newer, b"PGDMP-newer")
+        assert restore.main(["--object", older, "--download-only", str(tmp_path / "d")]) == EXIT_OK
+        assert [p.name for p in (tmp_path / "d").iterdir()] == ["20260930T101500Z.dump"]
+        assert (tmp_path / "d" / "20260930T101500Z.dump").read_bytes() == b"PGDMP-older"
+        argv = ["--object", older, "--into", "scratch", "--run-as", "postgres"]
+        assert restore.main([*argv, "--datasets-root", str(tmp_path / "none")]) == EXIT_OK
+        assert runner.stdin == [b"PGDMP-older"]
+        assert newer not in capsys.readouterr().out
+
     def test_into_as_root_needs_run_as(self, wired, monkeypatch, capsys) -> None:
         """psql as root fails 'role "root" does not exist' — name the flag instead."""
         bucket, runner = wired
