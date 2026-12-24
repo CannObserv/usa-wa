@@ -314,9 +314,10 @@ class Assessment:
     #: nothing to fetch, so they hold nothing incomplete, and staging makes them loud. One whose
     #: page is held falls back to it.
     unlisted: dict[str, tuple[str, ...]] = field(default_factory=dict)
-    #: The titles whose digest says which chapters are in the code: it may decide, it lists one
-    #: of the listing's own, and its every row read. Elsewhere its silence about a chapter means
-    #: nothing (PR D review).
+    #: The titles whose digest says which chapters are in the code: it may decide, its every row
+    #: read, and it lists one of the listing's own, or none because all left
+    #: (:meth:`CodeState._says_all`). Elsewhere its silence about a chapter means nothing (PR D
+    #: review).
     decided: set[str] = field(default_factory=set)
 
     @property
@@ -638,6 +639,19 @@ class CodeState:
         }
         return frozenset(former | silent)
 
+    @staticmethod
+    def _says_all(digest: Digest, listed: set[str], leftovers: frozenset[str]) -> bool:
+        """Whether a digest that may decide says which chapters its title has: every row above
+        its dispositions read, and it lists one of the directory's own; or it lists none, but
+        prints what left, and no chapter of the directory's is unaccounted for (98, 170, 465,
+        and 49 titles whose directories list no chapter, 2026-12-24)."""
+        if digest.unread:
+            return False
+        if any(row.cite in listed for row in digest.current):
+            return True
+        printed = digest.formerly_codified or digest.retired
+        return not digest.current and bool(printed) and listed <= leftovers
+
     def known_leftovers(self, title: str) -> frozenset[str]:
         """The leftovers of ``title`` as of its newest held digest, judged against the listing
         read before it: a newer listing's new chapters are none of them, and neither that
@@ -738,9 +752,9 @@ class CodeState:
             decides = self._deciding_digest(title, contents, anchor.at)
             current = {} if decides is None else {row.cite: None for row in decides[1].current}
             listed = {chapter for chapter, _entry in contents.chapters}
-            if not listed.isdisjoint(current) and not decides[1].unread:
-                assessment.decided.add(title)
             leftovers = self._unnamed(decides, contents)
+            if decides is not None and self._says_all(decides[1], listed, leftovers):
+                assessment.decided.add(title)
             for chapter, entry in contents.chapters:
                 rid = chapter_digest_id(cite, chapter)
                 if chapter in leftovers:
