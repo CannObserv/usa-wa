@@ -70,6 +70,27 @@ sudo test ! -e /home/exedev/usa-wa/text && sudo mv /root/usa-wa-text /home/exede
   || echo "text/ still exists — move it aside first"
 ```
 
+**`--dataset`** brings back one version of a published dataset (#670), and `--list-datasets` says
+which there are. Reading Archive storage costs about $0.05 a GiB:
+
+```bash
+$R --list-datasets person_crosswalk                    # NAME/VERSION, oldest first; no NAME: all
+$R --dataset person_crosswalk/<version> --download-only /root/usa-wa-datasets
+```
+
+It writes `/root/usa-wa-datasets/<name>/<version>/` whole or not at all, each file proven by the
+version's manifest and the manifest by its recorded digest. More versions can go into the same
+directory. To put one back in the published tree, where no directory of that name may exist:
+
+```bash
+V=<name>/<version>
+sudo chown -R exedev:exedev "/root/usa-wa-datasets/$V" \
+  && sudo chmod -R u=rwX,go=rX "/root/usa-wa-datasets/$V"
+sudo test ! -e "/home/exedev/usa-wa/data/datasets/$V" \
+  && sudo mv "/root/usa-wa-datasets/$V" "/home/exedev/usa-wa/data/datasets/$V" \
+  || echo "$V already exists: move it out first"
+```
+
 ### In place — the host survives, the database does not
 
 The likeliest incident. Stop every writer first — `dropdb` and `RENAME` both refuse
@@ -116,8 +137,16 @@ order:
 2. `scripts/setup-backup-role.sql`, both key files and `backup.env`, both bucket names in it ([RECOVERY.md](RECOVERY.md)
    § Provisioning); the receipts group and directory (RECOVERY.md § The text store); the tailnet join (RECOVERY.md § The dead-man monitor, step 1) under the same node name, or the
    check-ins stop and the monitor says so.
-3. `$R --latest --prefix <old host> --into usa_wa --run-as postgres` — `usa_wa` is new
-   and empty here.
+3. The registry's ids can be checked here too, though this host never published anything. Fetch
+   the newest `person_crosswalk` and `org_crosswalk` stamped **at or before the dump** into one
+   directory, as above, and point the restore at it:
+
+   ```bash
+   $R --latest --prefix <old host> --into usa_wa --run-as postgres \
+      --datasets-root /root/usa-wa-datasets
+   ```
+
+   `usa_wa` is new and empty here. Without the two crosswalks the check reports `skipped`.
 4. `sudo systemctl restart usa-wa-migrate` — alembic is already at head; it re-applies
    `scripts/grants.sql`.
 5. `$R --raw-into …` and `--text-into …`, moved into place as above; then
@@ -126,7 +155,8 @@ order:
    `python -m clearinghouse_core.raw_integrity`: the unit carries the environment its
    ledger row needs.)
 6. `sudo systemctl start usa-wa-backup.service` — writes the text store's receipt, which the
-   pipeline reads. **Before** the first pipeline run.
+   pipeline reads. **Before** the first pipeline run. It exits 1 with `datasets: no published tree`:
+   expected here, since nothing is published yet. Any other failure is real.
 7. `sudo systemctl start usa-wa-pipeline` — rebuilds duckdb, republishes, reloads
    `serving`. Then enable the API and the timers (README § Deploy).
 

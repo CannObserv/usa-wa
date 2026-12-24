@@ -21,6 +21,9 @@ bill and amendment documents, one gzipped file per distinct text. The current fi
 fetched again (all of history is about 180,000, five weeks at 5,000 a day), but not a text WSL
 has since replaced. § The text store.
 
+**Published history** (#670) is the fourth. The current datasets rebuild, but not the versions
+already published. § The published datasets.
+
 Everything else is derived. `serving` reloads from `data/datasets/`; the datasets and
 `data/pipeline.duckdb` rebuild from the raw store plus the registry (one nightly run).
 `clearinghouse_core` is run history (`job_runs`) plus the source and jurisdiction
@@ -44,7 +47,7 @@ dump #430 took is not needed for recovery.
 | **The raw store, mirrored** | `raw/<source>/objects/<aa>/<sha256>` and `raw/<source>/runs/<run_id>.json`, at the store's own relative paths. Each night uploads what the bucket does not list yet. An object is hashed first and refused if it no longer matches its name — the integrity sweep's finding, which a backup must not launder. `latest.json` is not mirrored (mutable; a restore rebuilds it from the manifests, `RawStore.rebuild_latest`, byte-identical on all six production sources 2026-10-01). Any other file fails the run rather than going unshipped unnoticed. No host in the path: content-addressed objects serve any host. |
 | **Create, never overwrite or delete** | `if_generation_match=0` in code; `objectCreator` + `objectViewer` at IAM, no `delete`. A 412 is `unchanged` only if the object's recorded sha256 matches; otherwise a collision, and a failure. |
 | **Retention is the bucket's** | Lifecycle deletes `db/` at 90 days and `probe/` at 1; `raw/` is kept indefinitely, like the store it mirrors. Soft-delete left on. A compromised host cannot erase its own history. |
-| **Three parts, one verdict** | The dump, the raw store, the text store: a failed one never stops the others; any one failing exits 1 → `OnFailure=` email. A missing bucket name or a misplaced key exits 2 and ships nothing. |
+| **Four parts, one verdict** | The dump, the raw store, the text store, the published datasets: a failed one never stops the others; any one failing exits 1 → `OnFailure=` email. A missing bucket name or a misplaced key exits 2 and ships nothing. |
 | **Failure is loud, silence too** (#455) | Every run but a `--dry-run` checks in to a co-status dead-man monitor: `ok` with the night's summary, `alert` with what failed. The monitor alarms when neither arrives in 26 hours. § The dead-man monitor. |
 
 **RPO is 24 hours** — one run a night, at 10:17 UTC, two hours after the 08:00
@@ -69,7 +72,7 @@ needs:
 | **Its own user** | `DynamicUser=yes`, `User=usa_wa_backup`: a uid allocated for the run and released after it. |
 | **No capabilities** | `CapabilityBoundingSet=` empty, `NoNewPrivileges=yes`, `ProtectSystem=strict`, `PrivateTmp=yes` (the dump is written there), kernel/namespace/personality protections, `RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6`. |
 | **Keys as credentials** | `LoadCredential=gcs:/etc/usa-wa/co-usa-wa-backup.json`; the SDK gets the private copy's path, `GOOGLE_APPLICATION_CREDENTIALS=%d/gcs`. A stray `GOOGLE_APPLICATION_CREDENTIALS` in `backup.env` would win over that line and aim the job at the root-only original — the job refuses it (exit 2) rather than fail "Permission denied", which reads as a reason to loosen the key. The check-in key is the second, `checkin-key:/etc/usa-wa/backup-checkin.key` (#455), read by the job from `$CREDENTIALS_DIRECTORY` and never from the environment. **Both files must exist**: systemd 255 fails a missing source `243/CREDENTIALS` and ignores an empty `SetCredential=` fallback, so the check-in key is an **empty** file until the monitor exists — read as unconfigured, with a warning each night. |
-| **An empty home, minus the secrets** | `ProtectHome=tmpfs` + `BindReadOnlyPaths=/home/exedev/usa-wa`: the venv, the raw store and the text store, and nothing else of exedev's. The checkout's `.env` (`0600`, #566) carries the agent tokens, as a worktree's may, so `InaccessiblePaths=` masks `.env` and `.worktrees/` too. |
+| **An empty home, minus the secrets** | `ProtectHome=tmpfs` + `BindReadOnlyPaths=/home/exedev/usa-wa`: the venv, the raw and text stores and the published datasets, and nothing else of exedev's. The checkout's `.env` (`0600`, #566) carries the agent tokens, as a worktree's may, so `InaccessiblePaths=` masks `.env` and `.worktrees/` too. |
 | **The guards, inside the sandbox** *(usa-wa)* | `assert-main-checkout.sh` (#87) and `assert-venv-integrity.sh` (#279) run as the dynamic user, which does not own the checkout — git's ownership check refuses it ("dubious ownership") unless the checkout is named safe. `GIT_CONFIG_COUNT/KEY_0/VALUE_0` names it in command scope; no gitconfig is read or written. Verified in a transient unit 2026-10-01: both guards exit 0 with it, the branch guard exits 1 without. |
 | **Its own configuration only** *(usa-wa)* | `EnvironmentFile=/etc/usa-wa/backup.env` (the bucket name) — never `/etc/usa-wa/.env`, whose database URLs this job must not have. `USA_WA_RAW_ROOT` is set in the unit. |
 | **The venv's interpreter** | `.venv/bin/python -m usa_wa_api.backup.run`, not `uv run`: uv wants a writable cache. The venv's python links to `/usr/bin/python3.12`, outside the hidden `/home`; `scripts/tests/test_backup_unit.py` fails on a host where it would not. |
@@ -88,7 +91,7 @@ mirror's rules, except:
 - **Uncompressed**, so an object's bytes hash to its name. `restore --text-into` compresses
   them again; the result equals the original file for file.
 - **Run by run, oldest first: a run's objects, then its manifest.**
-- **Last, for at most 30 minutes**, and never past minute 45 of the run (the unit is killed at
+- **For at most 30 minutes**, and never past minute 45 of the run (the unit is killed at
   60). What is left waits for the next night: `text.left` in the summary, not a failure. A
   night with time for none of it *is* one. About 5,000 files take 9 minutes.
 - **A damaged or missing file holds back only itself.** It is refused, reported every night
@@ -142,6 +145,45 @@ The bucket (created 2026-12-23: the same key and the same two roles, no lifecycl
 observation then: the create succeeded, the overwrite and the delete answered 403. The probe
 object, `probe/20261223T051945Z`, stays for good, outside `text/`.
 
+## The published datasets (#670)
+
+The backup's fourth part sends every version under `data/datasets/` to the backup bucket:
+
+```
+datasets/<name>/objects/<aa>/<sha256>      one object per distinct file, uncompressed
+datasets/<name>/versions/<version>.json    that version's datapackage.json
+```
+
+- **Create-only, in Archive storage.** Nothing deletes there: the lifecycle rules cover only `db/`
+  and `probe/`. Archive bills an object for 365 days even if it is deleted sooner.
+- **Last, for at most 10 minutes**, and never past minute 49 of the run. Oldest version first. What
+  is left waits for the next night (`datasets.left`), and is not a failure. A night with time for
+  none of it *is* one.
+- **`USA_WA_DATASETS_ROOT` turns it on.** The unit sets it. Without it the part is skipped with a
+  warning, `backup_datasets_unconfigured`.
+- **A version newer than its dataset's catalog entry is passed over** and logged
+  (`backup_datasets_uncatalogued`): a publish in progress, or a crash between the rename and the
+  catalog. Once that dataset next mints, a crash's leftover can't be told from a published version,
+  and goes up. It is complete either way.
+
+**The receipt**, `/var/lib/usa-wa-receipts/datasets.json`, names every version **on this host** that
+the bucket is proven to hold. Each local file must hash to what the manifest says, the directory
+must hold nothing else, and Google's MD5 of each object must equal the local file's. It is worked
+out from the bucket's listing before the uploads and again after them, so deleting it costs
+nothing. Nothing reads it yet: the pruner will delete by it.
+
+**When it fails.** Each of these is reported every night until it is repaired, and holds back only
+the versions it touches:
+
+- **A file damaged, missing or in no manifest.** The version is not confirmed. If the bucket has it
+  (`--list-datasets NAME`), move the version's directory out of `data/datasets/` and bring it back
+  with `restore --dataset` ([RECOVERY-RESTORE.md](RECOVERY-RESTORE.md)). If not, those bytes are
+  lost: move the directory out. **First check it is not the catalog's `latest_version`**, which
+  the API serves, and that no publish is running.
+- **The bucket holds other bytes under a name.** No upload can replace it, and this key can't delete
+  it. Find out how it got there before the owner removes it.
+- **A path outside the layout.** Something other than the publisher wrote in the tree. Move it out.
+
 ## Provisioning — needs the GCP project owner
 
 The node has no `gcloud` and no credential that can create any of this. Run from a
@@ -188,7 +230,8 @@ shred -u co-usa-wa-backup.json
 Bucket-level bindings only — nothing at the project. Soft-delete left at its
 seven-day default (a second net against an administrator's mistake); versioning off.
 
-`raw/` has no lifecycle rule on purpose: the store it mirrors never deletes.
+`raw/` has no lifecycle rule on purpose: the store it mirrors never deletes. Nor has `datasets/`
+(#670): it is where old versions go to be kept.
 
 On the host — the key `0400 root:root`, read only by systemd; `backup.env` holds no
 secret and **no `GOOGLE_APPLICATION_CREDENTIALS`**:
@@ -276,7 +319,8 @@ own runbook is CannObserv/status `docs/RUNBOOK.md`, its API `docs/reference/moni
 `outcome` (`failed`) and `error` (every failed part, `; `-joined, or the config
 error); an `ok` sends `source_host`, `outcome` (`ok`), `object`, `dumped_at`,
 `size_bytes`, `alembic_head`, `raw_uploaded`, `raw_local`, and, with a text bucket
-configured, `text_uploaded`, `text_local`, `text_left`.
+configured, `text_uploaded`, `text_local`, `text_left`; with the datasets part on,
+`datasets_uploaded`, `datasets_versions`, `datasets_confirmed_versions`, `datasets_left`.
 
 **What co-status sends** (co-status#28, #487; mechanics in its `monitors.md` § Faults):
 every failed night reports, even 23h50m apart; the first `ok` after them sends *"has

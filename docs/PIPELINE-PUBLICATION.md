@@ -26,7 +26,7 @@ The API serves the tree at `/datasets/*` with `/health/datasets` as the
 publication probe. The nightly systemd chain (`scripts/pipeline-nightly.sh`,
 `usa-wa-pipeline.timer`, daily 08:00 UTC) runs harvests → `text_receipt` (#748) → `dbt build --selector
 registrar_inputs` → `build_warnings` → registrar → `dbt build --selector conformed` →
-`build_warnings` → publish → serving load → `coverage_seed` → probes
+`build_warnings` → publish → serving load → `coverage_seed` → `datasets_size` (#670, § Retention) → probes
 (`registry_coverage`, `parity_citations`, `multi_person_folds` #548, then `chamber_move_departures` #518); any counted failure exits 1 so `OnFailure=` emails
 the operator, with each failed stage's summary line restated last (#331). A failed build
 aborts: the first before the registrar, the conformed one before publish (#661). `build_warnings`
@@ -107,12 +107,18 @@ file keeps its name forever, never "current" or "history".
   schema. `stg_raw_fetches` is the one partitioned dataset it serves. `/datasets/*` serves
   every file by path.
 
-## Retention (#396)
+## Retention (#396, #670)
 
 **Today nothing prunes.** Every version directory ever minted stays on disk and
-keeps answering at `/datasets/<name>/<version>/…`. What follows is the contract a
-future pruner must honour. It is written now so that "keep everything" reads as
-a decision rather than an oversight.
+keeps answering at `/datasets/<name>/<version>/…`. What follows is the contract the
+pruner must honour, as the owner settled it on 2026-12-24
+([the design](specs/2026-12-24-dataset-retention-design.md)). It is built after 2027-01-14.
+
+**Old versions move, they are not lost.** The nightly backup copies every version to
+`gs://co-gcs-usa-wa-backup/datasets/` the night it appears and writes a receipt of what is proven
+there ([RECOVERY.md](RECOVERY.md) § The published datasets). A version may leave the host only if
+that receipt names it, and an operator can read any of them back
+([RECOVERY-RESTORE.md](RECOVERY-RESTORE.md)).
 
 **Only `latest_version` is promised.** `catalog.json` names one version per
 dataset. No `derived_from` edge names a version: lineage is model names, and on
@@ -124,9 +130,8 @@ catalog is not part of the contract.
 **Why skip-if-unchanged is not enough.** It stops a *quiet* dataset from minting,
 but not every dataset is quiet. `stg_raw_fetches` is the ledger of the daily
 fetches, so it mints every day by construction (106 versions by 2026-11-30). The
-answer is one uniform rule with no per-dataset exemption, for the same reason a
-parser never keys on an exact upstream string: an exemption by name does not
-survive a rename.
+rule is the same for every dataset but the two crosswalks. An exemption by name does not
+survive a rename, so a test must tie those two names to the ones the restore reads.
 
 **The rule.** A pruner may remove a version only if it is none of the following:
 
@@ -134,8 +139,11 @@ survive a rename.
 |---|---|
 | The catalog's `latest_version` | The published contract: `/datasets/*`, the serving load, power-map |
 | The newest `SHRINK_WINDOW` (7) versions, **the floor** | The #472 shrink gate reads its baseline from these directories, and pruning below the window silently shortens it. It also covers a subscriber that read the catalog just before a publish flipped it. The floor alone is not exact, though: `_shrink_baseline` replays the override history further back than the window, so **a prune that would change any dataset's baseline is refused** (compute it before and after). In a simulation, keeping only the floor moved the baseline after a `--max-shrink` in about 4% of histories, and loosened it by up to `max_shrink` |
-| Every version that was the latest at any moment within the bucket's `db/` lifecycle (90 days today) | `backup.restore` checks a restored registry against the newest crosswalk version at or before the dump, not the latest. The window follows the lifecycle rule ([RECOVERY.md](RECOVERY.md)), not this number: if that rule changes, this window changes with it. Without it the check silently weakens |
-| Each calendar month's first version | The archival sample: history stays readable at monthly grain |
+| Of `person_crosswalk` and `org_crosswalk` only: every version that was the latest at any moment within the bucket's `db/` lifecycle (90 days today) | `backup.restore` checks a restored registry against the newest crosswalk version at or before the dump, not the latest. The window follows the lifecycle rule ([RECOVERY.md](RECOVERY.md)), not this number: if that rule changes, this window changes with it. Without it the check silently weakens. No other dataset's old rows are read by any code |
+
+Until 2026-12-24 the rule kept those 90 days of every dataset, and each month's first version as an
+archival sample. With every version in the bucket neither is needed here, and that rule would have
+freed only about 40 MB of 704 on 2026-12-23.
 
 A dataset that has been delisted (`pm_anchors`, #314; `stg_sos_filings`, #333) is frozen: it mints
 nothing, so it never grows, and the pruner leaves its tree alone.
@@ -148,14 +156,14 @@ and runs in the publish step after the catalog flip, never as its own unit. It
 removes a version by renaming it to `.tmp-*` and then deleting it, so the existing
 sweep finishes a crashed prune and no reader ever sees a half-removed version.
 
-**Trigger, not mechanism.** Open a pruner issue when `data/datasets/` passes
-**1 G** (211 M on 2026-12-03, about 5 M/day; #649's backfill adds ~28k rows at 352 B each to
-every daily `stg_raw_fetches` version, ~15 M/day after it, so late January 2027; an upper
-bound since that ledger's 3.0.0 split by fetch month, which re-writes only the months a night
-touched, and `du` counts a hard-linked month once), or
-when the #394 headroom sensor alerts and this tree is among the causes. The sensor
-alerts at 85% of `/` used, about 3.75 G free of 25 G (`alert_at_percent` in
-`/etc/cannobserv/disk-gc/disk-gc.conf`). Nothing watches the 1 G figure.
+**The size is watched** (#670). `usa_wa_pipeline.datasets_size`, after every publish, reports the
+tree's real bytes, each hard-linked file once, and fails the night past **2 GiB**. That limit is for
+the weeks before the pruner runs; the pruner lowers it.
+
+**What drives the growth.** The tree was 211 MB on 2026-12-03 and 704 MB on 2026-12-23, growing 27
+to 56 MB a night. Most of it is `stg_raw_fetches`, which mints every night, then `citations` and
+`assignments`. The #394 headroom sensor watches the disk as a whole: it alerts at 85% of `/` used,
+about 3.75 G free of 25 G (`alert_at_percent` in `/etc/cannobserv/disk-gc/disk-gc.conf`).
 #650's committee officers add ~1.8 M to a night that re-mints them all (assignments +0.55 M,
 citations +0.7 M, roles and role_periods +0.1 M, `stg_wsl_committee_officers` 0.4 M). In
 session only the staging dataset re-mints nightly, since an open officer span cites its

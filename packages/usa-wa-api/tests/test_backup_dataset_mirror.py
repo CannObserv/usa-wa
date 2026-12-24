@@ -124,14 +124,14 @@ class TestUpload:
         assert confirmed() == {"bills": [V1, V2]}
 
     def test_oldest_version_first_its_files_then_its_manifest(self, root, bucket, upload) -> None:
-        publish_version(root, "persons", V2, {"data.csv": b"two"})
-        publish_version(root, "bills", V1, {"data.csv": b"one"})
+        publish_version(root, "bills", V2, {"data.csv": b"two"})
+        publish_version(root, "persons", V1, {"data.csv": b"one"})
         upload()
         assert list(bucket.objects) == [
-            object_key("bills", b"one"),
-            manifest_key("bills", V1),
-            object_key("persons", b"two"),
-            manifest_key("persons", V2),
+            object_key("persons", b"one"),
+            manifest_key("persons", V1),
+            object_key("bills", b"two"),
+            manifest_key("bills", V2),
         ]
 
     def test_a_second_pass_sends_only_what_is_new(self, root, upload, confirmed) -> None:

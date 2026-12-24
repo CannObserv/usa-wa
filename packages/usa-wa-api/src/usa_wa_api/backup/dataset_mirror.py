@@ -309,8 +309,6 @@ def upload_datasets(
         objects: set[str] = set()
         conflicts: dict[str, None] = {}  # ordered, each once
         for version in tree.versions:
-            if version.directory in gone:
-                continue
             wrong = [
                 u.key for u in version.uploads if u.key in held and held[u.key] != u.digest.md5
             ]
