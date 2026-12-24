@@ -198,18 +198,19 @@ nothing.
 
 **Loud, never blocking** (spec § How the gates apply): `ocr_chapters_fell_back`,
 `ocr_chapters_never_parsed`, `ocr_chapters_unread_rows`, `ocr_digests_absent`,
-`ocr_titles_unlisted_chapters`,
-`ocr_chapters_cite_mismatch` and `ocr_sections_duplicate_cites` are warns, so `build_warnings`
-fails the nightly after publish and nothing else is held. An unread row may be a lost section
-(Title 62A lost 656 until its hyphenated cites were read), so any is loud, but one past the
-current list (the WAC's dispositions) is only counted, in `unread_after_list`; where a digest's
-heading names no chapter, the mismatch check reads its rows' cites instead. Each names something
-to look at, so none may stand every night: a
-`leftover` chapter warns nowhere, and `ocr_sections_duplicate_cites` counts only the versions of
-a cite that lack an `(as amended by <year> c <n>)` ending. A section a session amended twice
-prints once per act (18.79.070, by 2025 c 58 and 2025 c 5), so one unmarked version beside marked
-ones is law, and so is one act's version listed again (82.04.050's page does it); two unmarked
-ones, or every version repeated as a page read twice would, are a parser's fault.
+`ocr_titles_undecided` (a title digest that can't say which chapters are in the code: cut short,
+a row unread), `ocr_titles_unlisted_chapters`, `ocr_chapters_cite_mismatch` and
+`ocr_sections_duplicate_cites` are warns, so `build_warnings` fails the nightly after publish
+and nothing else is held. An unread row may be a lost section (Title 62A lost 656 until its
+hyphenated cites were read), so any is loud, but one past the current list (the WAC's
+dispositions) is only counted, in `unread_after_list`; where a digest's heading names no
+chapter, the mismatch check reads its rows' cites instead. Each names something to look at, so
+none may stand every night: a `leftover` chapter warns nowhere, and
+`ocr_sections_duplicate_cites` counts only the versions of a cite that lack an `(as amended by
+<year> c <n>)` ending. A section a session amended twice prints once per act (18.79.070, by 2025
+c 58 and 2025 c 5), so one unmarked version beside marked ones is law, and so is one act's
+version listed again (82.04.050's page does it); two unmarked ones, or every version repeated as
+a page read twice would, are a parser's fault.
 
 **One snapshot per build.** The binders pass `staging.ocrfiles.pinned(store)`, the closed
 manifests (immutable once written) as the build process first saw them, so the four models of

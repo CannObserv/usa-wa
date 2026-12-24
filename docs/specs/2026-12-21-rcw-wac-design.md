@@ -387,7 +387,8 @@ date** (the spec's call).
     - Titles 98, 170 and 465 have no current chapter. A page that lists none is believed only
       where it heads every listed chapter; otherwise its current list may be what's missing.
   - The listing still decides where the title digest is missing, unreadable, older than the
-    publication, another title's, or cut short (every digest held ends in `</html>`).
+    publication, another title's, or cut short (every digest held ends in `</html>`). Where one is
+    held and can't decide, `ocr_titles_undecided` warns.
   - A page's silence about a chapter decides only where its current list names another listed
     chapter, and the chapter's directory is no newer than the title digest's: the server may
     write a new chapter first. All seven above were months older.
