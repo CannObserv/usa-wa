@@ -511,7 +511,7 @@ def _print_listing(client: Any, bucket: str, prefix: str | None) -> int:
 
 def _restore_database(ctx: JobContext, client: Any, bucket: str) -> JobResult:
     args = ctx.args
-    key = args.object or latest_key(client, bucket, args.prefix)
+    key = latest_key(client, bucket, args.prefix) if args.latest else args.object
     if args.download_only:
         path, _ = fetch_dump(client, bucket, key, args.download_only, runner=run_command)
         return JobResult.ok({"object": f"gs://{bucket}/{key}", "verified": str(path)})
@@ -558,12 +558,14 @@ def _usage_error(args: argparse.Namespace) -> str | None:
     if mode and (args.into or args.download_only):
         # Mid-incident, an ignored --into reads as a load that happened.
         return f"{mode} takes no --into or --download-only; a database restore is --latest/--object"
+    if args.object is not None and not args.object.strip():  # --object "$KEY", KEY unset
+        return "--object needs a dump's key (--list shows them)"
     if args.latest and not args.prefix:
         return (
             "say whose: --latest needs --prefix HOST, the host that shipped the dump "
             "(--list shows every host's)"
         )
-    if (args.latest or args.object) and not (args.into or args.download_only):
+    if (args.latest or args.object is not None) and not (args.into or args.download_only):
         return "say where: --into DATABASE or --download-only DIR"
     if args.into and args.run_as is None and os.geteuid() == 0:
         # Peer auth maps the OS user to the role of the same name; root has none, and
