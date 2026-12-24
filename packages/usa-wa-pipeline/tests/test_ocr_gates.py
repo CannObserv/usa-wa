@@ -181,6 +181,25 @@ def test_a_leftover_chapter_warns_nothing(tmp_path) -> None:
     assert {gate: _count(tmp_path, gate) for gate in GATES} == dict.fromkeys(GATES, 0)
 
 
+def test_a_repealed_chapter_answered_404_twice_warns_nothing(tmp_path) -> None:
+    """The WAC's 133 (2026-12-24): in a title that keeps a chapter, and in one that keeps none."""
+    titles = {
+        "317": {"317-05": ("DEFINITIONS", []), "317-50": ("OLD", [])},
+        "98": {"98-08": ("OLD", [])},
+    }
+    gone = ("317-50", "98-08")
+    tree = OcrTree(CODE, "December 2, 2026", titles, issue="27-01", unnamed=set(gone))
+    tree.formerly = {"317": ["317-50"], "98": ["98-08"]}
+    recorder = Recorder(tmp_path, CODE)
+    recorder.publish(tree, at(3), skip={f"wac-digest:{c}" for c in gone})
+    for day in (3, 4):
+        for chapter in gone:
+            recorder.answer(f"wac-digest:{chapter}", at(day, 9), "absent")
+    assert {gate: _count(tmp_path, gate) for gate in GATES} == dict.fromkeys(GATES, 0)
+    rows = ocrfiles.chapter_rows(RawStore(tmp_path, CODE.slug), CODE)
+    assert len([r for r in rows if r["status"] == "leftover"]) == 2
+
+
 def test_a_digest_filed_under_another_chapter_warns(tmp_path) -> None:
     recorder = Recorder(tmp_path, STATUTE)
     recorder.publish(_tree(), at(1))

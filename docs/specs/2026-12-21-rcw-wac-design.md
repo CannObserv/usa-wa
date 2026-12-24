@@ -365,15 +365,27 @@ date** (the spec's call).
   77.110, 82.48A and 82.70.
   - A leftover isn't asked for, isn't built and doesn't warn. It is counted: `leftover` in the
     harvest's summary, and `status = 'leftover'` in staging.
+  - **So is a chapter its title's digest says left.** A WAC title's page ends in "DISPOSITION OF
+    CHAPTERS FORMERLY CODIFIED IN THIS TITLE", where each repealed chapter has a heading of its
+    own (`Chapter 98-08`). A chapter headed there, and named nowhere above it, is a leftover.
+    Measured 2026-12-24: 133 of the WAC's listed chapters, in 44 titles; the first 58 asked for
+    were all 404s. With 460-33A, which its title's page names nowhere, the WAC lists 134.
+    - Named above it, in a row that read or not, the chapter is in the code: 162-28, 220-120 and
+      388-71 are numbers used again.
+    - The heading decides even where the chapter's directory is newer than the page (eight, by
+      up to 66 minutes).
+    - Titles 98, 170 and 465 have no current chapter. A page that lists none is believed only
+      where it heads every listed chapter; otherwise its current list may be what's missing.
   - The listing still decides where the title digest is missing, unreadable, older than the
-    publication, another title's, cut short (every digest held ends in `</html>`), or names
-    none of the listed chapters. The listing also decides on a chapter whose directory is
-    newer than the title digest's: the server may write a new chapter first. All seven above were months
-    older.
-  - A chapter named anywhere on the title digest's page counts as named, even in a retired row
-    or one the parser can't read. So a chapter the digest names and the server 404s is
-    `absent`, and warns.
-  - Measured on the RCW only. Re-measure when the WAC's digests land.
+    publication, another title's, or cut short (every digest held ends in `</html>`).
+  - A page's silence about a chapter decides only where its current list names another listed
+    chapter, and the chapter's directory is no newer than the title digest's: the server may
+    write a new chapter first. All seven above were months older.
+  - Otherwise a chapter named anywhere on the title digest's page counts as named, even in a
+    retired row or one the parser can't read. So a chapter the digest names and the server 404s
+    is `absent`, and warns.
+  - Measured on every RCW digest (2026-12-22) and every WAC title digest (2026-12-24).
+    Re-measure once the WAC's chapter digests are all held.
 - **What builds.** The conformed models build each code from its newest complete snapshot. The
   previous snapshot stands until the next one completes.
 - **A move mid-way.** When the currency date moves mid-backfill, the backfill re-lists and

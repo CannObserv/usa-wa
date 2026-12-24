@@ -14,9 +14,9 @@ any is complete, titles, chapters and sections stage nothing.
 on a title): ``current``; ``fell-back``, a chapter whose newest answers don't read, built from
 its newest wire that parses (spec § How the gates apply); ``never-parsed``, a chapter with no
 such wire; ``absent``, answered 404 in two runs; ``leftover``, a chapter its title's digest
-doesn't name, so not in the code (spec § Snapshots): counted here, its ``resource_id`` the
-title digest that says so. The conformed models build the first two only; the dbt tests make
-``fell-back``, ``never-parsed`` and ``absent`` loud.
+doesn't name, or heads as formerly codified, so not in the code (spec § Snapshots): counted
+here, its ``resource_id`` the title digest that says so. The conformed models build the first
+two only; the dbt tests make ``fell-back``, ``never-parsed`` and ``absent`` loud.
 
 **Two dates on a chapter and its sections** (the owner's stamping, 2026-12-22):
 ``currency_date`` is the snapshot's; ``wire_currency_date`` is the publication of the wire the

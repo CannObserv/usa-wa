@@ -7,7 +7,7 @@ Audit findings 4, 7, 8 and 10: a chapter file is the chapter's digest, a title f
 from __future__ import annotations
 
 import pytest
-from ocrfiles_fakes import ocr_url, ocr_wire
+from ocrfiles_fakes import formerly_codified, ocr_url, ocr_wire
 
 from usa_wa_adapter_legislature.ocrfiles.digest import (
     RETIRED_FORMERLY_CODIFIED,
@@ -59,6 +59,106 @@ def test_the_wac_digest_stops_its_current_list_at_the_dispositions_block():
     # Ordinals continue past the current list: each row keeps its place in the digest.
     assert first.ordinal == 86
     assert "314-55-081" not in {r.cite for r in digest.current}
+
+
+def test_a_digest_of_dispositions_alone_lists_nothing_current():
+    """A WAC chapter whose every section left has no list before its dispositions: its first
+    table is the block, and repealed rules must not read as current."""
+    wire = ocr_wire("wac_chapter_314_55_file").replace(b"<h3>WAC Sections</h3><table", b"<cut", 1)
+    start = wire.index(b"<cut")
+    wire = wire[:start] + wire[wire.index(b"</table>", start) + len(b"</table>") :]
+    digest = parse_digest(wire, "WAC")
+    assert digest.current == ()
+    assert [r.retired for r in digest.retired] == [RETIRED_FORMERLY_CODIFIED] * 8
+    assert digest.unread == ()
+
+
+def test_a_title_digest_of_dispositions_alone_lists_no_current_chapter():
+    wire = (
+        b"<html><body><h3><!-- field: Citations -->Title 12 WAC<!-- field: --></h3>"
+        b"<h3><!-- field: CaptionsTitles -->AERONAUTICS<!-- field: --></h3>"
+        b"<div>Disposition of chapters\r\n formerly codified in this title</div>"
+        b"<table><tr><td>12-12</td><td>Rules. Repealed by WSR 96-17-018.</td></tr>"
+        b"<tr><td>12:16</td><td>Odd.</td></tr></table></body></html>"
+    )
+    digest = parse_digest(wire, "WAC")
+    assert digest.current == ()
+    assert [r.cite for r in digest.retired] == ["12-12"]
+    assert digest.unread == ()
+    assert digest.unread_after_list == ("12:16 Odd.",)
+
+
+@pytest.mark.parametrize(
+    "above",
+    [
+        "DISPOSITION OF PROPERTY (Formerly codified as chapter 12-08 WAC) WAC Sections",
+        "For disposition of sections formerly codified in this chapter, see chapter 12-20 WAC. "
+        "WAC Sections",
+        "Disposition of surplus. Sections formerly codified elsewhere: WAC Sections",
+    ],
+)
+def test_a_caption_or_note_above_the_list_does_not_start_the_dispositions(above):
+    """Only a heading that ends right above its table does: else a chapter's whole current list
+    would read as formerly codified, and nothing would warn."""
+    wire = (
+        "<html><body><h3><!-- field: Citations -->Chapter 12-12 WAC<!-- field: --></h3>"
+        f"<div>{above}</div><table><tr><td>12-12-010</td><td>Purpose.</td></tr></table>"
+        "</body></html>"
+    ).encode()
+    assert [r.cite for r in parse_digest(wire, "WAC").current] == ["12-12-010"]
+
+
+def _title_98(body: str, number: str = "98") -> bytes:
+    return (
+        f"<html><body><h3><!-- field: Citations -->Title {number} WAC<!-- field: --></h3>"
+        f"<h3><!-- field: CaptionsTitles -->CEMETERY BOARD<!-- field: --></h3>{body}</body></html>"
+    ).encode()
+
+
+def test_a_title_digest_says_which_chapters_were_formerly_codified():
+    """Each under a heading of its own, printed two ways (all 2,457 in the WAC, 2026-12-24)."""
+    end = formerly_codified(["Chapter 98-08", "Chapter 98-11 WAC", "CHAPTER 98-12"])
+    digest = parse_digest(
+        _title_98("<table><tr><td>98-70</td><td>Fees.</td></tr></table>" + end), "WAC"
+    )
+    assert digest.formerly_codified == ("98-08", "98-11", "98-12")
+    assert [r.cite for r in digest.current] == ["98-70"]
+    assert digest.unread == ()
+    assert "98-70" in digest.listed_text
+    assert "98-08" not in digest.listed_text
+
+
+def test_a_page_of_dispositions_alone_reads_though_its_caption_is_missing():
+    """Rows of any kind make a digest: a title's page that never reads holds the whole code's
+    snapshot incomplete."""
+    wire = _title_98(formerly_codified(["Chapter 98-08"])).replace(b"CEMETERY BOARD", b"")
+    digest = parse_digest(wire, "WAC")
+    assert digest.caption is None
+    assert digest.rows == () and digest.unread == ()
+    assert digest.readable
+
+
+@pytest.mark.parametrize(
+    "end",
+    [
+        # Under no heading of the part: an article's heading is the current list's own.
+        "<table><tr><td>Chapter 98-08</td></tr></table>",
+        # In the list above the part.
+        "<table><tr><td>Chapter 98-08</td></tr></table>" + formerly_codified([]),
+        # Another title's, no chapter's number, a sentence, and one said beside other text.
+        formerly_codified(["Chapter 99-08", "Chapter 33A", "Chapter 98-08 see 98-70"]),
+        formerly_codified([]).replace("<td /><td />", "<td>Chapter 98-08</td><td>Rules</td>"),
+        "",
+    ],
+)
+def test_only_a_chapters_own_heading_in_that_part_says_so(end):
+    assert parse_digest(_title_98(end), "WAC").formerly_codified == ()
+
+
+def test_a_digest_with_no_such_part_is_listed_text_throughout():
+    digest = parse_digest(ocr_wire("rcw_title_15_file"), "RCW")
+    assert digest.formerly_codified == ()
+    assert "15.140" in digest.listed_text
 
 
 def test_the_title_digest_lists_the_chapters_its_listing_does():

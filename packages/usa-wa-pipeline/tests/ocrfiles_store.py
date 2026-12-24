@@ -98,6 +98,8 @@ class OcrTree:
     #: A chapter digest's heading, by chapter (default ``Chapter <n> <label>``): Title 62A's
     #: chapters say ``Article 1``.
     headings: dict[str, str] = field(default_factory=dict)
+    #: The chapters headed under a title digest's "formerly codified in this title", by title.
+    formerly: dict[str, list[str]] = field(default_factory=dict)
     #: A chapter digest's second table, by chapter: the WAC's sections formerly codified.
     dispositions: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
 
@@ -148,7 +150,15 @@ class OcrTree:
         rows = [
             (c, chapter[0]) for c, chapter in self.titles[title].items() if c not in self.unnamed
         ]
-        return digest(self.code.label, "Title", title, caption, rows)
+        wire = digest(self.code.label, "Title", title, caption, rows)
+        if title not in self.formerly:
+            return wire
+        headed = "".join(
+            f'<tr><td colspan="2">Chapter {c}</td></tr><tr><td>{c}-010</td><td>Old.</td></tr>'
+            for c in self.formerly[title]
+        )
+        part = f"<div>DISPOSITION OF CHAPTERS FORMERLY CODIFIED IN THIS TITLE</div><table>{headed}"
+        return wire.replace(b"</body>", f"{part}</table></body>".encode())
 
     def chapter_wire(self, title: str, chapter: str) -> bytes:
         caption, rows = self.titles[title][chapter]
