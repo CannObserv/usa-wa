@@ -434,6 +434,78 @@ class TestAssess:
         assert assessment.member("rcw-digest:15.140").wire is None
         assert assessment.absent_held == ["rcw-digest:15.140"]
 
+    async def _gone_at_the_next_publication(self, tmp_path, server, rcw: FakeCode) -> None:
+        """15.140 held at one publication, then answered 404 twice at the next."""
+        small_wac().publish(server)
+        rcw.publish(server)
+        await _backfill(tmp_path)
+        rcw.currency = "December 20, 2026"
+
+    async def test_a_404_its_title_digest_still_lists_falls_back(self, tmp_path, server) -> None:
+        """The title's digest says it is current law, so a file the server lost must not take
+        its sections out of the published code (#761 PR D)."""
+        rcw = small_rcw()
+        await self._gone_at_the_next_publication(tmp_path, server, rcw)
+        old = _state(tmp_path).anchor()
+        rcw.publish(server)
+        del server.files[_chapter_url(server, "15.140")]
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        assert not state.assess(state.anchor()).complete  # one 404 could be a burst
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        member = assessment.member("rcw-digest:15.140")
+        assert member.verdict == VERDICT_FELL_BACK
+        assert member.wire == state.history("rcw-digest:15.140").newest_ok
+        assert member.wire_anchor == old
+        assert not member.unparsed
+        assert assessment.absent_held == ["rcw-digest:15.140"]  # the harvest still says so
+
+    @pytest.mark.parametrize(
+        "row", [("15.140", "Repealed."), ("Chapter 15.140*", "HEMP"), ("15.140", "Recodified as x")]
+    )
+    async def test_a_404_named_only_as_gone_or_out_of_shape_is_absent(
+        self, tmp_path, server, row
+    ) -> None:
+        """Named, so no leftover, but not as current law: its old page must not publish."""
+        rcw = small_rcw()
+        await self._gone_at_the_next_publication(tmp_path, server, rcw)
+        rcw.unnamed, rcw.extra_rows = {"15.140"}, {"15": [row]}
+        rcw.publish(server)
+        del server.files[_chapter_url(server, "15.140")]
+        await _refresh(tmp_path)
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        member = assessment.member("rcw-digest:15.140")
+        assert (member.verdict, member.wire, member.wire_anchor) == (VERDICT_ABSENT, None, None)
+        assert assessment.absent_held == ["rcw-digest:15.140"]
+
+    @pytest.mark.parametrize("cut", ["short", "another title's", "404"])
+    async def test_a_404_whose_title_digest_cannot_decide_is_absent(
+        self, tmp_path, server, cut
+    ) -> None:
+        rcw = small_rcw()
+        await self._gone_at_the_next_publication(tmp_path, server, rcw)
+        rcw.publish(server)
+        del server.files[_chapter_url(server, "15.140")]
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        if cut == "404":
+            del server.files[url]
+        elif cut == "short":
+            server.files[url].body = server.files[url].body.replace(b"</html>", b"")
+        else:
+            server.files[url].body = server.files[url].body.replace(b"Title 15 RCW", b"Title 7 RCW")
+        await _refresh(tmp_path)
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        assert assessment.member("rcw-digest:15.140").verdict == VERDICT_ABSENT
+
     async def test_a_title_digest_that_does_not_read_stays_outstanding(
         self, tmp_path, server
     ) -> None:
@@ -827,6 +899,42 @@ class TestFormerlyCodified:
         assert not [rid for rid in assessment.leftover if "317" in rid]
         assert assessment.member("wac-digest:317-05").verdict == VERDICT_CURRENT
 
+    async def test_a_title_of_repealed_chapters_alone_says_what_it_holds(
+        self, tmp_path, server
+    ) -> None:
+        """Titles 98, 170 and 465, and 49 whose directories list no chapter at all (2026-12-24):
+        else the gate on published chapters takes one gone from them for lost (#761 PR D)."""
+        wac = _wac()
+        wac.titles["12"] = {}
+        wac.formerly["12"] = ["Chapter 12-04"]
+        assessment = await self._assess(tmp_path, server, wac)
+        assert assessment.decided == {"12", "98", "317"}
+        assert assessment.unlisted == {}
+        assert not [m for m in assessment.members if m.chapter == "98-08" and m.listed_current]
+
+    @pytest.mark.parametrize(
+        ("title", "change"),
+        [
+            ("98", lambda body: body.replace(b"</html>", b"")),
+            ("98", lambda body: body.replace(b"Chapter 98-11 WAC", b"Chapter 11")),
+            (  # a row above the part that did not read
+                "98",
+                lambda body: body.replace(
+                    b"<div>DISPO", b"<table><tr><td>98:20</td><td>Fees</td></tr></table><div>DISPO"
+                ),
+            ),
+            ("12", lambda body: body.split(b"<div>")[0] + b"</body></html>"),  # a caption alone
+        ],
+    )
+    async def test_one_that_leaves_a_doubt_says_nothing(
+        self, tmp_path, server, title, change
+    ) -> None:
+        wac = _wac()
+        wac.titles["12"] = {}
+        wac.formerly["12"] = ["Chapter 12-04"]
+        assessment = await self._assess(tmp_path, server, wac, {title: change})
+        assert assessment.decided == {"12", "98", "317"} - {title}
+
     async def test_an_older_publications_page_decides_nothing(self, tmp_path, server) -> None:
         wac = _wac()
         await self._assess(tmp_path, server, wac)
@@ -836,6 +944,75 @@ class TestFormerlyCodified:
         state = CodeState.load(RawStore(tmp_path, CODE.slug), CODE)
         assert state.assess(state.anchor()).leftover == []
         assert state.known_leftovers("98") == {"98-08", "98-11"}
+
+
+class TestUnlisted:
+    """A chapter the title's digest lists as current and the title's listing doesn't name:
+    nothing else would miss it (#761 PR D)."""
+
+    async def test_none_where_the_two_agree(self, tmp_path, server) -> None:
+        small_rcw().publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assert state.assess(state.anchor()).unlisted == {}
+
+    async def test_a_chapter_with_no_directory_is_named_unless_retired(
+        self, tmp_path, server
+    ) -> None:
+        rcw = small_rcw()
+        rcw.extra_rows = {"15": [("15.150", "NEW"), ("15.160", "Repealed.")]}
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.unlisted == {"15": ("15.150",)}
+        assert assessment.complete  # there is no file to ask for
+        assert "rcw-digest:15.150" not in _verdicts(assessment)  # nor any page held
+
+    async def test_one_whose_page_is_held_falls_back_to_it(self, tmp_path, server) -> None:
+        """As a 404 would: its title says it is current law, so its sections stay."""
+        rcw = small_rcw()
+        rcw.publish(server)
+        small_wac().publish(server)
+        await _backfill(tmp_path)
+        old = _state(tmp_path).anchor()
+        rcw.currency = "December 20, 2026"
+        del rcw.titles["15"]["15.140"]
+        rcw.extra_rows = {"15": [("15.140", "HEMP")]}
+        rcw.publish(server)
+        await _refresh(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.complete
+        assert assessment.unlisted == {"15": ("15.140",)}
+        member = assessment.member("rcw-digest:15.140")
+        assert (member.verdict, member.wire_anchor) == (VERDICT_FELL_BACK, old)
+        assert member.wire == state.history("rcw-digest:15.140").newest_ok
+        assert member.listed_current
+        assert assessment.absent_held == assessment.unparsed == []
+
+    @pytest.mark.parametrize("how", ["whole", "short", "a row out of shape", "no rows"])
+    async def test_only_a_digest_read_in_full_says_what_its_title_holds(
+        self, tmp_path, server, how
+    ) -> None:
+        rcw = small_rcw()
+        if how == "a row out of shape":
+            rcw.extra_rows = {"15": [("Chapter 15.150*", "NEW")]}
+        rcw.publish(server)
+        small_wac().publish(server)
+        url = next(u for u in server.files if u.endswith("15%20%20%20TITLE.htm"))
+        body = server.files[url].body
+        if how == "short":
+            server.files[url].body = body.replace(b"</html>", b"")
+        elif how == "no rows":
+            start, end = body.index(b"<table>") + len(b"<table>"), body.index(b"</table>")
+            server.files[url].body = body[:start] + body[end:]
+        await _backfill(tmp_path)
+        state = _state(tmp_path)
+        assessment = state.assess(state.anchor())
+        assert assessment.decided == ({"15", "9A"} if how == "whole" else {"9A"})
 
 
 @pytest.mark.parametrize(

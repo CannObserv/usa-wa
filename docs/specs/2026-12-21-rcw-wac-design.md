@@ -336,7 +336,17 @@ resource a row was read from, as the catalog's other conformed datasets do (#313
     incomplete.
   - **The build fails only when a chapter in the previous published snapshot has no parseable
     wire left.** That can happen only if the raw store lost its wires. It is the CR 57 case:
-    absence would silently delete facts.
+    absence would silently delete facts. As built (#761 PR D), a conformed-tier dbt test
+    compares the catalog's last `*_chapters` with the staged snapshot. A chapter that left for
+    another reason never fails the build. It warns for a night if its title's digest stopped
+    naming it, its whole title left, or its title's digest can't say; one that its title's
+    listing and digest both stopped naming is counted. A snapshot older than the published one
+    warns too, and so does a published chapter whose page came back with no rows.
+  - **A chapter page cut short** (no closing `</html>`) reads as a shorter chapter, so it counts
+    as one that doesn't parse (#761 PR D).
+  - **A chapter answered 404, or left out of its title's listing, whose title's digest lists it
+    as current** falls back the same way, and warns (#761 PR D). A `Repealed.` row, or one that fits no shape, doesn't count: an old
+    page must not publish repealed law.
   - A chapter whose digest hasn't been fetched yet is not a failure. It is outside the snapshot
     (§ Snapshots).
 - **The P1 datasets enter `PUBLISHED_DATASETS` only once the backfill's first snapshot is
@@ -377,13 +387,17 @@ date** (the spec's call).
     - Titles 98, 170 and 465 have no current chapter. A page that lists none is believed only
       where it heads every listed chapter; otherwise its current list may be what's missing.
   - The listing still decides where the title digest is missing, unreadable, older than the
-    publication, another title's, or cut short (every digest held ends in `</html>`).
+    publication, another title's, or cut short (every digest held ends in `</html>`). Where one is
+    held and can't decide, `ocr_titles_undecided` warns.
   - A page's silence about a chapter decides only where its current list names another listed
     chapter, and the chapter's directory is no newer than the title digest's: the server may
     write a new chapter first. All seven above were months older.
   - Otherwise a chapter named anywhere on the title digest's page counts as named, even in a
     retired row or one the parser can't read. So a chapter the digest names and the server 404s
-    is `absent`, and warns.
+    warns: `fell-back` where the digest lists it as current and an older page is held (§ How the
+    gates apply), else `absent`.
+  - A chapter the digest lists as current and the title's listing doesn't name has no file to
+    ask for. It holds nothing incomplete, falls back to a page held, and warns (#761 PR D).
   - Measured on every RCW digest (2026-12-22) and every WAC title digest (2026-12-24).
     Re-measure once the WAC's chapter digests are all held.
 - **What builds.** The conformed models build each code from its newest complete snapshot. The

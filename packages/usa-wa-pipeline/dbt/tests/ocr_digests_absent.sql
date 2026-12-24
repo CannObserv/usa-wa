@@ -1,6 +1,7 @@
--- A digest its listing names that answered 404 in two runs (#761): built from nothing for
--- its publication. A chapter its title's digest doesn't name, or heads as formerly codified, is a
--- leftover, not here. Loud, never blocking.
+-- A digest its listing names that answered 404 in two runs (#761), left out of its publication.
+-- Not here: a chapter its title's digest doesn't name, or heads as formerly codified (a leftover),
+-- and one that digest lists as current whose older page stands in (ocr_chapters_fell_back). Loud,
+-- never blocking.
 {{ config(severity='warn') }}
 select chapter_key as key, status
 from {{ ref('stg_statute_chapters') }}

@@ -47,12 +47,14 @@ CLEAN = _results(
 
 
 MAY_TIER = "test.usa_wa_pipeline.assignments_seat_occupancy_may"
+UNLISTED = "test.usa_wa_pipeline.published_chapters_unlisted"
 
 
-def test_the_may_tier_is_the_one_informational_node() -> None:
-    """#501 correction 2: the may tier is never empty, so failing the stage on it
-    would email every night. It is named here, once, and nothing else is."""
-    assert set(INFORMATIONAL_NODES) == {MAY_TIER}
+def test_only_the_listings_are_informational() -> None:
+    """#501 correction 2: the may tier is never empty, so failing the stage on it would email
+    every night. #761: a chapter leaving the code is the source's news, not a fault. Nothing
+    else is quiet."""
+    assert set(INFORMATIONAL_NODES) == {MAY_TIER, UNLISTED}
     assert all(why.strip() for why in INFORMATIONAL_NODES.values())
 
 
