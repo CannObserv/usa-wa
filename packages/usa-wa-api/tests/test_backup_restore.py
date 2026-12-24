@@ -380,6 +380,7 @@ class TestMain:
             ["--list-datasets", "persons", "--into", "scratch"],
             ["--dataset", "persons/v20261223T080500Z-aaaaaa", "--into", "scratch"],
             ["--dataset", "persons/v20261223T080500Z-aaaaaa"],
+            ["--dataset", "", "--into", "scratch", "--run-as", "postgres"],
         ],
     )
     def test_a_destination_the_mode_would_ignore_is_refused(self, wired, argv) -> None:
@@ -560,6 +561,15 @@ class TestMain:
     def test_an_absent_version_fails(self, published, tmp_path) -> None:
         argv = ["--dataset", "persons/v20200101T000000Z-aaaaaa", "--download-only"]
         assert restore.main([*argv, str(tmp_path / "back")]) == EXIT_FAILED
+
+    def test_an_empty_name_is_never_read_as_a_database_restore(self, wired, tmp_path) -> None:
+        """``--dataset "$V"`` with V unset."""
+        bucket, runner = wired
+        ship(bucket, "db/usa-wa/20261001T101703Z.dump")
+        argv = ["--dataset", "", "--download-only", str(tmp_path / "back")]
+        assert restore.main(argv) == EXIT_FAILED
+        assert not (tmp_path / "back").exists()
+        assert runner.calls == []
 
     @pytest.mark.parametrize("name", [[], ["person_crosswalk"]])
     def test_list_datasets(self, published, capsys, name) -> None:

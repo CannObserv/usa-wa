@@ -156,14 +156,14 @@ datasets/<name>/versions/<version>.json    that version's datapackage.json
 
 - **Create-only, in Archive storage.** Nothing deletes there: the lifecycle rules cover only `db/`
   and `probe/`. Archive bills an object for 365 days even if it is deleted sooner.
-- **Last, for at most 10 minutes**, and never past minute 49 of the run. Oldest version first. What
+- **Last, for at most 10 minutes**, and never past minute 46 of the run. Oldest version first. What
   is left waits for the next night (`datasets.left`), and is not a failure. A night with time for
   none of it *is* one.
 - **`USA_WA_DATASETS_ROOT` turns it on.** The unit sets it. Without it the part is skipped with a
   warning, `backup_datasets_unconfigured`.
-- **A version newer than its dataset's catalog entry is passed over** and logged
-  (`backup_datasets_uncatalogued`): a publish in progress, or a crash between the rename and the
-  catalog. Once that dataset next mints, a crash's leftover can't be told from a published version,
+- **A version newer than its dataset's catalog entry is passed over** (or than the catalog, for a
+  dataset it doesn't list) and logged (`backup_datasets_uncatalogued`): a publish in progress, or a
+  crash between the rename and the catalog. Once that dataset next mints, a crash's leftover can't be told from a published version,
   and goes up. It is complete either way.
 
 **The receipt**, `/var/lib/usa-wa-receipts/datasets.json`, names every version **on this host** that

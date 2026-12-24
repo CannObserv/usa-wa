@@ -352,7 +352,9 @@ class TestTheDatasetsPart:
     def test_an_empty_one_too(self, tmp_path, datasets) -> None:
         empty = tmp_path / "empty"
         empty.mkdir()
-        (empty / "catalog.json").write_text('{"datasets": []}')
+        (empty / "catalog.json").write_text(
+            '{"checked_at": "2026-12-23T08:05:00.000000Z", "datasets": []}'
+        )
         counters = backup(tmp_path, datasets=DatasetsTarget(root=empty, receipt=datasets.receipt))
         assert counters["failures"] == [f"datasets: the tree at {empty} holds no version"]
 

@@ -87,9 +87,10 @@ TEXT_BUDGET_SECONDS = 30 * 60
 #: killed at an hour, and a killed run never checks in for the dump it shipped.
 TEXT_STOP_SECONDS = 45 * 60
 #: The published datasets' own time (#670), and how far into the run they may go on: past the
-#: text part's limit, and early enough that a last upload's ten minutes end before the unit does.
+#: text part's limit, and early enough that a last upload's ten minutes, the listing that
+#: confirms it and the check-in end before the unit does.
 DATASETS_BUDGET_SECONDS = 10 * 60
-DATASETS_STOP_SECONDS = 49 * 60
+DATASETS_STOP_SECONDS = 46 * 60
 #: The run's parts, in order, as its counters name them.
 _PARTS = ("db", "raw", "text", "datasets")
 #: How many unshippable files a failure names before it counts the rest.

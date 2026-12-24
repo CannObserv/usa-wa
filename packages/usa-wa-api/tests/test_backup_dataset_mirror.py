@@ -188,6 +188,18 @@ class TestWhatIsNotAVersion:
         assert len(bucket.objects) == 2
         assert confirmed() == {"persons": [V1]}
 
+    def test_a_new_datasets_first_version_waits_for_the_catalog_too(
+        self, root, bucket, upload, confirmed
+    ) -> None:
+        """No entry to compare with, as a delisted dataset has none: what tells them apart is
+        that this one is newer than the catalog itself."""
+        publish_version(root, "pm_anchors", V1, {"data.csv": b"old"}, listed=False)
+        publish_version(root, "persons", V2, {"data.csv": b"two"})
+        publish_version(root, "statutes", V3, {"data.csv": b"new"}, listed=False)
+        result = upload()
+        assert result.uncatalogued == [f"statutes/{V3}"]
+        assert confirmed() == {"persons": [V2], "pm_anchors": [V1]}
+
     @pytest.mark.parametrize(
         "stray", ["notes.txt", "persons/notes.txt", "persons/v1/data.csv", "Bad-Name/x/y"]
     )

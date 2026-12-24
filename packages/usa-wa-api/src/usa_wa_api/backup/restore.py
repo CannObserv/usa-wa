@@ -543,7 +543,7 @@ def _restore_database(ctx: JobContext, client: Any, bucket: str) -> JobResult:
 
 
 def _usage_error(args: argparse.Namespace) -> str | None:
-    if args.dataset:
+    if args.dataset is not None:  # "" too, or it would go on to restore a database
         if args.into or not args.download_only:
             return "--dataset needs --download-only DIR, and loads nothing into a database"
         return None
@@ -589,7 +589,7 @@ async def _handler(ctx: JobContext) -> JobResult:
         versions = list_versions(client, bucket, args.list_datasets or None)
         print(*versions, sep="\n")
         return JobResult.ok({"versions": len(versions)})
-    if args.dataset:
+    if args.dataset is not None:
         version = fetch_version(client, bucket, args.dataset, args.download_only)
         return JobResult.ok({"dataset": args.dataset, **asdict(version)})
     for name, dest, layout in (

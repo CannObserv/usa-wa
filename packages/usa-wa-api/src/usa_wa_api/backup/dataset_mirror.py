@@ -20,9 +20,10 @@ host.
 
 **One damaged version holds back only itself**, and is reported every night. What the publisher
 has not listed yet is passed over: ``.tmp-*``, and a version newer than its dataset's catalog
-entry, which a crash or a publish in progress left. Once that dataset mints again nothing tells
-such a version from a listed one, and it goes up. It is complete either way: the publisher
-renames a directory into place only when it is finished.
+entry (or than the catalog, for a dataset with none), which a crash or a publish in progress
+left. Once that dataset mints again nothing tells such a version from a listed one, and it goes
+up. It is complete either way: the publisher renames a directory into place only when it is
+finished.
 """
 
 from __future__ import annotations
@@ -169,11 +170,13 @@ def _parse_manifest(body: bytes, name: str, version: str) -> tuple[str, dict[str
     return stamp, {path: match[1] for path, match in files.items() if match}
 
 
-def _catalogued(root: Path) -> dict[str, str]:
-    """Each listed dataset and when its latest version was minted."""
+def _catalogued(root: Path) -> tuple[str, dict[str, str]]:
+    """When the catalog was last written, and when each listed dataset's latest version was
+    minted."""
     try:
-        listed = json.loads((root / CATALOG).read_text())["datasets"]
-        return {entry["name"]: entry["generated_at"] for entry in listed}
+        catalog = json.loads((root / CATALOG).read_text())
+        listed = {entry["name"]: entry["generated_at"] for entry in catalog["datasets"]}
+        return catalog["checked_at"], listed
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise BackupError(f"{root / CATALOG} can't be read: {type(exc).__name__}: {exc}") from exc
 
@@ -186,10 +189,12 @@ class _Tree:
         self.versions: list[_Version] = []
         self._digests: dict[tuple[int, int], _Digest] = {}  # by inode: links share one
         # First: a publish that finishes while this runs then reads as newer, and waits.
-        listed = _catalogued(root)
+        checked_at, listed = _catalogued(root)
         for name, version, directory in self._directories():
             try:
-                found = self._read(name, version, directory, listed.get(name))
+                # No entry: delisted, so older than the catalog, or not listed yet.
+                newest = listed.get(name, checked_at)
+                found = self._read(name, version, directory, newest)
             except FileNotFoundError:
                 if directory.exists():
                     raise
@@ -217,11 +222,9 @@ class _Tree:
                     continue
                 yield dataset.name, version.name, version
 
-    def _read(
-        self, name: str, version: str, directory: Path, listed_at: str | None
-    ) -> _Version | None:
-        """The version, or ``None`` when it is passed over or refused. ``FileNotFoundError``
-        only if its directory is gone."""
+    def _read(self, name: str, version: str, directory: Path, newest: str) -> _Version | None:
+        """The version, or ``None`` when it is refused, or passed over as later than
+        ``newest``. ``FileNotFoundError`` only if its directory is gone."""
         where = f"{name}/{version}"
         manifest = directory / MANIFEST
         try:
@@ -234,7 +237,7 @@ class _Tree:
                 raise FileNotFoundError(directory) from None
             self.result.refused.append(f"{where}/{MANIFEST}")
             return None
-        if listed_at is not None and generated_at > listed_at:
+        if generated_at > newest:
             self.result.uncatalogued.append(where)
             return None
         refused = sorted({path.name for path in directory.iterdir()} - {MANIFEST, *files})

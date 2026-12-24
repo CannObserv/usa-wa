@@ -21,8 +21,12 @@ from pathlib import Path
 from systemd_units import DEPLOY, unit_value, unit_values
 
 from clearinghouse_core.receipt import _DEFAULT_DIR, RECEIPTS_DIR_ENV
-from usa_wa_api.backup.checkin import KEY_CREDENTIAL
-from usa_wa_api.backup.gcs import DATASETS_ROOT_ENV, UPLOAD_TIMEOUT_SECONDS
+from usa_wa_api.backup.checkin import _ATTEMPTS, KEY_CREDENTIAL, TIMEOUT_SECONDS
+from usa_wa_api.backup.gcs import (
+    DATASETS_ROOT_ENV,
+    LIST_TIMEOUT_SECONDS,
+    UPLOAD_TIMEOUT_SECONDS,
+)
 from usa_wa_api.backup.run import (
     DATASETS_BUDGET_SECONDS,
     DATASETS_STOP_SECONDS,
@@ -138,7 +142,10 @@ def test_the_datasets_part_does_too_and_still_has_time_after_the_text() -> None:
     timeout = int(unit_value(SERVICE, "Service", "TimeoutStartSec"))
     assert DATASETS_BUDGET_SECONDS == 10 * 60
     assert TEXT_STOP_SECONDS < DATASETS_STOP_SECONDS
-    assert DATASETS_STOP_SECONDS + UPLOAD_TIMEOUT_SECONDS < timeout
+    # After a last upload at its limit: the listing that confirms it (retried once, say), then
+    # the check-in.
+    after = 2 * LIST_TIMEOUT_SECONDS + _ATTEMPTS * TIMEOUT_SECONDS
+    assert DATASETS_STOP_SECONDS + UPLOAD_TIMEOUT_SECONDS + after < timeout
 
 
 def test_it_uploads_the_tree_the_pipeline_publishes() -> None:

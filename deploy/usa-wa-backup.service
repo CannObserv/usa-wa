@@ -103,7 +103,7 @@ CapabilityBoundingSet=
 # The dump measured 13.2 MB in 2.2 s and the raw store 52 MB (2026-09-26/10-01). An
 # hour is generous for the dump, the first night's full raw upload and the rest, and
 # short enough that a wedged run is a failed unit, not a hang. The text store (#748) stops
-# itself 45 minutes in and the datasets (#670) 49, so no backlog runs into this.
+# itself 45 minutes in and the datasets (#670) 46, so no backlog runs into this.
 TimeoutStartSec=3600
 
 # The venv's interpreter directly rather than `uv run --frozen --no-sync`: uv wants

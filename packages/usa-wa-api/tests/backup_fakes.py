@@ -168,5 +168,6 @@ def publish_version(
         entries = json.loads(catalog.read_text())["datasets"] if catalog.exists() else []
         entries = [entry for entry in entries if entry["name"] != name]
         entries.append({"name": name, "latest_version": version, "generated_at": generated_at})
-        catalog.write_text(json.dumps({"datasets": entries}))
+        checked_at = max(entry["generated_at"] for entry in entries)
+        catalog.write_text(json.dumps({"checked_at": checked_at, "datasets": entries}))
     return directory

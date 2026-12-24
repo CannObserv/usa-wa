@@ -52,14 +52,15 @@ link is one object.
 ### The upload
 
 The fourth part of `usa-wa-backup`, **last**, so it can't delay the other three. It gets
-10 minutes, and never goes past minute 49 of the run: the unit is killed at 60, and one upload
-may run for 10.
+10 minutes, and never goes past minute 46 of the run: the unit is killed at 60, one upload may
+run for 10, and the last listing and the check-in come after it.
 
 - **Oldest version first: its files, then its manifest.** What is left waits for the next night.
 - **Skipped without a word:** `.tmp-*` and `catalog.json`.
-- **Skipped and counted:** a version newer than its dataset's catalog entry, which a crash or a
-  publish in progress left there. Once that dataset mints again nothing tells the two apart, and
-  it goes up. It is complete either way: the publisher renames only finished directories.
+- **Skipped and counted:** a version newer than its dataset's catalog entry (or than the
+  catalog, for a dataset it doesn't list), which a crash or a publish in progress left there. Once
+  that dataset mints again nothing tells the two apart, and it goes up. It is complete either way:
+  the publisher renames only finished directories.
 - **A version that disappears mid-run** is counted, not a failure.
 - **A damaged or missing file** is refused, reported every night, and holds back only the versions
   that use it. So does a file in a version that its manifest doesn't name: a delete would lose it.
