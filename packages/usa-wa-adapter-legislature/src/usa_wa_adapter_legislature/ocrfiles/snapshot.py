@@ -39,7 +39,8 @@ unreadable publish-info wire never anchors.
 a listing alone doesn't say a chapter is in it. **A chapter its title's digest doesn't name is
 not in the code** (operator, 2026-12-22, #761 PR C): it is :data:`VERDICT_LEFTOVER`, never
 asked, built from nothing and counted (:meth:`CodeState.leftovers` says when the digest may
-decide).
+decide). So is one the digest names only among the chapters formerly codified in its title,
+under a heading of its own: 133 of the WAC's (2026-12-24).
 """
 
 from __future__ import annotations
@@ -121,7 +122,8 @@ VERDICT_FELL_BACK = "fell-back"
 VERDICT_NEVER_PARSED = "never-parsed"
 #: Answered 404 in two runs since the anchor: built from nothing.
 VERDICT_ABSENT = "absent"
-#: A chapter its title's digest doesn't name: a directory left behind, not in the code.
+#: A chapter its title's digest doesn't name, or heads as formerly codified: a directory left
+#: behind, not in the code.
 VERDICT_LEFTOVER = "leftover"
 #: None of the above: the snapshot isn't complete.
 VERDICT_OUTSTANDING = "outstanding"
@@ -241,7 +243,10 @@ def names_chapter(wire: bytes, chapter: str) -> bool:
     """Whether a title digest's page names ``chapter`` anywhere in its text, however it spaces
     the number or draws its dash: a row the parser didn't keep, a heading or a note counts (the
     listing then decides, and trouble stays loud)."""
-    text = unescape(_TAG.sub(" ", wire.decode("utf-8", errors="replace")))
+    return _names(unescape(_TAG.sub(" ", wire.decode("utf-8", errors="replace"))), chapter)
+
+
+def _names(text: str, chapter: str) -> bool:
     spelled = r"\s*".join(_DASH if c == "-" else re.escape(c) for c in chapter)
     return re.search(rf"(?<![\w.-]){spelled}(?!\w|[.-]\w)", text, re.IGNORECASE) is not None
 
@@ -563,16 +568,23 @@ class CodeState:
         return NEED_CONFIRM
 
     def leftovers(self, title: str, contents: TitleContents, at: str) -> frozenset[str]:
-        """The listed chapters of ``title`` that its digest doesn't name: not in the code
-        (module docstring), so neither asked nor built.
+        """The listed chapters of ``title`` that its digest says are not in the code (module
+        docstring), so neither asked nor built.
 
         The digest decides only when it is current as of ``at`` (the anchor, or when the
         listing was fetched: an older digest can't name a newer listing's new chapters), is
-        that title's own, was served whole (:func:`_whole`), and names at least one listed
-        chapter: one cut short, or a caption alone, reads as a digest but must not take its
-        title's chapters out of the law. Nor does it decide on a chapter whose directory is
-        newer than its own: the server may write a new chapter first. Otherwise the listing
-        decides."""
+        that title's own, and was served whole (:func:`_whole`): one cut short reads as a
+        digest but must not take its title's chapters out of the law. Otherwise the listing
+        decides. It says so two ways:
+
+        - **It heads the chapter as formerly codified**, and names it nowhere above that block,
+          in a row that read or not: a number used again is in the code. That is said outright,
+          so it holds for a directory newer than the page (eight, by up to 66 minutes,
+          2026-12-24). A page that lists none of the title's chapters is believed only where it
+          heads every one of them (98, 170, 465): else its list may be what's missing.
+        - **It names the chapter nowhere.** Silence counts only on a page whose list names at
+          least one listed chapter (a caption alone doesn't), and never on a chapter whose
+          directory is newer than the page: the server may write a new chapter first."""
         rid = title_digest_id(self.code.cite, title)
         history = self.history(rid)
         if contents.digest is None or history.newest_ok is None:
@@ -583,16 +595,20 @@ class CodeState:
         digest = parse_digest(wire, self.code.label)
         if digest.cite != title or not _whole(wire):
             return frozenset()
-        rows = {row.cite for row in digest.rows}
-        unnamed = {
-            chapter: entry
-            for chapter, entry in contents.chapters
-            if chapter not in rows and not names_chapter(wire, chapter)
-        }
-        if len(unnamed) == len(contents.chapters):
-            return frozenset()
+        chapters = {chapter for chapter, _entry in contents.chapters}
+        listed = {chapter for chapter in chapters if _names(digest.listed_text, chapter)}
+        former = chapters.intersection(digest.formerly_codified) - listed
+        if not listed:
+            return frozenset(former) if former == chapters else frozenset()
         written = contents.digest.modified
-        return frozenset(c for c, entry in unnamed.items() if entry.modified <= written)
+        silent = {
+            chapter
+            for chapter, entry in contents.chapters
+            if chapter not in listed | former
+            and entry.modified <= written
+            and not names_chapter(wire, chapter)
+        }
+        return frozenset(former | silent)
 
     def known_leftovers(self, title: str) -> frozenset[str]:
         """The leftovers of ``title`` as of its newest held digest, judged against the listing

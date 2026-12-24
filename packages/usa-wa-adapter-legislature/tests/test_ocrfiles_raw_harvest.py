@@ -194,6 +194,20 @@ class TestLeftovers:
         assert out["complete"] is True
         assert not summary.degraded
 
+    async def test_a_chapter_formerly_codified_is_never_asked(self, tmp_path, server) -> None:
+        """The WAC's 133 (2026-12-24): a 404 apiece, and an alert for each."""
+        small_rcw().publish(server)
+        wac = small_wac()
+        wac.titles["98"] = {"98-08": [("98-08-010", "Old.")]}
+        wac.unnamed, wac.formerly = {"98-08"}, {"98": ["Chapter 98-08"]}
+        wac.publish(server)
+        summary = await _backfill(tmp_path)
+        assert not [p for p in server.paths() if "98 - 08" in p]
+        out = summary.codes["wac"]
+        assert out["leftover"] == ["wac-digest:98-08"]
+        assert out["complete"] is True
+        assert not summary.degraded
+
     async def test_leftovers_are_not_never_fetched(self, tmp_path, server) -> None:
         """Else a code with more of them than the refresh takes is stranded for good."""
         rcw = small_rcw()

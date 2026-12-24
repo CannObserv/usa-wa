@@ -10,7 +10,7 @@ import respx
 from ocrfiles_fakes import HOST, NEW, FakeCode, FakeOcrServer, ocr_wire, small_rcw, small_wac
 
 from clearinghouse_core.rawstore import RawStore
-from usa_wa_adapter_legislature.ocrfiles.coverage import STATUTE
+from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, STATUTE
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
     MODE_BACKFILL,
     MODE_REFRESH,
@@ -699,6 +699,143 @@ class TestLeftovers:
         await _backfill(tmp_path)
         state = _state(tmp_path)
         assert state.assess(state.anchor()).leftover == ([] if named else ["rcw-digest:15.140"])
+
+
+def _wac() -> FakeCode:
+    """A title with current chapters and one repealed, and Title 98: every chapter repealed."""
+    wac = FakeCode(
+        "WAC",
+        "December 2, 2026",
+        {
+            "317": {c: [(f"{c}-010", "Purpose.")] for c in ("317-05", "317-31", "317-50")},
+            "98": {c: [(f"{c}-010", "Purpose.")] for c in ("98-08", "98-11")},
+        },
+        issue="27-01",
+        unnamed={"317-50", "98-08", "98-11"},
+    )
+    wac.formerly = {
+        "317": ["Chapter 317-01", "Chapter 317-50"],
+        "98": ["Chapter 98-08", "Chapter 98-11 WAC"],
+    }
+    return wac
+
+
+def _title_url(server: FakeOcrServer, title: str) -> str:
+    return next(u for u in server.files if u.endswith(f"WAC%20%20{title}%20%20%20TITLE.htm"))
+
+
+class TestFormerlyCodified:
+    """A chapter with its own heading among those "formerly codified in this title", and named
+    nowhere above them, is not in the code (133 of the WAC's, 2026-12-24)."""
+
+    async def _assess(self, tmp_path, server, wac: FakeCode, edit=None) -> Assessment:
+        small_rcw().publish(server)
+        wac.publish(server)
+        for title, change in (edit or {}).items():
+            file = server.files[_title_url(server, title)]
+            file.body = change(file.body)
+        await _backfill(tmp_path)
+        state = CodeState.load(RawStore(tmp_path, CODE.slug), CODE)
+        return state.assess(state.anchor())
+
+    async def test_a_repealed_chapter_is_a_leftover(self, tmp_path, server) -> None:
+        assessment = await self._assess(tmp_path, server, _wac())
+        assert "wac-digest:317-50" in assessment.leftover
+        assert assessment.member("wac-digest:317-05").verdict == VERDICT_CURRENT
+        assert assessment.complete
+
+    async def test_a_title_with_no_current_chapter_is_decided_by_its_headings(
+        self, tmp_path, server
+    ) -> None:
+        """Titles 98, 170 and 465: the page names none of its chapters in a current list."""
+        assessment = await self._assess(tmp_path, server, _wac())
+        assert assessment.leftover[-2:] == ["wac-digest:98-08", "wac-digest:98-11"]
+        assert assessment.chapters == 2
+
+    async def test_its_heading_decides_though_its_directory_is_newer(
+        self, tmp_path, server
+    ) -> None:
+        """317-50, 465-10 and six more: written within 66 minutes after their title's page."""
+        wac = _wac()
+        wac.modified = {"317-50": NEW, "98-08": NEW}
+        assessment = await self._assess(tmp_path, server, wac)
+        assert assessment.leftover == [
+            "wac-digest:317-50",
+            "wac-digest:98-08",
+            "wac-digest:98-11",
+        ]
+
+    async def test_the_current_list_wins_over_a_heading(self, tmp_path, server) -> None:
+        """162-28, 220-120 and 388-71: a number used again after its first chapter left."""
+        wac = _wac()
+        wac.formerly["317"].append("Chapter 317-05")
+        assessment = await self._assess(tmp_path, server, wac)
+        assert assessment.member("wac-digest:317-05").verdict == VERDICT_CURRENT
+
+    @pytest.mark.parametrize(
+        "row", [b"<tr><td>317-50<td>SPILLS</tr>", b"<tr><td>317-50*</td><td>SPILLS</td></tr>"]
+    )
+    async def test_a_row_above_that_did_not_read_wins_too(self, tmp_path, server, row) -> None:
+        """Trouble in the current list stays loud."""
+        edit = {"317": lambda body: body.replace(b"</table>", row + b"</table>", 1)}
+        assessment = await self._assess(tmp_path, server, _wac(), edit)
+        assert assessment.member("wac-digest:317-50").verdict == VERDICT_CURRENT
+
+    async def test_a_note_that_also_names_it_does_not_keep_it(self, tmp_path, server) -> None:
+        """132M-125, "Later promulgation, see chapter 132M-125 WAC", and four more."""
+        note = b"<tr><td>317-01-020</td><td>Later promulgation, see chapter 317-50 WAC.</td></tr>"
+        edit = {"317": lambda body: (note + b"</table>").join(body.rsplit(b"</table>", 1))}
+        assessment = await self._assess(tmp_path, server, _wac(), edit)
+        assert "wac-digest:317-50" in assessment.leftover
+
+    async def test_named_there_without_its_heading_is_asked(self, tmp_path, server) -> None:
+        wac = _wac()
+        wac.formerly["317"] = ["Chapter 317-01"]
+        note = b"<tr><td>317-01-020</td><td>See chapter 317-50 WAC.</td></tr></table>"
+        edit = {"317": lambda body: note.join(body.rsplit(b"</table>", 1))}
+        assessment = await self._assess(tmp_path, server, wac, edit)
+        assert "wac-digest:317-50" not in assessment.leftover
+
+    @pytest.mark.parametrize(
+        "change",
+        [
+            lambda body: body.split(b"</table>")[-2],  # cut short, its headings read
+            lambda body: body.replace(b"</html>", b""),
+            lambda body: body.split(b"<div>")[0] + b"</body></html>",  # a caption alone
+            lambda body: body.replace(b"Title 98 WAC", b"Title 99 WAC"),
+        ],
+    )
+    async def test_a_page_cut_short_or_a_caption_alone_decides_nothing(
+        self, tmp_path, server, change
+    ) -> None:
+        assessment = await self._assess(tmp_path, server, _wac(), {"98": change})
+        assert not [rid for rid in assessment.leftover if rid.startswith("wac-digest:98")]
+
+    async def test_a_page_whose_current_list_is_gone_takes_no_current_chapter_out(
+        self, tmp_path, server
+    ) -> None:
+        """Its headings leave 317-31 out, so they aren't the whole title: 317-05, whose number
+        was used before, isn't taken for repealed either."""
+        wac = _wac()
+        wac.formerly["317"].append("Chapter 317-05")
+
+        def without_list(body: bytes) -> bytes:
+            start = body.index(b"<table")
+            return body[:start] + body[body.index(b"</table>") + len(b"</table>") :]
+
+        assessment = await self._assess(tmp_path, server, wac, {"317": without_list})
+        assert not [rid for rid in assessment.leftover if "317" in rid]
+        assert assessment.member("wac-digest:317-05").verdict == VERDICT_CURRENT
+
+    async def test_an_older_publications_page_decides_nothing(self, tmp_path, server) -> None:
+        wac = _wac()
+        await self._assess(tmp_path, server, wac)
+        wac.currency, wac.issue = "December 16, 2026", "27-02"
+        wac.publish(server)
+        await _refresh(tmp_path, cap=5)  # 2 probes, root, 2 listings: no title digest yet
+        state = CodeState.load(RawStore(tmp_path, CODE.slug), CODE)
+        assert state.assess(state.anchor()).leftover == []
+        assert state.known_leftovers("98") == {"98-08", "98-11"}
 
 
 @pytest.mark.parametrize(

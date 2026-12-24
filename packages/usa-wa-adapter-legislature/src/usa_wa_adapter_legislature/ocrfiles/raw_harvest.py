@@ -54,8 +54,9 @@ title is unreadable; a title listing naming nothing is too, until the same bytes
 since the anchor: a title with nothing in it, ``empty_titles`` (finding 4). No resource is
 asked twice in one run. Manifests close every :data:`CHUNK` entries, so a crash loses little.
 
-**A listed chapter its title's digest doesn't name is never asked** (its directory outlived it;
-``CodeState.leftovers``): the summary lists it ``leftover``, and it degrades nothing.
+**A listed chapter its title's digest doesn't name, or heads as formerly codified, is never
+asked** (its directory outlived it; ``CodeState.leftovers``): the summary lists it ``leftover``,
+and it degrades nothing.
 
 **One job on the host at a time.** The refresh and the backfill share one ``flock``
 (:func:`lock_path`). A refresh that finds it held skips (exit 0, logged); a backfill fails.

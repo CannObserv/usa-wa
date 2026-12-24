@@ -112,16 +112,39 @@ def _dir_line(modified: str, href: str, name: str) -> str:
     return f'{modified}        &lt;dir&gt; <A HREF="{quote(href)}">{name}</A><br>'
 
 
-def _digest(label: str, kind: str, number: str, caption: str, rows: list[tuple[str, str]]) -> bytes:
+def formerly_codified(headings: list[str]) -> str:
+    """The end of a WAC title's page, as Titles 98 and 317 print it (2026-12-24): under the
+    part's heading, each repealed chapter's own heading, its caption and its old sections."""
+    chapters = "".join(
+        f'<tr><td style="font-weight:bold;" colspan="2">{heading}</td></tr>'
+        '<tr><td colspan="2">OLD RULES</td></tr>'
+        f"<tr><td>{heading.split()[1]}-010</td><td>Purpose. Repealed by WSR 20-09-031.</td></tr>"
+        for heading in headings
+    )
+    return (
+        "<div>DISPOSITION OF CHAPTERS FORMERLY CODIFIED IN THIS TITLE</div>"
+        f"<table><tr><td /><td /></tr>{chapters}</table>"
+    )
+
+
+def _digest(
+    label: str,
+    kind: str,
+    number: str,
+    caption: str,
+    rows: list[tuple[str, str]],
+    end: str = "",
+) -> bytes:
     cells = "".join(
         f'<tr><td><a href="http://app.leg.wa.gov/x?cite={cite}">HTML</a></td>'
         f"<td>{cite}</td><td>{text}</td></tr>"
         for cite, text in rows
     )
+    table = f"<table>{cells}</table>" if rows or not end else "<div>No active sections</div>"
     return (
         f"\ufeff<html><body><h3><!-- field: Citations -->{kind} {number} {label}"
         f"<!-- field: --></h3><h3><!-- field: CaptionsTitles -->{caption}<!-- field: --></h3>"
-        f"<table>{cells}</table></body></html>"
+        f"{table}{end}</body></html>"
     ).encode()
 
 
@@ -143,6 +166,9 @@ class FakeCode:
     unnamed: set[str] = field(default_factory=set)
     #: More rows each title digest ends in, ``(cite cell, caption)``.
     extra_rows: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
+    #: The headings under each title digest's "formerly codified in this title" (the WAC's),
+    #: ``Chapter 98-08`` as printed.
+    formerly: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def sep(self) -> str:
@@ -199,6 +225,7 @@ class FakeCode:
                     f"TITLE {title}",
                     [(c, f"Chapter {c}.") for c in chapters if c not in self.unnamed]
                     + self.extra_rows.get(title, []),
+                    formerly_codified(self.formerly[title]) if title in self.formerly else "",
                 )
             )
         files[f"{ORIGIN}{root}"] = FakeFile(_listing(root, lines), validators=False)
