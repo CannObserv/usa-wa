@@ -27,6 +27,9 @@ BUCKET_ENV = "USA_WA_BACKUP_BUCKET"
 PREFIX_ENV = "USA_WA_BACKUP_PREFIX"
 #: The text store's own bucket (#748), under the same key.
 TEXT_BUCKET_ENV = "USA_WA_TEXT_BUCKET"
+#: The published tree (#311). The backup unit sets it, and that is what turns its part of the
+#: backup on (#670); the restore's crosswalk check reads it too.
+DATASETS_ROOT_ENV = "USA_WA_DATASETS_ROOT"
 #: Where the GCS SDK finds its key. The unit points it at its credential copy.
 KEY_PATH_ENV = "GOOGLE_APPLICATION_CREDENTIALS"
 #: Set by systemd for a unit with ``LoadCredential=``.
@@ -96,6 +99,13 @@ def list_names(client: Any, bucket: str, prefix: str) -> set[str]:
     }
 
 
+def list_checksums(client: Any, bucket: str, prefix: str) -> dict[str, str | None]:
+    """Every object under ``prefix`` and the MD5 of its bytes, base64, as Google computed it:
+    proof of what the bucket holds, where a name is only what the uploader called it."""
+    listing = client.list_blobs(bucket, prefix=prefix, timeout=LIST_TIMEOUT_SECONDS)
+    return {blob.name: blob.md5_hash for blob in listing}
+
+
 def create_object(
     client: Any,
     bucket: str,
@@ -105,11 +115,15 @@ def create_object(
     sha256: str,
     metadata: Mapping[str, str],
     content_type: str = "application/octet-stream",
+    storage_class: str | None = None,
 ) -> str:
     """Create ``key`` from ``path``; ``"uploaded"``, or ``"unchanged"`` if this very
     file is already there. The sha256 always rides along as metadata — it is what a
-    restore checks the download against."""
+    restore checks the download against. ``storage_class`` is the bucket's default unless
+    named."""
     blob = client.bucket(bucket).blob(key)
+    if storage_class is not None:
+        blob.storage_class = storage_class
     blob.metadata = {**metadata, "sha256": sha256}
     try:
         blob.upload_from_filename(

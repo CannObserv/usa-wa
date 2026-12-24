@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 from datetime import UTC, datetime, timedelta, timezone
 
@@ -12,6 +13,7 @@ from usa_wa_api.backup.gcs import (
     BackupError,
     create_object,
     iso,
+    list_checksums,
     list_names,
     misplaced_key,
     preflight,
@@ -110,6 +112,32 @@ class TestCreateObject:
                 FakeClient(bucket), "a-backup-bucket", "k", path, sha256="digest", metadata={}
             )
         assert bucket.objects["k"] == b"other"
+
+    @pytest.mark.parametrize("storage_class", [None, "ARCHIVE"])
+    def test_the_storage_class_is_the_buckets_unless_named(self, tmp_path, storage_class) -> None:
+        bucket = FakeBucket()
+        path = tmp_path / "f"
+        path.write_bytes(b"body")
+        create_object(
+            FakeClient(bucket),
+            "a-backup-bucket",
+            "k",
+            path,
+            sha256="digest",
+            metadata={},
+            storage_class=storage_class,
+        )
+        assert bucket.storage_classes["k"] == storage_class
+
+
+def test_list_checksums_gives_each_names_md5_as_the_service_computed_it() -> None:
+    bucket = FakeBucket()
+    bucket.put("datasets/a/objects/x", b"body")
+    bucket.put("raw/z", b"other")
+    md5 = base64.b64encode(hashlib.md5(b"body", usedforsecurity=False).digest()).decode()
+    assert list_checksums(FakeClient(bucket), "a-backup-bucket", "datasets/") == {
+        "datasets/a/objects/x": md5
+    }
 
 
 def test_list_names_under_a_prefix() -> None:

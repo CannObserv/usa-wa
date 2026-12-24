@@ -4,13 +4,18 @@ The command-line half of the doubles: ``FakeRunner`` stands in for ``subprocess.
 across ``pg_dump``, ``pg_restore`` and ``psql``, shaped on their real output (the
 db-tier ``test_backup_rehearsal`` checks the parsers against the real binaries);
 ``harvest`` lands one raw-store run, ``harvest_text`` one text-store
-run. The bucket's doubles are ``gcs_fakes``.
+run, ``publish_version`` one published dataset version. The bucket's doubles are
+``gcs_fakes``.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import subprocess
 from datetime import UTC, datetime
+from pathlib import Path
 
 from clearinghouse_core.rawstore import RawStore
 from clearinghouse_core.textstore import TextStore
@@ -117,3 +122,51 @@ def harvest_text(root, bodies: dict[str, bytes], *, run_id: str) -> TextStore:
         )
     run.close()
     return store
+
+
+def publish_version(
+    root: Path,
+    name: str,
+    version: str,
+    files: dict[str, bytes],
+    *,
+    listed: bool = True,
+    linked_from: str | None = None,
+) -> Path:
+    """One version of ``name`` as the publisher leaves it, and its catalog entry unless
+    ``listed`` is false: a crash between the two. A file whose bytes ``linked_from`` already
+    holds is hard-linked to that version's, as an unchanged partition is.
+
+    ``version`` is ``v<YYYYMMDDTHHMMSSZ>-<hex>``; ``generated_at`` is its stamp."""
+    directory = root / name / version
+    directory.mkdir(parents=True)
+    for path, body in files.items():
+        held = root / name / linked_from / path if linked_from else None
+        if held is not None and held.is_file() and held.read_bytes() == body:
+            os.link(held, directory / path)
+        else:
+            (directory / path).write_bytes(body)
+    stamp = datetime.strptime(version[1:17], "%Y%m%dT%H%M%SZ")
+    generated_at = stamp.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    package = {
+        "name": name,
+        "version": version,
+        "generated_at": generated_at,
+        "resources": [
+            {
+                "path": path,
+                "hash": f"sha256:{hashlib.sha256(body).hexdigest()}",
+                "bytes": len(body),
+                "rows": body.count(b"\n"),
+            }
+            for path, body in files.items()
+        ],
+    }
+    (directory / "datapackage.json").write_text(json.dumps(package, indent=2) + "\n")
+    if listed:
+        catalog = root / "catalog.json"
+        entries = json.loads(catalog.read_text())["datasets"] if catalog.exists() else []
+        entries = [entry for entry in entries if entry["name"] != name]
+        entries.append({"name": name, "latest_version": version, "generated_at": generated_at})
+        catalog.write_text(json.dumps({"datasets": entries}))
+    return directory

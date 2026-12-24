@@ -26,7 +26,6 @@ from __future__ import annotations
 import hashlib
 import io
 import json
-import os
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -35,7 +34,7 @@ from typing import Any
 
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import UnreadableObject
-from clearinghouse_core.receipt import StoreReceipt, write_receipt
+from clearinghouse_core.receipt import StoreReceipt, unwritable, write_receipt
 from clearinghouse_core.textstore import TextStore
 from usa_wa_api.backup.gcs import LIST_TIMEOUT_SECONDS, create_object, iso, list_names
 from usa_wa_api.backup.raw_mirror import SHA_RE, TEXT, scan
@@ -240,7 +239,7 @@ def upload_text(
             work.result.receipt_error = str(exc)
 
     if dry_run:
-        work.result.receipt_error = _unwritable(receipt_path)
+        work.result.receipt_error = unwritable(receipt_path)
     else:
         write()
     for batch in [*((*run.objects, run.manifest) for run in work.runs), work.loose()]:
@@ -260,10 +259,3 @@ def upload_text(
     work.result.refused = list(work.refused)
     work.result.left = len(work.waiting(work.files))
     return work.result
-
-
-def _unwritable(receipt_path: Path) -> str | None:
-    """Why a receipt could not be written there, for a dry run that writes none."""
-    if os.access(receipt_path.parent, os.W_OK | os.X_OK):
-        return None
-    return f"{receipt_path.parent} is missing, or not writable by this user"
