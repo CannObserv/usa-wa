@@ -1,5 +1,5 @@
-"""Bring a #434 backup back: the database from a dump, or the raw or text store from its
-mirror.
+"""Bring a #434 backup back: the database from a dump, the raw or text store from its
+mirror, or one version of a published dataset.
 
 Run by hand, as root — it reads the root-only key — and every step refuses rather
 than guesses. docs/RECOVERY-RESTORE.md is the runbook. Built on CannObserv/watcher's
@@ -24,6 +24,11 @@ recorded digest, and rebuilds each source's ``latest.json`` from the manifests.
 **The text store** (#748) comes back the same way with ``--text-into DIR``, from its own
 bucket (``USA_WA_TEXT_BUCKET``), each object compressed again as the store keeps it.
 
+**A published dataset** (#670): ``--dataset NAME/VERSION --download-only DIR`` writes
+``DIR/<name>/<version>/``, every file proven, and ``--list-datasets [NAME]`` says which there
+are. ``--datasets-root DIR`` then checks a restored registry against a crosswalk fetched that
+way, on a host that never published one.
+
 **The source host is always named.** A restore runs on a different host from the one
 that shipped — an incident's replacement — so this host's name is the one prefix
 never wanted. ``--latest`` takes ``--prefix``; ``--list`` without one shows every
@@ -35,6 +40,9 @@ host's dumps.
         --run-as postgres
     python -m usa_wa_api.backup.restore --raw-into /root/usa-wa-raw
     python -m usa_wa_api.backup.restore --text-into /root/usa-wa-text
+    python -m usa_wa_api.backup.restore --list-datasets person_crosswalk
+    python -m usa_wa_api.backup.restore --dataset person_crosswalk/v20261223T080644Z-0a1b2c \
+        --download-only /root/usa-wa-datasets
 """
 
 from __future__ import annotations
@@ -61,6 +69,7 @@ from ulid import ULID
 
 from clearinghouse_core.job import EXIT_CONFIG, JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
+from usa_wa_api.backup.dataset_mirror import fetch_version, list_versions
 from usa_wa_api.backup.dump import (
     COUNTED_SCHEMA,
     DB_PREFIX,
@@ -74,6 +83,7 @@ from usa_wa_api.backup.dump import (
 )
 from usa_wa_api.backup.gcs import (
     BUCKET_ENV,
+    DATASETS_ROOT_ENV,
     LIST_TIMEOUT_SECONDS,
     TEXT_BUCKET_ENV,
     UPLOAD_TIMEOUT_SECONDS,
@@ -92,7 +102,6 @@ JOB_SLUG = "backup-restore"
 CLOCK_SKEW_TOLERANCE = timedelta(minutes=10)
 #: The crosswalks the publisher writes off the registry (#309), by registry ``kind``.
 CROSSWALK_KINDS = ("person", "org")
-DATASETS_ROOT_ENV = "USA_WA_DATASETS_ROOT"
 #: How many keys a crosswalk problem names before it stops.
 _NAMED = 5
 # What --list prints beside each name, in this order.
@@ -534,9 +543,20 @@ def _restore_database(ctx: JobContext, client: Any, bucket: str) -> JobResult:
 
 
 def _usage_error(args: argparse.Namespace) -> str | None:
-    if (args.list or args.raw_into or args.text_into) and (args.into or args.download_only):
+    if args.dataset:
+        if args.into or not args.download_only:
+            return "--dataset needs --download-only DIR, and loads nothing into a database"
+        return None
+    # The modes that take no destination of the database restore's.
+    alone = {
+        "--list": args.list,
+        "--list-datasets": args.list_datasets is not None,
+        "--raw-into": args.raw_into,
+        "--text-into": args.text_into,
+    }
+    mode = next((flag for flag, given in alone.items() if given), None)
+    if mode and (args.into or args.download_only):
         # Mid-incident, an ignored --into reads as a load that happened.
-        mode = "--list" if args.list else "--raw-into" if args.raw_into else "--text-into"
         return f"{mode} takes no --into or --download-only; a database restore is --latest/--object"
     if args.latest and not args.prefix:
         return (
@@ -565,6 +585,13 @@ async def _handler(ctx: JobContext) -> JobResult:
     client = make_client()
     if args.list:
         return JobResult.ok({"dumps": _print_listing(client, bucket, args.prefix)})
+    if args.list_datasets is not None:
+        versions = list_versions(client, bucket, args.list_datasets or None)
+        print(*versions, sep="\n")
+        return JobResult.ok({"versions": len(versions)})
+    if args.dataset:
+        version = fetch_version(client, bucket, args.dataset, args.download_only)
+        return JobResult.ok({"dataset": args.dataset, **asdict(version)})
     for name, dest, layout in (
         ("raw_into", args.raw_into, RAW),
         ("text_into", args.text_into, TEXT),
@@ -589,6 +616,18 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
         type=Path,
         help=f"fetch the text store from {TEXT_BUCKET_ENV} into a new DIR",
     )
+    which.add_argument(
+        "--list-datasets",
+        metavar="NAME",
+        nargs="?",
+        const="",
+        help="list the published dataset versions in the bucket, of NAME or of all, and exit",
+    )
+    which.add_argument(
+        "--dataset",
+        metavar="NAME/VERSION",
+        help="fetch one published dataset version into --download-only DIR",
+    )
     where = parser.add_mutually_exclusive_group()
     where.add_argument("--into", metavar="DATABASE", help="restore into this new, empty database")
     where.add_argument("--download-only", metavar="DIR", type=Path, help="fetch and verify only")
@@ -610,7 +649,7 @@ def main(argv: list[str] | None = None) -> int:
         JOB_SLUG,
         _handler,
         argv=argv,
-        description="Restore the #434 backup: a database dump, or a store's mirror",
+        description="Restore the #434 backup: a database dump, a store's mirror or a dataset",
         prog="python -m usa_wa_api.backup.restore",
         extra_args=_add_args,
         needs_db=False,

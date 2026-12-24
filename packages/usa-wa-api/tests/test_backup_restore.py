@@ -11,12 +11,13 @@ import uuid
 from datetime import UTC, datetime
 
 import pytest
-from backup_fakes import FULL, FakeRunner, data_sql, harvest, harvest_text
+from backup_fakes import FULL, FakeRunner, data_sql, harvest, harvest_text, publish_version
 from gcs_fakes import CREATED, FakeBucket, FakeClient
 from ulid import ULID
 
 from clearinghouse_core.job import EXIT_CONFIG, EXIT_FAILED, EXIT_OK
 from usa_wa_api.backup import restore
+from usa_wa_api.backup.dataset_mirror import upload_datasets
 from usa_wa_api.backup.gcs import BackupError
 from usa_wa_api.backup.raw_mirror import mirror
 from usa_wa_api.backup.restore import (
@@ -27,10 +28,13 @@ from usa_wa_api.backup.restore import (
     fetch_dump,
     latest_key,
     list_snapshots,
+    published_version,
 )
 from usa_wa_api.backup.text_upload import upload_text
 
 BUCKET = "a-backup-bucket"
+#: Two versions of a published dataset.
+VERSION, LATER = "v20261223T080500Z-aaaaaa", "v20261224T080500Z-bbbbbb"
 ARCHIVE = b"PGDMP-archive-bytes"
 REGISTRY_ROWS = {t: 3 for t in FULL if t.startswith("registry.")}
 
@@ -372,6 +376,10 @@ class TestMain:
             ["--raw-into", "/tmp/r", "--download-only", "/tmp/x"],
             ["--text-into", "/tmp/t", "--into", "scratch"],
             ["--text-into", "/tmp/t", "--download-only", "/tmp/x"],
+            ["--list-datasets", "--download-only", "/tmp/x"],
+            ["--list-datasets", "persons", "--into", "scratch"],
+            ["--dataset", "persons/v20261223T080500Z-aaaaaa", "--into", "scratch"],
+            ["--dataset", "persons/v20261223T080500Z-aaaaaa"],
         ],
     )
     def test_a_destination_the_mode_would_ignore_is_refused(self, wired, argv) -> None:
@@ -517,3 +525,44 @@ class TestMain:
         monkeypatch.setenv("USA_WA_BACKUP_BUCKET", BUCKET)
         assert restore.main(["--text-into", str(tmp_path / "restored")]) == EXIT_CONFIG
         assert "USA_WA_TEXT_BUCKET not set" in capsys.readouterr().err
+
+    @pytest.fixture
+    def published(self, wired, tmp_path):
+        """Two nights of the person crosswalk, as the backup sent them; the live tree's root."""
+        bucket, _ = wired
+        root = tmp_path / "datasets"
+        for version, body in ((VERSION, b"natural_key\na\n"), (LATER, b"natural_key\na\nb\n")):
+            publish_version(root, "person_crosswalk", version, {"data.csv": body})
+        upload_datasets(
+            FakeClient(bucket),
+            BUCKET,
+            root,
+            receipt_path=tmp_path / "datasets.json",
+            host="usa-wa",
+            out_of_time=lambda: False,
+        )
+        return root
+
+    def test_dataset_brings_one_version_back(self, published, tmp_path, capsys) -> None:
+        which = f"person_crosswalk/{VERSION}"
+        argv = ["--dataset", which, "--download-only", str(tmp_path / "back")]
+        assert restore.main(argv) == EXIT_OK
+        assert (tmp_path / "back" / which / "data.csv").read_bytes() == b"natural_key\na\n"
+        assert str(tmp_path / "back" / which) in capsys.readouterr().out
+
+    def test_what_comes_back_serves_the_crosswalk_check(self, published, tmp_path) -> None:
+        """On a new host there is no published tree, and the check is skipped without one."""
+        argv = ["--dataset", f"person_crosswalk/{VERSION}", "--download-only"]
+        assert restore.main([*argv, str(tmp_path / "back")]) == EXIT_OK
+        found = published_version(tmp_path / "back", "person", None)
+        assert found == tmp_path / "back" / "person_crosswalk" / VERSION
+
+    def test_an_absent_version_fails(self, published, tmp_path) -> None:
+        argv = ["--dataset", "persons/v20200101T000000Z-aaaaaa", "--download-only"]
+        assert restore.main([*argv, str(tmp_path / "back")]) == EXIT_FAILED
+
+    @pytest.mark.parametrize("name", [[], ["person_crosswalk"]])
+    def test_list_datasets(self, published, capsys, name) -> None:
+        assert restore.main(["--list-datasets", *name]) == EXIT_OK
+        out = capsys.readouterr().out
+        assert f"person_crosswalk/{VERSION}\nperson_crosswalk/{LATER}\n" in out
