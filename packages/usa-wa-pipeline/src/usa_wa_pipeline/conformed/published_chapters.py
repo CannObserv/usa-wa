@@ -12,11 +12,12 @@ a chapter may leave only for a reason the source gives (spec § How the gates ap
 
 **Warns**, for one night: the version published after it no longer has the chapter.
 
-- ``leftover``: its title's digest stopped naming it. A chapter that left the code does this, and
-  so would a digest that looks whole and isn't.
+- ``leftover``: its title's digest stopped naming it, or heads it as formerly codified. A chapter
+  that left the code does this, and so would a digest that looks whole and isn't.
 - ``title-unlisted``: its whole title left the root listing: titles seldom go.
 - ``unconfirmed``: its title's listing stopped naming it, and the title's digest can't say whether
-  it is still law (missing, cut short, a row unread), or the snapshot is older than the published
+  it is still law (missing, cut short, a row unread, none of the title's chapters listed and not
+  all of them accounted for), or the snapshot is older than the published
   one.
 - ``emptied``: built, but it had sections and its page now has no row of any kind.
 - ``older``: the staged snapshot's currency date is before the published one's. One row, no

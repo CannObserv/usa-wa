@@ -899,6 +899,42 @@ class TestFormerlyCodified:
         assert not [rid for rid in assessment.leftover if "317" in rid]
         assert assessment.member("wac-digest:317-05").verdict == VERDICT_CURRENT
 
+    async def test_a_title_of_repealed_chapters_alone_says_what_it_holds(
+        self, tmp_path, server
+    ) -> None:
+        """Titles 98, 170 and 465, and 49 whose directories list no chapter at all (2026-12-24):
+        else the gate on published chapters takes one gone from them for lost (#761 PR D)."""
+        wac = _wac()
+        wac.titles["12"] = {}
+        wac.formerly["12"] = ["Chapter 12-04"]
+        assessment = await self._assess(tmp_path, server, wac)
+        assert assessment.decided == {"12", "98", "317"}
+        assert assessment.unlisted == {}
+        assert not [m for m in assessment.members if m.chapter == "98-08" and m.listed_current]
+
+    @pytest.mark.parametrize(
+        ("title", "change"),
+        [
+            ("98", lambda body: body.replace(b"</html>", b"")),
+            ("98", lambda body: body.replace(b"Chapter 98-11 WAC", b"Chapter 11")),
+            (  # a row above the part that did not read
+                "98",
+                lambda body: body.replace(
+                    b"<div>DISPO", b"<table><tr><td>98:20</td><td>Fees</td></tr></table><div>DISPO"
+                ),
+            ),
+            ("12", lambda body: body.split(b"<div>")[0] + b"</body></html>"),  # a caption alone
+        ],
+    )
+    async def test_one_that_leaves_a_doubt_says_nothing(
+        self, tmp_path, server, title, change
+    ) -> None:
+        wac = _wac()
+        wac.titles["12"] = {}
+        wac.formerly["12"] = ["Chapter 12-04"]
+        assessment = await self._assess(tmp_path, server, wac, {title: change})
+        assert assessment.decided == {"12", "98", "317"} - {title}
+
     async def test_an_older_publications_page_decides_nothing(self, tmp_path, server) -> None:
         wac = _wac()
         await self._assess(tmp_path, server, wac)

@@ -296,6 +296,97 @@ class TestReasons:
         assert (row["chapter_key"], row["reason"]) == (None, "unread")
 
 
+def _wac(formerly: dict[str, list[str]] | None = None) -> OcrTree:
+    """Title 317 keeps a chapter and lost one; Title 98 lost every one (98, 170 and 465 did)."""
+    tree = OcrTree(
+        CODE,
+        "December 2, 2026",
+        {
+            "317": {
+                "317-05": ("DEFINITIONS", [("317-05-010", "Terms.")]),
+                "317-50": ("SPILLS", [("317-50-010", "Old.")]),
+            },
+            "98": {c: ("CEMETERIES", [(f"{c}-010", "Old.")]) for c in ("98-08", "98-11")},
+        },
+        issue="27-01",
+    )
+    tree.formerly = formerly or {}
+    tree.unnamed = {c for chapters in tree.formerly.values() for c in chapters}
+    return tree
+
+
+WAC_GONE = {"317": ["317-50"], "98": ["98-08", "98-11"]}
+
+
+def _wac_gone(root, *chapters: str) -> dict[str, str]:
+    """Why each of the published ``chapters`` isn't built, over the staged WAC."""
+    rows = [
+        {
+            "chapter_key": f"wac:{c}",
+            "title_key": f"wac:{c.split('-')[0]}",
+            "chapter": c,
+            "section_count": "1",
+            "currency_date": "2026-12-02",
+            "source": CODE.slug,
+            "resource_id": f"wac-digest:{c}",
+        }
+        for c in chapters
+    ]
+    store = RawStore(root, CODE.slug)
+    titles, staged = ocrfiles.title_rows(store, CODE), ocrfiles.chapter_rows(store, CODE)
+    published = PublishedRows(VERSION, rows)
+    return _reasons(gone_rows("code_chapters", published, titles, staged, fetches.fetch_rows(root)))
+
+
+class TestFormerlyCodified:
+    """A chapter its title's page heads as formerly codified is not in the code (#787): the gates
+    must not take one for law the store lost."""
+
+    @pytest.mark.parametrize("held", [False, True])
+    @pytest.mark.parametrize("answered", [False, True])
+    def test_each_is_a_leftover_whatever_it_answered_or_the_store_holds(
+        self, tmp_path, held, answered
+    ) -> None:
+        recorder = Recorder(tmp_path, CODE)
+        gone = [c for chapters in WAC_GONE.values() for c in chapters]
+        skip = {f"wac-digest:{c}" for c in gone}
+        if held:
+            recorder.publish(_wac(), at(1))
+        recorder.publish(_wac(WAC_GONE), at(3), skip=skip)
+        for day in (3, 4) if answered else ():
+            for rid in skip:
+                recorder.answer(rid, at(day, 9), "absent")
+        store = RawStore(tmp_path, CODE.slug)
+        chapters = {r["chapter"]: r for r in ocrfiles.chapter_rows(store, CODE)}
+        assert {c: r["status"] for c, r in chapters.items()} == {
+            "317-05": "current",
+            **dict.fromkeys(gone, "leftover"),
+        }
+        assert not [c for c in gone if chapters[c]["listed_current"]]
+        titles = ocrfiles.title_rows(store, CODE)
+        assert [r["unlisted_chapters"] for r in titles] == [None, None]
+        assert _wac_gone(tmp_path, "317-05", *gone) == {f"wac:{c}": "leftover" for c in gone}
+        assert _wac_gone(tmp_path, "317-05") == {}
+
+    def test_one_whose_directory_went_too_properly_left(self, tmp_path) -> None:
+        """No page held, in a title that keeps a chapter and in one that keeps none."""
+        tree = _wac(WAC_GONE)
+        del tree.titles["317"]["317-50"], tree.titles["98"]["98-08"], tree.titles["98"]["98-11"]
+        Recorder(tmp_path, CODE).publish(tree, at(3))
+        assert _wac_gone(tmp_path, "317-05", "317-50", "98-08", "98-11") == {
+            "wac:317-50": "unlisted",
+            "wac:98-08": "unlisted",
+            "wac:98-11": "unlisted",
+        }
+
+    def test_one_of_an_emptied_title_whose_page_says_nothing_is_lost(self, tmp_path) -> None:
+        """No heading, no list, no directory: nothing says it left."""
+        tree = _wac()
+        tree.titles["98"] = {}
+        Recorder(tmp_path, CODE).publish(tree, at(3))
+        assert _wac_gone(tmp_path, "98-08") == {"wac:98-08": "lost"}
+
+
 def _count(gate: str, reason: str) -> int:
     con = duckdb.connect()
     try:

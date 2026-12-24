@@ -541,9 +541,9 @@ nothing.
 | Reason | What happened | Sounds as |
 |---|---|---|
 | `lost` | no page of it that read is held, and nothing current says it left the code: the raw store lost wires | `published_chapters_lost` **fails the build**, so nothing publishes |
-| `leftover` | its title's digest stopped naming it: it left, or that digest looks whole and isn't | `published_chapters_left` warns |
+| `leftover` | its title's digest stopped naming it, or heads it as formerly codified: it left, or that digest looks whole and isn't | `published_chapters_left` warns |
 | `title-unlisted` | its whole title left the root listing | the same |
-| `unconfirmed` | its title's listing stopped naming it, and the title's digest can't say (missing, cut short, a row unread, none of the title's chapters listed) or the snapshot is older than the published one | the same |
+| `unconfirmed` | its title's listing stopped naming it, and the title's digest can't say (missing, cut short, a row unread, none of the title's chapters listed and not all of them accounted for) or the snapshot is older than the published one | the same |
 | `emptied` | still published, but it had sections and its page has no row of any kind | the same |
 | `older` | the snapshot is older than the published one, so newer sections go too: one row, no chapter | the same |
 | `unread` | the catalog's version has no file, so nothing was compared: one row, no chapter | the same |
