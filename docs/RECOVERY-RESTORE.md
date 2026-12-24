@@ -222,6 +222,11 @@ order:
     key was shredded after it: `/etc/usa-wa/backup-checkin.key` is the only copy.
   - This side logged the check-in's status code only, not the 202's `dispatches` ids:
     #458, since fixed — `backup_checkin_sent` now carries them.
+- **A published dataset version, from the real bucket (2026-12-24, #670)**: after the first
+  upload (419 of 419 versions confirmed, 910 objects), `--dataset
+  org_crosswalk/v20260924T080642Z-308ee9 --download-only` brought back 2 files (19,615 bytes)
+  in 0.6 s, and `diff -r` against the published version showed no differences. The owner
+  listed the dataset's seven objects: all `ARCHIVE`. The copy was removed.
 
 **Repeating the drill** — the same steps against any night's object:
 `sudo -u postgres createdb usa_wa_restore_drill`, `$R --latest --prefix usa-wa --into
