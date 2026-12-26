@@ -1,7 +1,8 @@
 """The amendment harvest's passes (#719): the nightly's one year and one list, and the
 operator's one-shot document history."""
 
-from datetime import date
+import logging
+from datetime import UTC, date, datetime
 
 import pytest
 from amendment_fakes import FakeWSL, amendment
@@ -13,7 +14,12 @@ from usa_wa_adapter_legislature.amendments.passes import (
     documents_history,
     harvest_nightly,
 )
+from usa_wa_adapter_legislature.amendments.raw_harvest import job_outcome
+from usa_wa_adapter_legislature.bill_text.harvest import LIST_NOT_OPEN, list_states
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+
+LIST = "amendment-documents:2027-28"
+BILLS = "bill-documents:2027-28"
 
 
 @pytest.mark.parametrize(
@@ -93,6 +99,132 @@ async def test_a_night_says_whether_the_biennium_s_list_was_held_before_it(tmp_p
     )
     assert third["documents_held"] is True
     assert third["bill_documents_held"] is True
+
+
+def _hold(store: RawStore, *resource_ids: str) -> None:
+    run = store.open_run()
+    for resource_id in resource_ids:
+        run.record(resource_id, b"[]", url="u")
+    run.close()
+
+
+async def _rollover_night(store: RawStore, client: FakeWSL) -> dict:
+    """A night between the filing flip and the session: 2027-28 filed for, 2027 asked."""
+    return await harvest_nightly(
+        store, client, client, biennium="2027-28", today=date(2026, 12, 26)
+    )
+
+
+def _events(caplog, level: int) -> list[tuple[str, str]]:
+    return [
+        (r.message, getattr(r, "resource_id", None)) for r in caplog.records if r.levelno == level
+    ]
+
+
+UNPUBLISHED = "wsl_amendments_documents_unpublished"
+FAILED = "wsl_amendments_fetch_failed"
+
+
+async def test_bills_open_and_amendments_refused_is_a_quiet_night(tmp_path, caplog) -> None:
+    """Every nightly since 2026-12-22 (#760): one WARNING, no ERROR, no traceback, no error."""
+    store = RawStore(tmp_path, WSL_SOURCE_SLUG)
+    _hold(store, BILLS)
+    client = FakeWSL(faults={"2027-28"}, bills={"2027-28": [{"Name": "1000"}]})
+    counters = await _rollover_night(store, client)
+    assert _events(caplog, logging.ERROR) == []
+    assert _events(caplog, logging.WARNING) == [(UNPUBLISHED, LIST)]
+    assert not any(r.exc_info for r in caplog.records)
+    assert (counters["fetched"], counters["errors"]) == (2, 0)
+    assert (counters["documents"], counters["bill_documents"]) == (None, 1)
+    assert counters["documents_unpublished"] == "2027-28"
+    assert counters["bill_documents_unpublished"] is None
+    assert job_outcome(counters).outcome == "ok"
+    assert len(client.calls) == 3  # one request each: the gate asks nothing twice
+
+
+async def test_both_lists_refused_is_a_biennium_not_open_yet(tmp_path, caplog) -> None:
+    """The rollover's first nights (#748): no bill prefiled, no list ever held."""
+    store = RawStore(tmp_path, WSL_SOURCE_SLUG)
+    client = FakeWSL(faults={"2027-28"}, bill_faults={"2027-28"})
+    counters = await _rollover_night(store, client)
+    assert _events(caplog, logging.ERROR) == []
+    assert _events(caplog, logging.WARNING) == [(UNPUBLISHED, LIST), (UNPUBLISHED, BILLS)]
+    assert counters["errors"] == 0
+    assert counters["documents_unpublished"] == "2027-28"
+    assert counters["bill_documents_unpublished"] == "2027-28"
+    assert job_outcome(counters).outcome == "ok"
+
+
+async def test_a_refused_list_is_still_recorded_as_asked(tmp_path) -> None:
+    """The text harvest (#748) tells a list WSL refused (``not-open``) from one the pipeline
+    never asked for (``missing``, a fault) by the ``err`` entry."""
+    store = RawStore(tmp_path, WSL_SOURCE_SLUG)
+    since = datetime.now(UTC).replace(microsecond=0)
+    await _rollover_night(store, FakeWSL(faults={"2027-28"}, bill_faults={"2027-28"}))
+    assert list_states(store, [LIST, BILLS], since=since) == {
+        LIST: LIST_NOT_OPEN,
+        BILLS: LIST_NOT_OPEN,
+    }
+    assert not {LIST, BILLS} & set(store.latest())
+
+
+@pytest.mark.parametrize(
+    ("client", "held", "failed"),
+    [
+        pytest.param(
+            FakeWSL(years={2027: [amendment()]}, faults={"2027-28"}), (), [LIST], id="year-has-rows"
+        ),
+        pytest.param(FakeWSL(faults={2027, "2027-28"}), (), ["amendments:2027", LIST], id="year"),
+        pytest.param(FakeWSL(faults={"2027-28"}), (LIST,), [LIST], id="list-held"),
+        pytest.param(
+            FakeWSL(faults={"2027-28"}, unreachable={"GetAllDocumentsByClass"}),
+            (),
+            [LIST],
+            id="not-a-fault",
+        ),
+        pytest.param(
+            FakeWSL(years={2027: [amendment()]}, faults={"2027-28"}, bill_faults={"2027-28"}),
+            (),
+            [LIST, BILLS],
+            id="both-lists-year-has-rows",
+        ),
+        pytest.param(FakeWSL(bill_faults={"2027-28"}), (), [BILLS], id="bills-alone"),
+        pytest.param(
+            FakeWSL(faults={"2027-28"}, bill_faults={"2027-28"}), (BILLS,), [BILLS], id="bills-held"
+        ),
+        pytest.param(
+            FakeWSL(
+                faults={"2027-28"},
+                bill_faults={"2027-28"},
+                unreachable={"GetAllDocumentsByClass:Bills"},
+            ),
+            (),
+            [BILLS],
+            id="bills-not-a-fault",
+        ),
+        pytest.param(
+            FakeWSL(
+                faults={"2027-28"},
+                bill_faults={"2027-28"},
+                unreachable={"GetAllDocumentsByClass"},
+            ),
+            (),
+            [LIST, BILLS],
+            id="bills-beside-a-list-that-was-not-refused",
+        ),
+    ],
+)
+async def test_any_other_lost_list_is_an_outage(tmp_path, caplog, client, held, failed) -> None:
+    """Each list is gated on its own condition: what misses it is logged at ERROR with its
+    traceback, counted, and degrades the job, as before #760."""
+    store = RawStore(tmp_path, WSL_SOURCE_SLUG)
+    if held:
+        _hold(store, *held)
+    counters = await _rollover_night(store, client)
+    assert _events(caplog, logging.ERROR) == [(FAILED, rid) for rid in failed]
+    assert all(r.exc_info for r in caplog.records if r.levelno == logging.ERROR)
+    assert counters["errors"] == len(failed)
+    assert job_outcome(counters).outcome == "degraded"
 
 
 async def test_an_adopted_year_is_never_asked_again(tmp_path) -> None:

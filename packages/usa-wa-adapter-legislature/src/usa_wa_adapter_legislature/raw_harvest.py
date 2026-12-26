@@ -42,7 +42,6 @@ pinned to another biennium asks no window.
 from __future__ import annotations
 
 import argparse
-from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
@@ -64,6 +63,7 @@ from clearinghouse_domain_legislative.terms import (
     next_biennium,
     previous_biennium,
 )
+from usa_wa_adapter_legislature.attempts import attempt, replay
 from usa_wa_adapter_legislature.committee_actions.passes import (
     harvest_window,
     window_degraded,
@@ -385,7 +385,7 @@ async def _harvest_rosters(
     fetched: Any = None
     failure: Exception | None = None
     if not fresh(sponsors_resource):
-        fetched, failure = await _attempt(lambda: sponsors.fetch_sponsors(biennium))
+        fetched, failure = await attempt(lambda: sponsors.fetch_sponsors(biennium))
         if failure is None:
             counters["sponsor_rows"] = _record_count(fetched)
             if counters["sponsor_rows"] is None:
@@ -400,7 +400,7 @@ async def _harvest_rosters(
         store,
         sponsors_resource,
         sponsors_url,
-        _replay(fetched, failure),
+        replay(fetched, failure),
         counters,
         ttl_days,
         log_event=f"wsl_raw_harvest_{label}_fetch_failed",
@@ -411,7 +411,7 @@ async def _harvest_rosters(
     roster_resource = f"{COMMITTEES_ROSTER_RESOURCE_PREFIX}{biennium}"
     roster_payload: Any = None
     if not fresh(roster_resource):
-        roster_payload, failure = await _attempt(lambda: committees.fetch_committees(biennium))
+        roster_payload, failure = await attempt(lambda: committees.fetch_committees(biennium))
         if isinstance(failure, Fault):
             counters["roster_unpublished"] = 1
             return
@@ -420,34 +420,12 @@ async def _harvest_rosters(
         store,
         roster_resource,
         f"{WSL_BASE_URL}/CommitteeService.asmx?biennium={biennium}#GetCommittees",
-        _replay(roster_payload, failure),
+        replay(roster_payload, failure),
         counters,
         ttl_days,
         log_event=f"wsl_raw_harvest_{label}_fetch_failed",
     )
     await _fan_out(run, store, biennium, roster, committees, counters, ttl_days)
-
-
-async def _attempt(fetch: Callable[[], Awaitable[Any]]) -> tuple[Any, Exception | None]:
-    """One fetch, its failure caught rather than raised: the caller decides whether it
-    is "not yet" (a gate) or an outage (replayed into :func:`record_fetch`)."""
-    try:
-        return await fetch(), None
-    except Exception as exc:
-        return None, exc
-
-
-def _replay(payload: Any, failure: Exception | None) -> Callable[[], Awaitable[Any]]:
-    """A fetcher that hands :func:`record_fetch` an attempt already made, so a gated
-    fetch is recorded (``ok`` or ``err``) exactly as a direct one would be, with one
-    request to WSL."""
-
-    async def fetcher() -> Any:
-        if failure is not None:
-            raise failure
-        return payload
-
-    return fetcher
 
 
 def _pass_degraded(counters: dict[str, Any] | None) -> bool:
