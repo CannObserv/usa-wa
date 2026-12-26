@@ -424,8 +424,8 @@ def test_ci_service_is_the_skills_own_and_current() -> None:
     zeroed = line.sub(rf"\g<1>{'0' * 64}", text)
     digest = hashlib.sha256(zeroed.encode()).hexdigest()
     assert recorded and recorded[2] == digest, (
-        f"{SERVICE.name} was edited by hand: restore it, and raise the change on "
-        "gregoryfoster/skills"
+        f"{SERVICE.name} was edited by hand: restore it from {VENDORED}, and raise "
+        "the change on gregoryfoster/skills"
     )
     _warn_of_a_newer(text)
 
