@@ -45,7 +45,7 @@ tier is published rather than inferred:
 | Tier | Datasets | Contract |
 |---|---|---|
 | `staging` | `stg_*` | The triage/lineage surface — one row per wire, source coordinates attached |
-| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719) | The subscriber contract; schema-stable, semver'd |
+| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719), `committee_meetings` and `committee_meeting_committees` (#67) | The subscriber contract; schema-stable, semver'd |
 | `internal` | `citations` | Published bytes, no stability promise; its columns follow the API, not consumers |
 
 A fourth tier, `cutover`, held one dataset — `pm_anchors`, the PM crosswalk
@@ -76,7 +76,8 @@ no earlier dataset carried a `TIMESTAMP`, so no prior bytes moved.
 
 A dataset declared with `partition_by` publishes **one resource per value** of that column,
 `data-<value>.csv`, instead of one `data.csv`: the five legislation datasets and
-`amendments` (#719), one file per biennium (`bills/<version>/data-2025-26.csv`). Each file is a full resource in
+`amendments` (#719), one file per biennium (`bills/<version>/data-2025-26.csv`), and the two
+committee-meeting datasets (#67), one per *filing* biennium. Each file is a full resource in
 `datapackage.json` (name `<dataset>-<value>`, its own `hash`, `bytes`, `rows`, `dialect` and
 `schema`), and the catalog entry names `partition_by`. The labels are stable: a biennium's
 file keeps its name forever, never "current" or "history".

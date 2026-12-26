@@ -12,6 +12,7 @@ import duckdb
 import pytest
 
 import usa_wa_pipeline
+from usa_wa_pipeline.conformed import meetings as conformed_meetings
 from usa_wa_pipeline.conformed import ocrfiles as conformed_ocrfiles
 from usa_wa_pipeline.conformed.amendments import AMENDMENTS_SCHEMA
 from usa_wa_pipeline.conformed.capacity import ROLE_PERIOD_SCHEMA
@@ -37,6 +38,7 @@ from usa_wa_pipeline.conformed.spans import ASSIGNMENT_SCHEMA
 from usa_wa_pipeline.conformed.winners import SEAT_WINNER_SCHEMA
 from usa_wa_pipeline.matching.roster_wsl import LINK_SCHEMA
 from usa_wa_pipeline.registry_read import CROSSWALK_SCHEMA
+from usa_wa_pipeline.staging import meetings as staged_meetings
 from usa_wa_pipeline.staging import ocrfiles as staged_ocrfiles
 from usa_wa_pipeline.staging.amendments import (
     AMENDMENT_DOCUMENT_SCHEMA,
@@ -87,6 +89,8 @@ MODEL_SCHEMAS = {
     "stg_wsl_bill_companions": COMPANION_SCHEMA,
     "stg_wsl_bill_documents": BILL_DOCUMENT_SCHEMA,
     "stg_wsl_bill_sponsors": BILL_SPONSOR_SCHEMA,
+    "stg_wsl_committee_meeting_committees": staged_meetings.MEETING_COMMITTEE_SCHEMA,
+    "stg_wsl_committee_meetings": staged_meetings.COMMITTEE_MEETING_SCHEMA,
     "stg_wsl_committee_members": COMMITTEE_MEMBER_SCHEMA,
     "stg_wsl_committee_officers": COMMITTEE_OFFICER_SCHEMA,
     "stg_wsl_committees": COMMITTEE_SCHEMA,
@@ -104,6 +108,8 @@ MODEL_SCHEMAS = {
     "bill_versions": BILL_VERSION_SCHEMA,
     "bills": BILL_SCHEMA,
     "citations": CITATION_SCHEMA,
+    "committee_meeting_committees": conformed_meetings.MEETING_COMMITTEE_SCHEMA,
+    "committee_meetings": conformed_meetings.COMMITTEE_MEETING_SCHEMA,
     "legislative_document_versions": DOCUMENT_VERSION_SCHEMA,
     "org_crosswalk": CROSSWALK_SCHEMA,
     "organizations": ORG_SCHEMA,

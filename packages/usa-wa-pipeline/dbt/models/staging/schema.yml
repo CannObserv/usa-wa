@@ -177,6 +177,44 @@ models:
         data_tests: [not_null]
       - name: committee_id
         data_tests: [not_null]
+  - name: stg_wsl_committee_meetings
+    description: "One row per committee meeting (#67), keyed agenda_id (WSL's AgendaId), from the committee-meetings:<begin>:<end> wires, whose windows overlap. The newest wire that lists a meeting supplies its row, and the newest wire whose window covers a day is the authority for it, so a meeting it no longer lists is withdrawn. meeting_date is the Pacific day; starts_at is WSL's Pacific wall-clock converted to UTC, null at midnight (a day with no stated time); revised_at likewise, null for WSL's 0001-01-01. biennium is the filing biennium (#597) of meeting_date. Address (city, state again) and ZipCode (always 0) are not staged. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: meeting_date
+        description: "Never null in the archive; a warn, so one undated meeting cannot hold the nightly."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: agency
+        description: "The body WSL files the meeting under; a new value warns, which is news."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["House", "Senate", "Joint", "Other"]
+              config:
+                severity: warn
+      - name: committee_type
+        description: "The three values the archive holds (#67); a new one warns, which is news."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Full Committee", "Executive Committee", "Sub Committee"]
+              config:
+                severity: warn
+  - name: stg_wsl_committee_meeting_committees
+    description: "One row per (meeting, committee) (#67): the committees each stg_wsl_committee_meetings row's own wire names; a joint meeting names several (12 of 3,119). The refs per window, which organizations and citations read, stay in stg_wsl_meetings. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: committee_wsl_id
+        data_tests: [not_null]
   - name: stg_roster_members
     description: Member-year rows from the newest roster-PDF revision; order is seat-lineage order (#229).
     columns:

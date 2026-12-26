@@ -746,8 +746,70 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
     **_LEGISLATION_PROVENANCE,
 }
 
+#: The committee-meeting datasets (#67): the meetings, and the committees each names.
+_MEETING_KEY: dict[str, FieldDoc] = {
+    "biennium": FieldDoc(
+        "The filing biennium, YYYY-YY, of meeting_date: from the first Monday in December "
+        "before the biennium, so December's committee days belong to the biennium they "
+        "prepare. Each biennium is its own file."
+    ),
+    "agenda_id": FieldDoc(
+        "WSL's AgendaId for the meeting: opaque, stable when it is rescheduled or revised."
+    ),
+}
+
+COMMITTEE_MEETING_FIELDS: dict[str, FieldDoc] = {
+    **_MEETING_KEY,
+    "agency": FieldDoc(
+        "The body WSL files the meeting under: House, Senate, Joint or Other. A meeting of a "
+        "House and a Senate committee together is filed under one of them (Senate, so far)."
+    ),
+    "committee_type": FieldDoc(
+        "Who meets, as WSL gives it: Full Committee, Executive Committee or Sub Committee."
+    ),
+    "meeting_date": FieldDoc("The day of the meeting, on the Pacific calendar."),
+    "starts_at": FieldDoc(
+        "The scheduled start, UTC: WSL's Pacific wall-clock, converted. Null where WSL states "
+        "only the day (its notes may say when, such as on adjournment of the floor session)."
+    ),
+    "cancelled": FieldDoc(
+        "WSL's Cancelled flag. A cancelled meeting stays published; a meeting WSL stops "
+        "listing leaves the dataset."
+    ),
+    "revised_at": FieldDoc(
+        "When WSL last revised the notice, UTC; null where it was never revised."
+    ),
+    "room": FieldDoc("The room, as WSL gives it (Senate Hearing Rm 4 and Virtual)."),
+    "building": FieldDoc("The building or street address, as given; null where none."),
+    "city": FieldDoc("The city; null for a meeting with no place, such as a virtual one."),
+    "state": FieldDoc("The state (WA); null where there is no city."),
+    "contact_information": FieldDoc("A contact for the meeting, as given; mostly null."),
+    "notes": FieldDoc("WSL's notes on the meeting, as given: free text, with line breaks."),
+    **_LEGISLATION_PROVENANCE,
+}
+
+MEETING_COMMITTEE_FIELDS: dict[str, FieldDoc] = {
+    **_MEETING_KEY,
+    "committee_wsl_id": FieldDoc(
+        "WSL's id for a committee the meeting names. With agenda_id, the key: most meetings "
+        "name one, a joint meeting several."
+    ),
+    "committee_entity_id": FieldDoc(
+        "The committee's organization ULID (organizations.entity_id); null where the registry "
+        "does not hold it."
+    ),
+    "committee_agency": FieldDoc("The committee's own body: House, Senate, Joint or Other."),
+    "committee_name": FieldDoc(
+        "The committee's name as the meeting's wire prints it; organizations.name is current."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
 #: Why the legislation datasets' first release exists.
 _LEGISLATION_NOTE = "#28: first release — WSL LegislationService, 1991-92 on, one file per biennium"
+
+#: Why the committee-meeting datasets' first release exists.
+_MEETING_NOTE = "#67: first release — WSL CommitteeMeetingService, 2023 on, one file per biennium"
 
 #: What gets published, and the contract each dataset publishes under (#385).
 #:
@@ -1884,6 +1946,24 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         ),
         min_rows=34300,
         fields=AMENDMENT_FIELDS,
+        partition_by="biennium",
+    ),
+    # #67: WSL CommitteeMeetingService, the windows archived since 2023; floors at about 95% of
+    # the 2026-12-26 build (3,119 and 3,131). A biennium's file may open nearly empty.
+    PublishedDataset(
+        "committee_meetings",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_NOTE),),
+        min_rows=2960,
+        fields=COMMITTEE_MEETING_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "committee_meeting_committees",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_NOTE),),
+        min_rows=2970,
+        fields=MEETING_COMMITTEE_FIELDS,
         partition_by="biennium",
     ),
     # The `cutover` tier is EMPTY, and `test_the_cutover_tier_is_empty` keeps it
