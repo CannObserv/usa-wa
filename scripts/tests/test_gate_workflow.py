@@ -23,10 +23,11 @@ the repo, so these fail when the two drift:
   warns, with the command that updates it.
 
 The last two are from ``assets/test-ci-workflow.py`` at skills ``8414eeeb`` (#744,
-#788). Two of the asset's checks are not ported: ``id-token: write`` (no co-pypi here)
-and the ``deploy_hooks.sh`` ``CI_JOBS`` match (nothing here deploys on CI's
-verdict; the VM pulls ``main``). In their place the job set is pinned, since a
-ruleset's required checks name jobs.
+#788). Three of the assets' checks are not ported: ``id-token: write`` (no co-pypi
+here), the ``tested tree`` step (no attestation skips a tier here), and the
+``deploy_hooks.sh`` ``CI_JOBS`` match (nothing here deploys on CI's verdict; the VM
+pulls ``main``). In the last one's place the job set is pinned, since a ruleset's
+required checks name jobs.
 
 ``yaml`` is pre-commit's own dependency, so the dev group already carries it.
 """
