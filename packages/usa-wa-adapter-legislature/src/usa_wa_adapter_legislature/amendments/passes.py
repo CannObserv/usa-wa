@@ -8,8 +8,14 @@ document list, whose ``Type`` is the chamber a committee amendment's wire lacks 
 thing more for #748: the biennium's **bill** document list, which with the amendment list names
 every text file and when it last changed, the text harvest's plan. A year
 that answers 0 rows is a valid night: 2027 before its session opens. A closed resource, one an
-adoption stands for, is never asked. ``documents_held`` and ``bill_documents_held`` say whether
-the biennium's lists were held before the night, for the job's unpublished-biennium signature.
+adoption stands for, is never asked.
+
+**A list WSL hasn't opened yet is not an outage** (#760). In the rollover window
+``GetAllDocumentsByClass`` answers the next biennium with a SOAP fault, so each list is asked
+through a gate (:func:`_not_open_yet`) that reads the fault's type and the night's counters, never
+its text. A gated list is counted (``documents_unpublished`` / ``bill_documents_unpublished``) and
+logged once at WARNING; any other failure is an error, logged with its traceback.
+``documents_held`` and ``bill_documents_held`` say whether the lists were held before the night.
 
 **The history** (:func:`documents_history`) is the operator's one-shot: each biennium's document
 list from :data:`DOCUMENTS_FLOOR` up to ``last`` that the store does not hold, a closed one never
@@ -24,6 +30,8 @@ from collections.abc import Callable
 from datetime import date
 from typing import Any
 
+from zeep.exceptions import Fault
+
 from clearinghouse_core.logging import get_logger
 from clearinghouse_core.rawstore import RawRun, RawStore, record_fetch
 from clearinghouse_domain_legislative.terms import (
@@ -32,6 +40,7 @@ from clearinghouse_domain_legislative.terms import (
     parse_biennium,
 )
 from usa_wa_adapter_legislature.amendments.adoption import CLOSED, adopt_held
+from usa_wa_adapter_legislature.attempts import attempt, replay
 from usa_wa_adapter_legislature.coverage import AMENDMENTS_COVERAGE
 from usa_wa_adapter_legislature.resources import (
     amendment_documents_resource_id,
@@ -90,6 +99,49 @@ async def _land(
     return None if outcome.payload is None else len(outcome.payload.records)
 
 
+def _not_open_yet(kind: str, failure: Exception | None, counters: dict[str, Any]) -> bool:
+    """Whether the ``kind`` list failed as a biennium not yet open to
+    ``LegislativeDocumentService`` makes it fail (live, 2026-12-18: the 2027-28 list faulted while
+    ``GetAmendments(2027)`` answered 0 rows): a SOAP fault, the year answered with no rows, and
+    the list never held. Once the year has an amendment or the list has landed, a fault is an
+    outage.
+
+    The ``Bills`` list opens first, with the first prefiled bill (#748: open on 2026-12-22, the
+    ``Amendments`` list still refused), so its fault is "not yet" only on a night the amendment
+    list, asked before it, was gated too."""
+    return (
+        isinstance(failure, Fault)
+        and counters["amendments"] == 0
+        and not counters[f"{kind}_held"]
+        and (kind == "documents" or counters["documents_unpublished"] is not None)
+    )
+
+
+async def _land_list(
+    kind: str,
+    run: RawRun,
+    store: RawStore,
+    resource_id: str,
+    url: str,
+    fetch: Callable[[], Any],
+    counters: dict[str, Any],
+) -> int | None:
+    """:func:`_land` for a document list, behind the :func:`_not_open_yet` gate.
+
+    A gated ask still leaves its ``err`` entry: the text harvest (#748) tells a list WSL refused
+    from one never asked for by it (``bill_text.harvest.list_states``)."""
+    payload, failure = await attempt(fetch)
+    if not _not_open_yet(kind, failure, counters):
+        return await _land(run, store, resource_id, url, replay(payload, failure), counters)
+    run.record(resource_id, None, url=url, status="err")
+    counters[f"{kind}_unpublished"] = counters["biennium"]
+    logger.warning(
+        "wsl_amendments_documents_unpublished",
+        extra={"resource_id": resource_id, "biennium": counters["biennium"], "issue": "#719"},
+    )
+    return None
+
+
 async def harvest_nightly(
     store: RawStore,
     amendments: Any,
@@ -111,12 +163,15 @@ async def harvest_nightly(
         "amendments": None,
         "documents": None,
         "documents_held": amendment_documents_resource_id(biennium) in landed,
+        "documents_unpublished": None,
         "bill_documents": None,
         "bill_documents_held": bill_documents_resource_id(biennium) in landed,
+        "bill_documents_unpublished": None,
     }
     run = store.open_run()
     try:
         counters["adopted"] = len(adopt_held(run, store.latest()))
+        # In this order: a list's gate reads what the asks before it answered.
         asks = (
             (
                 "amendments",
@@ -140,8 +195,12 @@ async def harvest_nightly(
         for kind, resource_id, url, fetch in asks:
             if resource_id in CLOSED:
                 counters["closed"] += 1
-                continue
-            counters[kind] = await _land(run, store, resource_id, url, fetch, counters)
+            elif kind == "amendments":
+                counters[kind] = await _land(run, store, resource_id, url, fetch, counters)
+            else:
+                counters[kind] = await _land_list(
+                    kind, run, store, resource_id, url, fetch, counters
+                )
     finally:
         run.close()
     return counters

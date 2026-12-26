@@ -79,6 +79,8 @@ Three decisions the build made that the steps above don't show:
   answers 0 rows. The job is `ok` (`documents_unpublished`) only when the list's fault is the
   night's one error, the year has no amendment, and no list for the biennium was ever held.
   This is read from the counters, never from the fault text. Otherwise a fault degrades the job.
+  **Superseded by #760 (2026-12-26):** each list is now gated in the pass, so its fault is no error
+  at all; the rule is `amendments/passes.py::_not_open_yet`.
 - **Times are Pacific, published as UTC** (steps 6 and 10, CR 1). WSL serves no offset, and its
   times of day peak at the Pacific floor's hours. Staging converts them, and a date-only value
   is midnight Pacific.

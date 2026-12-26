@@ -7,6 +7,8 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
+from zeep.exceptions import Fault
+
 
 @dataclass(frozen=True)
 class Fetched:
@@ -20,7 +22,8 @@ class Fetched:
 @dataclass
 class FakeWSL:
     """One fake client for both services: ``years`` and ``documents`` answer by argument; an
-    argument in ``faults`` raises. ``calls`` records every request in order."""
+    argument in ``faults`` raises a SOAP ``Fault``, or a transport error when its operation is in
+    ``unreachable``. ``calls`` records every request in order."""
 
     years: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     documents: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
@@ -28,12 +31,18 @@ class FakeWSL:
     #: The ``Bills`` list's own answers (#748), apart from the amendment list's.
     bills: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     bill_faults: set[str] = field(default_factory=set)
+    unreachable: set[str] = field(default_factory=set)
     calls: list[tuple[str, Any]] = field(default_factory=list)
+
+    def _fail(self, op: str, arg: Any) -> None:
+        if op in self.unreachable:
+            raise ConnectionError(f"{op}({arg}) timed out")
+        raise Fault(f"{op}({arg}) faulted")
 
     def _answer(self, op: str, arg: Any, rows: list[dict[str, Any]]) -> Fetched:
         self.calls.append((op, arg))
         if arg in self.faults:
-            raise RuntimeError(f"{op}({arg}) faulted")
+            self._fail(op, arg)
         return Fetched(rows, json.dumps(rows).encode())
 
     async def fetch_amendments(self, year: int) -> Fetched:
@@ -45,7 +54,7 @@ class FakeWSL:
     async def fetch_bill_documents(self, biennium: str) -> Fetched:
         self.calls.append(("GetAllDocumentsByClass:Bills", biennium))
         if biennium in self.bill_faults:
-            raise RuntimeError(f"Bills({biennium}) faulted")
+            self._fail("GetAllDocumentsByClass:Bills", biennium)
         rows = self.bills.get(biennium, [])
         return Fetched(rows, json.dumps(rows, default=str).encode())
 

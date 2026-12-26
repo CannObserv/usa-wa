@@ -19,8 +19,8 @@ that skipped the hook (Dependabot, `--no-verify`) meets the same checks.
 | `scripts/pre-ship.sh` | VM | every ship | the full suite, `--no-cov`, plus the lock audit |
 | `uv run pytest -m integration` | VM only | by hand | the 13 integration tests: prod state, the registry, the published tree, `data/pipeline.duckdb` |
 
-`gate` and `test` become required checks on ruleset `28297175` once both are green
-on the #726 PR and on `main` (owner, 2026-12-14). `audit` never does.
+`gate` and `test` are required checks on ruleset `28297175` (owner, 2026-12-14).
+`audit` never is.
 
 ## The runner, set up as the host
 
@@ -40,12 +40,22 @@ on the #726 PR and on `main` (owner, 2026-12-14). `audit` never does.
   VM runs it, and a missing `Exec` program fails it. So `gate` first symlinks
   `/home/exedev/usa-wa` to the workspace and `/usr/local/bin/uv` to the runner's
   uv. A missing `User=` or `EnvironmentFile=` does not fail `verify`.
-- **Postgres** comes from `mirror.gcr.io/library/postgres:16`, because Docker Hub
-  rate-limits shared runners (CannObserv/processor#43). As on the host,
-  `usa_wa_test` is owned by `usa_wa_test_owner`, which is neither superuser nor
-  createdb. `alembic upgrade head` then `alembic check` run as that role. The
-  suite builds its schema with `create_all`, so this step is the only replay of
-  the migration chain from empty.
+- **Postgres** 16, the host's major, is started by a step in `test` that runs
+  `scripts/ci_service.sh`, never by `services:` (#788). `services:` takes one image,
+  so its registry refusing the pull fails the job before any step, and the commit
+  has no verdict. The script tries `mirror.gcr.io`, then ECR Public, and waits until
+  the server is healthy. It never tries Docker Hub, which rate-limits shared runners
+  (CannObserv/processor#43) and whose auth outages fail every pull (skills#793).
+  - A registry it got past is a warning on the run's page. If both refuse, re-run
+    the failed job: it gets another runner.
+  - When a later step fails, the job's last step prints the server's log.
+  - The script is a copy of the vendored `init-project-fastapi` asset. Never edit it:
+    raise a change on gregoryfoster/skills. When the vendored one is newer, the guard
+    warns with the `cp` that updates it.
+- **The test role.** As on the host, `usa_wa_test` is owned by `usa_wa_test_owner`,
+  which is neither superuser nor createdb. `alembic upgrade head` then `alembic
+  check` run as that role. The suite builds its schema with `create_all`, so this
+  step is the only replay of the migration chain from empty.
 - **No network at test time:** the #684 guard holds. The runner fetches only the
   actions, the submodules, uv packages, pre-commit's ruff hook and the Postgres
   image.
@@ -108,7 +118,10 @@ A failed scheduled run notifies the user who last changed the workflow's
   - the layout step, derived from the units' `Exec` lines;
   - `UV_LOCKED`, and the host's uv;
   - the runner image, permissions, triggers and concurrency;
-  - the `test` tier, and a DSN the conftest accepts.
+  - the `test` tier, and a DSN the conftest accepts;
+  - no `services:`, and no image from Docker Hub, `ci_service.sh`'s own registries
+    included (#744);
+  - `scripts/ci_service.sh` unedited (a lagging copy only warns).
 - `scripts/tests/test_audit_lock.py` checks `audit.yml` and the script's Actions
   branch.
 - `scripts/tests/test_pr_merge_knob.py` checks the knob.
