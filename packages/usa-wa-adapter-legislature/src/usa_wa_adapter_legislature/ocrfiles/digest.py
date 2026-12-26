@@ -12,10 +12,10 @@ What the parser takes as structure, never as rows (findings 8 and 10):
 - **Headings:** a row of one cell (``ARTICLE I—DEFINITIONS`` in 69.50).
 - **Notes:** the trailing ``NOTES:`` block sits outside the table and is never read. A part's
   heading may hold a table of its own, of editorial lines ("Note: … moved to chapter 296-803
-  WAC"; 41 rows in eight WAC chapters, 2026-12-26). A row there of two cells, where nothing
-  stands as a cite would, is no section; nor is a row with no cite or caption whose links name no
-  section (one, in 230-10 WAC). Both are told by their shape, not their words, and kept in
-  :attr:`Digest.notes`.
+  WAC"; 41 rows in eight WAC chapters, 2026-12-26). A row there of two cells is no section where
+  no number stands as a cite would or leads the text, and no link names a section the text
+  doesn't print. Nor is a row with no cite or caption whose links name no section (one, in 230-10
+  WAC). Both are told by their shape, not their words, and kept in :attr:`Digest.notes`.
 - **Dispositions:** a WAC digest ends in a second table, ``DISPOSITION OF SECTIONS FORMERLY
   CODIFIED IN THIS TITLE``, whose rows are cites too. Every cite row after the first table, or
   under that heading, is :data:`RETIRED_FORMERLY_CODIFIED`: a digest whose every row left the
@@ -40,8 +40,8 @@ with **no caption and no rows of any kind** is unreadable (:attr:`Digest.readabl
 "newest wire that parses".
 
 **Links are never followed.** Every one points to ``app.leg.wa.gov``, which ``robots.txt``
-disallows; only their text is read, and which section a blank row's links name. A caption keeps
-its ``—`` and becomes one space for each run of whitespace.
+disallows; their text is read, and, for a row whose cite fits no shape, which section they name.
+A caption keeps its ``—`` and becomes one space for each run of whitespace.
 """
 
 from __future__ import annotations
