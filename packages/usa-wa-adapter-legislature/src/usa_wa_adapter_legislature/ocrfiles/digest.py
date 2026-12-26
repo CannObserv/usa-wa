@@ -10,7 +10,12 @@ and 7). Both have the same shape::
 What the parser takes as structure, never as rows (findings 8 and 10):
 
 - **Headings:** a row of one cell (``ARTICLE I—DEFINITIONS`` in 69.50).
-- **Notes:** the trailing ``NOTES:`` block sits outside the table and is never read.
+- **Notes:** the trailing ``NOTES:`` block sits outside the table and is never read. A part's
+  heading may hold a table of its own, of editorial lines ("Note: … moved to chapter 296-803
+  WAC"; 41 rows in eight WAC chapters, 2026-12-26). A row there of two cells, where nothing
+  stands as a cite would, is no section; nor is a row with no cite or caption whose links name no
+  section (one, in 230-10 WAC). Both are told by their shape, not their words, and kept in
+  :attr:`Digest.notes`.
 - **Dispositions:** a WAC digest ends in a second table, ``DISPOSITION OF SECTIONS FORMERLY
   CODIFIED IN THIS TITLE``, whose rows are cites too. Every cite row after the first table, or
   under that heading, is :data:`RETIRED_FORMERLY_CODIFIED`: a digest whose every row left the
@@ -35,8 +40,8 @@ with **no caption and no rows of any kind** is unreadable (:attr:`Digest.readabl
 "newest wire that parses".
 
 **Links are never followed.** Every one points to ``app.leg.wa.gov``, which ``robots.txt``
-disallows; only their text is read. A caption keeps its ``—`` and becomes one space for each
-run of whitespace.
+disallows; only their text is read, and which section a blank row's links name. A caption keeps
+its ``—`` and becomes one space for each run of whitespace.
 """
 
 from __future__ import annotations
@@ -68,6 +73,8 @@ _DISPOSITIONS = re.compile(
 )
 #: A chapter's own heading in that block. Title 460 prints one ``Chapter 33A``, which names none.
 _FORMER_CHAPTER = re.compile(r"^Chapter\s+(\S+)(?:\s+(?:RCW|WAC))?$", re.IGNORECASE)
+#: The section a row's HTML and PDF links name.
+_LINKED = re.compile(r"[?&]cite=([^&]*)")
 _FIELD = re.compile(r"^\s*field:\s*(\w*)\s*$")
 
 
@@ -93,6 +100,8 @@ class Digest:
     unread: tuple[str, ...]
     #: Those in a later table, which holds nothing current.
     unread_after_list: tuple[str, ...]
+    #: Those of the current list that are no section: editorial lines, and blank ones.
+    notes: tuple[str, ...]
     #: The chapters a title's digest heads as formerly codified in it.
     formerly_codified: tuple[str, ...]
     #: All the page's text above its dispositions, read as rows or not; the whole page's with
@@ -112,14 +121,24 @@ class Digest:
     @property
     def readable(self) -> bool:
         """Whether this is a digest at all: a caption, or rows of any kind."""
-        return self.caption is not None or bool(self.rows or self.unread or self.unread_after_list)
+        rows = self.rows or self.unread or self.unread_after_list or self.notes
+        return self.caption is not None or bool(rows)
+
+
+@dataclass
+class _Row:
+    #: Its outermost table's place on the page.
+    table: int
+    #: Whether it stands in a table inside another's cell.
+    nested: bool
+    cells: list[str] = field(default_factory=list)
+    links: list[str] = field(default_factory=list)
 
 
 @dataclass
 class _Collected:
     fields: dict[str, list[str]] = field(default_factory=dict)
-    #: (table index, cell texts) per row.
-    rows: list[tuple[int, list[str]]] = field(default_factory=list)
+    rows: list[_Row] = field(default_factory=list)
     #: The first table under the dispositions' heading.
     dispositions: int | None = None
     #: The page's text before that table.
@@ -135,9 +154,10 @@ class _Reader(HTMLParser):
         self.out = _Collected()
         self._field: str | None = None
         self._table = -1
-        self._depth = 0
-        self._row: list[str] | None = None
+        self._row: _Row | None = None
         self._cell: list[str] | None = None
+        #: The row and cell each open table stands in, outermost first.
+        self._outer: list[tuple[_Row | None, list[str] | None]] = []
         #: The text since the last table.
         self._between: list[str] = []
 
@@ -150,26 +170,29 @@ class _Reader(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "table":
-            self._depth += 1
-            if self._depth == 1:
+            self._outer.append((self._row, self._cell))
+            self._row = self._cell = None
+            if len(self._outer) == 1:
                 self._table += 1
                 heading = _clean(" ".join(self._between))
                 if self.out.dispositions is None and _DISPOSITIONS.search(heading):
                     self.out.dispositions = self._table
                 self._between = []
-        elif tag == "tr" and self._depth:
-            self._row = []
+        elif tag == "tr" and self._outer:
+            self._row = _Row(self._table, nested=len(self._outer) > 1)
         elif tag == "td" and self._row is not None:
             self._cell = []
+        elif tag == "a" and self._row is not None:
+            self._row.links.append(dict(attrs).get("href") or "")
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "table" and self._depth:
-            self._depth -= 1
+        if tag == "table" and self._outer:
+            self._row, self._cell = self._outer.pop()
         elif tag == "td" and self._cell is not None and self._row is not None:
-            self._row.append(_clean("".join(self._cell)))
+            self._row.cells.append(_clean("".join(self._cell)))
             self._cell = None
         elif tag == "tr" and self._row is not None:
-            self.out.rows.append((self._table, self._row))
+            self.out.rows.append(self._row)
             self._row = None
 
     def handle_data(self, data: str) -> None:
@@ -177,7 +200,7 @@ class _Reader(HTMLParser):
             self.out.listed.append(data)
         if self._cell is not None:
             self._cell.append(data)
-        if not self._depth:
+        if not self._outer:
             self._between.append(data)
         if self._field is not None:
             self.out.fields[self._field].append(data)
@@ -211,6 +234,17 @@ def _fits(code: str, own: str | None, cite: str) -> bool:
     return is_section(code, cite) and within(own, cite)
 
 
+def _is_note(row: _Row) -> bool:
+    """Whether a row whose cite fits no shape is no section at all (module docstring). Anything
+    that may be one a misprint hides stays unread: a number where a cite would stand, a link that
+    names a section, or a caption with no cite."""
+    lead, text = row.cells[-2], row.cells[-1]
+    if len(row.cells) == 2:
+        return row.nested and not re.search(r"\d", lead) and not text[:1].isdigit()
+    named = [match and match[1] for match in map(_LINKED.search, row.links)]
+    return not lead and not text and bool(named) and set(named) == {""}
+
+
 def _retired_word(caption: str) -> str | None:
     match = _RETIRED.match(caption)
     if match is None:
@@ -231,8 +265,10 @@ def parse_digest(wire: bytes, label: str) -> Digest:
     headings: list[str] = []
     unread: list[str] = []
     unread_after_list: list[str] = []
+    notes: list[str] = []
     formerly_codified: list[str] = []
-    for table, cells in collected.rows:
+    for row in collected.rows:
+        table, cells = row.table, row.cells
         texts = [c for c in cells if c]
         if not texts:
             continue
@@ -247,12 +283,13 @@ def parse_digest(wire: bytes, label: str) -> Digest:
         cite, caption = cells[-2], cells[-1]
         after = disposed or (first_table is not None and table > first_table)
         if not _fits(code, own, cite):
-            (unread_after_list if after else unread).append(" ".join(texts))
+            kept = unread_after_list if after else notes if _is_note(row) else unread
+            kept.append(" ".join(texts))
             continue
         if first_table is None and not disposed:
             first_table = table
         retired = RETIRED_FORMERLY_CODIFIED if after else _retired_word(caption)
-        ordinal = len(rows) + len(unread) + len(unread_after_list) + 1
+        ordinal = len(rows) + len(unread) + len(unread_after_list) + len(notes) + 1
         rows.append(DigestRow(ordinal, cite, caption, retired))
     return Digest(
         cite=own,
@@ -261,6 +298,7 @@ def parse_digest(wire: bytes, label: str) -> Digest:
         headings=tuple(headings),
         unread=tuple(unread),
         unread_after_list=tuple(unread_after_list),
+        notes=tuple(notes),
         formerly_codified=tuple(formerly_codified),
         listed_text=_clean(" ".join(collected.listed)),
     )

@@ -121,7 +121,9 @@ wac:314               wac:314-55             wac:314-55-083
     numbers: section `rcw:62A.1-101` of chapter `rcw:62A.1` (#761, 2026-12-23). Never
     split a section key on `.` alone, and keep the hyphen in any URL or file name built from it.
 - **A tolerant shape check:** a run of digits with optional letters per part. A cite that
-  doesn't fit is counted and reported, never dropped silently (CR 57).
+  doesn't fit is counted and reported, never dropped silently (CR 57). A row that is no section
+  by its shape (an editorial line, a blank row) is counted apart and warns nothing (#761,
+  2026-12-26).
 - **The prefix is the citation's, not the dataset's.** The datasets are named `statute_*` and
   `code_*`, and the keys read `rcw:` and `wac:`, because that is how people cite them.
 - **Not registered.**

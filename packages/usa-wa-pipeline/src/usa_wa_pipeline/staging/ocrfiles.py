@@ -25,8 +25,9 @@ row was read from, the snapshot's own unless the chapter fell back.
 **Retired rows stay in staging** (``Repealed.`` and the rest, and the WAC's formerly-codified
 block): ``retired`` names why, for P3. Keys are the citation prefix and the cite as printed,
 whitespace removed (spec § Entities and identity). The digest's own cite and its rows that fit
-no shape are carried (``digest_cite``; ``unread_rows``, any of which warns, and
-``unread_after_list``, those past the current list), never dropped silently (CR 57).
+no shape are carried (``digest_cite``; ``unread_rows``, any of which warns,
+``unread_after_list``, those past the current list, and ``note_rows``, the list's editorial and
+blank rows, which are no section), never dropped silently (CR 57).
 
 **The bytes read.** ``source`` + ``resource_id`` resolve through ``stg_raw_fetches`` to a
 resource's newest wire, but an older snapshot (the newer one incomplete) reads older bytes:
@@ -83,6 +84,7 @@ CHAPTER_SCHEMA = {
     "digest_cite": "VARCHAR",
     "unread_rows": "BIGINT",
     "unread_after_list": "BIGINT",
+    "note_rows": "BIGINT",
     "digest_modified": "TIMESTAMP",
     "currency_date": "DATE",
     "wire_currency_date": "DATE",
@@ -274,6 +276,7 @@ class _Builder:
                     "digest_cite": read.cite if read else None,
                     "unread_rows": len(read.unread) if read else None,
                     "unread_after_list": len(read.unread_after_list) if read else None,
+                    "note_rows": len(read.notes) if read else None,
                     "digest_modified": _http_date(member.wire.last_modified)
                     if member.wire
                     else None,
