@@ -254,8 +254,8 @@ def meeting_rows(
     """``committee-meetings:<begin>:<end>`` wires → one row per (window, committee ref).
 
     All agencies kept: staging has no policy; the Joint/`Other` filter is a
-    downstream concern. The meetings themselves are
-    :mod:`usa_wa_pipeline.staging.meetings`' (#67).
+    downstream concern. :mod:`usa_wa_pipeline.staging.meetings` stages the
+    meetings themselves (#67).
     """
     rows = []
     for resource_id, wire in _latest_wires(store, _MEETINGS_PREFIX):
