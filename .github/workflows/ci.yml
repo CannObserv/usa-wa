@@ -94,7 +94,8 @@ jobs:
       # Not `services:`, which takes one image: its registry refusing the pull
       # fails the job before any step, with no verdict (#788). The script tries
       # mirror.gcr.io, then ECR Public, never Docker Hub, and returns once the
-      # server is healthy. The host runs 16. pg_isready needs the -h.
+      # server is healthy. The host runs 16. pg_isready needs the -h: while the
+      # image initialises, a temporary server answers on the socket only.
       - name: start Postgres
         id: postgres
         run: >-
