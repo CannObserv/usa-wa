@@ -208,6 +208,22 @@ def _service_version(text: str) -> int:
     return int(found[1]) if found else 0
 
 
+def _warn_of_a_newer(text: str, root: Path = REPO) -> None:
+    """Warn when a vendored ci_service.sh under `root` is newer than `text`. As a
+    PytestWarning: `filterwarnings` makes upstream's bare UserWarning an error
+    (#544), which would turn the daily skills refresh PR red."""
+    mine = _service_version(text)
+    for path in sorted(root.glob(VENDORED)):
+        theirs = _service_version(path.read_text(encoding="utf-8"))
+        if theirs > mine:
+            warnings.warn(
+                f"scripts/{SERVICE.name} is version {mine}, the vendored skill's is "
+                f"version {theirs}: cp {path.relative_to(root)} scripts/{SERVICE.name}",
+                pytest.PytestWarning,
+                stacklevel=1,
+            )
+
+
 def _triggers() -> dict:
     # YAML 1.1 reads a bare `on:` key as the boolean True.
     workflow = _workflow()
@@ -394,8 +410,7 @@ def test_no_image_is_pulled_from_docker_hub() -> None:
 
 def test_ci_service_is_the_skills_own_and_current() -> None:
     """The copy is never edited here: the next one would drop the edit. A lag only
-    warns, so the daily skills refresh PR stays green. It warns as a PytestWarning,
-    because `filterwarnings` makes upstream's bare UserWarning an error (#544)."""
+    warns, so the daily skills refresh PR stays green."""
     text = SERVICE.read_text(encoding="utf-8")
     line = re.compile(rf"(?m)^({SERVICE_MARK}-sha256: )(.*)$")
     recorded = line.search(text)
@@ -405,13 +420,19 @@ def test_ci_service_is_the_skills_own_and_current() -> None:
         f"{SERVICE.name} was edited by hand: restore it, and raise the change on "
         "gregoryfoster/skills"
     )
-    mine = _service_version(text)
-    for path in sorted(REPO.glob(VENDORED)):
-        theirs = _service_version(path.read_text(encoding="utf-8"))
-        if theirs > mine:
-            warnings.warn(
-                f"scripts/{SERVICE.name} is version {mine}, the vendored skill's is "
-                f"version {theirs}: cp {path.relative_to(REPO)} scripts/{SERVICE.name}",
-                pytest.PytestWarning,
-                stacklevel=1,
-            )
+    _warn_of_a_newer(text)
+
+
+def test_a_newer_vendored_ci_service_warns_and_never_fails(tmp_path: Path) -> None:
+    """Raised under the live filters, a UserWarning fails this test as it would the
+    refresh PR; `pytest.warns` takes a PytestWarning only."""
+    text = f"{SERVICE_MARK}: version 1\n"
+    vendored = tmp_path / VENDORED.replace("*", "some-skills")
+    vendored.parent.mkdir(parents=True)
+    vendored.write_text(text, encoding="utf-8")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        _warn_of_a_newer(text, tmp_path)  # the same version: silent
+    vendored.write_text(f"{SERVICE_MARK}: version 2\n", encoding="utf-8")
+    with pytest.warns(pytest.PytestWarning, match="is version 1, .* version 2: cp skills-vendor"):
+        _warn_of_a_newer(text, tmp_path)
