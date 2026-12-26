@@ -187,11 +187,22 @@ class _Reader(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "table" and self._outer:
+            # It closes what its last row left open, which HTML allows.
+            self._end_cell()
+            self._end_row()
             self._row, self._cell = self._outer.pop()
-        elif tag == "td" and self._cell is not None and self._row is not None:
+        elif tag == "td":
+            self._end_cell()
+        elif tag == "tr":
+            self._end_row()
+
+    def _end_cell(self) -> None:
+        if self._cell is not None and self._row is not None:
             self._row.cells.append(_clean("".join(self._cell)))
             self._cell = None
-        elif tag == "tr" and self._row is not None:
+
+    def _end_row(self) -> None:
+        if self._row is not None:
             self.out.rows.append(self._row)
             self._row = None
 
@@ -237,11 +248,14 @@ def _fits(code: str, own: str | None, cite: str) -> bool:
 def _is_note(row: _Row) -> bool:
     """Whether a row whose cite fits no shape is no section at all (module docstring). Anything
     that may be one a misprint hides stays unread: a number where a cite would stand, a link that
-    names a section, or a caption with no cite."""
+    names a section its text doesn't (a note prints the cites it links), or, in the list's own
+    rows, a caption with no cite."""
     lead, text = row.cells[-2], row.cells[-1]
-    if len(row.cells) == 2:
-        return row.nested and not re.search(r"\d", lead) and not text[:1].isdigit()
     named = [match and match[1] for match in map(_LINKED.search, row.links)]
+    if len(row.cells) == 2:
+        if any(cite and cite not in text for cite in named):
+            return False
+        return row.nested and not re.search(r"\d", lead) and not text[:1].isdigit()
     return not lead and not text and bool(named) and set(named) == {""}
 
 

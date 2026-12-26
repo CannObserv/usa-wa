@@ -316,6 +316,22 @@ def test_a_note_under_a_part_heading_is_counted_apart_and_kept(lead, text):
     assert [(r.cite, r.ordinal) for r in digest.current] == [("15.99.010", 1), ("15.99.020", 3)]
 
 
+def test_a_note_that_links_the_section_it_cites_is_still_a_note():
+    text = f'Fees have been moved to RCW <a href="{_APP}15.98.010">15.98.010</a>.'
+    rows = _part("PART B", ("Note:", text)) + _section("15.99.010", "One.")
+    digest = parse_digest(_digest(rows), "RCW")
+    assert digest.notes == ("Note: Fees have been moved to RCW 15.98.010.",)
+    assert digest.unread == ()
+
+
+def test_a_row_its_table_closes_is_not_lost():
+    """HTML lets ``</table>`` close an open cell and row: neither goes uncounted (CR 57)."""
+    rows = _part("PART B", ("15.99:010", "Fees.")).replace("</div></td></tr></table>", "</table>")
+    digest = parse_digest(_digest(_section("15.99.020", "Two.") + rows), "RCW")
+    assert digest.unread == ("15.99:010 Fees.",)
+    assert digest.headings == ("PART B",)
+
+
 def test_a_heading_that_holds_a_table_is_still_a_heading():
     rows = _part("PART A", ("Note:", "Moved.")) + _section("15.99.010", "One.")
     assert parse_digest(_digest(rows), "RCW").headings == ("PART A",)
@@ -335,6 +351,7 @@ def test_a_section_whose_caption_holds_a_table_is_still_a_section():
         _part("PART B", ("15.99:010", "Fees.")),  # what may be a cite
         _part("PART B", ("", "15.99:010 Fees.")),
         _part("PART B").replace("<table>", "<table>" + _section("Subject", "Fees.")),  # linked
+        _part("PART B", (f'<a href="{_APP}15.99.010">HTML</a>', "Fees.")),  # its cite's cell lost
     ],
 )
 def test_a_row_that_may_be_a_lost_section_stays_loud(row):
