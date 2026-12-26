@@ -4,6 +4,7 @@ lost fetch or a drifted WSDL, and the operator's ``--documents-history`` one-sho
 from __future__ import annotations
 
 import argparse
+import logging
 from datetime import UTC, date, datetime
 
 from amendment_fakes import FakeWSL, amendment
@@ -27,64 +28,35 @@ def test_a_night_with_every_resource_closed_is_ok() -> None:
 
 
 def _unpublished(**over) -> dict:
-    """The rollover night (live, 2026-12-18): ``GetAmendments(2027)`` answered 0 rows and
-    ``GetAllDocumentsByClass("2027-28")`` faulted, the biennium not yet open to it."""
+    """The rollover night (live, 2026-12-26): the amendment list refused at the pass's gate
+    (#760), so it is no error; the Bills list open since the first bill was prefiled (#748)."""
     counters = {
         "biennium": "2027-28",
-        "fetched": 1,
-        "errors": 1,
+        "fetched": 2,
+        "errors": 0,
         "amendments": 0,
         "documents": None,
         "documents_held": False,
-        # The Bills list (#748), open since the first bill was prefiled.
-        "bill_documents": 292,
+        "documents_unpublished": "2027-28",
+        "bill_documents": 327,
         "bill_documents_held": True,
+        "bill_documents_unpublished": None,
     }
     counters.update(over)
     return counters
 
 
-def test_a_list_fault_before_the_biennium_has_amendments_or_a_list_is_accepted() -> None:
+def test_a_list_not_open_yet_is_ok_and_reported() -> None:
     result = job_outcome(_unpublished())
     assert result.outcome == "ok"
     assert result.counters["documents_unpublished"] == "2027-28"
+    assert result.counters["errors"] == 0
 
 
-def test_a_list_fault_is_an_outage_once_the_year_has_amendments() -> None:
-    assert job_outcome(_unpublished(amendments=3)).outcome == "degraded"
-
-
-def test_a_list_fault_is_an_outage_once_a_list_was_held() -> None:
-    assert job_outcome(_unpublished(documents_held=True)).outcome == "degraded"
-
-
-def test_a_list_fault_beside_another_error_is_an_outage() -> None:
-    assert job_outcome(_unpublished(errors=2)).outcome == "degraded"
-    assert job_outcome(_unpublished(amendments=None)).outcome == "degraded"
-
-
-def test_both_lists_refused_is_a_biennium_not_open_yet() -> None:
-    """The rollover's first nights (#748): no bill prefiled, no list ever held."""
-    result = job_outcome(_unpublished(errors=2, bill_documents=None, bill_documents_held=False))
-    assert result.outcome == "ok"
-    assert result.counters["documents_unpublished"] == "2027-28"
-
-
-def test_a_bill_list_fault_is_an_outage_once_held_or_once_the_other_list_answers() -> None:
-    held = _unpublished(errors=2, bill_documents=None, bill_documents_held=True)
-    assert job_outcome(held).outcome == "degraded"
-    alone = _unpublished(documents=4, bill_documents=None, bill_documents_held=False)
-    assert job_outcome(alone).outcome == "degraded"
-    in_session = _unpublished(
-        errors=2, amendments=3, bill_documents=None, bill_documents_held=False
-    )
-    assert job_outcome(in_session).outcome == "degraded"
-
-
-def test_an_accepted_list_fault_still_degrades_on_drift() -> None:
-    assert job_outcome(_unpublished(wsdl_drift=["LegislativeDocumentService"])).outcome == (
-        "degraded"
-    )
+def test_a_list_not_open_yet_excuses_no_other_loss() -> None:
+    assert job_outcome(_unpublished(errors=1)).outcome == "degraded"
+    drifted = _unpublished(wsdl_drift=["LegislativeDocumentService"])
+    assert job_outcome(drifted).outcome == "degraded"
 
 
 def _ctx(tmp_path, *, history: bool = False) -> JobContext:
@@ -121,6 +93,18 @@ async def test_the_job_harvests_the_filing_biennium_s_year(tmp_path, monkeypatch
     assert services == ["AmendmentService", "LegislativeDocumentService"]
     assert result.counters["year"] == 2027
     assert "amendments:2027" in RawStore(tmp_path, WSL_SOURCE_SLUG).latest()
+
+
+async def test_the_job_is_ok_and_quiet_while_the_amendment_list_is_refused(
+    tmp_path, monkeypatch, caplog
+) -> None:
+    _patch(monkeypatch, FakeWSL(faults={"2027-28"}, bills={"2027-28": [{"Name": "1000"}]}))
+    result = await raw_harvest._harvest_job(_ctx(tmp_path))
+    assert result.outcome == "ok"
+    assert result.counters["errors"] == 0
+    assert result.counters["documents_unpublished"] == "2027-28"
+    warnings = [r.message for r in caplog.records if r.levelno >= logging.WARNING]
+    assert warnings == ["wsl_amendments_documents_unpublished"]
 
 
 async def test_the_history_one_shot_asks_up_to_the_biennium_before_the_filing_one(
