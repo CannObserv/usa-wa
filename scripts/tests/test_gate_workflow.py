@@ -16,9 +16,14 @@ the repo, so these fail when the two drift:
   host's (the host's writes the lock);
 - a job with no timeout, any permission beyond ``contents: read``, or a secret;
 - a job off ``ubuntu-24.04``, the host's release;
-- a ``test`` job that narrows the default tier or drops the coverage floor.
+- a ``test`` job that narrows the default tier or drops the coverage floor;
+- an image pulled from Docker Hub (skills#793), whether the workflow names it or
+  ``scripts/ci_service.sh`` would pull it (skills#854);
+- a ``scripts/ci_service.sh`` edited by hand. One older than the vendored skill's
+  warns, with the command that updates it.
 
-Two of the asset's checks are not ported: ``id-token: write`` (no co-pypi here)
+The last two are from ``assets/test-ci-workflow.py`` at skills ``8414eeeb`` (#744,
+#788). Two of the asset's checks are not ported: ``id-token: write`` (no co-pypi here)
 and the ``deploy_hooks.sh`` ``CI_JOBS`` match (nothing here deploys on CI's
 verdict; the VM pulls ``main``). In their place the job set is pinned, since a
 ruleset's required checks name jobs.
@@ -28,12 +33,15 @@ ruleset's required checks name jobs.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import shlex
 import shutil
 import subprocess
+import warnings
 from pathlib import Path
 
+import pytest
 import yaml
 
 from clearinghouse_core.testing import assert_test_url_safety
@@ -42,6 +50,11 @@ REPO = Path(__file__).resolve().parents[2]
 WORKFLOW = REPO / ".github" / "workflows" / "ci.yml"
 PRE_COMMIT = REPO / ".pre-commit-config.yaml"
 DEPLOY = REPO / "deploy"
+#: Starts a job's service container from a second registry when the first refuses
+#: the pull (skills#854). A copy of the vendored skill's, never edited here.
+SERVICE = REPO / "scripts" / "ci_service.sh"
+SERVICE_MARK = "# init-project-fastapi-ci-service"
+VENDORED = "skills-vendor/*/skills/init-project-fastapi/assets/ci_service.sh"
 
 #: The job ids. A required status check names a job, so a rename is a ruleset edit.
 JOBS = {"gate", "test"}
@@ -50,7 +63,8 @@ GATE = "uv run pre-commit run --all-files --show-diff-on-failure"
 #: The default tier, as ``addopts`` defines it, with the skip reasons printed so a
 #: host-only test is never read as covered. No ``-m``, ``--no-cov`` or floor flag.
 PYTEST = "uv run pytest -rs"
-POSTGRES = "mirror.gcr.io/library/postgres:16"
+#: The host's major version. A bare name: ci_service.sh chooses the registries.
+POSTGRES = "postgres:16"
 SETUP_UV = "astral-sh/setup-uv"
 CHECKOUT = "actions/checkout"
 #: A local hook's first entry word -> the step that puts it on the runner's PATH.
@@ -73,6 +87,23 @@ PROVISIONING_NAMES = {LAYOUT}
 #: Exec paths every runner has; anything else a unit execs is laid out.
 SYSTEM_BIN = ("/bin/", "/usr/bin/")
 CHECKOUT_ROOT = "/home/exedev/usa-wa"
+#: When Docker Hub's token service, auth.docker.io, fails, every pull from Docker
+#: Hub fails, and the commit has no CI verdict until someone re-runs the job
+#: (skills#793). Credentials don't help: they ask the same service. Pull from
+#: another registry: for an Official Image, public.ecr.aws/docker/library/<name>
+#: serves the same one.
+DOCKER_HUB = {
+    "docker.io",
+    "index.docker.io",
+    "registry-1.docker.io",
+    "registry.hub.docker.com",
+}
+#: An image this repo pulls from Docker Hub on purpose, the reason beside it.
+DOCKER_HUB_ALLOWED: set[str] = set()
+HUB_ADVICE = (
+    "pulled from Docker Hub, whose auth outages leave the commit with no verdict; "
+    "use another registry or name it in DOCKER_HUB_ALLOWED"
+)
 
 
 def _workflow() -> dict:
@@ -110,6 +141,71 @@ def _gate() -> dict:
     ]
     assert len(gates) == 1, f"expected one job running pre-commit, found {len(gates)}"
     return gates[0]
+
+
+def _registry(image: str) -> str:
+    """Where an image is pulled from, by Docker's reference grammar: the first
+    component names a registry only with a `.`, `:` or capital in it, or as
+    `localhost` (distribution/reference's splitDockerDomain)."""
+    first, slash, _ = image.partition("/")
+    named = "." in first or ":" in first or first != first.lower()
+    if slash and (named or first == "localhost"):
+        return first
+    return "docker.io"
+
+
+def _images() -> list[tuple[str, str]]:
+    """Every image a job pulls before its steps run: container, services and
+    `docker://` steps, as (where, image)."""
+    found = []
+    for job_id, job in _jobs().items():
+        container = job.get("container")
+        if container:
+            image = container.get("image") if isinstance(container, dict) else container
+            found.append((f"{job_id}.container", image))
+        for svc_id, svc in (job.get("services") or {}).items():
+            image = svc.get("image") if isinstance(svc, dict) else svc
+            found.append((f"{job_id}.services.{svc_id}", image))
+        for step in job.get("steps", []):
+            uses = str(step.get("uses", ""))
+            if uses.startswith("docker://"):
+                found.append((f"{job_id}.uses", uses.removeprefix("docker://")))
+    # GitHub starts no service, and pulls nothing, for an empty image.
+    return [(where, str(image)) for where, image in found if image]
+
+
+def _asked_images() -> list[tuple[str, str]]:
+    """Every `--image` a step gives ci_service.sh, as (where, image). An
+    expression reads as `$EXPR`, which the script takes in a tag only. An image
+    in a step's own `docker run` or `docker pull` isn't read."""
+    found = []
+    for job_id, job in _jobs().items():
+        for step in job.get("steps", []):
+            run = str(step.get("run", ""))
+            if SERVICE.name not in run:
+                continue
+            run = re.sub(r"\$\{\{.*?\}\}", "$EXPR", run).replace("\\\n", " ")
+            words = shlex.split(run, comments=True)
+            images = [b for a, b in zip(words, words[1:], strict=False) if a == "--image"]
+            found += [(f"{job_id}.{SERVICE.name}", image) for image in images or [""]]
+    return found
+
+
+def _unreadable(image: str) -> bool:
+    """An expression where the registry is named: nothing in the file says
+    where it pulls from. One past the first `/` leaves the registry readable."""
+    return "${{" in image.partition("/")[0]
+
+
+def _from_docker_hub(image: str) -> bool:
+    if image in DOCKER_HUB_ALLOWED:
+        return False
+    return _unreadable(image) or _registry(image) in DOCKER_HUB
+
+
+def _service_version(text: str) -> int:
+    found = re.search(rf"(?m)^{SERVICE_MARK}: version (\d+)$", text)
+    return int(found[1]) if found else 0
 
 
 def _triggers() -> dict:
@@ -268,8 +364,54 @@ def test_the_test_job_runs_the_default_tier_with_the_floor() -> None:
 
 
 def test_the_test_database_is_one_the_suite_accepts() -> None:
-    """Postgres 16 from Google's mirror (Docker Hub rate-limits shared runners,
-    CannObserv/processor#43), and a DSN the conftest's safety belts accept."""
-    test = _jobs()["test"]
-    assert test["services"]["postgres"]["image"] == POSTGRES
-    assert_test_url_safety(test["env"]["TEST_DATABASE_URL"])
+    """Postgres 16 started by ci_service.sh, never by `services:`, which takes one
+    image and so one registry (#788); and a DSN the conftest's safety belts accept."""
+    with_services = [job_id for job_id, job in _jobs().items() if "services" in job]
+    assert not with_services, f"start it with scripts/{SERVICE.name}: {with_services}"
+    assert _asked_images() == [(f"test.{SERVICE.name}", POSTGRES)]
+    assert_test_url_safety(_jobs()["test"]["env"]["TEST_DATABASE_URL"])
+
+
+def test_no_image_is_pulled_from_docker_hub() -> None:
+    pulled, refused = _images(), []
+    for where, image in _asked_images():
+        # The repo's own script says what it would pull, so an edit to its
+        # registries is read too.
+        asked = subprocess.run(
+            ["bash", str(SERVICE), "--refs", image], capture_output=True, text=True
+        )
+        pulled += [(where, ref) for ref in asked.stdout.split()]
+        if asked.returncode != 0:
+            refused.append(f"{where}: {asked.stderr.strip()}")
+    assert not refused, "; ".join(refused)
+    hub = []
+    for where, image in pulled:
+        if _from_docker_hub(image):
+            unread = " (can't tell from the file)" if _unreadable(image) else ""
+            hub.append(f"{where}: {image}{unread}")
+    assert not hub, f"{HUB_ADVICE}: {'; '.join(hub)}"
+
+
+def test_ci_service_is_the_skills_own_and_current() -> None:
+    """The copy is never edited here: the next one would drop the edit. A lag only
+    warns, so the daily skills refresh PR stays green. It warns as a PytestWarning,
+    because `filterwarnings` makes upstream's bare UserWarning an error (#544)."""
+    text = SERVICE.read_text(encoding="utf-8")
+    line = re.compile(rf"(?m)^({SERVICE_MARK}-sha256: )(.*)$")
+    recorded = line.search(text)
+    zeroed = line.sub(rf"\g<1>{'0' * 64}", text)
+    digest = hashlib.sha256(zeroed.encode()).hexdigest()
+    assert recorded and recorded[2] == digest, (
+        f"{SERVICE.name} was edited by hand: restore it, and raise the change on "
+        "gregoryfoster/skills"
+    )
+    mine = _service_version(text)
+    for path in sorted(REPO.glob(VENDORED)):
+        theirs = _service_version(path.read_text(encoding="utf-8"))
+        if theirs > mine:
+            warnings.warn(
+                f"scripts/{SERVICE.name} is version {mine}, the vendored skill's is "
+                f"version {theirs}: cp {path.relative_to(REPO)} scripts/{SERVICE.name}",
+                pytest.PytestWarning,
+                stacklevel=1,
+            )
