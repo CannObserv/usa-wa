@@ -1,5 +1,5 @@
-"""Committee-meeting staging (#67): one row per ``AgendaId`` across overlapping windows, and
-one per (meeting, committee).
+"""Committee-meeting staging (#67): one row per ``AgendaId`` ever listed, across overlapping
+windows and every archived wire, and one per (meeting, committee).
 
 Parsers are injected; the offline SOAP parse is the adapter's contract, cassette-tested there.
 """
@@ -7,6 +7,8 @@ Parsers are injected; the offline SOAP parse is the adapter's contract, cassette
 import json
 from datetime import date, datetime
 from typing import Any
+
+import pytest
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_pipeline.staging import meetings
@@ -56,6 +58,10 @@ def _parse(wire: bytes) -> list[dict[str, Any]]:
     return listed
 
 
+def _ids(wire: bytes) -> frozenset[int]:
+    return frozenset(meeting["AgendaId"] for meeting in _parse(wire))
+
+
 def _store(tmp_path, *runs: tuple[str, dict[str, bytes]]) -> RawStore:
     """A store of ``(fetched_at, {resource_id: wire})`` runs, in order."""
     store = RawStore(tmp_path, "usa_wa_legislature")
@@ -72,11 +78,11 @@ def _one(tmp_path, *listed: dict[str, Any], resource: str = FILING) -> RawStore:
 
 
 def _meetings(store: RawStore) -> list[dict[str, Any]]:
-    return meetings.committee_meeting_rows(store, parse=_parse)
+    return meetings.committee_meeting_rows(store, parse=_parse, agenda_ids=_ids)
 
 
 def _refs(store: RawStore) -> list[dict[str, Any]]:
-    return meetings.meeting_committee_rows(store, parse=_parse)
+    return meetings.meeting_committee_rows(store, parse=_parse, agenda_ids=_ids)
 
 
 # --- stg_wsl_committee_meetings ----------------------------------------------------------
@@ -106,6 +112,10 @@ def test_a_meeting_stages_every_field_the_wire_carries(tmp_path) -> None:
         "state": "WA",
         "contact_information": "360-786-6140",
         "notes": "Possible other business.",
+        "withdrawn": False,
+        "last_listed_at": None,
+        "withdrawn_seen_at": None,
+        "wire_sha256": None,
         "source": "usa_wa_legislature",
         "resource_id": FILING,
     }
@@ -194,9 +204,36 @@ def test_a_rescheduled_meeting_moves_with_its_newest_wire(tmp_path) -> None:
     assert (row["meeting_date"], row["resource_id"]) == (date(2026, 12, 10), NEXT)
 
 
-def test_a_meeting_a_newer_wire_stopped_listing_is_withdrawn(tmp_path) -> None:
-    """The newest wire whose window covers a day is the authority for it (owner, 2026-12-26):
-    a frozen window must not keep a meeting WSL took down."""
+def _status(row: dict[str, Any]) -> tuple[bool, datetime | None, datetime | None]:
+    return row["withdrawn"], row["last_listed_at"], row["withdrawn_seen_at"]
+
+
+def test_a_meeting_the_window_stops_listing_stays_withdrawn(tmp_path) -> None:
+    """Agenda 33496 (owner, 2026-12-26): WSL took it down with no ``Cancelled`` copy. The
+    public record keeps it as last listed, and says only that the listing ended."""
+    old = _wire(_meeting(1), _meeting(2, Notes="As last listed"))
+    store = _store(
+        tmp_path,
+        ("2026-06-30T06:04:00+00:00", {FILING: old}),
+        ("2026-07-02T03:51:00+00:00", {FILING: old}),
+        ("2026-07-08T06:04:00+00:00", {FILING: _wire(_meeting(1))}),
+        ("2026-07-09T06:00:00+00:00", {FILING: _wire(_meeting(1, Room="B"))}),
+    )
+    listed, gone = _meetings(store)
+    assert _status(listed) == (False, None, None)
+    assert listed["wire_sha256"] is None
+    assert _status(gone) == (
+        True,
+        datetime(2026, 7, 2, 3, 51),
+        datetime(2026, 7, 8, 6, 4),
+    )
+    assert (gone["notes"], gone["cancelled"]) == ("As last listed", False)
+    assert store.read_object(gone["wire_sha256"]) == old
+    assert [r["agenda_id"] for r in _refs(store)] == ["1", "2"]
+
+
+def test_a_newer_window_withdraws_what_a_frozen_one_still_lists(tmp_path) -> None:
+    """The newest wire whose window covers a day is the authority for it."""
     store = _store(
         tmp_path,
         (
@@ -214,8 +251,66 @@ def test_a_meeting_a_newer_wire_stopped_listing_is_withdrawn(tmp_path) -> None:
             {NEXT: _wire(_meeting(2, Date="2026-12-10T10:00:00"))},
         ),
     )
-    assert [r["agenda_id"] for r in _meetings(store)] == ["2", "3"]
-    assert [r["agenda_id"] for r in _refs(store)] == ["2", "3"]
+    assert {r["agenda_id"]: r["withdrawn"] for r in _meetings(store)} == {
+        "1": True,
+        "2": False,
+        "3": False,
+    }
+
+
+def test_a_meeting_listed_again_is_not_withdrawn(tmp_path) -> None:
+    store = _store(
+        tmp_path,
+        ("2026-07-01T08:00:00+00:00", {FILING: _wire(_meeting())}),
+        ("2026-07-02T08:00:00+00:00", {FILING: _wire()}),
+        ("2026-07-03T08:00:00+00:00", {FILING: _wire(_meeting())}),  # the first wire's bytes
+    )
+    [row] = _meetings(store)
+    assert _status(row) == (False, None, None)
+
+
+def test_a_withdrawal_keeps_its_first_sighting(tmp_path) -> None:
+    """A withdrawn row holds still, so a quiet night mints no version."""
+    store = _store(
+        tmp_path,
+        ("2026-07-01T08:00:00+00:00", {FILING: _wire(_meeting())}),
+        ("2026-07-02T08:00:00+00:00", {FILING: _wire()}),
+        ("2026-07-03T08:00:00+00:00", {FILING: _wire(_meeting(2))}),
+    )
+    assert _status(_meetings(store)[-1]) == (
+        True,
+        datetime(2026, 7, 1, 8),
+        datetime(2026, 7, 2, 8),
+    )
+
+
+def test_an_archived_fault_withdraws_nothing(tmp_path) -> None:
+    """No bytes is a benign fault (#82), not a window with no meetings."""
+    store = _store(
+        tmp_path,
+        ("2026-07-01T08:00:00+00:00", {FILING: _wire(_meeting())}),
+        ("2026-07-02T08:00:00+00:00", {FILING: b""}),
+    )
+    [row] = _meetings(store)
+    assert row["withdrawn"] is False
+
+
+def test_an_undated_meeting_is_withdrawn_by_its_own_window_only(tmp_path) -> None:
+    undated = _wire(_meeting(Date=NULL_DATE))
+    first = ("2026-07-01T08:00:00+00:00", {FILING: undated})
+    other = _store(tmp_path / "a", first, ("2026-07-02T08:00:00+00:00", {CALENDAR: _wire()}))
+    own = _store(tmp_path / "b", first, ("2026-07-02T08:00:00+00:00", {FILING: _wire()}))
+    assert [r["withdrawn"] for r in _meetings(other)] == [False]
+    assert [r["withdrawn"] for r in _meetings(own)] == [True]
+
+
+def test_an_id_scan_that_disagrees_with_the_parse_is_refused(tmp_path) -> None:
+    """A scan blind to WSL's element would read every meeting as withdrawn."""
+    store = _one(tmp_path, _meeting())
+    with pytest.raises(ValueError, match="AgendaId"):
+        meetings.committee_meeting_rows(
+            store, parse=_parse, agenda_ids=lambda wire: frozenset({32300, 1})
+        )
 
 
 def test_an_older_wire_withdraws_nothing(tmp_path) -> None:
@@ -234,7 +329,7 @@ def test_the_windows_last_day_is_covered_whole(tmp_path) -> None:
         ("2026-11-24T08:00:00+00:00", {CALENDAR: _wire(_meeting(Date="2026-12-06T18:00:00"))}),
         ("2026-12-06T08:00:00+00:00", {FILING: _wire()}),
     )
-    assert _meetings(store) == []
+    assert [r["withdrawn"] for r in _meetings(store)] == [True]
 
 
 def test_an_empty_window_is_a_valid_wire(tmp_path) -> None:

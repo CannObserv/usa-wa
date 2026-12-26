@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import threading
 from typing import Any
+from xml.etree import ElementTree
 
 from usa_wa_adapter_legislature.transport import WSLClient
 
@@ -66,6 +67,16 @@ def parse_committee_meetings(wire: bytes) -> list[dict[str, Any]]:
         return []
     with _parse_lock:
         return _meeting_client._parse_committee_meetings_sync(wire)
+
+
+def parse_meeting_agenda_ids(wire: bytes) -> frozenset[int]:
+    """The ``AgendaId`` of every meeting an archived ``GetCommitteeMeetings`` envelope lists
+    (#67): what a reader needs to replay every archived wire, at a fraction of a parse."""
+    if not wire:
+        return frozenset()
+    # expat (2.4+) caps entity expansion and ElementTree resolves no external entities.
+    root = ElementTree.fromstring(wire)  # noqa: S314
+    return frozenset(int(node.text) for node in root.findall(".//{*}AgendaId"))
 
 
 def parse_committee_executive_actions(wire: bytes) -> list[dict[str, Any]]:

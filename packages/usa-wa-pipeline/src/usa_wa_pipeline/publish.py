@@ -774,8 +774,8 @@ COMMITTEE_MEETING_FIELDS: dict[str, FieldDoc] = {
         "only the day (its notes may say when, such as on adjournment of the floor session)."
     ),
     "cancelled": FieldDoc(
-        "WSL's Cancelled flag. A cancelled meeting stays published; a meeting WSL stops "
-        "listing leaves the dataset."
+        "WSL's Cancelled flag, as last given. A meeting not held may instead be withdrawn: to "
+        "count meetings held, leave out both."
     ),
     "revised_at": FieldDoc(
         "When WSL last revised the notice, UTC; null where it was never revised."
@@ -786,6 +786,23 @@ COMMITTEE_MEETING_FIELDS: dict[str, FieldDoc] = {
     "state": FieldDoc("The state (WA); null where there is no city."),
     "contact_information": FieldDoc("A contact for the meeting, as given; mostly null."),
     "notes": FieldDoc("WSL's notes on the meeting, as given: free text, with line breaks."),
+    "withdrawn": FieldDoc(
+        "True when WSL no longer lists the meeting; the row is then its last listing. WSL gives "
+        "no reason: it may have been called off, or posted in error. Known from 2026-06-30, "
+        "when the archive's fetches start; false again if WSL lists it again."
+    ),
+    "last_listed_at": FieldDoc(
+        "When a fetch last found a withdrawn meeting listed, UTC; null while it is listed."
+    ),
+    "withdrawn_seen_at": FieldDoc(
+        "When a fetch covering its day first found a withdrawn meeting missing, UTC: WSL took "
+        "it down between last_listed_at and this. Null while it is listed."
+    ),
+    "wire_sha256": FieldDoc(
+        "The sha256 of the archived wire a withdrawn meeting was last listed in, which its "
+        "resource's newest wire no longer shows. Null while it is listed: join stg_raw_fetches "
+        "on source and resource_id."
+    ),
     **_LEGISLATION_PROVENANCE,
 }
 
@@ -1950,7 +1967,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         partition_by="biennium",
     ),
     # #67: WSL CommitteeMeetingService, the windows archived since 2023; floors at about 95% of
-    # the 2026-12-26 build (3,119 and 3,131). A biennium's file may open nearly empty.
+    # the 2026-12-26 build (3,120 and 3,132). A biennium's file may open nearly empty.
     PublishedDataset(
         "committee_meetings",
         "conformed",

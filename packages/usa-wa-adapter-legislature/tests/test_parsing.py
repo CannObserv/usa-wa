@@ -26,6 +26,7 @@ from usa_wa_adapter_legislature.parsing import (
     parse_legislation_reported_out_of_committee,
     parse_legislation_types,
     parse_legislative_status_changes,
+    parse_meeting_agenda_ids,
     parse_prefiled_legislation,
     parse_sponsors,
 )
@@ -203,3 +204,15 @@ def test_legislation_wires_parse_with_network_blocked(
     rows = parse(wire)
     assert rows
     assert all(field in row for row in rows)
+
+
+def test_agenda_ids_are_the_parsed_meetings_own() -> None:
+    """#67: the cheap scan the staging replays every archived wire with."""
+    wire = _stored_envelope("committee_meeting_service_get_committee_meetings_2024-01-16.yaml")
+    ids = parse_meeting_agenda_ids(wire)
+    assert ids == {meeting["AgendaId"] for meeting in parse_committee_meetings(wire)}
+    assert ids
+
+
+def test_an_empty_wire_names_no_agenda() -> None:
+    assert parse_meeting_agenda_ids(b"") == frozenset()

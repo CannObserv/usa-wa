@@ -58,14 +58,14 @@ def pacific_moment(value: datetime | date | None) -> datetime | None:
     return value.replace(tzinfo=SITE_TZ).astimezone(UTC).replace(tzinfo=None)
 
 
-def first_fetches(store: RawStore, prefix: str) -> dict[tuple[str, str], str]:
-    """Every distinct wire ever archived under ``prefix`` → its EARLIEST ok fetch (#600).
+def ok_fetches(store: RawStore, prefix: str) -> list[tuple[str, str, str]]:
+    """Every ok fetch ever recorded under ``prefix``, as ``(fetched_at, resource_id, sha256)``
+    in fetch order, walking every run manifest: staging otherwise reads only the newest wire.
 
-    ``(resource_id, sha256) → fetched_at``, walking every run manifest: staging otherwise
-    reads only the newest wire, and the nightly records an unchanged refetch again, so this
-    is how a builder learns when a wire's content first appeared. Manifest timestamps share
-    one format, so they order as text. A half-written manifest contributes nothing."""
-    earliest: dict[tuple[str, str], str] = {}
+    The nightly records an unchanged refetch again, so a wire may appear many times. Manifest
+    timestamps share one format, so they order as text. A half-written manifest contributes
+    nothing."""
+    fetches = []
     for path in store.manifest_paths():
         try:
             manifest = json.loads(path.read_text())
@@ -80,6 +80,16 @@ def first_fetches(store: RawStore, prefix: str) -> dict[tuple[str, str], str]:
                 and sha
                 and fetched_at
             ):
-                key = (resource_id, sha)
-                earliest[key] = min(fetched_at, earliest.get(key, fetched_at))
+                fetches.append((fetched_at, resource_id, sha))
+    return sorted(fetches)
+
+
+def first_fetches(store: RawStore, prefix: str) -> dict[tuple[str, str], str]:
+    """Every distinct wire ever archived under ``prefix`` → its EARLIEST ok fetch (#600).
+
+    ``(resource_id, sha256) → fetched_at``: how a builder learns when a wire's content first
+    appeared."""
+    earliest: dict[tuple[str, str], str] = {}
+    for fetched_at, resource_id, sha in ok_fetches(store, prefix):
+        earliest.setdefault((resource_id, sha), fetched_at)
     return earliest

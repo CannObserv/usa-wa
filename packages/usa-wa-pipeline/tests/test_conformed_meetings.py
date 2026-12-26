@@ -37,6 +37,10 @@ def test_a_meeting_publishes_as_staged() -> None:
         "state": "WA",
         "contact_information": None,
         "notes": None,
+        "withdrawn": False,
+        "last_listed_at": None,
+        "withdrawn_seen_at": None,
+        "wire_sha256": None,
         "source": "usa_wa_legislature",
         "resource_id": "committee-meetings:2024-12-02:2026-12-06",
     }

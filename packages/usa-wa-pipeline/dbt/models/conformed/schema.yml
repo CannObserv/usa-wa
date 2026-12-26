@@ -286,7 +286,7 @@ models:
               arguments:
                 values: ["resolved", "ambiguous", "unmatched", "none"]
   - name: committee_meetings
-    description: "One row per committee meeting (#67), keyed agenda_id: stg_wsl_committee_meetings as staged, a cancelled meeting included (cancelled). No registry kind: the AgendaId is WSL's own. Published, partitioned by biennium. Key in tests/."
+    description: "One row per committee meeting (#67), keyed agenda_id: stg_wsl_committee_meetings as staged, a cancelled or withdrawn meeting included (cancelled, withdrawn). One fetch withdrawing more than 25 fails (committee_meetings_mass_withdrawal, tests/). No registry kind: the AgendaId is WSL's own. Published, partitioned by biennium. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]

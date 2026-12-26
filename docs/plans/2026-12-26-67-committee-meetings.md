@@ -21,9 +21,11 @@ committee refs. Every meeting-level field is dropped, so no dataset says when a 
   own id, and none changed committees.
 - **Windows list by day, whole.** No meeting listed by one wire is missing from a *newer* wire
   whose window covers its day.
-- **Meetings are withdrawn.** WSL stopped listing agenda 33496 (listed 2026-07-02 for
-  2026-08-05), with no `Cancelled` copy. The calendar-year window is frozen, so without a rule a
-  December 2026 meeting withdrawn since 11-24 would stay published for good.
+- **Cancelled meetings mostly stay listed.** 153 are listed `Cancelled`, 4 of them seen to change
+  to it since 2026-06-30.
+- **One was withdrawn.** WSL stopped listing agenda 33496, a regular date of the JLARC I-900
+  subcommittee (2026-08-05), between 07-02 and 07-08, and never flagged it. It was probably
+  called off; WSL doesn't say.
 - **The clock is Pacific.** 13:30, 08:00, 10:30 and 16:00 lead in standard and in daylight time
   alike, and `RevisedDate` keeps office hours. The wire has no offset.
 - **`0001-01-01`** is on no `Date`, and on 1,080 meetings' `RevisedDate`: never revised.
@@ -38,16 +40,24 @@ committee refs. Every meeting-level field is dropped, so no dataset says when a 
 
 1. **Two datasets:** `committee_meetings` (`agenda_id`) and `committee_meeting_committees`
    (`agenda_id`, `committee_wsl_id`), conformed, 1.0.0, one file per filing biennium.
-2. **Withdrawal:** the newest wire whose window covers a day is the authority for that day. A
-   meeting it doesn't list is dropped, as `bill_actions` does.
+2. **Withdrawal:** the newest fetch whose window covers a day is the authority for that day. A
+   meeting it doesn't list is kept as last listed and marked `withdrawn`, never called
+   cancelled. The first build dropped it; the owner reversed that the same day, because the
+   public record should not lose a meeting. Staging replays every archived fetch, scanning each
+   wire for its ids and parsing only those that supply a row.
 3. `stg_wsl_meetings` is untouched: `organizations`, `citations` and the registrar read it.
-4. **Gates:** key tests; warns for an undated meeting, a new `agency` or `committee_type`, and a
+4. **Gates:** key tests; an error when one fetch withdraws more than 25 meetings (a truncated
+   answer; the next whole one clears it); warns for an undated meeting, a new `agency` or `committee_type`, and a
    meeting that names no registered committee. Floors at about 95% of the first build.
 5. **Citations:** each row names its own wire, as the legislation datasets' rows do, so the
    meetings are not a `citations` entity type.
 
 ## Tradeoffs
 
+- **A small truncation publishes for a night.** Up to 25 meetings could read as withdrawn until
+  the next whole answer.
+- **Withdrawals before 2026-06-30 are lost,** as is a meeting posted and removed between two
+  fetches. 2023-24 was fetched once.
 - **History starts in 2023.** How far back `GetCommitteeMeetings` answers takes live requests,
   so it needs the owner's budget first.
 - **`revised_at` moves often in session,** so the current biennium's file re-mints most nights:

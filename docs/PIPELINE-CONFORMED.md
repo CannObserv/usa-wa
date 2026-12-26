@@ -470,7 +470,12 @@ the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve 
 `conformed/meetings.py` builds two datasets (1.0.0, one file per filing biennium):
 
 - **`committee_meetings`**, keyed `agenda_id` (WSL's `AgendaId`, stable when a meeting is
-  rescheduled; no registry kind), as staged. A cancelled meeting stays, `cancelled` true.
+  rescheduled; no registry kind), as staged: every meeting ever listed.
+  - WSL flags most cancelled meetings (`cancelled`) and keeps listing them.
+  - One it stops listing stays, `withdrawn`, as last listed (owner, 2026-12-26). WSL gives no
+    reason, so we give none. `wire_sha256` names the archived wire that shows it.
+  - `committee_meetings_mass_withdrawal` stops the publish when one fetch withdraws more than
+    25: a truncated answer no longer shrinks the dataset, so the shrink gate can't see it.
 - **`committee_meeting_committees`**, keyed `(agenda_id, committee_wsl_id)`: the committees a
   meeting names, each with its organization through `org_crosswalk` (`entity_index`, which
   follows merges). `committee_meetings_committee_unregistered` warns on a meeting that names
@@ -480,8 +485,11 @@ Agenda items (#67 increment 2) will join on `agenda_id`. Each row carries its ow
 (`source`, `resource_id`), as the legislation datasets' do, so neither is a `citations` entity.
 Coverage starts 2023-01-01, the first window archived: 2023-24's file lacks December 2022.
 
-Measured 2026-12-26 on four windows (4,688 listings): 3,119 meetings (1,547 / 1,531 / 41 by
-biennium), 3,131 committee rows (12 meetings name two), all 57 committees registered; 2.0 M a
+Withdrawals are known from 2026-06-30, the archive's first fetch, and only between two nightly
+fetches.
+
+Measured 2026-12-26 on 46 distinct wires: 3,120 meetings (1,547 / 1,532 / 41 by biennium), one
+withdrawn (agenda 33496), 3,132 committee rows (12 meetings name two), all 57 committees registered; 2.0 M a
 full version, of which a session night re-writes only the current biennium's files (about 1 M
 at a biennium's end). The audit: [the plan](plans/2026-12-26-67-committee-meetings.md).
 
