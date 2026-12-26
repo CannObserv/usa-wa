@@ -763,7 +763,7 @@ COMMITTEE_MEETING_FIELDS: dict[str, FieldDoc] = {
     **_MEETING_KEY,
     "agency": FieldDoc(
         "The body WSL files the meeting under: House, Senate, Joint or Other. A meeting of a "
-        "House and a Senate committee together is filed under one of them (Senate, so far)."
+        "House and a Senate committee together is filed under one of them."
     ),
     "committee_type": FieldDoc(
         "Who meets, as WSL gives it: Full Committee, Executive Committee or Sub Committee."
