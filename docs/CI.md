@@ -19,8 +19,8 @@ that skipped the hook (Dependabot, `--no-verify`) meets the same checks.
 | `scripts/pre-ship.sh` | VM | every ship | the full suite, `--no-cov`, plus the lock audit |
 | `uv run pytest -m integration` | VM only | by hand | the 13 integration tests: prod state, the registry, the published tree, `data/pipeline.duckdb` |
 
-`gate` and `test` become required checks on ruleset `28297175` once both are green
-on the #726 PR and on `main` (owner, 2026-12-14). `audit` never does.
+`gate` and `test` are required checks on ruleset `28297175` (owner, 2026-12-14).
+`audit` never is.
 
 ## The runner, set up as the host
 
