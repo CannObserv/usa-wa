@@ -66,6 +66,8 @@ GATE = "uv run pre-commit run --all-files --show-diff-on-failure"
 PYTEST = "uv run pytest -rs"
 #: The host's major version. A bare name: ci_service.sh chooses the registries.
 POSTGRES = "postgres:16"
+#: How a step runs the repo's own copy, the one these tests read.
+RUN_SERVICE = f'bash "$GITHUB_WORKSPACE/scripts/{SERVICE.name}" '
 SETUP_UV = "astral-sh/setup-uv"
 CHECKOUT = "actions/checkout"
 #: A local hook's first entry word -> the step that puts it on the runner's PATH.
@@ -386,6 +388,10 @@ def test_the_test_database_is_one_the_suite_accepts() -> None:
     with_services = [job_id for job_id, job in _jobs().items() if "services" in job]
     assert not with_services, f"start it with scripts/{SERVICE.name}: {with_services}"
     assert _asked_images() == [(f"test.{SERVICE.name}", POSTGRES)]
+    starts = [_run(step) for step in _jobs()["test"]["steps"] if SERVICE.name in _run(step)]
+    assert all(run.startswith(RUN_SERVICE) for run in starts), (
+        f"not the copy these tests read, `{RUN_SERVICE.strip()}`: {starts}"
+    )
     assert_test_url_safety(_jobs()["test"]["env"]["TEST_DATABASE_URL"])
 
 
