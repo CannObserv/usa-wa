@@ -332,6 +332,25 @@ def test_a_row_its_table_closes_is_not_lost():
     assert digest.headings == ("PART B",)
 
 
+@pytest.mark.parametrize(
+    "row",
+    [
+        "<tr><td>HTML</td><td>15.99.010</td><td>One.</td>",  # the next row closes it
+        "<tr><td>HTML</td><td>15.99.010</td><td>One.",
+        "<tr><td>HTML</td><td>15.99.010</td><td>One.</tr>",
+        "<tr><td>HTML<td>15.99.010<td>One.</td></tr>",
+    ],
+)
+def test_a_section_whose_tags_are_left_open_is_not_lost(row):
+    """HTML lets the next cell or row close the last one; none on file does (2026-12-26)."""
+    digest = parse_digest(_digest(row + _section("15.99.020", "Two.")), "RCW")
+    assert [(r.cite, r.caption) for r in digest.current] == [
+        ("15.99.010", "One."),
+        ("15.99.020", "Two."),
+    ]
+    assert digest.headings == digest.unread == ()
+
+
 def test_a_heading_that_holds_a_table_is_still_a_heading():
     rows = _part("PART A", ("Note:", "Moved.")) + _section("15.99.010", "One.")
     assert parse_digest(_digest(rows), "RCW").headings == ("PART A",)

@@ -179,16 +179,16 @@ class _Reader(HTMLParser):
                     self.out.dispositions = self._table
                 self._between = []
         elif tag == "tr" and self._outer:
+            self._end_row()
             self._row = _Row(self._table, nested=len(self._outer) > 1)
         elif tag == "td" and self._row is not None:
+            self._end_cell()
             self._cell = []
         elif tag == "a" and self._row is not None:
             self._row.links.append(dict(attrs).get("href") or "")
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "table" and self._outer:
-            # It closes what its last row left open, which HTML allows.
-            self._end_cell()
             self._end_row()
             self._row, self._cell = self._outer.pop()
         elif tag == "td":
@@ -196,12 +196,14 @@ class _Reader(HTMLParser):
         elif tag == "tr":
             self._end_row()
 
+    # HTML lets the next cell, row or ``</table>`` close what the last one left open.
     def _end_cell(self) -> None:
         if self._cell is not None and self._row is not None:
             self._row.cells.append(_clean("".join(self._cell)))
             self._cell = None
 
     def _end_row(self) -> None:
+        self._end_cell()
         if self._row is not None:
             self.out.rows.append(self._row)
             self._row = None
