@@ -751,7 +751,8 @@ _MEETING_KEY: dict[str, FieldDoc] = {
     "biennium": FieldDoc(
         "The filing biennium, YYYY-YY, of meeting_date: from the first Monday in December "
         "before the biennium, so December's committee days belong to the biennium they "
-        "prepare. Each biennium is its own file."
+        "prepare. Each biennium is its own file. Meetings are held from 2023-01-01, so 2023-24 "
+        "lacks its December 2022 days."
     ),
     "agenda_id": FieldDoc(
         "WSL's AgendaId for the meeting: opaque, stable when it is rescheduled or revised."
