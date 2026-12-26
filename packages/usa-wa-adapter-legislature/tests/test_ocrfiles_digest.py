@@ -369,6 +369,8 @@ def test_a_section_whose_caption_holds_a_table_is_still_a_section():
         "<tr><td>Note:</td><td>Moved.</td></tr>",  # in the list itself, where sections stand
         _part("PART B", ("15.99:010", "Fees.")),  # what may be a cite
         _part("PART B", ("", "15.99:010 Fees.")),
+        _part("PART B", ("", "§ 15.99:010 Fees.")),
+        _part("PART B", ("", "(15.99:010) Fees.")),
         _part("PART B").replace("<table>", "<table>" + _section("Subject", "Fees.")),  # linked
         _part("PART B", (f'<a href="{_APP}15.99.010">HTML</a>', "Fees.")),  # its cite's cell lost
     ],

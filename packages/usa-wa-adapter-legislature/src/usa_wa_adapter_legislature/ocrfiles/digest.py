@@ -75,6 +75,8 @@ _DISPOSITIONS = re.compile(
 _FORMER_CHAPTER = re.compile(r"^Chapter\s+(\S+)(?:\s+(?:RCW|WAC))?$", re.IGNORECASE)
 #: The section a row's HTML and PDF links name.
 _LINKED = re.compile(r"[?&]cite=([^&]*)")
+#: Text whose first letter or digit is a digit, as a cite's is (``§ 15.99:010 Fees.``).
+_LEADS_WITH_NUMBER = re.compile(r"[\W_]*\d")
 _FIELD = re.compile(r"^\s*field:\s*(\w*)\s*$")
 
 
@@ -249,15 +251,15 @@ def _fits(code: str, own: str | None, cite: str) -> bool:
 
 def _is_note(row: _Row) -> bool:
     """Whether a row whose cite fits no shape is no section at all (module docstring). Anything
-    that may be one a misprint hides stays unread: a number where a cite would stand, a link that
-    names a section its text doesn't (a note prints the cites it links), or, in the list's own
-    rows, a caption with no cite."""
+    that may be one a misprint hides stays unread: a number where a cite would stand, or
+    leading the text; a link that names a section its text doesn't (a note prints the cites it
+    links); or, in the list's own rows, a caption with no cite."""
     lead, text = row.cells[-2], row.cells[-1]
     named = [match and match[1] for match in map(_LINKED.search, row.links)]
     if len(row.cells) == 2:
         if any(cite and cite not in text for cite in named):
             return False
-        return row.nested and not re.search(r"\d", lead) and not text[:1].isdigit()
+        return row.nested and not re.search(r"\d", lead) and not _LEADS_WITH_NUMBER.match(text)
     return not lead and not text and bool(named) and set(named) == {""}
 
 
