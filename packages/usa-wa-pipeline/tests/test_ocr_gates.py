@@ -258,6 +258,26 @@ def test_a_row_that_fits_no_shape_warns(tmp_path, code, title, chapter, cites) -
     assert _count(tmp_path, "ocr_chapters_unread_rows.sql") == 1
 
 
+def test_a_note_in_the_list_is_counted_and_warns_nothing(tmp_path) -> None:
+    """Nine WAC chapters' editorial lines (2026-12-26): no section, so no warn every night."""
+    rows = [("296-24-005", "Purpose."), ("296-24-010", "Scope.")]
+    tree = OcrTree(CODE, "December 2, 2026", {"296": {"296-24": ("SAFETY", rows)}})
+    recorder = Recorder(tmp_path, CODE)
+    recorder.publish(tree, at(1), skip={"wac-digest:296-24"})
+    note = (
+        b'<tr><td colspan="3">PART A-2<table><tr><td>Note:</td><td>Moved to chapter 296-800 WAC.'
+        b"</td></tr></table></td></tr></table>"
+    )
+    run = recorder.store.open_run(run_id="notes")
+    wire = tree.chapter_wire("296", "296-24").replace(b"</table>", note)
+    run.record("wac-digest:296-24", wire, url="https://x/296-24.htm", fetched_at=at(1, 9))
+    run.close()
+    assert {gate: _count(tmp_path, gate) for gate in GATES} == dict.fromkeys(GATES, 0)
+    [chapter] = ocrfiles.chapter_rows(RawStore(tmp_path, CODE.slug), CODE)
+    assert (chapter["unread_rows"], chapter["note_rows"]) == (0, 1)
+    assert len(ocrfiles.section_rows(RawStore(tmp_path, CODE.slug), CODE)) == 2
+
+
 def test_an_odd_cite_among_the_dispositions_warns_nothing(tmp_path) -> None:
     """Not current law, so no section is lost: counted in staging, never a warn that would
     stand every night (#761)."""

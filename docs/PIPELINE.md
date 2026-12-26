@@ -192,7 +192,7 @@ nothing.
 | Model | Key | Notes |
 |---|---|---|
 | `stg_{statute,code}_titles` | title_key | one per title the root listing names; `caption` from the title digest; `digest_status` `current` or `absent` (404 in two runs), null when the title lists no digest |
-| `stg_{statute,code}_chapters` | chapter_key | one per chapter the title listings name, with its verdict: `current`; `fell-back`, built from its newest wire that parses (its newest answers didn't read, on two UTC days); `never-parsed`; `absent`; `leftover`, a chapter its title's digest doesn't name, or heads as formerly codified, so not in the code (spec § Snapshots): never asked, no sections, `resource_id` that title digest. `wire_currency_date` is the publication of the wire read (the owner's stamping, 2026-12-22), `currency_date` the snapshot's. `digest_cite` and `unread_rows`: the digest's own cite (null where its heading names no chapter: Title 62A's `Article 1`), and its current list's rows that fit no shape (CR 57); `unread_after_list` counts those in a later table |
+| `stg_{statute,code}_chapters` | chapter_key | one per chapter the title listings name, with its verdict: `current`; `fell-back`, built from its newest wire that parses (its newest answers didn't read, on two UTC days); `never-parsed`; `absent`; `leftover`, a chapter its title's digest doesn't name, or heads as formerly codified, so not in the code (spec § Snapshots): never asked, no sections, `resource_id` that title digest. `wire_currency_date` is the publication of the wire read (the owner's stamping, 2026-12-22), `currency_date` the snapshot's. `digest_cite` and `unread_rows`: the digest's own cite (null where its heading names no chapter: Title 62A's `Article 1`), and its current list's rows that fit no shape (CR 57); `unread_after_list` counts those in a later table, `note_rows` the list's editorial and blank rows, which are no section |
 | `stg_{statute,code}_sections` | (chapter_key, ordinal) | every row of every chapter with a wire, in legal order, the retired kept for P3 (`retired`: `repealed`, `expired`, `decodified`, `recodified`, `formerly-codified`) |
 | `stg_{statute,code}_publications` | currency_date | every currency date a readable publish-info wire said, at its first fetch, complete or not |
 
@@ -201,7 +201,9 @@ nothing.
 `ocr_chapters_cite_mismatch` and `ocr_sections_duplicate_cites` are warns, so `build_warnings`
 fails the nightly after publish and nothing else is held. An unread row may be a lost section
 (Title 62A lost 656 until its hyphenated cites were read), so any is loud, but one past the
-current list (the WAC's dispositions) is only counted, in `unread_after_list`; where a digest's
+current list (the WAC's dispositions) is only counted, in `unread_after_list`, and so is one whose
+shape is no section's (an editorial line in a heading's own table, or a blank row; 42 in the WAC,
+2026-12-26), in `note_rows`; where a digest's
 heading names no chapter, the mismatch check reads its rows' cites instead. Each names something
 to look at, so none may stand every night: a
 `leftover` chapter warns nowhere, and `ocr_sections_duplicate_cites` counts only the versions of

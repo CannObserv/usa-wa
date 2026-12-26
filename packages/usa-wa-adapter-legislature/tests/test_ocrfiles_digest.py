@@ -276,6 +276,147 @@ def test_an_unread_table_before_the_list_is_loud():
     assert digest.unread == ("15.99:010 One.",)
 
 
+_APP = "http://app.leg.wa.gov/WAC/default.aspx?cite="
+
+
+def _section(cite: str, caption: str, linked: str | None = None) -> str:
+    """A chapter page's section row: its HTML and PDF links, its cite, its caption."""
+    link = _APP + (cite if linked is None else linked)
+    return (
+        f'<tr><td><a href="{link}">HTML</a><a href="{link}&amp;pdf=true">PDF</a></td>'
+        f"<td><!--nohref-->{cite}</td><td>{caption}</td></tr>"
+    )
+
+
+def _part(heading: str, *rows: tuple[str, str]) -> str:
+    """A part's heading, and the table of notes it holds (296-24 WAC, 2026-12-26)."""
+    cells = "".join(
+        f"<tr><td><div>{lead}</div></td><td><div>{text}</div></td></tr>" for lead, text in rows
+    )
+    return f'<tr><td colspan="3"><div>{heading}</div><table>{cells}</table></td></tr>'
+
+
+@pytest.mark.parametrize(
+    ("lead", "text"),
+    [
+        ("Note:", "Safety procedures have been moved to chapter 15.98 RCW."),
+        ("NOTE:", "RCW 15.99.170 through 15.99.180 have been repealed."),
+        ("Reviser's caution", "The word is not the rule."),
+        (" ", "Residential property renovation rules."),
+    ],
+)
+def test_a_note_under_a_part_heading_is_counted_apart_and_kept(lead, text):
+    """Editorial lines of nine WAC chapters (41 rows, 2026-12-26): no section's row stands in a
+    table of its own inside a heading, and none leads with words."""
+    rows = _section("15.99.010", "One.") + _part("PART B", (lead, text))
+    digest = parse_digest(_digest(rows + _section("15.99.020", "Two.")), "RCW")
+    assert digest.notes == (f"{lead} {text}".strip(),)
+    assert digest.unread == digest.unread_after_list == ()
+    # It keeps its place, as a row unread does.
+    assert [(r.cite, r.ordinal) for r in digest.current] == [("15.99.010", 1), ("15.99.020", 3)]
+
+
+def test_a_note_that_links_the_section_it_cites_is_still_a_note():
+    text = f'Fees have been moved to RCW <a href="{_APP}15.98.010">15.98.010</a>.'
+    rows = _part("PART B", ("Note:", text)) + _section("15.99.010", "One.")
+    digest = parse_digest(_digest(rows), "RCW")
+    assert digest.notes == ("Note: Fees have been moved to RCW 15.98.010.",)
+    assert digest.unread == ()
+
+
+def test_a_row_its_table_closes_is_not_lost():
+    """HTML lets ``</table>`` close an open cell and row: neither goes uncounted (CR 57)."""
+    rows = _part("PART B", ("15.99:010", "Fees.")).replace("</div></td></tr></table>", "</table>")
+    digest = parse_digest(_digest(_section("15.99.020", "Two.") + rows), "RCW")
+    assert digest.unread == ("15.99:010 Fees.",)
+    assert digest.headings == ("PART B",)
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        "<tr><td>HTML</td><td>15.99.010</td><td>One.</td>",  # the next row closes it
+        "<tr><td>HTML</td><td>15.99.010</td><td>One.",
+        "<tr><td>HTML</td><td>15.99.010</td><td>One.</tr>",
+        "<tr><td>HTML<td>15.99.010<td>One.</td></tr>",
+    ],
+)
+def test_a_section_whose_tags_are_left_open_is_not_lost(row):
+    """HTML lets the next cell or row close the last one; none on file does (2026-12-26)."""
+    digest = parse_digest(_digest(row + _section("15.99.020", "Two.")), "RCW")
+    assert [(r.cite, r.caption) for r in digest.current] == [
+        ("15.99.010", "One."),
+        ("15.99.020", "Two."),
+    ]
+    assert digest.headings == digest.unread == ()
+
+
+def test_a_heading_that_holds_a_table_is_still_a_heading():
+    rows = _part("PART A", ("Note:", "Moved.")) + _section("15.99.010", "One.")
+    assert parse_digest(_digest(rows), "RCW").headings == ("PART A",)
+
+
+def test_a_section_whose_caption_holds_a_table_is_still_a_section():
+    row = _section("15.99.010", "Fees.<table><tr><td>Note:</td><td>Moved.</td></tr></table>")
+    digest = parse_digest(_digest(row), "RCW")
+    assert [(r.cite, r.caption) for r in digest.current] == [("15.99.010", "Fees.")]
+    assert digest.notes == ("Note: Moved.",)
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        "<tr><td>Note:</td><td>Moved.</td></tr>",  # in the list itself, where sections stand
+        _part("PART B", ("15.99:010", "Fees.")),  # what may be a cite
+        _part("PART B", ("", "15.99:010 Fees.")),
+        _part("PART B", ("", "§ 15.99:010 Fees.")),
+        _part("PART B", ("", "(15.99:010) Fees.")),
+        _part("PART B").replace("<table>", "<table>" + _section("Subject", "Fees.")),  # linked
+        _part("PART B", (f'<a href="{_APP}15.99.010">HTML</a>', "Fees.")),  # its cite's cell lost
+    ],
+)
+def test_a_row_that_may_be_a_lost_section_stays_loud(row):
+    digest = parse_digest(_digest(_section("15.99.020", "Two.") + row), "RCW")
+    assert len(digest.unread) == 1
+    assert digest.notes == ()
+
+
+def test_a_blank_row_whose_links_name_nothing_is_no_section():
+    """230-10 WAC prints one: no cite, no caption, and links to ``cite=``."""
+    rows = _section("", "") + _section("15.99.010", "One.")
+    digest = parse_digest(_digest(rows), "RCW")
+    assert digest.notes == ("HTMLPDF",)
+    assert digest.unread == ()
+    assert digest.current[0].ordinal == 2
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        _section("", "", linked="15.99.010"),  # its link says which section it lost
+        _section("", "Fees."),
+        _section("", "").replace("cite=", "id="),  # a link of another kind
+        _section("", "").replace("<a href", "<b title").replace("</a>", "</b>"),  # none
+    ],
+)
+def test_a_row_with_no_cite_that_says_more_stays_loud(row):
+    digest = parse_digest(_digest(row + _section("15.99.020", "Two.")), "RCW")
+    assert len(digest.unread) == 1
+    assert digest.notes == ()
+
+
+def test_a_note_past_the_current_list_is_one_of_its_rows():
+    rows = _section("15.99.010", "One.") + "</table><table>" + _part("B", ("Note:", "Moved."))
+    digest = parse_digest(_digest(rows), "RCW")
+    assert digest.unread_after_list == ("Note: Moved.",)
+    assert digest.notes == ()
+
+
+def test_a_page_of_notes_alone_is_readable():
+    wire = _digest(_part("PART A", ("Note:", "Moved.")), caption="")
+    assert parse_digest(wire, "RCW").readable
+
+
 def test_a_wac_cite_is_not_read_under_the_rcw():
     wire = _digest("<tr><td>314-55-005</td><td>Purpose.</td></tr>")
     digest = parse_digest(wire, "RCW")
