@@ -8,8 +8,14 @@ document list, whose ``Type`` is the chamber a committee amendment's wire lacks 
 thing more for #748: the biennium's **bill** document list, which with the amendment list names
 every text file and when it last changed, the text harvest's plan. A year
 that answers 0 rows is a valid night: 2027 before its session opens. A closed resource, one an
-adoption stands for, is never asked. ``documents_held`` and ``bill_documents_held`` say whether
-the biennium's lists were held before the night, for the job's unpublished-biennium signature.
+adoption stands for, is never asked.
+
+**A list WSL hasn't opened yet is not an outage** (#760). In the rollover window
+``GetAllDocumentsByClass`` answers the next biennium with a SOAP fault, so each list is asked
+through a gate (:func:`_not_open_yet`) that reads the fault's type and the night's counters, never
+its text. A gated list is counted (``documents_unpublished`` / ``bill_documents_unpublished``) and
+logged once at WARNING; any other failure is an error, logged with its traceback.
+``documents_held`` and ``bill_documents_held`` say whether the lists were held before the night.
 
 **The history** (:func:`documents_history`) is the operator's one-shot: each biennium's document
 list from :data:`DOCUMENTS_FLOOR` up to ``last`` that the store does not hold, a closed one never
