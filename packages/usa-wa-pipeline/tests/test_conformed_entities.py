@@ -1,6 +1,7 @@
 """Conformed persons/orgs survivorship (#309): registry ⨝ staging, pure."""
 
 import pandas as pd
+import pytest
 
 import usa_wa_pipeline.conformed.entities as mod
 from usa_wa_adapter_legislature.roster_pdf.identity import identity_fold
@@ -601,6 +602,66 @@ def test_a_meeting_window_that_does_not_parse_attests_nothing() -> None:
         current_biennium="2025-26",
     )
     assert rows[0]["active"] is False
+
+
+def _named(committee_id: str, window: str, name: str | None, agency: str = "Joint") -> dict:
+    return dict(_meeting(committee_id, window), committee_name=name, committee_agency=agency)
+
+
+@pytest.mark.parametrize("newest_first", [False, True])
+def test_a_meeting_derived_body_takes_its_newest_windows_name(newest_first: bool) -> None:
+    """#797: staging yields windows oldest first, and the first ref used to win, so
+    archiving an older window would have put a renamed body back to its old name. The
+    agency comes from the same ref as the name."""
+    meetings = [
+        _named("13945", "2021-01-01:2022-12-31", "Energy Supply", agency="Other"),
+        _named("13945", "2023-01-01:2024-12-31", "Energy Resilience"),
+    ]
+    if newest_first:
+        meetings.reverse()
+    [row] = org_rows(
+        [_org("02B", "13945")], committees=[], meetings=meetings, current_biennium="2025-26"
+    )
+    assert (row["name"], row["agency"]) == ("Energy Resilience", "Joint")
+
+
+def test_a_blank_ref_never_outranks_a_named_one() -> None:
+    """#364's rule, one wire over: newest wins only among refs that carry a name."""
+    meetings = [
+        _named("-5", "2023-01-01:2024-12-31", "JLARC"),
+        _named("-5", "2024-12-02:2026-12-06", "  "),
+        _named("-5", "2026-12-07:2028-12-03", None),
+    ]
+    [row] = org_rows(
+        [_org("02B", "-5")], committees=[], meetings=meetings, current_biennium="2025-26"
+    )
+    assert row["name"] == "JLARC"
+
+
+def test_a_window_that_does_not_parse_never_names_a_body_over_one_that_does() -> None:
+    meetings = [
+        _named("-5", "2023-01-01:2024-12-31", "JLARC"),
+        _named("-5", "not-a-window", "Stale"),
+    ]
+    [row] = org_rows(
+        [_org("02B", "-5")], committees=[], meetings=meetings, current_biennium="2025-26"
+    )
+    assert row["name"] == "JLARC"
+
+
+def test_a_merged_body_takes_the_newest_name_over_all_its_ids() -> None:
+    """A roster committee already reads its newest row over every id it holds."""
+    meetings = [
+        _named("-5", "2023-01-01:2024-12-31", "Old id"),
+        _named("-6", "2024-12-02:2026-12-06", "New id"),
+    ]
+    [row] = org_rows(
+        [_org("02B", "-5"), _org("02B", "-6")],
+        committees=[],
+        meetings=meetings,
+        current_biennium="2025-26",
+    )
+    assert row["name"] == "New id"
 
 
 def test_a_structural_org_takes_active_from_the_vocabulary() -> None:

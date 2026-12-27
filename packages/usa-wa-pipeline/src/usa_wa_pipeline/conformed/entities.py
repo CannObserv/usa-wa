@@ -11,9 +11,9 @@ Stateless joins of the registry crosswalk against staging attributes:
   carry a name (:func:`_name`, #364).
 - **organizations** — committee attributes from the newest biennium's roster
   wire; bodies only ever seen in meeting wires (Joint/`Other`, #39) fall back
-  to their meeting ref names. Names go through the same :func:`_name` screen as
-  a person's (CR 5): a committee wire has never answered blank, but an
-  organization's name is published under the same contract. ``active`` (#428)
+  to their newest meeting window's ref (#797). Names go through the same
+  :func:`_name` screen as a person's (CR 5): a committee wire has never answered
+  blank, but an organization's name is published under the same contract. ``active`` (#428)
   is "attested in the current biennium" on whichever wire the org has — the
   roster wire for a committee, a meeting window for a Joint/`Other` body — and
   the declared vocabulary flag for a structural anchor — and false, whatever the
@@ -334,6 +334,24 @@ def _window_biennium(window: Any) -> str | None:
         return None
 
 
+def _newest_ref(refs: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The meeting ref that names a Joint/`Other` body: its newest window's, among refs that
+    carry a name (#364's rule).
+
+    Ranked here, not taken in row order (#797): staging yields windows oldest first, so
+    archiving an older window would otherwise rename a body to what it used to be called. A
+    window that does not parse ranks below every one that does. Windows are ISO dates, so
+    they sort as text.
+    """
+
+    def rank(ref: dict[str, Any]) -> tuple[bool, str]:
+        window = ref.get("meeting_window")
+        dated = window if _window_biennium(window) else ""
+        return _name(ref.get("committee_name")) is not None, dated
+
+    return max(refs, key=rank, default=None)
+
+
 def org_rows(
     crosswalk: list[dict[str, Any]],
     *,
@@ -358,12 +376,12 @@ def org_rows(
     for row in committees:
         if row.get("committee_id"):
             by_committee.setdefault(row["committee_id"], []).append(row)
-    meeting_refs: dict[str, dict[str, Any]] = {}
+    meeting_refs: dict[str, list[dict[str, Any]]] = {}
     met_in: dict[str, set[str]] = {}
     for row in meetings:
         cid = row.get("committee_id")
-        if cid and cid not in meeting_refs:
-            meeting_refs[cid] = row
+        if cid:
+            meeting_refs.setdefault(cid, []).append(row)
         if cid and (biennium := _window_biennium(row.get("meeting_window"))):
             met_in.setdefault(cid, set()).add(biennium)
 
@@ -413,7 +431,7 @@ def org_rows(
                 }
             )
             continue
-        ref = next((meeting_refs[cid] for cid in committee_ids if cid in meeting_refs), None)
+        ref = _newest_ref([r for cid in committee_ids for r in meeting_refs.get(cid, [])])
         rows.append(
             {
                 "entity_id": entity_id,
