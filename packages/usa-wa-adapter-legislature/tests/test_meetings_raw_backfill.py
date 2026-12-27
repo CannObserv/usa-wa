@@ -5,6 +5,8 @@ from datetime import datetime
 from types import SimpleNamespace
 
 import pytest
+from zeep.exceptions import TransportError
+from zeep.transports import Transport
 
 from clearinghouse_core.job import JobContext
 from clearinghouse_core.rawstore import RawStore
@@ -34,6 +36,7 @@ class FakeMeetings:
         self.fail = set(fail)
         self.wire = wire
         self.records = list(records)
+        self.last_wire: bytes | None = None
 
     async def fetch_committee_meetings(self, begin, end):
         self.calls.append((begin, end))
@@ -136,6 +139,19 @@ class TestFetch:
         assert counters["requests"] == 2
         assert counters["complete"] is True
 
+    async def test_an_answer_our_parser_rejects_is_kept_and_named(self, stores) -> None:
+        """The request is spent: without its bytes, only another could say what WSL sent."""
+        client = FakeMeetings(fail={2019})
+        client.last_wire = b"<m>odd</m>"
+        counters, _ = await _fetch(stores, client)
+        assert (counters["errors"], counters["requests"]) == (1, 1)
+        assert stores[0].read_object(counters["rejected"]) == b"<m>odd</m>"
+        assert stores[0].latest() == {}
+
+    async def test_a_request_nobody_answered_keeps_nothing(self, stores) -> None:
+        counters, _ = await _fetch(stores, FakeMeetings(fail={2019}))
+        assert counters["rejected"] is None
+
     async def test_an_answer_with_no_bytes_is_a_failure(self, stores) -> None:
         counters, _ = await _fetch(stores, FakeMeetings(wire=b""))
         assert counters["errors"] == 1
@@ -222,10 +238,12 @@ class TestJob:
         assert set(IDS) <= set(live.latest())
         assert len(client.calls) == 2
 
-    async def test_fetching_straight_into_the_live_store_is_refused(self, stores, client) -> None:
-        """The nightly builds whatever is archived there, so it would publish unreviewed."""
+    @pytest.mark.parametrize("inside", ["", "scratch"])
+    async def test_fetching_into_the_live_store_is_refused(self, stores, client, inside) -> None:
+        """The nightly builds whatever is archived there, so it would publish unreviewed; a
+        folder inside it would read as another source to the integrity sweep."""
         live = stores[1]
-        result = await raw_backfill._backfill_job(_ctx(live, fetch_to=str(live.root)))
+        result = await raw_backfill._backfill_job(_ctx(live, fetch_to=str(live.root / inside)))
         assert result.outcome == "failed"
         assert client.calls == []
 
@@ -265,6 +283,17 @@ class TestJob:
         result = await raw_backfill._backfill_job(_ctx(live, land_from=str(scratch.root)))
         assert result.outcome == "failed"
         assert "2019-01-01" in result.counters["refused"]
+
+
+async def test_the_client_keeps_an_answer_it_cannot_parse(monkeypatch) -> None:
+    reply = SimpleNamespace(
+        content=b"<odd", status_code=200, headers={"Content-Type": "text/xml"}, encoding=None
+    )
+    monkeypatch.setattr(Transport, "post", lambda *_: reply)
+    client = raw_backfill._client()
+    with pytest.raises(TransportError):
+        await client.fetch_committee_meetings(*TWO[0])
+    assert client.last_wire == b"<odd"
 
 
 async def test_the_client_asks_only_for_the_window(wsl_vcr) -> None:

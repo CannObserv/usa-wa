@@ -235,6 +235,7 @@ class _CapturingTransport(Transport):
         self.last_content_type: str | None = None
 
     def post(self, address: str, message: Any, headers: dict[str, str]) -> Any:
+        self.last_wire = self.last_content_type = None  # a request nobody answers leaves none
         _WSL_LIMITER.acquire()  # central courtesy gate — every SOAP operation POST passes here
         response = super().post(address, message, headers)
         self.last_wire = response.content
@@ -297,6 +298,12 @@ class WSLClient:
         if self._client is None:
             return None
         return _binding_fingerprint(self._client.wsdl)
+
+    @property
+    def last_wire(self) -> bytes | None:
+        """What WSL answered the newest operation with, whether or not it parsed (#797);
+        ``None`` when that request got no answer, or before the first."""
+        return self._transport.last_wire
 
     def _ensure_client(self) -> Client:
         """Build the zeep client on first call; cache it for the lifetime.

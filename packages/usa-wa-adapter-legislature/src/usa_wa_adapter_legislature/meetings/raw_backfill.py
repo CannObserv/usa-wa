@@ -15,9 +15,10 @@ into the live one with the fetch's own time, asking WSL nothing. It lands every 
 
 **The budget is the owner's** (:data:`REQUEST_BUDGET`, 2026-12-27), counted from the manifests,
 so a rerun can't reset it and a failed request spends it too. The run stops at its first
-failure: an outage costs one request, not the rest. A window either store holds is never asked
-for again. The client binds to the vendored WSDL (#563), so WSL sees the counted requests and
-no WSDL load.
+failure: an outage costs one request, not the rest. An answer the parser rejects is still kept
+in the scratch store, named by its sha256, so finding out why costs no other. A window either
+store holds is never asked for again. The client binds to the vendored WSDL (#563), so WSL sees
+the counted requests and no WSDL load.
 
 **Never beside another WSL job.** #649's nightly guard is asked before every request, and the
 shared backfill lock is taken in the *live* store wherever the fetch lands, because that is
@@ -120,7 +121,8 @@ async def fetch_windows(
     failure, the guard's word, or ``budget``. Each answer closes its own manifest.
 
     ``requests`` is what these windows have cost over every run, ``over_budget`` the ones left
-    unasked, ``empty`` the ones that answered with no meetings (kept, for a person to read)."""
+    unasked, ``empty`` the ones that answered with no meetings (kept, for a person to read),
+    ``rejected`` the sha256 of an answer that did not parse: an object no manifest names."""
     ids = _ids(windows)
     held = scratch.latest().keys() | live.latest().keys()
     counters: dict[str, Any] = {
@@ -132,6 +134,7 @@ async def fetch_windows(
         "requests": _requests_spent((scratch, live), ids),
         "empty": [],
         "over_budget": [],
+        "rejected": None,
         "paused": None,
     }
     wanted = [
@@ -164,6 +167,8 @@ async def fetch_windows(
         asked += 1
         counters["requests"] += 1
         if outcome.error:
+            if client.last_wire:
+                counters["rejected"], _ = scratch.put_object(client.last_wire)
             break
         meetings = len(outcome.payload.records)
         if not meetings:
@@ -230,8 +235,8 @@ def _refusal(scratch_dir: Path, live: RawStore) -> str | None:
     """Why a run can't start on these two stores, or ``None``."""
     if not live.latest():
         return f"no live raw store under {live.root}: set USA_WA_RAW_ROOT or --root"
-    if scratch_dir.resolve() == live.root.resolve():
-        return "the scratch store is the live one, which the next nightly publishes from"
+    if scratch_dir.resolve().is_relative_to(live.root.resolve()):
+        return "the scratch store is in the live one, which the next nightly publishes from"
     return None
 
 
