@@ -1,7 +1,7 @@
 """organizations (#309): one row per live registry entity.
 
 Thin adapter over usa_wa_pipeline.conformed.entities.org_rows (newest
-biennium's committee attributes; meeting-derived fallback for Joint/Other;
+biennium's committee attributes; the newest meeting window's ref for Joint/Other, #797;
 ``active`` on the assignments model's clock, #428 — and false for a predecessor
 org_lineage names as succeeded or merged, #447).
 """

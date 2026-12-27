@@ -341,7 +341,8 @@ def _newest_ref(refs: list[dict[str, Any]]) -> dict[str, Any] | None:
     Ranked here, not taken in row order (#797): staging yields windows oldest first, so
     archiving an older window would otherwise rename a body to what it used to be called. A
     window that does not parse ranks below every one that does. Windows are ISO dates, so
-    they sort as text.
+    they sort as text, by the day they open. The two that overlap (#597's 2024-12-02 filing
+    window and the 2025 calendar one) are both frozen and name every body alike.
     """
 
     def rank(ref: dict[str, Any]) -> tuple[bool, str]:
