@@ -252,6 +252,8 @@ def test_only_the_new_vocabularies_declare_an_enum() -> None:
         "role_periods",
         *LEGISLATION_DATASETS,
         "amendments",
+        "committee_meetings",
+        "committee_meeting_committees",
         "stg_wsl_sponsors",
         "stg_wsl_first_seen",
     ],
@@ -278,6 +280,23 @@ def test_amendments_is_a_conformed_first_release_one_file_per_biennium() -> None
     assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
     assert dataset.partition_by == "biennium"
     assert dataset.min_rows
+
+
+@pytest.mark.parametrize("name", ["committee_meetings", "committee_meeting_committees"])
+def test_the_meeting_datasets_are_conformed_first_releases_one_file_per_biennium(
+    name: str,
+) -> None:
+    """#67 (owner, 2026-12-26): meetings, and the committees each names, joined on agenda_id."""
+    dataset = _dataset(name)
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert dataset.partition_by == "biennium"
+    assert dataset.min_rows
+
+
+def test_the_meeting_staging_is_not_published() -> None:
+    """``stg_wsl_meetings``, the raw refs, is the one meeting staging dataset published."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not {n for n in names if n.startswith("stg_wsl_committee_meeting")}
 
 
 def test_the_amendment_staging_is_not_published() -> None:

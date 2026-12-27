@@ -238,25 +238,30 @@ def committee_member_rows(
     return rows
 
 
+def committee_refs(meeting: dict[str, Any]) -> list[dict[str, Any]]:
+    """A meeting's nested ``Committees.Committee[]``: zeep renders a single child as a dict,
+    several as a list, none as no block."""
+    block = meeting.get("Committees") or {}
+    refs = block.get("Committee") if isinstance(block, dict) else None
+    if refs is None:
+        return []
+    return [refs] if isinstance(refs, dict) else list(refs)
+
+
 def meeting_rows(
     store: RawStore, *, parse: Parser = parsing.parse_committee_meetings
 ) -> list[dict[str, Any]]:
     """``committee-meetings:<begin>:<end>`` wires → one row per (window, committee ref).
 
-    Flattens each meeting's nested ``Committees.Committee[]`` (zeep renders a
-    single child as a dict, several as a list — the same structural rule
-    ``normalize/committee_meetings.py`` documents). All agencies kept: staging
-    has no policy; the Joint/`Other` filter is a downstream concern.
+    All agencies kept: staging has no policy; the Joint/`Other` filter is a
+    downstream concern. :mod:`usa_wa_pipeline.staging.meetings` stages the
+    meetings themselves (#67).
     """
     rows = []
     for resource_id, wire in _latest_wires(store, _MEETINGS_PREFIX):
         window = resource_id.removeprefix(_MEETINGS_PREFIX)
         for meeting in parse(wire):
-            block = meeting.get("Committees") or {}
-            refs = block.get("Committee") if isinstance(block, dict) else None
-            if refs is None:
-                continue
-            for ref in [refs] if isinstance(refs, dict) else list(refs):
+            for ref in committee_refs(meeting):
                 rows.append(
                     {
                         "meeting_window": window,

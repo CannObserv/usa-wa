@@ -45,7 +45,7 @@ tier is published rather than inferred:
 | Tier | Datasets | Contract |
 |---|---|---|
 | `staging` | `stg_*` | The triage/lineage surface — one row per wire, source coordinates attached |
-| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719) | The subscriber contract; schema-stable, semver'd |
+| `conformed` | `persons`, `organizations`, `roles`, `assignments`, `role_periods`, `org_lineage`, the crosswalks, the legislation datasets (`bills`, `bill_versions`, `bill_sponsorships`, `bill_actions`, `bill_companions`, #28), `amendments` (#719), `committee_meetings` and `committee_meeting_committees` (#67) | The subscriber contract; schema-stable, semver'd |
 | `internal` | `citations` | Published bytes, no stability promise; its columns follow the API, not consumers |
 
 A fourth tier, `cutover`, held one dataset — `pm_anchors`, the PM crosswalk
@@ -69,14 +69,17 @@ produced the defect #385 filed. See § Schema versions are per-dataset below.
 A `TIMESTAMP` column is written `YYYY-MM-DDTHH:MM:SS.ffffffZ` (`publish.CSV_TIMESTAMP_FORMAT`),
 UTC by convention, and declared a Frictionless `datetime`: duckdb's `COPY` default
 (`2025-04-27 00:00:00`) is neither. A source that serves local time is converted in staging:
-WSL's clock is Pacific, so `floor_action_date` midnight Pacific publishes as `07:00Z`/`08:00Z`. `amendments.floor_action_date` is the first published one;
+WSL's clock is Pacific, so `floor_action_date` midnight Pacific publishes as `07:00Z`/`08:00Z`.
+`committee_meetings.starts_at` (#67) is null there instead: a meeting's midnight is a day with
+no stated time, and `meeting_date` carries the day. `amendments.floor_action_date` is the first published one;
 no earlier dataset carried a `TIMESTAMP`, so no prior bytes moved.
 
 ## Partitioned datasets (#28 D1b)
 
 A dataset declared with `partition_by` publishes **one resource per value** of that column,
 `data-<value>.csv`, instead of one `data.csv`: the five legislation datasets and
-`amendments` (#719), one file per biennium (`bills/<version>/data-2025-26.csv`). Each file is a full resource in
+`amendments` (#719), one file per biennium (`bills/<version>/data-2025-26.csv`), and the two
+committee-meeting datasets (#67), one per *filing* biennium. Each file is a full resource in
 `datapackage.json` (name `<dataset>-<value>`, its own `hash`, `bytes`, `rows`, `dialect` and
 `schema`), and the catalog entry names `partition_by`. The labels are stable: a biennium's
 file keeps its name forever, never "current" or "history".
