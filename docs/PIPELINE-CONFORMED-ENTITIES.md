@@ -15,7 +15,7 @@ under `USA_WA_PIPELINE_HERMETIC=1` — a missing `DATABASE_URL` fails the build,
 `organizations` (one row per LIVE entity; logic in
 `usa_wa_pipeline.conformed.entities` — person names roster > WSL > PDC with
 newest-attestation-wins, org attributes from the newest biennium's roster wire,
-meeting-ref fallback for Joint/`Other`, and the synthesized structural orgs —
+the newest meeting window's ref for Joint/`Other` (#797), and the synthesized structural orgs —
 legislature, chambers, parties — from `usa_wa_common.orgs.STRUCTURAL_ORGS`).
 An organization's name goes through the same blank screen as a person's
 (#364 CR 5); its `acronym` deliberately does not, because 35 are space-padded
