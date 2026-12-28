@@ -1389,6 +1389,26 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "(INV2, derived from `org_lineage`). No field moved, so `contract_hash` "
                 "holds; the minor says the column's meaning narrowed",
             ),
+            ContractRelease(
+                "1.3.0",
+                (
+                    "entity_id",
+                    "name",
+                    "long_name",
+                    "acronym",
+                    "agency",
+                    "org_type",
+                    "first_biennium",
+                    "last_biennium",
+                    "active",
+                ),
+                "#722: provisional committees — a committee a caucus names before the "
+                "chamber adopts it and WSL lists it: org_type committee, `name` ending "
+                "(proposed), never `active`, both bienniums null, keyed "
+                "usa_wa_legislature:provisional_committee_<biennium>_<chamber>_<name>. The "
+                "adopted committee is its own row, joined by `org_lineage`'s succeeded_by. "
+                "No field moved, so `contract_hash` holds",
+            ),
         ),
         min_rows=205,
     ),

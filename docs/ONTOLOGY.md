@@ -43,7 +43,7 @@ would change the meaning of:
 
 - `organizations.org_type` — `legislature | chamber | party | committee | other` today, ungated:
   the structural orgs from `usa_wa_common.orgs.STRUCTURAL_ORGS`, House and Senate committees as
-  `committee`, Joint/`Other` bodies as `other`.
+  `committee` (a provisional one too, #722: `PROVISIONAL_COMMITTEES`, never active), Joint/`Other` bodies as `other`.
 - `roles.role_type` — `state_senator | state_representative | party_member | committee_member`,
   plus `state_senator_elect | state_representative_elect` (#600, the `seat-elect:` roles),
   the four committee officer types (#650) and `president_of_the_senate` (#479), gated; so are `assignments.span_kind` and `org_lineage.slug`.

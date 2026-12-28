@@ -33,7 +33,7 @@ from clearinghouse_domain_legislative.committee_succession import (
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.operators.raw import PendingAttestations
-from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES, STRUCTURAL_ORGS
 
 
 class _InheritYear:
@@ -61,6 +61,18 @@ async def is_registered_committee(session: AsyncSession, source_id: str) -> bool
     """
     if source_id in STRUCTURAL_ORGS or not _WSL_COMMITTEE_ID.fullmatch(source_id):
         return False
+    return await _is_registered_org(session, source_id)
+
+
+async def is_registered_provisional_committee(session: AsyncSession, source_id: str) -> bool:
+    """Whether an id is a declared provisional committee (#722) the registrar has bound.
+
+    Apart from :func:`is_registered_committee` because it is no WSL committee: it may only be
+    succeeded, and no operator seat event may name it."""
+    return source_id in PROVISIONAL_COMMITTEES and await _is_registered_org(session, source_id)
+
+
+async def _is_registered_org(session: AsyncSession, source_id: str) -> bool:
     key = await session.scalar(
         select(RegistryKey.id).where(
             RegistryKey.kind == KIND_ORG,

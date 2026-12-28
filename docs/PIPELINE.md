@@ -259,7 +259,7 @@ registry's row counts.
 
 **Orgs register nightly too** (`registrar.load_org_keys`): singleton clusters
 over every staged committee id (`stg_wsl_committees` ∪ `stg_wsl_meetings`) plus
-`STRUCTURAL_ORGS`. **Roles too** (`registrar.load_role_keys`, #655): one per
+`STRUCTURAL_ORGS` and `PROVISIONAL_COMMITTEES` (#722). **Roles too** (`registrar.load_role_keys`, #655): one per
 slot any span names, rebuilt from staging the way `registry-coverage` rebuilds
 it, so a new member's only seat registers in the member's run. **Legislation
 versions too** (`registrar.load_bill_version_keys`, #28 D5): one `bill_version` per
@@ -390,7 +390,7 @@ SOS citation writer (#412 Q3: published citations exclude SOS by design).
 INV1 rides on `organizations.active` (#428, `organizations` 1.1.0): a committee
 is active when the current biennium's roster wire attests it, a Joint/Other body
 when it met this biennium, a structural org by its declared `STRUCTURAL_ORGS`
-flag. `active` and the open spans both read `spans.current_biennium()`, so the
+flag, a provisional committee (#722) never. `active` and the open spans both read `spans.current_biennium()`, so the
 term flip (2027-01-11, #598) retires the old committees and closes their spans in the
 same build. INV2 (a succeeded or merged predecessor is inactive; `split_from`
 exempt) is **derived** since #447: `org_lineage` publishes the attested links from

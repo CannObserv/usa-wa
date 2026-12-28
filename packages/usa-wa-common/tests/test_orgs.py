@@ -1,6 +1,8 @@
-"""The structural organizations (#309) — the party Orgs the pipeline registers."""
+"""The declared organizations: structural (#309) and provisional committees (#722)."""
 
-from usa_wa_common.orgs import STRUCTURAL_ORGS
+import re
+
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES, STRUCTURAL_ORGS
 from usa_wa_common.parties import PARTY_SLUGS
 
 
@@ -37,3 +39,53 @@ def test_structural_orgs_declare_whether_they_are_active():
         "party-democratic",
         "party-republican",
     }
+
+
+def test_the_provisional_committees_are_the_five_the_caucuses_named():
+    """#722: declared, never derived. An entry is never removed — its registry key never
+    unbinds, and the org would publish nameless — so the ids are pinned here."""
+    assert {
+        source_id: (c.biennium, c.agency, c.printed_name)
+        for source_id, c in PROVISIONAL_COMMITTEES.items()
+    } == {
+        "provisional_committee_2027_28_house_business_and_economic_development": (
+            "2027-28",
+            "House",
+            "Business & Economic Development",
+        ),
+        "provisional_committee_2027_28_house_local_government_and_housing": (
+            "2027-28",
+            "House",
+            "Local Government & Housing",
+        ),
+        "provisional_committee_2027_28_house_state_tribal_and_veterans_affairs": (
+            "2027-28",
+            "House",
+            "State, Tribal & Veterans Affairs",
+        ),
+        "provisional_committee_2027_28_house_tenant_and_consumer_protection": (
+            "2027-28",
+            "House",
+            "Tenant & Consumer Protection",
+        ),
+        "provisional_committee_2027_28_senate_housing_and_local_government": (
+            "2027-28",
+            "Senate",
+            "Housing & Local Government",
+        ),
+    }
+
+
+def test_a_provisional_id_carries_neither_separator_a_span_key_splits_on():
+    """``assignment_id`` splits on colons, an officer discriminator at its first hyphen."""
+    for source_id in PROVISIONAL_COMMITTEES:
+        assert re.fullmatch(r"provisional_committee_[a-z0-9_]+", source_id)
+        assert source_id not in STRUCTURAL_ORGS
+
+
+def test_a_provisional_committee_says_so_in_its_name():
+    """Its status is in the name: ``organizations`` has no status field (#722)."""
+    committee = PROVISIONAL_COMMITTEES[
+        "provisional_committee_2027_28_house_tenant_and_consumer_protection"
+    ]
+    assert committee.name == "Tenant & Consumer Protection (proposed)"

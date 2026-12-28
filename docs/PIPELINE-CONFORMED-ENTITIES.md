@@ -16,7 +16,9 @@ under `USA_WA_PIPELINE_HERMETIC=1` — a missing `DATABASE_URL` fails the build,
 `usa_wa_pipeline.conformed.entities` — person names roster > WSL > PDC with
 newest-attestation-wins, org attributes from the newest biennium's roster wire,
 the newest meeting window's ref for Joint/`Other` (#797), and the synthesized structural orgs —
-legislature, chambers, parties — from `usa_wa_common.orgs.STRUCTURAL_ORGS`).
+legislature, chambers, parties — from `usa_wa_common.orgs.STRUCTURAL_ORGS`; a provisional
+committee (#722) from `PROVISIONAL_COMMITTEES` beside it: `<name> (proposed)`, never `active`,
+bienniums null because no WSL roster lists it).
 An organization's name goes through the same blank screen as a person's
 (#364 CR 5); its `acronym` deliberately does not, because 35 are space-padded
 in the wire and trimming them would restate 35 published values. Its `active`

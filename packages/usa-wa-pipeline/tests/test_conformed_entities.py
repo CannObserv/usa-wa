@@ -792,3 +792,34 @@ def test_a_member_row_still_names_a_president_who_sat() -> None:
     officers = [{"year": 1903, "order": 1, "name": "Dr. John James Smith", "title": "President"}]
     [row] = person_rows(crosswalk, sponsors=[], roster=roster, pdc=[], officers=officers)
     assert row["name_full"] == "John James Smith"
+
+
+def test_a_provisional_committee_is_a_committee_that_is_never_active() -> None:
+    """#722: a caucus named it before the chamber adopted it. Named as proposed, inactive by
+    declaration, and with no biennium: WSL's roster never listed it, not even once WSL lists
+    the adopted committee of the same name, which is its own org."""
+    provisional = "provisional_committee_2027_28_house_local_government_and_housing"
+    adopted = {
+        "committee_id": "36600",
+        "biennium": "2027-28",
+        "name": "Local Government & Housing",
+        "agency": "House",
+    }
+    rows = org_rows(
+        [_org("05A", provisional), _org("05B", "36600")],
+        committees=[adopted],
+        meetings=[],
+        current_biennium="2027-28",
+    )
+    assert rows[0] == {
+        "entity_id": "05A",
+        "name": "Local Government & Housing (proposed)",
+        "long_name": None,
+        "acronym": None,
+        "agency": "House",
+        "org_type": "committee",
+        "first_biennium": None,
+        "last_biennium": None,
+        "active": False,
+    }
+    assert (rows[1]["name"], rows[1]["active"]) == ("Local Government & Housing", True)

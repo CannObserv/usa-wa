@@ -32,10 +32,11 @@ revision first seen on or after day one projects nothing (``after_day_one``).
 **Exact or refused, never fuzzy** (#650, #643), within the revision's chamber and biennium:
 
 - **the committee** by its name, folded for case, spacing and punctuation only, against the
-  biennium's WSL roster (``conformed.printed_names``). A committee WSL has not listed yet —
-  HDC's four new committees and SDC's Housing & Local Government, 2026-12-12 — is refused
-  (``committee_not_listed``) and named; it joins, unchanged, the night WSL lists it, because
-  the registrar registers every listed id. The chair of Senate Rules is the Lt. Governor's
+  biennium's WSL roster (``conformed.printed_names``). A committee declared provisional
+  (#722, ``usa_wa_common.orgs.PROVISIONAL_COMMITTEES``: HDC's four new committees and SDC's
+  Housing & Local Government) binds to its provisional org instead, before and after WSL
+  lists it, so no role re-keys at adoption. Any other committee WSL has not listed is
+  refused (``committee_not_listed``) and named. The chair of Senate Rules is the Lt. Governor's
   by rule (``presiding_officer``): the 2027-28 President opens on day one (#695);
 - **the member, on a slate** (a first name printed) by the first name **and** the surname,
   folded for case, accents and punctuation. Two forms join and are logged
@@ -55,7 +56,8 @@ the join pick. Every row that builds nothing is refused and named (:class:`Proje
 
 **Confirmation** (:func:`confirm_projections`). Once the day-one Journals are read, each
 projected role is matched to the officer role the chamber adopted (650b): ``confirmed``
-(same member, title, committee and qualifier), ``qualifier_differs`` (SDC prints Early
+(same member, title, committee and qualifier; a provisional committee is matched through
+WSL's committee of the same name that biennium), ``qualifier_differs`` (SDC prints Early
 Learning & K-12's vice chairs unqualified, the Journal qualifies them), ``unconfirmed``. A
 biennium with no adopted officer yet is ``pending``.
 """
@@ -82,6 +84,7 @@ from usa_wa_adapter_legislature.role_keys import (
 from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
 from usa_wa_common.names import fold_token, surname_parts
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES
 from usa_wa_pipeline.conformed import printed_names
 from usa_wa_pipeline.conformed.cells import day as _day
 from usa_wa_pipeline.conformed.cells import text as _text
@@ -165,6 +168,12 @@ CAUCUS_DECISIONS: dict[tuple[str, str], CaucusDecision] = {
 }
 #: The decisions table's shape, as a build reads it.
 Decisions = Mapping[tuple[str, str], CaucusDecision]
+
+#: #722: ``(biennium, chamber, folded name) → id`` of each declared provisional committee.
+_PROVISIONAL: dict[tuple[str, str, str | None], str] = {
+    (c.biennium, c.agency, printed_names.name_key(c.printed_name)): c.source_id
+    for c in PROVISIONAL_COMMITTEES.values()
+}
 
 #: Each projected kind → the officer kind the chamber adopts.
 _ADOPTED_KIND = {projected: officer for officer, projected in PROJECTED_OFFICER_KIND.items()}
@@ -490,6 +499,23 @@ def _projectable(
     return kept, unread
 
 
+def _provisional(row: dict[str, Any]) -> str | None:
+    """The declared provisional committee a row prints (#722), if it prints one."""
+    name = printed_names.name_key(_text(row.get("committee_name")) or "")
+    return _PROVISIONAL.get((str(row["biennium"]), str(row["chamber"]), name))
+
+
+def _committee(
+    row: dict[str, Any], committees: printed_names.CommitteeIndex
+) -> tuple[str | None, str | None]:
+    """``(committee id, refusal)``: the provisional committee a row prints, whatever WSL
+    lists, so a role never re-keys at adoption (#722); else WSL's committee of that name."""
+    provisional = _provisional(row)
+    if provisional is not None:
+        return provisional, None
+    return printed_names.committee_for(row, committees, curated={})
+
+
 def _join(
     row: dict[str, Any],
     committees: printed_names.CommitteeIndex,
@@ -497,7 +523,7 @@ def _join(
     table: printed_names.MemberIndex,
 ) -> tuple[str | None, str | None, str | None, str | None]:
     """``(committee id, member id, refusal, name form)`` for a stretch's latest row."""
-    committee, refusal = printed_names.committee_for(row, committees, curated={})
+    committee, refusal = _committee(row, committees)
     if committee is None:
         return None, None, refusal or REFUSAL_COMMITTEE_NOT_LISTED, None
     if printed_names.presiding_chair(row):
@@ -603,13 +629,30 @@ def projected_wires(
     }
 
 
+def provisional_wires(rows: Iterable[dict[str, Any]]) -> dict[str, tuple[str, str]]:
+    """Each declared provisional committee → the ``(source, resource_id)`` of the caucus
+    revision that first prints it (#722): the org's citation. A day's revisions have no
+    order, so its first by id stands. A row staging refused still prints its committee."""
+    first: dict[str, tuple[date, str, str]] = {}
+    for row in rows:
+        committee = _provisional(row)
+        if committee is None:
+            continue
+        printing = (_day(row["seen_on"]), str(row["resource_id"]), str(row["source"]))
+        first[committee] = min(printing, first.get(committee, printing))
+    return {
+        committee: (source, resource_id)
+        for committee, (_, resource_id, source) in sorted(first.items())
+    }
+
+
 def projected_qualifiers(
     rows: Iterable[dict[str, Any]], *, committees: Iterable[dict[str, Any]]
 ) -> dict[str, tuple[str, str | None]]:
     """Each qualified projected role's key → ``(qualifier, None)`` as the caucus prints it, so
     the ``roles`` dimension names it ``Vice Chair-elect, Operating`` (no printed title: the
     projected name is ours, the qualifier the source's). The latest revision printing it
-    wins; a row whose committee WSL has not listed names nothing."""
+    wins; a row whose committee is neither listed nor declared provisional names nothing."""
     index = printed_names.committee_index(committees)
     latest: dict[str, tuple[date, str]] = {}
     for row in rows:
@@ -624,7 +667,7 @@ def projected_qualifiers(
             or not (qualifier and slug)
         ):
             continue
-        committee, _ = printed_names.committee_for(row, index, curated={})
+        committee, _ = _committee(row, index)
         if committee is None:
             continue
         key = committee_officer_role_source_id(
@@ -636,12 +679,29 @@ def projected_qualifiers(
     return {key: (qualifier, None) for key, (_, qualifier) in sorted(latest.items())}
 
 
+def _adopted_committee(committee: str, index: printed_names.CommitteeIndex) -> str:
+    """The id the chamber's officers sit on: a provisional committee's is WSL's of the same
+    name that biennium, where it lists exactly one (#722); any other is its own."""
+    declared = PROVISIONAL_COMMITTEES.get(committee)
+    if declared is None:
+        return committee
+    name = printed_names.name_key(declared.printed_name) or ""
+    listed = index.get((declared.biennium, declared.agency, name), set())
+    return next(iter(listed)) if len(listed) == 1 else committee
+
+
 def confirm_projections(
-    spans: Iterable[TenureSpan], *, officers: Iterable[TenureSpan], report: ProjectedReport
+    spans: Iterable[TenureSpan],
+    *,
+    officers: Iterable[TenureSpan],
+    committees: Iterable[dict[str, Any]],
+    report: ProjectedReport,
 ) -> None:
     """Match each projected span to the officer role its chamber adopted (650b), counting
     ``confirmed`` / ``qualifier_differs`` / ``unconfirmed`` (the last two named), or
-    ``pending`` while the biennium has no adopted officer at all."""
+    ``pending`` while the biennium has no adopted officer at all. ``committees`` (WSL's
+    rosters) names the adopted committee a provisional one became."""
+    index = printed_names.committee_index(committees)
     adopted: dict[tuple[str, str, str, str], set[str | None]] = defaultdict(set)
     bienniums: set[str] = set()
     for span in officers:
@@ -655,7 +715,12 @@ def confirm_projections(
             continue
         committee, slug = parse_committee_officer_span_discriminator(span.discriminator)
         held = adopted.get(
-            (span.start_biennium, span.member_id, _ADOPTED_KIND[span.kind], committee)
+            (
+                span.start_biennium,
+                span.member_id,
+                _ADOPTED_KIND[span.kind],
+                _adopted_committee(committee, index),
+            )
         )
         if held is not None and slug in held:
             report.confirmation["confirmed"] += 1

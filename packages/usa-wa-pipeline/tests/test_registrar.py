@@ -17,7 +17,7 @@ from clearinghouse_core.registry import (
     decide,
     registered_view,
 )
-from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES, STRUCTURAL_ORGS
 from usa_wa_pipeline.conformed.roles import SOURCE as ROLE_SOURCE
 from usa_wa_pipeline.conformed.roles import role_for_span, role_rows
 from usa_wa_pipeline.conformed.spans import (
@@ -255,16 +255,18 @@ def _job_context(db_session, db_path: str) -> JobContext:
     )
 
 
-def test_org_natural_keys_are_every_staged_committee_plus_the_structural_orgs(tmp_path) -> None:
+def test_org_natural_keys_are_every_staged_committee_plus_the_declared_orgs(tmp_path) -> None:
     """The org universe the canonical tier held, derived in the pipeline:
     CommitteeService committees, the meeting-ref-only Joint/Other bodies no
     CommitteeService op carries (committee 36500 on 2026-09-22), and the
-    synthesized structural orgs no wire carries at all."""
+    declared orgs no WSL wire carries: the structural ones, and the provisional
+    committees a caucus named before WSL listed them (#722)."""
     db_path = _pipeline_db(tmp_path, committees=["28240", "31640"], meetings=["31640", "36500"])
     keys = load_org_keys(db_path)
     assert keys == sorted(
         {"usa_wa_legislature:28240", "usa_wa_legislature:31640", "usa_wa_legislature:36500"}
         | {f"usa_wa_legislature:{source_id}" for source_id in STRUCTURAL_ORGS}
+        | {f"usa_wa_legislature:{source_id}" for source_id in PROVISIONAL_COMMITTEES}
     )
 
 
@@ -278,7 +280,7 @@ async def test_the_nightly_job_registers_a_new_org(db_session, tmp_path) -> None
     ctx = _job_context(db_session, db_path)
 
     result = await _registrar_job(ctx)
-    assert result.counters["org_minted"] == 2 + len(STRUCTURAL_ORGS)
+    assert result.counters["org_minted"] == 2 + len(STRUCTURAL_ORGS) + len(PROVISIONAL_COMMITTEES)
     assert result.counters["conflicts"] == 0
     view = await registered_view(db_session, KIND_ORG)
     assert "usa_wa_legislature:36500" in view
@@ -286,7 +288,7 @@ async def test_the_nightly_job_registers_a_new_org(db_session, tmp_path) -> None
 
     again = await _registrar_job(ctx)
     assert again.counters["org_minted"] == 0
-    assert again.counters["org_noops"] == 2 + len(STRUCTURAL_ORGS)
+    assert again.counters["org_noops"] == 2 + len(STRUCTURAL_ORGS) + len(PROVISIONAL_COMMITTEES)
 
 
 def test_bill_version_natural_keys_are_every_staged_version(tmp_path) -> None:

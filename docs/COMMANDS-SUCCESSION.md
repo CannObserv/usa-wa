@@ -114,7 +114,9 @@ candidate report with the canonical tier (#412 PR F). See
 # C2 — record an operator-attested succession link (the judgment layer). Both --subject and
 # --linked are WSL committee Ids that must be registered org keys (usa_wa_legislature:<Id>
 # in registry.entity_keys) — standing, Joint or Other alike (an integer Id, negative for some
-# Other bodies), never a STRUCTURAL_ORGS id
+# Other bodies), never a STRUCTURAL_ORGS id. One exception (#722): --subject of a succeeded_by
+# may be a provisional committee (usa_wa_common.orgs.PROVISIONAL_COMMITTEES), succeeded by the
+# committee WSL listed: --subject provisional_committee_2027_28_house_… --linked <WSL Id>
 # (#445: the registry, so a committee first staged links once the nightly registrar binds
 # it). A typo is a hard error, not a silent no-op link. App-role DML (writes
 # registry.committee_succession_events, and the attestation body to the raw store under

@@ -17,7 +17,8 @@ from clearinghouse_domain_legislative.span_kinds import (
 from clearinghouse_domain_legislative.tenure_spans import TenureSpan
 from usa_wa_common.elections import general_election_day
 from usa_wa_common.legislative_calendar import WA_TERMS
-from usa_wa_pipeline.conformed import projected
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES
+from usa_wa_pipeline.conformed import printed_names, projected
 from usa_wa_pipeline.conformed.capacity import role_period_rows
 from usa_wa_pipeline.conformed.projected import (
     CAUCUS_DECISIONS,
@@ -528,8 +529,8 @@ class TestTheMember:
 class TestTheCommittee:
     def test_a_committee_wsl_does_not_list_yet_is_refused_and_named(self):
         report = ProjectedReport()
-        assert build([row("Business & Economic Development", "April Berg")], report) == []
-        assert report.refusals[0]["committee_name"] == "Business & Economic Development"
+        assert build([row("Space Exploration", "April Berg")], report) == []
+        assert report.refusals[0]["committee_name"] == "Space Exploration"
         assert report.refusals[0]["reason"] == projected.REFUSAL_COMMITTEE_NOT_LISTED
 
     def test_the_senate_rules_chair_is_the_presiding_officers_and_refused(self):
@@ -588,7 +589,7 @@ class TestConfirmation:
     def test_before_day_one_every_projection_is_pending(self):
         report = ProjectedReport()
         spans = build([row("Finance", "April Berg")], report)
-        projected.confirm_projections(spans, officers=[], report=report)
+        projected.confirm_projections(spans, officers=[], committees=COMMITTEES, report=report)
         assert report.counters()["confirmation"] == {"pending": 1}
 
     def test_each_projection_is_confirmed_differently_qualified_or_named(self):
@@ -605,7 +606,9 @@ class TestConfirmation:
             self._adopted("31534", KIND_COMMITTEE_CHAIR, "31643"),
             self._adopted("15809", KIND_COMMITTEE_VICE_CHAIR, "456-operating"),
         ]
-        projected.confirm_projections(spans, officers=officers, report=report)
+        projected.confirm_projections(
+            spans, officers=officers, committees=COMMITTEES, report=report
+        )
         counters = report.counters()
         assert counters["confirmation"] == {
             "confirmed": 1,
@@ -627,7 +630,7 @@ def test_each_projection_s_wires_are_every_revision_that_printed_it():
     rows = [
         row("Finance", "April Berg", sha="emailemail12"),
         row("Finance", "April Berg", seen=date(2026, 12, 9), sha="sitesitesite"),
-        row("Business & Economic Development", "David Berg"),
+        row("Space Exploration", "David Berg"),
     ]
     wires = projected.projected_wires(rows, sponsors=SPONSORS, committees=COMMITTEES, decisions={})
     assert wires == {
@@ -652,3 +655,94 @@ def test_a_stub_lists_no_projected_officer():
     )
     assert spans == []
     assert refusals(report) == [("Shelley Kloba", projected.REFUSAL_MEMBER_NOT_LISTED)]
+
+
+BED = "provisional_committee_2027_28_house_business_and_economic_development"
+HLG = "provisional_committee_2027_28_senate_housing_and_local_government"
+ADOPTED_BED = {
+    "biennium": B,
+    "agency": "House",
+    "committee_id": "36600",
+    "name": "Business and Economic Development",
+}
+
+
+class TestAProvisionalCommittee:
+    """#722: a committee a caucus named and WSL has not listed, declared in
+    ``PROVISIONAL_COMMITTEES``: its officers bind to the provisional org, and stay there."""
+
+    def test_its_officers_bind_to_the_declared_org(self):
+        report = ProjectedReport()
+        span = one(build([row("Business & Economic Development", "April Berg")], report), "31534")
+        assert (span.kind, span.discriminator) == (KIND_COMMITTEE_CHAIR_ELECT, BED)
+        assert (span.valid_to, span.is_active) == (EVE, False)
+        assert report.refusals == []
+
+    def test_a_qualified_title_keeps_its_qualifier(self):
+        rows = [
+            row(
+                "Housing & Local Government",
+                "Stanford",
+                "Vice Chair/Local Government",
+                caucus="sdc",
+            )
+        ]
+        span = one(build(rows), "15809")
+        assert span.discriminator == f"{HLG}-local-government"
+
+    def test_nothing_re_keys_once_wsl_lists_the_committee(self):
+        rows = [row("Business & Economic Development", "April Berg")]
+        after = build_projected_spans(
+            rows, sponsors=SPONSORS, committees=[*COMMITTEES, ADOPTED_BED], decisions={}
+        )
+        assert after == build(rows)
+
+    def test_a_declared_name_binds_in_its_own_chamber_and_biennium_only(self):
+        report = ProjectedReport()
+        rows = [
+            row("Business & Economic Development", "Stanford", caucus="sdc"),
+            row("Housing & Local Government", "April Berg"),
+        ]
+        assert build(rows, report) == []
+        assert {r["reason"] for r in report.refusals} == {projected.REFUSAL_COMMITTEE_NOT_LISTED}
+
+    def test_every_declared_id_is_its_own_printed_name_folded(self):
+        """The id is written out, so it could drift from the name it is matched by."""
+        for source_id, committee in PROVISIONAL_COMMITTEES.items():
+            fold = printed_names.name_key(committee.printed_name)
+            slug = f"{committee.biennium}-{committee.agency.lower()}-{fold}".replace("-", "_")
+            assert source_id == f"provisional_committee_{slug}"
+
+    def test_its_qualified_role_shows_the_caucus_s_qualifier(self):
+        rows = [row("Housing & Local Government", "Stanford", "Vice Chair/Housing", caucus="sdc")]
+        assert projected.projected_qualifiers(rows, committees=COMMITTEES) == {
+            f"committee-vice-chair-elect-role:{HLG}:housing": ("Housing", None)
+        }
+
+    def test_its_wire_is_the_first_revision_printing_it(self):
+        """The earliest day's, by id within the day; a row staging refused still prints it."""
+        first = row(
+            "Business & Economic Development", "April Berg", "Captain", refusal="title_unrecognized"
+        )
+        rows = [
+            row("Business & Economic Development", "April Berg", seen=date(2026, 12, 9)),
+            row("Business & Economic Development", "April Berg", sha="bbbbbbbbbbbb"),
+            first,
+            row("Finance", "April Berg", seen=date(2026, 12, 1)),
+        ]
+        assert projected.provisional_wires(rows) == {
+            BED: ("usa_wa_caucus_hdc", first["resource_id"])
+        }
+
+    @pytest.mark.parametrize(
+        ("listed", "outcome"),
+        [([ADOPTED_BED], {"confirmed": 1}), ([], {"unconfirmed": 1})],
+    )
+    def test_day_one_confirms_it_through_wsl_s_committee_of_that_name(self, listed, outcome):
+        report = ProjectedReport()
+        spans = build([row("Business & Economic Development", "April Berg")], report)
+        adopted = TestConfirmation()._adopted("31534", KIND_COMMITTEE_CHAIR, "36600")
+        projected.confirm_projections(
+            spans, officers=[adopted], committees=[*COMMITTEES, *listed], report=report
+        )
+        assert report.counters()["confirmation"] == outcome
