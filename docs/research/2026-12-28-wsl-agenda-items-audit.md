@@ -148,7 +148,7 @@ Each step waits for its own approval.
   must not lose an hour to that lock, so how the two share WSL is a design question for the build.
 - **Every request** is made one at a time at the 0.5 s interval, with the transport's generic
   User-Agent. The vendored WSDL means no `?wsdl` request.
-- **Nothing is asked twice.** 39 of the 41 recorded meetings were over by more than a day, so their
+- **No final agenda is asked again.** 39 of the 41 recorded meetings were over by more than a day, so their
   answers are final. The harvest adopts the recordings into the raw store under its own resource
   id once it has one; until then they are kept in git.
 
