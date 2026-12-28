@@ -13,7 +13,7 @@ from pathlib import Path
 
 import duckdb
 import pytest
-from ocrfiles_store import OcrTree, Recorder, at, digest
+from ocrfiles_store import ORIGIN, OcrTree, Recorder, _dir_line, _listing, at, digest
 
 import usa_wa_pipeline
 from clearinghouse_core.rawstore import RawStore
@@ -139,6 +139,29 @@ def test_a_title_digest_that_cannot_say_what_its_title_holds_warns(tmp_path, old
     wire = tree.title_digest_wire("15").replace(old, new)
     run.record("rcw-title-digest:15", wire, url="https://x/15.htm", fetched_at=at(1, 9))
     run.close()
+    counts = {gate: _count(tmp_path, gate) for gate in GATES}
+    assert counts == {gate: int(gate == "ocr_titles_undecided.sql") for gate in GATES}
+
+
+def test_a_title_listing_that_names_no_digest_warns_while_it_names_chapters(tmp_path) -> None:
+    """No page says which of them left the code, so a leftover directory's old page publishes as
+    current law. A title with nothing in it has none to doubt, and stays quiet."""
+    tree = _tree()
+    tree.titles["98"] = {}
+    recorder = Recorder(tmp_path, STATUTE)
+    recorder.publish(tree, at(1))
+    name = "RCW  15   TITLE"
+    own = _dir_line(f"{tree.title_dir('15')}{name}/", name).encode()
+    assert own in tree.title_wire("15")
+    bare = _listing(tree.title_dir("98"), [])
+    for hour in (9, 10):
+        run = recorder.store.open_run(run_id=f"bare-{hour}")
+        wires = {"15": tree.title_wire("15").replace(own, b""), "98": bare}
+        for title, wire in wires.items():
+            run.record(f"rcw-title:{title}", wire, url=ORIGIN, fetched_at=at(1, hour))
+        run.close()
+    [fifteen, empty] = ocrfiles.title_rows(recorder.store, STATUTE)
+    assert (fifteen["digest_status"], empty["digest_status"]) == (None, None)
     counts = {gate: _count(tmp_path, gate) for gate in GATES}
     assert counts == {gate: int(gate == "ocr_titles_undecided.sql") for gate in GATES}
 
