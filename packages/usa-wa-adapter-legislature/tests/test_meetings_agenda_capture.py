@@ -12,7 +12,7 @@ from clearinghouse_core.job import JobContext
 from clearinghouse_core.rawstore import RawStore, research_resource_id
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import LOCK_NAME, exclusive_lock
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
-from usa_wa_adapter_legislature.meetings import agenda_capture
+from usa_wa_adapter_legislature.meetings import agenda_capture, agendas
 from usa_wa_adapter_legislature.meetings.agenda_capture import (
     ASKS_PER_RUN,
     UNCHANGED_KEY,
@@ -23,11 +23,16 @@ from usa_wa_adapter_legislature.meetings.agenda_capture import (
     read_asks,
     upcoming_window,
 )
-from usa_wa_adapter_legislature.meetings.agendas import meeting_start, wait_until_clear
+from usa_wa_adapter_legislature.meetings.agendas import (
+    meeting_start,
+    wait_until_clear,
+    wsl_busy,
+)
 from usa_wa_adapter_legislature.resources import (
     meeting_items_resource_id,
     upcoming_meetings_resource_id,
 )
+from usa_wa_common.legislative_calendar import filing_biennium_on
 
 #: 2027-02-10 20:35Z, a Wednesday in session, 12:35 Pacific.
 NOW = datetime(2027, 2, 10, 20, 35, tzinfo=UTC)
@@ -349,6 +354,13 @@ class TestFailures:
         assert rid(1) in store.latest() and LIST in store.latest()
 
 
+async def test_an_agenda_left_past_the_cap_for_three_hours_alerts(store) -> None:
+    wsl = FakeWSL({1: NOW + HOUR * 30, 2: NOW + HOUR * 40})
+    await run(store, wsl)
+    alerts = [(await run(store, wsl, NOW + h * HOUR, cap=1))["alert"] for h in range(1, 5)]
+    assert alerts == [[], [], [rid(2)], []]
+
+
 class TestAlerts:
     """One email when an outage reaches three hours, then one a day: not one an hour."""
 
@@ -418,6 +430,36 @@ class TestWaiting:
 
         reason = await wait_until_clear(lambda: "busy", limit=90, sleep=sleep, every=30)
         assert reason == "busy"
+
+    def test_the_nightly_is_waited_for_and_the_lock_only_then(self, store, monkeypatch) -> None:
+        margins = []
+
+        def conflict(now, *, margin):
+            margins.append(margin)
+            return "the nightly is activating"
+
+        monkeypatch.setattr(agendas, "pipeline_conflict", conflict)
+        lock = store.source_dir / LOCK_NAME
+        assert wsl_busy(lock, HOUR) == "the nightly is activating" and margins == [HOUR]
+        assert wsl_busy(lock, None) is None
+
+    @pytest.mark.parametrize(("hours", "outcome"), [(1, "ok"), (3, "degraded"), (4, "ok")])
+    async def test_a_guard_that_never_clears_is_mailed_like_an_outage(
+        self, store, monkeypatch, hours, outcome
+    ) -> None:
+        monkeypatch.setattr(agenda_capture, "is_idle", lambda *_: False)
+        monkeypatch.setattr(agenda_capture, "wsl_busy", lambda *_: "cannot read the schedule")
+        now = datetime.now(UTC)
+        list_id = upcoming_meetings_resource_id(
+            filing_biennium_on(now.astimezone(agenda_capture.SITE_TZ).date())
+        )
+        seed = store.open_run()
+        seed.record(list_id, b"l", url="u", fetched_at=now - hours * HOUR)
+        seed.close()
+        args = SimpleNamespace(root=str(store.root), wait_minutes=0.0, no_nightly_guard=False)
+        result = await agenda_capture._capture_job(_context(args))
+        assert result.outcome == outcome
+        assert result.counters["paused"] == "cannot read the schedule"
 
     async def test_a_held_lock_pauses_the_job_without_a_request(self, store, monkeypatch) -> None:
         seed = store.open_run()
