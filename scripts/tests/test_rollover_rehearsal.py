@@ -134,6 +134,20 @@ def test_the_text_store_is_read_where_it_is(rehearse, source, tmp_path) -> None:
     assert _env(lines, stage)["USA_WA_TEXT_ROOT"] == f"{tmp_path}/elsewhere"
 
 
+def test_the_kept_text_receipt_is_copied_beside_the_scratch_build(rehearse, source) -> None:
+    """#748: the nightly falls back to the receipt it kept when the backup's is refused. A
+    rehearsal without that copy would confirm no text, and the floor on
+    legislative_document_versions would refuse a publish production would make."""
+    code, lines, scratch = rehearse("replay")
+    assert code == 0, "\n".join(lines)  # a host that has kept none still rehearses
+    assert not (scratch / "text-receipt.json").exists()
+
+    (source / "data" / "text-receipt.json").write_text('{"kept": true}')
+    code, lines, scratch = rehearse("replay")
+    assert code == 0, "\n".join(lines)
+    assert (scratch / "text-receipt.json").read_text() == '{"kept": true}'
+
+
 def test_the_scratch_dir_starts_as_a_copy_of_production(rehearse, source) -> None:
     """The shrink gate compares against today's catalog, so it is copied too."""
     _code, _lines, scratch = rehearse("empty")
