@@ -17,6 +17,7 @@ the repo, so these fail when the two drift:
 - a job with no timeout, any permission beyond ``contents: read``, or a secret;
 - a job off ``ubuntu-24.04``, the host's release;
 - a ``test`` job that narrows the default tier or drops the coverage floor;
+- a Postgres log step that a timed-out job skips (#801);
 - an image pulled from Docker Hub (skills#793), whether the workflow names it or
   ``scripts/ci_service.sh`` would pull it (skills#854);
 - a ``scripts/ci_service.sh`` edited by hand. One older than the vendored skill's
@@ -393,6 +394,25 @@ def test_the_test_database_is_one_the_suite_accepts() -> None:
         f"not the copy these tests read, `{RUN_SERVICE.strip()}`: {starts}"
     )
     assert_test_url_safety(_jobs()["test"]["env"]["TEST_DATABASE_URL"])
+
+
+def test_the_postgres_log_prints_whenever_the_job_did_not_pass() -> None:
+    """GitHub cancels a job that reaches `timeout-minutes`, and `failure()` is false
+    in a cancelled job, so a test stuck on a lock would leave no server log (#801)."""
+    logs = [step for step in _jobs()["test"]["steps"] if "docker logs" in _run(step)]
+    assert [step.get("if") for step in logs] == [
+        "${{ !success() && steps.postgres.outcome == 'success' }}"
+    ]
+
+
+def test_the_postgres_log_names_a_lock_wait() -> None:
+    """`log_lock_waits` is off by default in 16, and then a wait leaves no line in the
+    log (#801). Set before the first step that connects as the suite does."""
+    runs = [_run(step) for step in _jobs()["test"]["steps"]]
+    setting = [i for i, run in enumerate(runs) if "SET log_lock_waits = on" in run]
+    assert len(setting) == 1 and "pg_reload_conf()" in runs[setting[0]]
+    first = next(i for i, run in enumerate(runs) if "alembic" in run or "pytest" in run)
+    assert setting[0] < first
 
 
 def test_no_image_is_pulled_from_docker_hub() -> None:
