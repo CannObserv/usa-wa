@@ -16,7 +16,7 @@ from clearinghouse_domain_legislative.span_kinds import (
     OFFICER_KINDS,
     PROJECTED_OFFICER_KINDS,
 )
-from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES, STRUCTURAL_ORGS
 
 
 def party_role_source_id(slug: str) -> str:
@@ -40,21 +40,29 @@ def qualifier_slug(qualifier: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", qualifier.lower().replace("&", " and ")).strip("-")
 
 
+def _require_committee_id(committee_source_id: str) -> str:
+    """The id, if an officer span may sit on it: a WSL ``Id``, or a declared provisional
+    committee's (#722). Neither holds a hyphen, so a discriminator splits at its first."""
+    if not committee_source_id.isdigit() and committee_source_id not in PROVISIONAL_COMMITTEES:
+        raise ValueError(
+            f"committee id {committee_source_id!r} is neither numeric nor a declared "
+            "provisional committee"
+        )
+    return committee_source_id
+
+
 def committee_officer_span_discriminator(committee_source_id: str, slug: str | None) -> str:
     """An officer span's discriminator: the committee's WSL ``Id``, then ``-<qualifier slug>``
-    when the title has one (``4024-operating``). The id is numeric, so the parse splits at
-    its first hyphen; any other id is refused rather than made ambiguous."""
-    if not committee_source_id.isdigit():
-        raise ValueError(f"committee id {committee_source_id!r} is not numeric")
+    when the title has one (``4024-operating``). The id holds no hyphen, so the parse splits
+    at the first; any other id is refused rather than made ambiguous."""
+    _require_committee_id(committee_source_id)
     return committee_source_id if slug is None else f"{committee_source_id}-{slug}"
 
 
 def parse_committee_officer_span_discriminator(discriminator: str) -> tuple[str, str | None]:
     """``4024-operating`` → ``("4024", "operating")``; ``902`` → ``("902", None)``."""
     committee_source_id, _, slug = discriminator.partition("-")
-    if not committee_source_id.isdigit():
-        raise ValueError(f"committee id {committee_source_id!r} is not numeric")
-    return committee_source_id, slug or None
+    return _require_committee_id(committee_source_id), slug or None
 
 
 def committee_officer_role_source_id(kind: str, discriminator: str) -> str:

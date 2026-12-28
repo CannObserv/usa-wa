@@ -220,8 +220,8 @@ no code change**; a renamed committee or member is refused by name until curated
 officer it names is a *projected* role, `committee-<title>-elect-role:<committee id>[:<qualifier>]`
 (`Chair-elect`, `Vice Chair-elect`), beside the officer role the chamber adopts on day one,
 never instead of it. The joins are `printed_names`', exact or refused, inside the revision's
-chamber and biennium: the committee by its folded name (`committee_not_listed`: a committee WSL
-has not listed, #722); a table row (SDC prints surnames) by surname plus initial; a slate row
+chamber and biennium: the committee by its folded name (a declared provisional committee first, #722, below;
+else `committee_not_listed`: a committee WSL has not listed); a table row (SDC prints surnames) by surname plus initial; a slate row
 by first name **and** surname, where a first name that is only the first word of WSL's
 (`Monica Jurado Stonier`) or a surname that is one part of a compound (#713) matches, logged
 `projected_name_form_match`, and one curated alias (`PROJECTED_NAME_ALIASES`) names what the
@@ -242,6 +242,16 @@ span is cited. `registry_coverage` reports all of it under `committee_officers.p
 caucus, with the caucuses no revision is held for (`without_revision`) — counted, never gated.
 After day one, `confirmation` counts each span against the adopted officers (`confirmed`,
 `qualifier_differs`, `unconfirmed`), named, never gated.
+
+**A committee WSL has not listed yet is its own organization** (#722, owner 2026-12-13).
+`usa_wa_common.orgs.PROVISIONAL_COMMITTEES` declares each by biennium, chamber and printed name:
+five for 2027-28. Its projected officers bind to the provisional org, matched by folded name, and
+stay there once WSL lists the committee, so nothing re-keys. The org is never active, and is cited
+at the first revision printing it. `confirmation` compares its officers with WSL's committee of
+the same name that biennium; under another name they read `unconfirmed`. When the chamber adopts
+it, an operator records `succeeded_by` ([`COMMANDS-SUCCESSION.md`](COMMANDS-SUCCESSION.md)); one
+never adopted gets no link. A committee nobody declared is still refused. Never remove an entry:
+its registry key never unbinds, and the org would publish nameless.
 
 **The President of the Senate is the members PDF's table, curated** (#479,
 `conformed/presidents.py`). `stg_roster_officers` stages the *Presidents of the Senate* table of

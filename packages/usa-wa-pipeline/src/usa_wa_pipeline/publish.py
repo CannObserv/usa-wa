@@ -334,7 +334,11 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "naming it, its end the eve of day one, or, when a later revision of the same "
         "caucus drops it, a dated window before that revision."
     ),
-    "span_discriminator": FieldDoc("What the span is scoped to: an LD, a position, a committee."),
+    "span_discriminator": FieldDoc(
+        "What the span is scoped to: an LD, a position, a committee. A committee is its WSL "
+        "id, or for a projected officer (committee-*-elect) of a committee WSL had not listed "
+        "(#722), a provisional_committee_... id, which is not numeric."
+    ),
     "span_start_biennium": FieldDoc(
         "The biennium the tenure was first attested in; part of span_key."
     ),
@@ -432,7 +436,10 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
     ),
     "span_kind": FieldDoc("The span_kind of the tenures that fill it."),
     "span_discriminator": FieldDoc("The span_discriminator of the tenures that fill it."),
-    "org_source_id": FieldDoc("The organization the slot belongs to, by its source id."),
+    "org_source_id": FieldDoc(
+        "The organization the slot belongs to, by its source id: text, not always a number "
+        "(usa_wa_senate; #722, provisional_committee_...)."
+    ),
     "org_entity_id": FieldDoc("The organization's registry ULID."),
     "district": FieldDoc("The legislative district number; null off a district seat."),
     "qualifier": FieldDoc(
@@ -1501,6 +1508,26 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "#447: `active` is also false for a succeeded or merged predecessor "
                 "(INV2, derived from `org_lineage`). No field moved, so `contract_hash` "
                 "holds; the minor says the column's meaning narrowed",
+            ),
+            ContractRelease(
+                "1.3.0",
+                (
+                    "entity_id",
+                    "name",
+                    "long_name",
+                    "acronym",
+                    "agency",
+                    "org_type",
+                    "first_biennium",
+                    "last_biennium",
+                    "active",
+                ),
+                "#722: provisional committees — a committee a caucus names before the "
+                "chamber adopts it and WSL lists it: org_type committee, `name` ending "
+                "(proposed), never `active`, both bienniums null, source id "
+                "provisional_committee_<biennium>_<chamber>_<name>, not a number. The "
+                "adopted committee is its own row, joined by `org_lineage`'s succeeded_by. "
+                "No field moved, so `contract_hash` holds",
             ),
         ),
         min_rows=205,

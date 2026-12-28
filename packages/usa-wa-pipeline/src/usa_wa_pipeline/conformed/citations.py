@@ -19,7 +19,8 @@ citation rows.
   Merge tombstones are followed: a citation pointing at a retired entity is a
   dangling one, and the tombstone is the only re-point signal a consumer gets.
 - **organization** — the committee-roster, committee-membership and meeting
-  wires that name the committee.
+  wires that name the committee; for a provisional committee (#722), which no WSL
+  wire names, the caucus revision that first prints it.
 - **assignment** — **one citation per biennium the span covers**, at the wire
   that attests that biennium. This is the incumbent rule unchanged: it is what
   ``span_emit._ensure_citations`` did at emit time, moved to build time. The
@@ -160,6 +161,9 @@ class CitationInputs:
     projected_wires: dict[tuple[str, str, str, str], set[tuple[str, str]]] = field(
         default_factory=dict
     )
+    #: #722: each provisional committee's id → the caucus revision that first prints it
+    #: (``projected.provisional_wires``).
+    provisional_wires: dict[str, tuple[str, str]] = field(default_factory=dict)
 
 
 def _text(value: Any) -> str | None:
@@ -332,6 +336,10 @@ def citation_rows(inputs: CitationInputs) -> tuple[list[dict[str, Any]], dict[st
             entity = org_by_key.get(f"{SOURCE}:{_text(row.get('committee_id'))}")
             if entity:
                 cite(ENTITY_ORG, entity, wire)
+    for source_id, wire in inputs.provisional_wires.items():
+        entity = org_by_key.get(f"{SOURCE}:{source_id}")
+        if entity:
+            cite(ENTITY_ORG, entity, wire)
 
     # ---- assignments ---------------------------------------------------
     # Indexed by exactly the key each family's spans are keyed on, so an

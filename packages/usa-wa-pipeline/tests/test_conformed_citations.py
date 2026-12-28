@@ -978,3 +978,18 @@ def test_a_projected_officer_span_cites_every_revision_that_printed_it() -> None
     )
     assert _cited(rows, "assignment", "100:committee-chair-elect:31643:2027-28") == {slate, post}
     assert counters["uncited_assignments"] == 0
+
+
+def test_a_provisional_committee_is_cited_by_the_revision_that_first_prints_it() -> None:
+    """#722: the org rests on a caucus revision, so it stays inside the zero gate."""
+    provisional = "provisional_committee_2027_28_house_tenant_and_consumer_protection"
+    wire = ("usa_wa_caucus_hdc", "coc:2027-28:2026-12-07:x:email/1")
+    crosswalk = [_key(f"{WSL}:{provisional}", ORG_A)]
+    rows, counters = citation_rows(
+        _inputs(org_crosswalk=crosswalk, provisional_wires={provisional: wire})
+    )
+    assert _cited(rows, "organization", ORG_A) == {wire}
+    assert counters["uncited_organizations"] == 0
+
+    _, counters = citation_rows(_inputs(org_crosswalk=crosswalk))
+    assert counters["uncited_organizations"] == 1

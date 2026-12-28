@@ -47,7 +47,7 @@ from clearinghouse_core.registry import (
     registered_view,
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
-from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES, STRUCTURAL_ORGS
 from usa_wa_pipeline.conformed.legislation import bill_version_natural_key
 from usa_wa_pipeline.conformed.roles import role_natural_keys
 from usa_wa_pipeline.conformed.spans import (
@@ -227,12 +227,13 @@ def malformed_sponsor_ids(db_path: str) -> list[str]:
 
 
 def load_org_keys(db_path: str) -> list[str]:
-    """Org natural keys: every committee staging attests, plus the structural orgs.
+    """Org natural keys: every committee staging attests, plus the declared orgs.
 
     The same universe the canonical tier held (220/220 on 2026-09-22):
     CommitteeService committees, the Joint/``Other`` bodies only a meeting ref
     carries, and the synthesized legislature/chambers/parties no wire carries
-    at all. Before this pass existed only the one-shot seed registered orgs, so
+    at all. #722 adds the declared provisional committees, which only a caucus
+    slate names. Before this pass existed only the one-shot seed registered orgs, so
     the first committee born after it — Joint committee 36500, 2026-09-22 —
     stayed unregistered and failed ``parity-registry``.
     """
@@ -244,7 +245,8 @@ def load_org_keys(db_path: str) -> list[str]:
         ).fetchall()
     finally:
         con.close()
-    source_ids = {str(row[0]) for row in rows if row[0] is not None} | set(STRUCTURAL_ORGS)
+    source_ids = {str(row[0]) for row in rows if row[0] is not None}
+    source_ids |= set(STRUCTURAL_ORGS) | set(PROVISIONAL_COMMITTEES)
     return [f"{ORG_SOURCE}:{source_id}" for source_id in sorted(source_ids)]
 
 
