@@ -190,7 +190,8 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   (`valid_from_latest`, the field a consumer that stores one date takes); the end is the eve of day one (`dated`), or, when a later revision of
   the same caucus drops it from a committee that revision prints, a window from the last revision
   naming it to the eve of the one dropping it. The adopted officer, from day one, is the
-  `committee-chair` span above: a separate role, joined by committee and member.
+  `committee-chair` span above: a separate role, joined by committee and member — for a
+  provisional committee (#722), through its `succeeded_by` in `org_lineage`, once recorded.
 - **The President of the Senate (#479)** — `span_kind` `president` on
   `president-role:usa_wa_senate` (`role_type` `president_of_the_senate`, the Senate org): one
   span per session the members PDF's *Presidents of the Senate* table prints, 1889 on, the term's
