@@ -2194,9 +2194,9 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         fields=MEETING_COMMITTEE_FIELDS,
         partition_by="biennium",
     ),
-    # #748: the text itself, one row per version the bucket is confirmed to hold. No floor yet,
-    # on purpose: it is measured from the first nightly that builds all of 2025-26, and until
-    # then test_every_published_dataset_declares_a_floor holds the merge.
+    # #748: the text itself, one row per version the bucket is confirmed to hold. The floor is
+    # about 95% of the 2026-12-28 build (19,954 rows: 2023-24, 2025-26 and 2027-28 so far); the
+    # count only grows, as the history run adds bienniums.
     PublishedDataset(
         "legislative_document_versions",
         "conformed",
@@ -2208,7 +2208,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 "per biennium",
             ),
         ),
-        min_rows=None,
+        min_rows=18900,
         fields=DOCUMENT_VERSION_FIELDS,
         partition_by="biennium",
     ),
