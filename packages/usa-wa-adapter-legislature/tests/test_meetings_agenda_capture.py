@@ -1,0 +1,427 @@
+"""The hourly agenda capture (#67): which agendas are asked, when, and what is kept."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
+
+import pytest
+
+from clearinghouse_core.job import JobContext
+from clearinghouse_core.rawstore import RawStore, research_resource_id
+from usa_wa_adapter_legislature.committee_actions.raw_backfill import LOCK_NAME, exclusive_lock
+from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+from usa_wa_adapter_legislature.meetings import agenda_capture
+from usa_wa_adapter_legislature.meetings.agenda_capture import (
+    ASKS_PER_RUN,
+    UNCHANGED_KEY,
+    Asks,
+    alert_due,
+    capture,
+    is_due,
+    meeting_start,
+    read_asks,
+    upcoming_window,
+    wait_until_clear,
+)
+from usa_wa_adapter_legislature.resources import (
+    meeting_items_resource_id,
+    upcoming_meetings_resource_id,
+)
+
+#: 2027-02-10 20:35Z, a Wednesday in session, 12:35 Pacific.
+NOW = datetime(2027, 2, 10, 20, 35, tzinfo=UTC)
+#: 2027-06-09, out of session.
+JUNE = datetime(2027, 6, 9, 20, 35, tzinfo=UTC)
+HOUR = timedelta(hours=1)
+DAY = timedelta(days=1)
+LIST = upcoming_meetings_resource_id("2027-28")
+FULL = "committee-meetings:2026-12-07:2028-12-03"
+
+
+class Killed(BaseException):
+    """What an ``except Exception`` lets past."""
+
+
+def rid(agenda_id: int) -> str:
+    return meeting_items_resource_id(agenda_id)
+
+
+def wire_date(moment: datetime) -> datetime:
+    """An aware instant as WSL serves it: naive, on the Pacific clock."""
+    return moment.astimezone(agenda_capture.SITE_TZ).replace(tzinfo=None)
+
+
+class FakeWSL:
+    """Lists ``meetings`` (agenda id → start) and answers each agenda with ``items[id]``."""
+
+    def __init__(self, meetings, items=None, *, fail=(), list_fails=False, unparsed=()) -> None:
+        self.meetings = dict(meetings)
+        self.items = dict(items or {})
+        self.fail = set(fail)
+        self.list_fails = list_fails
+        self.unparsed = set(unparsed)
+        self.windows: list[tuple[datetime, datetime]] = []
+        self.asked: list[int] = []
+        self.last_wire: bytes | None = None
+
+    async def fetch_committee_meetings(self, begin, end):
+        self.last_wire = None
+        self.windows.append((begin, end))
+        if self.list_fails:
+            raise TimeoutError("WSL")
+        records = [
+            {"AgendaId": agenda_id, "Date": wire_date(start)}
+            for agenda_id, start in self.meetings.items()
+        ]
+        self.last_wire = repr(sorted(self.meetings.items())).encode()
+        return SimpleNamespace(wire=self.last_wire, records=records, content_type="text/xml")
+
+    async def fetch_committee_meeting_items(self, agenda_id):
+        self.last_wire = None
+        self.asked.append(agenda_id)
+        if agenda_id in self.fail:
+            raise TimeoutError("WSL")
+        body = self.items.get(agenda_id, "none")
+        self.last_wire = f"<GetCommitteeMeetingItemsResponse>{body}</>".encode()
+        if agenda_id in self.unparsed:
+            raise ValueError("an element the vendored binding does not know")
+        return SimpleNamespace(wire=self.last_wire, records=[], content_type="text/xml")
+
+
+@pytest.fixture
+def store(tmp_path) -> RawStore:
+    store = RawStore(tmp_path, WSL_SOURCE_SLUG)
+    store.source_dir.mkdir(parents=True)
+    return store
+
+
+async def run(store, wsl, now=NOW, **kwargs):
+    kwargs.setdefault("parse_meetings", lambda wire: [])
+    return await capture(store, wsl, now=now, **kwargs)
+
+
+def entries(store, resource_id):
+    return [
+        entry
+        for path in store.manifest_paths()
+        for entry in store.read_manifest(path)["entries"]
+        if entry["resource_id"] == resource_id
+    ]
+
+
+class TestWhenAnAgendaIsAsked:
+    def test_hourly_in_session_within_a_week(self) -> None:
+        start = NOW + 7 * DAY
+        assert is_due(start, NOW - HOUR, NOW, in_session=True)
+        assert not is_due(start, NOW - timedelta(minutes=20), NOW, in_session=True)
+
+    def test_daily_further_out_and_out_of_session(self) -> None:
+        far = NOW + 8 * DAY
+        assert not is_due(far, NOW - 2 * HOUR, NOW, in_session=True)
+        assert is_due(far, NOW - DAY, NOW, in_session=True)
+        near = NOW + DAY
+        assert not is_due(near, NOW - 2 * HOUR, NOW, in_session=False)
+        assert is_due(near, NOW - DAY, NOW, in_session=False)
+
+    def test_a_few_minutes_of_timer_jitter_do_not_cost_an_hour_or_a_day(self) -> None:
+        short = timedelta(minutes=3)
+        assert is_due(NOW, NOW - HOUR + short, NOW, in_session=True)
+        assert is_due(NOW, NOW - DAY + short, NOW, in_session=False)
+
+    def test_still_hourly_for_a_day_after_the_meeting(self) -> None:
+        start = NOW - 27 * HOUR
+        assert is_due(start, NOW - HOUR, NOW, in_session=True)
+
+    def test_one_last_ask_once_it_is_closed_and_then_never_again(self) -> None:
+        """Closed is 28 hours past the start: a day past the end of a four-hour meeting."""
+        start = NOW - 28 * HOUR
+        assert is_due(start, NOW - timedelta(minutes=5), NOW, in_session=False)
+        assert not is_due(start, NOW, NOW + HOUR, in_session=True)
+        assert not is_due(start, NOW, NOW + DAY, in_session=False)
+
+    def test_the_last_ask_survives_a_two_day_outage(self) -> None:
+        start = NOW - 60 * HOUR
+        assert is_due(start, NOW - 50 * HOUR, NOW, in_session=True)
+
+    def test_a_long_closed_meeting_with_an_answer_is_left_alone(self) -> None:
+        """Its last ask is past what :func:`read_asks` reads back: only its last *change* is
+        known, which must not look like an unasked agenda every hour."""
+        start = NOW - 20 * DAY
+        assert not is_due(start, NOW - 30 * DAY, NOW, in_session=True)
+
+    def test_a_meeting_never_asked_is_due_however_old(self) -> None:
+        assert is_due(NOW - 90 * DAY, None, NOW, in_session=False)
+
+
+class TestMeetingStart:
+    def test_wsl_serves_the_pacific_clock_without_an_offset(self) -> None:
+        assert meeting_start(datetime(2027, 1, 11, 8)) == datetime(2027, 1, 11, 16, tzinfo=UTC)
+        assert meeting_start(datetime(2027, 7, 1, 8)) == datetime(2027, 7, 1, 15, tzinfo=UTC)
+
+    def test_midnight_is_a_day_with_no_stated_time_so_it_closes_from_the_days_end(self) -> None:
+        assert meeting_start(datetime(2027, 1, 11)) == datetime(2027, 1, 12, 8, tzinfo=UTC)
+
+    def test_wsls_null_date_is_none(self) -> None:
+        assert meeting_start(datetime(1, 1, 1)) is None
+        assert meeting_start(None) is None
+
+
+async def test_a_first_run_keeps_the_list_and_every_agenda(store) -> None:
+    wsl = FakeWSL({1: NOW + DAY, 2: NOW - 3 * HOUR}, {1: "a", 2: "b"})
+    counters = await run(store, wsl)
+    assert wsl.asked == [2, 1]  # nearest first
+    assert counters["new"] == 2 and counters["errors"] == 0
+    assert store.read_object(store.latest()[rid(1)]["sha256"]).count(b"a</>") == 1
+    [listed] = entries(store, LIST)
+    assert "begin=2027-02-08&end=2027-02-18" in listed["url"]
+
+
+async def test_the_list_window_runs_from_two_days_back_to_eight_ahead(store) -> None:
+    assert upcoming_window(NOW) == (
+        datetime(2027, 2, 8),
+        datetime(2027, 2, 18, 23, 59, 59),
+    )
+
+
+async def test_an_unchanged_answer_is_an_id_on_the_list_not_an_entry(store) -> None:
+    wsl = FakeWSL({1: NOW + DAY}, {1: "a"})
+    await run(store, wsl)
+    counters = await run(store, wsl, NOW + HOUR)
+    assert counters["unchanged"] == 1
+    assert len(entries(store, rid(1))) == 1
+    assert entries(store, LIST)[-1][UNCHANGED_KEY] == [1]
+
+
+async def test_every_change_is_kept_including_a_change_back(store) -> None:
+    wsl = FakeWSL({1: NOW + DAY}, {1: "a"})
+    for hour, body in enumerate(["a", "b", "a"]):
+        wsl.items[1] = body
+        counters = await run(store, wsl, NOW + hour * HOUR)
+    assert counters["changed"] == 1
+    kept = [store.read_object(e["sha256"]) for e in entries(store, rid(1))]
+    assert [wire.split(b">")[1][:1] for wire in kept] == [b"a", b"b", b"a"]
+    assert store.latest()[rid(1)]["sha256"] == entries(store, rid(1))[0]["sha256"]
+
+
+async def test_out_of_session_it_asks_once_a_day_and_nothing_in_between(store) -> None:
+    wsl = FakeWSL({1: JUNE + 3 * DAY}, {1: "a"})
+    await run(store, wsl, JUNE)
+    manifests = len(store.manifest_paths())
+    idle = await run(store, wsl, JUNE + HOUR)
+    assert idle["idle"] and wsl.asked == [1] and len(wsl.windows) == 1
+    assert len(store.manifest_paths()) == manifests
+    await run(store, wsl, JUNE + DAY)
+    assert wsl.asked == [1, 1]
+
+
+async def test_a_meeting_the_nightly_lists_further_out_is_asked_daily(store) -> None:
+    """The hourly list covers ten days; the nightly's covers the biennium."""
+    seed = store.open_run()
+    seed.record(FULL, b"full", url="u", fetched_at=NOW - 12 * HOUR)
+    seed.close()
+    far = {"AgendaId": 9, "Date": wire_date(NOW + 40 * DAY)}
+    wsl = FakeWSL({})
+
+    def parse(wire):
+        assert wire == b"full"
+        return [far]
+
+    await run(store, wsl, parse_meetings=parse)
+    await run(store, wsl, NOW + HOUR, parse_meetings=parse)
+    assert wsl.asked == [9]
+
+
+async def test_the_hourly_list_overrides_the_nightlys_time(store) -> None:
+    seed = store.open_run()
+    seed.record(FULL, b"full", url="u", fetched_at=NOW - 12 * HOUR)
+    seed.close()
+    wsl = FakeWSL({9: NOW + DAY})
+    parse = lambda wire: [{"AgendaId": 9, "Date": wire_date(NOW + 40 * DAY)}]  # noqa: E731
+    await run(store, wsl, parse_meetings=parse)
+    await run(store, wsl, NOW + HOUR, parse_meetings=parse)
+    assert wsl.asked == [9, 9]
+
+
+async def test_the_audits_recordings_are_adopted_not_asked_again(store) -> None:
+    """39 of the 41 agendas the audit fetched are closed: their answers are final."""
+    seed = store.open_run()
+    recorded = datetime(2026, 12, 28, 21, 29, tzinfo=UTC)
+    for agenda_id in (34145, 34329):
+        seed.record(
+            research_resource_id(67, f"items_{agenda_id}"),
+            f"<{agenda_id}>".encode(),
+            url="https://wsl",
+            fetched_at=recorded,
+        )
+    seed.close()
+    now = datetime(2027, 1, 5, 20, 35, tzinfo=UTC)
+    wsl = FakeWSL(
+        {34145: datetime(2026, 12, 15, 18, tzinfo=UTC), 34329: now + 2 * DAY}, {34329: "new"}
+    )
+    counters = await run(store, wsl, now)
+    assert counters["adopted"] == 2
+    assert wsl.asked == [34329]  # still open, so asked too
+    assert [e["fetched_at"][:10] for e in entries(store, rid(34145))] == ["2026-12-28"]
+    assert len(entries(store, rid(34329))) == 2
+
+
+async def test_an_answer_the_binding_rejects_is_still_kept(store) -> None:
+    """WSL adding a field must not blind the capture: the wire is the record."""
+    wsl = FakeWSL({1: NOW + DAY}, {1: "a"}, unparsed=[1])
+    counters = await run(store, wsl)
+    assert counters["unparsed"] == 1 and counters["errors"] == 0
+    assert entries(store, rid(1))[0]["status"] == "ok"
+
+
+class TestFailures:
+    async def test_a_failed_ask_is_recorded_and_asked_again_next_hour(self, store) -> None:
+        wsl = FakeWSL({1: NOW + DAY, 2: NOW + 2 * DAY}, fail=[1])
+        counters = await run(store, wsl)
+        assert counters["errors"] == 1 and wsl.asked == [1, 2]
+        assert entries(store, rid(1))[0]["status"] == "err"
+        await run(store, wsl, NOW + timedelta(minutes=5))
+        assert wsl.asked == [1, 2, 1]
+
+    async def test_three_failures_in_a_row_stop_the_run(self, store) -> None:
+        """An outage costs four requests an hour, not one per agenda at 30 s each."""
+        meetings = {i: NOW + i * HOUR for i in range(1, 20)}
+        wsl = FakeWSL(meetings, fail=meetings)
+        counters = await run(store, wsl)
+        assert len(wsl.asked) == 3 and counters["stopped"]
+
+    async def test_a_dead_list_leaves_the_nightlys_to_work_from(self, store) -> None:
+        seed = store.open_run()
+        seed.record(FULL, b"full", url="u", fetched_at=NOW - 12 * HOUR)
+        seed.close()
+        wsl = FakeWSL({}, list_fails=True)
+        counters = await run(
+            store,
+            wsl,
+            parse_meetings=lambda wire: [{"AgendaId": 9, "Date": wire_date(NOW + DAY)}],
+        )
+        assert wsl.asked == [9] and counters["errors"] == 1
+        assert entries(store, LIST)[0]["status"] == "err"
+
+    async def test_past_the_cap_the_nearest_meetings_win_and_the_rest_are_counted(
+        self, store
+    ) -> None:
+        wsl = FakeWSL({i: NOW + i * HOUR for i in range(1, 6)})
+        counters = await run(store, wsl, cap=3)
+        assert wsl.asked == [1, 2, 3] and counters["over_cap"] == 2
+        assert ASKS_PER_RUN == 200  # the budget posted on #67, 2026-12-28
+
+    async def test_a_dated_meeting_beside_an_undated_one(self, store) -> None:
+        wsl = FakeWSL({1: NOW + DAY})
+        parse = lambda wire: [{"AgendaId": 5, "Date": datetime(1, 1, 1)}]  # noqa: E731
+        seed = store.open_run()
+        seed.record(FULL, b"full", url="u", fetched_at=NOW)
+        seed.close()
+        counters = await run(store, wsl, parse_meetings=parse)
+        assert counters["undated"] == 1 and wsl.asked == [1]
+
+    async def test_a_crash_still_leaves_what_was_fetched(self, store) -> None:
+        wsl = FakeWSL({1: NOW + DAY, 2: NOW + 2 * DAY})
+        answer = wsl.fetch_committee_meeting_items
+
+        async def dies(agenda_id):
+            if agenda_id == 2:
+                raise Killed
+            return await answer(agenda_id)
+
+        wsl.fetch_committee_meeting_items = dies
+        with pytest.raises(Killed):
+            await run(store, wsl)
+        assert rid(1) in store.latest() and LIST in store.latest()
+
+
+class TestAlerts:
+    """One email when an outage reaches three hours, then one a day: not one an hour."""
+
+    def test_the_hours_that_alert(self) -> None:
+        alerts = [h for h in range(60) if alert_due(h * HOUR)]
+        assert alerts == [3, 27, 51]
+
+    def test_jitter_skips_no_alert(self) -> None:
+        assert alert_due(3 * HOUR - timedelta(minutes=1))
+        assert not alert_due(4 * HOUR + timedelta(minutes=1))
+
+    async def test_a_failure_alerts_from_when_it_began(self, store) -> None:
+        wsl = FakeWSL({1: NOW + DAY}, fail=[1])
+        alerts = [(await run(store, wsl, NOW + h * HOUR))["alert"] for h in range(6)]
+        assert alerts == [[], [], [], [rid(1)], [], []]
+
+    async def test_a_good_answer_resets_the_clock(self, store) -> None:
+        wsl = FakeWSL({1: NOW + DAY}, fail=[1])
+        for hour in range(2):
+            await run(store, wsl, NOW + hour * HOUR)
+        wsl.fail = set()
+        await run(store, wsl, NOW + 2 * HOUR)
+        wsl.fail = {1}
+        assert (await run(store, wsl, NOW + 3 * HOUR))["alert"] == []
+
+
+def test_read_asks_reads_only_recent_manifests(store) -> None:
+    old = store.open_run("20270101T000000-aaaaaa")
+    old.record(LIST, b"l", url="u", fetched_at=NOW - 40 * DAY, extra={UNCHANGED_KEY: [7]})
+    old.close()
+    recent = store.open_run("20270210T193500-bbbbbb")
+    recent.record(LIST, b"l", url="u", fetched_at=NOW - HOUR, extra={UNCHANGED_KEY: [8]})
+    recent.record(rid(9), b"x", url="u", fetched_at=NOW - HOUR)
+    recent.close()
+    asks = read_asks(store, NOW - 10 * DAY)
+    assert asks == Asks(
+        answered={LIST: NOW - HOUR, rid(8): NOW - HOUR, rid(9): NOW - HOUR}, failing={}
+    )
+
+
+def _context(args) -> JobContext:
+    return JobContext(
+        name=agenda_capture.JOB_SLUG,
+        args=args,
+        session=None,
+        session_factory=None,
+        dry_run=False,
+    )
+
+
+class TestWaiting:
+    """It never runs beside another WSL job; it waits, because a skipped hour is lost."""
+
+    async def test_it_waits_for_the_nightly_and_the_lock(self, store) -> None:
+        reasons = iter(["the nightly is running", None, None])
+        slept: list[float] = []
+
+        async def sleep(seconds):
+            slept.append(seconds)
+
+        assert await wait_until_clear(lambda: next(reasons), limit=600, sleep=sleep) is None
+        assert len(slept) == 1
+
+    async def test_it_gives_up_and_says_why(self) -> None:
+        async def sleep(seconds):
+            pass
+
+        reason = await wait_until_clear(lambda: "busy", limit=90, sleep=sleep, every=30)
+        assert reason == "busy"
+
+    async def test_a_held_lock_pauses_the_job_without_a_request(self, store, monkeypatch) -> None:
+        seed = store.open_run()
+        seed.record(FULL, b"full", url="u")
+        seed.close()
+        wsl = FakeWSL({1: NOW + DAY})
+        monkeypatch.setattr(agenda_capture, "_client", lambda: wsl)
+        args = SimpleNamespace(root=str(store.root), wait_minutes=0.0, no_nightly_guard=True)
+        with exclusive_lock(store.source_dir / LOCK_NAME):
+            result = await agenda_capture._capture_job(_context(args))
+        assert "lock" in result.counters["paused"] and not wsl.asked and not wsl.windows
+
+
+async def test_the_manifest_is_small(store) -> None:
+    """A session is about 150,000 asks: an entry each would double the store's manifests."""
+    wsl = FakeWSL({i: NOW + i * HOUR for i in range(1, 101)})
+    await run(store, wsl)
+    await run(store, wsl, NOW + HOUR)
+    [last] = [p for p in store.manifest_paths()][-1:]
+    assert len(json.loads(last.read_text())["entries"]) == 1
