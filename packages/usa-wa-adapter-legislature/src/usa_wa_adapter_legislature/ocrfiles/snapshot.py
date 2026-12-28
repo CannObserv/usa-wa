@@ -315,7 +315,7 @@ class Assessment:
     #: page is held falls back to it.
     unlisted: dict[str, tuple[str, ...]] = field(default_factory=dict)
     #: The titles whose digest says which chapters are in the code: it may decide, its every row
-    #: read, and it lists one of the listing's own, or none because all left
+    #: read and no note, and it lists one of the listing's own, or none because all left
     #: (:meth:`CodeState._says_all`). Elsewhere its silence about a chapter means nothing (PR D
     #: review).
     decided: set[str] = field(default_factory=set)
@@ -642,10 +642,10 @@ class CodeState:
     @staticmethod
     def _says_all(digest: Digest, listed: set[str], leftovers: frozenset[str]) -> bool:
         """Whether a digest that may decide says which chapters its title has: every row above
-        its dispositions read, and it lists one of the directory's own; or it lists none, but
-        prints what left, and no chapter of the directory's is unaccounted for (98, 170, 465,
-        and 49 titles whose directories list no chapter, 2026-12-24)."""
-        if digest.unread:
+        its dispositions read, none of them a note, and it lists one of the directory's own; or
+        it lists none, but prints what left, and no chapter of the directory's is unaccounted for
+        (98, 170, 465, and 49 titles whose directories list no chapter, 2026-12-24)."""
+        if digest.unread or digest.notes:
             return False
         if any(row.cite in listed for row in digest.current):
             return True

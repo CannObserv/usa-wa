@@ -304,6 +304,25 @@ class TestSnapshots:
         assert titles["rcw:15"]["digest_decides"] is False
         assert titles["rcw:9A"]["digest_decides"] is True
 
+    def test_a_title_whose_digest_holds_a_note_decides_nothing(self, tmp_path, monkeypatch) -> None:
+        """No title digest on file holds one (2026-12-26): until one is read, a row of its list
+        that names no chapter leaves the listing to decide, as one unread does."""
+        note = (
+            b'<tr><td colspan="3">PART A<table><tr><td>Note:</td><td>Moved.</td></tr></table>'
+            b"</td></tr></table>"
+        )
+        tree = _rcw()
+        wire = tree.title_digest_wire
+        monkeypatch.setattr(
+            tree,
+            "title_digest_wire",
+            lambda title: wire(title).replace(b"</table>", note, 1 if title == "15" else 0),
+        )
+        Recorder(tmp_path, STATUTE).publish(tree, at(1))
+        titles = _by(ocrfiles.title_rows(_store(tmp_path), STATUTE), "title_key")
+        assert titles["rcw:15"]["digest_decides"] is False
+        assert titles["rcw:9A"]["digest_decides"] is True
+
     def test_a_title_digest_settled_absent_has_no_source_url(self, tmp_path) -> None:
         """Spec § Dataset contracts: caption and source_url are null (PR B review)."""
         recorder = Recorder(tmp_path, STATUTE)

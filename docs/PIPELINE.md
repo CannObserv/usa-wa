@@ -202,14 +202,14 @@ nothing.
 **Loud, never blocking** (spec § How the gates apply): `ocr_chapters_fell_back`,
 `ocr_chapters_never_parsed`, `ocr_chapters_unread_rows`, `ocr_digests_absent`,
 `ocr_titles_undecided` (a title digest that can't say which chapters are in the code: cut short,
-a row unread), `ocr_titles_unlisted_chapters`, `ocr_chapters_cite_mismatch` and
+a row unread or a note), `ocr_titles_unlisted_chapters`, `ocr_chapters_cite_mismatch` and
 `ocr_sections_duplicate_cites` are warns, so `build_warnings` fails the nightly after publish
 and nothing else is held. An unread row may be a lost section (Title 62A lost 656 until its
 hyphenated cites were read), so any is loud, but one past the current list (the WAC's
-dispositions) is only counted, in `unread_after_list`, and so is one whose
-shape is no section's (an editorial line in a heading's own table, or a blank row; 42 in the WAC,
-2026-12-26), in `note_rows`; where a digest's heading names no
-chapter, the mismatch check reads its rows' cites instead. Each names something to look at, so
+dispositions) is only counted, in `unread_after_list`, and so is one whose shape is
+no section's (an editorial line in a heading's own table, or a blank row; 42 in the WAC,
+2026-12-26), in `note_rows`; where a digest's heading names no chapter, the mismatch check reads
+its rows' cites instead. Each names something to look at, so
 none may stand every night: a `leftover` chapter warns nowhere, and
 `ocr_sections_duplicate_cites` counts only the versions of a cite that lack an `(as amended by
 <year> c <n>)` ending. A section a session amended twice prints once per act (18.79.070, by 2025

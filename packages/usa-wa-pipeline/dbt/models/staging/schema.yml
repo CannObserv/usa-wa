@@ -485,7 +485,7 @@ models:
               config:
                 severity: warn
   - name: stg_statute_titles
-    description: "the RCW's titles in the newest complete snapshot (#761, spec § Snapshots): one per title the root listing names, by staging.ocrfiles over the adapter's snapshot.CodeState.assess — the harvest's own completeness rules. caption from the title digest, null when the title lists none or it was settled absent; digest_status that digest's verdict. digest_decides is whether that digest may say which chapters are in the code and its every row read; unlisted_chapters names, space-separated, those it lists as current and the title's listing doesn't: no file to read, so it warns; null for none. Empty before any snapshot is complete. Key in tests/."
+    description: "the RCW's titles in the newest complete snapshot (#761, spec § Snapshots): one per title the root listing names, by staging.ocrfiles over the adapter's snapshot.CodeState.assess — the harvest's own completeness rules. caption from the title digest, null when the title lists none or it was settled absent; digest_status that digest's verdict. digest_decides is whether that digest may say which chapters are in the code, its every row read and none a note; unlisted_chapters names, space-separated, those it lists as current and the title's listing doesn't: no file to read, so it warns; null for none. Empty before any snapshot is complete. Key in tests/."
     columns:
       - name: title_key
         data_tests: [not_null]
@@ -528,7 +528,7 @@ models:
       - name: first_seen
         data_tests: [not_null]
   - name: stg_code_titles
-    description: "the WAC's titles in the newest complete snapshot (#761, spec § Snapshots): one per title the root listing names, by staging.ocrfiles over the adapter's snapshot.CodeState.assess — the harvest's own completeness rules. caption from the title digest, null when the title lists none or it was settled absent; digest_status that digest's verdict. digest_decides is whether that digest may say which chapters are in the code and its every row read; unlisted_chapters names, space-separated, those it lists as current and the title's listing doesn't: no file to read, so it warns; null for none. Empty before any snapshot is complete. Key in tests/."
+    description: "the WAC's titles in the newest complete snapshot (#761, spec § Snapshots): one per title the root listing names, by staging.ocrfiles over the adapter's snapshot.CodeState.assess — the harvest's own completeness rules. caption from the title digest, null when the title lists none or it was settled absent; digest_status that digest's verdict. digest_decides is whether that digest may say which chapters are in the code, its every row read and none a note; unlisted_chapters names, space-separated, those it lists as current and the title's listing doesn't: no file to read, so it warns; null for none. Empty before any snapshot is complete. Key in tests/."
     columns:
       - name: title_key
         data_tests: [not_null]
