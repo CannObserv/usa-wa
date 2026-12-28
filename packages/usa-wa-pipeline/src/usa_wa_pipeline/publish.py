@@ -1411,8 +1411,8 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
                 ),
                 "#722: provisional committees — a committee a caucus names before the "
                 "chamber adopts it and WSL lists it: org_type committee, `name` ending "
-                "(proposed), never `active`, both bienniums null, keyed "
-                "usa_wa_legislature:provisional_committee_<biennium>_<chamber>_<name>. The "
+                "(proposed), never `active`, both bienniums null, source id "
+                "provisional_committee_<biennium>_<chamber>_<name>, not a number. The "
                 "adopted committee is its own row, joined by `org_lineage`'s succeeded_by. "
                 "No field moved, so `contract_hash` holds",
             ),
