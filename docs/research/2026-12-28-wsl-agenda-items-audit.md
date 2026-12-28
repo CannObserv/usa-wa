@@ -148,6 +148,9 @@ Each step waits for its own approval.
 - **One WSL job at a time.** The courtesy interval holds within one process, so two jobs at once
   would double the rate. The backfill takes the lock the legislation backfill uses. The hourly job
   must not lose an hour to that lock, so how the two share WSL is a design question for the build.
+- **An unchanged answer still costs a line.** The store keeps one copy of identical bytes, but each
+  ask adds about 400 bytes to its run's manifest. A session of hourly asks is about 60 MB, against
+  48 MB of manifests today. The build should decide whether to record unchanged asks as a count.
 - **Every request** is made one at a time at the 0.5 s interval, with the transport's generic
   User-Agent. The vendored WSDL means no `?wsdl` request.
 - **No final agenda is asked again.** 39 of the 41 recorded meetings were over by more than a day, so their
