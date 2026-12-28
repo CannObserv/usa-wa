@@ -58,8 +58,9 @@ committee refs. Every meeting-level field is dropped, so no dataset says when a 
   the next whole answer.
 - **Withdrawals before 2026-06-30 are lost,** as is a meeting posted and removed between two
   fetches. 2023-24 was fetched once.
-- **History starts in 2023.** How far back `GetCommitteeMeetings` answers takes live requests,
-  so it needs the owner's budget first.
+- **History starts in January 2023.** WSL answers back to 1999-00 (#64's probe, which archived
+  nothing). 2023-24 also lacks 2022-12-05 → 12-31: its window opens on January 1, its biennium
+  on the first Monday in December. Both are #797's.
 - **`revised_at` moves often in session,** so the current biennium's file re-mints most nights:
   under 1 M a night, closed bienniums hard-linked.
 

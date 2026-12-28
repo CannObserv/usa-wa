@@ -751,8 +751,8 @@ _MEETING_KEY: dict[str, FieldDoc] = {
     "biennium": FieldDoc(
         "The filing biennium, YYYY-YY, of meeting_date: from the first Monday in December "
         "before the biennium, so December's committee days belong to the biennium they "
-        "prepare. Each biennium is its own file. Meetings are held from 2023-01-01, so 2023-24 "
-        "lacks its December 2022 days."
+        "prepare. Each biennium is its own file. Meetings are held from 1999-01-01, so 1999-00 "
+        "lacks its December 1998 days."
     ),
     "agenda_id": FieldDoc(
         "WSL's AgendaId for the meeting: opaque, stable when it is rescheduled or revised."
@@ -763,10 +763,13 @@ COMMITTEE_MEETING_FIELDS: dict[str, FieldDoc] = {
     **_MEETING_KEY,
     "agency": FieldDoc(
         "The body WSL files the meeting under: House, Senate, Joint or Other. A meeting of a "
-        "House and a Senate committee together is filed under one of them."
+        "House and a Senate committee together is filed under one of them. Null where WSL gives "
+        "none (141 meetings, most of them 1999-00)."
     ),
     "committee_type": FieldDoc(
-        "Who meets, as WSL gives it: Full Committee, Executive Committee or Sub Committee."
+        "Who meets, as WSL gives it: Full Committee, Executive Committee or Sub Committee from "
+        "2017-18. Before that, free text (Conference Committee, Task Force), and null for most "
+        "of 1999."
     ),
     "meeting_date": FieldDoc("The day of the meeting, on the Pacific calendar."),
     "starts_at": FieldDoc(
@@ -789,7 +792,9 @@ COMMITTEE_MEETING_FIELDS: dict[str, FieldDoc] = {
     "withdrawn": FieldDoc(
         "True when WSL no longer lists the meeting; the row is then its last listing. WSL gives "
         "no reason: it may have been called off, or posted in error. Known from 2026-06-30, "
-        "when the archive's fetches start; false again if WSL lists it again."
+        "when the archive's fetches start; false again if WSL lists it again. Meetings before "
+        "2023-01-01 were fetched once, in December 2026: one WSL had already taken down is "
+        "absent, not withdrawn."
     ),
     "last_listed_at": FieldDoc(
         "When a fetch last found a withdrawn meeting listed, UTC; null while it is listed."
@@ -828,6 +833,12 @@ _LEGISLATION_NOTE = "#28: first release — WSL LegislationService, 1991-92 on, 
 
 #: Why the committee-meeting datasets' first release exists.
 _MEETING_NOTE = "#67: first release — WSL CommitteeMeetingService, 2023 on, one file per biennium"
+
+#: Why their second does.
+_MEETING_HISTORY_NOTE = (
+    "#797: the meetings of 1999 to 2022, one more file per biennium — no field moved; agency can "
+    "be null, and committee_type is free text or null, in the older rows"
+)
 
 #: What gets published, and the contract each dataset publishes under (#385).
 #:
@@ -1966,21 +1977,27 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         fields=AMENDMENT_FIELDS,
         partition_by="biennium",
     ),
-    # #67: WSL CommitteeMeetingService, the windows archived since 2023; floors at about 95% of
-    # the 2026-12-26 build (3,120 and 3,132). A biennium's file may open nearly empty.
+    # #67: WSL CommitteeMeetingService, 1999 on (#797); floors at about 95% of the 2026-12-27
+    # build over the landed backfill (26,178 and 26,595). A biennium's file may open nearly empty.
     PublishedDataset(
         "committee_meetings",
         "conformed",
-        (ContractRelease("1.0.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_NOTE),),
-        min_rows=2960,
+        (
+            ContractRelease("1.0.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_NOTE),
+            ContractRelease("1.1.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_HISTORY_NOTE),
+        ),
+        min_rows=24860,
         fields=COMMITTEE_MEETING_FIELDS,
         partition_by="biennium",
     ),
     PublishedDataset(
         "committee_meeting_committees",
         "conformed",
-        (ContractRelease("1.0.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_NOTE),),
-        min_rows=2970,
+        (
+            ContractRelease("1.0.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_NOTE),
+            ContractRelease("1.1.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_HISTORY_NOTE),
+        ),
+        min_rows=25260,
         fields=MEETING_COMMITTEE_FIELDS,
         partition_by="biennium",
     ),

@@ -46,6 +46,18 @@ async def test_an_operation_that_never_answers_raises_within_the_timeout(stalled
     assert host.requests == 2  # the WSDL answered, then the POST stalled
 
 
+async def test_a_request_nobody_answered_leaves_no_earlier_answer(stalled_wsl) -> None:
+    """``last_wire`` belongs to the newest request (#797): an older reply would be kept as
+    this one's."""
+    client = WSLClient(
+        "SponsorService", base_url=stalled_wsl(serve_wsdl=True).base_url, timeout=TIMEOUT
+    )
+    client._transport.last_wire = b"<earlier/>"
+    with pytest.raises(requests.exceptions.Timeout):
+        await asyncio.wait_for(client.fetch_sponsors("2025-26"), GUARD)
+    assert client.last_wire is None
+
+
 async def test_a_failed_load_is_bounded_again_on_the_next_call(stalled_wsl) -> None:
     # A failed load leaves no client, so the next call loads again, under the same bound.
     host = stalled_wsl()

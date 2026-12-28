@@ -467,7 +467,7 @@ the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve 
 
 ## Conformed: committee meetings (#67)
 
-`conformed/meetings.py` builds two datasets (1.0.0, one file per filing biennium):
+`conformed/meetings.py` builds two datasets (1.1.0, one file per filing biennium):
 
 - **`committee_meetings`**, keyed `agenda_id` (WSL's `AgendaId`, stable when a meeting is
   rescheduled; no registry kind), as staged: every meeting ever listed.
@@ -483,13 +483,19 @@ the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve 
 
 Agenda items (#67 increment 2) will join on `agenda_id`. Each row carries its own wire
 (`source`, `resource_id`), as the legislation datasets' do, so neither is a `citations` entity.
-Coverage starts 2023-01-01, the first window archived: 2023-24's file lacks December 2022.
+Coverage starts 1999-01-01, so 1999-00's file lacks December 1998. The twelve bienniums before 2023
+were fetched once, on 2026-12-27 (#797, `wsl-meetings-backfill`), and landed apart. Their rows are looser:
+`agency` is null on 141, `committee_type` is null on 989 and free text on others until 2017-18.
+They also name 156 committees no roster lists, which the registry holds as inactive `other`
+organizations. Where one body has several WSL ids, a lineage link joins them (owner,
+2026-12-28); they are never merged.
 
 Withdrawals are known from 2026-06-30, the archive's first fetch, and only between two nightly
-fetches.
+fetches. A window fetched once shows none.
 
-Measured 2026-12-26 on 46 distinct wires: 3,120 meetings (1,547 / 1,532 / 41 by biennium), one
-withdrawn (agenda 33496), 3,132 committee rows (12 meetings name two), all 57 committees registered; 2.0 M a
+Measured 2026-12-27 on a copy of the store with the backfill landed: 26,178 meetings (1,532 to 2,423
+a full biennium), one withdrawn (agenda 33496), 26,595 committee rows (375 meetings name several), 337
+committees. Before it, on 46 distinct wires: 3,120 meetings, 3,132 committee rows, 57 committees; 2.0 M a
 full version, of which a session night re-writes only the current biennium's files (about 1 M
 at a biennium's end). The audit: [the plan](plans/2026-12-26-67-committee-meetings.md).
 

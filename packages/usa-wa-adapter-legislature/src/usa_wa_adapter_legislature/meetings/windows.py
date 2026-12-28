@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, time
 
+from clearinghouse_domain_legislative.terms import biennium_start_year
 from usa_wa_common.legislative_calendar import filing_window
 
 COMMITTEE_MEETINGS_RESOURCE_PREFIX = "committee-meetings:"
@@ -31,6 +32,15 @@ def biennium_window(biennium: str) -> tuple[datetime, datetime]:
     """
     first, last = filing_window(biennium)
     return datetime.combine(first, time(0, 0, 0)), datetime.combine(last, time(23, 59, 59))
+
+
+def calendar_window(biennium: str) -> tuple[datetime, datetime]:
+    """A biennium's two calendar years, whole days: the shape every window archived before
+    #597 has, and the one the backfill asks for (#797), so its last window meets the held
+    ``2023-01-01`` one. ``2021-22`` → ``(2021-01-01T00:00:00, 2022-12-31T23:59:59)``.
+    """
+    first = biennium_start_year(biennium)
+    return datetime(first, 1, 1), datetime(first + 1, 12, 31, 23, 59, 59)
 
 
 def meetings_resource_id(begin: datetime, end: datetime) -> str:
