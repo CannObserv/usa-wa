@@ -112,6 +112,15 @@ jobs:
           psql -h localhost -U postgres -v ON_ERROR_STOP=1
           -c "CREATE ROLE usa_wa_test_owner LOGIN PASSWORD 'usa_wa_test_owner'"
           -c "CREATE DATABASE usa_wa_test OWNER usa_wa_test_owner"
+      # Off by default: without it, the log at the end has no line for a test
+      # stuck on a lock. With it, a wait over 1 s names its holder (#801).
+      - name: Log lock waits
+        env:
+          PGPASSWORD: postgres
+        run: >-
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1
+          -c "ALTER SYSTEM SET log_lock_waits = on"
+          -c "SELECT pg_reload_conf()"
       # The suite builds its schema with create_all, so this is the only replay
       # of the migration chain from empty; `alembic check` then fails on a model
       # change with no migration. alembic/env.py prefers DATABASE_URL_OWNER.

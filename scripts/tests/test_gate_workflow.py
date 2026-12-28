@@ -405,6 +405,16 @@ def test_the_postgres_log_prints_whenever_the_job_did_not_pass() -> None:
     ]
 
 
+def test_the_postgres_log_names_a_lock_wait() -> None:
+    """`log_lock_waits` is off by default in 16, and then a wait leaves no line in the
+    log (#801). Set before the first step that connects as the suite does."""
+    runs = [_run(step) for step in _jobs()["test"]["steps"]]
+    setting = [i for i, run in enumerate(runs) if "SET log_lock_waits = on" in run]
+    assert len(setting) == 1 and "pg_reload_conf()" in runs[setting[0]]
+    first = next(i for i, run in enumerate(runs) if "alembic" in run or "pytest" in run)
+    assert setting[0] < first
+
+
 def test_no_image_is_pulled_from_docker_hub() -> None:
     pulled, refused = _images(), []
     for where, image in _asked_images():
