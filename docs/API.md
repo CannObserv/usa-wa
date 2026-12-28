@@ -182,7 +182,8 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   committee-vice-chair-elect | committee-ranking-member-elect |
   committee-assistant-ranking-member-elect` on a role of the committee org (`role_type`
   `committee_chair_elect` …, `role_key` `committee-chair-elect-role:<committee id>[:<qualifier>]`,
-  `name` the title `-elect`: `Vice Chair-elect, Operating`): an officer a caucus proposes before
+  `name` the title `-elect`: `Vice Chair-elect, Operating`; the id is `provisional_committee_…`, not a
+  number, for a committee WSL had not listed, #722): an officer a caucus proposes before
   the chamber adopts it on day one, 2027-28 on. Never `is_active`. The start is `dated`: the
   caucus's vote, to the day, where a source dates it (#727; HDC 2027-28: 2026-12-04, cited to
   the source), else a window from general election day to the first caucus revision naming it

@@ -334,7 +334,11 @@ ASSIGNMENT_FIELDS: dict[str, FieldDoc] = {
         "naming it, its end the eve of day one, or, when a later revision of the same "
         "caucus drops it, a dated window before that revision."
     ),
-    "span_discriminator": FieldDoc("What the span is scoped to: an LD, a position, a committee."),
+    "span_discriminator": FieldDoc(
+        "What the span is scoped to: an LD, a position, a committee. A committee is its WSL "
+        "id, or for a projected officer (committee-*-elect) of a committee WSL had not listed "
+        "(#722), a provisional_committee_... id, which is not numeric."
+    ),
     "span_start_biennium": FieldDoc(
         "The biennium the tenure was first attested in; part of span_key."
     ),
@@ -432,7 +436,10 @@ ROLE_FIELDS: dict[str, FieldDoc] = {
     ),
     "span_kind": FieldDoc("The span_kind of the tenures that fill it."),
     "span_discriminator": FieldDoc("The span_discriminator of the tenures that fill it."),
-    "org_source_id": FieldDoc("The organization the slot belongs to, by its source id."),
+    "org_source_id": FieldDoc(
+        "The organization the slot belongs to, by its source id: text, not always a number "
+        "(usa_wa_senate; #722, provisional_committee_...)."
+    ),
     "org_entity_id": FieldDoc("The organization's registry ULID."),
     "district": FieldDoc("The legislative district number; null off a district seat."),
     "qualifier": FieldDoc(
