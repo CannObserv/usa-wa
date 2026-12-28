@@ -27,7 +27,9 @@ from usa_wa_adapter_legislature.resources import (
     LEGISLATION_SINCE_RESOURCE_PREFIX,
     LEGISLATION_STATUS_RESOURCE_PREFIX,
     LEGISLATION_TYPES_RESOURCE_PREFIX,
+    MEETING_ITEMS_RESOURCE_PREFIX,
     SPONSORS_RESOURCE_PREFIX,
+    UPCOMING_MEETINGS_RESOURCE_PREFIX,
     amendment_documents_resource_id,
     amendments_resource_id,
     bill_documents_resource_id,
@@ -41,6 +43,7 @@ from usa_wa_adapter_legislature.resources import (
     legislation_since_resource_id,
     legislation_status_resource_id,
     legislation_types_resource_id,
+    meeting_items_resource_id,
     parse_amendment_documents_resource_id,
     parse_amendments_resource_id,
     parse_bill_documents_resource_id,
@@ -51,6 +54,8 @@ from usa_wa_adapter_legislature.resources import (
     parse_legislation_resource_id,
     parse_legislation_since_resource_id,
     parse_legislation_status_resource_id,
+    parse_meeting_items_resource_id,
+    upcoming_meetings_resource_id,
 )
 
 
@@ -115,6 +120,9 @@ def test_no_prefix_is_a_prefix_of_another() -> None:
         # #719: amendments, and the amendment document list.
         AMENDMENTS_RESOURCE_PREFIX,
         AMENDMENT_DOCUMENTS_RESOURCE_PREFIX,
+        # #67: the hourly agendas, and the hourly list, which must not reach the meetings model.
+        MEETING_ITEMS_RESOURCE_PREFIX,
+        UPCOMING_MEETINGS_RESOURCE_PREFIX,
     ]
     for a in prefixes:
         for b in prefixes:
@@ -192,3 +200,12 @@ def test_a_bill_document_list_round_trips() -> None:
 def test_an_amendment_parse_refuses_a_foreign_id(parse) -> None:
     with pytest.raises(ValueError):
         parse("legislation-list:2025")
+
+
+def test_meeting_ids_name_the_agenda_and_the_biennium() -> None:
+    """#67: an ``AgendaId`` is WSL's own and unique over every biennium, so it is the key."""
+    assert meeting_items_resource_id(34300) == "committee-meeting-items:34300"
+    assert parse_meeting_items_resource_id("committee-meeting-items:34300") == 34300
+    assert upcoming_meetings_resource_id("2027-28") == "committee-meetings-upcoming:2027-28"
+    with pytest.raises(ValueError):
+        parse_meeting_items_resource_id("committee-meetings:2027-01-01:2027-01-02")

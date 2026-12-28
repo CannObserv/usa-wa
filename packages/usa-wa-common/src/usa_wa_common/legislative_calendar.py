@@ -19,8 +19,9 @@ Monday in January after the election. That is the clock seats, memberships and c
 begins, whatever the filing window says: from 1981, the second Monday in January (#598),
 and calendar years before the floor (#604).
 
-Regular and Special Sessions are children *within* a filing window, with dates from statute
-(RCW 44.04.010) and each session's agreed calendar. They are not modelled here (ONTOLOGY §4).
+Regular and Special Sessions are children *within* a filing window. A regular session's longest
+span is law (:func:`regular_session`, #67), which is all a harvest's pace needs. Its agreed
+calendar, an early adjournment and every special session are not modelled here (ONTOLOGY §4).
 """
 
 from __future__ import annotations
@@ -87,6 +88,22 @@ STATUTORY_TERM_FLOOR = 1981
 def _second_monday_in_january(year: int) -> date:
     january_first = date(year, 1, 1)
     return january_first + timedelta(days=(7 - january_first.weekday()) % 7 + 7)
+
+
+def regular_session(year: int) -> tuple[date, date]:
+    """``year``'s regular session as ``(first day, last day)``, both inclusive Pacific days.
+
+    RCW 44.04.010 convenes it on January's second Monday; Const. art. II s 12 (as amended in
+    1979) caps it at 105 days in an odd year and 60 in an even one. The Legislature may adjourn
+    sooner, so the last day is the latest it can be. 2027 → 2027-01-11, 2027-04-25."""
+    first = _second_monday_in_january(year)
+    return first, first + timedelta(days=(105 if year % 2 else 60) - 1)
+
+
+def in_regular_session(day: date) -> bool:
+    """Whether the Pacific calendar day ``day`` is inside its year's :func:`regular_session`."""
+    first, last = regular_session(day.year)
+    return first <= day <= last
 
 
 def term_start(label: str) -> date:

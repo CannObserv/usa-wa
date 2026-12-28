@@ -256,6 +256,33 @@ def parse_bill_documents_resource_id(resource_id: str) -> str:
     return _without_prefix(resource_id, BILL_DOCUMENTS_RESOURCE_PREFIX)
 
 
+# --- CommitteeMeetingService's agendas (#67) ---------------------------------------------
+
+#: ``committee-meeting-items:<agenda id>`` drives ``GetCommitteeMeetingItems(agendaId)``. An
+#: ``AgendaId`` is unique over every biennium held (26,178, 2026-12-28), so it is the whole key.
+#: An agenda changes until a day after its meeting: each distinct answer is one manifest entry.
+MEETING_ITEMS_RESOURCE_PREFIX = "committee-meeting-items:"
+#: ``committee-meetings-upcoming:<biennium>`` drives ``GetCommitteeMeetings`` over the few days
+#: either side of now, which the entry's ``url`` names. Not ``committee-meetings:``: staging
+#: reads a meeting its window's newest wire does not list as withdrawn.
+UPCOMING_MEETINGS_RESOURCE_PREFIX = "committee-meetings-upcoming:"
+
+
+def meeting_items_resource_id(agenda_id: int) -> str:
+    """Build ``committee-meeting-items:<agenda id>``."""
+    return f"{MEETING_ITEMS_RESOURCE_PREFIX}{agenda_id}"
+
+
+def parse_meeting_items_resource_id(resource_id: str) -> int:
+    """Parse ``committee-meeting-items:<agenda id>`` → agenda id."""
+    return int(_without_prefix(resource_id, MEETING_ITEMS_RESOURCE_PREFIX))
+
+
+def upcoming_meetings_resource_id(biennium: str) -> str:
+    """Build ``committee-meetings-upcoming:<biennium>``."""
+    return f"{UPCOMING_MEETINGS_RESOURCE_PREFIX}{biennium}"
+
+
 def _without_prefix(resource_id: str, prefix: str) -> str:
     if not resource_id.startswith(prefix):
         raise ValueError(f"not a {prefix!r} resource id: {resource_id!r}")
