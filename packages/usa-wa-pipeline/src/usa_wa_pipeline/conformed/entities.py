@@ -410,25 +410,6 @@ def org_rows(
                 }
             )
             continue
-        provisional = next(
-            (PROVISIONAL_COMMITTEES[cid] for cid in committee_ids if cid in PROVISIONAL_COMMITTEES),
-            None,
-        )
-        if provisional is not None:
-            rows.append(
-                {
-                    "entity_id": entity_id,
-                    "name": provisional.name,
-                    "long_name": None,
-                    "acronym": None,
-                    "agency": provisional.agency,
-                    "org_type": _COMMITTEE_TYPES[provisional.agency],
-                    "first_biennium": None,
-                    "last_biennium": None,
-                    "active": False,
-                }
-            )
-            continue
         attested = sorted(
             (r for cid in committee_ids for r in by_committee.get(cid, [])),
             key=lambda r: r["biennium"],
@@ -451,6 +432,25 @@ def org_rows(
                     "last_biennium": latest["biennium"],
                     "active": entity_id not in retired
                     and any(r["biennium"] == current_biennium for r in attested),
+                }
+            )
+            continue
+        provisional = next(
+            (PROVISIONAL_COMMITTEES[cid] for cid in committee_ids if cid in PROVISIONAL_COMMITTEES),
+            None,
+        )
+        if provisional is not None:
+            rows.append(
+                {
+                    "entity_id": entity_id,
+                    "name": provisional.name,
+                    "long_name": None,
+                    "acronym": None,
+                    "agency": provisional.agency,
+                    "org_type": _COMMITTEE_TYPES[provisional.agency],
+                    "first_biennium": None,
+                    "last_biennium": None,
+                    "active": False,
                 }
             )
             continue

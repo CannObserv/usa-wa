@@ -823,3 +823,22 @@ def test_a_provisional_committee_is_a_committee_that_is_never_active() -> None:
         "active": False,
     }
     assert (rows[1]["name"], rows[1]["active"]) == ("Local Government & Housing", True)
+
+
+def test_a_wsl_listing_outranks_a_provisional_declaration() -> None:
+    """A provisional committee is linked, never merged (#444); were one merged all the same,
+    the survivor is the committee WSL lists, not a proposal with live members."""
+    provisional = "provisional_committee_2027_28_house_local_government_and_housing"
+    listed = {
+        "committee_id": "36600",
+        "biennium": "2027-28",
+        "name": "Local Government & Housing",
+        "agency": "House",
+    }
+    [row] = org_rows(
+        [_org("05A", provisional), _org("05A", "36600")],
+        committees=[listed],
+        meetings=[],
+        current_biennium="2027-28",
+    )
+    assert (row["name"], row["active"]) == ("Local Government & Housing", True)
