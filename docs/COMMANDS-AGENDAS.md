@@ -26,6 +26,8 @@ changes are kept.
 
 - **Closing.** 28 hours after its start (a day, plus four hours for the meeting: WSL gives no end),
   a meeting is asked once more and never again.
+- **A meeting WSL stops listing** is asked until the next nightly drops it too, and gets no last
+  ask. Its newest answer stays.
 - **A special session gets the daily pace.** Only regular sessions are modelled
   (`usa_wa_common.legislative_calendar.regular_session`), to their latest possible last day.
 - **The load.** One list call and at most 200 agendas a run, 0.5 s apart. The 2019 to 2025 long
