@@ -109,9 +109,9 @@ async def validate_and_record(
     Raises :class:`SuccessionError` on any validation failure (no partial write)."""
     _validate_shape(spec)
     for role, sid in (("subject", spec.subject_source_id), ("linked", spec.linked_source_id)):
-        provisional = role == "subject" and spec.slug == SLUG_SUCCEEDED_BY
+        may_be_provisional = role == "subject" and spec.slug == SLUG_SUCCEEDED_BY
         if not await is_registered_committee(session, sid) and not (
-            provisional and await is_registered_provisional_committee(session, sid)
+            may_be_provisional and await is_registered_provisional_committee(session, sid)
         ):
             raise SuccessionError(
                 f"--{role} {sid!r} is no registered {WSL_SOURCE_SLUG} committee org "
@@ -251,7 +251,9 @@ async def _run(session: AsyncSession, args: argparse.Namespace, raw: PendingAtte
 def _add_args(parser: argparse.ArgumentParser) -> None:
     """Contribute the recorder's own flags to the harness's shared parser."""
     parser.add_argument(
-        "--subject", help="the subject WSL committee Id (predecessor / split child / merged body)"
+        "--subject",
+        help="the subject WSL committee Id (predecessor / split child / merged body); for "
+        "succeeded_by, a provisional committee's id too (#722)",
     )
     parser.add_argument(
         "--linked", help="the linked WSL committee Id (successor / parent / surviving body)"
