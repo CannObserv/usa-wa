@@ -166,3 +166,5 @@ Each step waits for its own approval.
    If it does, the hourly load can fall sharply.
 4. How far back do agendas answer? A meeting listed in 1999 may have no items. The backfill reaches
    that last, so it needs a stop rule for a biennium that answers empty throughout.
+5. Is a nightly publication enough in session? Capturing hourly keeps the changes, but the datasets
+   are published once a night, so a reader sees them the next morning.
