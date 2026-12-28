@@ -57,7 +57,9 @@ store and the datasets published as `v20261228T080653Z-e7bbcb`. The owner then a
 
 **The owner's rule (2026-12-28):** an agenda can change until one day after its meeting. In session
 every upcoming meeting is checked hourly, and changes are preserved. So a meeting is asked from the
-hour it is listed until 24 hours after it starts (the wire has no end time), then never again.
+hour it is listed until one day after it is held, then never again. The wire has no end time, so the
+model stops 24 hours after the start. The build should stop at 28, which covers a four-hour meeting
+and adds 4 calls a meeting, about 2%.
 
 Modelled on past long sessions, by how far ahead a meeting is asked:
 
