@@ -49,19 +49,20 @@ from typing import Any
 
 from clearinghouse_core.job import JobContext, JobResult, run_job
 from clearinghouse_core.logging import get_logger
-from clearinghouse_core.rawstore import (
-    RawRun,
-    RawStore,
-    adopt_recording,
-    get_raw_root,
-    research_resource_id,
-)
+from clearinghouse_core.rawstore import RawRun, RawStore, get_raw_root
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import (
     LOCK_NAME,
     exclusive_lock,
     pipeline_conflict,
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
+from usa_wa_adapter_legislature.meetings.agendas import (
+    SERVICE_URL,
+    adopt_agenda,
+    ask_agenda,
+    meeting_start,
+    meetings_client,
+)
 from usa_wa_adapter_legislature.meetings.windows import biennium_window, meetings_resource_id
 from usa_wa_adapter_legislature.parsing import parse_committee_meetings
 from usa_wa_adapter_legislature.resources import (
@@ -70,7 +71,6 @@ from usa_wa_adapter_legislature.resources import (
     meeting_items_resource_id,
     upcoming_meetings_resource_id,
 )
-from usa_wa_adapter_legislature.transport import WSL_BASE_URL, WSLClient, vendored_wsdl
 from usa_wa_common.legislative_calendar import (
     SITE_TZ,
     filing_biennium_on,
@@ -104,19 +104,10 @@ STOP_AFTER = 3
 
 #: The key, on a run's list entry, naming the agendas it asked whose answers had not changed.
 UNCHANGED_KEY = "unchanged_agendas"
-#: The audit whose recordings are adopted, once :mod:`clearinghouse_core.research_import` has
-#: put them in the store.
-RESEARCH_ISSUE = 67
-
 DEFAULT_WAIT_MINUTES = 50.0
 #: The nightly is waited for from this long before it is due: a run takes about two minutes.
 NIGHTLY_MARGIN = timedelta(minutes=5)
 
-_SERVICE = "CommitteeMeetingService"
-_URL = f"{WSL_BASE_URL}/{_SERVICE}.asmx"
-#: What every answer to this operation holds, parsed or not; a SOAP fault or an error page
-#: does not.
-_ANSWER = b"GetCommitteeMeetingItemsResponse"
 _RUN_ID = "%Y%m%dT%H%M%S"
 
 
@@ -157,18 +148,6 @@ def read_asks(store: RawStore, since: datetime) -> Asks:
                 asks.answered[answered] = max(at, asks.answered.get(answered, at))
                 asks.failing.pop(answered, None)
     return asks
-
-
-def meeting_start(value: datetime | None) -> datetime | None:
-    """A wire ``Date`` as an aware instant. WSL serves the Pacific clock with no offset.
-
-    ``None`` for its ``0001-01-01`` null. Midnight is a day with no stated time (staging reads
-    it so too), so the day's end stands in: the agenda must not close before the meeting."""
-    if value is None or value.year == 1:
-        return None
-    if value.time() == day_time(0):
-        value += timedelta(days=1)
-    return value.replace(tzinfo=SITE_TZ).astimezone(UTC)
 
 
 def is_due(start: datetime, last: datetime | None, now: datetime, *, in_session: bool) -> bool:
@@ -257,7 +236,6 @@ class _Capture:
             "new": 0,
             "changed": 0,
             "unchanged": 0,
-            "unparsed": 0,
             "errors": 0,
             "over_cap": 0,
             "stopped": False,
@@ -274,51 +252,31 @@ class _Capture:
         known = [self.asks.answered.get(resource_id), held and _instant(held["fetched_at"])]
         return max((at for at in known if at), default=None)
 
-    def failure(self, resource_id: str, event: str) -> None:
-        logger.exception(event, extra={"resource_id": resource_id})
+    def failure(self, resource_id: str) -> None:
         self.counters["errors"] += 1
         self.failed.append(resource_id)
         self.in_a_row += 1
 
-    def adopt(self, run: RawRun, agenda_id: int) -> None:
-        """Cite the audit's recording of an agenda the store has no answer for, if it is held."""
-        target = meeting_items_resource_id(agenda_id)
-        recording = research_resource_id(RESEARCH_ISSUE, f"items_{agenda_id}")
-        if target in self.latest or recording not in self.latest:
-            return
-        adopted = adopt_recording(run, recording, target)
-        self.latest[target] = {"sha256": adopted.sha256, "fetched_at": adopted.fetched_at}
-        self.counters["adopted"] += 1
-
     async def ask(self, run: RawRun, agenda_id: int) -> None:
-        """Ask for one agenda; keep the answer if it is new or differs from the last."""
+        """Ask for one agenda, counting what came of it."""
         resource_id = meeting_items_resource_id(agenda_id)
-        url = f"{_URL}?agendaId={agenda_id}#GetCommitteeMeetingItems"
         self.counters["asked"] += 1
-        content_type = "text/xml"
-        try:
-            fetched = await self.client.fetch_committee_meeting_items(agenda_id)
-            wire, content_type = fetched.wire, fetched.content_type
-            if not wire:
-                raise ValueError("WSL answered with no bytes")
-        except Exception:
-            wire = self.client.last_wire
-            if not wire or _ANSWER not in wire:
-                self.failure(resource_id, "wsl_agenda_capture_ask_failed")
-                run.record(resource_id, None, url=url, status="err", fetched_at=self.clock())
-                return
-            logger.exception("wsl_agenda_capture_unparsed", extra={"resource_id": resource_id})
-            self.counters["unparsed"] += 1
-        self.in_a_row = 0
-        sha256, _ = self.store.put_object(wire)
-        held = self.latest.get(resource_id)
-        if held is not None and held["sha256"] == sha256:
-            self.unchanged.append(agenda_id)
-            self.counters["unchanged"] += 1
+        kept = await ask_agenda(
+            run,
+            self.store,
+            self.client,
+            agenda_id,
+            held=self.latest.get(resource_id),
+            at=self.clock(),
+        )
+        if kept == "failed":
+            self.failure(resource_id)
             return
-        run.record(resource_id, wire, url=url, content_type=content_type, fetched_at=self.clock())
-        self.counters["new" if held is None else "changed"] += 1
-        if held is not None:
+        self.in_a_row = 0
+        self.counters[kept] += 1
+        if kept == "unchanged":
+            self.unchanged.append(agenda_id)
+        elif kept == "changed":
             logger.info("wsl_agenda_changed", extra={"agenda_id": agenda_id})
 
 
@@ -342,7 +300,7 @@ async def capture(
         return counters
     begin, end = upcoming_window(now)
     listing: dict[str, Any] = {
-        "url": f"{_URL}?begin={begin:%Y-%m-%d}&end={end:%Y-%m-%d}#GetCommitteeMeetings",
+        "url": f"{SERVICE_URL}?begin={begin:%Y-%m-%d}&end={end:%Y-%m-%d}#GetCommitteeMeetings",
         "body": None,
         "status": "err",
         "content_type": None,
@@ -356,7 +314,8 @@ async def capture(
             if not fetched.wire:
                 raise ValueError("WSL answered with no bytes")
         except Exception:
-            state.failure(list_id, "wsl_agenda_capture_list_failed")
+            logger.exception("wsl_agenda_list_failed", extra={"resource_id": list_id})
+            state.failure(list_id)
         else:
             listing |= {
                 "body": fetched.wire,
@@ -371,7 +330,7 @@ async def capture(
         for agenda_id, start in starts.items():
             if start is None:
                 continue
-            state.adopt(run, agenda_id)
+            counters["adopted"] += adopt_agenda(run, state.latest, agenda_id)
             last = state.last_answer(agenda_id)
             if is_due(start, last, now, in_session=counters["in_session"]):
                 due.append((now >= start + OPEN_AFTER, start, agenda_id))
@@ -419,10 +378,6 @@ async def wait_until_clear(
     return None
 
 
-def _client() -> WSLClient:
-    return WSLClient(_SERVICE, wsdl=vendored_wsdl(_SERVICE))
-
-
 async def _capture_job(ctx: JobContext) -> JobResult:
     args = ctx.args
     store = RawStore(Path(args.root) if args.root else get_raw_root(), WSL_SOURCE_SLUG)
@@ -447,7 +402,7 @@ async def _capture_job(ctx: JobContext) -> JobResult:
     if paused is None:
         with exclusive_lock(lock) as free:
             if free:
-                counters = await capture(store, _client(), now=datetime.now(UTC))
+                counters = await capture(store, meetings_client(), now=datetime.now(UTC))
                 return JobResult.degraded(counters) if counters["alert"] else JobResult.ok(counters)
         paused = "another WSL job took the backfill lock"
     counters = {"paused": paused}

@@ -20,11 +20,11 @@ from usa_wa_adapter_legislature.meetings.agenda_capture import (
     alert_due,
     capture,
     is_due,
-    meeting_start,
     read_asks,
     upcoming_window,
     wait_until_clear,
 )
+from usa_wa_adapter_legislature.meetings.agendas import meeting_start
 from usa_wa_adapter_legislature.resources import (
     meeting_items_resource_id,
     upcoming_meetings_resource_id,
@@ -271,7 +271,7 @@ async def test_an_answer_the_binding_rejects_is_still_kept(store) -> None:
     """WSL adding a field must not blind the capture: the wire is the record."""
     wsl = FakeWSL({1: NOW + DAY}, {1: "a"}, unparsed=[1])
     counters = await run(store, wsl)
-    assert counters["unparsed"] == 1 and counters["errors"] == 0
+    assert counters["new"] == 1 and counters["errors"] == 0
     assert entries(store, rid(1))[0]["status"] == "ok"
 
 
@@ -411,7 +411,7 @@ class TestWaiting:
         seed.record(FULL, b"full", url="u")
         seed.close()
         wsl = FakeWSL({1: NOW + DAY})
-        monkeypatch.setattr(agenda_capture, "_client", lambda: wsl)
+        monkeypatch.setattr(agenda_capture, "meetings_client", lambda: wsl)
         args = SimpleNamespace(root=str(store.root), wait_minutes=0.0, no_nightly_guard=True)
         with exclusive_lock(store.source_dir / LOCK_NAME):
             result = await agenda_capture._capture_job(_context(args))
