@@ -199,15 +199,16 @@ models:
               config:
                 severity: warn
       - name: committee_type
-        description: "The three values the archive holds (#67); a new one warns, which is news."
+        description: "The three values WSL gives from 2017-18 (#67); a new one warns, which is news. Before that it is free text, about 130 values (#797)."
         data_tests:
           - accepted_values:
               arguments:
                 values: ["Full Committee", "Executive Committee", "Sub Committee"]
               config:
                 severity: warn
+                where: "biennium >= '2017-18'"
   - name: stg_wsl_committee_meeting_committees
-    description: "One row per (meeting, committee) (#67): the committees each stg_wsl_committee_meetings row's own wire names; a joint meeting names several (12 of 3,120). The refs per window, which organizations and citations read, stay in stg_wsl_meetings. Key in tests/."
+    description: "One row per (meeting, committee) (#67): the committees each stg_wsl_committee_meetings row's own wire names; a joint meeting names several (375 of 26,178). The refs per window, which organizations and citations read, stay in stg_wsl_meetings. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]

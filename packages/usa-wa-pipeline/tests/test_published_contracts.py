@@ -282,15 +282,30 @@ def test_amendments_is_a_conformed_first_release_one_file_per_biennium() -> None
     assert dataset.min_rows
 
 
-@pytest.mark.parametrize("name", ["committee_meetings", "committee_meeting_committees"])
-def test_the_meeting_datasets_are_conformed_first_releases_one_file_per_biennium(
-    name: str,
-) -> None:
-    """#67 (owner, 2026-12-26): meetings, and the committees each names, joined on agenda_id."""
+@pytest.mark.parametrize(
+    ("name", "floor"), [("committee_meetings", 24860), ("committee_meeting_committees", 25260)]
+)
+def test_the_meeting_datasets_are_conformed_one_file_per_biennium(name: str, floor: int) -> None:
+    """#67 (owner, 2026-12-26): meetings, and the committees each names, joined on agenda_id.
+    1999 to 2022 (#797) is a minor, rows alone, and its floor is about 95% of the build that
+    holds them: at the old one, losing all twelve backfilled bienniums would pass."""
     dataset = _dataset(name)
-    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.1.0")
+    assert dataset.releases[0].columns == dataset.releases[1].columns
     assert dataset.partition_by == "biennium"
-    assert dataset.min_rows
+    assert dataset.min_rows == floor
+
+
+def test_the_meeting_fields_say_what_the_old_rows_lack() -> None:
+    """#797: 1999 to 2022 was asked for once, so nothing withdrawn from it can be known, and
+    its agency and committee_type are not the closed lists 2023 on holds to."""
+    fields = _dataset("committee_meetings").fields
+    assert "1999-01-01" in fields["biennium"].description
+    assert "2023-01-01" not in fields["biennium"].description
+    assert "Null" in fields["agency"].description
+    assert "free text" in fields["committee_type"].description
+    assert "null" in fields["committee_type"].description
+    assert "2023-01-01" in fields["withdrawn"].description
 
 
 def test_the_meeting_staging_is_not_published() -> None:

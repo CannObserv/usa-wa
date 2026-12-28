@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
-from pathlib import Path
 
 import duckdb
+import yaml
 
-import usa_wa_pipeline
+from usa_wa_pipeline import PROJECT_DIR
 from usa_wa_pipeline.conformed.meetings import COMMITTEE_MEETING_SCHEMA, MEETING_COMMITTEE_SCHEMA
 from usa_wa_pipeline.frames import typed_relation
 
-TESTS = Path(usa_wa_pipeline.PROJECT_DIR) / "tests"
+TESTS = PROJECT_DIR / "tests"
 GATE = TESTS / "committee_meetings_committee_unregistered.sql"
 MASS_WITHDRAWAL = TESTS / "committee_meetings_mass_withdrawal.sql"
 
@@ -90,3 +90,13 @@ def test_one_fetch_withdrawing_a_window_stops_the_publish() -> None:
 def test_withdrawals_over_many_nights_pass() -> None:
     nights = [(datetime(2027, 2, day, 8), 25) for day in (1, 2, 3)]
     assert _withdrawals((None, 3000), *nights) == 0
+
+
+def test_a_new_committee_type_warns_only_where_wsl_keeps_a_closed_list() -> None:
+    """#797: before 2017-18 the type is free text (about 130 values), so an unscoped test
+    would warn every night and hide a value that is news."""
+    schema = yaml.safe_load((PROJECT_DIR / "models" / "staging" / "schema.yml").read_text())
+    [model] = [m for m in schema["models"] if m["name"] == "stg_wsl_committee_meetings"]
+    [column] = [c for c in model["columns"] if c["name"] == "committee_type"]
+    [accepted] = [t["accepted_values"] for t in column["data_tests"]]
+    assert accepted["config"] == {"severity": "warn", "where": "biennium >= '2017-18'"}
