@@ -63,14 +63,17 @@ DISABLE_RE = re.compile(
 )
 ONCALENDAR_RE = re.compile(
     r"^(?:(?P<weekday>[A-Za-z]{3})\s+)?\*-\*-(?P<day>\*|\d{2})\s+"
-    r"(?P<hh>\d{2}):(?P<mm>\d{2}):\d{2}\s+UTC$"
+    r"(?P<hh>\*|\d{2}):(?P<mm>\d{2}):\d{2}\s+UTC$"
 )
 #: The last day every month has. A later one (``*-*-31``) silently skips the short months.
 LAST_UNIVERSAL_DAY = 28
 COUNT_RE = re.compile(r"(\w+)\s+timer-driven oneshots")
-# A cadence as the docs write it: "06:00 UTC", "Sun 07:45 UTC" or "1st 09:00 UTC" (#237).
+#: How the docs write an hourly timer's hour (#67): "hourly at :35 UTC".
+HOURLY_PROSE = "hourly at "
+# A cadence as the docs write it: "06:00 UTC", "Sun 07:45 UTC", "1st 09:00 UTC" (#237) or
+# "hourly at :35 UTC" (#67).
 PROSE_CADENCE_RE = re.compile(
-    r"(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun|\d{1,2}(?:st|nd|rd|th))\s+)?(\d{2}):(\d{2})\s+UTC"
+    r"(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun|\d{1,2}(?:st|nd|rd|th))\s+)?(\d{2}|hourly at ):(\d{2})\s+UTC"
 )
 TIMER_MENTION_RE = re.compile(r"usa-wa-[\w-]+\.timer")
 
@@ -90,12 +93,16 @@ def parse_on_calendar(value: str, unit: str = "OnCalendar") -> tuple[str | None,
 
     The qualifier is what the docs write before the clock time: ``None`` for a daily
     timer, the weekday (``Sun``) for a weekly one, the ordinal day (``1st``) for a
-    monthly one (#237). Two monthly shapes are refused rather than rendered, because
-    each fires on fewer occasions than any phrase for it would claim.
+    monthly one (#237). An hourly timer's ``HH`` is ``*`` (#67). Two monthly shapes are
+    refused rather than rendered, because each fires on fewer occasions than any phrase for
+    it would claim.
     """
     match = ONCALENDAR_RE.match(value)
     assert match, f"{unit}: unhandled OnCalendar form {value!r} — extend ONCALENDAR_RE"
     weekday, day = match["weekday"], match["day"]
+    assert match["hh"] != "*" or (weekday is None and day == "*"), (
+        f"{unit}: {value!r} is hourly on some days only — no cadence the docs state fits it"
+    )
     if day == "*":
         return weekday, match["hh"], match["mm"]
     assert weekday is None, (
@@ -109,15 +116,17 @@ def parse_on_calendar(value: str, unit: str = "OnCalendar") -> tuple[str | None,
     return ordinal(int(day)), match["hh"], match["mm"]
 
 
-def period(qualifier: str | None) -> str:
-    """``daily``, ``weekly`` or ``monthly`` — read off the qualifier's shape."""
+def period(qualifier: str | None, hh: str) -> str:
+    """``hourly``, ``daily``, ``weekly`` or ``monthly`` — read off the schedule's shape."""
+    if hh == "*":
+        return "hourly"
     if qualifier is None:
         return "daily"
     return "monthly" if qualifier[0].isdigit() else "weekly"
 
 
-#: Provisioning order: every daily, then every weekly, then every monthly.
-PERIOD_RANK = {"daily": 0, "weekly": 1, "monthly": 2}
+#: Provisioning order: every hourly, daily, weekly, then monthly.
+PERIOD_RANK = {"hourly": 0, "daily": 1, "weekly": 2, "monthly": 3}
 
 
 def schedule(timer: str) -> tuple[str | None, str, str]:
@@ -138,9 +147,11 @@ def schedule(timer: str) -> tuple[str | None, str, str]:
 
 def render_cadence(qualifier: str | None, hh: str, mm: str) -> str:
     """The phrase README's comment must open with: ``daily 06:00 UTC``, ``weekly Sun …``,
-    ``monthly 1st …``."""
+    ``monthly 1st …``, ``hourly at :35 UTC``."""
+    if hh == "*":
+        return f"{HOURLY_PROSE}:{mm} UTC"
     when = f"{hh}:{mm} UTC"
-    return f"{period(qualifier)} {qualifier} {when}" if qualifier else f"daily {when}"
+    return f"{period(qualifier, hh)} {qualifier} {when}" if qualifier else f"daily {when}"
 
 
 def cadence_phrase(timer: str) -> str:
@@ -304,9 +315,9 @@ def test_enable_comment_states_the_units_own_cadence(timer):
 
 
 def test_enable_block_is_ordered_by_next_elapse():
-    """Dailies, then weeklies, then monthlies, each group by clock time — the order an
+    """The hourly one, dailies, weeklies, then monthlies, each group by clock time — the order an
     operator provisions in."""
-    keyed = [(PERIOD_RANK[period(q)], h, m) for q, h, m in (schedule(t) for t in enable_block())]
+    keyed = [(PERIOD_RANK[period(q, h)], h, m) for q, h, m in (schedule(t) for t in enable_block())]
     assert keyed == sorted(keyed)
 
 
@@ -333,7 +344,7 @@ def test_deployment_table_cadence_matches_the_unit(timer):
     found = PROSE_CADENCE_RE.findall(row)
     assert len(found) == 1, f"{timer}: expected one cadence in its § Services row, found {found}"
     qualifier, hh, mm = found[0]
-    assert (qualifier or None, hh, mm) == schedule(timer)
+    assert (qualifier or None, "*" if hh == HOURLY_PROSE else hh, mm) == schedule(timer)
 
 
 @pytest.mark.parametrize("doc", [README, DEPLOYMENT_DOC], ids=["README", "DEPLOYMENT"])

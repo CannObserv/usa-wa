@@ -96,6 +96,11 @@
       "description": "The write-free WSL probes (committee/meeting extent, member-Id stability). The roster PDF is in COMMANDS-ROSTER.md."
     },
     {
+      "name": "commands-agendas",
+      "path": "./docs/COMMANDS-AGENDAS.md",
+      "description": "Committee-meeting agendas (#67): the hourly capture that keeps every change, its cadence and alert runbook, the one-biennium-a-night backfill, and the first install."
+    },
+    {
       "name": "commands-caucus",
       "path": "./docs/COMMANDS-CAUCUS.md",
       "description": "Caucus Committee-on-Committees proposal capture (#647): the raw harvest, its daily re-check until day one with the alert runbook, and the operator-supplied-file path."
