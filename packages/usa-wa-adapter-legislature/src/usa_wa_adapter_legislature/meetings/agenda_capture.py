@@ -37,10 +37,9 @@ hours, then once a day (:func:`alert_due`), and ``ok`` otherwise, a pause includ
 from __future__ import annotations
 
 import argparse
-import asyncio
 import secrets
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from datetime import time as day_time
@@ -53,15 +52,17 @@ from clearinghouse_core.rawstore import RawRun, RawStore, get_raw_root
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import (
     LOCK_NAME,
     exclusive_lock,
-    pipeline_conflict,
 )
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.meetings.agendas import (
     SERVICE_URL,
+    STOP_AFTER,
     adopt_agenda,
     ask_agenda,
     meeting_start,
     meetings_client,
+    wait_until_clear,
+    wsl_busy,
 )
 from usa_wa_adapter_legislature.meetings.windows import biennium_window, meetings_resource_id
 from usa_wa_adapter_legislature.parsing import parse_committee_meetings
@@ -99,9 +100,6 @@ LOOKBACK = timedelta(days=10)
 #: Agendas asked in one run at most: the budget posted on #67 (2026-12-28). The busiest hour of
 #: the 2019-2025 long sessions would have asked 139.
 ASKS_PER_RUN = 200
-#: Failures in a row that stop a run. Each may take the transport's 30 s timeout (#669).
-STOP_AFTER = 3
-
 #: The key, on a run's list entry, naming the agendas it asked whose answers had not changed.
 UNCHANGED_KEY = "unchanged_agendas"
 DEFAULT_WAIT_MINUTES = 50.0
@@ -360,24 +358,6 @@ async def capture(
     return counters
 
 
-async def wait_until_clear(
-    busy: Callable[[], str | None],
-    *,
-    limit: float,
-    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
-    every: float = 30.0,
-) -> str | None:
-    """Ask ``busy`` until it has no reason to wait, for at most ``limit`` seconds; its last
-    reason, or ``None`` once clear."""
-    waited = 0.0
-    while reason := busy():
-        if waited >= limit:
-            return reason
-        await sleep(every)
-        waited += every
-    return None
-
-
 async def _capture_job(ctx: JobContext) -> JobResult:
     args = ctx.args
     store = RawStore(Path(args.root) if args.root else get_raw_root(), WSL_SOURCE_SLUG)
@@ -392,11 +372,7 @@ async def _capture_job(ctx: JobContext) -> JobResult:
         return JobResult.ok({"idle": True})
 
     def busy() -> str | None:
-        if not args.no_nightly_guard:
-            if reason := pipeline_conflict(datetime.now(UTC), margin=NIGHTLY_MARGIN):
-                return reason
-        with exclusive_lock(lock) as free:
-            return None if free else "another WSL job holds the backfill lock"
+        return wsl_busy(lock, None if args.no_nightly_guard else NIGHTLY_MARGIN)
 
     paused = await wait_until_clear(busy, limit=args.wait_minutes * 60)
     if paused is None:

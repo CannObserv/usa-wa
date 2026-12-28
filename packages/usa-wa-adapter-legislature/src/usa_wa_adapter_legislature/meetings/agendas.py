@@ -9,8 +9,11 @@ newest one held is not recorded twice; the caller counts it.
 
 from __future__ import annotations
 
+import asyncio
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta
 from datetime import time as day_time
+from pathlib import Path
 from typing import Any, Literal
 
 from clearinghouse_core.logging import get_logger
@@ -19,6 +22,10 @@ from clearinghouse_core.rawstore import (
     RawStore,
     adopt_recording,
     research_resource_id,
+)
+from usa_wa_adapter_legislature.committee_actions.raw_backfill import (
+    exclusive_lock,
+    pipeline_conflict,
 )
 from usa_wa_adapter_legislature.resources import meeting_items_resource_id
 from usa_wa_adapter_legislature.transport import WSL_BASE_URL, WSLClient, vendored_wsdl
@@ -32,6 +39,9 @@ SERVICE_URL = f"{WSL_BASE_URL}/{SERVICE}.asmx"
 #: The audit whose recordings are adopted, once :mod:`clearinghouse_core.research_import` has
 #: put them in the store.
 RESEARCH_ISSUE = 67
+
+#: Failures in a row that stop a run. Each may take the transport's 30 s timeout (#669).
+STOP_AFTER = 3
 
 #: What every answer to this operation holds, parsed or not; a SOAP fault or an error page
 #: does not.
@@ -102,3 +112,31 @@ async def ask_agenda(
         return "unchanged"
     run.record(resource_id, wire, url=url, content_type=content_type, fetched_at=at)
     return "new" if held is None else "changed"
+
+
+def wsl_busy(lock: Path, margin: timedelta | None) -> str | None:
+    """Why another job has WSL now, or ``None``: the nightly, running or due within ``margin``
+    (``None`` skips that check), or whoever holds the shared backfill lock. The courtesy
+    interval holds within one process, so two at once would double the rate."""
+    if margin is not None and (reason := pipeline_conflict(datetime.now(UTC), margin=margin)):
+        return reason
+    with exclusive_lock(lock) as free:
+        return None if free else "another WSL job holds the backfill lock"
+
+
+async def wait_until_clear(
+    busy: Callable[[], str | None],
+    *,
+    limit: float,
+    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    every: float = 30.0,
+) -> str | None:
+    """Ask ``busy`` until it has no reason to wait, for at most ``limit`` seconds; its last
+    reason, or ``None`` once clear."""
+    waited = 0.0
+    while reason := busy():
+        if waited >= limit:
+            return reason
+        await sleep(every)
+        waited += every
+    return None

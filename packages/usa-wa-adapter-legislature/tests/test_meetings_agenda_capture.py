@@ -22,9 +22,8 @@ from usa_wa_adapter_legislature.meetings.agenda_capture import (
     is_due,
     read_asks,
     upcoming_window,
-    wait_until_clear,
 )
-from usa_wa_adapter_legislature.meetings.agendas import meeting_start
+from usa_wa_adapter_legislature.meetings.agendas import meeting_start, wait_until_clear
 from usa_wa_adapter_legislature.resources import (
     meeting_items_resource_id,
     upcoming_meetings_resource_id,
