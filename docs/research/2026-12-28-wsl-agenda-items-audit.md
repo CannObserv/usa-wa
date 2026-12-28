@@ -7,7 +7,8 @@ agenda, done before anything is built on it
 **Status, 2026-12-28: audited; nothing is built.** The counts come from the vendored WSDL, the raw
 store and the datasets published as `v20261228T080653Z-e7bbcb`. The owner then approved one fetch:
 **41 calls**, one for each 2027-28 meeting held, made 21:29Z, all HTTP 200. Each is recorded under
-[`cassettes/67/`](cassettes/67/) ([`LEDGER.tsv`](cassettes/67/LEDGER.tsv)).
+[`cassettes/67/`](cassettes/67/) ([`LEDGER.tsv`](cassettes/67/LEDGER.tsv), whose `elapsed_s` includes the courtesy
+wait).
 
 ## Verdict
 
