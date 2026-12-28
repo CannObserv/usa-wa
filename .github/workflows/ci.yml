@@ -5,8 +5,8 @@
 # write permission. What runs where, and what only the VM runs: docs/CI.md.
 #
 # Guarded by scripts/tests/test_gate_workflow.py (job shape, provisioning,
-# the layout step, the lock, the host's uv, triggers, the test tier, and where
-# an image is pulled from).
+# the layout step, the lock, the host's uv, triggers, the test tier, Postgres's
+# log, and where an image is pulled from).
 name: CI
 
 on:
