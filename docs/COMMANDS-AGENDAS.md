@@ -33,6 +33,8 @@ changes are kept.
 - **What is kept.** `committee-meeting-items:<agenda id>` gets a manifest entry for each changed
   answer. An unchanged one is only an id in `unchanged_agendas`, on the run's
   `committee-meetings-upcoming:<biennium>` entry.
+- **Disk.** A session adds up to about 190 MB of hourly lists (935 bytes a meeting, if every
+  hour's differs) and a few MB of agendas and manifests to `raw/`.
 - **Beside other jobs.** It waits up to 50 minutes for the nightly or a WSL backfill, sharing the
   backfill lock.
 
