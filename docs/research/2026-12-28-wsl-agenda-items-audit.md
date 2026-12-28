@@ -15,8 +15,8 @@ store and the datasets published as `v20261228T080653Z-e7bbcb`. The owner then a
   else, so a biennium costs as many calls as it has meetings.
 - **All closed bienniums cost 26,137 calls, about 3 h 39 min** at the measured pace of 0.503 s a
   call. 2027-28 costs 41 calls today, about 21 s.
-- **In session, agendas are asked hourly** (owner, 2026-12-28), and every change is kept. That is
-  about 1,350 to 1,570 calls a day on average and up to 3,150 on the busiest, or 26 minutes of
+- **In session, agendas are asked hourly** (owner, 2026-12-28), and changes are kept, to the
+  hour: two edits inside one hour show as one. That is about 1,350 to 1,570 calls a day on average and up to 3,150 on the busiest, or 26 minutes of
   requests spread over 24 hours.
 - **An item has no key of its own.** `Order` repeats within an agenda, so an item is identified by
   its place in the answer.
