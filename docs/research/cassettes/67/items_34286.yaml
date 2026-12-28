@@ -1,0 +1,52 @@
+interactions:
+- request:
+    body: '<?xml version=''1.0'' encoding=''utf-8''?>
+
+      <soap-env:Envelope xmlns:soap-env="http://schemas.xmlsoap.org/soap/envelope/"><soap-env:Body><ns0:GetCommitteeMeetingItems
+      xmlns:ns0="http://WSLWebServices.leg.wa.gov/"><ns0:agendaId>34286</ns0:agendaId></ns0:GetCommitteeMeetingItems></soap-env:Body></soap-env:Envelope>'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '309'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeMeetingItems"'
+      User-Agent:
+      - Zeep/4.3.3 (www.python-zeep.org)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeMeetingService.asmx
+  response:
+    body:
+      string: <?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeMeetingItemsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeMeetingItemsResult><CommitteeMeetingItem><AgendaId>34286</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Senior Housing.</ItemDescription><Order>1</Order><Biennium>2025-26</Biennium><SortOrderString>1</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34286</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Affordable and
+        Workforce Housing Production.</ItemDescription><Order>2</Order><Biennium>2025-26</Biennium><SortOrderString>2</SortOrderString></CommitteeMeetingItem></GetCommitteeMeetingItemsResult></GetCommitteeMeetingItemsResponse></soap:Body></soap:Envelope>
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '1057'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Mon, 28 Dec 2026 21:29:19 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="463f2b05a7c18cfbdec0a2e3b74e8c9b", dtSInfo;desc="0", dtRpid;desc="908874413"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

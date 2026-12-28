@@ -4,9 +4,10 @@ This is a read-only audit of the operation that says what each committee meeting
 agenda, done before anything is built on it
 ([ARCHITECTURE.md § Audit before you build](../ARCHITECTURE.md#audit-before-you-build)).
 
-**Status, 2026-12-28: the offline half only.** No request has been made. Everything below comes
-from the vendored WSDL, the raw store and the datasets published as `v20261228T080653Z-e7bbcb`.
-What only a live answer can settle is listed under [Open questions](#open-questions).
+**Status, 2026-12-28: audited; nothing is built.** The counts come from the vendored WSDL, the raw
+store and the datasets published as `v20261228T080653Z-e7bbcb`. The owner then approved one fetch:
+**41 calls**, one for each 2027-28 meeting held, made 21:29Z, all HTTP 200. Each is recorded under
+[`cassettes/67/`](cassettes/67/) ([`LEDGER.tsv`](cassettes/67/LEDGER.tsv)).
 
 ## Verdict
 
@@ -14,11 +15,13 @@ What only a live answer can settle is listed under [Open questions](#open-questi
   else, so a biennium costs as many calls as it has meetings.
 - **All closed bienniums cost 26,137 calls, about 3 h 39 min** at the measured pace of 0.503 s a
   call. 2027-28 costs 41 calls today, about 21 s.
-- **In session the cost depends on how often an agenda is asked again.** For 2027, about
-  2,400–2,700 calls if a revision date can be trusted to signal a changed agenda, and about
-  8,300–9,200 if it can't. Which one holds is the main open question.
-- **The bill join looks safe.** `BillId` names a version, and `bill_versions` resolved every
-  version id we could test: 0 unmatched in 12 bienniums.
+- **In session, agendas are asked hourly** (owner, 2026-12-28), and every change is kept. That is
+  about 1,350 to 1,570 calls a day on average and up to 3,150 on the busiest, or 26 minutes of
+  requests spread over 24 hours.
+- **An item has no key of its own.** `Order` repeats within an agenda, so an item is identified by
+  its place in the answer.
+- **The bill join is still untested on this operation.** None of the 121 items names a bill. The
+  same keys joined cleanly in the committee actions we hold.
 
 ## Calls per biennium
 
@@ -50,23 +53,35 @@ What only a live answer can settle is listed under [Open questions](#open-questi
 - **Joint meetings and cancelled ones are counted, not skipped.** No Joint agenda appears in the
   committee actions we hold, but its agenda can still list items that aren't bills.
 
-## In session: 2027
+## In session: asked hourly
 
-A long-session year has 920 to 1,024 meetings (2019, 2021, 2023, 2025), up to 27 on one day and
-102 in one week. Two ways to keep their agendas current, modelled on past years with each meeting
-listed seven days ahead:
+**The owner's rule (2026-12-28):** an agenda can change until one day after its meeting. In session
+every upcoming meeting is checked hourly, and changes are preserved. So a meeting is asked from the
+hour it is listed until 24 hours after it starts (the wire has no end time), then never again.
 
-| Policy | 2019 | 2023 | 2025 | Busiest night |
-|---|---|---|---|---|
-| Ask when first listed, on its last revision date, and the day after it meets | 2,654 | 2,533 | 2,385 | 67 |
-| Ask every night from a week before to the day after | 9,216 | 8,865 | 8,334 | 152 |
+Modelled on past long sessions, by how far ahead a meeting is asked:
 
-The first row is a floor: a meeting row keeps only its **last** revision, so earlier ones aren't
-counted. About two-thirds of meetings are revised at least once, typically three days ahead.
+| Session | Meetings | 3 days ahead | 7 days ahead | 14 days ahead | Busiest hour, 7 days | Busiest day, 7 days |
+|---|---|---|---|---|---|---|
+| 2019 | 896 | 85,808 | 164,772 | 292,014 | 139 calls, 70 s | 3,147 calls, 26 min |
+| 2021 | 762 | 73,428 | 141,302 | 249,389 | 124 calls, 62 s | 2,758 calls, 23 min |
+| 2023 | 864 | 82,675 | 158,568 | 280,889 | 124 calls, 62 s | 2,812 calls, 24 min |
+| 2025 | 814 | 77,915 | 149,650 | 264,791 | 118 calls, 59 s | 2,664 calls, 22 min |
 
-The cheap policy needs `RevisedDate` to move whenever an item changes. That is untested. The
-held nightly copies of the meeting list, June to December 2026, show 61 changes that moved it and
-2 that did not, but they cover the meeting's own fields, not its items.
+- **For scale,** the legislation backfill makes about 6,600 calls a night today.
+- **The meeting list has to be asked hourly too:** one more call an hour, about 2,520 a session. It
+  is what shows a new, moved or cancelled meeting.
+- **How far ahead WSL lists a meeting in session is unknown.** The nightly lists we hold begin in
+  June 2026, and their 66 new meetings were listed a median of 46 days ahead. Asking every
+  listed meeting hourly has no fixed ceiling, so the proposal is hourly for the next 7 days and
+  nightly beyond that. The table leaves out those nightly asks.
+- **Outside session** the proposal is nightly, about 1,500 to 1,900 calls a year.
+- **`RevisedDate` is not used to skip a call.** Whether it moves when an item changes is untested.
+  The hourly answers will show it.
+
+**A cancelled meeting is why the changes matter.** All 4 cancelled meetings answered with an empty
+agenda, and only those 4 did. We can't tell from one answer whether they ever listed items, but if
+cancelling clears an agenda, only a copy taken earlier keeps it.
 
 ## Shape, from the WSDL
 
@@ -75,14 +90,26 @@ held nightly copies of the meeting list, June to December 2026, show 61 changes 
 | Field | Type | Required | Note |
 |---|---|---|---|
 | `AgendaId` | int | yes | joins `committee_meetings.agenda_id` |
-| `Order` | int | yes | position on the agenda |
-| `HearingType`, `HearingTypeDescription` | string | no | the vocabulary isn't in the WSDL |
-| `BillId` | string | no | a **version**, such as `SHB 1234`; absent on items that aren't bills, we expect |
-| `Biennium` | string | no | the other half of the bill key |
-| `ItemDescription` | string | no | |
-| `SortOrderString` | string | no | |
+| `Order` | int | yes | **not unique** in an agenda, see below |
+| `HearingType`, `HearingTypeDescription` | string | no | seen: `Work` / Work Session (115), `Public` / Public Hearing (4), `Executive` / Executive Session (2) |
+| `BillId` | string | no | a **version**, such as `SHB 1234`; an empty element on all 121 items seen |
+| `Biennium` | string | no | the other half of the bill key; **not the meeting's biennium**, see below |
+| `ItemDescription` | string | no | never empty in 121 items, longest 239 characters |
+| `SortOrderString` | string | no | a number, or a letter on a sub-item |
 
-- **No item id.** `(AgendaId, Order)` is the likely key, if `Order` turns out unique in an agenda.
+- **No item id, and no field or pair of fields that makes one.** `Order` repeats in 4 of the 37
+  agendas with items. Even hearing type, `Order` and `SortOrderString` together repeat. The key has
+  to be `(agenda_id, position in the answer)`.
+- **The answer's sequence carries the outline, so it must be kept.** A lettered item follows its
+  numbered parent and restarts `Order` at 1: agenda 34300 runs 1, a, b, c, d, 2, a, b, c, 3, a, b,
+  c, d. Numbering also restarts for each hearing type (34327, 34348). Sorting on `Order` would
+  scramble both 34300 and 34348.
+- **Compare whole answers, not items.** An inserted item moves every position after it, so a change
+  is a new version of the agenda.
+- **`Biennium` on an item can differ from the meeting's.** We file these 41 meetings under 2027-28.
+  Of their 121 items, 118 say 2025-26, including all 4 on a meeting on 2027-01-07. Only the 3 on
+  2027-01-11, the first day of session, say 2027-28. A bill must be looked up with the **item's**
+  biennium.
 - **No committee and no time.** Both come from the meeting.
 - **No revision date on an item,** so a changed agenda shows only by comparing two answers.
 
@@ -95,30 +122,42 @@ agenda item will carry, so they test the joins without a request:
 - **Bills:** every version `BillId` in them is in `bill_versions` for the same biennium,
   0 unmatched. The join is a lookup on `(biennium, bill_id)`, never a parse of the prefix.
 
+**Not yet seen live:** an agenda item with a `BillId`. The 41 agendas are pre-session work sessions
+and a few hearings on other business. One item names a bill only in its text (`E2SSB 6109 (2024)`),
+which is left as text and not parsed.
+
 `bill_versions` already covers 1991-92 to 2027-28, so no agenda biennium lacks its bills.
 
 ## Proposed budget
 
-Each step waits for its own approval, and a step's answers can change the next one.
+Each step waits for its own approval.
 
-| Step | When | Calls | What it settles |
-|---|---|---|---|
-| 1. Every 2027-28 meeting held on the day, once | on approval | **41**, cap 45 | the open questions below, except the last two |
-| 2. Every upcoming meeting, five nights running | after the 01-14 freeze ends | cap 500 | whether `RevisedDate` tracks item changes |
-| 3. The nightly harvest, 2027-28 only | once built and approved | cap 200 a night, about 2,700 for 2027 on the cheap policy | current agendas |
-| 4. Closed bienniums, each agenda once | after 04-25 | 26,137, oldest-agenda probe first | history |
+| Step | When | Calls |
+|---|---|---|
+| 1. Every 2027-28 meeting held, once | **done 2026-12-28** | 41 |
+| 2. Hourly capture in session, nightly outside it | from the first day of session, 2027-01-11 | about 1,350 to 1,570 a day, at most 200 an hour |
+| 3. Closed bienniums, each agenda once | one biennium a night, newest first | 26,137 over 14 nights, at most 2,423 a night (20 min) |
 
-Every request is recorded with vcrpy, one at a time at the 0.5 s courtesy interval, with the
-transport's generic User-Agent. The vendored WSDL means no `?wsdl` request. The recordings are
-imported into the raw store, so no answer is fetched twice.
+- **Capture can ship before the dataset.** It only writes to the raw store, so it publishes nothing
+  and can go live before the 01-08 to 01-14 freeze. The dataset follows after 01-14. A change
+  nobody captured can't be recovered later, which is the reason not to wait.
+- **The backfill works backwards** (owner, 2026-12-28), 2025-26 first and 1999-00 last. The start
+  date is still open: the standing rule was after 04-25.
+- **One WSL job at a time.** The courtesy interval holds within one process, so two jobs at once
+  would double the rate. The backfill takes the lock the legislation backfill uses. The hourly job
+  must not lose an hour to that lock, so how the two share WSL is a design question for the build.
+- **Every request** is made one at a time at the 0.5 s interval, with the transport's generic
+  User-Agent. The vendored WSDL means no `?wsdl` request.
+- **Nothing is asked twice.** 39 of the 41 recorded meetings were over by more than a day, so their
+  answers are final. The harvest adopts the recordings into the raw store under its own resource
+  id once it has one; until then they are kept in git.
 
 ## Open questions
 
-1. What does an agenda with no items return: an empty list, nothing, or a fault? What about a
-   cancelled meeting?
-2. Which `HearingType` values exist, and is `BillId` empty on items that aren't bills?
-3. Is `Order` unique within an agenda?
-4. Do the version ids resolve in `bill_versions` for prefiled 2027-28 bills?
-5. Does `RevisedDate` move when an item is added, dropped or reordered? (Step 2.)
-6. How far back do agendas answer? A meeting being listed from 1999 doesn't mean its items are.
-   (Step 4.)
+1. Does an item with a `BillId` resolve in `bill_versions`? The first bill hearings answer it.
+2. Does cancelling a meeting clear its agenda, or were those four always empty? Hourly capture
+   answers it.
+3. Does `RevisedDate` move when an item is added, dropped or reordered? Hourly capture answers it.
+   If it does, the hourly load can fall sharply.
+4. How far back do agendas answer? A meeting listed in 1999 may have no items. The backfill reaches
+   that last, so it needs a stop rule for a biennium that answers empty throughout.
