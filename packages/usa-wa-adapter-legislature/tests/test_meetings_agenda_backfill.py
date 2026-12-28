@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 from datetime import UTC, date, datetime
 from types import SimpleNamespace
 
@@ -27,7 +28,7 @@ def wire(meetings: dict[int, str]) -> bytes:
 def parse(body: bytes) -> list[dict]:
     return [
         {"AgendaId": i, "Date": datetime.fromisoformat(day)}
-        for i, day in eval(body.decode())  # noqa: S307 - the test's own bytes
+        for i, day in ast.literal_eval(body.decode())
     ]
 
 
