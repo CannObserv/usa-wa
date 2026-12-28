@@ -24,7 +24,7 @@ An organization's name goes through the same blank screen as a person's
 in the wire and trimming them would restate 35 published values. Its `active`
 (#428) is "attested in the current biennium" — the roster wire for a committee,
 a meeting window for a Joint/`Other` body, the declared `STRUCTURAL_ORGS` flag
-otherwise — on `spans.current_biennium()`, the clock that keeps spans open, so
+for a structural org, never for a provisional committee — on `spans.current_biennium()`, the clock that keeps spans open, so
 the INV1 dbt test ([`PIPELINE.md`](PIPELINE.md)) cannot fire on a rollover.
 
 **A merge re-points, it does not delete** (#366). Every conformed reader of the
