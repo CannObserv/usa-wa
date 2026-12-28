@@ -5,8 +5,8 @@
 # write permission. What runs where, and what only the VM runs: docs/CI.md.
 #
 # Guarded by scripts/tests/test_gate_workflow.py (job shape, provisioning,
-# the layout step, the lock, the host's uv, triggers, the test tier, and where
-# an image is pulled from).
+# the layout step, the lock, the host's uv, triggers, the test tier, Postgres's
+# log, and where an image is pulled from).
 name: CI
 
 on:
@@ -112,6 +112,15 @@ jobs:
           psql -h localhost -U postgres -v ON_ERROR_STOP=1
           -c "CREATE ROLE usa_wa_test_owner LOGIN PASSWORD 'usa_wa_test_owner'"
           -c "CREATE DATABASE usa_wa_test OWNER usa_wa_test_owner"
+      # Off by default: without it, the log at the end has no line for a test
+      # stuck on a lock. With it, a wait over 1 s names its holder (#801).
+      - name: Log lock waits
+        env:
+          PGPASSWORD: postgres
+        run: >-
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1
+          -c "ALTER SYSTEM SET log_lock_waits = on"
+          -c "SELECT pg_reload_conf()"
       # The suite builds its schema with create_all, so this is the only replay
       # of the migration chain from empty; `alembic check` then fails on a model
       # change with no migration. alembic/env.py prefers DATABASE_URL_OWNER.
@@ -125,7 +134,8 @@ jobs:
           DATABASE_URL_OWNER: ${{ env.TEST_DATABASE_URL }}
       # -rs: the skip reasons, so a host-only test is never read as covered.
       - run: uv run pytest -rs
-      # The server's side of a failure, which `services:` printed itself.
+      # The server's side of a failure, which `services:` printed itself. Not
+      # `failure()`: a job that times out is cancelled, and it is false there (#801).
       - name: Postgres's log
-        if: ${{ failure() && steps.postgres.outcome == 'success' }}
+        if: ${{ !success() && steps.postgres.outcome == 'success' }}
         run: docker logs postgres
