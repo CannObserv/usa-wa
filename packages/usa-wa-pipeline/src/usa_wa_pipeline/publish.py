@@ -2145,27 +2145,27 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         min_rows=1,
         fields=STATUTE_PUBLICATION_FIELDS,
     ),
-    # The WAC's. No floor yet, on purpose: it is measured from the first complete WAC, and until
-    # then test_every_published_dataset_declares_a_floor holds the merge.
+    # The WAC's, the same: its first complete build, 2026-12-26, had 228 titles, 2,863 chapters
+    # and 51,733 sections.
     PublishedDataset(
         "code_titles",
         "conformed",
         (ContractRelease("1.0.0", tuple(OCR_TITLE_FIELDS), _OCR_NOTE),),
-        min_rows=None,
+        min_rows=216,
         fields=OCR_TITLE_FIELDS,
     ),
     PublishedDataset(
         "code_chapters",
         "conformed",
         (ContractRelease("1.0.0", tuple(OCR_CHAPTER_FIELDS), _OCR_NOTE),),
-        min_rows=None,
+        min_rows=2710,
         fields=OCR_CHAPTER_FIELDS,
     ),
     PublishedDataset(
         "code_sections",
         "conformed",
         (ContractRelease("1.0.0", tuple(OCR_SECTION_FIELDS), _OCR_NOTE),),
-        min_rows=None,
+        min_rows=49100,
         fields=OCR_SECTION_FIELDS,
     ),
     PublishedDataset(
