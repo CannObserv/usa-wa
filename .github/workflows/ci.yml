@@ -125,7 +125,8 @@ jobs:
           DATABASE_URL_OWNER: ${{ env.TEST_DATABASE_URL }}
       # -rs: the skip reasons, so a host-only test is never read as covered.
       - run: uv run pytest -rs
-      # The server's side of a failure, which `services:` printed itself.
+      # The server's side of a failure, which `services:` printed itself. Not
+      # `failure()`: a job that times out is cancelled, and it is false there (#801).
       - name: Postgres's log
-        if: ${{ failure() && steps.postgres.outcome == 'success' }}
+        if: ${{ !success() && steps.postgres.outcome == 'success' }}
         run: docker logs postgres

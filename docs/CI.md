@@ -48,7 +48,8 @@ that skipped the hook (Dependabot, `--no-verify`) meets the same checks.
   (CannObserv/processor#43) and whose auth outages fail every pull (skills#793).
   - A registry it got past is a warning on the run's page. If both refuse, re-run
     the failed job: it gets another runner.
-  - When a later step fails, the job's last step prints the server's log.
+  - When a later step fails, or the job times out or is cancelled, the job's last step
+    prints the server's log (#801).
   - The script is a copy of the vendored `init-project-fastapi` asset. Never edit it:
     raise a change on gregoryfoster/skills. When the vendored one is newer, the guard
     warns with the `cp` that updates it.
@@ -121,6 +122,7 @@ A failed scheduled run notifies the user who last changed the workflow's
   - the `test` tier, and a DSN the conftest accepts;
   - no `services:`, and no image from Docker Hub, `ci_service.sh`'s own registries
     included (#744);
+  - Postgres's log printed whenever the job did not pass, a timeout included (#801);
   - `scripts/ci_service.sh` unedited (a lagging copy only warns).
 - `scripts/tests/test_audit_lock.py` checks `audit.yml` and the script's Actions
   branch.
