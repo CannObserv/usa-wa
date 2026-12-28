@@ -181,7 +181,9 @@ class TestLand:
             ours, theirs = scratch.latest()[resource_id], live.latest()[resource_id]
             assert (ours["sha256"], ours["fetched_at"]) == (theirs["sha256"], theirs["fetched_at"])
             assert live.read_object(theirs["sha256"]) == scratch.read_object(ours["sha256"])
-        [entry, _] = live.read_manifest(live.manifest_paths()[-1])["entries"]
+        # By run id: two runs opened in one second sort by a random suffix.
+        run_id = live.latest()[IDS[0]]["run_id"]
+        [entry, _] = live.read_manifest(live.runs_dir / f"{run_id}.json")["entries"]
         assert entry["url"].endswith("CommitteeMeetingService.asmx#GetCommitteeMeetings")
         assert entry["content_type"] == "text/xml"
 
