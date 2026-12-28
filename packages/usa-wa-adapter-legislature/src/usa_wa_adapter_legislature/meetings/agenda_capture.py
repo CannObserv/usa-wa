@@ -227,6 +227,7 @@ class _Capture:
             "in_session": _in_session(now),
             "idle": False,
             "paused": None,
+            "nightly_list": None,
             "listed": 0,
             "undated": 0,
             "adopted": 0,
@@ -306,7 +307,13 @@ async def capture(
     }
     run = store.open_run(f"{now.strftime(_RUN_ID)}-{secrets.token_hex(3)}")
     try:
-        starts = _starts(_held_meetings(store, state.latest, today, parse_meetings))
+        try:
+            starts = _starts(_held_meetings(store, state.latest, today, parse_meetings))
+        except Exception:
+            # The hourly list below still holds every meeting near enough to be asked hourly.
+            logger.exception("wsl_agenda_nightly_list_unreadable")
+            counters["nightly_list"] = "unreadable"
+            starts = {}
         try:
             fetched = await client.fetch_committee_meetings(begin, end)
             if not fetched.wire:

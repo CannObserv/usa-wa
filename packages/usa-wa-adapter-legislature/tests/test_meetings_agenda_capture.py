@@ -303,6 +303,20 @@ class TestFailures:
         assert wsl.asked == [9] and counters["errors"] == 1
         assert entries(store, LIST)[0]["status"] == "err"
 
+    async def test_an_unreadable_nightly_list_leaves_the_hourly_one_to_work_from(
+        self, store
+    ) -> None:
+        seed = store.open_run()
+        seed.record(FULL, b"full", url="u", fetched_at=NOW - 12 * HOUR)
+        seed.close()
+
+        def broken(wire):
+            raise ValueError("neither binding reads it")
+
+        wsl = FakeWSL({1: NOW + DAY})
+        counters = await run(store, wsl, parse_meetings=broken)
+        assert wsl.asked == [1] and counters["nightly_list"] == "unreadable"
+
     async def test_past_the_cap_the_nearest_meetings_win_and_the_rest_are_counted(
         self, store
     ) -> None:
