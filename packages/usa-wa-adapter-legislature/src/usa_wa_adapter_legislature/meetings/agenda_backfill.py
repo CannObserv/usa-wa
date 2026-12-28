@@ -20,8 +20,10 @@ each older one to learn the same.
 lock, then holds the lock; at every chunk edge, and once a minute, it stops for the nightly or
 its budget (``paused``, resumable).
 
-Outcome: ``ok`` when the biennium is done or paused, ``degraded`` when an ask failed (the next run
-retries it first). Once a run reports ``complete=true``, disable the timer.
+Outcome: ``ok`` when the biennium is done or paused; ``degraded`` when an ask failed (the next run
+retries it first), or on ``no_items_from``, which a person should check before the timer goes: a
+night of wrongly empty answers looks the same. Once a run reports ``complete=true``, disable the
+timer.
 """
 
 from __future__ import annotations
@@ -240,7 +242,9 @@ async def _backfill_job(ctx: JobContext) -> JobResult:
         counters = await backfill(
             store, meetings_client(), today=datetime.now(SITE_TZ).date(), guard=guard
         )
-    return JobResult.degraded(counters) if counters["errors"] else JobResult.ok(counters)
+    if counters["errors"] or counters["no_items_from"]:
+        return JobResult.degraded(counters)
+    return JobResult.ok(counters)
 
 
 def _add_args(parser: argparse.ArgumentParser) -> None:

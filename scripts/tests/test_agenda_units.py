@@ -64,11 +64,16 @@ def test_the_capture_unit_mails_only_on_an_alert(root, monkeypatch, alert, code)
     assert agenda_capture.main(_argv(CAPTURE)) == code
 
 
-@pytest.mark.parametrize(("errors", "code"), [(0, EXIT_OK), (1, EXIT_DEGRADED)])
-def test_the_backfill_unit_is_budgeted_and_guarded(root, monkeypatch, errors, code) -> None:
+@pytest.mark.parametrize(
+    ("errors", "floor", "code"),
+    [(0, None, EXIT_OK), (1, None, EXIT_DEGRADED), (0, "2001-02", EXIT_DEGRADED)],
+)
+def test_the_backfill_unit_is_budgeted_and_guarded(root, monkeypatch, errors, floor, code) -> None:
+    """An all-empty biennium ends the walk, so a person is asked to believe it first."""
+
     async def _fake(store, client, *, today, guard):
         assert callable(guard)
-        return {"errors": errors, "complete": False}
+        return {"errors": errors, "complete": False, "no_items_from": floor}
 
     monkeypatch.setattr(agenda_backfill, "backfill", _fake)
     argv = _argv(BACKFILL)

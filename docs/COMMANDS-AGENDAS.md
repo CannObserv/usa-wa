@@ -58,7 +58,8 @@ never asked again, so a rerun asks only for the rest.
 - `left` above 0 with `paused` set: the budget ran out; the next run finishes that biennium first.
 - Exit 4: an ask failed. The next run retries it before moving to an older biennium, so an agenda
   that fails every night holds the walk there and needs a look.
-- `no_items_from`: every agenda of that biennium answered empty, so older ones aren't asked.
+- `no_items_from` (exit 4): every agenda of that biennium answered empty, so older ones aren't
+  asked. Check it on leg.wa.gov before disabling the timer: a bad night at WSL looks the same.
 - `complete=true`: `sudo systemctl disable --now usa-wa-agenda-backfill.timer`.
 
 ## First install
