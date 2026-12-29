@@ -1,0 +1,60 @@
+interactions:
+- request:
+    body: '<?xml version=''1.0'' encoding=''utf-8''?>
+
+      <soap-env:Envelope xmlns:soap-env="http://schemas.xmlsoap.org/soap/envelope/"><soap-env:Body><ns0:GetCommitteeMeetingItems
+      xmlns:ns0="http://WSLWebServices.leg.wa.gov/"><ns0:agendaId>34279</ns0:agendaId></ns0:GetCommitteeMeetingItems></soap-env:Body></soap-env:Envelope>'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '309'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeMeetingItems"'
+      User-Agent:
+      - Zeep/4.3.3 (www.python-zeep.org)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeMeetingService.asmx
+  response:
+    body:
+      string: '<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><soap:Body><GetCommitteeMeetingItemsResponse
+        xmlns="http://WSLWebServices.leg.wa.gov/"><GetCommitteeMeetingItemsResult><CommitteeMeetingItem><AgendaId>34279</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Committee agricultural
+        tour recap and findings.</ItemDescription><Order>1</Order><Biennium>2025-26</Biennium><SortOrderString>1</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34279</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Report on Paid
+        Family and Medical Leave by Employment Security Department, including reports
+        on the program''s: (1) needs and resources; and (2) solvency and integrity.</ItemDescription><Order>2</Order><Biennium>2025-26</Biennium><SortOrderString>2</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34279</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Report on Workers''
+        Compensation by the Department of Labor and Industries, including program
+        overview, comparison to other states; updates on past legislation, implementation,
+        and impacts; and training and education available to employers.</ItemDescription><Order>3</Order><Biennium>2025-26</Biennium><SortOrderString>3</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34279</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Nippon Dynawave
+        tank rupture investigation update by the Department of Labor and Industries.</ItemDescription><Order>4</Order><Biennium>2025-26</Biennium><SortOrderString>4</SortOrderString></CommitteeMeetingItem></GetCommitteeMeetingItemsResult></GetCommitteeMeetingItemsResponse></soap:Body></soap:Envelope>'
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '2119'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Mon, 28 Dec 2026 21:29:17 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="9db90fe75a11f0153e3a7e6d79580d52", dtSInfo;desc="0", dtRpid;desc="1409494079"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

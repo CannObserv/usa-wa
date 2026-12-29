@@ -1,0 +1,68 @@
+interactions:
+- request:
+    body: '<?xml version=''1.0'' encoding=''utf-8''?>
+
+      <soap-env:Envelope xmlns:soap-env="http://schemas.xmlsoap.org/soap/envelope/"><soap-env:Body><ns0:GetCommitteeMeetingItems
+      xmlns:ns0="http://WSLWebServices.leg.wa.gov/"><ns0:agendaId>34313</ns0:agendaId></ns0:GetCommitteeMeetingItems></soap-env:Body></soap-env:Envelope>'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '309'
+      Content-Type:
+      - text/xml; charset=utf-8
+      SOAPAction:
+      - '"http://WSLWebServices.leg.wa.gov/GetCommitteeMeetingItems"'
+      User-Agent:
+      - Zeep/4.3.3 (www.python-zeep.org)
+    method: POST
+    uri: https://wslwebservices.leg.wa.gov/CommitteeMeetingService.asmx
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"
+        xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><soap:Body><GetCommitteeMeetingItemsResponse
+        xmlns=\"http://WSLWebServices.leg.wa.gov/\"><GetCommitteeMeetingItemsResult><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Overview of veterans\u2019
+        suicide mortality review process by U.S. Department of Veterans Affairs Puget
+        Sound.</ItemDescription><Order>1</Order><Biennium>2025-26</Biennium><SortOrderString>1</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Update from U.S.
+        Department of War.</ItemDescription><Order>2</Order><Biennium>2025-26</Biennium><SortOrderString>2</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Update on State
+        Veterans' Cemetery and Military Transition and Readiness Council by Washington
+        State Department of Veterans Affairs.</ItemDescription><Order>3</Order><Biennium>2025-26</Biennium><SortOrderString>3</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Update on implementation
+        of military spouse assistance efforts from Department of Licensing, Department
+        of Health, and Professional Educator Standards Board.</ItemDescription><Order>4</Order><Biennium>2025-26</Biennium><SortOrderString>4</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Presentation on
+        Service Dogs for Veterans Program.</ItemDescription><Order>5</Order><Biennium>2025-26</Biennium><SortOrderString>5</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Presentation on
+        veterans affordable housing projects by Department of Commerce.</ItemDescription><Order>6</Order><Biennium>2025-26</Biennium><SortOrderString>6</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Update on Defense
+        Community Compatibility Account projects by Department of Commerce.</ItemDescription><Order>7</Order><Biennium>2025-26</Biennium><SortOrderString>7</SortOrderString></CommitteeMeetingItem><CommitteeMeetingItem><AgendaId>34313</AgendaId><HearingType>Work</HearingType><HearingTypeDescription>Work
+        Session</HearingTypeDescription><BillId /><ItemDescription>Roundtable on proposed
+        veterans' legislation.</ItemDescription><Order>8</Order><Biennium>2025-26</Biennium><SortOrderString>8</SortOrderString></CommitteeMeetingItem></GetCommitteeMeetingItemsResult></GetCommitteeMeetingItemsResponse></soap:Body></soap:Envelope>"
+    headers:
+      Cache-Control:
+      - private, max-age=0
+      Content-Length:
+      - '3417'
+      Content-Type:
+      - text/xml; charset=utf-8
+      Date:
+      - Mon, 28 Dec 2026 21:29:25 GMT
+      Server:
+      - Microsoft-IIS/10.0
+      Server-Timing:
+      - dtTrId;desc="48c285f24036b010787c9827d51ae41b", dtSInfo;desc="0", dtRpid;desc="-188008579"
+      X-AspNet-Version:
+      - 4.0.30319
+      X-Powered-By:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
