@@ -361,7 +361,8 @@ class Assessment:
         return next(m for m in self.members if m.resource_id == resource_id)
 
 
-def _attempt(entry: dict) -> Attempt | None:
+def attempt_from_entry(entry: dict) -> Attempt | None:
+    """A manifest entry as an :class:`Attempt`; ``None`` for one that asked nothing."""
     status = entry.get("status")
     if status == "ok" and entry.get("sha256"):
         kind = ATTEMPT_OK
@@ -413,7 +414,7 @@ class CodeState:
             for entry in entries:
                 if not str(entry.get("resource_id", "")).startswith(prefix):
                     continue
-                attempt = _attempt(entry)
+                attempt = attempt_from_entry(entry)
                 if attempt is not None:
                     attempts.append(attempt)
         for attempt in sorted(attempts, key=lambda a: a.fetched_at):

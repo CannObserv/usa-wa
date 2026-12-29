@@ -165,6 +165,13 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
         "Before": set(),
         "OnFailure": NOTIFY,
     },
+    # WAC section text (#762): egress to lawfilesext.leg.wa.gov, so network-online; the job
+    # ledger's row, so Postgres + migrate. It keeps clear of the pipeline in code.
+    "usa-wa-section-text.service": {
+        "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
+        "Before": set(),
+        "OnFailure": NOTIFY,
+    },
     # The notify handler is itself a oneshot; it carries no ordering and must NOT
     # set OnFailure on itself (a failed alert send must not recurse).
     "usa-wa-notify-failure@.service": {"After": set(), "Before": set(), "OnFailure": set()},
@@ -180,6 +187,7 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
     "usa-wa-ocrfiles-backfill.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-bill-text.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-bill-text-history.timer": {"After": set(), "Before": set(), "OnFailure": set()},
+    "usa-wa-section-text.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-sos-results-archive-recheck.timer": {
         "After": set(),
         "Before": set(),

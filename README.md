@@ -98,7 +98,7 @@ environment) are indexed under **Detail Docs** in [`AGENTS.md`](AGENTS.md).
 ## Deploy
 
 The systemd units live under [`deploy/`](deploy/) — the live API, a migrate
-oneshot, and twelve timer-driven oneshots. (The PM sync sidecar and its three weekly
+oneshot, and thirteen timer-driven oneshots. (The PM sync sidecar and its three weekly
 committee reconcilers were four more until usa-wa#314 retired the PM sync stack, and
 the Postgres canonical tier's refreshes and invariant gates nine more until #412.)
 
@@ -148,6 +148,9 @@ document revised about twice a decade: it archives nothing and exits 4 when a ne
 edition is published — the alert is the only notice that one exists.
 
 ```bash
+# WAC section text (daily) — every section's page as served, then each publication's changes, from lawfilesext
+sudo systemctl enable --now usa-wa-section-text.timer                       # daily 02:00 UTC (#762)
+
 # Dataset pipeline (daily) — the #302 publish chain
 sudo systemctl enable --now usa-wa-pipeline.timer                           # daily 08:00 UTC (#311)
 

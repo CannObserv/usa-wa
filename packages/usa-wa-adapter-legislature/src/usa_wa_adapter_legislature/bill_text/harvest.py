@@ -22,7 +22,8 @@ is new or changed.
   within :data:`GUARD_MARGIN`.
 
 **Politeness.** The client and its one-a-second limiter are ``ocrfiles``', and so is the lock, so
-one job at a time asks the host; a held lock is waited for (:data:`LOCK_WAIT`), then reported. No
+one job at a time asks the host; a held lock is waited for
+(:data:`~usa_wa_adapter_legislature.text_capture.LOCK_WAIT`), then reported. No
 run takes the UTC day past :data:`DAILY_CAP` requests, both modes and every retry counted, read
 from the manifests; history leaves the nightly what it still needs of the day.
 A run stops after a few failures in a row (:mod:`~usa_wa_adapter_legislature.text_capture`); a
@@ -111,7 +112,13 @@ from usa_wa_adapter_legislature.resources import (
     amendment_documents_resource_id,
     bill_documents_resource_id,
 )
-from usa_wa_adapter_legislature.text_capture import CaptureCounts, FileCapture
+from usa_wa_adapter_legislature.text_capture import (
+    POLL_SECONDS,
+    CaptureCounts,
+    FileCapture,
+    request_limit,
+    under_host_lock,
+)
 from usa_wa_adapter_legislature.transport import WSLClient
 from usa_wa_common.legislative_calendar import SITE_TZ, harvest_biennium
 
@@ -156,9 +163,6 @@ LIST_WAIT = timedelta(minutes=35)
 #: How long it waits for a pipeline that hasn't started. After a reboot both timers catch up at
 #: once, each after its own random delay of up to 5 minutes.
 START_WAIT = timedelta(minutes=6)
-#: How long either mode waits for the host's lock.
-LOCK_WAIT = timedelta(minutes=10)
-POLL_SECONDS = 30.0
 
 #: Days on which an empty list is believed: every biennium listed has documents of its class, as
 #: far as we know, so one empty answer is more likely an outage.
@@ -500,13 +504,7 @@ async def harvest_text(
     used = state.requests_on(now().astimezone(UTC).date().isoformat())
     summary = TextHarvestSummary(mode=mode, max_requests=cap, daily_cap=daily_cap, daily_used=used)
     kept = reserve(state) if reserve is not None else 0
-    daily_left = max(daily_cap - used - kept, 0)
-    if daily_left <= cap:
-        limit, reason = daily_left, f"the {daily_cap}-request daily cap is spent"
-        if kept:
-            reason += f", but for {kept} kept for the nightly"
-    else:
-        limit, reason = cap, f"the {cap}-request cap is spent"
+    limit, reason = request_limit(cap, daily_cap, used, kept)
     async with OcrFilesClient(limit=limit) as client:
         run = _Harvest(
             raw,
@@ -636,29 +634,27 @@ async def _harvest_job(ctx: JobContext) -> JobResult:
     else:
         bienniums = [harvest_biennium(today)]
         await _await_lists(raw, bienniums[0])
-    path = lock_path(raw_root)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    give_up = _utc_now() + LOCK_WAIT
-    while True:
-        with exclusive_lock(path) as free:
-            if free:
-                summary = await harvest_text(
-                    raw_root,
-                    text_root,
-                    mode=args.mode,
-                    bienniums=bienniums,
-                    max_requests=args.max_requests,
-                    budget_minutes=args.budget_minutes,
-                    reserve=reserve,
-                    guard=guard,
-                    now=_utc_now,
-                )
-                return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)
-        if _utc_now() >= give_up:
-            detail = {"mode": args.mode, "skipped": "another job holds the file server's lock"}
-            logger.warning("bill_text_lock_held", extra=detail)
-            return JobResult.degraded(detail)
-        await _sleep(POLL_SECONDS)
+    summary = await under_host_lock(
+        lock_path(raw_root),
+        lambda: harvest_text(
+            raw_root,
+            text_root,
+            mode=args.mode,
+            bienniums=bienniums,
+            max_requests=args.max_requests,
+            budget_minutes=args.budget_minutes,
+            reserve=reserve,
+            guard=guard,
+            now=_utc_now,
+        ),
+        now=_utc_now,
+        sleep=_sleep,
+    )
+    if summary is None:
+        detail = {"mode": args.mode, "skipped": "another job holds the file server's lock"}
+        logger.warning("bill_text_lock_held", extra=detail)
+        return JobResult.degraded(detail)
+    return JobResult.degraded(summary) if summary.degraded else JobResult.ok(summary)
 
 
 def _add_mode(parser: argparse.ArgumentParser) -> None:

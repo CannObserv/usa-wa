@@ -16,9 +16,10 @@ when a failure is the server's and when to leave it alone, for every kind of fil
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Callable, Collection
+from collections.abc import Awaitable, Callable, Collection
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any, NoReturn
 
 import httpx
@@ -44,6 +45,7 @@ from usa_wa_adapter_legislature.bill_text.plan import (
     is_settled_absent,
 )
 from usa_wa_adapter_legislature.committee_actions.passes import Paused, RunRoller
+from usa_wa_adapter_legislature.committee_actions.raw_backfill import exclusive_lock
 from usa_wa_adapter_legislature.ocrfiles.transport import (
     FETCHED_NOT_MODIFIED,
     OcrFetched,
@@ -69,6 +71,10 @@ CHECK_UNSURE = "no held file could vouch for the server"
 
 #: Entries per manifest: a crash loses at most this many records (the objects stay).
 CHUNK = 200
+
+#: How long a harvest waits for the host's lock, and between looks.
+LOCK_WAIT = timedelta(minutes=10)
+POLL_SECONDS = 30.0
 
 #: Ids listed in a summary, at most: the manifests hold them all.
 _SHOWN = 20
@@ -152,7 +158,7 @@ class FileCapture[F: ListedFile]:
         except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             extra[REQUESTS_KEY] = self.client.requests - before
             extra["error"] = f"{type(exc).__name__}: {exc}"
-            if _is_404(exc):
+            if is_404(exc):
                 await self._not_found(document, extra, counts, before)
                 return
             await self._failed(document, None, extra, counts)
@@ -164,7 +170,7 @@ class FileCapture[F: ListedFile]:
             extra[NOT_MODIFIED_KEY] = True
             counts.not_modified += 1
             self._record(document, fetched, "skipped", extra)
-        elif wrong := _not_a_file(fetched):
+        elif wrong := self._not_a_file(fetched):
             extra["error"] = wrong
             await self._failed(document, fetched, extra, counts)
             return
@@ -261,10 +267,10 @@ class FileCapture[F: ListedFile]:
             try:
                 fetched = await self.client.get(held.url, last_modified=held.served)
             except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
-                lost += _is_404(exc)
+                lost += is_404(exc)
                 said.append({"url": held.url, "answer": f"{type(exc).__name__}: {exc}"})
                 continue
-            wrong = None if fetched.status == FETCHED_NOT_MODIFIED else _not_a_file(fetched)
+            wrong = None if fetched.status == FETCHED_NOT_MODIFIED else self._not_a_file(fetched)
             answer = "304" if fetched.status == FETCHED_NOT_MODIFIED else "200"
             said.append({"url": held.url, "answer": wrong or answer})
             if wrong is None:
@@ -318,6 +324,15 @@ class FileCapture[F: ListedFile]:
             raise Paused(f"{self._failures} fetches in a row failed")
         self.roller.tick()
 
+    def _not_a_file(self, fetched: OcrFetched) -> str | None:
+        """Why a 200 isn't one of the server's files, or ``None``. Every file carries a
+        ``Last-Modified``; a page served in one's place doesn't."""
+        if not fetched.wire:
+            return "a 200 with no bytes"
+        if fetched.last_modified is None:
+            return "a 200 with no Last-Modified: not a file"
+        return None
+
     @staticmethod
     def _show(ids: list[str], document: ListedFile) -> None:
         if len(ids) < _SHOWN:
@@ -359,15 +374,36 @@ def _folder(document: ListedFile) -> str:
     return (document.url or "").rpartition("/")[0]
 
 
-def _is_404(exc: Exception) -> bool:
+def is_404(exc: Exception) -> bool:
+    """Whether a request failed because the server has no such file."""
     return isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 404
 
 
-def _not_a_file(fetched: OcrFetched) -> str | None:
-    """Why a 200 isn't one of the server's files, or ``None``. Every file carries a
-    ``Last-Modified``; a page served in one's place doesn't."""
-    if not fetched.wire:
-        return "a 200 with no bytes"
-    if fetched.last_modified is None:
-        return "a 200 with no Last-Modified: not a file"
-    return None
+async def under_host_lock[T](
+    path: Path,
+    work: Callable[[], Awaitable[T]],
+    *,
+    now: Callable[[], datetime],
+    sleep: Callable[[float], Awaitable[None]],
+) -> T | None:
+    """Do ``work`` holding the file server's lock at ``path``, waiting :data:`LOCK_WAIT` for it;
+    ``None`` when another job held it all that time."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    give_up = now() + LOCK_WAIT
+    while True:
+        with exclusive_lock(path) as free:
+            if free:
+                return await work()
+        if now() >= give_up:
+            return None
+        await sleep(POLL_SECONDS)
+
+
+def request_limit(cap: int, daily_cap: int, used: int, kept: int = 0) -> tuple[int, str]:
+    """How many requests a run may send, and what to say when they are spent: its own ``cap``, or
+    what the day has left after ``used`` and the ``kept`` it must leave alone."""
+    left = max(daily_cap - used - kept, 0)
+    if left > cap:
+        return cap, f"the {cap}-request cap is spent"
+    but = f", but for {kept} kept for the nightly" if kept else ""
+    return left, f"the {daily_cap}-request daily cap is spent{but}"
