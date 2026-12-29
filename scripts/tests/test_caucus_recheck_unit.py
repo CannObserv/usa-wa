@@ -70,18 +70,19 @@ def test_the_unit_takes_no_arguments() -> None:
     assert _harvest_argv() == []
 
 
-#: A caucus outcome as ``raw_harvest._outcome`` builds it, settled by ``_judge`` (#708).
-_SETTLED = {"unreadable": None, "vanished": False, "unreadable_runs": 0, "alert_deferred": False}
+#: A caucus outcome as ``raw_harvest._outcome`` builds it, settled by ``_judge`` (#816).
+_SETTLED = {"unreadable": None, "vanished": False, "stale": False, "alert_deferred": False}
 
 
 @pytest.mark.parametrize(
     "condition",
     [
         {"cycle_closed": True},
-        {"caucuses": {"src": {**_SETTLED, "unreadable": "503", "unreadable_runs": 3}}},
+        {"caucuses": {"sdc": {**_SETTLED, "unreadable": "503"}}},
+        {"caucuses": {"src": {**_SETTLED, "stale": True}}},
         {"caucuses": {"sdc": {**_SETTLED, "vanished": True}}},
     ],
-    ids=["cycle-closed", "unreadable", "vanished"],
+    ids=["cycle-closed", "unreadable", "stale", "vanished"],
 )
 def test_operator_conditions_exit_degraded_so_the_alert_fires(monkeypatch, condition) -> None:
     patch_job_runtime(monkeypatch)
