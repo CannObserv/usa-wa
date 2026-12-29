@@ -1,0 +1,14 @@
+[Unit]
+Description=usa-wa — hourly committee-meeting agenda capture
+Documentation=https://github.com/CannObserv/usa-wa/issues/67
+
+[Timer]
+# Hourly at :35, all year (owner, 2026-12-29: near-term meetings, special sessions too): clear of
+# the 08:00 nightly on both sides, and done before the 12:45 agenda backfill.
+OnCalendar=*-*-* *:35:00 UTC
+# Not Persistent: a missed hour can't be asked for later, and the next one is close.
+# Jitter to avoid hammering WSL on the dot.
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

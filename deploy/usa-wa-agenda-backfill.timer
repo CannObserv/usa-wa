@@ -1,0 +1,15 @@
+[Unit]
+Description=usa-wa — daily committee-meeting agenda backfill
+Documentation=https://github.com/CannObserv/usa-wa/issues/67
+
+[Timer]
+# Daily at 12:45 UTC, one biennium a run (owner, 2026-12-28): after the 11:00 legislation backfill
+# and the 12:35 agenda capture. Disable once a run reports complete=true.
+OnCalendar=*-*-* 12:45:00 UTC
+# Run on next boot if the box was down at the scheduled time.
+Persistent=true
+# Jitter to avoid hammering WSL on the dot.
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

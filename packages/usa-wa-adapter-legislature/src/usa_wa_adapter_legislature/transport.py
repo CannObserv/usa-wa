@@ -368,6 +368,15 @@ class WSLClient:
             content_type=self._transport.last_content_type or "text/xml",
         )
 
+    def _fetch_committee_meeting_items_sync(self, agenda_id: int) -> WireFetch:
+        result = self._ensure_client().service.GetCommitteeMeetingItems(agendaId=agenda_id)
+        serialized = serialize_object(result, dict)
+        return WireFetch(
+            records=list(serialized) if serialized is not None else [],
+            wire=self._transport.last_wire or b"",
+            content_type=self._transport.last_content_type or "text/xml",
+        )
+
     def _parse_committee_meetings_sync(self, wire: bytes) -> list[dict[str, Any]]:
         return self._replay("GetCommitteeMeetings", wire)
 
@@ -645,6 +654,18 @@ class WSLClient:
                 f"got {self.service!r}"
             )
         return await asyncio.to_thread(self._fetch_committee_meetings_sync, begin, end)
+
+    async def fetch_committee_meeting_items(self, agenda_id: int) -> WireFetch:
+        """Archival pull of one meeting's agenda (#67): ``GetCommitteeMeetingItems(agendaId)``,
+        the only form WSL offers. An item has no id and its ``Order`` repeats, so its place in
+        ``records`` is its identity. A cancelled meeting answers an empty list, wire kept.
+        Same ``asyncio.to_thread`` dispatch as the sibling pulls."""
+        if self.service != "CommitteeMeetingService":
+            raise ValueError(
+                "fetch_committee_meeting_items requires service='CommitteeMeetingService', "
+                f"got {self.service!r}"
+            )
+        return await asyncio.to_thread(self._fetch_committee_meeting_items_sync, agenda_id)
 
     async def parse_committee_meetings(self, wire: bytes) -> list[dict[str, Any]]:
         """Re-deserialize an **archived** ``GetCommitteeMeetings`` envelope offline (#56 cache).

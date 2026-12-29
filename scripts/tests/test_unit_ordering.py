@@ -152,6 +152,19 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
         "Before": set(),
         "OnFailure": NOTIFY,
     },
+    # The hourly agenda capture and the nightly agenda backfill (#67): egress to
+    # wslwebservices.leg.wa.gov, so network-online; the job ledger's row, so Postgres + migrate.
+    # No edge to the pipeline or the backfills: each waits on the shared lock itself.
+    "usa-wa-agenda-capture.service": {
+        "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
+        "Before": set(),
+        "OnFailure": NOTIFY,
+    },
+    "usa-wa-agenda-backfill.service": {
+        "After": {"network-online.target", "postgresql.service", "usa-wa-migrate.service"},
+        "Before": set(),
+        "OnFailure": NOTIFY,
+    },
     # Bill and amendment text (#748): egress to lawfilesext.leg.wa.gov (history: WSL too), so
     # network-online; the job ledger's row, so Postgres + migrate. No edge to the pipeline that
     # fetches the nightly's lists: the harvest waits for them itself. Exit 4 → notify handler.
@@ -185,6 +198,8 @@ EXPECTED: dict[str, dict[str, set[str]]] = {
     "usa-wa-wsl-availability-probe.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-legislation-backfill.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-ocrfiles-backfill.timer": {"After": set(), "Before": set(), "OnFailure": set()},
+    "usa-wa-agenda-capture.timer": {"After": set(), "Before": set(), "OnFailure": set()},
+    "usa-wa-agenda-backfill.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-bill-text.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-bill-text-history.timer": {"After": set(), "Before": set(), "OnFailure": set()},
     "usa-wa-section-text.timer": {"After": set(), "Before": set(), "OnFailure": set()},

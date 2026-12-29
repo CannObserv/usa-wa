@@ -9,6 +9,7 @@ Grouped references split out so each stays loadable on its own:
 - [COMMANDS-BACKFILL.md](COMMANDS-BACKFILL.md) — the write-free discovery probes
 - [COMMANDS-ROSTER.md](COMMANDS-ROSTER.md) — the roster PDF: raw harvest + monthly edition re-check (#421/#237)
 - [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.md) — the caucus Committee-on-Committees proposals: capture, daily re-check to day one, operator-supplied files (#647) and emails (#704)
+- [COMMANDS-AGENDAS.md](COMMANDS-AGENDAS.md) — committee-meeting agendas: the hourly capture and the backfill (#67)
 - [COMMANDS-LEG-DOCUMENTS.md](COMMANDS-LEG-DOCUMENTS.md) — the telephone directories and day-one journals: capture, monthly re-check, earlier issues by URL (#648)
 - [COMMANDS-SOS-ARCHIVE.md](COMMANDS-SOS-ARCHIVE.md) — the SOS 1910–2006 results archive workbook: raw harvest + monthly conditional re-check (#638)
 - [DEPLOYMENT-HOST.md](DEPLOYMENT-HOST.md) § Host maintenance — the canonical disk GC (#394, #508); plain bash, not job-harness CLIs
@@ -59,6 +60,15 @@ no ledger row.
 | `python -m usa_wa_pipeline.chamber_move_departures` | Write-free nightly probe (#518): a current `departed` whose member has roster-term or sponsor-biennium rows in **both** chambers covering its date (each window through the January 31 after its last year) — a chamber move recorded member-wide, which closes the new tenure; record `vacated` + `seated` instead. Exit 1 names each unaccepted hit, or a stale entry in its `ACCEPTED` allowlist; 4 = no roster rows, sponsors or current departures |
 | `python -m usa_wa_pipeline.publish` | Publish versioned dataset snapshots + catalog from the built duckdb (#311); exit 1 = refused, nothing minted. Four refusals: a missing table; a row count below its `min_rows` floor (no flag lifts it — lower it in `publish.PUBLISHED_DATASETS`); a row shrink past `--max-shrink` against the max of the last 7 versions (#472; a degraded build — override only for a verified contraction); and a contract gate (#385) — a dataset's published shape changed while its `schema_version` stood still, or the declared version sits below the published one. The contract refusal is fixed in `publish.PUBLISHED_DATASETS`, not by a flag: append a `ContractRelease` |
 | `python -m usa_wa_api.serving.load` | Published datasets → the disposable Postgres `serving` schema the API reads (#313). Catalog-driven; refuses on a datapackage/table contract break, loading nothing. Nightly, after publish |
+
+### Committee-meeting agendas
+
+Options, cadence, alert runbook and first install: [COMMANDS-AGENDAS.md](COMMANDS-AGENDAS.md).
+
+| Command | Purpose |
+|---|---|
+| `python -m usa_wa_adapter_legislature.meetings.agenda_capture` | Hourly (`usa-wa-agenda-capture`, #67): the agenda of every upcoming meeting that is due, each changed answer kept: hourly within 12 days, every 8 hours beyond, at once when its listing moves. Exit 4 = no answer for three hours, then once a day |
+| `python -m usa_wa_adapter_legislature.meetings.agenda_backfill` | Daily (`usa-wa-agenda-backfill`, #67): one closed biennium's agendas a run, newest first, each asked once. Exit 4 = an ask failed, retried next run. Disable its timer at `complete=true` |
 
 ### SOS results archive
 

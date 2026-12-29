@@ -45,6 +45,10 @@ FAR_FUTURE = "2099-12-31"
 LEAD_MINUTES = 5
 DAY = 24 * 60
 
+#: Fires every hour (#67), so no quiet range can hold it without closing every window: the
+#: ``inflight`` probe refuses a step that meets a run, and a reboot costs one hour's asks.
+HOURLY_TIMERS = frozenset({"usa-wa-agenda-capture.timer"})
+
 PUBLIC_CALLERS = {"CannObserv/power-map"}
 
 #: The canonical disk GC (#508) ships its units in the image layer, not in
@@ -140,6 +144,9 @@ def _timer_runs() -> list[tuple[str, int, int]]:
     for timer in sorted(DEPLOY.glob("usa-wa-*.timer")):
         calendar = _unit_setting(timer, "OnCalendar")
         assert calendar, timer
+        assert (timer.name in HOURLY_TIMERS) == ("*:" in calendar.split()[1]), timer
+        if timer.name in HOURLY_TIMERS:
+            continue
         service = timer.with_suffix(".service")
         timeout = _unit_setting(service, "TimeoutStartSec")
         # A oneshot's default is infinity: no quiet range can cover an unbounded run.

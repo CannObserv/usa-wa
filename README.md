@@ -98,7 +98,7 @@ environment) are indexed under **Detail Docs** in [`AGENTS.md`](AGENTS.md).
 ## Deploy
 
 The systemd units live under [`deploy/`](deploy/) — the live API, a migrate
-oneshot, and thirteen timer-driven oneshots. (The PM sync sidecar and its three weekly
+oneshot, and fifteen timer-driven oneshots. (The PM sync sidecar and its three weekly
 committee reconcilers were four more until usa-wa#314 retired the PM sync stack, and
 the Postgres canonical tier's refreshes and invariant gates nine more until #412.)
 
@@ -148,6 +148,10 @@ document revised about twice a decade: it archives nothing and exits 4 when a ne
 edition is published — the alert is the only notice that one exists.
 
 ```bash
+# Committee-meeting agendas (hourly within 12 days of the meeting) — keeps every change; import
+# the audit's recordings first (docs/COMMANDS-AGENDAS.md)
+sudo systemctl enable --now usa-wa-agenda-capture.timer                     # hourly at :35 UTC (#67)
+
 # WAC section text (daily) — every section's page as served, then each publication's changes, from lawfilesext
 sudo systemctl enable --now usa-wa-section-text.timer                       # daily 02:00 UTC (#762)
 
@@ -175,6 +179,10 @@ sudo systemctl enable --now usa-wa-legislation-backfill.timer               # da
 # RCW and WAC index backfill (daily, until a run reports both codes complete; then disable it) —
 # at most 1,600 lawfilesext requests a run; enable only inside an approved window (#761)
 sudo systemctl enable --now usa-wa-ocrfiles-backfill.timer                  # daily 12:15 UTC (#761)
+
+# Committee-meeting agenda backfill (daily, until a run reports complete=true; then disable it) —
+# one closed biennium a run, newest first
+sudo systemctl enable --now usa-wa-agenda-backfill.timer                    # daily 12:45 UTC (#67)
 
 # Bill and amendment text history (daily, until a run reports complete=true; then disable
 # it) — closed bienniums, newest first; quiet by itself 2027-01-11 → 2027-04-25
