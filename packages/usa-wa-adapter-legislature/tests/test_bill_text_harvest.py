@@ -37,6 +37,7 @@ from usa_wa_adapter_legislature.committee_actions.raw_backfill import exclusive_
 from usa_wa_adapter_legislature.coverage import WSL_SOURCE_SLUG
 from usa_wa_adapter_legislature.ocrfiles import transport as transport_module
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import lock_path
+from usa_wa_adapter_legislature.text_capture import FOLDER_404S, MAX_FAILURES_IN_A_ROW
 
 HOST = "lawfilesext.leg.wa.gov"
 #: A nightly's start, and when that morning's pipeline fetched its lists.
@@ -216,7 +217,7 @@ async def test_a_server_that_404s_everything_settles_nothing(roots, server) -> N
         assert summary.degraded
         assert "404" in summary.paused
         assert summary.bienniums[OPEN].absent_settled == 0
-        assert len(server.requests) - before <= 2 * harvest_module.MAX_FAILURES_IN_A_ROW
+        assert len(server.requests) - before <= 2 * MAX_FAILURES_IN_A_ROW
     for row in [held, *rows]:
         server.serve(row)
     healed = await _run(roots, now=NOW + timedelta(days=12))
@@ -276,8 +277,8 @@ async def test_a_missing_folder_costs_a_run_little(roots, server, interleaved) -
         before = len(server.requests)
         summary = await _run(roots, now=NOW + timedelta(days=night))
         missing = [p for p in server.paths()[before:] if "/Amendments/" in p]
-        assert len(missing) == harvest_module.FOLDER_404S
-        assert len(server.requests) - before <= 2 * harvest_module.FOLDER_404S + len(others) + 1
+        assert len(missing) == FOLDER_404S
+        assert len(server.requests) - before <= 2 * FOLDER_404S + len(others) + 1
         assert (summary.paused, summary.degraded, summary.complete) == (None, True, False)
         assert summary.bienniums[OPEN].captured == 2 + len(others), "the rest is fetched"
         assert summary.bienniums[OPEN].outstanding == 180
@@ -436,7 +437,7 @@ async def test_a_server_that_only_fails_is_left_alone(roots, server) -> None:
     for row in rows:
         server.serve(row, status=500)
     summary = await _run(roots)
-    assert summary.requests == harvest_module.MAX_FAILURES_IN_A_ROW
+    assert summary.requests == MAX_FAILURES_IN_A_ROW
     assert "in a row" in summary.paused
     assert summary.degraded
 

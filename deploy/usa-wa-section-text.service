@@ -1,0 +1,49 @@
+[Unit]
+Description=usa-wa — WAC section text harvest (#762: every section's page, as served) one-shot
+Documentation=https://github.com/CannObserv/usa-wa/issues/762
+# Reads the WAC's title listings, which the nightly refresh holds, and asks
+# lawfilesext.leg.wa.gov for the listing of each chapter that is new or changed, then for each
+# section's page that is: at most 8,000 requests a UTC day, a second apart, pages by date
+# (If-Modified-Since). Pages go into the text store, compressed; listings into the raw store.
+# The first full copy is about 54,600 requests, a week; what the stores hold is the plan, so a run
+# stopped anywhere goes on the next night. After that, one listing a chapter each publication
+# (twice a month) and the pages it changed.
+# Guarded in code: neither starts nor goes on while the pipeline or the nightly bill text is
+# running or due within 15 minutes.
+# Egress to lawfilesext.leg.wa.gov only (never app.leg.wa.gov).
+After=network-online.target postgresql.service usa-wa-migrate.service
+Wants=network-online.target
+# %n → this unit.
+OnFailure=usa-wa-notify-failure@%n.service
+# What the failure email (#656) says each code means. systemd ignores X- keys.
+X-ExitMeaning=4 a page or a chapter's listing failed or answered 404, a listing named a file that doesn't read, no WAC index is held, the pipeline or the nightly bill text was running or due (or its schedule unreadable), or another job held the file server's lock for 10 minutes (the next run asks again)
+X-ExitMeaning=1 bad arguments, or the run crashed
+
+[Service]
+Type=oneshot
+User=exedev
+WorkingDirectory=/home/exedev/usa-wa
+
+# Refuse to start off a non-main checkout (#87).
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-main-checkout.sh
+
+# Refuse to start against a venv whose editable installs resolve outside
+# /home/exedev/usa-wa/packages/ (#279).
+ExecStartPre=/home/exedev/usa-wa/scripts/assert-venv-integrity.sh
+
+# Pin PATH so `uv` resolves regardless of the inherited systemd default.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# App role only (the job ledger). USA_WA_RAW_ROOT names the store that holds the listings,
+# USA_WA_TEXT_ROOT the one that holds the text (unset: raw/ and text/ under WorkingDirectory).
+EnvironmentFile=/etc/usa-wa/.env
+
+# --frozen --no-sync: run against the installed venv as-is (AGENTS.md § Server Lifecycle, #30).
+# Bare: the harvest's own defaults are the limits, pinned by scripts/tests/test_section_text_unit.py.
+ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.section_text.harvest
+
+# A oneshot is bounded here (RuntimeMaxSec= does not apply to one): up to 10 minutes waiting for
+# the lock, the 150-minute budget and one slow request. Ends before the 05:15 disk GC.
+TimeoutStartSec=10200
+
+# This unit is started by usa-wa-section-text.timer; no [Install] WantedBy.
