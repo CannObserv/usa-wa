@@ -59,7 +59,11 @@ done before the RCW's (:data:`SWEEP_ORDER`): a full sweep takes it six nights, a
 publication can come in seven. Its updates fall a week after each Register issue
 (:mod:`usa_wa_common.register_calendar`). Both codes are still probed every night, since an update
 can come a week early and the RCW keeps no calendar; the calendar says when one is **overdue**: a
-week late, which degrades every refresh until it comes. In :data:`HOLDS` the refresh only probes.
+week late, which degrades every refresh until it comes.
+
+**In a hold** (:data:`HOLDS`, #792) the refresh fetches a moved code's listings and none of its
+digests, so no new snapshot completes. The listings still tell the section-text harvest which pages
+to copy before the next publication overwrites them.
 
 **A listed chapter its title's digest doesn't name, or heads as formerly codified, is never
 asked** (its directory outlived it; ``CodeState.leftovers``): the summary lists it ``leftover``,
@@ -191,10 +195,9 @@ BACKFILL_RETIRED_HOURS = 240
 #: The codes in the order their work is done, whatever order they are named in (#792).
 SWEEP_ORDER: tuple[OcrCode, ...] = (CODE, STATUTE)
 
-#: UTC days the refresh only probes, first and last included: the 2027 term change's freeze, whose
-#: first nightly after is 01-14's. What is held stays published, and a sweep begun before goes on
-#: after.
-HOLDS: tuple[tuple[date, date], ...] = ((date(2027, 1, 8), date(2027, 1, 13)),)
+#: UTC days the refresh sweeps nothing, first and last included: the 2027 term change's freeze.
+#: The last complete snapshot stays published, and a sweep begun before goes on after.
+HOLDS: tuple[tuple[date, date], ...] = ((date(2027, 1, 8), date(2027, 1, 14)),)
 
 #: Entries per manifest: a crash loses at most this many records (the objects stay).
 CHUNK = 50
@@ -630,9 +633,10 @@ class _CodeHarvest:
             and not fell_back(rid, history, "")
         )
 
-    async def work(self, anchor: Anchor) -> None:
+    async def work(self, anchor: Anchor, *, listings_only: bool = False) -> None:
         """Root, title listings, title digests, then chapter digests, as of ``anchor``. The
-        title digests come first because they say which listed chapters are in the code."""
+        title digests come first because they say which listed chapters are in the code.
+        ``listings_only`` stops before the digests (a hold)."""
         cite, label = self.code.cite, self.code.label
         root = await self._listing(root_id(cite), self.code.root_url, anchor, listed=None)
         if root is None:
@@ -643,6 +647,8 @@ class _CodeHarvest:
             entries = await self._listing(rid, entry.href, anchor, listed=entry.modified)
             if entries is not None:
                 listings[title] = title_contents(entries, label, title)
+        if listings_only:
+            return
         for title, contents in listings.items():
             if contents.digest is not None:
                 await self._digest(title_digest_id(cite, title), contents.digest, anchor)
@@ -737,14 +743,14 @@ async def harvest_ocrfiles_raw(
                 anchor = anchors[harvest.code.cite]
                 if anchor is None:
                     continue
-                if mode == MODE_REFRESH and held is not None:
-                    harvest.out["deferred"] = f"held until {held.isoformat()}"
-                    continue
                 if mode == MODE_REFRESH and _defer(
                     harvest, backfill_limit, backfilled, backfill_running
                 ):
                     continue
-                await harvest.work(anchor)
+                holding = mode == MODE_REFRESH and held is not None
+                if holding:
+                    harvest.out["deferred"] = f"only listed until {held.isoformat()}"
+                await harvest.work(anchor, listings_only=holding)
         except _CapReached as reached:
             summary.paused = str(reached)
         finally:

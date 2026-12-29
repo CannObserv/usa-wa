@@ -475,8 +475,10 @@ class TestCalendar:
         """The nightly's refresh on ``day``, recorded then."""
         return await _refresh(root, now=lambda: day, recorded_at=lambda: day, **kwargs)
 
-    @pytest.mark.parametrize("day,held", [(7, False), (8, True), (13, True), (14, False)])
-    async def test_the_freeze_only_probes(self, tmp_path, server, day, held) -> None:
+    @pytest.mark.parametrize("day,held", [(7, False), (8, True), (14, True), (15, False)])
+    async def test_the_freeze_lists_and_does_not_sweep(self, tmp_path, server, day, held) -> None:
+        """No new snapshot completes in the freeze, its last day included. The titles are still
+        listed: the section-text harvest learns from them what to copy before it is overwritten."""
         wac = await self._held_since(tmp_path, server, "December 2, 2026")
         wac.currency = "December 23, 2026"
         wac.publish(server)
@@ -485,10 +487,30 @@ class TestCalendar:
         out = summary.codes["wac"]
         assert out["probe"] == "ok"
         assert out["currency_date"] == "2026-12-23"
-        assert out["deferred"] == ("held until 2027-01-13" if held else None)
+        assert out["deferred"] == ("only listed until 2027-01-14" if held else None)
         assert out["complete"] is not held
-        assert summary.requests == (2 if held else 2 + 5)
+        assert "/Law/WAC/WAC  314  TITLE/" in server.paths()
+        assert [p for p in server.paths() if p.endswith(".htm")] == [] or not held
+        assert summary.requests == (2 + 2 if held else 2 + 5)
         assert not summary.degraded
+
+    async def test_the_sweep_goes_on_from_the_holds_listings(self, tmp_path, server) -> None:
+        wac = await self._held_since(tmp_path, server, "December 2, 2026")
+        wac.currency = "December 23, 2026"
+        wac.publish(server)
+        await self._night(tmp_path, datetime(2027, 1, 13, 8, 0, tzinfo=UTC))
+        assert (
+            await self._night(tmp_path, datetime(2027, 1, 14, 8, 0, tzinfo=UTC))
+        ).requests == 2  # listed once
+        after = await self._night(tmp_path, datetime(2027, 1, 15, 8, 0, tzinfo=UTC))
+        assert after.requests == 2 + 3  # the digests
+        assert after.codes["wac"]["complete"] is True
+
+    async def test_a_hold_leaves_the_backfills_work_to_it(self, tmp_path, published) -> None:
+        """Nothing is listed for a code the backfill unit still owns."""
+        summary = await self._night(tmp_path, datetime(2027, 1, 9, 8, 0, tzinfo=UTC))
+        assert summary.codes["wac"]["deferred"] == DEFERRED_TO_BACKFILL
+        assert summary.requests == 2
 
     async def test_a_hold_does_not_stop_the_backfill_unit(self, tmp_path, published) -> None:
         """Its timer is enabled by hand, for an approved window."""
