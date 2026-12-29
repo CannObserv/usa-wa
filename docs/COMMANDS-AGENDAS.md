@@ -81,8 +81,9 @@ never asked again, so a rerun asks only for the rest.
 
 `partitions data-2027-28.csv are published and missing` means the only 2027-28 agendas with items
 lost them. WSL lists nothing for a cancelled meeting, and on 2026-12-29 one meeting (34348, on
-2027-01-11) held all three items of that file. Nothing publishes that night, and the last good
-catalog stands. Check that the meeting is cancelled on leg.wa.gov and that the refusal names nothing
+2027-01-11) held all three items of that file. **No dataset publishes, that night or any after,**
+until you run the commands below or another 2027-28 agenda lists items; the last good catalog stands
+meanwhile. So act the same day. Check that the meeting is cancelled on leg.wa.gov and that the refusal names nothing
 else: the flag lifts the shrink gate for **every** dataset. Then, from the prod checkout:
 
 ```bash
