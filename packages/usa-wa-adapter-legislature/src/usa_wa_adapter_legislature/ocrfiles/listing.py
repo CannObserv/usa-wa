@@ -100,8 +100,9 @@ _PARENT = re.compile(r"\[To Parent Directory\]", re.IGNORECASE)
 _DIR_NAME = re.compile(r"^\s*(RCW|WAC)\s+(.+?)\s*(TITLE|CHAPTER)\s*$")
 _FILE_NAME = re.compile(r"^\s*(RCW|WAC)\s+(.+?)\s*\.htm\s*$", re.IGNORECASE)
 _SPACE = re.compile(r"\s+")
-#: An article marker: an article's number followed by ``999`` (``.100999``, ``.499999``).
-_ARTICLE_MARKER = re.compile(r"^\d{3}999$")
+#: An article marker: an article's number followed by ``999`` (``.100999``, ``.499999``), and in
+#: some WAC chapters a word (``-009999 SUBCAPTION``). No section of either code is numbered so.
+_ARTICLE_MARKER = re.compile(r"^\d{3}999(?:[A-Z]{2,})?$")
 
 
 def _modified(match: re.Match[str]) -> str:

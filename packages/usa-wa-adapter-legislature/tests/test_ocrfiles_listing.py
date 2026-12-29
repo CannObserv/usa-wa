@@ -239,3 +239,18 @@ def test_an_href_off_the_file_server_is_refused():
     )
     with pytest.raises(UnreadableListing):
         parse_listing(wire, ROOT)
+
+
+def test_a_marker_named_as_a_subcaption_is_no_section() -> None:
+    """Chapters 4-30 and 16-19 name their headings so, met on the first live run (#762). A section
+    numbered with 999s of its own is still one."""
+
+    def entry(section: str) -> ListingEntry:
+        name = f"WAC  16 - 19 -{section}.htm"
+        return ListingEntry(name=name, href="u", modified="m", size=1, is_dir=False)
+
+    listed = [entry(n) for n in ("009999 SUBCAPTION", "099999", "010", "9999", "64999", "99902")]
+    contents = chapter_contents(listed, "WAC", "16-19")
+    cites = [cite for cite, _entry in contents.sections]
+    assert cites == ["16-19-010", "16-19-9999", "16-19-64999", "16-19-99902"]
+    assert contents.unread == ()

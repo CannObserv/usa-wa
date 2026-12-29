@@ -9,7 +9,7 @@ import httpx
 import pytest
 import respx
 from bill_text_fakes import entries
-from section_text_fakes import WRITTEN, FakeWac, page
+from section_text_fakes import WRITTEN, FakeRcw, FakeWac, page
 
 from clearinghouse_core.job import EXIT_DEGRADED, JobContext
 from clearinghouse_core.rawstore import RawStore
@@ -17,11 +17,11 @@ from clearinghouse_core.textstore import TextStore
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import exclusive_lock
 from usa_wa_adapter_legislature.ocrfiles import raw_harvest as index_module
 from usa_wa_adapter_legislature.ocrfiles import transport as transport_module
-from usa_wa_adapter_legislature.ocrfiles.coverage import CODE
+from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, STATUTE
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import lock_path
 from usa_wa_adapter_legislature.ocrfiles.snapshot import CodeState
 from usa_wa_adapter_legislature.section_text import harvest as harvest_module
-from usa_wa_adapter_legislature.section_text.harvest import DAILY_CAP, harvest_sections
+from usa_wa_adapter_legislature.section_text.harvest import DAILY_CAP, TEXT_CODES, harvest_sections
 from usa_wa_adapter_legislature.text_capture import LOCK_WAIT, MAX_FAILURES_IN_A_ROW
 
 HOST = "lawfilesext.leg.wa.gov"
@@ -53,9 +53,10 @@ def no_backoff(monkeypatch):
 
 
 async def _run(roots, wac, *, now=NOW, **over):
+    """One run over the WAC alone, unless ``codes`` says else."""
     wac.now = now
     wac.forget()
-    return await harvest_sections(*roots, now=lambda: now, **over)
+    return await harvest_sections(*roots, now=lambda: now, **{"codes": (CODE,), **over})
 
 
 async def _baseline(roots, wac) -> None:
@@ -83,7 +84,7 @@ async def test_every_section_is_kept_as_served_with_the_listing_that_led_to_it(r
     assert not summary.degraded
     assert summary.complete
     assert summary.requests == 5
-    counts = summary.counts
+    counts = summary.codes["wac"]
     assert (counts.chapters, counts.listings, counts.sections) == (2, {"new": 2}, 3)
     assert (counts.new, counts.captured, counts.outstanding) == (3, 3, 0)
 
@@ -131,7 +132,7 @@ async def test_a_chapter_that_left_the_code_is_not_asked_for(roots, wac) -> None
 async def test_with_no_index_held_nothing_is_asked(roots, wac) -> None:
     summary = await _run(roots, wac)
     assert (summary.requests, summary.degraded, summary.complete) == (0, True, False)
-    assert summary.paused == "no index of the WAC is held"
+    assert not summary.codes["wac"].index_held
 
 
 # -- a publication ---------------------------------------------------------------------------
@@ -144,7 +145,7 @@ async def test_a_changed_section_is_asked_for_by_date_and_kept_beside_the_old(ro
     summary = await _run(roots, wac, now=NOW + 2 * DAY)
     assert wac.asked() == ["314-55", "314-55-010"]
     assert wac.requests[1].headers["if-modified-since"] == "Fri, 12 Jul 2024 15:18:40 GMT"
-    assert (summary.counts.changed, summary.counts.listings) == (1, {"moved": 1})
+    assert (summary.codes["wac"].changed, summary.codes["wac"].listings) == (1, {"moved": 1})
     versions = [e for e in entries(_text(roots)) if e["resource_id"] == "wac-section:314-55-010"]
     assert len({e["sha256"] for e in versions}) == 2
 
@@ -155,8 +156,8 @@ async def test_a_publication_lists_the_moved_chapters_first_then_every_other(roo
     wac.hold_index(roots[0], at=INDEXED + 2 * DAY, currency="January 6, 2027")
     summary = await _run(roots, wac, now=NOW + 2 * DAY)
     assert wac.asked() == ["314-01", "314-01-005", "314-55"]
-    assert summary.counts.listings == {"moved": 1, "sweep": 1}
-    assert summary.counts.changed_unmoved == []
+    assert summary.codes["wac"].listings == {"moved": 1, "sweep": 1}
+    assert summary.codes["wac"].changed_unmoved == []
     assert (await _run(roots, wac, now=NOW + 3 * DAY)).requests == 0
 
 
@@ -167,8 +168,8 @@ async def test_the_sweep_finds_a_change_the_directorys_date_missed(roots, wac) -
     wac.dated["314-55"] = WRITTEN
     wac.hold_index(roots[0], at=INDEXED + 2 * DAY, currency="January 6, 2027")
     summary = await _run(roots, wac, now=NOW + 2 * DAY)
-    assert summary.counts.changed == 1
-    assert summary.counts.changed_unmoved == ["314-55"]
+    assert summary.codes["wac"].changed == 1
+    assert summary.codes["wac"].changed_unmoved == ["314-55"]
     assert not summary.degraded
 
 
@@ -176,9 +177,9 @@ async def test_the_clocks_changing_moves_nothing(roots, wac) -> None:
     await _baseline(roots, wac)
     wac.hold_index(roots[0], at=datetime(2027, 3, 16, 8, tzinfo=UTC), currency="March 3, 2027")
     summary = await _run(roots, wac, now=datetime(2027, 3, 17, 2, tzinfo=UTC))
-    assert summary.counts.listings == {"sweep": 2}
+    assert summary.codes["wac"].listings == {"sweep": 2}
     assert summary.requests == 2
-    assert summary.counts.changed_unmoved == []
+    assert summary.codes["wac"].changed_unmoved == []
 
 
 async def test_a_repealed_section_is_no_longer_asked_for_and_its_copies_stay(roots, wac) -> None:
@@ -188,7 +189,7 @@ async def test_a_repealed_section_is_no_longer_asked_for_and_its_copies_stay(roo
     wac.hold_index(roots[0], at=INDEXED + 2 * DAY)
     summary = await _run(roots, wac, now=NOW + 2 * DAY)
     assert wac.requests and summary.complete
-    assert (summary.requests, summary.counts.sections) == (1, 2)
+    assert (summary.requests, summary.codes["wac"].sections) == (1, 2)
     assert "wac-section:314-55-010" in _text(roots).latest()
 
 
@@ -198,7 +199,7 @@ async def test_a_file_put_back_with_an_older_date_is_asked_for_whole(roots, wac)
     wac.dated["314-55"] = NOW + DAY
     wac.hold_index(roots[0], at=INDEXED + 2 * DAY)
     summary = await _run(roots, wac, now=NOW + 2 * DAY)
-    assert (summary.counts.changed, summary.counts.not_modified) == (1, 0)
+    assert (summary.codes["wac"].changed, summary.codes["wac"].not_modified) == (1, 0)
     assert "if-modified-since" not in wac.requests[1].headers
 
 
@@ -212,6 +213,102 @@ async def test_moved_chapters_come_before_the_rest_of_the_first_copy(roots, wac)
     assert wac.asked() == ["314-55", "314-55-005", "314-01", "314-01-005", "98-08", "98-08-010"]
 
 
+# -- both codes ------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def rcw(wac):
+    """The RCW on the same server, its requests in the WAC's own list."""
+    fake = FakeRcw(now=NOW, requests=wac.requests)
+    fake.write("51.36.010")
+    fake.write("51.36.015")
+    wac.beside = fake
+    return fake
+
+
+def _both(wac, rcw) -> list[str]:
+    """Every request in order, each read by the code it went to."""
+    return [w if w[0] != "/" else r for w, r in zip(wac.asked(), rcw.asked(), strict=True)]
+
+
+def _hold(roots, *codes, at, **over) -> None:
+    for fake in codes:
+        fake.hold_index(roots[0], at=at, **over)
+
+
+async def test_the_rcws_first_copy_follows_the_wacs(roots, wac, rcw) -> None:
+    _hold(roots, rcw, wac, at=INDEXED)
+    summary = await _run(roots, wac, codes=TEXT_CODES)
+    assert _both(wac, rcw) == [
+        *("314-55", "314-55-005", "314-55-010", "314-01", "314-01-005"),
+        *("51.36", "51.36.010", "51.36.015"),
+    ]
+    assert (summary.complete, summary.degraded) == (True, False)
+    assert {c: n.captured for c, n in summary.codes.items()} == {"wac": 3, "rcw": 2}
+    held = TextStore(roots[1], STATUTE.slug)
+    assert set(held.latest()) == {"rcw-section:51.36.010", "rcw-section:51.36.015"}
+    assert "rcw-chapter:51.36" in RawStore(roots[0], STATUTE.slug).latest()
+
+
+async def test_a_moved_chapter_of_either_code_comes_before_a_first_copy(roots, wac, rcw) -> None:
+    rcw.write("9A.04.010")
+    _hold(roots, rcw, wac, at=INDEXED)
+    await _run(roots, wac, codes=TEXT_CODES, max_requests=8)  # all but RCW 9A.04
+    at = NOW + DAY
+    rcw.write("51.36.010", page("51.36.010", "Amended."), at=at)
+    wac.write("314-01-005", page("314-01-005", "Amended."), at=at)
+    _hold(roots, rcw, wac, at=INDEXED + 2 * DAY)
+    await _run(roots, wac, now=NOW + 2 * DAY, codes=TEXT_CODES)
+    assert _both(wac, rcw) == [
+        *("314-01", "314-01-005", "51.36", "51.36.010"),
+        *("9A.04", "9A.04.010"),
+    ]
+
+
+async def test_the_wacs_sweep_comes_before_the_rcws_first_copy(roots, wac, rcw) -> None:
+    """The WAC's changes are overwritten in two weeks; the RCW's first copy may take one."""
+    _hold(roots, wac, at=INDEXED)
+    await _run(roots, wac)
+    _hold(roots, wac, at=INDEXED + 2 * DAY, currency="January 6, 2027")
+    _hold(roots, rcw, at=INDEXED + 2 * DAY)
+    summary = await _run(roots, wac, now=NOW + 2 * DAY, codes=TEXT_CODES)
+    assert _both(wac, rcw) == ["314-55", "314-01", "51.36", "51.36.010", "51.36.015"]
+    assert summary.codes["wac"].listings == {"sweep": 2}
+
+
+@pytest.mark.parametrize("troubled", ["wac", "rcw"])
+async def test_one_codes_trouble_does_not_stop_the_other(roots, wac, rcw, troubled) -> None:
+    fakes = {"wac": wac, "rcw": rcw}
+    bad = fakes[troubled]
+    for n in range(10, 20):
+        bad.write(f"98{bad.sep}{n}{bad.sep}010")
+    bad.broken = dict.fromkeys(bad.chapters, 500)
+    _hold(roots, rcw, wac, at=INDEXED)
+    summary = await _run(roots, wac, codes=TEXT_CODES)
+    [other] = {"wac", "rcw"} - {troubled}
+    assert summary.codes[troubled].listing_errors == MAX_FAILURES_IN_A_ROW
+    assert "fetches in a row failed" in summary.codes[troubled].stopped
+    assert (summary.codes[other].complete, summary.codes[other].stopped) == (True, None)
+    assert (summary.paused, summary.degraded, summary.complete) == (None, True, False)
+
+
+async def test_the_days_cap_is_one_for_both_codes(roots, wac, rcw) -> None:
+    _hold(roots, rcw, wac, at=INDEXED)
+    first = await _run(roots, wac, codes=TEXT_CODES, daily_cap=6)
+    assert first.paused == "the 6-request daily cap is spent"
+    assert (first.codes["wac"].complete, first.codes["rcw"].complete) == (True, False)
+    assert not first.complete
+    again = await _run(roots, wac, now=NOW + timedelta(hours=1), codes=TEXT_CODES, daily_cap=6)
+    assert (again.daily_used, again.requests) == (6, 0)
+
+
+async def test_a_code_with_no_index_is_said_and_the_other_goes_on(roots, wac, rcw) -> None:
+    _hold(roots, wac, at=INDEXED)
+    summary = await _run(roots, wac, codes=TEXT_CODES)
+    assert (summary.degraded, summary.complete) == (True, False)
+    assert (summary.codes["wac"].complete, summary.codes["rcw"].index_held) == (True, False)
+
+
 # -- limits ----------------------------------------------------------------------------------
 
 
@@ -220,7 +317,7 @@ async def test_a_run_stopped_partway_goes_on_where_it_stopped(roots, wac) -> Non
     first = await _run(roots, wac, max_requests=2)
     assert first.paused == "the 2-request cap is spent"
     assert (first.degraded, first.complete) == (False, False)
-    assert (first.counts.outstanding, first.counts.chapters_unlisted) == (1, 1)
+    assert (first.codes["wac"].outstanding, first.codes["wac"].chapters_unlisted) == (1, 1)
     second = await _run(roots, wac, now=NOW + timedelta(hours=1))
     assert wac.asked() == ["314-55-010", "314-01", "314-01-005"]
     assert second.complete
@@ -265,8 +362,8 @@ async def test_a_page_cut_short_is_not_a_copy(roots, wac) -> None:
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
     assert summary.degraded
-    assert summary.counts.error_ids == ["wac-section:314-01-005"]
-    assert (summary.counts.captured, summary.counts.failing) == (2, 1)
+    assert summary.codes["wac"].error_ids == ["wac-section:314-01-005"]
+    assert (summary.codes["wac"].captured, summary.codes["wac"].failing) == (2, 1)
     [failed] = [e for e in entries(_text(roots)) if e["status"] == "err"]
     assert "cut short" in failed["error"]
     assert failed["sha256"], "what was served is kept"
@@ -277,17 +374,17 @@ async def test_a_name_that_does_not_read_is_said_once(roots, wac) -> None:
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
     assert summary.degraded
-    assert summary.counts.unread_new == ["314-55: WAC  314 - 55 - Table.htm"]
+    assert summary.codes["wac"].unread_new == ["314-55: WAC  314 - 55 - Table.htm"]
     wac.hold_index(roots[0], at=INDEXED + 2 * DAY, currency="January 6, 2027")
     again = await _run(roots, wac, now=NOW + 2 * DAY)
-    assert (again.degraded, again.counts.unread) == (False, 1)
+    assert (again.degraded, again.codes["wac"].unread) == (False, 1)
 
 
 async def test_a_section_the_digest_lists_without_a_file_is_counted(roots, wac) -> None:
     wac.no_file = {"314-55": ["314-55-880"]}
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
-    assert (summary.counts.no_file, summary.counts.no_file_ids) == (1, ["314-55-880"])
+    assert (summary.codes["wac"].no_file, summary.codes["wac"].no_file_ids) == (1, ["314-55-880"])
     assert not summary.degraded
 
 
@@ -296,8 +393,8 @@ async def test_an_error_page_in_a_listings_place_is_asked_again(roots, wac) -> N
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
     assert summary.degraded
-    assert summary.counts.listing_error_ids == ["wac-chapter:314-55"]
-    assert summary.counts.chapters_unlisted == 1
+    assert summary.codes["wac"].listing_error_ids == ["wac-chapter:314-55"]
+    assert summary.codes["wac"].chapters_unlisted == 1
     wac.broken = {}
     assert (await _run(roots, wac, now=NOW + DAY)).complete
 
@@ -308,9 +405,9 @@ async def test_a_moved_chapter_whose_listing_fails_keeps_the_one_held(roots, wac
     wac.hold_index(roots[0], at=INDEXED + 2 * DAY)
     wac.broken = {"314-55": 500}
     summary = await _run(roots, wac, now=NOW + 2 * DAY)
-    assert (summary.requests, summary.counts.sections, summary.degraded) == (1, 3, True)
+    assert (summary.requests, summary.codes["wac"].sections, summary.degraded) == (1, 3, True)
     wac.broken = {}
-    assert (await _run(roots, wac, now=NOW + 3 * DAY)).counts.changed == 1
+    assert (await _run(roots, wac, now=NOW + 3 * DAY)).codes["wac"].changed == 1
 
 
 @pytest.mark.parametrize("gone", [404, None])
@@ -323,13 +420,13 @@ async def test_a_directory_gone_or_empty_is_said_once_and_asked_every_night(
     wac.broken = {"314-55": gone or empty}
     wac.hold_index(roots[0], at=INDEXED)
     first = await _run(roots, wac)
-    assert (first.degraded, first.counts.listings_absent) == (True, ["wac-chapter:314-55"])
+    assert (first.degraded, first.codes["wac"].listings_absent) == (True, ["wac-chapter:314-55"])
     second = await _run(roots, wac, now=NOW + DAY)
     assert (second.requests, second.degraded, second.complete) == (1, False, False)
-    assert second.counts.listings_absent == ["wac-chapter:314-55"]
+    assert second.codes["wac"].listings_absent == ["wac-chapter:314-55"]
     wac.broken = {}
     third = await _run(roots, wac, now=NOW + 2 * DAY)
-    assert (third.complete, third.counts.captured) == (True, 3)
+    assert (third.complete, third.codes["wac"].captured) == (True, 3)
 
 
 async def test_a_listing_that_empties_does_not_take_its_sections_away(roots, wac) -> None:
@@ -338,7 +435,7 @@ async def test_a_listing_that_empties_does_not_take_its_sections_away(roots, wac
     wac.broken = {"314-55": b"<html><pre>[To Parent Directory]</pre></html>"}
     wac.hold_index(roots[0], at=INDEXED + 2 * DAY)
     summary = await _run(roots, wac, now=NOW + 2 * DAY)
-    assert summary.counts.sections == 3
+    assert summary.codes["wac"].sections == 3
 
 
 @pytest.mark.parametrize("status", [404, 500])
@@ -349,7 +446,7 @@ async def test_a_server_that_answers_no_listing_is_left_alone(roots, wac, status
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
     assert summary.requests == MAX_FAILURES_IN_A_ROW
-    assert f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed" in summary.paused
+    assert f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed" in summary.codes["wac"].stopped
 
 
 async def test_pages_that_fail_stop_the_run_though_their_listings_answer(roots, wac) -> None:
@@ -360,8 +457,8 @@ async def test_pages_that_fail_stop_the_run_though_their_listings_answer(roots, 
             served.status = 500
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
-    assert summary.counts.errors == MAX_FAILURES_IN_A_ROW
-    assert summary.paused == f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed"
+    assert summary.codes["wac"].errors == MAX_FAILURES_IN_A_ROW
+    assert summary.codes["wac"].stopped == f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed"
 
 
 async def test_listings_known_to_fail_do_not_hold_up_the_rest(roots, wac) -> None:
@@ -370,18 +467,18 @@ async def test_listings_known_to_fail_do_not_hold_up_the_rest(roots, wac) -> Non
     wac.chapters = dict(sorted(wac.chapters.items()))
     wac.broken = {c: 500 for c in wac.chapters if c.startswith("01-")}
     wac.hold_index(roots[0], at=INDEXED)
-    assert (await _run(roots, wac)).counts.new == 0
+    assert (await _run(roots, wac)).codes["wac"].new == 0
     summary = await _run(roots, wac, now=NOW + DAY)
-    assert (summary.paused, summary.counts.new) == (None, 3)
+    assert (summary.codes["wac"].stopped, summary.codes["wac"].new) == (None, 3)
 
 
 async def test_a_missing_page_settles_only_while_its_folder_is_served(roots, wac) -> None:
     wac.hold_index(roots[0], at=INDEXED)
     del wac.files[wac.path("314-55-010")]
     first = await _run(roots, wac)
-    assert (first.degraded, first.counts.absent) == (True, ["wac-section:314-55-010"])
+    assert (first.degraded, first.codes["wac"].absent) == (True, ["wac-section:314-55-010"])
     second = await _run(roots, wac, now=NOW + DAY)
-    assert (second.degraded, second.counts.absent_settled) == (False, 1)
+    assert (second.degraded, second.codes["wac"].absent_settled) == (False, 1)
     assert wac.asked() == ["314-55-010", "314-55-005"]
 
 
@@ -399,7 +496,7 @@ async def test_a_dropped_connection_is_a_listings_failure(roots, wac, no_backoff
     wac.hold_index(roots[0], at=INDEXED)
     wac.broken = {"314-55": httpx.ReadError("reset")}
     summary = await _run(roots, wac)
-    assert (summary.counts.listing_errors, summary.counts.new) == (1, 1)
+    assert (summary.codes["wac"].listing_errors, summary.codes["wac"].new) == (1, 1)
 
 
 # -- the job ---------------------------------------------------------------------------------
@@ -431,8 +528,8 @@ def job(monkeypatch):
     return clock
 
 
-async def test_the_job_takes_the_file_servers_lock(roots, wac, job) -> None:
-    wac.hold_index(roots[0], at=INDEXED)
+async def test_the_job_takes_the_file_servers_lock(roots, wac, rcw, job) -> None:
+    _hold(roots, rcw, wac, at=INDEXED)
     path = lock_path(roots[0])
     path.parent.mkdir(parents=True, exist_ok=True)
     with exclusive_lock(path) as free:
@@ -443,7 +540,7 @@ async def test_the_job_takes_the_file_servers_lock(roots, wac, job) -> None:
     assert wac.requests == []
     assert job["now"] - NOW >= LOCK_WAIT
     assert (await harvest_module._harvest_job(_context(roots))).resolved_exit_code() == 0
-    assert len(wac.requests) == 5
+    assert len(wac.requests) == 8
 
 
 async def test_the_job_refuses_beside_the_pipeline_or_the_bill_text_nightly(

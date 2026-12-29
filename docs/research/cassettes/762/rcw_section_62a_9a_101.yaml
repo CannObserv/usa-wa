@@ -1,0 +1,47 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2062A%20TITLE/RCW%20%2062A.%20%209A%20CHAPTER/RCW%20%2062A.%20%209A-101.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html><body><div><h3><a class=\"ui-btn ui-btn-inline
+        ui-shadow ui-corner-all ui-mini\" style=\"margin-right:10px;\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=62A.9A-101&amp;pdf=true\"
+        target=\"_blank\">PDF</a><!-- field: Citations -->RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=62A.9A-101'>62A.9A-101</a><!--
+        field: --></h3></div><div><h3><!-- field: CaptionsTitles -->Short title.<!--
+        field: --></h3></div><div><!-- field: Text --><div style=\"text-indent:0.5in;\">This
+        Article may be cited as the Uniform Commercial Code-Secured Transactions.</div><!--
+        TextEnd --><!-- field: --></div><div style=\"margin-top:15pt;margin-bottom:0pt;\">[<!--
+        field: History -->2000 c 250 s 9A-101.<!-- field: -->]</div></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '747'
+      content-type:
+      - text/html
+      date:
+      - Tue, 29 Dec 2026 01:44:21 GMT
+      etag:
+      - '"03432d6add4da1:0"'
+      last-modified:
+      - Fri, 12 Jul 2024 22:50:04 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
