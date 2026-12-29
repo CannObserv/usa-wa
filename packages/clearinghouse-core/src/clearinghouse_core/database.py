@@ -22,7 +22,10 @@ def get_engine() -> AsyncEngine:
     global _engine
     if _engine is None:
         url = get_database_url()
-        _engine = create_async_engine(url, echo=False)
+        # Pre-ping (#812): a Postgres restart closes every pooled connection, and the
+        # pool would hand one out untested, failing the first request after it. One
+        # local round trip per checkout tests the connection and replaces a dead one.
+        _engine = create_async_engine(url, echo=False, pool_pre_ping=True)
         logger.info("database engine created", extra={"host": url.split("@")[-1]})
     return _engine
 
