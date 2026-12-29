@@ -255,17 +255,23 @@ def test_inflight_counts_running_oneshots_but_not_migrate() -> None:
 
 def test_every_timer_the_scan_cannot_follow_is_declared() -> None:
     """The probe looks for timers that could restart a service mid-run. It reads a unit's
-    script, never a ``python -m`` module, so each of those needs its own ``not-restarter:``
-    line, written after reading the module. Three timers were added without one (#822)."""
+    script, never a ``python -m`` module, so each of those is declared once its module is
+    read: ``restarter <timer>`` if it can restart a service, else ``not-restarter:<service>``,
+    never both. Three timers were added with neither (#822)."""
     services = [t.with_suffix(".service") for t in DEPLOY.glob("usa-wa-*.timer")]
     modules = {s.name for s in services if " -m " in (_unit_setting(s, "ExecStart") or "")}
-    declared = {
+    harmless = {
         words[0].removeprefix("not-restarter:")
         for words in _named("exception")
         if words[0].startswith("not-restarter:")
     }
+    restarters = {
+        words[0].removesuffix(".timer") + ".service"
+        for words in _named("restarter")
+        if words[0].endswith(".timer")
+    }
     assert modules
-    assert declared == modules
+    assert harmless == modules - restarters
 
 
 def test_no_knob_command_escalates() -> None:
