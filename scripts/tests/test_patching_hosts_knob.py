@@ -181,8 +181,8 @@ def test_the_knob_reads_clean(today: str | None) -> None:
 def test_a_prunes_soak_may_end_without_failing_the_suite(tmp_path: Path) -> None:
     """A ``disabled:`` or ``removed:`` line's date is its soak (pruning.md): its passing
     prompts the next stage, so it must not turn every suite run red until then (#822).
-    A line the reader can't read still does. The package is made up: a component the
-    knob comes to declare would read here as a repeated line."""
+    A line the reader can't read still does. The package is made up, and only its
+    findings are counted: the knob may declare a real prune of its own."""
     knob = tmp_path / "patching-hosts"
     soaking = (
         "exception disabled:apt:example 2027-01-05 soaking\n"
@@ -190,7 +190,8 @@ def test_a_prunes_soak_may_end_without_failing_the_suite(tmp_path: Path) -> None
     )
     knob.write_text(f"{KNOB.read_text()}\n{soaking}\n")
     read = _read_knob(FAR_FUTURE, knob)
-    assert [f["kind"] for f in read["findings"]].count("soak-ended") == 2
+    ended = [f["message"] for f in read["findings"] if f["kind"] == "soak-ended"]
+    assert len([message for message in ended if "apt:example" in message]) == 2
     assert _malformed(read) == []
 
     knob.write_text(f"{KNOB.read_text()}\nexception disabled:apt:example someday soaking\n")
