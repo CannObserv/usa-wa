@@ -1,0 +1,41 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2046%20%20TITLE/RCW%20%2046%20.%2020%20%20CHAPTER/RCW%20%2046%20.%2020%20.000999.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html><body><div style=\"text-align:center;margin:0pt;padding:0pt;\">DRIVER'S
+        LICENSE AND PERMIT REQUIREMENTS</div></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '146'
+      content-type:
+      - text/html
+      date:
+      - Tue, 29 Dec 2026 01:44:22 GMT
+      etag:
+      - '"41fa6df9fd4da1:0"'
+      last-modified:
+      - Fri, 12 Jul 2024 21:10:06 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,36 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      if-modified-since:
+      - Thu, 22 Oct 2026 14:42:47 GMT
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2051%20%20TITLE/RCW%20%2051%20.%2036%20%20CHAPTER/RCW%20%2051%20.%2036%20.010.htm
+  response:
+    body:
+      string: ''
+    headers:
+      accept-ranges:
+      - bytes
+      date:
+      - Tue, 29 Dec 2026 01:44:23 GMT
+      etag:
+      - '"5d56dd9a3362dd1:0"'
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 304
+      message: Not Modified
+version: 1
