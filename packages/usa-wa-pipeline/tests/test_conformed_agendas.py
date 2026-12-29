@@ -1,16 +1,11 @@
-"""The conformed agenda tier (#67): settled agendas, joined to their meetings and bills."""
-
-from datetime import date
+"""The conformed agenda tier (#67): agendas, joined to their meetings and bills."""
 
 from usa_wa_pipeline.conformed import agendas
 
 MEETINGS = [
-    {"agenda_id": "1", "biennium": "2025-26", "meeting_date": date(2026, 12, 4)},
-    {"agenda_id": "2", "biennium": "2027-28", "meeting_date": date(2027, 1, 11)},
-    {"agenda_id": "3", "biennium": "1999-00", "meeting_date": date(1999, 2, 1)},
-    {"agenda_id": "4", "biennium": "2025-26", "meeting_date": date(2026, 12, 8)},
-    {"agenda_id": "5", "biennium": "2025-26", "meeting_date": None},
-    {"agenda_id": "6", "biennium": "2027-28", "meeting_date": None},
+    {"agenda_id": "1", "biennium": "2025-26"},
+    {"agenda_id": "2", "biennium": "2027-28"},
+    {"agenda_id": "3", "biennium": "1999-00"},
 ]
 VERSION = {
     "biennium": "2025-26",
@@ -45,12 +40,12 @@ def _item(agenda_id="1", **over):
     } | over
 
 
-def _agendas(*staged, filing="2027-28"):
-    return agendas.agenda_rows(staged, meetings=MEETINGS, filing=filing)
+def _agendas(*staged):
+    return agendas.agenda_rows(staged, meetings=MEETINGS)
 
 
-def _items(*staged, filing="2027-28"):
-    return agendas.agenda_item_rows(staged, meetings=MEETINGS, versions=[VERSION], filing=filing)
+def _items(*staged):
+    return agendas.agenda_item_rows(staged, meetings=MEETINGS, versions=[VERSION])
 
 
 def test_an_agenda_takes_its_meetings_biennium() -> None:
@@ -59,18 +54,11 @@ def test_an_agenda_takes_its_meetings_biennium() -> None:
     assert list(row) == list(agendas.AGENDA_SCHEMA)
 
 
-def test_only_agendas_from_before_the_filing_window_are_conformed() -> None:
-    """The current window's agendas still change: they join once their changes have a shape.
-    The cut is the meeting's day, not its label: December's meetings are 2025-26 until the
-    session opens, and change hourly all the same."""
-    staged = [_agenda(str(i)) for i in range(1, 7)]
-    assert [r["agenda_id"] for r in _agendas(*staged)] == ["1", "3", "5"]
-    assert [r["agenda_id"] for r in _items(*(_item(str(i)) for i in range(1, 7)))] == [
-        "1",
-        "3",
-        "5",
-    ]
-    assert len(_agendas(*staged, filing="2029-30")) == 6
+def test_an_upcoming_meetings_agenda_is_conformed_as_it_stands() -> None:
+    """Published nightly at its latest version (owner, 2026-12-29), like the meeting itself."""
+    staged = ["1", "2", "3"]
+    assert [r["agenda_id"] for r in _agendas(*map(_agenda, staged))] == staged
+    assert [r["biennium"] for r in _items(*map(_item, staged))] == ["2025-26", "2027-28", "1999-00"]
 
 
 def test_an_agenda_of_a_meeting_we_do_not_hold_is_left_to_its_warning() -> None:

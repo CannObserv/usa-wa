@@ -497,9 +497,10 @@ that label on the first day of session: so a meeting takes the biennium in sessi
 (`term_biennium_on`), and December's meetings before a new Legislature are the outgoing one's.
 Until 1.2.0 they followed the filing window.
 
-**Their agendas** (`conformed/agendas.py`) join on `agenda_id`. Only meetings from before the
-current filing window: its agendas change hourly and join once the shape that shows a change is
-settled. The cut is the meeting's day, not its label.
+**Their agendas** (`conformed/agendas.py`) join on `agenda_id`. Each is the
+agenda as WSL last answered, an upcoming meeting's included (owner, 2026-12-29): a night's publish
+shows the newest version, as `committee_meetings` does. Earlier versions stay in the raw store
+and aren't in these rows (#815).
 
 - **`committee_meeting_agendas`**, keyed `agenda_id`: every agenda WSL answered for. `item_count` 0
   listed nothing; a meeting with no row here has not been asked about yet.
