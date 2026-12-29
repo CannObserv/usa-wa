@@ -32,7 +32,8 @@ the #333 ``ACCEPTED_OUTAGES`` pattern.
 tier names every pair whose outer bounds overlap — power-map's like-for-like cross-check —
 and is never empty, since a succession dated only to a month, or not at all, may overlap
 by the width of what is unknown. A chapter that left the RCW's or the WAC's listings (#761) is
-the source's own change. ``INFORMATIONAL_NODES`` names both; their warns are counted in
+the source's own change. An agenda whose meeting was posted and withdrawn between two nightlies
+(#67) stays unknown to them. ``INFORMATIONAL_NODES`` names all three; their warns are counted in
 ``informational`` and logged ``dbt_build_informational_warning`` with their row counts, and
 do not fail the stage. Any other status on them still does.
 
