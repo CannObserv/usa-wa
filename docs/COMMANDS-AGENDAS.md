@@ -15,27 +15,36 @@ python -m usa_wa_adapter_legislature.meetings.agenda_capture [--root PATH] \
     [--wait-minutes 50] [--no-nightly-guard]
 ```
 
-`usa-wa-agenda-capture.timer`, hourly at :35 UTC. The owner's rule (2026-12-28): an agenda can
-change until one day after its meeting; in session, upcoming meetings are checked hourly and
-changes are kept.
+`usa-wa-agenda-capture.timer`, hourly at :35 UTC, all year. The owner's rule (2026-12-28, 12-29):
+an agenda can change until one day after its meeting; every future meeting is checked, near-term
+ones hourly, and changes are kept.
 
-| When | Meetings starting within 7 days, or in the last 28 hours | Meetings further out |
-|---|---|---|
-| In a regular session | every hour | once a day |
-| Otherwise | once a day | once a day |
+| Meeting | Its agenda is asked |
+|---|---|
+| Starts within 12 days, or in the last 28 hours | every hour |
+| Further out | every 8 hours |
+| Any open one whose listing moved, or that left the list | at once |
 
+- **The list first.** One call an hour lists every meeting up to a year ahead, which shows a new,
+  moved, revised or cancelled one within the hour for one request.
+- **Twelve days.** WSL posts on Wednesday afternoon or evening, Pacific, through the Sunday of the
+  next week: eleven and a half days from Wednesday noon.
+- **No session test.** A special session is called on short notice and nothing we hold would say
+  so, so the pace is the same all year. Outside session that is about 200 to 300 calls a day.
 - **Closing.** 28 hours after its start (a day, plus four hours for the meeting: WSL gives no end),
   a meeting is asked once more and never again.
-- **A meeting WSL stops listing** is asked until the next nightly drops it too, and gets no last
-  ask. Its newest answer stays.
-- **A special session gets the daily pace.** Only regular sessions are modelled
-  (`usa_wa_common.legislative_calendar.regular_session`), to their latest possible last day.
-- **The load.** One list call and at most 200 agendas a run, 0.5 s apart. The 2019 to 2025 long
-  sessions would have averaged 56 to 65 an hour and peaked at 139.
+- **A meeting WSL stops listing** is asked once more when it leaves the list, then until the next
+  nightly drops it too. Its newest answer stays.
+- **The load.** One list call and at most 300 agendas a run, 0.5 s apart. On the 2019 to 2025
+  sessions, posted on Wednesdays, it averages 55 to 65 an hour and peaks at 172.
+- **`changed_unflagged`** counts agendas that changed while their listing didn't. If it stays at
+  zero over a few busy weeks, `RevisedDate` can be trusted and most hourly asks can go. An edit made
+  between the list call and the ask counts too, and its listing moves an hour later: look at the
+  `wsl_agenda_changed` log lines before deciding.
 - **What is kept.** `committee-meeting-items:<agenda id>` gets a manifest entry for each changed
   answer. An unchanged one is only an id in `unchanged_agendas`, on the run's
   `committee-meetings-upcoming:<biennium>` entry.
-- **Disk.** A session adds up to about 190 MB of hourly lists (935 bytes a meeting, if every
+- **Disk.** A session adds up to about 200 MB of hourly lists (935 bytes a meeting, if every
   hour's differs) and a few MB of agendas and manifests to `raw/`.
 - **Beside other jobs.** It waits up to 50 minutes for the nightly or a WSL backfill, sharing the
   backfill lock.
@@ -46,7 +55,7 @@ waiting for another job. Each hour retries by itself. Check:
 
 - `stopped=true`: three asks failed in a row, so WSL is likely down.
 - one `committee-meeting-items:` id again and again: ask for that agenda by hand, once.
-- `over_cap` above 0: more than 200 agendas were due. The nearest meetings were asked.
+- `over_cap` above 0: more than 300 agendas were due. The nearest meetings were asked.
 
 ## The backfill
 

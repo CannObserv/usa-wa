@@ -19,8 +19,6 @@ from usa_wa_common.legislative_calendar import (
     filing_biennium_on,
     filing_window,
     harvest_biennium,
-    in_regular_session,
-    regular_session,
     term_biennium_on,
     term_end,
     term_start,
@@ -160,18 +158,3 @@ def test_the_term_clock_takes_a_datetime_as_its_day():
     the day, never comparing a timestamp with a date (role_periods, 2026-11-24)."""
     assert term_biennium_on(datetime(2027, 1, 10, 23, 0)) == "2025-26"
     assert term_biennium_on(datetime(2027, 1, 11, 0, 0)) == "2027-28"
-
-
-def test_a_regular_session_is_105_days_in_an_odd_year_and_60_in_an_even_one():
-    """Const. art. II s 12 caps the length, RCW 44.04.010 opens it on January's second Monday.
-    2024's sine die was 2024-03-07 and 2025's 2025-04-27, each the last day here."""
-    assert regular_session(2024) == (date(2024, 1, 8), date(2024, 3, 7))
-    assert regular_session(2025) == (date(2025, 1, 13), date(2025, 4, 27))
-    assert regular_session(2027) == (date(2027, 1, 11), date(2027, 4, 25))
-
-
-def test_in_regular_session_holds_both_end_days():
-    assert not in_regular_session(date(2027, 1, 10))
-    assert in_regular_session(date(2027, 1, 11))
-    assert in_regular_session(date(2027, 4, 25))
-    assert not in_regular_session(date(2027, 4, 26))

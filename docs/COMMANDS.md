@@ -67,7 +67,7 @@ Options, cadence, alert runbook and first install: [COMMANDS-AGENDAS.md](COMMAND
 
 | Command | Purpose |
 |---|---|
-| `python -m usa_wa_adapter_legislature.meetings.agenda_capture` | Hourly (`usa-wa-agenda-capture`, #67): the agenda of every upcoming meeting that is due, each changed answer kept; hourly in session, daily outside it. Exit 4 = no answer for three hours, then once a day |
+| `python -m usa_wa_adapter_legislature.meetings.agenda_capture` | Hourly (`usa-wa-agenda-capture`, #67): the agenda of every upcoming meeting that is due, each changed answer kept: hourly within 12 days, every 8 hours beyond, at once when its listing moves. Exit 4 = no answer for three hours, then once a day |
 | `python -m usa_wa_adapter_legislature.meetings.agenda_backfill` | Daily (`usa-wa-agenda-backfill`, #67): one closed biennium's agendas a run, newest first, each asked once. Exit 4 = an ask failed, retried next run. Disable its timer at `complete=true` |
 
 ### SOS results archive

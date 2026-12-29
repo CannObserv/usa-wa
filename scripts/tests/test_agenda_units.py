@@ -86,7 +86,7 @@ def test_neither_unit_drops_the_nightly_guard() -> None:
 
 
 def test_the_cadences_are_the_owners() -> None:
-    """2026-12-28: hourly in session; one biennium a night."""
+    """2026-12-28 and 12-29: hourly, special sessions too; one biennium a night."""
     assert _timer(CAPTURE, "OnCalendar") == "*-*-* *:35:00 UTC"
     assert _timer(CAPTURE, "Persistent") is None
     assert _timer(BACKFILL, "OnCalendar") == "*-*-* 12:45:00 UTC"

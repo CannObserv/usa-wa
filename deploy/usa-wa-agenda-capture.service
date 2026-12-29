@@ -1,10 +1,10 @@
 [Unit]
-Description=usa-wa — committee-meeting agenda capture (#67: hourly in session, changes kept) one-shot
+Description=usa-wa — committee-meeting agenda capture (#67: hourly, changes kept) one-shot
 Documentation=https://github.com/CannObserv/usa-wa/issues/67
 # Asks WSL for the agenda of every upcoming meeting that is due and keeps each changed answer in
-# the raw store (publishes nothing). Fired hourly all year; out of session one run a day does the
-# work and the rest ask nothing. Waits for the nightly and for a WSL backfill, whose lock it
-# shares (the WSL limiter is per process). Egress to wslwebservices.leg.wa.gov.
+# the raw store (publishes nothing). Fired hourly all year. Waits for the nightly and for a WSL
+# backfill, whose lock it shares (the WSL limiter is per process). Egress to
+# wslwebservices.leg.wa.gov.
 After=network-online.target postgresql.service usa-wa-migrate.service
 Wants=network-online.target
 # Exit 4 on the third hour of a failure, then once a day; an earlier or later hour of the same
@@ -36,8 +36,8 @@ EnvironmentFile=/etc/usa-wa/.env
 ExecStart=/usr/local/bin/uv run --frozen --no-sync python -m usa_wa_adapter_legislature.meetings.agenda_capture
 
 # A oneshot is bounded here (RuntimeMaxSec= does not apply to one): the 50-minute wait, then
-# 200 asks at the slowest reply measured (6.1 s, #669). A run that outlasts the hour skips the
+# 300 asks at the slowest reply measured (6.1 s, #669). A run that outlasts the hour skips the
 # next elapse; it never stacks.
-TimeoutStartSec=4500
+TimeoutStartSec=4900
 
 # This unit is started by usa-wa-agenda-capture.timer; no [Install] WantedBy.

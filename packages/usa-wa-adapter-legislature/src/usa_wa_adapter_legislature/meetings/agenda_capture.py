@@ -4,19 +4,28 @@
 
 WSL gives a meeting's items only one ``agendaId`` at a time, says nothing of what they were
 before, and may answer an empty list once a meeting is cancelled. So a change nobody asked about
-in time is gone. The owner's rule (2026-12-28): an agenda can change until one day after its
-meeting; in session every upcoming meeting is checked hourly, and changes are kept.
+in time is gone. The owner's rule (2026-12-28, 12-29): an agenda can change until one day after
+its meeting, every future meeting is checked, and changes are kept.
 
-**When an agenda is asked** (:func:`is_due`). In session (``legislative_calendar
-.in_regular_session``), hourly from :data:`NEAR` before its meeting; further out, and out of
-session, daily. A meeting is *closed* :data:`OPEN_AFTER` past its start (WSL gives no end), asked
-once more, and never again. ``RevisedDate`` is not trusted to skip an ask: whether it moves with
-the items is untested. A special session is not modelled, so it gets the daily pace.
+**The list first.** One ``GetCommitteeMeetings`` an hour covers every future meeting
+(:func:`upcoming_window`), and its cost does not grow with them. An agenda whose listing moved
+since the last list (a new ``RevisedDate``, time, room or cancellation), or whose meeting left the
+list, is *flagged*: asked at once, however far out (:func:`flag`).
 
-**Which meetings.** One ``GetCommitteeMeetings`` over the days around now (:func:`upcoming_window`)
-shows a meeting added, moved or cancelled since the nightly; the nightly's biennium-long list,
-already held, supplies the rest. Its id is its own (``committee-meetings-upcoming:``), so the
-meetings datasets never read it.
+**Then the agendas** (:func:`is_due`). Hourly from :data:`NEAR` before the meeting: WSL posts on
+Wednesday afternoon or evening, Pacific, through the Sunday of the next week, and :data:`NEAR`
+spans that from Wednesday noon. Every :data:`FAR_EVERY` further out. The same all year, because a
+special session is called on short notice and nothing we hold would say so. A meeting is *closed*
+:data:`OPEN_AFTER` past its start (WSL gives no end), asked once more, and never again.
+
+**The listing only ever adds an ask.** It would spare most near-term ones if ``RevisedDate`` moved
+with every agenda edit. The nightly lists suggest so (18 times by 2026-12-28 it moved and nothing
+else did) but can't show it. ``changed_unflagged`` counts the changes the listing missed: at zero
+over a few busy weeks, the hourly asks can go.
+
+**Which meetings.** The nightly's biennium-long list, already held, supplies what the hourly one
+leaves out. The hourly list's id is its own (``committee-meetings-upcoming:``), so the meetings
+datasets never read it.
 
 **What is kept.** An entry per *changed* answer. An unchanged one is only an id, in the run's
 list entry (:data:`UNCHANGED_KEY`): a session is about 150,000 asks, and an entry each would more
@@ -75,21 +84,24 @@ from usa_wa_adapter_legislature.resources import (
 from usa_wa_common.legislative_calendar import (
     SITE_TZ,
     filing_biennium_on,
-    in_regular_session,
 )
 
 logger = get_logger(__name__)
 
 JOB_SLUG = "wsl-agenda-capture"
 
-#: How far ahead of its meeting an agenda is asked hourly in session.
-NEAR = timedelta(days=7)
+#: How far ahead of its meeting an agenda is asked hourly: from Wednesday noon, before WSL posts,
+#: to the end of the Sunday of the next week is eleven and a half days.
+NEAR = timedelta(days=12)
+#: How often one further out is asked, unless its listing moves.
+FAR_EVERY = timedelta(hours=8)
+#: How far ahead the hourly list looks: past every meeting WSL has listed so far.
+AHEAD = timedelta(days=365)
 #: How long after its start a meeting's agenda stays open: the owner's day, plus four hours for
 #: the meeting itself, since WSL gives no end time.
 OPEN_AFTER = timedelta(hours=28)
 HOURLY = timedelta(hours=1)
-DAILY = timedelta(days=1)
-#: Taken off both, so a timer firing a little early doesn't cost a whole hour or day.
+#: Taken off both, so a timer firing a little early doesn't cost a whole interval.
 JITTER = timedelta(minutes=10)
 #: Past this long closed, a held answer is final whatever :func:`read_asks` can still see.
 SETTLED = timedelta(days=7)
@@ -97,9 +109,9 @@ SETTLED = timedelta(days=7)
 #: :data:`OPEN_AFTER` together, so no open or just-closed agenda is forgotten.
 LOOKBACK = timedelta(days=10)
 
-#: Agendas asked in one run at most: the budget posted on #67 (2026-12-28). The busiest hour of
-#: the 2019-2025 long sessions would have asked 139.
-ASKS_PER_RUN = 200
+#: Agendas asked in one run at most, about two and a half minutes of WSL. The busiest hour of the
+#: 2019-2025 sessions would have asked 172. Past it the farthest meetings wait an hour.
+ASKS_PER_RUN = 300
 #: The key, on a run's list entry, naming the agendas it asked whose answers had not changed.
 UNCHANGED_KEY = "unchanged_agendas"
 DEFAULT_WAIT_MINUTES = 50.0
@@ -148,17 +160,17 @@ def read_asks(store: RawStore, since: datetime) -> Asks:
     return asks
 
 
-def is_due(start: datetime, last: datetime | None, now: datetime, *, in_session: bool) -> bool:
+def is_due(start: datetime, last: datetime | None, now: datetime, *, flagged: bool = False) -> bool:
     """Whether the agenda of a meeting starting at ``start``, last answered at ``last``, is
-    asked at ``now``."""
+    asked at ``now``. ``flagged`` asks an open one whatever its interval."""
     closes = start + OPEN_AFTER
     if last is None:
         return True
     if last >= closes or now >= closes + SETTLED:
         return False
-    if now >= closes:
+    if flagged or now >= closes:
         return True
-    every = HOURLY if in_session and start - now <= NEAR else DAILY
+    every = HOURLY if start - now <= NEAR else FAR_EVERY
     return now - last >= every - JITTER
 
 
@@ -171,27 +183,11 @@ def alert_due(failing_for: timedelta) -> bool:
 
 def upcoming_window(now: datetime) -> tuple[datetime, datetime]:
     """The days one ``GetCommitteeMeetings`` covers: two back, so a meeting is still listed when
-    it closes, and one past :data:`NEAR`. Naive Pacific days, as the operation takes them."""
+    it closes, to :data:`AHEAD`. Naive Pacific days, as the operation takes them."""
     today = now.astimezone(SITE_TZ).date()
     return (
         datetime.combine(today - timedelta(days=2), day_time(0)),
-        datetime.combine(today + NEAR + timedelta(days=1), day_time(23, 59, 59)),
-    )
-
-
-def _in_session(now: datetime) -> bool:
-    return in_regular_session(now.astimezone(SITE_TZ).date())
-
-
-def is_idle(asks: Asks, list_id: str, now: datetime) -> bool:
-    """Out of session one run a day does the work; the timer's others ask nothing, unless
-    something is failing."""
-    listed = asks.answered.get(list_id)
-    return (
-        not _in_session(now)
-        and not asks.failing
-        and listed is not None
-        and now - listed < DAILY - JITTER
+        datetime.combine(today + AHEAD, day_time(23, 59, 59)),
     )
 
 
@@ -204,6 +200,33 @@ def _held_meetings(
     """The nightly's newest list of the whole filing biennium; none before the first one."""
     held = latest.get(meetings_resource_id(*biennium_window(filing_biennium_on(today))))
     return parse_meetings(store.read_object(held["sha256"])) if held else []
+
+
+@dataclass
+class Flags:
+    """What the hourly list says against the one before it."""
+
+    #: Agendas whose listing moved, or whose meeting left the list.
+    moved: set[int] = field(default_factory=set)
+    #: Agendas listed alike in both.
+    steady: set[int] = field(default_factory=set)
+    #: When the meetings that left were to start.
+    left: dict[int, datetime | None] = field(default_factory=dict)
+
+
+def flag(before: list[dict[str, Any]], after: list[dict[str, Any]]) -> Flags:
+    """Compare two lists' records. A meeting only in ``after`` is neither: it is new here, so
+    it is due anyway."""
+    old = {int(r["AgendaId"]): r for r in before}
+    new = {int(r["AgendaId"]): r for r in after}
+    gone = old.keys() - new.keys()
+    both = old.keys() & new.keys()
+    steady = {i for i in both if old[i] == new[i]}
+    return Flags(
+        moved=(both - steady) | gone,
+        steady=steady,
+        left=_starts([old[i] for i in sorted(gone)]),
+    )
 
 
 def _starts(records: list[dict[str, Any]]) -> dict[int, datetime | None]:
@@ -220,20 +243,21 @@ class _Capture:
         self._began = time.monotonic()
         self.latest = store.latest()
         self.asks = read_asks(store, now - LOOKBACK)
+        self.flags = Flags()
         self.unchanged: list[int] = []
         self.failed: list[str] = []
         self.in_a_row = 0
         self.counters: dict[str, Any] = {
-            "in_session": _in_session(now),
-            "idle": False,
             "paused": None,
             "nightly_list": None,
             "listed": 0,
             "undated": 0,
+            "flagged": 0,
             "adopted": 0,
             "asked": 0,
             "new": 0,
             "changed": 0,
+            "changed_unflagged": 0,
             "unchanged": 0,
             "errors": 0,
             "over_cap": 0,
@@ -250,6 +274,23 @@ class _Capture:
         held = self.latest.get(resource_id)
         known = [self.asks.answered.get(resource_id), held and _instant(held["fetched_at"])]
         return max((at for at in known if at), default=None)
+
+    def is_flagged(self, agenda_id: int) -> bool:
+        """Its listing moved, or an ask failed and nothing has answered since: a flag lasts one
+        list, so the retry can't rest on it."""
+        failing = meeting_items_resource_id(agenda_id) in self.asks.failing
+        return failing or agenda_id in self.flags.moved
+
+    def compare(self, list_id: str, wire: bytes, parse: Callable[..., Any]) -> None:
+        """Set ``flags`` from the last hourly list held and this one, both read by ``parse``, so
+        a difference is WSL's. One it can't read flags nothing: the intervals still hold."""
+        held = self.latest.get(list_id)
+        if held is None:
+            return
+        try:
+            self.flags = flag(parse(self.store.read_object(held["sha256"])), parse(wire))
+        except Exception:
+            logger.exception("wsl_agenda_lists_not_compared", extra={"resource_id": list_id})
 
     def failure(self, resource_id: str) -> None:
         self.counters["errors"] += 1
@@ -276,7 +317,11 @@ class _Capture:
         if kept == "unchanged":
             self.unchanged.append(agenda_id)
         elif kept == "changed":
-            logger.info("wsl_agenda_changed", extra={"agenda_id": agenda_id})
+            unflagged = agenda_id in self.flags.steady
+            self.counters["changed_unflagged"] += unflagged
+            logger.info(
+                "wsl_agenda_changed", extra={"agenda_id": agenda_id, "unflagged": unflagged}
+            )
 
 
 async def capture(
@@ -287,16 +332,13 @@ async def capture(
     cap: int = ASKS_PER_RUN,
     parse_meetings: Callable[[bytes], list[dict[str, Any]]] = parse_committee_meetings,
 ) -> dict[str, Any]:
-    """One run at ``now``: list the meetings around it, then ask every agenda that is due, the
+    """One run at ``now``: list the meetings from it on, then ask every agenda that is due, the
     open meetings first and the nearest of them first of all. ``over_cap`` counts the due ones
     left for the next run, ``alert`` names the resources whose failure is worth an email."""
     state = _Capture(store, client, now)
     counters = state.counters
     today = now.astimezone(SITE_TZ).date()
     list_id = upcoming_meetings_resource_id(filing_biennium_on(today))
-    if is_idle(state.asks, list_id, now):
-        counters["idle"] = True
-        return counters
     begin, end = upcoming_window(now)
     listing: dict[str, Any] = {
         "url": f"{SERVICE_URL}?begin={begin:%Y-%m-%d}&end={end:%Y-%m-%d}#GetCommitteeMeetings",
@@ -327,7 +369,8 @@ async def capture(
                 "status": "ok",
                 "content_type": fetched.content_type,
             }
-            starts |= _starts(fetched.records)
+            state.compare(list_id, fetched.wire, parse_meetings)
+            starts |= state.flags.left | _starts(fetched.records)
         counters["listed"] = len(starts)
         counters["undated"] = sum(start is None for start in starts.values())
 
@@ -337,7 +380,9 @@ async def capture(
                 continue
             counters["adopted"] += adopt_agenda(run, state.latest, agenda_id)
             last = state.last_answer(agenda_id)
-            if is_due(start, last, now, in_session=counters["in_session"]):
+            flagged = state.is_flagged(agenda_id)
+            if is_due(start, last, now, flagged=flagged):
+                counters["flagged"] += flagged
                 due.append((now >= start + OPEN_AFTER, start, agenda_id))
         due.sort()
         for _, _, agenda_id in due[:cap]:
@@ -375,8 +420,6 @@ async def _capture_job(ctx: JobContext) -> JobResult:
     now = datetime.now(UTC)
     list_id = upcoming_meetings_resource_id(filing_biennium_on(now.astimezone(SITE_TZ).date()))
     asks = read_asks(store, now - LOOKBACK)
-    if is_idle(asks, list_id, now):
-        return JobResult.ok({"idle": True})
 
     def busy() -> str | None:
         return wsl_busy(lock, None if args.no_nightly_guard else NIGHTLY_MARGIN)
@@ -419,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
         _capture_job,
         argv=argv,
         prog="python -m usa_wa_adapter_legislature.meetings.agenda_capture",
-        description="Capture committee-meeting agendas as they change, hourly in session (#67).",
+        description="Capture committee-meeting agendas as they change, hourly (#67).",
         extra_args=_add_args,
         dry_run=False,
     )

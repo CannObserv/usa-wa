@@ -148,7 +148,7 @@ document revised about twice a decade: it archives nothing and exits 4 when a ne
 edition is published — the alert is the only notice that one exists.
 
 ```bash
-# Committee-meeting agendas (hourly in session, once a day outside it) — keeps every change; import
+# Committee-meeting agendas (hourly within 12 days of the meeting) — keeps every change; import
 # the audit's recordings first (docs/COMMANDS-AGENDAS.md)
 sudo systemctl enable --now usa-wa-agenda-capture.timer                     # hourly at :35 UTC (#67)
 

@@ -10,6 +10,12 @@ store and the datasets published as `v20261228T080653Z-e7bbcb`. The owner then a
 [`cassettes/67/`](cassettes/67/) ([`LEDGER.tsv`](cassettes/67/LEDGER.tsv), whose `elapsed_s` includes the courtesy
 wait).
 
+**Superseded, 2026-12-29:** the owner widened the capture and moved the dates below. Hourly now
+covers every meeting within 12 days, all year, because a special session needs it too; further out
+is every 8 hours; `RevisedDate` is used to ask sooner, never to skip. The backfill runs from the
+day the job is installed, and its bienniums are published as they arrive, not after 01-14. The
+cadence as built: [COMMANDS-AGENDAS.md](../COMMANDS-AGENDAS.md).
+
 ## Verdict
 
 - **One call per meeting, with no bulk form.** The operation takes one `agendaId` and nothing
