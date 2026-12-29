@@ -16,8 +16,10 @@ stands on its own**:
   one: HRC's 2020/12 file was first captured on 2021-01-26.
 - **The caucus asked least recently leads,** so no caucus goes unasked two runs in a row.
   Within a caucus, so does the folder asked least recently, and the current month on a tie.
-- **An alert is the age of a live folder's last good read** (:data:`ALERT_AFTER_DAYS`), not
-  a count of failed runs. A folder the run never reached isn't a failure. It only ages.
+- **An alert is the age of a folder's last good read,** not a count of failed runs:
+  :data:`ALERT_AFTER_DAYS` for a live folder, and as long past its weekly turn for a closed
+  one, which by then takes its turn with the live ones. A folder the run never reached isn't
+  a failure. It only ages.
 
 Pure: the history is the job's own finished runs' counters
 (:func:`clearinghouse_core.runs.recent_counters`), newest first.
@@ -84,6 +86,11 @@ class FolderHistory:
         """Days since ``folder``'s last good read, or since its month began."""
         return (today - self.read.get(folder, folder.first_day)).days
 
+    def is_stale(self, folder: Folder, today: date) -> bool:
+        """Whether ``folder`` has gone unread long enough to alert."""
+        turn = 0 if is_live(folder, today) else CLOSED_EVERY_DAYS
+        return self.days_unread(folder, today) >= turn + ALERT_AFTER_DAYS
+
     def runs_ago(self, folder: Folder) -> int:
         """How many runs ago ``folder`` was asked; a large number for never."""
         return self.asked.get(folder, _NEVER)
@@ -106,11 +113,16 @@ def _states(outcome: Mapping, code: str, day: date, cycle: CaptureCycle) -> dict
 
 
 def folder_history(
-    history: Sequence[Mapping], codes: Iterable[str], cycle: CaptureCycle
+    history: Sequence[Mapping],
+    codes: Iterable[str],
+    cycle: CaptureCycle,
+    *,
+    root: str | None = None,
 ) -> FolderHistory:
     """Each folder's last good read and last ask, from the job's finished runs' counters,
     newest first. A row that isn't a re-check (an operator file or email, a closed cycle)
-    says nothing. A dry run asked, but kept nothing it found, so it isn't a good read."""
+    says nothing. A good read is one whose finds this store (``root``) has: a dry run, or a
+    run into another ``--root``, only asked. A row naming no root is taken as this store's."""
     read: dict[Folder, date] = {}
     asked: dict[Folder, int] = {}
     codes = tuple(codes)
@@ -118,6 +130,7 @@ def folder_history(
         if not counters.get("today"):
             continue
         day = date.fromisoformat(counters["today"])
+        kept = not counters.get("dry_run") and (counters.get("root") or root) == root
         for code in codes:
             outcome = (counters.get("caucuses") or {}).get(code)
             if outcome is None:
@@ -125,7 +138,7 @@ def folder_history(
             for folder, state in _states(outcome, code, day, cycle).items():
                 if state != NOT_ASKED:
                     asked.setdefault(folder, runs_ago)
-                if state == READ and not counters.get("dry_run"):
+                if state == READ and kept:
                     read[folder] = max(day, read.get(folder, day))
     return FolderHistory(read=read, asked=asked)
 
@@ -161,11 +174,12 @@ def turns(
             _started(code, cycle, today),
             key=lambda f: (-known.runs_ago(f), -f.first_day.toordinal()),
         )
-        live[code] = [f for f in started if is_live(f, today)]
+        # A stale closed folder joins the live ones: asked last, a busy one hides it daily.
+        live[code] = [f for f in started if is_live(f, today) or known.is_stale(f, today)]
         closed[code] = [
             f
             for f in started
-            if not is_live(f, today)
+            if f not in live[code]
             and (f not in known.read or known.days_unread(f, today) >= CLOSED_EVERY_DAYS)
         ]
     # A tie takes turns by day, so the sort below, which is stable, starts elsewhere each day.

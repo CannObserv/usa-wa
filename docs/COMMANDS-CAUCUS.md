@@ -41,8 +41,8 @@ Exit codes:
     A 429/502/503/504 or a timeout counts only after its retries: two for a caucus site (30 s
     and 90 s), one for the Internet Archive (60 s; a `Retry-After` wins, up to 120 s). For SRC
     and HRC a busy answer alone is not exit 4: see `stale`.
-  - **`stale`:** the Internet Archive hasn't given a good answer for a live SRC or HRC folder in
-    five days.
+  - **`stale`:** the Internet Archive hasn't given a good answer for an SRC or HRC folder in too
+    long: five days, or twelve for a closed month's folder.
   - **`vanished`:** discovery found nothing although the store holds what it found before.
   - **`cycle_closed`:** see below.
 - **`1`:** a bug.
@@ -65,11 +65,12 @@ and dated separately (`caucus/archive_turns.py`), so one that fails costs the ot
   Within a caucus, the folder asked least recently, then the current month.
 - **The summary says what happened,** per caucus: `folders` (`read`, `busy`, `refused` or
   `not_asked`) and `days_unread`, the age of the oldest live folder's last good read.
-- **It alerts at five days** (`ALERT_AFTER_DAYS`): `stale`, exit `4`, and an ERROR,
+- **It alerts at five days** (`ALERT_AFTER_DAYS`), or for a closed folder five days past its weekly
+  turn: `stale`, exit `4`, and an ERROR,
   `caucus_coc_archive_stale`, that names the folder. Short of that a busy run exits `0` with
   `alert_deferred: true`. It then alerts every day until a good read.
 - **The days come from the job's own finished runs** in the ledger (`clearinghouse_core.job_runs`).
-  A `--dry-run` is no good read, since it keeps nothing. With the ledger off
+  A `--dry-run`, or a run into another `--root`, is no good read: this store never got its finds. With the ledger off
   (`USA_WA_JOB_LEDGER=0`) or unreadable (`caucus_coc_history_unknown`), any unread folder alerts.
 - **These alert at once:** any other failure (a 403, a listing that isn't JSON), SDC or HDC
   unreadable, and every `vanished`.
@@ -88,7 +89,7 @@ backup). When its `OnFailure=` email arrives, act on what the summary line names
   - A changed shape (an HTML page where the feed was, a new CDX header) needs a fix in
     `caucus/discovery.py`, with a test from the new response.
   - HDC's or SDC's site starting to refuse us is the operator-file case below.
-- **`stale`:** the Archive hasn't answered for that SRC or HRC folder in five days, so a proposal
+- **`stale`:** the Archive hasn't answered for that SRC or HRC folder in days, so a proposal
   could be out unseen. Open the caucus's site in a browser, and hand over what's there by
   [`--from-file`](#the-operator-supplied-file). Then read the `caucus_archive_response` records: a
   `Retry-After` or a rate-limit header means slow down (`USA_WA_CAUCUS_MIN_REQUEST_INTERVAL`),

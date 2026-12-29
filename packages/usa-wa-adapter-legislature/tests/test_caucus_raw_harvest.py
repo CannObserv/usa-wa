@@ -669,15 +669,37 @@ class TestABusyArchive:
             assert "--from-file" in record.action
             assert len(record.unread) <= 60 and len(record.action) <= 60
 
-    async def test_a_closed_folder_never_alerts(self, tmp_path, sites) -> None:
+    async def test_a_closed_folder_alerts_only_well_past_its_weekly_turn(
+        self, tmp_path, sites
+    ) -> None:
         self._busy_for(sites, "2026/11/")
+        both = {"2026/12": READ, "2026/11": READ}
 
-        summary = await _harvest(tmp_path, caucuses=(SRC,), today=LATE, history=[])
+        async def on(day: date) -> dict:
+            summary = await _harvest(
+                tmp_path, caucuses=(SRC,), today=day, history=[_row(date(2026, 12, 15), both, both)]
+            )
+            assert summary.caucuses["src"]["folders"]["2026/12"] == READ
+            assert summary.caucuses["src"]["folders"]["2026/11"] == BUSY
+            assert summary.degraded is summary.caucuses["src"]["stale"]
+            return summary.caucuses["src"]
 
-        assert summary.caucuses["src"]["folders"] == {"2026/12": READ, "2026/11": BUSY}
-        assert summary.caucuses["src"]["alert_deferred"] is True
-        assert summary.caucuses["src"]["days_unread"] == 0
-        assert not summary.degraded
+        assert (await on(date(2026, 12, 26)))["alert_deferred"] is True
+        assert (await on(date(2026, 12, 27)))["stale"] is True
+
+    async def test_a_read_into_another_store_does_not_excuse_this_one(
+        self, tmp_path, sites
+    ) -> None:
+        self._busy(sites)
+        elsewhere = {**_last_read(1)[1], "root": str(tmp_path / "scratch")}
+        ours = _last_read(ALERT_AFTER_DAYS)[1]
+
+        summary = await _harvest(
+            tmp_path / "raw", caucuses=(SRC, HRC), today=LATE, history=[elsewhere, ours]
+        )
+
+        assert summary.root == str(tmp_path / "raw")
+        assert summary.caucuses["src"]["stale"] is True
 
     async def test_without_its_history_an_unread_folder_is_an_alert(self, tmp_path, sites) -> None:
         """No ledger, no age: fail toward the alert, never toward silence."""

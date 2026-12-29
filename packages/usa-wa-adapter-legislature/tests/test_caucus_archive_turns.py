@@ -10,6 +10,7 @@ import pytest
 from usa_wa_adapter_legislature.caucus.archive_turns import (
     ALERT_AFTER_DAYS,
     BUSY,
+    CLOSED_EVERY_DAYS,
     NOT_ASKED,
     READ,
     REFUSED,
@@ -32,6 +33,10 @@ def _run(day: date, *, dry_run: bool = False, **folders: dict[str, str]) -> dict
         "dry_run": dry_run,
         "caucuses": {code: {"unreadable": None, "folders": f} for code, f in folders.items()},
     }
+
+
+#: A recent read of November's closed folder: it isn't due again until 12-31.
+NOVEMBER_READ = _run(date(2026, 12, 24), src={"2026/11": READ}, hrc={"2026/11": READ})
 
 
 def _old_run(day: date, **unreadable: str | None) -> dict:
@@ -93,6 +98,16 @@ class TestFolderHistory:
         )
         assert known.asked and not known.read
 
+    def test_a_run_into_another_store_is_no_good_read(self) -> None:
+        """``--root /tmp/check`` is the same job in the same ledger, but production never got
+        what it found. A row from before the root was recorded is taken as this store's."""
+        day = date(2026, 12, 20)
+        elsewhere = {**_run(day, src={"2026/12": READ}), "root": "/tmp/check"}
+        here = {**_run(day - timedelta(days=1), src={"2026/12": READ}), "root": "/raw"}
+        known = folder_history([elsewhere, here], CODES, CYCLE, root="/raw")
+        assert known.read == {Folder("src", *DEC): day - timedelta(days=1)}
+        assert known.asked == {Folder("src", *DEC): 0}
+
     def test_a_run_from_before_816_read_every_month_or_none(self) -> None:
         """#708's rows say only whether the caucus was readable: a good one had read every
         month started by then; a failed one threw its other answers away."""
@@ -136,7 +151,37 @@ class TestDaysUnread:
         assert FolderHistory().days_unread(january, date(2027, 1, 6)) == ALERT_AFTER_DAYS
 
 
+class TestStale:
+    """The age at which an unread folder is an alert."""
+
+    def test_a_live_folder_is_stale_at_five_days(self) -> None:
+        december = Folder("src", *DEC)
+        known = FolderHistory(read={december: date(2026, 12, 24)})
+        assert not known.is_stale(december, date(2026, 12, 28))
+        assert known.is_stale(december, date(2026, 12, 29))
+
+    def test_a_closed_folder_is_stale_five_days_past_its_weekly_turn(self) -> None:
+        """Closing a folder must not silence it: a late-November upload the Archive captured
+        after the last read would otherwise be missed for good, with every run exit 0."""
+        november = Folder("hrc", *NOV)
+        known = FolderHistory(read={november: date(2026, 12, 8)})
+        limit = CLOSED_EVERY_DAYS + ALERT_AFTER_DAYS
+        assert not known.is_stale(november, date(2026, 12, 8) + timedelta(days=limit - 1))
+        assert known.is_stale(november, date(2026, 12, 8) + timedelta(days=limit))
+
+
 class TestTurns:
+    def test_a_stale_closed_folder_takes_its_turn_with_the_live_ones(self) -> None:
+        """Asked last, a busy live folder would hide it every day."""
+        asked = _turns(
+            date(2026, 12, 27),
+            [
+                _run(date(2026, 12, 26), src={"2026/12": READ, "2026/11": NOT_ASKED}),
+                _run(date(2026, 12, 15), src={"2026/12": READ, "2026/11": READ}),
+            ],
+        )
+        assert asked.index("src 2026/11") < asked.index("src 2026/12")
+
     def test_the_current_month_is_asked_first(self) -> None:
         good = {"2026/11": READ, "2026/12": READ}
         asked = _turns(date(2026, 12, 11), [_run(date(2026, 12, 10), src=good, hrc=good)])
@@ -172,13 +217,14 @@ class TestTurns:
             [
                 _run(date(2026, 12, 26), src={"2026/12": BUSY}, hrc={"2026/12": NOT_ASKED}),
                 _run(date(2026, 12, 25), src={"2026/12": BUSY}, hrc={"2026/12": READ}),
+                NOVEMBER_READ,
             ],
         )
         assert asked[0] == "hrc 2026/12"
 
     def test_a_tie_goes_to_the_older_good_read_then_takes_turns_by_day(self) -> None:
         both = _run(date(2026, 12, 26), src={"2026/12": BUSY}, hrc={"2026/12": READ})
-        assert _turns(date(2026, 12, 27), [both])[0] == "src 2026/12"
+        assert _turns(date(2026, 12, 27), [both, NOVEMBER_READ])[0] == "src 2026/12"
         firsts = {_turns(date(2026, 12, day), [])[0] for day in (1, 2)}
         assert firsts == {"src 2026/12", "hrc 2026/12"}
 

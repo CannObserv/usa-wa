@@ -35,12 +35,13 @@ arguments. Three outcomes:
   document that can't be read (``unreadable``). Each caucus is contained, so the others still
   run.
 - **Exit 0 on a busy Archive, until a folder is stale** (#816). An Archive caucus (SRC, HRC)
-  alerts when a live upload folder has gone
-  :data:`~usa_wa_adapter_legislature.caucus.archive_turns.ALERT_AFTER_DAYS` days without a
-  good read (``stale``). Short of that a busy answer is logged and counted
-  (``alert_deferred``). The days are read from this job's own finished runs in the ledger.
-  No ledger, no days: an unread folder alerts at once. Anything else unreadable (a 403, a
-  listing that isn't JSON), and any caucus read from its own site, alerts at once.
+  alerts when an upload folder has gone too long without a good read (``stale``):
+  :data:`~usa_wa_adapter_legislature.caucus.archive_turns.ALERT_AFTER_DAYS` days, or for a
+  closed month's, which is asked weekly, as many past its turn. Short of that a busy answer
+  is logged and counted (``alert_deferred``). The days are read from this job's own finished
+  runs in the ledger. No ledger, no days: an unread folder alerts at once. Anything else
+  unreadable (a 403, a listing that isn't JSON), and any caucus read from its own site,
+  alerts at once.
 - **Exit 4 past day one:** the cycle is closed. The timer is then retired, or
   :data:`~usa_wa_adapter_legislature.caucus.resources.CURRENT_CYCLE` rolled, by a person.
   This end date is deliberate.
@@ -243,6 +244,8 @@ class CaucusHarvestSummary:
     today: str
     dry_run: bool = False
     cycle_closed: bool = False
+    #: The store written, absolute: a run into another one is no good read of this one's.
+    root: str | None = None
     caucuses: dict[str, dict] = field(default_factory=dict)
     new_revisions: list[str] = field(default_factory=list)
 
@@ -567,12 +570,14 @@ def _judge(visit: _Visit, cycle: CaptureCycle, today: date, known: FolderHistory
         outcome["days_unread"] = None if unread else 0
     else:
         outcome["days_unread"] = max((known.days_unread(f, today) for f in live), default=0)
-        outcome["stale"] = outcome["days_unread"] >= ALERT_AFTER_DAYS
+        stale = [folder for folder in unread if known.is_stale(folder, today)]
+        outcome["stale"] = bool(stale)
+        unread = stale or unread
     outcome["alert_deferred"] = (
         bool(outcome["unreadable"]) and not outcome["stale"] and REFUSED not in states.values()
     )
     if outcome["stale"]:
-        _log_stale(caucus, (live or unread), today, known)
+        _log_stale(caucus, unread, today, known)
     elif outcome["alert_deferred"]:
         logger.info(
             "caucus_coc_alert_deferred",
@@ -641,7 +646,10 @@ async def harvest_caucus_raw(
     root = Path(root)
     today = today or _today()
     summary = CaucusHarvestSummary(
-        biennium=cycle.biennium, today=today.isoformat(), dry_run=dry_run
+        biennium=cycle.biennium,
+        today=today.isoformat(),
+        dry_run=dry_run,
+        root=str(root.resolve()),
     )
     if not cycle.recheck_open(today):
         summary.cycle_closed = True
@@ -657,7 +665,9 @@ async def harvest_caucus_raw(
             if visit not in archive:
                 await _harvest_site(visit, cycle, today, session, summary)
         codes = [visit.caucus.code for visit in archive]
-        known = None if history is None else folder_history(history, codes, cycle)
+        known = (
+            None if history is None else folder_history(history, codes, cycle, root=summary.root)
+        )
         await _harvest_archive(archive, cycle, today, session, summary, known)
     logger.info(
         "caucus_coc_harvest_complete",
@@ -666,7 +676,7 @@ async def harvest_caucus_raw(
             "new_revisions": len(summary.new_revisions),
             "dry_run": dry_run,
             # Absolute: the default root is cwd-relative (the roster harvest's CR 1).
-            "store": str(root.resolve()),
+            "store": summary.root,
         },
     )
     return summary
