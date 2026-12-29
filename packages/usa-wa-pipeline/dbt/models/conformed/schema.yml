@@ -302,7 +302,7 @@ models:
       - name: committee_wsl_id
         data_tests: [not_null]
   - name: committee_meeting_agendas
-    description: "One row per agenda WSL answered for (#67), keyed agenda_id, as WSL last answered: item_count 0 listed nothing; a committee_meetings row absent here has not been asked for yet. Not yet published: it joins PUBLISHED_DATASETS once the backfill holds its first biennium. Key in tests/."
+    description: "One row per agenda WSL answered for (#67), keyed agenda_id, as WSL last answered: item_count 0 listed nothing; a committee_meetings row absent here has not been asked for yet. Published, partitioned by biennium. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]
@@ -311,7 +311,7 @@ models:
       - name: item_count
         data_tests: [not_null]
   - name: committee_meeting_items
-    description: "One row per agenda item (#67), keyed (agenda_id, position), of the agenda as WSL last answered: stg_wsl_meeting_agenda_items with its bill through bill_versions on (item_biennium, bill_id). A bill with no version warns (committee_meeting_items_bill_unmatched, tests/). Not yet published, as committee_meeting_agendas. Key in tests/."
+    description: "One row per agenda item (#67), keyed (agenda_id, position), of the agenda as WSL last answered: stg_wsl_meeting_agenda_items with its bill through bill_versions on (item_biennium, bill_id). A bill with no version warns (committee_meeting_items_bill_unmatched, tests/). Published, partitioned by biennium. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]

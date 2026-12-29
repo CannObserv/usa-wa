@@ -133,7 +133,8 @@ agenda item will carry, so they test the joins without a request:
 - **Bills:** every version `BillId` in them is in `bill_versions` for the same biennium,
   0 unmatched. The join is a lookup on `(biennium, bill_id)`, never a parse of the prefix.
 
-**Not yet seen live:** an agenda item with a `BillId`. The 41 agendas are pre-session work sessions
+**Not yet seen live** (seen since: the 2025-26 backfill, 2026-12-29, has 7,550, all matched)**:** an
+agenda item with a `BillId`. The 41 agendas are pre-session work sessions
 and a few hearings on other business. One item names a bill only in its text (`E2SSB 6109 (2024)`),
 which is left as text and not parsed.
 
