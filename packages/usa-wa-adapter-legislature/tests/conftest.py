@@ -21,6 +21,7 @@ from usa_wa_adapter_legislature.caucus.transport import (
     configure_caucus_backoff,
     configure_caucus_rate_limit,
 )
+from usa_wa_adapter_legislature.ocrfiles import raw_harvest as ocrfiles_raw_harvest
 from usa_wa_adapter_legislature.ocrfiles.transport import (
     configure_ocrfiles_backoff,
     configure_ocrfiles_rate_limit,
@@ -58,6 +59,15 @@ def _no_courtesy_rate_limits() -> None:
     configure_ocrfiles_backoff(())
     # The caucus transport's retry backoff (#647 CR 9) is a sleep too: no retries here.
     configure_caucus_backoff(())
+
+
+@pytest.fixture(autouse=True)
+def _no_wac_calendar(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The RCW and WAC refresh without its calendar (#792): no hold, nothing overdue. Its tests
+    publish fixed currency dates and run on today's clock, so the calendar would decide them by
+    the day they run. ``TestCalendar`` puts it back, on a clock of its own."""
+    monkeypatch.setattr(ocrfiles_raw_harvest, "HOLDS", ())
+    monkeypatch.setattr(ocrfiles_raw_harvest, "overdue_wac_update", lambda *_args: None)
 
 
 @pytest.fixture

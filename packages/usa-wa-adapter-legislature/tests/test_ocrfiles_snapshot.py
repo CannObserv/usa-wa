@@ -374,7 +374,8 @@ class TestAssess:
     async def test_a_partial_backfill_counts_what_is_outstanding(self, tmp_path, server) -> None:
         small_rcw().publish(server)
         small_wac().publish(server)
-        summary = await _backfill(tmp_path, cap=8)  # 2 probes, root, 2 listings, 2 titles, 1
+        # The probe, root, 2 listings, 2 titles, 1
+        summary = await _backfill(tmp_path, cap=7, codes=(STATUTE,))
         state = _state(tmp_path)
         assessment = state.assess(state.anchor())
         assert not assessment.complete

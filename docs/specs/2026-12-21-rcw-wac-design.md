@@ -429,7 +429,12 @@ date** (the spec's call).
     every title and every chapter that is new or whose directory date moved;
   - **until directory dates are proven:** a conditional GET for every other title and chapter
     digest of that code, which is what completes the snapshot (§ Snapshots);
-  - a title or chapter that disappears is retracted by absence.
+  - a title or chapter that disappears is retracted by absence;
+  - **the WAC's work goes before the RCW's** (#792): its next publication can come in seven days, and
+    a sweep takes six nights;
+  - both codes are probed every night, though the WAC's updates have a calendar
+    ([audit](../research/2026-12-29-wsr-calendar-audit.md)): one can come a week early. The calendar
+    raises an alarm when one is a week late.
 - **Checking the directory dates.** It isn't yet shown whether a directory's date moves when only
   a file inside it changes. So the conditional sweep above runs at every currency change, and
   its results are compared with the listing dates:
@@ -486,9 +491,10 @@ own approval.
   - P5's archive fetches are historical, so they never run in session.
 - **The freeze: 2027-01-08 → 01-14. No history-changing publish.**
   - The P1 datasets' **first publish** never lands in that window.
-  - After the first publish, a routine currency refresh publishes as usual. A refresh changes
-    the current state of new datasets, not history (the spec's call; the owner can override
-    it).
+  - After the first publish, a routine currency refresh publishes as usual: it changes the current
+    state of new datasets, not history. In the freeze itself the refresh lists a moved code
+    and asks for no digest (`HOLDS`, #792), so no sweep ends inside it, and the section-text harvest
+    still learns what to copy.
 - **P1's backfill:** approved 2026-12-22 for **2026-12-28 → 01-07**, if the P1 build has
   shipped by then. Otherwise after 01-14.
 - **P2's bulk text fetch:** about one GET per section, the count measured by P1. It runs **after

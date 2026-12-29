@@ -21,6 +21,7 @@ from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, STATUTE
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
     DEFERRED_BACKFILL_RUNNING,
     DEFERRED_TO_BACKFILL,
+    HOLDS,
     LOCK_NAME,
     MODE_BACKFILL,
     MODE_REFRESH,
@@ -28,6 +29,7 @@ from usa_wa_adapter_legislature.ocrfiles.raw_harvest import (
     lock_path,
 )
 from usa_wa_adapter_legislature.ocrfiles.transport import configure_ocrfiles_backoff
+from usa_wa_common.register_calendar import overdue_wac_update
 
 PUBLISH_RCW = "https://lawfilesext.leg.wa.gov/Law/LawPublishInfo/RcwPublishInfo.xml"
 
@@ -425,6 +427,124 @@ class TestRefresh:
         assert summary.codes["rcw"]["complete"] is True
 
 
+class TestSweepOrder:
+    """#792: a publication overwrites the WAC within two weeks, as little as one, where the RCW
+    stands for months. At 600 a night the WAC's sweep takes six nights and the RCW's five."""
+
+    async def test_the_wac_is_swept_first_when_both_codes_move(self, tmp_path, server) -> None:
+        rcw, wac = small_rcw(), small_wac()
+        rcw.publish(server)
+        wac.publish(server)
+        await _backfill(tmp_path)
+        rcw.currency = wac.currency = "December 23, 2026"
+        rcw.publish(server)
+        wac.publish(server)
+        server.requests.clear()
+        summary = await _refresh(tmp_path, cap=7)  # both probes, and the WAC's five
+        assert [p for p in server.paths()[2:] if "/WAC/" not in p] == []
+        assert summary.codes["wac"]["complete"] is True
+        assert summary.codes["rcw"]["complete"] is False
+        assert (await _refresh(tmp_path)).codes["rcw"]["complete"] is True
+
+    async def test_the_order_codes_are_named_in_does_not_matter(self, tmp_path, published) -> None:
+        await _backfill(tmp_path, cap=4, codes=(STATUTE, CODE))
+        assert [p for p in published.paths()[2:] if "/WAC/" not in p] == []
+
+
+class TestCalendar:
+    """#792: the freeze's hold and the overdue alarm, from the WAC's calendar."""
+
+    @pytest.fixture(autouse=True)
+    def _calendar(self, monkeypatch) -> None:
+        monkeypatch.setattr(raw_harvest_module, "HOLDS", HOLDS)
+        monkeypatch.setattr(raw_harvest_module, "overdue_wac_update", overdue_wac_update)
+
+    @staticmethod
+    async def _held_since(root, server, currency: str) -> FakeCode:
+        """Both codes harvested whole on 2026-12-24, the WAC current to ``currency``."""
+        small_rcw().publish(server)
+        wac = small_wac()
+        wac.currency = currency
+        wac.publish(server)
+        landed = datetime(2026, 12, 24, 12, 15, tzinfo=UTC)
+        await _backfill(root, now=lambda: landed, recorded_at=lambda: landed)
+        return wac
+
+    @staticmethod
+    async def _night(root, day: datetime, **kwargs):
+        """The nightly's refresh on ``day``, recorded then."""
+        return await _refresh(root, now=lambda: day, recorded_at=lambda: day, **kwargs)
+
+    @pytest.mark.parametrize("day,held", [(7, False), (8, True), (14, True), (15, False)])
+    async def test_the_freeze_lists_and_does_not_sweep(self, tmp_path, server, day, held) -> None:
+        """No new snapshot completes in the freeze, its last day included. The titles are still
+        listed: the section-text harvest learns from them what to copy before it is overwritten."""
+        wac = await self._held_since(tmp_path, server, "December 2, 2026")
+        wac.currency = "December 23, 2026"
+        wac.publish(server)
+        server.requests.clear()
+        summary = await self._night(tmp_path, datetime(2027, 1, day, 8, 0, tzinfo=UTC))
+        out = summary.codes["wac"]
+        assert out["probe"] == "ok"
+        assert out["currency_date"] == "2026-12-23"
+        assert out["deferred"] == ("only listed until 2027-01-14" if held else None)
+        assert out["complete"] is not held
+        assert "/Law/WAC/WAC  314  TITLE/" in server.paths()
+        assert [p for p in server.paths() if p.endswith(".htm")] == [] or not held
+        assert summary.requests == (2 + 2 if held else 2 + 5)
+        assert not summary.degraded
+
+    async def test_the_sweep_goes_on_from_the_holds_listings(self, tmp_path, server) -> None:
+        wac = await self._held_since(tmp_path, server, "December 2, 2026")
+        wac.currency = "December 23, 2026"
+        wac.publish(server)
+        await self._night(tmp_path, datetime(2027, 1, 13, 8, 0, tzinfo=UTC))
+        assert (
+            await self._night(tmp_path, datetime(2027, 1, 14, 8, 0, tzinfo=UTC))
+        ).requests == 2  # listed once
+        after = await self._night(tmp_path, datetime(2027, 1, 15, 8, 0, tzinfo=UTC))
+        assert after.requests == 2 + 3  # the digests
+        assert after.codes["wac"]["complete"] is True
+
+    async def test_a_hold_leaves_the_backfills_work_to_it(self, tmp_path, published) -> None:
+        """Nothing is listed for a code the backfill unit still owns."""
+        summary = await self._night(tmp_path, datetime(2027, 1, 9, 8, 0, tzinfo=UTC))
+        assert summary.codes["wac"]["deferred"] == DEFERRED_TO_BACKFILL
+        assert summary.requests == 2
+
+    async def test_a_hold_does_not_stop_the_backfill_unit(self, tmp_path, published) -> None:
+        """Its timer is enabled by hand, for an approved window."""
+        frozen = datetime(2027, 1, 9, 12, 15, tzinfo=UTC)
+        summary = await _backfill(tmp_path, now=lambda: frozen, recorded_at=lambda: frozen)
+        assert summary.codes["wac"]["complete"] is True
+
+    async def test_an_update_a_week_late_degrades_every_night(self, tmp_path, server, caplog):
+        await self._held_since(tmp_path, server, "December 2, 2026")
+        on_time = await self._night(tmp_path, datetime(2027, 1, 19, 8, 0, tzinfo=UTC))
+        assert on_time.codes["wac"]["overdue"] is None
+        assert not on_time.degraded
+        for day in (20, 21):
+            late = await self._night(tmp_path, datetime(2027, 1, day, 8, 0, tzinfo=UTC))
+            assert late.codes["wac"]["overdue"] == "2027-01-13"
+            assert late.codes["rcw"]["overdue"] is None  # no calendar of its own
+            assert late.degraded
+        assert "ocrfiles_publication_overdue" in caplog.text
+
+    async def test_the_late_update_ends_it(self, tmp_path, server) -> None:
+        wac = await self._held_since(tmp_path, server, "December 2, 2026")
+        wac.currency = "December 23, 2026"
+        wac.publish(server)
+        summary = await self._night(tmp_path, datetime(2027, 1, 21, 8, 0, tzinfo=UTC))
+        assert summary.codes["wac"]["overdue"] is None
+        assert not summary.degraded
+
+    async def test_the_day_is_olympias(self, tmp_path, server) -> None:
+        """05:00 UTC on the 20th is still the 19th in Olympia."""
+        await self._held_since(tmp_path, server, "December 2, 2026")
+        summary = await self._night(tmp_path, datetime(2027, 1, 20, 5, 0, tzinfo=UTC))
+        assert summary.codes["wac"]["overdue"] is None
+
+
 class TestDailyCap:
     """Review round 2: the approved cap is a day's requests to the host, both codes and both
     modes together, read from the manifests (so a restore keeps it)."""
@@ -465,17 +585,17 @@ class TestDailyCap:
     async def test_a_cap_reached_mid_retry_is_recorded_and_paused(self, tmp_path, published):
         configure_ocrfiles_backoff((0.0,))
         url = next(u for u in published.files if u.endswith("15%20%20%20TITLE.htm"))
-        published.files[url].fail_first = 1  # the sixth request
-        summary = await _backfill(tmp_path, daily_cap=6)
-        assert summary.requests == 6
-        assert summary.paused == "the 6-request daily cap is spent"
+        published.files[url].fail_first = 1  # the fifth request
+        summary = await _backfill(tmp_path, codes=(STATUTE,), daily_cap=5)
+        assert summary.requests == 5
+        assert summary.paused == "the 5-request daily cap is spent"
         assert not summary.degraded
         [cut] = [
             e for e in _entries(tmp_path, STATUTE) if e["resource_id"] == "rcw-title-digest:15"
         ]
         assert cut["status"] == "err"
         assert cut["requests"] == 1
-        assert (await _backfill(tmp_path, daily_cap=6)).requests == 0
+        assert (await _backfill(tmp_path, codes=(STATUTE,), daily_cap=5)).requests == 0
 
     async def test_a_new_day_has_its_whole_cap(self, tmp_path, published) -> None:
         await _backfill(tmp_path, daily_cap=6)
