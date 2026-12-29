@@ -1,4 +1,5 @@
 """The conformed document versions (#748, spec § The dataset): ``legislative_document_versions``.
+Published, one file per biennium.
 
 ``stg_bill_text_versions`` ⨝ WSL's two document lists ⨝ ``bill_versions``: one row per
 document per unbroken run of identical bytes, keyed ``(biennium, document_class,
@@ -32,11 +33,13 @@ from usa_wa_pipeline.staging.bill_text import VERSION_SCHEMA
 
 CLASS_BILLS = "Bills"
 CLASS_AMENDMENTS = "Amendments"
-#: WSL's ``Class`` → the raw resource holding a biennium's list. The dataset's closed vocabulary.
+#: WSL's ``Class`` → the raw resource holding a biennium's list.
 LISTS = {
     CLASS_BILLS: bill_documents_resource_id,
     CLASS_AMENDMENTS: amendment_documents_resource_id,
 }
+#: The same vocabulary as the published ``enum`` (#748): a new class is a contract change.
+DOCUMENT_CLASSES: tuple[str, ...] = tuple(LISTS)
 
 #: The staged columns, less the store's run, ``bill_key`` beside the id it resolves.
 DOCUMENT_VERSION_SCHEMA = {

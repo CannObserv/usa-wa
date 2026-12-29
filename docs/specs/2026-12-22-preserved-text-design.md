@@ -268,7 +268,8 @@ gets a third row.
 - **Joining amendments:** (`biennium`, `document_name`) with `document_class = 'Amendments'` matches
   `amendments` on (`biennium`, `name`). It finds a document for all but 16 of 36,121 rows.
 - **It enters `PUBLISHED_DATASETS` only once 2025-26 is confirmed in the bucket.** `min_rows` is set
-  from that build. The usual 10% shrink gate applies.
+  from that build. The usual 10% shrink gate applies. As built, `document_class` is an `enum`
+  (`Bills`, `Amendments`): adding a class is a version bump.
 
 **Adding later, without a breaking change:** `text_sha256` and `text_uri` for normalized text, and
 D5's flag.
@@ -305,7 +306,8 @@ User-Agent.
 
 **The publish freeze (2027-01-08 → 01-14)** bars history-changing publishes.
 
-- **The dataset's first publish** lands by 01-07 or waits until after 01-14.
+- **The dataset's first publish** lands by 01-07 or waits until after 01-14. It happens at the
+  first 08:00 UTC nightly after the prod pull, so the pull comes before the 01-07 nightly.
 - **Updates during the freeze are allowed** (owner, 2026-12-22). Session opens on 01-11, when
   prefiled bills are rewritten, so new versions will arrive then. Publishing them adds rows and
   fills in `superseded_at` on existing ones. The history run adds older bienniums too.
