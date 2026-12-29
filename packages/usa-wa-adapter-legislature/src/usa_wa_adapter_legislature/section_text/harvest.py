@@ -1,4 +1,4 @@
-"""The section-text harvest (#762): the WAC's own listings → its section files → ``text/``.
+"""The section-text harvest (#762): the codes' own listings → their section files → ``text/``.
 
     python -m usa_wa_adapter_legislature.section_text.harvest
         [--max-requests N] [--budget-minutes M] [--root PATH] [--text-root PATH]
@@ -15,14 +15,21 @@ text store. Each chapter is visited once a run:
 4. every other chapter, once a publication, to check the dates tell the whole truth
    (``changed_unmoved`` names each chapter where they didn't).
 
+**Both codes in one run** (:data:`TEXT_CODES`), under one day's cap: steps 1 and 2 for the WAC, then
+the RCW; then 3 and 4 for the WAC, then the RCW. So what either publication is seen to have changed
+comes before any first copy, and the RCW's first copy waits for all the WAC needs. Where the server
+fails for one code, the other goes on (``stopped``). An RCW section has one page however many
+versions of it are in force, and the page prints their effective dates.
+
 **Timing** (``usa-wa-section-text.timer``, 02:00 UTC). The WAC's files change on the second and
-fourth Wednesdays, by day in Olympia; the refresh lists the titles the next morning at 08:00 UTC,
-and this asks that evening. Nothing is lost by the wait: a file stands until the next publication.
+fourth Wednesdays, by day in Olympia, the RCW's a few times a year; the refresh lists the titles the
+next morning at 08:00 UTC, and this asks that evening. Nothing is lost by the wait: a file stands
+until the next publication.
 
 **Politeness.** The client, its one-a-second limiter and its lock are ``ocrfiles``', so one job at
-a time asks the host. No run takes the UTC day past :data:`DAILY_CAP` requests, listings and
-retries counted, apart from the index's cap and the bill text's. It neither starts nor goes on
-while the pipeline or the nightly bill text is running or due within :data:`GUARD_MARGIN`.
+a time asks the host. No run takes the UTC day past :data:`DAILY_CAP` requests, both codes'
+listings and retries counted, apart from the index's cap and the bill text's. It neither starts nor
+goes on while the pipeline or the nightly bill text is running or due within :data:`GUARD_MARGIN`.
 
 **What a page, a 404 and a failure are worth** is :class:`~.text_capture.FileCapture`'s to say. A
 page must also be served to its end. A listing answered 404, or empty, is reported once
@@ -30,8 +37,8 @@ and asked for every run while its title names it; the run isn't ``complete`` unt
 
 Exit ``0``: done, or paused at a cap, the budget or the guard. Exit ``4``
 (:data:`~clearinghouse_core.job.EXIT_DEGRADED`): a page or a listing failed or was found gone, a
-listing named a file that doesn't read, no index is held, the lock stayed held, or the run was
-refused at its start. Exit ``1``: bad arguments or a crash.
+listing named a file that doesn't read, a code's index isn't held, the lock stayed held, or the run
+was refused at its start. Exit ``1``: bad arguments or a crash.
 """
 
 from __future__ import annotations
@@ -39,7 +46,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from functools import partial
@@ -71,7 +78,7 @@ from usa_wa_adapter_legislature.bill_text.plan import (
 )
 from usa_wa_adapter_legislature.committee_actions.passes import Paused, RunRoller
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import pipeline_conflict
-from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, OcrCode
+from usa_wa_adapter_legislature.ocrfiles.coverage import CODE, STATUTE, OcrCode
 from usa_wa_adapter_legislature.ocrfiles.digest import parse_digest
 from usa_wa_adapter_legislature.ocrfiles.listing import UnreadableListing, parse_listing
 from usa_wa_adapter_legislature.ocrfiles.raw_harvest import lock_path
@@ -110,6 +117,7 @@ from usa_wa_adapter_legislature.text_capture import (
     MAX_FAILURES_IN_A_ROW,
     CaptureCounts,
     FileCapture,
+    LeftAlone,
     is_404,
     request_limit,
     under_host_lock,
@@ -123,7 +131,12 @@ JOB_SLUG = "section-text-harvest"
 #: What this harvest's entries in the raw store say asked for them.
 MODE_SECTION_TEXT = "section-text"
 
-#: Requests a UTC day, listings and pages together. The first copy is about 54,600: a week.
+#: The codes kept, in the order each kind of work is done. The WAC first: each publication
+#: overwrites it within two weeks, where the RCW stands for months.
+TEXT_CODES: tuple[OcrCode, ...] = (CODE, STATUTE)
+
+#: Requests a UTC day, both codes' listings and pages together. Each code's first copy is about
+#: 54,700: a week.
 DAILY_CAP = 8000
 #: Minutes per run. Eight thousand requests take about 140.
 DEFAULT_BUDGET_MINUTES = 150.0
@@ -145,10 +158,23 @@ def _utc_now() -> datetime:
     return datetime.now(UTC)
 
 
+def _turn(place: int, order: int) -> tuple[int, int, int]:
+    """When a chapter is visited, by its code's ``place`` in the run and its own ``order``: what
+    was seen to change, or is left over, in every code; then the rest, one code at a time."""
+    known = order <= _ORDER[_PAGES_DUE]
+    return (0, order, place) if known else (1, place, order)
+
+
 @dataclass
 class SectionCounts(CaptureCounts):
     """What a run did, and how much of the code is held after it."""
 
+    #: Whether the refresh holds the listings this reads.
+    index_held: bool = False
+    #: Every section with a file is held as it is now listed.
+    complete: bool = False
+    #: Why the rest of the code was left for the next run, where the server failed for it.
+    stopped: str | None = None
     chapters: int = 0
     #: Titles whose listing the refresh doesn't hold: their chapters are unknown.
     titles_unlisted: list[str] = field(default_factory=list)
@@ -185,7 +211,8 @@ class SectionCounts(CaptureCounts):
     def degraded(self) -> bool:
         """A failure the operator should hear about."""
         return bool(
-            self.errors
+            not self.index_held
+            or self.errors
             or self.absent
             or self.listing_errors
             or self.listings_absent_new
@@ -204,20 +231,19 @@ class SectionHarvestSummary:
     daily_used: int = 0
     requests: int = 0
     paused: str | None = None
-    #: Every section with a file is held as it is now listed.
+    #: By the code's citation prefix, in the order visited.
+    codes: dict[str, SectionCounts] = field(default_factory=dict)
+    #: Every code is.
     complete: bool = False
-    #: Whether the refresh holds the listings this reads.
-    index_held: bool = False
-    counts: SectionCounts = field(default_factory=SectionCounts)
 
     @property
     def degraded(self) -> bool:
-        """A failure the operator should hear about."""
-        return not self.index_held or self.counts.degraded
+        """Any code's fault."""
+        return any(counts.degraded for counts in self.codes.values())
 
 
 class _Harvest(FileCapture[ListedSection]):
-    """One run over the file server, under the lock."""
+    """One code's part of a run over the file server, under the lock."""
 
     event = "section_text"
 
@@ -228,13 +254,15 @@ class _Harvest(FileCapture[ListedSection]):
         client: OcrFilesClient,
         *,
         index: CodeState,
-        summary: SectionHarvestSummary,
+        counts: SectionCounts,
         **capture: Any,
     ) -> None:
         super().__init__(text, client, **capture)
         self.index = index
-        self.summary = summary
-        self.counts = summary.counts
+        self.counts = counts
+        listed = listed_chapters(index)
+        counts.index_held = listed is not None
+        self.chapters, counts.titles_unlisted = listed or ([], [])
         #: Apart from the pages': a server may list its directories and serve no file.
         self._listing_failures = 0
         self.listings = RunRoller(raw, every=CHUNK, guard=capture["guard"], clock=capture["clock"])
@@ -309,7 +337,7 @@ class _Harvest(FileCapture[ListedSection]):
             self._show_name(self.counts.listing_error_ids, chapter.resource_id)
         self._listing_failures += not known
         if not known and self._listing_failures >= MAX_FAILURES_IN_A_ROW:
-            raise Paused(f"{self._listing_failures} fetches in a row failed")
+            raise LeftAlone(f"{self._listing_failures} fetches in a row failed")
         self.listings.tick()
 
     def _record_listing(
@@ -377,10 +405,10 @@ class _Harvest(FileCapture[ListedSection]):
             missing=self.state.missing,
         )
 
-    async def run(self, chapters: list[ListedChapter]) -> None:
-        """Visit every chapter with something due, most urgent first."""
+    def visits(self) -> list[tuple[int, ListedChapter, str | None]]:
+        """Every chapter with something due: how urgent, and why it is to be listed, if it is."""
         visits = []
-        for chapter in chapters:
+        for chapter in self.chapters:
             why = why_list(self.index, chapter)
             if why == LIST_MOVED or why == LIST_NEW:
                 visits.append((_ORDER[why], chapter, why))
@@ -388,21 +416,23 @@ class _Harvest(FileCapture[ListedSection]):
                 visits.append((_ORDER[_PAGES_DUE], chapter, why))
             elif why is not None:
                 visits.append((_ORDER[why], chapter, why))
-        visits.sort(key=lambda visit: visit[0])  # stable: the code's own order within each
-        for _order, chapter, why in visits:
-            if why is not None:
-                await self._list(chapter, why)
-            for ask in self._due(chapter):
-                if self.folder_is_missing(ask.document):
-                    break  # left for the next run
-                self._check()
-                await self._ask(ask, self.counts)
+        return visits
 
-    def tally(self, chapters: list[ListedChapter]) -> None:
+    async def visit(self, chapter: ListedChapter, why: str | None) -> None:
+        """List ``chapter`` if there is a ``why``, then ask for its pages that are due."""
+        if why is not None:
+            await self._list(chapter, why)
+        for ask in self._due(chapter):
+            if self.folder_is_missing(ask.document):
+                break  # left for the next run
+            self._check()
+            await self._ask(ask, self.counts)
+
+    def tally(self) -> None:
         """How much of the code is held, and what is left to do."""
         counts = self.counts
-        counts.chapters = len(chapters)
-        for chapter in chapters:
+        counts.chapters = len(self.chapters)
+        for chapter in self.chapters:
             counts.chapters_unlisted += why_list(self.index, chapter) is not None
             sections = chapter_files(self.index, chapter).sections
             counts.sections += len(sections)
@@ -413,7 +443,7 @@ class _Harvest(FileCapture[ListedSection]):
                 counts.failing += is_failing(section, tries)
                 counts.absent_settled += is_settled_absent(section, tries)
             counts.outstanding += len(self._due(chapter))
-        self.summary.complete = not (
+        counts.complete = not (
             counts.degraded or counts.chapters_unlisted or counts.outstanding or counts.failing
         )
 
@@ -427,7 +457,7 @@ async def harvest_sections(
     raw_root: Path | str,
     text_root: Path | str,
     *,
-    code: OcrCode = CODE,
+    codes: Sequence[OcrCode] = TEXT_CODES,
     max_requests: int | None = None,
     budget_minutes: float | None = None,
     daily_cap: int = DAILY_CAP,
@@ -435,49 +465,69 @@ async def harvest_sections(
     clock: Callable[[], float] = time.monotonic,
     now: Callable[[], datetime] = _utc_now,
 ) -> SectionHarvestSummary:
-    """Bring ``code``'s section text up to date with its listings, until done or something pauses
-    the run. The caller holds the host's lock."""
-    raw, text = RawStore(raw_root, code.slug), TextStore(text_root, code.slug)
+    """Bring each of ``codes``' section text up to date with its listings, the most urgent work of
+    all of them first, until done or something pauses the run. The caller holds the host's lock."""
     cap = daily_cap if max_requests is None else max_requests
     minutes = DEFAULT_BUDGET_MINUTES if budget_minutes is None else budget_minutes
     deadline = clock() + minutes * 60
-    index, state = CodeState.load(raw, code), TextState.load(text)
+    raws = {code.cite: RawStore(raw_root, code.slug) for code in codes}
+    texts = {code.cite: TextStore(text_root, code.slug) for code in codes}
+    indexes = {code.cite: CodeState.load(raws[code.cite], code) for code in codes}
+    states = {cite: TextState.load(text) for cite, text in texts.items()}
     today = now().astimezone(UTC).date().isoformat()
-    used = state.requests_on(today) + index.chapter_listing_requests_on(today)
+    used = sum(state.requests_on(today) for state in states.values())
+    used += sum(index.chapter_listing_requests_on(today) for index in indexes.values())
     summary = SectionHarvestSummary(max_requests=cap, daily_cap=daily_cap, daily_used=used)
-    listed = listed_chapters(index)
-    if listed is None:
-        summary.paused = f"no index of the {code.label} is held"
-        logger.warning("section_text_no_index", extra={"code": code.cite})
-        return summary
-    summary.index_held = True
-    chapters, summary.counts.titles_unlisted = listed
     limit, reason = request_limit(cap, daily_cap, used)
     async with OcrFilesClient(limit=limit) as client:
-        run = _Harvest(
-            raw,
-            text,
-            client,
-            index=index,
-            summary=summary,
-            state=state,
-            limit_reason=reason,
-            over_budget=lambda: (
-                f"the {minutes:g}-minute budget is spent" if clock() >= deadline else None
-            ),
-            guard=guard,
-            clock=clock,
-            now=now,
-        )
+        harvests = [
+            _Harvest(
+                raws[code.cite],
+                texts[code.cite],
+                client,
+                index=indexes[code.cite],
+                counts=summary.codes.setdefault(code.cite, SectionCounts()),
+                state=states[code.cite],
+                limit_reason=reason,
+                over_budget=lambda: (
+                    f"the {minutes:g}-minute budget is spent" if clock() >= deadline else None
+                ),
+                guard=guard,
+                clock=clock,
+                now=now,
+            )
+            for code in codes
+        ]
+        for harvest in harvests:
+            if not harvest.counts.index_held:
+                logger.warning("section_text_no_index", extra={"code": harvest.index.code.cite})
+        visits = [
+            (_turn(place, order), harvest, chapter, why)
+            for place, harvest in enumerate(harvests)
+            for order, chapter, why in harvest.visits()
+        ]
+        visits.sort(key=lambda visit: visit[0])  # stable: each code's own order within a turn
         try:
-            await run.run(chapters)
+            for _when, harvest, chapter, why in visits:
+                if harvest.counts.stopped is not None:
+                    continue
+                try:
+                    await harvest.visit(chapter, why)
+                except LeftAlone as left:
+                    harvest.counts.stopped = str(left)
+                    logger.warning(
+                        "section_text_code_left",
+                        extra={"code": harvest.index.code.cite, "detail": str(left)},
+                    )
         except Paused as paused:
             summary.paused = str(paused)
         finally:
-            run.close()
+            for harvest in harvests:
+                harvest.close()
             summary.requests = client.requests
-        run.tally(chapters)
-    counts = summary.counts
+        for harvest in harvests:
+            harvest.tally()
+    summary.complete = all(counts.complete for counts in summary.codes.values())
     logger.info(
         "section_text_harvest_complete",
         extra={
@@ -485,10 +535,9 @@ async def harvest_sections(
             "daily_used": summary.daily_used,
             "paused": summary.paused,
             "complete": summary.complete,
-            "sections": counts.sections,
-            "captured": counts.captured,
-            "chapters_unlisted": counts.chapters_unlisted,
-            "store": str(text.root),
+            "captured": {c: f"{n.captured}/{n.sections}" for c, n in summary.codes.items()},
+            "chapters_unlisted": {c: n.chapters_unlisted for c, n in summary.codes.items()},
+            "store": str(Path(text_root)),
         },
     )
     return summary
@@ -556,7 +605,7 @@ def _add_args(parser: argparse.ArgumentParser) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Harvest the WAC's section text into the text store.
+    """Harvest the WAC's and the RCW's section text into the text store.
 
     Exit ``0`` done or paused · ``1`` bad arguments or a crash · ``4``
     (:data:`~clearinghouse_core.job.EXIT_DEGRADED`) something the operator should hear about.
@@ -567,8 +616,8 @@ def main(argv: list[str] | None = None) -> int:
         argv=argv,
         prog="python -m usa_wa_adapter_legislature.section_text.harvest",
         description=(
-            "Keep the text of every WAC section as served (#762): the first full copy, then what "
-            "each publication changes."
+            "Keep the text of every WAC and RCW section as served (#762): the first full copy, "
+            "then what each publication changes."
         ),
         extra_args=_add_args,
         dry_run=False,

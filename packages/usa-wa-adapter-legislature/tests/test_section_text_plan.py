@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime, timedelta
 
 from ocrfiles_fakes import ocr_header, ocr_recording, ocr_url, ocr_wire
@@ -144,17 +145,21 @@ def test_a_directory_answered_404_is_asked_until_it_answers(tmp_path) -> None:
 
 
 def test_a_real_files_listed_time_agrees_with_its_last_modified() -> None:
-    """The recorded listings and pages of 308-14 and 314-55 (#762's audit): the time printed,
+    """The recorded listings and pages (#762's audit): the time printed,
     read at the offset of the asking, is the page's ``Last-Modified`` to the minute."""
-    for chapter, cite in (("308-14", "308-14-200"), ("314-55", "314-55-083")):
-        listing = f"wac_chapter_{chapter.replace('-', '_')}_listing"
+    for code, chapter, cite in (
+        ("wac", "308-14", "308-14-200"),
+        ("wac", "314-55", "314-55-083"),
+        ("rcw", "43.24", "43.24.150"),
+    ):
+        listing = f"{code}_chapter_{re.sub('[-.]', '_', chapter)}_listing"
         entries = parse_listing(ocr_wire(listing), ocr_url(listing))
-        entry = dict(chapter_contents(entries, "WAC", chapter).sections)[cite]
+        entry = dict(chapter_contents(entries, code.upper(), chapter).sections)[cite]
         asked = datetime.strptime(ocr_header(listing, "date"), "%a, %d %b %Y %H:%M:%S GMT").replace(
             tzinfo=UTC
         )
-        section = ListedSection.from_entry("wac", chapter, cite, entry, asked.isoformat())
-        recording = f"wac_section_{cite.replace('-', '_')}"
+        section = ListedSection.from_entry(code, chapter, cite, entry, asked.isoformat())
+        recording = f"{code}_section_{re.sub('[-.]', '_', cite)}"
         assert section.url == ocr_recording(recording)["request"]["uri"]
         served = ocr_header(recording, "last-modified")
         assert reached(section.modified, served)
@@ -165,3 +170,17 @@ def test_a_listed_time_is_kept_as_the_sites_own() -> None:
     december, june = "2026-12-30T02:00:00.000000Z", "2027-06-30T02:00:00.000000Z"
     assert site_time("2024-07-12T07:18", december) == datetime(2024, 7, 12, 8, 18)
     assert site_time("2024-07-12T08:18", june) == datetime(2024, 7, 12, 8, 18)
+
+
+def test_one_file_holds_every_version_of_an_rcw_section() -> None:
+    """43.24.150 was amended twice in 2025: two rows in its digest, one file (#762's audit)."""
+    body = ocr_wire("rcw_section_43_24_150")
+    assert b"as amended by 2025 c 232" in body
+    assert b"as amended by 2025 c 424" in body
+
+
+def test_an_article_chapters_files_read_and_its_markers_do_not_count() -> None:
+    listing = "rcw_chapter_62a_9a_listing"
+    contents = chapter_contents(parse_listing(ocr_wire(listing), ocr_url(listing)), "RCW", "62A.9A")
+    assert (len(contents.sections), contents.unread) == (149, ())
+    assert contents.sections[0][0] == "62A.9A-101"

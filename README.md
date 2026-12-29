@@ -152,7 +152,7 @@ edition is published — the alert is the only notice that one exists.
 # the audit's recordings first (docs/COMMANDS-AGENDAS.md)
 sudo systemctl enable --now usa-wa-agenda-capture.timer                     # hourly at :35 UTC (#67)
 
-# WAC section text (daily) — every section's page as served, then each publication's changes, from lawfilesext
+# WAC and RCW section text (daily) — every section's page as served, then each publication's changes, from lawfilesext
 sudo systemctl enable --now usa-wa-section-text.timer                       # daily 02:00 UTC (#762)
 
 # Dataset pipeline (daily) — the #302 publish chain

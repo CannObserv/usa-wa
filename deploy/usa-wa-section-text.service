@@ -1,13 +1,14 @@
 [Unit]
-Description=usa-wa — WAC section text harvest (#762: every section's page, as served) one-shot
+Description=usa-wa — WAC and RCW section text harvest (#762: every section's page, as served) one-shot
 Documentation=https://github.com/CannObserv/usa-wa/issues/762
-# Reads the WAC's title listings, which the nightly refresh holds, and asks
+# Reads both codes' title listings, which the nightly refresh holds, and asks
 # lawfilesext.leg.wa.gov for the listing of each chapter that is new or changed, then for each
 # section's page that is: at most 8,000 requests a UTC day, a second apart, pages by date
 # (If-Modified-Since). Pages go into the text store, compressed; listings into the raw store.
-# The first full copy is about 54,600 requests, a week; what the stores hold is the plan, so a run
-# stopped anywhere goes on the next night. After that, one listing a chapter each publication
-# (twice a month) and the pages it changed.
+# Each code's first full copy is about 54,700 requests, a week: the WAC's, then the RCW's. What the
+# stores hold is the plan, so a run stopped anywhere goes on the next night. After that, one listing
+# a chapter each publication (the WAC's twice a month, the RCW's a few times a year) and the pages
+# it changed, which come before any first copy.
 # Guarded in code: neither starts nor goes on while the pipeline or the nightly bill text is
 # running or due within 15 minutes.
 # Egress to lawfilesext.leg.wa.gov only (never app.leg.wa.gov).
@@ -16,7 +17,7 @@ Wants=network-online.target
 # %n → this unit.
 OnFailure=usa-wa-notify-failure@%n.service
 # What the failure email (#656) says each code means. systemd ignores X- keys.
-X-ExitMeaning=4 a page or a chapter's listing failed or answered 404, a listing named a file that doesn't read, no WAC index is held, the pipeline or the nightly bill text was running or due (or its schedule unreadable), or another job held the file server's lock for 10 minutes (the next run asks again)
+X-ExitMeaning=4 a page or a chapter's listing failed or answered 404, a listing named a file that doesn't read, a code's index isn't held, the pipeline or the nightly bill text was running or due (or its schedule unreadable), or another job held the file server's lock for 10 minutes (the next run asks again)
 X-ExitMeaning=1 bad arguments, or the run crashed
 
 [Service]
