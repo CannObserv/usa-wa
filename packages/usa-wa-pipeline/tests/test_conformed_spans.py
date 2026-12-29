@@ -2037,6 +2037,39 @@ def test_a_projected_officer_joins_the_wsl_family_from_the_next_biennium_s_listi
     assert report.counters()["projected"]["built"] == 1
 
 
+def test_a_provisional_committee_s_officer_is_confirmed_through_wsl_s_roster() -> None:
+    """#722: the span build hands the confirmation WSL's committees, so an officer projected
+    on the provisional org meets the one the chamber adopts on WSL's."""
+    provisional = "provisional_committee_2027_28_senate_housing_and_local_government"
+    inputs = replace(
+        _inputs("2027-28"),
+        committees=[
+            {
+                "biennium": "2027-28",
+                "agency": "Senate",
+                "committee_id": "500",
+                "name": "Housing & Local Government",
+            }
+        ],
+        caucus_officers=[_proposal(committee_name="Housing & Local Government")],
+        journal_officers=[
+            _adoption(
+                journal="sj_27_001",
+                biennium="2027-28",
+                adopted_on=WA_TERMS.start("2027-28"),
+                committee_name="Housing & Local Government",
+            )
+        ],
+    )
+    report = OfficerReport()
+    families = build_families(
+        inputs, current_biennium="2027-28", as_of=ALL_DUE, officer_report=report
+    )
+    chairs = {(s.kind, s.discriminator) for s in families[SOURCE] if "chair" in s.kind}
+    assert chairs == {(KIND_COMMITTEE_CHAIR_ELECT, provisional), (KIND_COMMITTEE_CHAIR, "500")}
+    assert report.projected.counters()["confirmation"] == {"confirmed": 1}
+
+
 def test_no_proposal_builds_no_projected_officer() -> None:
     families = build_families(_projected_inputs(), current_biennium=CURRENT, as_of=ALL_DUE)
     assert not [s for s in families[SOURCE] if s.kind == KIND_COMMITTEE_CHAIR_ELECT]

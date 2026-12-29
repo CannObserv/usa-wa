@@ -969,7 +969,12 @@ def build_families(
         ),
         report=officer_report,
     )
-    confirm_projections(projected, officers=officers, report=officer_report.projected)
+    confirm_projections(
+        projected,
+        officers=officers,
+        committees=inputs.committees,
+        report=officer_report.projected,
+    )
     families[SOURCE] = [*families[SOURCE], *elect, *officers, *projected]
     # #479: the Presidents, each in the family their person is keyed in, and the Rules chair
     # they hold ex officio where a listing prints it (the rows `list_officers` refuses).
