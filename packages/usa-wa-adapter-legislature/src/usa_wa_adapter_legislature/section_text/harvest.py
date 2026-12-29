@@ -15,10 +15,11 @@ text store. Each chapter is visited once a run:
 4. every other chapter, once a publication, to check the dates tell the whole truth
    (``changed_unmoved`` names each chapter where they didn't).
 
-**Both codes in one run** (:data:`TEXT_CODES`), under one day's cap: each step is done for the WAC,
-then the RCW, before the next. So the RCW's first copy follows the WAC's, and what a publication of
-either changed comes before any first copy. An RCW section has one page however many versions of it
-are in force, and the page prints their effective dates.
+**Both codes in one run** (:data:`TEXT_CODES`), under one day's cap: steps 1 and 2 for the WAC, then
+the RCW; then 3 and 4 for the WAC, then the RCW. So what either publication is seen to have changed
+comes before any first copy, and the RCW's first copy waits for all the WAC needs. Where the server
+fails for one code, the other goes on (``stopped``). An RCW section has one page however many
+versions of it are in force, and the page prints their effective dates.
 
 **Timing** (``usa-wa-section-text.timer``, 02:00 UTC). The WAC's files change on the second and
 fourth Wednesdays, by day in Olympia, the RCW's a few times a year; the refresh lists the titles the
@@ -116,6 +117,7 @@ from usa_wa_adapter_legislature.text_capture import (
     MAX_FAILURES_IN_A_ROW,
     CaptureCounts,
     FileCapture,
+    LeftAlone,
     is_404,
     request_limit,
     under_host_lock,
@@ -156,6 +158,13 @@ def _utc_now() -> datetime:
     return datetime.now(UTC)
 
 
+def _turn(place: int, order: int) -> tuple[int, int, int]:
+    """When a chapter is visited, by its code's ``place`` in the run and its own ``order``: what
+    was seen to change, or is left over, in every code; then the rest, one code at a time."""
+    known = order <= _ORDER[_PAGES_DUE]
+    return (0, order, place) if known else (1, place, order)
+
+
 @dataclass
 class SectionCounts(CaptureCounts):
     """What a run did, and how much of the code is held after it."""
@@ -164,6 +173,8 @@ class SectionCounts(CaptureCounts):
     index_held: bool = False
     #: Every section with a file is held as it is now listed.
     complete: bool = False
+    #: Why the rest of the code was left for the next run, where the server failed for it.
+    stopped: str | None = None
     chapters: int = 0
     #: Titles whose listing the refresh doesn't hold: their chapters are unknown.
     titles_unlisted: list[str] = field(default_factory=list)
@@ -326,7 +337,7 @@ class _Harvest(FileCapture[ListedSection]):
             self._show_name(self.counts.listing_error_ids, chapter.resource_id)
         self._listing_failures += not known
         if not known and self._listing_failures >= MAX_FAILURES_IN_A_ROW:
-            raise Paused(f"{self._listing_failures} fetches in a row failed")
+            raise LeftAlone(f"{self._listing_failures} fetches in a row failed")
         self.listings.tick()
 
     def _record_listing(
@@ -490,11 +501,24 @@ async def harvest_sections(
         for harvest in harvests:
             if not harvest.counts.index_held:
                 logger.warning("section_text_no_index", extra={"code": harvest.index.code.cite})
-        visits = [(harvest, *visit) for harvest in harvests for visit in harvest.visits()]
-        visits.sort(key=lambda visit: visit[1])  # stable: the codes' order, and each one's own
+        visits = [
+            (_turn(place, order), harvest, chapter, why)
+            for place, harvest in enumerate(harvests)
+            for order, chapter, why in harvest.visits()
+        ]
+        visits.sort(key=lambda visit: visit[0])  # stable: each code's own order within a turn
         try:
-            for harvest, _order, chapter, why in visits:
-                await harvest.visit(chapter, why)
+            for _when, harvest, chapter, why in visits:
+                if harvest.counts.stopped is not None:
+                    continue
+                try:
+                    await harvest.visit(chapter, why)
+                except LeftAlone as left:
+                    harvest.counts.stopped = str(left)
+                    logger.warning(
+                        "section_text_code_left",
+                        extra={"code": harvest.index.code.cite, "detail": str(left)},
+                    )
         except Paused as paused:
             summary.paused = str(paused)
         finally:

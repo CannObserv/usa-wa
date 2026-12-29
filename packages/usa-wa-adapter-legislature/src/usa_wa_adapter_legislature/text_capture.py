@@ -80,6 +80,11 @@ POLL_SECONDS = 30.0
 _SHOWN = 20
 
 
+class LeftAlone(Paused):
+    """The server stopped answering for this capture's files: they wait for the next run. Another
+    capture's may still be served."""
+
+
 @dataclass
 class CaptureCounts:
     """What a run did with the files it was given."""
@@ -211,7 +216,7 @@ class FileCapture[F: ListedFile]:
                 extra["error"] += f"; {verdict}"
                 await self._failed(document, None, extra, counts, look=verdict != CHECK_LOST)
                 if verdict == CHECK_LOST:
-                    raise Paused(f"the file server answers 404: {verdict}")
+                    raise LeftAlone(f"the file server answers 404: {verdict}")
                 return
             self._absences = 0
             extra[SERVER_UP_KEY] = True
@@ -306,7 +311,7 @@ class FileCapture[F: ListedFile]:
         *,
         look: bool = True,
     ) -> None:
-        """Record a failure; :class:`Paused` once the server has done nothing else for a while.
+        """Record a failure; :class:`LeftAlone` once the server has done nothing else for a while.
         A document that failed before says nothing new about the server, so it isn't counted.
         ``look``: whether an outage is still to be told from this document's own trouble."""
         known = is_failing(document, self.state.of(document))
@@ -321,7 +326,7 @@ class FileCapture[F: ListedFile]:
         self._show(counts.error_ids, document)
         self._failures += not known
         if not known and self._failures >= MAX_FAILURES_IN_A_ROW:
-            raise Paused(f"{self._failures} fetches in a row failed")
+            raise LeftAlone(f"{self._failures} fetches in a row failed")
         self.roller.tick()
 
     def _not_a_file(self, fetched: OcrFetched) -> str | None:

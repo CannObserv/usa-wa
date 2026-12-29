@@ -265,6 +265,33 @@ async def test_a_moved_chapter_of_either_code_comes_before_a_first_copy(roots, w
     ]
 
 
+async def test_the_wacs_sweep_comes_before_the_rcws_first_copy(roots, wac, rcw) -> None:
+    """The WAC's changes are overwritten in two weeks; the RCW's first copy may take one."""
+    _hold(roots, wac, at=INDEXED)
+    await _run(roots, wac)
+    _hold(roots, wac, at=INDEXED + 2 * DAY, currency="January 6, 2027")
+    _hold(roots, rcw, at=INDEXED + 2 * DAY)
+    summary = await _run(roots, wac, now=NOW + 2 * DAY, codes=TEXT_CODES)
+    assert _both(wac, rcw) == ["314-55", "314-01", "51.36", "51.36.010", "51.36.015"]
+    assert summary.codes["wac"].listings == {"sweep": 2}
+
+
+@pytest.mark.parametrize("troubled", ["wac", "rcw"])
+async def test_one_codes_trouble_does_not_stop_the_other(roots, wac, rcw, troubled) -> None:
+    fakes = {"wac": wac, "rcw": rcw}
+    bad = fakes[troubled]
+    for n in range(10, 20):
+        bad.write(f"98{bad.sep}{n}{bad.sep}010")
+    bad.broken = dict.fromkeys(bad.chapters, 500)
+    _hold(roots, rcw, wac, at=INDEXED)
+    summary = await _run(roots, wac, codes=TEXT_CODES)
+    [other] = {"wac", "rcw"} - {troubled}
+    assert summary.codes[troubled].listing_errors == MAX_FAILURES_IN_A_ROW
+    assert "fetches in a row failed" in summary.codes[troubled].stopped
+    assert (summary.codes[other].complete, summary.codes[other].stopped) == (True, None)
+    assert (summary.paused, summary.degraded, summary.complete) == (None, True, False)
+
+
 async def test_the_days_cap_is_one_for_both_codes(roots, wac, rcw) -> None:
     _hold(roots, rcw, wac, at=INDEXED)
     first = await _run(roots, wac, codes=TEXT_CODES, daily_cap=6)
@@ -419,7 +446,7 @@ async def test_a_server_that_answers_no_listing_is_left_alone(roots, wac, status
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
     assert summary.requests == MAX_FAILURES_IN_A_ROW
-    assert f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed" in summary.paused
+    assert f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed" in summary.codes["wac"].stopped
 
 
 async def test_pages_that_fail_stop_the_run_though_their_listings_answer(roots, wac) -> None:
@@ -431,7 +458,7 @@ async def test_pages_that_fail_stop_the_run_though_their_listings_answer(roots, 
     wac.hold_index(roots[0], at=INDEXED)
     summary = await _run(roots, wac)
     assert summary.codes["wac"].errors == MAX_FAILURES_IN_A_ROW
-    assert summary.paused == f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed"
+    assert summary.codes["wac"].stopped == f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed"
 
 
 async def test_listings_known_to_fail_do_not_hold_up_the_rest(roots, wac) -> None:
@@ -442,7 +469,7 @@ async def test_listings_known_to_fail_do_not_hold_up_the_rest(roots, wac) -> Non
     wac.hold_index(roots[0], at=INDEXED)
     assert (await _run(roots, wac)).codes["wac"].new == 0
     summary = await _run(roots, wac, now=NOW + DAY)
-    assert (summary.paused, summary.codes["wac"].new) == (None, 3)
+    assert (summary.codes["wac"].stopped, summary.codes["wac"].new) == (None, 3)
 
 
 async def test_a_missing_page_settles_only_while_its_folder_is_served(roots, wac) -> None:
