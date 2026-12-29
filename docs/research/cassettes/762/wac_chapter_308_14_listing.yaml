@@ -1,0 +1,48 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /Law/WAC/WAC 308  TITLE/WAC
+        308 - 14  CHAPTER/</title></head><body><H1>lawfilesext.leg.wa.gov - /Law/WAC/WAC
+        308  TITLE/WAC 308 - 14  CHAPTER/</H1><hr>\r\n\r\n<pre><A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/\">[To
+        Parent Directory]</A><br><br>12/23/2026  7:56 AM        10917 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20%20CHAPTER.htm\">WAC
+        308 - 14  CHAPTER.htm</A><br> 2/20/2023  9:22 PM         1738 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-010.htm\">WAC
+        308 - 14 -010.htm</A><br> 2/20/2023  9:22 PM         4384 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-085.htm\">WAC
+        308 - 14 -085.htm</A><br> 2/20/2023  9:22 PM         2020 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-090.htm\">WAC
+        308 - 14 -090.htm</A><br> 2/20/2023  9:22 PM        10510 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-100.htm\">WAC
+        308 - 14 -100.htm</A><br> 2/20/2023  9:22 PM         1170 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-115.htm\">WAC
+        308 - 14 -115.htm</A><br> 2/20/2023  9:22 PM         4419 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-120.htm\">WAC
+        308 - 14 -120.htm</A><br> 2/20/2023  9:22 PM         3462 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-130.htm\">WAC
+        308 - 14 -130.htm</A><br> 2/20/2023  9:22 PM         1648 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-135.htm\">WAC
+        308 - 14 -135.htm</A><br> 2/20/2023  9:22 PM         1436 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-190.htm\">WAC
+        308 - 14 -190.htm</A><br>12/23/2026  7:57 AM         6821 <A HREF=\"/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-200.htm\">WAC
+        308 - 14 -200.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '2116'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 29 Dec 2026 00:23:38 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

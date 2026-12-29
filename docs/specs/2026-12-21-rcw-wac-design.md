@@ -495,6 +495,10 @@ own approval.
   2027-04-25** unless the owner says otherwise. During session, `lawfilesext` serves the
   public every bill document, and tens of thousands of extra requests there aren't worth the
   months they would save.
+  - **The WAC's, now** (owner, 2026-12-29, #762): the WAC changes twice a month and each
+    publication overwrites the last, so every one missed is lost. It starts before the session, and
+    each publication's changes are fetched through it: current state, not history.
+  - The RCW's stays as above.
 
 ## P2: text and the versions manifest
 
@@ -504,6 +508,15 @@ own approval.
 2. every section file whose listing entry is new or has a newer date (`rcw-section:<cite>`).
 
 The first run fetches them all. Article markers (`*999`) are skipped.
+
+**Built for the WAC** (#762, `section_text/`; audit:
+[2026-12-29](../research/2026-12-29-section-text-audit.md)). Two rules the audit added:
+
+- a listed date is read at the UTC offset in force when the listing was asked for;
+- until directory dates are proven, every chapter is listed once a publication, changed or not.
+
+Normalization and the versions datasets are still to build. The RCW needs its own look first: one
+cite can have several texts in force.
 
 **The bytes.**
 

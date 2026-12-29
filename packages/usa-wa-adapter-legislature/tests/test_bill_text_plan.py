@@ -116,6 +116,14 @@ def test_a_moved_list_date_asks_by_the_held_copys_date() -> None:
     assert (ask.kind, ask.if_modified_since) == (ASK_CHANGED, held.served)
 
 
+def test_a_file_listed_as_older_than_its_copy_is_asked_for_whole() -> None:
+    """Put back: by the copy's newer date the server would call it unchanged (#762)."""
+    held = _attempt(ATTEMPT_OK, B, served_at(B))
+    assert ask_for(_doc(modified=A), [held], NOW).if_modified_since is None
+    same_minute = B.replace(second=1)
+    assert ask_for(_doc(modified=same_minute), [held], NOW).if_modified_since == held.served
+
+
 def test_a_file_that_gained_a_title_is_asked_for_whole() -> None:
     """Its old file's date says nothing about a new file (audit, finding 2)."""
     held = _attempt(ATTEMPT_OK, A, served_at(A), url="https://lawfilesext.leg.wa.gov/old.htm")

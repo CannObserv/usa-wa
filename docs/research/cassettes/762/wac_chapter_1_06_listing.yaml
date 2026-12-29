@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /Law/WAC/WAC   1  TITLE/WAC
+        \  1 - 06  CHAPTER/</title></head><body><H1>lawfilesext.leg.wa.gov - /Law/WAC/WAC
+        \  1  TITLE/WAC   1 - 06  CHAPTER/</H1><hr>\r\n\r\n<pre><A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/\">[To
+        Parent Directory]</A><br><br> 2/20/2023  4:42 PM        14744 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20%20CHAPTER.htm\">WAC
+        \  1 - 06  CHAPTER.htm</A><br> 2/20/2023  4:42 PM         2472 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-010.htm\">WAC
+        \  1 - 06 -010.htm</A><br> 2/20/2023  4:42 PM         2596 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-020.htm\">WAC
+        \  1 - 06 -020.htm</A><br> 2/20/2023  4:42 PM         3519 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-030.htm\">WAC
+        \  1 - 06 -030.htm</A><br> 2/20/2023  4:42 PM         1640 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-050.htm\">WAC
+        \  1 - 06 -050.htm</A><br> 2/20/2023  4:42 PM         2074 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-060.htm\">WAC
+        \  1 - 06 -060.htm</A><br> 2/20/2023  4:42 PM         2174 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-070.htm\">WAC
+        \  1 - 06 -070.htm</A><br> 2/20/2023  4:42 PM         2281 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-080.htm\">WAC
+        \  1 - 06 -080.htm</A><br> 2/20/2023  4:42 PM         2779 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-082.htm\">WAC
+        \  1 - 06 -082.htm</A><br> 2/20/2023  4:42 PM         3239 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-084.htm\">WAC
+        \  1 - 06 -084.htm</A><br> 2/20/2023  4:42 PM         4332 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-086.htm\">WAC
+        \  1 - 06 -086.htm</A><br> 2/20/2023  4:42 PM         5129 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-090.htm\">WAC
+        \  1 - 06 -090.htm</A><br> 2/20/2023  4:42 PM         2869 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-095.htm\">WAC
+        \  1 - 06 -095.htm</A><br> 2/20/2023  4:42 PM         3406 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-100.htm\">WAC
+        \  1 - 06 -100.htm</A><br> 2/20/2023  4:42 PM         2493 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-110.htm\">WAC
+        \  1 - 06 -110.htm</A><br> 2/20/2023  4:42 PM         2379 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-130.htm\">WAC
+        \  1 - 06 -130.htm</A><br> 2/20/2023  4:42 PM         2734 <A HREF=\"/Law/WAC/WAC%20%20%201%20%20TITLE/WAC%20%20%201%20-%2006%20%20CHAPTER/WAC%20%20%201%20-%2006%20-140.htm\">WAC
+        \  1 - 06 -140.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '3308'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 29 Dec 2026 00:23:39 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
