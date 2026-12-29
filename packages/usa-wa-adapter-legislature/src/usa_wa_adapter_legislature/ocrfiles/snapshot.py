@@ -71,6 +71,7 @@ from usa_wa_adapter_legislature.ocrfiles.publish_info import (
     parse_publish_info,
 )
 from usa_wa_adapter_legislature.ocrfiles.resources import (
+    KIND_CHAPTER,
     KIND_DIGEST,
     KIND_ROOT,
     KIND_TITLE,
@@ -445,10 +446,21 @@ class CodeState:
 
     def requests_on(self, day: str) -> int:
         """Requests this code's store recorded on a UTC ``day`` (``YYYY-MM-DD``): every attempt
-        is one, whatever it answered."""
+        is one, whatever it answered. The section-text harvest's are not the index's to count
+        (:meth:`chapter_listing_requests_on`)."""
+        return self._requests_on(day, chapter_listings=False)
+
+    def chapter_listing_requests_on(self, day: str) -> int:
+        """The same, for the chapter listings: the section-text harvest's requests (#762), which
+        have a day's cap of their own."""
+        return self._requests_on(day, chapter_listings=True)
+
+    def _requests_on(self, day: str, *, chapter_listings: bool) -> int:
+        prefix = f"{self.code.cite}-{KIND_CHAPTER}:"
         return sum(
             attempt.requests
-            for history in self._histories.values()
+            for rid, history in self._histories.items()
+            if rid.startswith(prefix) == chapter_listings
             for attempt in history.attempts
             if attempt.fetched_at.startswith(day)
         )
@@ -520,10 +532,10 @@ class CodeState:
     def newest_readable_listing(self, resource_id: str) -> list[ListingEntry] | None:
         """The newest ok listing wire that reads and names something, at any time: one error
         page doesn't hand a code back to the backfill (review round 3)."""
-        read = self._newest_readable(resource_id)
+        read = self.newest_listing(resource_id)
         return None if read is None else read[1]
 
-    def _newest_readable(
+    def newest_listing(
         self, resource_id: str, by: str | None = None
     ) -> tuple[Attempt, list[ListingEntry]] | None:
         """That listing and the attempt it came from, fetched no later than ``by``."""
@@ -659,7 +671,7 @@ class CodeState:
         confirmed = self.history(title_digest_id(self.code.cite, title)).newest_confirmation
         if confirmed is None:
             return frozenset()
-        read = self._newest_readable(title_listing_id(self.code.cite, title), confirmed.fetched_at)
+        read = self.newest_listing(title_listing_id(self.code.cite, title), confirmed.fetched_at)
         if read is None:
             return frozenset()
         listing, entries = read

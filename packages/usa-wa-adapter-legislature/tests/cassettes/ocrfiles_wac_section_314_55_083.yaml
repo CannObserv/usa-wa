@@ -1,0 +1,166 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20314%20%20TITLE/WAC%20314%20-%2055%20%20CHAPTER/WAC%20314%20-%2055%20-083.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html><body><div><h3><a class=\"ui-btn ui-btn-inline
+        ui-shadow ui-corner-all ui-mini\" style=\"margin-right:10px;\" href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-083&amp;pdf=true\"
+        target=\"_blank\">PDF</a><!-- field: Citations -->WAC 314-55-083<!-- field:
+        --></h3></div><div><h3><!-- field: CaptionsTitles -->Security and traceability
+        requirements for cannabis licensees.<!-- field: --></h3></div><div><!-- field:
+        Text --><div style=\"text-indent:0.5in;\">The security requirements for a
+        cannabis licensee are as follows:</div><div style=\"text-indent:0.5in;\">(1)
+        <span style=\"font-weight:bold;\">Display of identification badge.</span>
+        All licensees and employees on the licensed premises shall be required to
+        hold and properly display an identification badge issued by the licensed employer
+        at all times while on the licensed premises and engaged in the transportation
+        of cannabis. The identification badge must list the licensee's trade name
+        and include the person's full and legal name and photograph. All licensees
+        and employees must have their state issued identification available to verify
+        the information on their badge is correct.</div><div style=\"text-indent:0.5in;\">(a)
+        All nonemployee visitors to the licensed premises, other than retail store
+        customers, shall be required to hold and properly display an identification
+        badge issued by the licensee at all times while on the licensed premises.</div><div
+        style=\"text-indent:0.5in;\">(b) A log must be kept and maintained showing
+        the full name of each visitor entering the licensed premises, badge number
+        issued, the time of arrival, time of departure, and the purpose of the visit.</div><div
+        style=\"text-indent:0.5in;\">(c) All log records must be maintained on the
+        licensed premises for a period of three years and are subject to inspection
+        by any LCB employee or law enforcement officer, and must be copied and provided
+        to the LCB or law enforcement officer upon request.</div><div style=\"text-indent:0.5in;\">(d)
+        Employees, visitors, and other persons at a cannabis licensed premises, including
+        persons engaged in the transportation of cannabis, must provide identification
+        to an LCB enforcement officer upon request.</div><div style=\"text-indent:0.5in;\">(2)
+        <span style=\"font-weight:bold;\">Alarm systems.</span> At a minimum, each
+        licensed premises must have a security alarm system on all perimeter entry
+        points and perimeter windows. Motion detectors, pressure switches, duress,
+        panic, and hold-up alarms may also be used.</div><div style=\"text-indent:0.5in;\">(3)
+        <span style=\"font-weight:bold;\">Surveillance system.</span> At a minimum,
+        a licensed premises must have a complete video surveillance system with minimum
+        camera resolution of 640 x 470 pixels or pixel equivalent for analog. The
+        surveillance system storage device and/or the cameras must be internet protocol
+        (IP) compatible. All cameras must be fixed and placement must allow for the
+        clear and certain identification of any person and activities in controlled
+        areas of the licensed premises. All entrances and exits to an indoor facility
+        must be recorded from both indoor and outdoor, or ingress and egress vantage
+        points. All cameras must record continuously 24 hours per day and at a minimum
+        of 10 frames per second. The surveillance system storage device must be secured
+        on the licensed premises in a lockbox, cabinet, closet, or secured in another
+        manner to protect from employee tampering or criminal theft. All surveillance
+        recordings must be kept for a minimum of 45 days on the licensee's recording
+        device. All videos are subject to inspection by any LCB employee or law enforcement
+        officer, and must be copied and provided to the LCB or law enforcement officer
+        upon request. All recorded images must clearly and accurately display the
+        time and date. Time is to be measured in accordance with the U.S. National
+        Institute Standards and Technology standards. Controlled areas include:</div><div
+        style=\"text-indent:0.5in;\">(a) Any area within an indoor, greenhouse or
+        outdoor room or area where cannabis is grown, or cannabis or cannabis waste
+        is being moved within, processed, stored, or destroyed. Rooms or areas where
+        cannabis or cannabis waste is never present are not considered control areas
+        and do not require camera coverage.</div><div style=\"text-indent:0.5in;\">(b)
+        All point-of-sale (POS) areas.</div><div style=\"text-indent:0.5in;\">(c)
+        Twenty feet of the exterior of the perimeter of all required fencing and gates
+        enclosing an outdoor grow operation. Any gate or other entry point that is
+        part of the required enclosure for an outdoor growing operation must be lighted
+        in low-light conditions. A motion detection lighting system may be employed
+        to light the gate area in low-light conditions.</div><div style=\"text-indent:0.5in;\">(d)
+        Any room or area storing a surveillance system storage device.</div><div style=\"text-indent:0.5in;\">(4)
+        <span style=\"font-weight:bold;\">Traceability:</span> To prevent diversion
+        and to promote public safety, cannabis licensees must track cannabis from
+        seed to sale. Licensees must provide the required information on a system
+        specified by the LCB. All costs related to the reporting requirements are
+        borne by the licensee. Cannabis seedlings, clones, plants, lots of useable
+        cannabis or trim, leaves, and other plant matter, batches of extracts, cannabis-infused
+        products, samples, and cannabis waste must be traceable from production through
+        processing, and finally into the retail environment including being able to
+        identify which lot was used as base material to create each batch of extracts
+        or infused products. The following information is required and must be kept
+        completely up-to-date in a system specified by the LCB:</div><div style=\"text-indent:0.5in;\">(a)
+        Key notification of \"events,\" such as when a plant enters the system (moved
+        from the seedling or clone area to the vegetation production area at a young
+        age);</div><div style=\"text-indent:0.5in;\">(b) When plants are to be partially
+        or fully harvested or destroyed;</div><div style=\"text-indent:0.5in;\">(c)
+        When a lot or batch of cannabis, cannabis extract, cannabis concentrates,
+        cannabis-infused product, or cannabis waste is to be destroyed;</div><div
+        style=\"text-indent:0.5in;\">(d) When useable cannabis, cannabis concentrates,
+        or cannabis-infused products are transported;</div><div style=\"text-indent:0.5in;\">(e)
+        Any theft of useable cannabis, cannabis seedlings, clones, plants, trim or
+        other plant material, extract, infused product, seed, plant tissue or other
+        item containing cannabis;</div><div style=\"text-indent:0.5in;\">(f) All cannabis
+        plants eight or more inches in height or width must be physically tagged and
+        tracked individually;</div><div style=\"text-indent:0.5in;\">(g) A complete
+        inventory of all cannabis, seeds, plant tissue, seedlings, clones, all plants,
+        lots of useable cannabis or trim, leaves, and other plant matter, batches
+        of extract, cannabis concentrates, cannabis-infused products, and cannabis
+        waste;</div><div style=\"text-indent:0.5in;\">(h) All cannabis, useable cannabis,
+        cannabis-infused products, cannabis concentrates, seeds, plant tissue, clone
+        lots, and cannabis waste must be physically tagged with the unique identifier
+        generated by the traceability system and tracked;</div><div style=\"text-indent:0.5in;\">(i)
+        All point-of-sale records;</div><div style=\"text-indent:0.5in;\">(j) Cannabis
+        excise tax records, including records required for medical cannabis patient
+        excise tax exemptions in WAC  <a href='http://app.leg.wa.gov/WAC/default.aspx?cite=314-55-090'>314-55-090</a>;</div><div
+        style=\"text-indent:0.5in;\">(k) All samples sent to an independent testing
+        lab, any sample of unused portion of a sample returned to a licensee, and
+        the quality assurance test results;</div><div style=\"text-indent:0.5in;\">(l)
+        All vendor samples provided to another licensee for purposes of education
+        or negotiating a sale;</div><div style=\"text-indent:0.5in;\">(m) All samples
+        used for testing for quality by the producer or processor;</div><div style=\"text-indent:0.5in;\">(n)
+        Samples containing useable cannabis provided to retailers;</div><div style=\"text-indent:0.5in;\">(o)
+        Samples provided to the LCB or their designee for quality assurance compliance
+        checks; and</div><div style=\"text-indent:0.5in;\">(p) Other information specified
+        by the board.</div><!-- TextEnd --><!-- field: --></div><div style=\"margin-top:15pt;margin-bottom:0pt;\">[<!--
+        field: History -->Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.535'>69.50.535</a>.
+        WSR 24-19-040, s 314-55-083, filed 9/11/24, effective 10/12/24. Statutory
+        Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and 2022 c 16 \xA7 168. WSR 22-14-111, \xA7 314-55-083, filed 7/6/22, effective
+        8/6/22. Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.369'>69.50.369</a>.
+        WSR 18-22-055, \xA7 314-55-083, filed 10/31/18, effective 12/1/18. Statutory
+        Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 16-11-110, \xA7 314-55-083, filed 5/18/16, effective 6/18/16; WSR 15-11-107,
+        \xA7 314-55-083, filed 5/20/15, effective 6/20/15; WSR 14-07-116, \xA7 314-55-083,
+        filed 3/19/14, effective 4/19/14. Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.325'>69.50.325</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.331'>69.50.331</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.342'>69.50.342</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=69.50.345'>69.50.345</a>.
+        WSR 13-21-104, \xA7 314-55-083, filed 10/21/13, effective 11/21/13.<!-- field:
+        -->]</div></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '10222'
+      content-type:
+      - text/html
+      date:
+      - Tue, 29 Dec 2026 00:23:47 GMT
+      etag:
+      - '"f229a12e6c1adb1:0"'
+      last-modified:
+      - Wed, 09 Oct 2024 16:56:27 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
