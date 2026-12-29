@@ -240,5 +240,13 @@ def test_an_agenda_answer_cut_short_is_unreadable_by_name(no_network) -> None:
         parse_committee_meeting_items(wire[: len(wire) // 2])
 
 
+@pytest.mark.parametrize("body", ["", "<soap:Body/>"])
+def test_an_envelope_that_answers_nothing_is_unreadable_by_name(body, no_network) -> None:
+    """#67: zeep trips over a missing or an empty body rather than refusing it."""
+    envelope = f'<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">{body}'
+    with pytest.raises(UnreadableWireError):
+        parse_committee_meeting_items(f"{envelope}</soap:Envelope>".encode())
+
+
 def test_an_empty_wire_names_no_agenda() -> None:
     assert parse_meeting_agenda_ids(b"") == frozenset()

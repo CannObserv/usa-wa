@@ -89,7 +89,8 @@ def parse_committee_meeting_items(wire: bytes) -> list[dict[str, Any]]:
         try:
             return _meeting_client._parse_committee_meeting_items_sync(wire)
         # OSError: the live WSDL a rejected wire falls back to may not answer either.
-        except (ZeepError, OSError) as exc:
+        # TypeError, IndexError: zeep's own on an envelope whose Body is missing or empty.
+        except (ZeepError, OSError, TypeError, IndexError) as exc:
             raise UnreadableWireError(str(exc)) from exc
 
 
