@@ -9,15 +9,16 @@ both.
 bill pre-filing for its first session opens, and runs through the day before the next
 biennium's first Monday in December. So 2025-26 is 2024-12-02 → 2026-12-06 and 2027-28 is
 2026-12-07 → 2028-12-03, with no gap and no overlap. It is a filing convenience: December's
-pre-filed bills and December's committee meeting days belong to the *upcoming* biennium.
-It decides what the harvests target and which biennium a meeting window belongs to. WSL
-agrees with it in practice: it published 2027-28 on 2026-11-24.
+pre-filed bills belong to the *upcoming* biennium. It decides what the harvests target and which
+biennium a meeting **window** belongs to. WSL agrees with it in practice: it published 2027-28 on
+2026-11-24.
 
 **The term** is when legislators serve. RCW 44.04.021 starts every regular term on the second
 Monday in January after the election. That is the clock seats, memberships and committee
 ``active`` follow (the owner, 2026-11-24): a legislator serves until the successor's term
 begins, whatever the filing window says: from 1981, the second Monday in January (#598),
-and calendar years before the floor (#604).
+and calendar years before the floor (#604). A committee **meeting** follows it too (the owner,
+2026-12-29): WSL's label on a meeting's agenda items changes that day, not in December.
 
 Regular and Special Sessions are children *within* a filing window, with dates from statute
 (RCW 44.04.010) and each session's agreed calendar. They are not modelled here (ONTOLOGY §4).
@@ -111,7 +112,7 @@ def term_end(label: str) -> date:
 
 def term_biennium_on(day: date) -> str:
     """The biennium whose legislators are serving on ``day``: the clock spans, memberships
-    and committee ``active`` follow (#597, #598).
+    and committee ``active`` follow (#597, #598), and committee meetings (#67).
 
     It flips on the second Monday in January of the odd year (calendar years before the 1981
     floor). Between the filing flip (first Monday in December) and the term flip, it lags

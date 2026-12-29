@@ -1,4 +1,4 @@
-"""committee_meeting_agendas (#67): one row per closed-biennium agenda, keyed agenda_id.
+"""committee_meeting_agendas (#67): one row per settled agenda, keyed agenda_id.
 
 Thin binder over `usa_wa_pipeline.conformed.agendas.agenda_rows`.
 """

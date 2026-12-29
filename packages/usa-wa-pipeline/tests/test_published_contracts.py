@@ -307,10 +307,12 @@ def test_amendments_is_a_conformed_first_release_one_file_per_biennium() -> None
 def test_the_meeting_datasets_are_conformed_one_file_per_biennium(name: str, floor: int) -> None:
     """#67 (owner, 2026-12-26): meetings, and the committees each names, joined on agenda_id.
     1999 to 2022 (#797) is a minor, rows alone, and its floor is about 95% of the build that
-    holds them: at the old one, losing all twelve backfilled bienniums would pass."""
+    holds them: at the old one, losing all twelve backfilled bienniums would pass. WSL's
+    biennium (owner, 2026-12-29) is a minor too: rows change file, no column does."""
     dataset = _dataset(name)
-    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.1.0")
-    assert dataset.releases[0].columns == dataset.releases[1].columns
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.2.0")
+    assert len({release.columns for release in dataset.releases}) == 1
+    assert "second Monday in January" in dataset.fields["biennium"].description
     assert dataset.partition_by == "biennium"
     assert dataset.min_rows == floor
 

@@ -1,11 +1,16 @@
-"""The conformed agenda tier (#67): closed bienniums, joined to their meetings and bills."""
+"""The conformed agenda tier (#67): settled agendas, joined to their meetings and bills."""
+
+from datetime import date
 
 from usa_wa_pipeline.conformed import agendas
 
 MEETINGS = [
-    {"agenda_id": "1", "biennium": "2025-26"},
-    {"agenda_id": "2", "biennium": "2027-28"},
-    {"agenda_id": "3", "biennium": "1999-00"},
+    {"agenda_id": "1", "biennium": "2025-26", "meeting_date": date(2026, 12, 4)},
+    {"agenda_id": "2", "biennium": "2027-28", "meeting_date": date(2027, 1, 11)},
+    {"agenda_id": "3", "biennium": "1999-00", "meeting_date": date(1999, 2, 1)},
+    {"agenda_id": "4", "biennium": "2025-26", "meeting_date": date(2026, 12, 8)},
+    {"agenda_id": "5", "biennium": "2025-26", "meeting_date": None},
+    {"agenda_id": "6", "biennium": "2027-28", "meeting_date": None},
 ]
 VERSION = {
     "biennium": "2025-26",
@@ -54,14 +59,18 @@ def test_an_agenda_takes_its_meetings_biennium() -> None:
     assert list(row) == list(agendas.AGENDA_SCHEMA)
 
 
-def test_only_closed_bienniums_are_conformed() -> None:
-    """The filing biennium's agendas still change: they join once their changes have a shape."""
-    assert [r["agenda_id"] for r in _agendas(_agenda("1"), _agenda("2"), _agenda("3"))] == [
+def test_only_agendas_from_before_the_filing_window_are_conformed() -> None:
+    """The current window's agendas still change: they join once their changes have a shape.
+    The cut is the meeting's day, not its label: December's meetings are 2025-26 until the
+    session opens, and change hourly all the same."""
+    staged = [_agenda(str(i)) for i in range(1, 7)]
+    assert [r["agenda_id"] for r in _agendas(*staged)] == ["1", "3", "5"]
+    assert [r["agenda_id"] for r in _items(*(_item(str(i)) for i in range(1, 7)))] == [
         "1",
         "3",
+        "5",
     ]
-    assert [r["agenda_id"] for r in _items(_item("1"), _item("2"))] == ["1"]
-    assert len(_agendas(_agenda("2"), filing="2029-30")) == 1
+    assert len(_agendas(*staged, filing="2029-30")) == 6
 
 
 def test_an_agenda_of_a_meeting_we_do_not_hold_is_left_to_its_warning() -> None:

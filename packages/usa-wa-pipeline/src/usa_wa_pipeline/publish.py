@@ -756,10 +756,11 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
 #: The committee-meeting datasets (#67): the meetings, and the committees each names.
 _MEETING_KEY: dict[str, FieldDoc] = {
     "biennium": FieldDoc(
-        "The filing biennium, YYYY-YY, of meeting_date: from the first Monday in December "
-        "before the biennium, so December's committee days belong to the biennium they "
-        "prepare. Each biennium is its own file. Meetings are held from 1999-01-01, so 1999-00 "
-        "lacks its December 1998 days."
+        "The biennium, YYYY-YY, in session on meeting_date: from the second Monday in January "
+        "of its odd year, when WSL's own agenda items change label. December's meetings before "
+        "a new Legislature are therefore the outgoing biennium's, though the bills pre-filed "
+        "that month are the next one's. Each biennium is its own file. Meetings are held from "
+        "1999-01-01, so 1997-98 has only that January's first days."
     ),
     "agenda_id": FieldDoc(
         "WSL's AgendaId for the meeting: opaque, stable when it is rescheduled or revised."
@@ -1038,6 +1039,12 @@ _MEETING_NOTE = "#67: first release — WSL CommitteeMeetingService, 2023 on, on
 _MEETING_HISTORY_NOTE = (
     "#797: the meetings of 1999 to 2022, one more file per biennium — no field moved; agency can "
     "be null, and committee_type is free text or null, in the older rows"
+)
+
+#: Why their third does: no shape moves, but 408 rows change file, which a consumer must hear.
+_MEETING_BIENNIUM_NOTE = (
+    "#67: biennium follows WSL's label, which changes on the first day of session: a meeting from "
+    "December to the second Monday in January moves to the outgoing biennium's file"
 )
 
 #: What gets published, and the contract each dataset publishes under (#385).
@@ -2205,6 +2212,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         (
             ContractRelease("1.0.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_NOTE),
             ContractRelease("1.1.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_HISTORY_NOTE),
+            ContractRelease("1.2.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_BIENNIUM_NOTE),
         ),
         min_rows=24860,
         fields=COMMITTEE_MEETING_FIELDS,
@@ -2216,6 +2224,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         (
             ContractRelease("1.0.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_NOTE),
             ContractRelease("1.1.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_HISTORY_NOTE),
+            ContractRelease("1.2.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_BIENNIUM_NOTE),
         ),
         min_rows=25260,
         fields=MEETING_COMMITTEE_FIELDS,

@@ -82,7 +82,7 @@ A dataset declared with `partition_by` publishes **one resource per value** of t
 `data-<value>.csv`, instead of one `data.csv`: the five legislation datasets,
 `amendments` (#719) and `legislative_document_versions` (#748), one file per biennium
 (`bills/<version>/data-2025-26.csv`), and the two committee-meeting datasets (#67), one per
-*filing* biennium. Each file is a full resource in
+biennium. Each file is a full resource in
 `datapackage.json` (name `<dataset>-<value>`, its own `hash`, `bytes`, `rows`, `dialect` and
 `schema`), and the catalog entry names `partition_by`. The labels are stable: a biennium's
 file keeps its name forever, never "current" or "history".

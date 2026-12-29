@@ -153,24 +153,33 @@ def test_an_evening_meeting_keeps_its_pacific_day(tmp_path) -> None:
     assert row["starts_at"] == datetime(2026, 1, 15, 2, 0)
 
 
-def test_an_undated_meeting_takes_its_windows_biennium(tmp_path) -> None:
-    """None in the archive; the sentinel is known on other WSL dates (#650)."""
-    [row] = _meetings(_one(tmp_path, _meeting(Date=NULL_DATE)))
-    assert (row["biennium"], row["meeting_date"], row["starts_at"]) == ("2025-26", None, None)
+@pytest.mark.parametrize(
+    ("resource", "biennium"), [(FILING, "2025-26"), (CALENDAR, "2025-26"), (NEXT, "2027-28")]
+)
+def test_an_undated_meeting_takes_its_windows_biennium(tmp_path, resource, biennium) -> None:
+    """None in the archive; the sentinel is known on other WSL dates (#650). A window opens in
+    December, so its label is the filing calendar's, not the biennium in session that day."""
+    [row] = _meetings(_one(tmp_path, _meeting(Date=NULL_DATE), resource=resource))
+    assert (row["biennium"], row["meeting_date"], row["starts_at"]) == (biennium, None, None)
 
 
-def test_the_biennium_is_the_filing_windows(tmp_path) -> None:
-    """December's committee days belong to the biennium they prepare (#597), whatever the
-    window that listed them."""
+@pytest.mark.parametrize("resource", [CALENDAR, NEXT])
+def test_the_biennium_is_the_one_wsl_labels_a_meeting_with(tmp_path, resource) -> None:
+    """WSL moves its label on the first day of session (owner, 2026-12-29): its agenda items say
+    2025-26 on 2027-01-07 and 2027-28 on 2027-01-11, whatever window listed the meeting."""
     store = _one(
         tmp_path,
         _meeting(1, Date="2026-12-04T10:00:00"),
         _meeting(2, Date="2026-12-08T10:00:00"),
-        resource=CALENDAR,
+        _meeting(3, Date="2027-01-10T18:00:00"),
+        _meeting(4, Date="2027-01-11T08:00:00"),
+        resource=resource,
     )
     assert {r["agenda_id"]: r["biennium"] for r in _meetings(store)} == {
         "1": "2025-26",
-        "2": "2027-28",
+        "2": "2025-26",
+        "3": "2025-26",
+        "4": "2027-28",
     }
 
 
