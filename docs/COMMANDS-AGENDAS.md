@@ -81,10 +81,18 @@ never asked again, so a rerun asks only for the rest.
 
 `partitions data-2027-28.csv are published and missing` means the only 2027-28 agendas with items
 lost them. WSL lists nothing for a cancelled meeting, and on 2026-12-29 one meeting (34348, on
-2027-01-11) held all three items of that file. Nothing publishes that night. Check the meeting is
-cancelled in `committee_meetings`, then publish once with `python -m usa_wa_pipeline.publish
---max-shrink 1.0`, as COMMANDS.md describes. The risk ends once a second 2027-28 agenda lists items,
-and returns with each new biennium's first.
+2027-01-11) held all three items of that file. Nothing publishes that night, and the last good
+catalog stands. Check that the meeting is cancelled on leg.wa.gov and that the refusal names nothing
+else: the flag lifts the shrink gate for **every** dataset. Then, from the prod checkout:
+
+```bash
+export $(cat /etc/usa-wa/.env | xargs)
+uv run --frozen --no-sync python -m usa_wa_pipeline.publish --db data/pipeline.duckdb \
+    --max-shrink 1.0
+uv run --frozen --no-sync python -m usa_wa_api.serving.load
+```
+
+The risk ends once a second 2027-28 agenda lists items, and returns with each new biennium's first.
 
 ## First install
 
