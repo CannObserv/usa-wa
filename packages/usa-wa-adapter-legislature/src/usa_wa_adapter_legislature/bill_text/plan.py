@@ -29,7 +29,7 @@ from datetime import UTC, date, datetime, timedelta
 from email.utils import format_datetime, parsedate_to_datetime
 from heapq import nlargest
 from itertools import takewhile
-from typing import Any
+from typing import Any, Protocol
 
 from clearinghouse_core.rawstore import RawStore
 from usa_wa_adapter_legislature.bill_text.resources import file_url, text_id
@@ -79,6 +79,22 @@ RETRY_INTERVAL = timedelta(days=6, hours=12)
 ABSENT_SETTLES = 2
 #: Days with a 404 that settle it when nothing is held from its folder to vouch.
 UNVOUCHED_SETTLES = 7
+
+
+class ListedFile(Protocol):
+    """A file some listing names: all the plan reads of one."""
+
+    @property
+    def resource_id(self) -> str:
+        """Its id in the text store."""
+
+    @property
+    def url(self) -> str | None:
+        """The request URL, or ``None`` when the listing gives none."""
+
+    @property
+    def modified(self) -> datetime | None:
+        """The date it is listed with: Pacific wall-clock, no offset."""
 
 
 @dataclass(frozen=True)
@@ -136,10 +152,10 @@ class Attempt:
 
 
 @dataclass(frozen=True)
-class Ask:
+class Ask[F: ListedFile]:
     """One document to ask for, why, and the date to send."""
 
-    document: ListedDocument
+    document: F
     kind: str
     if_modified_since: str | None = None
 
@@ -167,7 +183,7 @@ def reached(listed: datetime | None, served: str | None) -> bool:
     return _minute(at) >= _minute(listed.replace(tzinfo=SITE_TZ, fold=0))
 
 
-def _lagging_tries(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
+def _lagging_tries(document: ListedFile, attempts: Sequence[Attempt]) -> list[Attempt]:
     return [
         a
         for a in attempts
@@ -177,7 +193,7 @@ def _lagging_tries(document: ListedDocument, attempts: Sequence[Attempt]) -> lis
     ]
 
 
-def _failed_tries(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
+def _failed_tries(document: ListedFile, attempts: Sequence[Attempt]) -> list[Attempt]:
     """The failures at this list date since the server last answered, newest first."""
     answered = (a for a in reversed(attempts) if a.kind != ATTEMPT_CUT_SHORT)
     return list(
@@ -194,7 +210,7 @@ def _newest_ok(attempts: Sequence[Attempt]) -> Attempt | None:
     return next((a for a in reversed(attempts) if a.kind == ATTEMPT_OK), None)
 
 
-def is_handled(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+def is_handled(document: ListedFile, attempts: Sequence[Attempt]) -> bool:
     """Whether the held copy is the file the list describes."""
     newest = next(
         (a for a in reversed(attempts) if a.kind in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED)), None
@@ -206,7 +222,7 @@ def is_handled(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
     )
 
 
-def _absences(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Attempt]:
+def _absences(document: ListedFile, attempts: Sequence[Attempt]) -> list[Attempt]:
     """The 404s at this list date since the server last had the file."""
     since = takewhile(
         lambda a: a.kind not in (ATTEMPT_OK, ATTEMPT_NOT_MODIFIED), reversed(attempts)
@@ -215,7 +231,7 @@ def _absences(document: ListedDocument, attempts: Sequence[Attempt]) -> list[Att
     return found[::-1]
 
 
-def is_settled_absent(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+def is_settled_absent(document: ListedFile, attempts: Sequence[Attempt]) -> bool:
     """Whether the server has answered 404 often enough at this list date to be believed."""
     absent = _absences(document, attempts)
     if not absent:
@@ -225,34 +241,34 @@ def is_settled_absent(document: ListedDocument, attempts: Sequence[Attempt]) -> 
     return len({a.fetched_at.date() for a in absent}) >= UNVOUCHED_SETTLES
 
 
-def is_lagging(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+def is_lagging(document: ListedFile, attempts: Sequence[Attempt]) -> bool:
     """Whether the server still serves an older file than the list describes."""
     return bool(_lagging_tries(document, attempts)) and not is_handled(document, attempts)
 
 
-def is_failing(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+def is_failing(document: ListedFile, attempts: Sequence[Attempt]) -> bool:
     """Whether the last fetch at this list date got no usable answer."""
     return bool(_failed_tries(document, attempts))
 
 
-def is_known_unreadable(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+def is_known_unreadable(document: ListedFile, attempts: Sequence[Attempt]) -> bool:
     """Whether this row was recorded as naming no file, at this list date."""
     return any(a.kind == ATTEMPT_UNREADABLE and a.listed == document.modified for a in attempts)
 
 
-def has_404(document: ListedDocument, attempts: Sequence[Attempt]) -> bool:
+def has_404(document: ListedFile, attempts: Sequence[Attempt]) -> bool:
     """Whether the server has already answered 404 for ``document`` at this list date."""
     return bool(_absences(document, attempts))
 
 
-def ask_for(
-    document: ListedDocument,
+def ask_for[F: ListedFile](
+    document: F,
     attempts: Sequence[Attempt],
     now: datetime,
     *,
     up_days: Container[date] | None = None,
     missing: Container[str] = (),
-) -> Ask | None:
+) -> Ask[F] | None:
     """Whether to ask for ``document`` now, given its attempts, oldest first.
 
     A failure on a day outside ``up_days`` (:attr:`TextState.up_days`; ``None``: every day)
@@ -282,14 +298,14 @@ def ask_for(
     return Ask(document, ASK_LAGGING, since)
 
 
-def plan(
-    documents: Iterable[ListedDocument],
+def plan[F: ListedFile](
+    documents: Iterable[F],
     attempts: Mapping[str, Sequence[Attempt]],
     now: datetime,
     *,
     up_days: Container[date] | None = None,
     missing: Container[str] = (),
-) -> list[Ask]:
+) -> list[Ask[F]]:
     """Every document to ask for, most urgent first: never captured, then changed, then
     lagging; within each, the newest list date first. A document that has answered 404 waits
     behind the others, so that a missing few can't stand in front of the files there are."""
@@ -338,7 +354,7 @@ class TextState:
         if attempt.server_up:
             self.up_days.add(attempt.fetched_at.date())
 
-    def of(self, document: ListedDocument) -> Sequence[Attempt]:
+    def of(self, document: ListedFile) -> Sequence[Attempt]:
         """``document``'s attempts, oldest first."""
         return self.attempts.get(document.resource_id, ())
 
