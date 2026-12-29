@@ -28,7 +28,8 @@ each retry rescued about half of what reached it. Two rules follow:
 - **One retry, a minute later** (:data:`ARCHIVE_BACKOFF`), against two for the caucus sites.
   The second retry's rescues aren't worth a third request to a service that has already
   said it is busy twice. A missed day costs little, because the Archive keeps its captures
-  and the harvest asks again tomorrow; the job alerts only on a run of missed days.
+  and the harvest asks again tomorrow; the job alerts only once a folder has gone days
+  without a good read (:mod:`~usa_wa_adapter_legislature.caucus.archive_turns`, #816).
 - **Busy once, busy for the run.** When an Archive request ends busy (a transient status
   after its retry, or a timeout), the client sends the Archive nothing more until it is
   closed: every later Archive request raises :class:`ArchiveBusy` without being sent. A

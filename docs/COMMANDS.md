@@ -92,7 +92,7 @@ Full options, exit codes and the runbook: [COMMANDS-CAUCUS.md](COMMANDS-CAUCUS.m
 
 | Command | Purpose |
 |---|---|
-| `python -m usa_wa_adapter_legislature.caucus.raw_harvest` | Archive each caucus's 2027-28 Committee-on-Committees proposal, and every revision, into `raw/usa_wa_caucus_*` (#647, Phase A); writes only on a new digest; exit 4 = a caucus unreadable or vanished, or the cycle closed. Run bare daily by `usa-wa-caucus-coc-recheck.timer` through day one; `--from-file` archives an operator-supplied file, `--from-email` a slate email checked by its ARC chain (#704) |
+| `python -m usa_wa_adapter_legislature.caucus.raw_harvest` | Archive each caucus's 2027-28 Committee-on-Committees proposal, and every revision, into `raw/usa_wa_caucus_*` (#647, Phase A); writes only on a new digest; exit 4 = a caucus unreadable, stale (5 days without an Archive answer) or vanished, or the cycle closed. Run bare daily by `usa-wa-caucus-coc-recheck.timer` through day one; `--from-file` archives an operator-supplied file, `--from-email` a slate email checked by its ARC chain (#704) |
 
 ### Directories and day-one journals
 

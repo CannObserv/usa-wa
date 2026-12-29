@@ -1,0 +1,66 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - web.archive.org
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://web.archive.org/cdx/search/cdx?url=src.wastateleg.org%2Fwp-content%2Fuploads%2F2026%2F12%2F&matchType=prefix&filter=mimetype%3Aapplication%2Fpdf&filter=statuscode%3A200&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest&limit=5000&from=20261101
+  response:
+    body:
+      string: '[]
+
+        '
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '3'
+      content-type:
+      - application/json
+      date:
+      - Tue, 29 Dec 2026 05:06:17 GMT
+      permissions-policy:
+      - interest-cohort=()
+      referrer-policy:
+      - no-referrer-when-downgrade
+      server:
+      - nginx
+      server-timing:
+      - exclusion.robots;dur=0.080508, exclusion.robots.policy;dur=0.068286, esindex;dur=0.008241
+      - TR;dur=0,Tw;dur=4985,Tc;dur=1
+      - BYPASS
+      transfer-encoding:
+      - chunked
+      x-app-server:
+      - wwwb-app207-dc8
+      x-be:
+      - wb_cdx_pygwb
+      x-location:
+      - cdx
+      x-na:
+      - '0'
+      x-nid:
+      - NetActuate, Inc
+      x-page-cache:
+      - BYPASS
+      x-rl:
+      - '0'
+      x-sd:
+      - '0'
+      x-tr:
+      - '37315'
+      x-ts:
+      - '200'
+    status:
+      code: 200
+      message: OK
+version: 1
