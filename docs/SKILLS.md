@@ -54,7 +54,7 @@ Pinned by [`scripts/tests/test_hook_registration_gate.py`](../scripts/tests/test
 
 | Skill | What it does |
 |---|---|
-| `coordinating-epics` | Operator-paced epic burn-down (#414 runs on it): check-ins start with `scripts/scan.sh`; epic-body edits go only through `scripts/epic-edit.sh`. On this host's `gh` 2.45, `scan.sh` attributes by commit-subject refs only, not a PR's closing links, and warns once ([gregoryfoster/skills#412](https://github.com/gregoryfoster/skills/issues/412)). |
+| `coordinating-epics` | Operator-paced epic burn-down (#414 runs on it): check-ins start with `scripts/scan.sh`; epic-body edits go only through `scripts/epic-edit.sh`. |
 | `curating-context` | Curate the agent-context surface (`AGENTS.md` + the docs it links) against a token budget, verifying facts before removing anything. Triggers: `curate context`, `context budget`, `trim AGENTS.md`. Also installs the write guard — see [§ Context budget](#context-budget). |
 | `enforcing-architecture` | Graduate an accepted architecture finding into an executable fitness function (import-linter / module-size gate / OpenAPI drift guard). Triggers: `add a fitness function`, `enforce this contract`, `lock this rule`. |
 | `init-project-fastapi` | Bootstrap a new FastAPI service (this project's origin). |
@@ -62,7 +62,7 @@ Pinned by [`scripts/tests/test_hook_registration_gate.py`](../scripts/tests/test
 | `maintaining-host-disk` | The canonical disk GC (#508): install from the pin, turn on, retire-check — [DEPLOYMENT-HOST.md § Host maintenance](DEPLOYMENT-HOST.md#host-maintenance-394-508). |
 | `managing-skills` | Add/update/audit skills across vendors and overrides. |
 | `orchestrating-issue-backlog` | Triage and sequence open GitHub issues into actionable work. |
-| `patching-hosts` | The monthly OS-patch run; reads the knob `.skills/patching-hosts` — [DEPLOYMENT-HOST.md § OS updates](DEPLOYMENT-HOST.md#os-updates-497). |
+| `patching-hosts` | The weekly OS-patch run; reads the knob `.skills/patching-hosts` — [PATCHING.md](PATCHING.md). |
 | `reviewing-architecture` | Architectural review of a design doc or large change. Delegates to `enforcing-architecture` on a `fix + fitness` / `fitness` directive — both must be symlinked or the delegation fails to resolve. |
 | `reviewing-code` | Code review; its `gather-context.sh` detects the stack (#738). |
 | `shipping-work` | Ship workflow; its `pre-ship.sh` detects the stack (#568). |

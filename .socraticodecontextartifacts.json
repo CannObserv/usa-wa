@@ -151,6 +151,11 @@
       "description": "Host hazards that break correct units \u2014 the assert-main-checkout gate that keeps the prod checkout on main (#87), the shared-venv integrity guard (#279), memory-pressure protection (MemoryLow, OOMScoreAdjust, earlyoom, #389), and the canonical disk GC host-maintenance commands (#394, #508)."
     },
     {
+      "name": "patching",
+      "path": "./docs/PATCHING.md",
+      "description": "OS package updates (#497): the weekly owner-approved patching-hosts run and its knob, the needrestart list-only drop-in, and the third-party apt origins it follows with their pins \u2014 Tailscale, and GitHub's gh (#820) with its install, proof and rollback."
+    },
+    {
       "name": "runbook-rollover",
       "path": "./docs/RUNBOOK-ROLLOVER.md",
       "description": "Biennium-rollover runbook (#135, Nov 2026 to Feb 2027): what runs on its own (early capture from 2026-11-04, the daily WSL availability probe), the 2026-11-04 checklist, the exact nightly email expected from 2027-01-01 (WSL harvest degraded on GetCommittees' fault + assignments_chamber_vacancy) and the data state that is correct that night, what happens as WSL publishes sponsors then committees (House seats need the 2026 ballot), and the manual steps."
