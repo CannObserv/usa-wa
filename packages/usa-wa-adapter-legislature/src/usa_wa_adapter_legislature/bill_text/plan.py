@@ -169,18 +169,32 @@ def _minute(at: datetime) -> datetime:
     return at.astimezone(UTC).replace(second=0, microsecond=0)
 
 
+def _served_minute(served: str | None) -> datetime | None:
+    """An HTTP date to the minute, or ``None`` for none or one that doesn't read."""
+    try:
+        at = parsedate_to_datetime(served) if served else None
+    except ValueError:
+        return None
+    return None if at is None or at.tzinfo is None else _minute(at)
+
+
 def reached(listed: datetime | None, served: str | None) -> bool:
     """Whether a file served as of ``served`` is at least as new as the list's date, to the
     minute. The hour that repeats each autumn reads as the earlier one."""
     if listed is None:
         return True
-    try:
-        at = parsedate_to_datetime(served) if served else None
-    except ValueError:
-        at = None
-    if at is None or at.tzinfo is None:
+    at = _served_minute(served)
+    return at is not None and at >= _minute(listed.replace(tzinfo=SITE_TZ, fold=0))
+
+
+def precedes(listed: datetime | None, served: str | None) -> bool:
+    """Whether the list's date is earlier than a copy served as of ``served``, to the minute: a
+    file put back, which a request by the copy's date would call unchanged. In the hour that
+    repeats each autumn, only if it is earlier read either way."""
+    at = _served_minute(served)
+    if listed is None or at is None:
         return False
-    return _minute(at) >= _minute(listed.replace(tzinfo=SITE_TZ, fold=0))
+    return _minute(listed.replace(tzinfo=SITE_TZ, fold=1)) < at
 
 
 def _lagging_tries(document: ListedFile, attempts: Sequence[Attempt]) -> list[Attempt]:
@@ -288,8 +302,10 @@ def ask_for[F: ListedFile](
         return Ask(document, ASK_NEW)
     if is_handled(document, attempts):
         return None
-    # A date speaks for the file it came from: a renamed file is asked for whole.
-    since = held.served if held.url == document.url else None
+    # A date speaks for the file it came from, and only against a newer one: a renamed file, or
+    # one now listed as older than the copy held (put back), is asked for whole.
+    same_file = held.url == document.url and not precedes(document.modified, held.served)
+    since = held.served if same_file else None
     lagging = _lagging_tries(document, attempts)
     if not lagging:
         return Ask(document, ASK_CHANGED, since)

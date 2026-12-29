@@ -192,6 +192,16 @@ async def test_a_repealed_section_is_no_longer_asked_for_and_its_copies_stay(roo
     assert "wac-section:314-55-010" in _text(roots).latest()
 
 
+async def test_a_file_put_back_with_an_older_date_is_asked_for_whole(roots, wac) -> None:
+    await _baseline(roots, wac)
+    wac.write("314-55-010", page("314-55-010", "Restored."), at=WRITTEN - 30 * DAY)
+    wac.dated["314-55"] = NOW + DAY
+    wac.hold_index(roots[0], at=INDEXED + 2 * DAY)
+    summary = await _run(roots, wac, now=NOW + 2 * DAY)
+    assert (summary.counts.changed, summary.counts.not_modified) == (1, 0)
+    assert "if-modified-since" not in wac.requests[1].headers
+
+
 async def test_moved_chapters_come_before_the_rest_of_the_first_copy(roots, wac) -> None:
     wac.write("98-08-010")
     wac.hold_index(roots[0], at=INDEXED)
@@ -304,15 +314,22 @@ async def test_a_moved_chapter_whose_listing_fails_keeps_the_one_held(roots, wac
 
 
 @pytest.mark.parametrize("gone", [404, None])
-async def test_a_directory_gone_or_empty_settles_on_the_second_night(roots, wac, gone) -> None:
+async def test_a_directory_gone_or_empty_is_said_once_and_asked_every_night(
+    roots, wac, gone
+) -> None:
+    """A directory missing for two nights may be the server's trouble, and what it holds is
+    overwritten at the next publication: it is never given up on, nor called complete."""
     empty = b"<html><pre><A HREF='/Law/'>[To Parent Directory]</A><br><br></pre></html>"
     wac.broken = {"314-55": gone or empty}
     wac.hold_index(roots[0], at=INDEXED)
     first = await _run(roots, wac)
     assert (first.degraded, first.counts.listings_absent) == (True, ["wac-chapter:314-55"])
     second = await _run(roots, wac, now=NOW + DAY)
-    assert (second.requests, second.degraded, second.complete) == (1, False, True)
-    assert (await _run(roots, wac, now=NOW + 2 * DAY)).requests == 0
+    assert (second.requests, second.degraded, second.complete) == (1, False, False)
+    assert second.counts.listings_absent == ["wac-chapter:314-55"]
+    wac.broken = {}
+    third = await _run(roots, wac, now=NOW + 2 * DAY)
+    assert (third.complete, third.counts.captured) == (True, 3)
 
 
 async def test_a_listing_that_empties_does_not_take_its_sections_away(roots, wac) -> None:
@@ -333,6 +350,18 @@ async def test_a_server_that_answers_no_listing_is_left_alone(roots, wac, status
     summary = await _run(roots, wac)
     assert summary.requests == MAX_FAILURES_IN_A_ROW
     assert f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed" in summary.paused
+
+
+async def test_pages_that_fail_stop_the_run_though_their_listings_answer(roots, wac) -> None:
+    for n in range(10, 20):
+        wac.write(f"98-{n}-010")
+    for files in wac.chapters.values():
+        for served in files.values():
+            served.status = 500
+    wac.hold_index(roots[0], at=INDEXED)
+    summary = await _run(roots, wac)
+    assert summary.counts.errors == MAX_FAILURES_IN_A_ROW
+    assert summary.paused == f"{MAX_FAILURES_IN_A_ROW} fetches in a row failed"
 
 
 async def test_listings_known_to_fail_do_not_hold_up_the_rest(roots, wac) -> None:

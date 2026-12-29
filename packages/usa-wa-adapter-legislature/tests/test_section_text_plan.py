@@ -135,13 +135,12 @@ def test_the_sweep_waits_for_a_title_listing_of_the_new_publication(tmp_path) ->
     assert why_list(state, chapter) is None
 
 
-def test_a_directory_answered_404_twice_since_its_title_was_listed_is_left(tmp_path) -> None:
+def test_a_directory_answered_404_is_asked_until_it_answers(tmp_path) -> None:
     state = _state(tmp_path, _wac())
     chapter = listed_chapters(state)[0][0]
-    _listed(state, chapter, status=ATTEMPT_ABSENT)
-    assert why_list(state, chapter) == LIST_NEW
-    _listed(state, chapter, status=ATTEMPT_ABSENT, at="2026-12-30T02:00:00.000000Z")
-    assert why_list(state, chapter) is None
+    for day in (29, 30, 31):
+        _listed(state, chapter, status=ATTEMPT_ABSENT, at=f"2026-12-{day}T09:00:00.000000Z")
+        assert why_list(state, chapter) == LIST_NEW
 
 
 def test_a_real_files_listed_time_agrees_with_its_last_modified() -> None:

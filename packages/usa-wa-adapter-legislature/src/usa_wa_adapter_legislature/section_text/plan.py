@@ -38,7 +38,6 @@ from usa_wa_adapter_legislature.ocrfiles.resources import (
 from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     PROVEN_DIRECTORY_DATES,
     CodeState,
-    settled,
 )
 from usa_wa_common.legislative_calendar import SITE_TZ
 
@@ -148,12 +147,10 @@ def listed_chapters(state: CodeState) -> tuple[list[ListedChapter], list[str]] |
 
 
 def why_list(state: CodeState, chapter: ListedChapter) -> str | None:
-    """Why ``chapter``'s directory should be listed now, or ``None``. One answered 404 twice since
-    its title was listed is left until the title is listed again."""
-    history = state.history(chapter.resource_id)
-    if settled(history, chapter.list_fetched_at):
-        return None
-    held = history.newest_ok
+    """Why ``chapter``'s directory should be listed now, or ``None``. One found gone
+    (:func:`is_gone`) is asked for every run while its title still names it: what it holds is
+    overwritten at the next publication, so a server's bad night must not be believed."""
+    held = state.history(chapter.resource_id).newest_ok
     if held is None:
         return LIST_NEW
     if held.listed_modified != chapter.modified.isoformat():
@@ -166,6 +163,12 @@ def why_list(state: CodeState, chapter: ListedChapter) -> str | None:
     ):
         return LIST_SWEEP
     return None
+
+
+def is_gone(state: CodeState, chapter: ListedChapter) -> bool:
+    """Whether ``chapter``'s directory was gone or empty when last asked for, its title listed
+    no later."""
+    return state.history(chapter.resource_id).absences_since(chapter.list_fetched_at) > 0
 
 
 def chapter_files(state: CodeState, chapter: ListedChapter) -> ChapterFiles:

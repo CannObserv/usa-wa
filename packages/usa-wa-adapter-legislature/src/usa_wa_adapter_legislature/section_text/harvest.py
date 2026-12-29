@@ -25,8 +25,8 @@ retries counted, apart from the index's cap and the bill text's. It neither star
 while the pipeline or the nightly bill text is running or due within :data:`GUARD_MARGIN`.
 
 **What a page, a 404 and a failure are worth** is :class:`~.text_capture.FileCapture`'s to say. A
-page must also be served to its end. A listing answered 404, or empty, is asked once more, then
-left until its title is listed again; the copies held of its sections stay.
+page must also be served to its end. A listing answered 404, or empty, is reported once
+and asked for every run while its title names it; the run isn't ``complete`` until it answers.
 
 Exit ``0``: done, or paused at a cap, the budget or the guard. Exit ``4``
 (:data:`~clearinghouse_core.job.EXIT_DEGRADED`): a page or a listing failed or was found gone, a
@@ -86,7 +86,6 @@ from usa_wa_adapter_legislature.ocrfiles.snapshot import (
     UNREADABLE_KEY,
     CodeState,
     attempt_from_entry,
-    settled,
     whole,
 )
 from usa_wa_adapter_legislature.ocrfiles.transport import (
@@ -102,6 +101,7 @@ from usa_wa_adapter_legislature.section_text.plan import (
     ListedChapter,
     ListedSection,
     chapter_files,
+    is_gone,
     listed_chapters,
     why_list,
 )
@@ -158,8 +158,10 @@ class SectionCounts(CaptureCounts):
     listings: dict[str, int] = field(default_factory=dict)
     listing_errors: int = 0
     listing_error_ids: list[str] = field(default_factory=list)
-    #: Directories gone or empty this run that aren't settled yet.
+    #: Directories their title names that were gone or empty this run.
     listings_absent: list[str] = field(default_factory=list)
+    #: Those not gone when last asked for, the only ones that degrade the run.
+    listings_absent_new: int = 0
     #: Chapters whose files differ from the last listing while the directory's date stood still.
     changed_unmoved: list[str] = field(default_factory=list)
     #: Files whose names don't read, in the listings fetched this run.
@@ -186,7 +188,7 @@ class SectionCounts(CaptureCounts):
             self.errors
             or self.absent
             or self.listing_errors
-            or self.listings_absent
+            or self.listings_absent_new
             or self.unread_new
             or self.titles_unlisted
         )
@@ -233,6 +235,8 @@ class _Harvest(FileCapture[ListedSection]):
         self.index = index
         self.summary = summary
         self.counts = summary.counts
+        #: Apart from the pages': a server may list its directories and serve no file.
+        self._listing_failures = 0
         self.listings = RunRoller(raw, every=CHUNK, guard=capture["guard"], clock=capture["clock"])
 
     def _extra(self, document: ListedSection) -> dict[str, Any]:
@@ -261,7 +265,8 @@ class _Harvest(FileCapture[ListedSection]):
         """List ``chapter``'s directory and record the answer: read, gone, or a failure."""
         self._check()
         history = self.index.history(chapter.resource_id).attempts
-        known = bool(history) and history[-1].status in (ATTEMPT_ERR, ATTEMPT_UNREADABLE)
+        gone = is_gone(self.index, chapter)
+        known = gone or (bool(history) and history[-1].status in (ATTEMPT_ERR, ATTEMPT_UNREADABLE))
         extra: dict[str, Any] = {
             MODE_KEY: MODE_SECTION_TEXT,
             LISTED_MODIFIED_KEY: chapter.modified.isoformat(),
@@ -288,7 +293,7 @@ class _Harvest(FileCapture[ListedSection]):
             held = chapter_files(self.index, chapter)
             self._record_listing(chapter, fetched, extra)
             self._note_listing(chapter, why, held)
-            self._failures = 0
+            self._listing_failures = 0
             self.listings.tick()
             return
         logger.warning(
@@ -296,16 +301,15 @@ class _Harvest(FileCapture[ListedSection]):
             extra={"resource_id": chapter.resource_id, "detail": extra["error"]},
         )
         self._record_listing(chapter, fetched, extra)
-        if not extra.get(ABSENT_KEY):
+        if extra.get(ABSENT_KEY):
+            self._show_name(self.counts.listings_absent, chapter.resource_id)
+            self.counts.listings_absent_new += not gone
+        else:
             self.counts.listing_errors += 1
             self._show_name(self.counts.listing_error_ids, chapter.resource_id)
-        elif settled(self.index.history(chapter.resource_id), chapter.list_fetched_at):
-            known = True
-        else:
-            self.counts.listings_absent.append(chapter.resource_id)
-        self._failures += not known
-        if not known and self._failures >= MAX_FAILURES_IN_A_ROW:
-            raise Paused(f"{self._failures} fetches in a row failed")
+        self._listing_failures += not known
+        if not known and self._listing_failures >= MAX_FAILURES_IN_A_ROW:
+            raise Paused(f"{self._listing_failures} fetches in a row failed")
         self.listings.tick()
 
     def _record_listing(
