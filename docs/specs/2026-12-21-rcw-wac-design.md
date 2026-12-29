@@ -515,8 +515,9 @@ The first run fetches them all. Article markers (`*999`) are skipped.
 - a listed date is read at the UTC offset in force when the listing was asked for;
 - until directory dates are proven, every chapter is listed once a publication, changed or not.
 
-Normalization and the versions datasets are still to build. The RCW needs its own look first: one
-cite can have several texts in force.
+Normalization and the versions datasets are still to build. The RCW's files were audited the same
+day: one file per cite holds every version in force, with the effective dates the index lacks. So
+one page can be several texts, which normalization has to split.
 
 **The bytes.**
 

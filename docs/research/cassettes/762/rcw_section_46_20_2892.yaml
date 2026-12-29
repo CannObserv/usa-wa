@@ -1,0 +1,200 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2046%20%20TITLE/RCW%20%2046%20.%2020%20%20CHAPTER/RCW%20%2046%20.%2020%20.2892.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html lang=\"en\"><head><title>RCW 46.20.2892</title></head><body><div><h3><a
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" style=\"margin-right:10px;\"
+        href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.2892&amp;pdf=true\"
+        target=\"_blank\">PDF</a><!-- field: Citations -->RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.2892'>46.20.2892</a><!--
+        field: --></h3></div><div><h3><!-- field: CaptionsTitles -->Traffic infractions
+        for moving violations<span style=\"font-family:times new roman;\">\u2014</span>Suspension<span
+        style=\"font-family:times new roman;\">\u2014</span>Probation<span style=\"font-family:times
+        new roman;\">\u2014</span>Notice.<!-- field: --></h3></div><div><!-- field:
+        Text --><div style=\"text-indent:0.5in;\">(1) Whenever the official records
+        of the department show that a person has committed a traffic infraction for
+        a moving violation on three or more occasions within a one-year period, or
+        on four or more occasions within a two-year period, the department must suspend
+        the license of the driver for a period of 60 days and establish a period of
+        probation for one year to begin when the suspension ends. Prior to reinstatement
+        of a license, the person must complete a safe driving course as recommended
+        by the department. During the period of probation, the person must not be
+        convicted of any additional traffic infractions for moving violations. Any
+        traffic infraction for a moving violation committed during the period of probation
+        shall result in an additional 30-day suspension to run consecutively with
+        any suspension already being served.</div><div style=\"text-indent:0.5in;\">(2)
+        When a person has committed a traffic infraction for a moving violation on
+        two occasions within a one-year period or three occasions within a two-year
+        period, the department shall send the person a notice that an additional infraction
+        will result in suspension of the person's license for a period of 60 days.</div><div
+        style=\"text-indent:0.5in;\">(3) The department may not charge a reissue fee
+        at the end of the term of suspension under this section.</div><div style=\"text-indent:0.5in;\">(4)
+        For purposes of this section, multiple traffic infractions issued during or
+        as the result of a single traffic stop constitute one occasion.</div><!--
+        TextEnd --><!-- field: --></div><div style=\"margin-top:15pt;margin-bottom:0pt;\">[<!--
+        field: History --> <a href='https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session
+        Laws/House/1439-S.SL.pdf?cite=2025 c 23 s 7'>2025 c 23 s 7</a>;  <a href='https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session
+        Laws/Senate/5226-S.SL.pdf?cite=2021 c 240 s 7'>2021 c 240 s 7</a>.<!-- field:
+        -->]</div><!-- field: Notes --><div style=\"margin-top:0.25in;margin-bottom:0.25in;\"><h3>NOTES:</h3></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"text-indent:0.75in;\"><span style=\"font-weight:bold;\">Effective
+        date<span style=\"font-family:times new roman;\">\u2014</span>2025 c 23 ss
+        1-4 and 6-14:</span> See note following RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.04.480'>46.04.480</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"text-indent:0.75in;\"><span style=\"font-weight:bold;\">Effective
+        date<span style=\"font-family:times new roman;\">\u2014</span>2021 c 240:</span>
+        See note following RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.63.060'>46.63.060</a>.</div></div><!--
+        field: --><div><h3><a class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" style=\"margin-right:10px;\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.2892&amp;pdf=true\"
+        target=\"_blank\">PDF</a><!-- field: Citations -->RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.2892'>46.20.2892</a><!--
+        field: --></h3></div><div><h3><!-- field: CaptionsTitles -->Traffic infractions
+        for moving violations<span style=\"font-family:times new roman;\">\u2014</span>Suspension<span
+        style=\"font-family:times new roman;\">\u2014</span>Probation<span style=\"font-family:times
+        new roman;\">\u2014</span>Notice <span style=\"font-style:italic;\">(as amended
+        by 2025 c 175)</span>.<!-- field: --></h3></div><div><!-- field: Text --><div
+        style=\"text-indent:0.5in;\">(1) Whenever the official records of the department
+        show that a person has committed a traffic infraction for a moving violation
+        on three or more occasions within a one-year period, or on four or more occasions
+        within a two-year period, the department must suspend the license of the driver
+        for a period of 60 days and establish a period of probation for one ((<span
+        style=\"text-decoration:line-through;\">calendar</span>)) year to begin when
+        the suspension ends<span style=\"text-decoration:underline;\">, except as
+        provided in subsection (2) of this section</span>. Prior to reinstatement
+        of a license, the person must complete a safe driving course as recommended
+        by the department.</div><div style=\"text-indent:0.5in;\"><span style=\"text-decoration:underline;\">(2)
+        At any time after the department provides notice of a pending suspension under
+        subsection (1) of this section, a person may complete the safe driving course
+        mandated under subsection (1) of this section. The department must terminate
+        a suspension or pending suspension prior to the expiration of the 60-day period
+        when the department receives notice that the person has completed the safe
+        driving course, provided applicable requirements under RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.311'>46.20.311</a>
+        have been met and any other applicable licensing fees have been paid. The
+        department must establish a period of probation for one year to begin the
+        day the suspension or pending suspension is terminated. A suspension or pending
+        suspension may only be terminated early once every five years under this subsection.</span></div><div
+        style=\"text-indent:0.5in;\"><span style=\"text-decoration:underline;\">(3)</span>
+        During ((<span style=\"text-decoration:line-through;\">the</span>))<span style=\"text-decoration:underline;\">a</span>
+        period of probation, the person must not be convicted of any additional traffic
+        infractions for moving violations. Any traffic infraction for a moving violation
+        committed during the period of probation shall result in an additional 30-day
+        suspension to run consecutively with any suspension already being served.
+        <span style=\"text-decoration:underline;\">A person is not eligible for early
+        reinstatement under subsection (2) of this section for a probation violation
+        that occurs during the period of probation.</span></div><div style=\"text-indent:0.5in;\">((<span
+        style=\"text-decoration:line-through;\">(2)</span>))<span style=\"text-decoration:underline;\">(4)</span>
+        When a person has committed a traffic infraction for a moving violation on
+        two occasions within a one-year period or three occasions within a two-year
+        period, the department shall send the person a notice that an additional infraction
+        will result in suspension of the person's license for a period of 60 days.</div><div
+        style=\"text-indent:0.5in;\">((<span style=\"text-decoration:line-through;\">(3)</span>))<span
+        style=\"text-decoration:underline;\">(5)</span> The department may not charge
+        a reissue fee at the end of the term of suspension under this section.</div><div
+        style=\"text-indent:0.5in;\">((<span style=\"text-decoration:line-through;\">(4)</span>))<span
+        style=\"text-decoration:underline;\">(6)</span> For purposes of this section,
+        multiple traffic infractions issued during or as the result of a single traffic
+        stop constitute one occasion.</div><!-- TextEnd --><!-- field: --></div><div
+        style=\"margin-top:15pt;margin-bottom:0pt;\">[<!-- field: History --> <a href='https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session
+        Laws/House/1244-S.SL.pdf?cite=2025 c 175 s 1'>2025 c 175 s 1</a>;  <a href='https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session
+        Laws/Senate/5226-S.SL.pdf?cite=2021 c 240 s 7'>2021 c 240 s 7</a>.<!-- field:
+        -->]</div><!-- field: Notes --><div style=\"margin-top:0.25in;margin-bottom:0.25in;\"><h3>NOTES:</h3></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"text-indent:0.75in;\"><span style=\"font-weight:bold;\">Effective
+        date<span style=\"font-family:times new roman;\">\u2014</span>2025 c 175:</span>
+        \"This act takes effect April 1, 2026.\" [ <a href='https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session
+        Laws/House/1244-S.SL.pdf?cite=2025 c 175 s 3'>2025 c 175 s 3</a>.]</div></div><!--
+        field: --><div><h3><a class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all
+        ui-mini\" style=\"margin-right:10px;\" href=\"http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.2892&amp;pdf=true\"
+        target=\"_blank\">PDF</a><!-- field: Citations -->RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.2892'>46.20.2892</a><!--
+        field: --></h3></div><div><h3><!-- field: CaptionsTitles -->Traffic infractions
+        for moving violations<span style=\"font-family:times new roman;\">\u2014</span>Suspension<span
+        style=\"font-family:times new roman;\">\u2014</span>Probation<span style=\"font-family:times
+        new roman;\">\u2014</span>Notice <span style=\"font-style:italic;\">(as amended
+        by 2025 c 228)</span>. <span style=\"font-style:italic;\">(Effective January
+        1, 2029.)</span><!-- field: --></h3></div><div><!-- field: Text --><div style=\"text-indent:0.5in;\">(1)<span
+        style=\"text-decoration:underline;\">(a)</span> Whenever the official records
+        of the department show that a person has committed a traffic infraction for
+        a moving violation on three or more occasions within a one-year period, or
+        on four or more occasions within a two-year period, the department must suspend
+        the license of the driver for a period of 60 days and establish a period of
+        probation for one calendar year to begin when the suspension ends. Prior to
+        reinstatement of a license, the person must complete a safe driving course
+        as recommended by the department. During the period of probation, <span style=\"text-decoration:underline;\">and
+        subject to the requirements of (b) of this subsection,</span> the person must
+        not be convicted of any additional traffic infractions for moving violations.
+        Any traffic infraction for a moving violation committed during the period
+        of probation shall result in an additional 30-day suspension to run consecutively
+        with any suspension already being served.</div><div style=\"text-indent:0.5in;\"><span
+        style=\"text-decoration:underline;\">(b)</span><span style=\"text-decoration:underline;\">(i)
+        During the first 120 days of the period of probation, following the period
+        of suspension for an accumulation of moving violations under this section
+        in which one or more of the violations is for excessive speeding, as defined
+        in RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.04.16991'>46.04.16991</a>,
+        the person may not operate a vehicle upon which a properly functioning intelligent
+        speed assistance device has not been installed. The operation of a vehicle
+        without such a properly functioning intelligent speed assistance device is
+        a traffic infraction.</span></div><div style=\"text-indent:0.5in;\">(2) When
+        a person has committed a traffic infraction for a moving violation on two
+        occasions within a one-year period or three occasions within a two-year period,
+        the department shall send the person a notice that an additional infraction
+        will result in suspension of the person's license for a period of 60 days.</div><div
+        style=\"text-indent:0.5in;\">(3) The department may not charge a reissue fee
+        at the end of the term of suspension under this section.</div><div style=\"text-indent:0.5in;\">(4)
+        For purposes of this section, multiple traffic infractions issued during or
+        as the result of a single traffic stop constitute one occasion.</div><div
+        style=\"text-indent:0.5in;\"><span style=\"text-decoration:underline;\">(5)
+        A person who is required to operate a motor vehicle with an intelligent speed
+        assistance device under subsection (1) of this section remains exclusively
+        responsible for operation of the motor vehicle in a safe and lawful manner
+        at all times. The obligation under subsection (1) of this section to use an
+        intelligent speed assistance device is not a defense or mitigating circumstance
+        to a violation of rules of the road, as set forth in law.</span></div><!--
+        TextEnd --><!-- field: --></div><div style=\"margin-top:15pt;margin-bottom:0pt;\">[<!--
+        field: History --> <a href='https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session
+        Laws/House/1596-S.SL.pdf?cite=2025 c 228 s 12'>2025 c 228 s 12</a>;  <a href='https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session
+        Laws/Senate/5226-S.SL.pdf?cite=2021 c 240 s 7'>2021 c 240 s 7</a>.<!-- field:
+        -->]</div><!-- field: Notes --><div style=\"margin-top:0.25in;margin-bottom:0.25in;\"><h3>NOTES:</h3></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"text-indent:0.75in;\"><span style=\"font-weight:bold;\">Reviser's
+        note:</span><span> RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.2892'>46.20.2892</a>
+        was amended twice during the 2025 legislative session, each without reference
+        to the other. For rule of construction concerning sections amended more than
+        once during the same legislative session, see RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=1.12.025'>1.12.025</a>.</span></div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"text-indent:0.75in;\"><span style=\"font-weight:bold;\">Intent<span
+        style=\"font-family:times new roman;\">\u2014</span>Finding<span style=\"font-family:times
+        new roman;\">\u2014</span>Short title<span style=\"font-family:times new roman;\">\u2014</span>Effective
+        date<span style=\"font-family:times new roman;\">\u2014</span>2025 c 228:</span>
+        See notes following RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.20.760'>46.20.760</a>.</div></div><div
+        style=\"margin-bottom:0.2in;\"><div style=\"text-indent:0.75in;\"><span style=\"font-weight:bold;\">Effective
+        date<span style=\"font-family:times new roman;\">\u2014</span>2021 c 240:</span>
+        See note following RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.63.060'>46.63.060</a>.</div></div><!--
+        field: --></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '13986'
+      content-type:
+      - text/html
+      date:
+      - Tue, 29 Dec 2026 01:44:19 GMT
+      etag:
+      - '"716e7d433362dd1:0"'
+      last-modified:
+      - Thu, 22 Oct 2026 14:40:20 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1
