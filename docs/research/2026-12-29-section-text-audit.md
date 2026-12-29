@@ -28,6 +28,10 @@ offline, from the listings and digests the raw store already held.
 1. **A chapter's directory holds its digest and one file per section in force.** The four
    listings name 170 section files (16, 59, 10 and 85), and every name read. None is
    for a section its digest calls repealed: 608 such rows, no file.
+   *Added after the first live run:* some WAC chapters outside the sample (4-30, 16-19) also list
+   heading files, named `-009999 SUBCAPTION`. They are article markers, not sections. The first
+   night kept those it met as sections; the copies stay in the text store and are asked for no
+   more.
 2. **A few sections in force have no file.** Chapter 296-17's digest lists 62 current sections and
    its directory holds 59: 296-17-880, -890 and -895 are missing. The harvest counts these
    (`no_file`) and doesn't call them a fault.
