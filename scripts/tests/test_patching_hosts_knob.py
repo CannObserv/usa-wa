@@ -28,6 +28,7 @@ import json
 import re
 import shutil
 import subprocess
+from fnmatch import fnmatch
 from pathlib import Path
 
 import pytest
@@ -274,9 +275,26 @@ def test_every_other_window_is_a_listed_temporary_one() -> None:
 def test_tailscale_is_followed_scoped_and_its_own_step() -> None:
     """Followed in the maintenance lane, scoped by the pin file, and held: its
     postinst restarts tailscaled, so it is approved on its own (3(a))."""
-    assert _named("origin") == [["pkgs.tailscale.com", "follow"]]
+    assert ["pkgs.tailscale.com", "follow"] in _named("origin")
     assert ["tailscale", "tailscale"] in _named("hold")
     assert (DEPLOY / "apt-preferences.d" / "tailscale.pref").is_file()
+
+
+def test_gh_is_followed_scoped_and_never_held() -> None:
+    """Followed and scoped like Tailscale, but no service runs it, so nothing restarts
+    and the bulk step takes it (#820). A hold is one or more globs, then its step's name."""
+    assert ["cli.github.com", "follow"] in _named("origin")
+    held = [glob for *globs, _step in _named("hold") for glob in globs]
+    assert not [glob for glob in held if fnmatch("gh", glob)]
+    assert (DEPLOY / "apt-preferences.d" / "github-cli.pref").is_file()
+
+
+def test_no_other_origin_is_followed() -> None:
+    """Each third-party origin is the owner's decision, with its own pin file."""
+    assert sorted(words[0] for words in _named("origin")) == [
+        "cli.github.com",
+        "pkgs.tailscale.com",
+    ]
 
 
 def test_the_checkout_tree_is_owned_by_this_repo() -> None:

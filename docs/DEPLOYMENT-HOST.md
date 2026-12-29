@@ -3,8 +3,8 @@
 Split out of [`DEPLOYMENT.md`](DEPLOYMENT.md), which keeps the unit table, alerting, DB
 roles and the lifecycle table. These are the ways the shared host breaks units that are
 themselves correct — a feature branch left checked out (#87), a worktree restamping the
-shared venv (#279), memory exhaustion (#389), a full disk (#394), apt restarting services
-mid-patch (#430) — and what guards each. Losing the host itself is
+shared venv (#279), memory exhaustion (#389), a full disk (#394) — and what guards each.
+OS package updates are [PATCHING.md](PATCHING.md)'s. Losing the host itself is
 [RECOVERY.md](RECOVERY.md)'s: the nightly backup to GCS, and the restore in [RECOVERY-RESTORE.md](RECOVERY-RESTORE.md) (#434).
 The disk-GC commands came here from [`COMMANDS.md`](COMMANDS.md).
 The Dependabot recipe came here from [`DEPLOYMENT.md`](DEPLOYMENT.md) (#526).
@@ -228,41 +228,6 @@ systemctl status earlyoom                          # hourly `mem avail:` report 
 tr '\0' '\n' < /proc/$(systemctl show earlyoom -p MainPID --value)/cmdline
 sysctl vm.min_free_kbytes
 ```
-
-## OS updates (#497)
-
-This image masks the apt timers, and `APT::Periodic::Enable` is `0`, so nothing patches the host
-unattended. Posture `scheduled`: a weekly (monthly until 2026-11-29), owner-approved run under
-the vendored `patching-hosts` skill (its `SKILL.md`, "The run"), in the knob's window. What only the
-owner knows — the window, quiet ranges, the backup standing in for a dump, the caller — is the knob
-[`.skills/patching-hosts`](../.skills/patching-hosts), pinned by
-`scripts/tests/test_patching_hosts_knob.py`: move a timer without its quiet range and the suite
-fails. Step 0, by hand: #430.
-
-Two host files, both tracked and tested:
-
-- **needrestart list-only** (`deploy/needrestart.conf.d/usa-wa.conf`,
-  `test_needrestart_dropin.py`). Without it apt's `needrestart -m u` hook runs in Ubuntu mode and
-  **restarts services by itself**, Postgres and `usa-wa` included. It does not cover
-  `postgresql-16`'s own prerm/postinst, which bounce the cluster: the skill holds that package as
-  its own step.
-- **Tailscale scoped** (`deploy/apt-preferences.d/tailscale.pref`, `test_tailscale_apt_pin.py`):
-  the origin is followed in the maintenance lane, so the site sits below Ubuntu and only
-  `tailscale` and its keyring above. Tailscale's own auto-update is off on the node and the
-  tailnet.
-
-```bash
-sudo install -m 644 deploy/needrestart.conf.d/usa-wa.conf /etc/needrestart/conf.d/
-sudo needrestart -m u -r l -b    # must print "Disabling Ubuntu mode"; restarts nothing
-sudo install -m 644 deploy/apt-preferences.d/tailscale.pref /etc/apt/preferences.d/
-apt-cache policy tailscale       # candidate at 600; the site's release lines at 100
-bash skills/patching-hosts/scripts/read-knob.sh --host "$(hostname)"   # findings: []
-```
-
-**After a run that upgrades `systemd`,** which re-executes PID1, read
-`systemd-analyze get-log-target`: a re-exec with the #520 drop-in in place is
-unmeasured (CannObserv/provisioner#67). `journal-or-kmsg` is the pass; `console`
-is a finding: reopen provisioner#62 with the reading.
 
 ## Dependency updates (#499)
 

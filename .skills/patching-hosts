@@ -70,6 +70,10 @@ backup usa-wa-backup.service postgresql@16-main
 # for the tailnet: updates come only through this lane.
 origin pkgs.tailscale.com follow
 hold tailscale tailscale
+# GitHub's CLI from GitHub's own repo (#820), scoped by
+# deploy/apt-preferences.d/github-cli.pref. Only agent sessions and the vendored
+# skills run it, so nothing restarts and it needs no hold: the bulk takes it.
+origin cli.github.com follow
 
 # --- who is told ----------------------------------------------------------
 # power-map pulls the published datasets at 09:00 (docs/PIPELINE-PUBLICATION.md).

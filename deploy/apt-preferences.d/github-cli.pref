@@ -1,0 +1,13 @@
+# #820: GitHub's apt origin is *follow*, scoped to gh, as tailscale.pref scopes
+# Tailscale's. The gh pin is required: at the catch-all's 100, Ubuntu's 2.45.0
+# wins at 500. Installed with its source and key: docs/PATCHING.md.
+#
+# A .pref extension or none: apt ignores any other file in preferences.d.
+
+Package: *
+Pin: origin cli.github.com
+Pin-Priority: 100
+
+Package: gh
+Pin: origin cli.github.com
+Pin-Priority: 600
