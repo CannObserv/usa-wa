@@ -54,6 +54,13 @@ title is unreadable; a title listing naming nothing is too, until the same bytes
 since the anchor: a title with nothing in it, ``empty_titles`` (finding 4). No resource is
 asked twice in one run. Manifests close every :data:`CHUNK` entries, so a crash loses little.
 
+**The WAC goes first, and has a calendar** (#792). Whichever codes have moved, the WAC's work is
+done before the RCW's (:data:`SWEEP_ORDER`): a full sweep takes it six nights, and the next
+publication can come in seven. Its updates fall a week after each Register issue
+(:mod:`usa_wa_common.register_calendar`). Both codes are still probed every night, since an update
+can come a week early and the RCW keeps no calendar; the calendar says when one is **overdue**: a
+week late, which degrades every refresh until it comes. In :data:`HOLDS` the refresh only probes.
+
 **A listed chapter its title's digest doesn't name, or heads as formerly codified, is never
 asked** (its directory outlived it; ``CodeState.leftovers``): the summary lists it ``leftover``,
 and it degrades nothing.
@@ -63,7 +70,8 @@ and it degrades nothing.
 
 Exit ``0``: complete, paused at a cap or the budget, or deferred to the backfill. Exit ``4``
 (:data:`~clearinghouse_core.job.EXIT_DEGRADED`): a probe failed or was unreadable, a listing was
-unreadable, or a fetch failed (each is asked again next run), or a digest was found absent.
+unreadable, or a fetch failed (each is asked again next run), a digest was found absent, or the
+WAC's update is overdue.
 Exit ``1``: a backfill found the lock held, or a crash.
 """
 
@@ -73,7 +81,7 @@ import argparse
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -91,6 +99,7 @@ from clearinghouse_core.rawstore import (
 )
 from usa_wa_adapter_legislature.committee_actions.raw_backfill import exclusive_lock
 from usa_wa_adapter_legislature.ocrfiles.coverage import (
+    CODE,
     OCR_CODE_BY_CITE,
     OCR_CODES,
     STATUTE,
@@ -146,6 +155,8 @@ from usa_wa_adapter_legislature.ocrfiles.transport import (
     RequestLimitReached,
     configure_ocrfiles_rate_limit,
 )
+from usa_wa_common.legislative_calendar import SITE_TZ
+from usa_wa_common.register_calendar import overdue_wac_update
 
 logger = get_logger(__name__)
 
@@ -177,6 +188,14 @@ BACKFILL_LIMIT = 100
 #: seven), at the cost of a ten-day wait once the timer is disabled (review round 4).
 BACKFILL_RETIRED_HOURS = 240
 
+#: The codes in the order their work is done, whatever order they are named in (#792).
+SWEEP_ORDER: tuple[OcrCode, ...] = (CODE, STATUTE)
+
+#: UTC days the refresh only probes, first and last included: the 2027 term change's freeze, whose
+#: first nightly after is 01-14's. What is held stays published, and a sweep begun before goes on
+#: after.
+HOLDS: tuple[tuple[date, date], ...] = ((date(2027, 1, 8), date(2027, 1, 13)),)
+
 #: Entries per manifest: a crash loses at most this many records (the objects stay).
 CHUNK = 50
 
@@ -195,6 +214,11 @@ DEFERRED_BACKFILL_RUNNING = "the backfill is running"
 def lock_path(root: Path | str) -> Path:
     """The one lock both modes take."""
     return RawStore(root, STATUTE.slug).source_dir / LOCK_NAME
+
+
+def held_until(day: date) -> date | None:
+    """The last day of the hold ``day`` falls in, or ``None``."""
+    return next((last for first, last in HOLDS if first <= day <= last), None)
 
 
 def _utc_now() -> datetime:
@@ -228,7 +252,8 @@ class OcrHarvestSummary:
     @property
     def degraded(self) -> bool:
         """A probe failed or unreadable, a listing unreadable, a fetch failed, a digest found
-        absent, a digest whose newest answer doesn't read, or a code stranded."""
+        absent, a digest whose newest answer doesn't read, a code stranded, or an update
+        overdue."""
         return any(
             out["probe"] in (PROBE_FAILED, PROBE_UNREADABLE)
             or out["unreadable"]
@@ -236,6 +261,7 @@ class OcrHarvestSummary:
             or out["absent"]
             or out["unparsed"]
             or out["stranded"]
+            or out["overdue"]
             for out in self.codes.values()
         )
 
@@ -248,6 +274,7 @@ def _outcome() -> dict[str, Any]:
         "anchor_at": None,
         "deferred": None,
         "stranded": False,
+        "overdue": None,
         "fetched": 0,
         "new": 0,
         "not_modified": 0,
@@ -492,6 +519,24 @@ class _CodeHarvest:
             return False
         return True
 
+    def check_overdue(self, anchor: Anchor, at: datetime) -> None:
+        """Whether the WAC's newest update hasn't come (#792). The RCW keeps no calendar."""
+        if self.code != CODE:
+            return
+        today = at.astimezone(SITE_TZ).date()
+        due = overdue_wac_update(today, anchor.info.currency_date)
+        if due is None:
+            return
+        self.out["overdue"] = due.isoformat()
+        logger.warning(
+            "ocrfiles_publication_overdue",
+            extra={
+                "code": self.code.cite,
+                "due": due.isoformat(),
+                "currency_date": anchor.info.currency_date.isoformat(),
+            },
+        )
+
     # -- listings ---------------------------------------------------------------------------
 
     async def _listing(
@@ -660,6 +705,7 @@ async def harvest_ocrfiles_raw(
     backfill_running = backfilled is not None and backfilled >= _stamp(
         at - timedelta(hours=BACKFILL_RETIRED_HOURS)
     )
+    held = held_until(at.astimezone(UTC).date())
     summary = OcrHarvestSummary(mode=mode, max_requests=cap, daily_cap=daily_cap, daily_used=used)
     daily_left = max(daily_cap - used, 0)
     if daily_left <= cap:
@@ -684,10 +730,15 @@ async def harvest_ocrfiles_raw(
         anchors: dict[str, Anchor | None] = {}
         try:
             for harvest in harvests:
-                anchors[harvest.code.cite] = await harvest.probe()
-            for harvest in harvests:
+                anchors[harvest.code.cite] = anchor = await harvest.probe()
+                if anchor is not None and mode == MODE_REFRESH:
+                    harvest.check_overdue(anchor, at)
+            for harvest in sorted(harvests, key=lambda h: SWEEP_ORDER.index(h.code)):
                 anchor = anchors[harvest.code.cite]
                 if anchor is None:
+                    continue
+                if mode == MODE_REFRESH and held is not None:
+                    harvest.out["deferred"] = f"held until {held.isoformat()}"
                     continue
                 if mode == MODE_REFRESH and _defer(
                     harvest, backfill_limit, backfilled, backfill_running
@@ -830,7 +881,7 @@ def main(argv: list[str] | None = None) -> int:
 
     Exit ``0`` complete, paused or the other mode's · ``1`` a backfill found the lock held, or a
     crash · ``4`` (:data:`~clearinghouse_core.job.EXIT_DEGRADED`) a probe, listing or fetch
-    failed, or a digest was found absent.
+    failed, a digest was found absent, or the WAC's update is overdue.
     """
     return run_job(
         JOB_SLUG,
