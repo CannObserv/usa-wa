@@ -1,4 +1,4 @@
-"""The WAC section-text unit (#762): 02:00Z daily, clear of the disk GC and the pipeline.
+"""The WAC and RCW section-text unit (#762): 02:00Z daily, clear of the disk GC and the pipeline.
 
 It runs ``section_text.harvest`` bare of caps, so the harvest's own defaults are what production
 runs: 8,000 requests a UTC day. Pinned by driving ``main()`` with the unit's argv and by checking
@@ -25,7 +25,7 @@ SERVICE = DEPLOY / "usa-wa-section-text.service"
 TIMER = DEPLOY / "usa-wa-section-text.timer"
 MODULE = "usa_wa_adapter_legislature.section_text.harvest"
 
-#: What the first full copy and each publication's changes may take of a UTC day.
+#: What both codes' first copies and each publication's changes may take of a UTC day.
 PER_DAY = 8000
 
 #: The canonical disk GC's daily run (``cannobserv-disk-gc.timer``, not in this repo).

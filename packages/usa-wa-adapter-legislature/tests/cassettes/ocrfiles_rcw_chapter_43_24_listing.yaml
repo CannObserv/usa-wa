@@ -1,0 +1,60 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/
+  response:
+    body:
+      string: "<html><head><title>lawfilesext.leg.wa.gov - /Law/RCW/RCW  43  TITLE/RCW
+        \ 43 . 24  CHAPTER/</title></head><body><H1>lawfilesext.leg.wa.gov - /Law/RCW/RCW
+        \ 43  TITLE/RCW  43 . 24  CHAPTER/</H1><hr>\r\n\r\n<pre><A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/\">[To
+        Parent Directory]</A><br><br>10/22/2026  6:28 AM        26890 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20%20CHAPTER.htm\">RCW
+        \ 43 . 24  CHAPTER.htm</A><br> 7/12/2024 12:30 PM          917 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.001.htm\">RCW
+        \ 43 . 24 .001.htm</A><br> 7/12/2024 12:30 PM         1219 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.005.htm\">RCW
+        \ 43 . 24 .005.htm</A><br> 7/12/2024 12:30 PM         3288 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.016.htm\">RCW
+        \ 43 . 24 .016.htm</A><br> 7/12/2024 12:30 PM         2990 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.020.htm\">RCW
+        \ 43 . 24 .020.htm</A><br> 7/12/2024 12:30 PM         1747 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.023.htm\">RCW
+        \ 43 . 24 .023.htm</A><br> 7/12/2024 12:30 PM         1311 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.030.htm\">RCW
+        \ 43 . 24 .030.htm</A><br> 7/12/2024 12:30 PM         1918 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.040.htm\">RCW
+        \ 43 . 24 .040.htm</A><br> 7/12/2024 12:30 PM         5328 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.060.htm\">RCW
+        \ 43 . 24 .060.htm</A><br> 7/12/2024 12:30 PM         2055 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.065.htm\">RCW
+        \ 43 . 24 .065.htm</A><br> 7/12/2024 12:30 PM         3074 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.080.htm\">RCW
+        \ 43 . 24 .080.htm</A><br> 7/12/2024 12:30 PM         1663 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.084.htm\">RCW
+        \ 43 . 24 .084.htm</A><br> 7/12/2024 12:30 PM         3025 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.086.htm\">RCW
+        \ 43 . 24 .086.htm</A><br> 7/12/2024 12:30 PM         1703 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.090.htm\">RCW
+        \ 43 . 24 .090.htm</A><br> 7/12/2024 12:30 PM         3385 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.112.htm\">RCW
+        \ 43 . 24 .112.htm</A><br> 7/12/2024 12:30 PM         1316 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.115.htm\">RCW
+        \ 43 . 24 .115.htm</A><br> 7/12/2024 12:30 PM         3811 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.120.htm\">RCW
+        \ 43 . 24 .120.htm</A><br> 7/12/2024 12:30 PM         1789 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.125.htm\">RCW
+        \ 43 . 24 .125.htm</A><br>10/22/2026  6:38 AM         4598 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.130.htm\">RCW
+        \ 43 . 24 .130.htm</A><br> 7/12/2024 12:30 PM         2691 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.140.htm\">RCW
+        \ 43 . 24 .140.htm</A><br>10/22/2026  6:38 AM        21040 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.150.htm\">RCW
+        \ 43 . 24 .150.htm</A><br> 7/12/2024 12:30 PM         1810 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.170.htm\">RCW
+        \ 43 . 24 .170.htm</A><br> 7/12/2024 12:30 PM         1782 <A HREF=\"/Law/RCW/RCW%20%2043%20%20TITLE/RCW%20%2043%20.%2024%20%20CHAPTER/RCW%20%2043%20.%2024%20.175.htm\">RCW
+        \ 43 . 24 .175.htm</A><br></pre><hr></body></html>"
+    headers:
+      content-length:
+      - '4224'
+      content-type:
+      - text/html; charset=UTF-8
+      date:
+      - Tue, 29 Dec 2026 01:44:04 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

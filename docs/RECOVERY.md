@@ -17,9 +17,9 @@ Two things could not be rebuilt from anything else:
 | **The raw store** | `USA_WA_RAW_ROOT` (`raw/`, ~52 MB) | The input every dataset is rebuilt from. Re-harvesting does not reproduce it: sources drift and disappear, which is why it is archival (#54). Since #412 it also holds every operator attestation's body (`usa_wa_operator`). |
 
 **The text store** (#748) is the third, in its own bucket: `USA_WA_TEXT_ROOT` (`text/`) holds
-bill and amendment documents, and every WAC section's page (#762), one gzipped file per distinct
+bill and amendment documents, and every WAC and RCW section's page (#762), one gzipped file per distinct
 text. The current files could be fetched again (all of the bills' history is about 180,000, five
-weeks at 5,000 a day; the WAC about 52,000, a week), but not a text since replaced, or a repealed
+weeks at 5,000 a day; the WAC and the RCW about 52,000 each, a week apiece), but not a text since replaced, or a repealed
 section's. § The text store.
 
 **Published history** (#670) is the fourth. The current datasets rebuild, but not the versions

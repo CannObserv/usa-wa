@@ -498,7 +498,8 @@ own approval.
   - **The WAC's, now** (owner, 2026-12-29, #762): the WAC changes twice a month and each
     publication overwrites the last, so every one missed is lost. It starts before the session, and
     each publication's changes are fetched through it: current state, not history.
-  - The RCW's stays as above.
+  - **The RCW's, straight after it** (owner, 2026-12-29): under the same daily cap, ending about the
+    day the session opens. Its pages print the effective dates the index lacks.
 
 ## P2: text and the versions manifest
 
@@ -509,7 +510,7 @@ own approval.
 
 The first run fetches them all. Article markers (`*999`) are skipped.
 
-**Built for the WAC** (#762, `section_text/`; audit:
+**Built for both codes** (#762, `section_text/`; audit:
 [2026-12-29](../research/2026-12-29-section-text-audit.md)). Two rules the audit added:
 
 - a listed date is read at the UTC offset in force when the listing was asked for;
