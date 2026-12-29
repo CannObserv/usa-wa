@@ -498,13 +498,13 @@ that label on the first day of session: so a meeting takes the biennium in sessi
 Until 1.2.0 they followed the filing window.
 
 **Their agendas** (`conformed/agendas.py`: two datasets, 1.0.0, one file per biennium) join on
-`agenda_id`. Each is the agenda as WSL last answered, an upcoming meeting's included (owner, 2026-12-29): a night's publish
-shows the newest version, as `committee_meetings` does. Earlier versions stay in the raw store
-and aren't in these rows (#815).
+`agenda_id`. Each is the agenda as WSL last answered, an upcoming meeting's included (owner,
+2026-12-29): a night's publish shows the newest version, as `committee_meetings` does. Earlier
+versions stay in the raw store and aren't in these rows (#815).
 
 - **`committee_meeting_agendas`**, keyed `agenda_id`: every agenda WSL answered for. `item_count` 0
   listed nothing, as every cancelled meeting's does; a meeting with no row here has not been asked
-  about yet.
+  about yet, or no answer of its could be read.
 - **`committee_meeting_items`**, keyed `(agenda_id, position)`: its items in the answer's order, each
   with its bill through `bill_versions` on the item's own `(item_biennium, bill_id)`.
   `committee_meeting_items_bill_unmatched` warns on a version we don't hold.
@@ -516,8 +516,8 @@ bill and all match; 7,150 carry its `long_description` word for word. The first 
 **no agenda has yet named a pre-filed bill before its session opened**: December and early January
 held none.
 
-Each meeting row carries its own wire
-(`source`, `resource_id`), as the legislation datasets' do, so neither is a `citations` entity.
+Each row of all four carries its own wire (`source`, `resource_id`), as the legislation datasets'
+do, so none is a `citations` entity.
 Coverage starts 1999-01-01, so 1997-98's file holds only the first days of January 1999. The twelve bienniums before 2023
 were fetched once, on 2026-12-27 (#797, `wsl-meetings-backfill`), and landed apart. Their rows are looser:
 `agency` is null on 141, `committee_type` is null on 989 and free text on others until 2017-18.

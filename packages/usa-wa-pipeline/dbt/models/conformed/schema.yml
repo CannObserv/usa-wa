@@ -302,7 +302,7 @@ models:
       - name: committee_wsl_id
         data_tests: [not_null]
   - name: committee_meeting_agendas
-    description: "One row per agenda WSL answered for (#67), keyed agenda_id, as WSL last answered: item_count 0 listed nothing; a committee_meetings row absent here has not been asked for yet. Published, partitioned by biennium. Key in tests/."
+    description: "One row per agenda WSL answered for (#67), keyed agenda_id, as WSL last answered: item_count 0 listed nothing; a committee_meetings row absent here has not been asked for yet, or no answer of its could be read. Published, partitioned by biennium. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]
