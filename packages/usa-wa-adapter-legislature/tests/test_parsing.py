@@ -15,6 +15,7 @@ import yaml
 
 from usa_wa_adapter_legislature import parsing
 from usa_wa_adapter_legislature.parsing import (
+    UnreadableWireError,
     parse_bill_sponsors,
     parse_committee_executive_actions,
     parse_committee_meeting_items,
@@ -230,6 +231,13 @@ def test_a_cancelled_meetings_agenda_parses_to_nothing() -> None:
     )
     assert wire
     assert parse_committee_meeting_items(wire) == parse_committee_meeting_items(b"") == []
+
+
+def test_an_agenda_answer_cut_short_is_unreadable_by_name(no_network) -> None:
+    """#67: the capture keeps such an answer, so staging needs one error to catch."""
+    wire = _stored_envelope("committee_meeting_service_get_committee_meeting_items_34300.yaml")
+    with pytest.raises(UnreadableWireError):
+        parse_committee_meeting_items(wire[: len(wire) // 2])
 
 
 def test_an_empty_wire_names_no_agenda() -> None:

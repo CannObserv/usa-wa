@@ -19,6 +19,7 @@ def _agenda(agenda_id="1", item_count=1):
     return {
         "agenda_id": agenda_id,
         "item_count": item_count,
+        "unreadable": item_count is None,
         "source": "usa_wa_legislature",
         "resource_id": f"committee-meeting-items:{agenda_id}",
     }
@@ -63,6 +64,11 @@ def test_an_upcoming_meetings_agenda_is_conformed_as_it_stands() -> None:
 
 def test_an_agenda_of_a_meeting_we_do_not_hold_is_left_to_its_warning() -> None:
     assert _agendas(_agenda("99")) == [] and _items(_item("99")) == []
+
+
+def test_an_agenda_never_read_is_not_published_as_an_empty_one() -> None:
+    assert _agendas(_agenda(item_count=None)) == []
+    assert "unreadable" not in agendas.AGENDA_SCHEMA
 
 
 def test_a_bill_resolves_on_the_items_own_biennium() -> None:

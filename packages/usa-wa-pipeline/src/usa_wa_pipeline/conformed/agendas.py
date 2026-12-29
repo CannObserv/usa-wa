@@ -8,7 +8,8 @@ lookup on its **own** ``(item_biennium, bill_id)``, never a parse of the id.
 publish shows the newest answer, as ``committee_meetings`` does. The versions before it stay in the
 raw store, every one, and are not in these rows (#815).
 An agenda whose meeting ``committee_meetings`` does not hold has no biennium, so no row here:
-``stg_wsl_meeting_agendas_meeting_unknown`` names it.
+``stg_wsl_meeting_agendas_meeting_unknown`` names it. Nor has one no answer of which could be
+read: a row would say it listed nothing. ``stg_wsl_meeting_agendas_unreadable`` names it.
 """
 
 from __future__ import annotations
@@ -20,7 +21,10 @@ from usa_wa_pipeline.staging.agendas import AGENDA_ITEM_SCHEMA as STAGED_ITEM_SC
 from usa_wa_pipeline.staging.agendas import AGENDA_SCHEMA as STAGED_AGENDA_SCHEMA
 from usa_wa_pipeline.staging.common import PROVENANCE_SCHEMA
 
-AGENDA_SCHEMA = {"biennium": "VARCHAR", **STAGED_AGENDA_SCHEMA}
+AGENDA_SCHEMA = {
+    "biennium": "VARCHAR",
+    **{c: t for c, t in STAGED_AGENDA_SCHEMA.items() if c != "unreadable"},
+}
 AGENDA_ITEM_SCHEMA = {
     "biennium": "VARCHAR",
     **{c: t for c, t in STAGED_ITEM_SCHEMA.items() if c not in PROVENANCE_SCHEMA},
@@ -41,9 +45,12 @@ def agenda_rows(
     """Staged agendas → ``committee_meeting_agendas`` rows, in staged order."""
     bienniums = _bienniums(meetings)
     return [
-        {"biennium": bienniums[agenda["agenda_id"]], **agenda}
+        {
+            column: bienniums[agenda["agenda_id"]] if column == "biennium" else agenda[column]
+            for column in AGENDA_SCHEMA
+        }
         for agenda in staged
-        if agenda["agenda_id"] in bienniums
+        if agenda["agenda_id"] in bienniums and agenda["item_count"] is not None
     ]
 
 

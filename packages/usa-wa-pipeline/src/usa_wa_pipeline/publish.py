@@ -847,7 +847,8 @@ _AGENDA_KEY: dict[str, FieldDoc] = {
     ),
     "agenda_id": FieldDoc(
         "WSL's AgendaId, the meeting's; joins committee_meetings. A meeting with no row in "
-        "committee_meeting_agendas has not been asked for yet, which is not an empty agenda."
+        "committee_meeting_agendas has not been asked for yet, or its answer could not be read; "
+        "neither is an empty agenda."
     ),
 }
 

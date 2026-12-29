@@ -217,11 +217,11 @@ models:
       - name: committee_wsl_id
         data_tests: [not_null]
   - name: stg_wsl_meeting_agendas
-    description: "One row per agenda WSL answered for (#67), from the newest committee-meeting-items:* wire; item_count 0 is an agenda that listed nothing. One whose meeting is unknown warns (stg_wsl_meeting_agendas_meeting_unknown, tests/). Key in tests/. Internal."
+    description: "One row per agenda WSL answered for (#67), from the newest committee-meeting-items:* wire; item_count 0 is an agenda that listed nothing. One whose newest answer can't be read is unreadable, stands as last read (null item_count if never) and warns (stg_wsl_meeting_agendas_unreadable, tests/). One whose meeting is unknown warns (stg_wsl_meeting_agendas_meeting_unknown, tests/). Key in tests/. Internal."
     columns:
       - name: agenda_id
         data_tests: [not_null]
-      - name: item_count
+      - name: unreadable
         data_tests: [not_null]
   - name: stg_wsl_meeting_agenda_items
     description: "One row per item of those answers (#67), keyed (agenda_id, position): position is the 1-based place in the answer, since an item has no id and item_order repeats. item_biennium is the item's own. Key in tests/. Internal."
