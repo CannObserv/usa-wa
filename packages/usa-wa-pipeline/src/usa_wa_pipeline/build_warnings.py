@@ -108,6 +108,10 @@ INFORMATIONAL_NODES: dict[str, str] = {
         "the may tier lists every seat pair whose outer bounds overlap (#501 D7): "
         "power-map's cross-check, never empty; the certain tier is the gate"
     ),
+    "test.usa_wa_pipeline.stg_wsl_meeting_agendas_meeting_unknown": (
+        "an agenda whose meeting was posted and withdrawn between two nightlies (#67): the "
+        "nightly's list never held it, so it would warn every night from then on"
+    ),
 }
 
 

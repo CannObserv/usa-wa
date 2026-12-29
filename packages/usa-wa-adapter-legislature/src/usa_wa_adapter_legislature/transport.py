@@ -380,6 +380,9 @@ class WSLClient:
     def _parse_committee_meetings_sync(self, wire: bytes) -> list[dict[str, Any]]:
         return self._replay("GetCommitteeMeetings", wire)
 
+    def _parse_committee_meeting_items_sync(self, wire: bytes) -> list[dict[str, Any]]:
+        return self._replay("GetCommitteeMeetingItems", wire)
+
     def _parse_committees_sync(self, wire: bytes) -> list[dict[str, Any]]:
         return self._replay("GetCommittees", wire)
 

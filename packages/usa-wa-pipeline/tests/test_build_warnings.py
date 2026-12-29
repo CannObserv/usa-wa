@@ -47,12 +47,14 @@ CLEAN = _results(
 
 
 MAY_TIER = "test.usa_wa_pipeline.assignments_seat_occupancy_may"
+#: #67: a meeting posted and withdrawn between two nightlies stays unknown to them for good.
+UNKNOWN_MEETING = "test.usa_wa_pipeline.stg_wsl_meeting_agendas_meeting_unknown"
 
 
-def test_the_may_tier_is_the_one_informational_node() -> None:
+def test_the_informational_nodes_are_these_two() -> None:
     """#501 correction 2: the may tier is never empty, so failing the stage on it
     would email every night. It is named here, once, and nothing else is."""
-    assert set(INFORMATIONAL_NODES) == {MAY_TIER}
+    assert set(INFORMATIONAL_NODES) == {MAY_TIER, UNKNOWN_MEETING}
     assert all(why.strip() for why in INFORMATIONAL_NODES.values())
 
 

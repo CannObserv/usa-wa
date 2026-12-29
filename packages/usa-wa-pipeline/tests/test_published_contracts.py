@@ -314,6 +314,15 @@ def test_the_meeting_staging_is_not_published() -> None:
     assert not {n for n in names if n.startswith("stg_wsl_committee_meeting")}
 
 
+def test_the_agenda_datasets_are_not_published_yet() -> None:
+    """#67 (owner, 2026-12-29): published as the backfill acquires them, so each joins the
+    catalog once the first biennium is held, in a later change that sets its floor from that
+    build. An empty one would fail the publish of every dataset. Their staging never does."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not names & {"committee_meeting_agendas", "committee_meeting_items"}
+    assert not {n for n in names if n.startswith("stg_wsl_meeting_agenda")}
+
+
 def test_the_amendment_staging_is_not_published() -> None:
     """As for #28: staging is the lineage surface, and every row carries its resource id."""
     names = {d.name for d in PUBLISHED_DATASETS}

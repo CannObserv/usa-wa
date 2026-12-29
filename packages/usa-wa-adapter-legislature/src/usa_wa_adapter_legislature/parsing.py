@@ -69,6 +69,15 @@ def parse_committee_meetings(wire: bytes) -> list[dict[str, Any]]:
         return _meeting_client._parse_committee_meetings_sync(wire)
 
 
+def parse_committee_meeting_items(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetCommitteeMeetingItems`` envelope → its items (#67), in the answer's order,
+    which is the only place that holds the agenda's outline."""
+    if not wire:
+        return []
+    with _parse_lock:
+        return _meeting_client._parse_committee_meeting_items_sync(wire)
+
+
 def parse_meeting_agenda_ids(wire: bytes) -> frozenset[int]:
     """The ``AgendaId`` of every meeting an archived ``GetCommitteeMeetings`` envelope lists
     (#67): what a reader needs to replay every archived wire, at a fraction of a parse."""

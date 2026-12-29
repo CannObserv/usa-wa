@@ -3,7 +3,8 @@
 The index lives in [COMMANDS.md](COMMANDS.md). This page covers Phase A of #67's second increment:
 what each committee meeting has on its agenda, from WSL's `GetCommitteeMeetingItems`. The source
 audit is [research/2026-12-28-wsl-agenda-items-audit.md](research/2026-12-28-wsl-agenda-items-audit.md).
-Both jobs write only to the raw store: **no dataset is published from it yet.**
+Both jobs write only to the raw store. The pipeline models it nightly, but **no dataset is published
+yet** ([PIPELINE-CONFORMED.md](PIPELINE-CONFORMED.md#conformed-committee-meetings-67)).
 
 WSL answers one meeting at a time, says nothing of what an agenda held before, and answered empty
 for every cancelled meeting seen. A change nobody asked about in time can't be recovered.

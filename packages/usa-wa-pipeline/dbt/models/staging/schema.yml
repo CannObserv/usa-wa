@@ -216,6 +216,20 @@ models:
         data_tests: [not_null]
       - name: committee_wsl_id
         data_tests: [not_null]
+  - name: stg_wsl_meeting_agendas
+    description: "One row per agenda WSL answered for (#67), from the newest committee-meeting-items:* wire; item_count 0 is an agenda that listed nothing. One whose meeting is unknown warns (stg_wsl_meeting_agendas_meeting_unknown, tests/). Key in tests/. Internal."
+    columns:
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: item_count
+        data_tests: [not_null]
+  - name: stg_wsl_meeting_agenda_items
+    description: "One row per item of those answers (#67), keyed (agenda_id, position): position is the 1-based place in the answer, since an item has no id and item_order repeats. item_biennium is the item's own. Key in tests/. Internal."
+    columns:
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
   - name: stg_roster_members
     description: Member-year rows from the newest roster-PDF revision; order is seat-lineage order (#229).
     columns:

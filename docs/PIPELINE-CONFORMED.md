@@ -481,7 +481,19 @@ the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve 
   follows merges). `committee_meetings_committee_unregistered` warns on a meeting that names
   no registered committee.
 
-Agenda items (#67 increment 2) will join on `agenda_id`. Each row carries its own wire
+**Their agendas** (`conformed/agendas.py`) join on `agenda_id`. Closed bienniums only: the filing
+biennium's agendas change hourly and join once the shape that shows a change is settled.
+
+- **`committee_meeting_agendas`**, keyed `agenda_id`: every agenda WSL answered for. `item_count` 0
+  listed nothing; a meeting with no row here has not been asked about yet.
+- **`committee_meeting_items`**, keyed `(agenda_id, position)`: its items in the answer's order, each
+  with its bill through `bill_versions` on the item's own `(item_biennium, bill_id)`.
+  `committee_meeting_items_bill_unmatched` warns on a version we don't hold.
+
+Neither is published yet: they join the catalog once the backfill (`wsl-agenda-backfill`) holds
+2025-26, which sets their floors. An empty dataset would fail the whole publish.
+
+Each meeting row carries its own wire
 (`source`, `resource_id`), as the legislation datasets' do, so neither is a `citations` entity.
 Coverage starts 1999-01-01, so 1999-00's file lacks December 1998. The twelve bienniums before 2023
 were fetched once, on 2026-12-27 (#797, `wsl-meetings-backfill`), and landed apart. Their rows are looser:
