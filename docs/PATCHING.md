@@ -8,7 +8,8 @@ the vendored `patching-hosts` skill (its `SKILL.md`, "The run"), in the knob's w
 owner knows — the window, quiet ranges, the backup standing in for a dump, the caller — is the knob
 [`.skills/patching-hosts`](../.skills/patching-hosts), pinned by
 `scripts/tests/test_patching_hosts_knob.py`: move a timer without its quiet range, or add one
-without its `not-restarter:` line, and the suite fails. Step 0, by hand: #430.
+that runs a Python module without its `restarter` or `not-restarter:` line, and the suite fails.
+Step 0, by hand: #430.
 
 The host files, tracked and tested:
 
