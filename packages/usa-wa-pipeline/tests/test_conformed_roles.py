@@ -476,7 +476,7 @@ def test_a_projected_role_shows_the_caucus_s_qualifier() -> None:
             {
                 "biennium": "2027-28",
                 "chamber": "Senate",
-                "committee_name": "Housing & Local Government",
+                "committee_name": "Space Exploration",
                 "officer_kind": "committee-vice-chair",
                 "qualifier": "Housing",
                 "qualifier_slug": "housing",

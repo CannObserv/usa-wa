@@ -123,3 +123,21 @@ def test_a_projected_officer_keys_like_its_officer_under_its_own_kind():
         committee_officer_role_source_id(KIND_COMMITTEE_VICE_CHAIR_ELECT, "456-operating")
         == "committee-vice-chair-elect-role:456:operating"
     )
+
+
+_PROVISIONAL = "provisional_committee_2027_28_senate_housing_and_local_government"
+
+
+@pytest.mark.parametrize("slug", [None, "housing", "local-government"])
+def test_a_provisional_committee_s_discriminator_round_trips(slug):
+    """#722: SDC prints two qualified vice chairs on a committee WSL has not listed."""
+    disc = committee_officer_span_discriminator(_PROVISIONAL, slug)
+    assert disc == (_PROVISIONAL if slug is None else f"{_PROVISIONAL}-{slug}")
+    assert parse_committee_officer_span_discriminator(disc) == (_PROVISIONAL, slug)
+
+
+def test_an_undeclared_provisional_id_is_refused():
+    with pytest.raises(ValueError, match="provisional"):
+        committee_officer_span_discriminator("provisional_committee_2027_28_house_nope", None)
+    with pytest.raises(ValueError, match="provisional"):
+        parse_committee_officer_span_discriminator("provisional_committee_2027_28_house_nope")

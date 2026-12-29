@@ -109,7 +109,7 @@ both acceptances are gone. Any email on the night is unaccepted.)
   stale screen is off while WSL's 2027-28 committee rosters cover under 90% of its sponsors
   (0.753 on 12-11). It lasts until WSL publishes the organized rosters. Known, not mailed.
 - **Expected, and real:** every committee officer role closes (148 active on 12-13, 0 after),
-  and so do #676's 69 projected (`-elect`) officers, at the eve of day one, until the day-one
+  and so do the projected (`-elect`) officers (#676's 69; 83 with #722's 14), at the eve of day one, until the day-one
   Journals name the 2027-28 officers; there is no President span until the day-one
   Senate Journal is harvested (#695); active committee memberships drop from 473 to ~355, the
   carried-forward rosters (353 in the final run).
@@ -160,6 +160,9 @@ night until it is removed. The log line's `follow_up` names the cleanup.
 - [x] Before the 01-11 nightly: enter the four operator events (§ the term flip): 2026-12-11
 - [ ] As each source starts answering: record the date in the research doc (WSL: 2026-11-24)
 - [x] Remove both #452 entries: done 2026-11-24, before they applied (§ When WSL publishes)
+- [ ] After the 01-14 nightly, once WSL lists each committee: record `succeeded_by` from each
+      provisional committee (#722, five) to its WSL Id, `--year 2027`
+      ([COMMANDS-SUCCESSION.md](COMMANDS-SUCCESSION.md)); one never adopted gets no link
 - [ ] After 2027-02-28: `sudo systemctl disable --now usa-wa-wsl-availability-probe.timer`
       (the probe already asks nothing past `--until`). For the 2029 rollover, bump
       `--biennium` / `--until` in the unit and re-enable.

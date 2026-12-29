@@ -13,7 +13,7 @@ from pathlib import Path
 
 import duckdb
 import pytest
-from ocrfiles_store import OcrTree, Recorder, at, digest
+from ocrfiles_store import ORIGIN, OcrTree, Recorder, _dir_line, _listing, at, digest
 
 import usa_wa_pipeline
 from clearinghouse_core.rawstore import RawStore
@@ -83,6 +83,8 @@ def test_a_clean_snapshot_warns_nothing(tmp_path, gate) -> None:
         ("ocr_chapters_cite_mismatch.sql", 0),
         ("ocr_chapters_unread_rows.sql", 0),
         ("ocr_sections_duplicate_cites.sql", 0),
+        ("ocr_titles_undecided.sql", 0),
+        ("ocr_titles_unlisted_chapters.sql", 0),
     ],
 )
 def test_each_trouble_warns_its_own(tmp_path, gate, expected) -> None:
@@ -96,6 +98,72 @@ def test_each_trouble_warns_its_own(tmp_path, gate, expected) -> None:
         recorder.answer("rcw-digest:15.150", at(day, 9), "unreadable")
         recorder.answer("rcw-digest:15.160", at(day, 9), "absent")
     assert _count(tmp_path, gate) == expected
+
+
+def test_a_404_an_older_page_stands_in_for_warns_as_fallen_back(tmp_path) -> None:
+    """#761 PR D: once, not as absent too."""
+    recorder = Recorder(tmp_path, STATUTE)
+    recorder.publish(_tree(), at(1))
+    newer = _tree()
+    newer.currency = "December 20, 2026"
+    recorder.publish(newer, at(5), skip={"rcw-digest:15.160"})
+    for day in (5, 6):
+        recorder.answer("rcw-digest:15.160", at(day, 9), "absent")
+    counts = {gate: _count(tmp_path, gate) for gate in GATES}
+    assert counts == {gate: int(gate == "ocr_chapters_fell_back.sql") for gate in GATES}
+
+
+def test_a_chapter_its_title_lists_and_its_listing_does_not_warns(tmp_path) -> None:
+    """Only the title's digest says what the listing left out."""
+    tree = _tree()
+    tree.unlisted = {"15.160"}
+    Recorder(tmp_path, STATUTE).publish(tree, at(1))
+    counts = {gate: _count(tmp_path, gate) for gate in GATES}
+    assert counts == {gate: int(gate == "ocr_titles_unlisted_chapters.sql") for gate in GATES}
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (b"</html>", b""),  # cut short
+        (b"<td>15.140</td>", b"<td>15:140</td>"),  # a row that did not read
+    ],
+)
+def test_a_title_digest_that_cannot_say_what_its_title_holds_warns(tmp_path, old, new) -> None:
+    """A chapter it lists as current no longer keeps an older page, and its silence means nothing:
+    without this, only a chapter already lost would show it (#761)."""
+    tree = _tree()
+    recorder = Recorder(tmp_path, STATUTE)
+    recorder.publish(tree, at(1), skip={"rcw-title-digest:15"})
+    run = recorder.store.open_run(run_id="title")
+    wire = tree.title_digest_wire("15").replace(old, new)
+    run.record("rcw-title-digest:15", wire, url="https://x/15.htm", fetched_at=at(1, 9))
+    run.close()
+    counts = {gate: _count(tmp_path, gate) for gate in GATES}
+    assert counts == {gate: int(gate == "ocr_titles_undecided.sql") for gate in GATES}
+
+
+def test_a_title_listing_that_names_no_digest_warns_while_it_names_chapters(tmp_path) -> None:
+    """No page says which of them left the code, so a leftover directory's old page publishes as
+    current law. A title with nothing in it has none to doubt, and stays quiet."""
+    tree = _tree()
+    tree.titles["98"] = {}
+    recorder = Recorder(tmp_path, STATUTE)
+    recorder.publish(tree, at(1))
+    name = "RCW  15   TITLE"
+    own = _dir_line(f"{tree.title_dir('15')}{name}/", name).encode()
+    assert own in tree.title_wire("15")
+    bare = _listing(tree.title_dir("98"), [])
+    for hour in (9, 10):
+        run = recorder.store.open_run(run_id=f"bare-{hour}")
+        wires = {"15": tree.title_wire("15").replace(own, b""), "98": bare}
+        for title, wire in wires.items():
+            run.record(f"rcw-title:{title}", wire, url=ORIGIN, fetched_at=at(1, hour))
+        run.close()
+    [fifteen, empty] = ocrfiles.title_rows(recorder.store, STATUTE)
+    assert (fifteen["digest_status"], empty["digest_status"]) == (None, None)
+    counts = {gate: _count(tmp_path, gate) for gate in GATES}
+    assert counts == {gate: int(gate == "ocr_titles_undecided.sql") for gate in GATES}
 
 
 def test_a_cite_listed_twice_warns(tmp_path) -> None:

@@ -13,8 +13,9 @@ raw store under ``usa_wa_operator`` once the transaction commits); shell access 
 boundary, as with #107. Validates that **both** ``--subject`` and ``--linked`` are registered
 ``usa_wa_legislature`` committee orgs before writing (a typo'd WSL Id would otherwise be a
 silent no-op link): an integer WSL Id (negative for some Other bodies) — standing, Joint or
-Other, never a structural org. The registry is the authority (#445); #412 PR F dropped the
-canonical tier.
+Other, never a structural org. One exception (#722): the subject of a ``succeeded_by`` may be
+a declared provisional committee, succeeded by the committee WSL listed. The registry is the
+authority (#445); #412 PR F dropped the canonical tier.
 ``--dry-run`` rolls back. A ``--supersede`` correction is a new row stamping the prior's
 ``superseded_by_id`` (provenance stays append-only). ``entered_by`` is recorded from
 ``$USA_WA_OPERATOR``, else ``$USER`` — there is no flag for it.
@@ -44,6 +45,7 @@ from clearinghouse_core.job import (
 )
 from clearinghouse_core.logging import get_logger
 from clearinghouse_domain_legislative.committee_succession import (
+    SLUG_SUCCEEDED_BY,
     SLUGS,
     CommitteeSuccessionEvent,
 )
@@ -51,6 +53,7 @@ from usa_wa_adapter_legislature.committees.succession_store import (
     INHERIT_YEAR,
     current_events,
     is_registered_committee,
+    is_registered_provisional_committee,
     record_succession_event,
     supersede_event,
 )
@@ -106,10 +109,14 @@ async def validate_and_record(
     Raises :class:`SuccessionError` on any validation failure (no partial write)."""
     _validate_shape(spec)
     for role, sid in (("subject", spec.subject_source_id), ("linked", spec.linked_source_id)):
-        if not await is_registered_committee(session, sid):
+        may_be_provisional = role == "subject" and spec.slug == SLUG_SUCCEEDED_BY
+        if not await is_registered_committee(session, sid) and not (
+            may_be_provisional and await is_registered_provisional_committee(session, sid)
+        ):
             raise SuccessionError(
                 f"--{role} {sid!r} is no registered {WSL_SOURCE_SLUG} committee org "
-                "(typo, a structural org, or not yet registered — the nightly registrar "
+                "(typo, a structural org, a provisional committee anywhere but the subject of a "
+                "succeeded_by, or not yet registered — the nightly registrar "
                 "binds a committee the build after it is first staged)"
             )
     if spec.supersede_id is not None:
@@ -244,7 +251,9 @@ async def _run(session: AsyncSession, args: argparse.Namespace, raw: PendingAtte
 def _add_args(parser: argparse.ArgumentParser) -> None:
     """Contribute the recorder's own flags to the harness's shared parser."""
     parser.add_argument(
-        "--subject", help="the subject WSL committee Id (predecessor / split child / merged body)"
+        "--subject",
+        help="the subject WSL committee Id (predecessor / split child / merged body); for "
+        "succeeded_by, a provisional committee's id too (#722)",
     )
     parser.add_argument(
         "--linked", help="the linked WSL committee Id (successor / parent / surviving body)"

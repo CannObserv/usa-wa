@@ -379,7 +379,8 @@ class OrganizationOut(ApiModel):
         default=None,
         description="Attested in the current biennium: a committee on the roster wire, a "
         "Joint/Other body by a meeting. Declared, not attested, for a chamber, the "
-        "legislature or a party.",
+        "legislature or a party. Never true for a committee named `(proposed)` (#722), which "
+        "a caucus named before WSL listed it.",
     )
 
 

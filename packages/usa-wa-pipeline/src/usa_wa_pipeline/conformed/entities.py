@@ -37,7 +37,7 @@ from usa_wa_adapter_legislature.roster_pdf.identity import (
 from usa_wa_adapter_pdc.coverage import PDC_KEY_NAMESPACE
 from usa_wa_common.legislative_calendar import filing_biennium_on
 from usa_wa_common.names import strip_tenure_notes
-from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES, STRUCTURAL_ORGS
 from usa_wa_pipeline.conformed.crosswalk import merge_map, resolve_merged
 from usa_wa_pipeline.conformed.own_names import OWN_NAMES, OwnName, own_name_for
 from usa_wa_pipeline.stubs import named
@@ -372,6 +372,9 @@ def org_rows(
     their wire attests: INV2, derived. A wire can say a body met this biennium;
     only the link says it has since been succeeded (Civic Health 35341, which
     expired in January 2026 and read active until the rollover).
+
+    A declared provisional committee (#722) is a ``committee`` no WSL roster lists: named as
+    proposed, never active, its bienniums null because they are the roster's.
     """
     by_committee: dict[str, list[dict[str, Any]]] = {}
     for row in committees:
@@ -429,6 +432,25 @@ def org_rows(
                     "last_biennium": latest["biennium"],
                     "active": entity_id not in retired
                     and any(r["biennium"] == current_biennium for r in attested),
+                }
+            )
+            continue
+        provisional = next(
+            (PROVISIONAL_COMMITTEES[cid] for cid in committee_ids if cid in PROVISIONAL_COMMITTEES),
+            None,
+        )
+        if provisional is not None:
+            rows.append(
+                {
+                    "entity_id": entity_id,
+                    "name": provisional.name,
+                    "long_name": None,
+                    "acronym": None,
+                    "agency": provisional.agency,
+                    "org_type": _COMMITTEE_TYPES[provisional.agency],
+                    "first_biennium": None,
+                    "last_biennium": None,
+                    "active": False,
                 }
             )
             continue

@@ -14,7 +14,7 @@ from usa_wa_pipeline.conformed.adopted import adopt_officers
 from usa_wa_pipeline.conformed.citations import CITATION_SCHEMA, CitationInputs, citation_rows
 from usa_wa_pipeline.conformed.listed import list_officers
 from usa_wa_pipeline.conformed.presidents import presiding_wires
-from usa_wa_pipeline.conformed.projected import projected_wires
+from usa_wa_pipeline.conformed.projected import projected_wires, provisional_wires
 from usa_wa_pipeline.frames import typed_relation
 
 
@@ -22,6 +22,7 @@ def model(dbt, session):
     dbt.config(materialized="table")
     sponsors = dbt.ref("stg_wsl_sponsors").df().to_dict("records")
     committees = dbt.ref("stg_wsl_committees").df().to_dict("records")
+    caucus_officers = dbt.ref("stg_caucus_committee_officers").df().to_dict("records")
     rows, _counters = citation_rows(
         CitationInputs(
             person_crosswalk=dbt.ref("person_crosswalk").df().to_dict("records"),
@@ -61,10 +62,12 @@ def model(dbt, session):
             ),
             # #676: the caucus revisions that printed each projected officer
             projected_wires=projected_wires(
-                dbt.ref("stg_caucus_committee_officers").df().to_dict("records"),
+                caucus_officers,
                 sponsors=sponsors,
                 committees=committees,
             ),
+            # #722: the revision that first printed each provisional committee
+            provisional_wires=provisional_wires(caucus_officers),
         )
     )
     return typed_relation(session, rows, CITATION_SCHEMA)

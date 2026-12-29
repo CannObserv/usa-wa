@@ -43,7 +43,7 @@ suite until the table below matches.
 |---|---|---|---|
 | GET | `/api/v1/persons` | `Page[PersonSummary]` | People. Filters: `source` (key namespace), `name_contains`. |
 | GET | `/api/v1/persons/{person_id}` | `PersonDetail` | One person plus every natural key the registry binds to them. |
-| GET | `/api/v1/organizations` | `Page[OrganizationOut]` | Filters: `org_type`, `agency`, `active` (#428: attested in the current biennium; `organizations` 1.1.0 — and false for a succeeded or merged predecessor, #447, 1.2.0). At a biennium rollover every committee and Joint body reads `active=false` until the new biennium's first roster or meeting is harvested — a gap in attestation, not a mass dissolution. |
+| GET | `/api/v1/organizations` | `Page[OrganizationOut]` | Filters: `org_type`, `agency`, `active` (#428: attested in the current biennium; `organizations` 1.1.0 — and false for a succeeded or merged predecessor, #447, 1.2.0; never true for a committee named `(proposed)`, which a caucus named before WSL listed it, #722, 1.3.0). At a biennium rollover every committee and Joint body reads `active=false` until the new biennium's first roster or meeting is harvested — a gap in attestation, not a mass dissolution. |
 | GET | `/api/v1/organizations/{organization_id}` | `OrganizationOut` | One organization. |
 | GET | `/api/v1/roles` | `Page[RoleOut]` | Filters: `organization_id`, `role_type`, `district`. Ordered by `role_key`. |
 | GET | `/api/v1/roles/{role_id}` | `RoleOut` | One role, by its registry ULID. |
@@ -182,14 +182,16 @@ datasets (`verify_contract` refuses a serving load whose columns and fields diff
   committee-vice-chair-elect | committee-ranking-member-elect |
   committee-assistant-ranking-member-elect` on a role of the committee org (`role_type`
   `committee_chair_elect` …, `role_key` `committee-chair-elect-role:<committee id>[:<qualifier>]`,
-  `name` the title `-elect`: `Vice Chair-elect, Operating`): an officer a caucus proposes before
+  `name` the title `-elect`: `Vice Chair-elect, Operating`; the id is `provisional_committee_…`, not a
+  number, for a committee WSL had not listed, #722): an officer a caucus proposes before
   the chamber adopts it on day one, 2027-28 on. Never `is_active`. The start is `dated`: the
   caucus's vote, to the day, where a source dates it (#727; HDC 2027-28: 2026-12-04, cited to
   the source), else a window from general election day to the first caucus revision naming it
   (`valid_from_latest`, the field a consumer that stores one date takes); the end is the eve of day one (`dated`), or, when a later revision of
   the same caucus drops it from a committee that revision prints, a window from the last revision
   naming it to the eve of the one dropping it. The adopted officer, from day one, is the
-  `committee-chair` span above: a separate role, joined by committee and member.
+  `committee-chair` span above: a separate role, joined by committee and member — for a
+  provisional committee (#722), through its `succeeded_by` in `org_lineage`, once recorded.
 - **The President of the Senate (#479)** — `span_kind` `president` on
   `president-role:usa_wa_senate` (`role_type` `president_of_the_senate`, the Senate org): one
   span per session the members PDF's *Presidents of the Senate* table prints, 1889 on, the term's

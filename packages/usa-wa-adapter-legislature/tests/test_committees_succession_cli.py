@@ -22,7 +22,7 @@ from usa_wa_adapter_legislature.committees.succession_cli import (
     validate_and_record,
 )
 from usa_wa_adapter_legislature.operators.raw import PendingAttestations
-from usa_wa_common.orgs import STRUCTURAL_ORGS
+from usa_wa_common.orgs import PROVISIONAL_COMMITTEES, STRUCTURAL_ORGS
 
 
 @pytest.fixture
@@ -397,3 +397,42 @@ def test_main_a_failed_archive_is_degraded_not_failed(monkeypatch, tmp_path, cap
 
     assert recording.committed == 1
     assert "record the event again as it now stands" in capsys.readouterr().err
+
+
+_PROVISIONAL = sorted(PROVISIONAL_COMMITTEES)[0]
+
+
+async def test_a_provisional_committee_links_to_the_committee_wsl_listed(db_session, raw):
+    """#722: the adoption link — the proposed committee was succeeded by the adopted one."""
+    await _register_org(db_session, _PROVISIONAL)
+    await _committee(db_session, "36600")
+    event = await validate_and_record(
+        db_session, _link(subject=_PROVISIONAL, linked="36600", year=2027), raw=raw
+    )
+    assert event.source_id == f"succeeded_by:{_PROVISIONAL}:36600:2027"
+
+
+async def test_a_provisional_committee_is_never_a_successor(db_session, raw):
+    await _register_org(db_session, _PROVISIONAL)
+    await _committee(db_session, "31633")
+    with pytest.raises(SuccessionError, match="--linked"):
+        await validate_and_record(
+            db_session, _link(subject="31633", linked=_PROVISIONAL, year=2027), raw=raw
+        )
+
+
+@pytest.mark.parametrize("slug", ["split_from", "merged_with"])
+async def test_a_provisional_committee_is_only_ever_succeeded(db_session, raw, slug):
+    await _register_org(db_session, _PROVISIONAL)
+    await _committee(db_session, "36600")
+    with pytest.raises(SuccessionError, match="--subject"):
+        await validate_and_record(
+            db_session, _link(subject=_PROVISIONAL, linked="36600", slug=slug), raw=raw
+        )
+
+
+async def test_an_unregistered_provisional_committee_is_rejected(db_session, raw):
+    """Declared, but the nightly registrar has not bound it yet."""
+    await _committee(db_session, "36600")
+    with pytest.raises(SuccessionError, match="--subject"):
+        await validate_and_record(db_session, _link(subject=_PROVISIONAL, linked="36600"), raw=raw)

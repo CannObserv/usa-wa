@@ -95,6 +95,10 @@ class OcrTree:
     captions: dict[str, str] = field(default_factory=dict)
     #: Chapters the title listing names and the title digest doesn't: leftover directories.
     unnamed: set[str] = field(default_factory=set)
+    #: Chapters the title digest names and the title listing doesn't.
+    unlisted: set[str] = field(default_factory=set)
+    #: Chapters the title digest prints as ``Repealed.``.
+    repealed: set[str] = field(default_factory=set)
     #: A chapter digest's heading, by chapter (default ``Chapter <n> <label>``): Title 62A's
     #: chapters say ``Article 1``.
     headings: dict[str, str] = field(default_factory=dict)
@@ -141,6 +145,8 @@ class OcrTree:
         name = f"{self.code.label}  {title}   TITLE"
         lines = [_dir_line(f"{title_dir}{name}/", name)]
         for chapter in self.titles[title]:
+            if chapter in self.unlisted:
+                continue
             chapter_name = self.chapter_name(chapter)
             lines.append(_dir_line(f"{title_dir}{chapter_name}/", chapter_name))
         return _listing(title_dir, lines)
@@ -148,7 +154,9 @@ class OcrTree:
     def title_digest_wire(self, title: str) -> bytes:
         caption = self.captions.get(title, f"TITLE {title}")
         rows = [
-            (c, chapter[0]) for c, chapter in self.titles[title].items() if c not in self.unnamed
+            (c, "Repealed." if c in self.repealed else chapter[0])
+            for c, chapter in self.titles[title].items()
+            if c not in self.unnamed
         ]
         wire = digest(self.code.label, "Title", title, caption, rows)
         if title not in self.formerly:
@@ -205,6 +213,8 @@ class Recorder:
             )
         for title, chapters in tree.titles.items():
             for chapter in chapters:
+                if chapter in tree.unlisted:
+                    continue
                 wires.append(
                     (
                         chapter_digest_id(cite, chapter),

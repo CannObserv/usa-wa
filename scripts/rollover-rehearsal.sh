@@ -79,6 +79,12 @@ mkdir "$scratch"
 echo "$biennium $scenario" >"$scratch/.rehearsal"
 cp -a "$source_root/raw" "$scratch/raw"
 cp -a "$source_root/data/datasets" "$scratch/datasets"
+# The receipt the nightly keeps beside its duckdb (#748), which it falls back to when the
+# backup's is refused. Without it a rehearsal would confirm no text then, and the publisher
+# would refuse a run production makes.
+if [ -e "$source_root/data/text-receipt.json" ]; then
+  cp -a "$source_root/data/text-receipt.json" "$scratch/text-receipt.json"
+fi
 
 export USA_WA_BIENNIUM="$biennium"
 export USA_WA_RAW_ROOT="$scratch/raw"
