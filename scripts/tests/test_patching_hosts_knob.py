@@ -368,6 +368,16 @@ def test_docker_is_declared_purged() -> None:
     assert purged[2:], "an exception needs its reason"
 
 
+def test_nginx_has_one_prune_stage_declared() -> None:
+    """The image ships nginx, unused; its default site listens on the API's port 8000. It
+    was masked on 2026-12-29 (#822). The line moves from ``disabled:`` to ``purged:`` with
+    the prune, and stays while the image ships nginx, as Docker's does."""
+    stages = ("disabled:nginx", "removed:nginx", "purged:nginx")
+    (declared,) = [e for e in _named("exception") if e[0] in stages]
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", declared[1])
+    assert declared[2:], "an exception needs its reason"
+
+
 def test_docker_is_a_component_the_skill_knows() -> None:
     """``purged:<name>`` covers a component only under the skill's own name for it."""
     if not PRUNE_LIB.is_file():

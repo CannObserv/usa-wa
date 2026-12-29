@@ -131,3 +131,10 @@ exception purged:fwupd 2027-04-14 purged with its 53 orphans (#497); the image s
 # deleted, /var/lib/docker, /var/lib/containerd and /etc/docker removed.
 # Review: does the image still ship Docker?
 exception purged:docker 2027-04-14 purged with its group and data (#556); its one use, the local SocratiCode store, moved to co-index
+# nginx: the image ships it, disabled. It shows no sign of ever running here (its
+# logs are empty, dated the image's build), and its default site listens on port
+# 8000, usa-wa's. Masked on 2026-12-29 with a 7-day soak (owner decision, #822).
+# Next, from 2027-01-06: savepoint, then purge, and this line becomes
+# purged:nginx. Run directory: /var/backups/patching-hosts-prune-nginx. Undo:
+# sudo systemctl unmask nginx.
+exception disabled:nginx 2027-01-05 shipped by the image and unused here; masked 2026-12-29, purge after the soak by way of a savepoint (#822)
