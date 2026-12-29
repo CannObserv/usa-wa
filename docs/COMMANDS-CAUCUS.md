@@ -20,7 +20,7 @@ shape, never by a filename, because the filenames change every cycle:
 |---|---|---|
 | SDC | on-site WordPress media library (`/wp-json/wp/v2/media`) | a PDF uploaded in the window whose filename or title has `committee`, `cmte` or `COC` |
 | HDC | on-site RSS feed (`/feed/?paged=N`), walked back to the window's start. The REST API answers 403. A slate sent only by email comes by [the operator-supplied email](#the-operator-supplied-email) | a post whose title has `chair` plus `committee`, or `chair` plus `elect` and no `caucus` (a caucus officer); or a slate, `committee` plus `leadership` (#704) |
-| SRC, HRC | **Internet Archive only** (CDX over `<host>/wp-content/uploads/<yyyy>/<mm>/`, one query per month of the window up to the current one, then the `id_` copy). The sites refuse automated clients, and we never impersonate a browser | an upload in the window's months with a committee token |
+| SRC, HRC | **Internet Archive only** (CDX over `<host>/wp-content/uploads/<yyyy>/<mm>/`, one query per month's folder, then the `id_` copy). The sites refuse automated clients, and we never impersonate a browser | an upload in the window's months with a committee token |
 
 The window is 2026-11-01 through day one, 2027-01-11 (`CURRENT_CYCLE` in
 `caucus/resources.py`). Requests send a generic `User-Agent` and wait 1.5 s between two calls to
@@ -39,7 +39,10 @@ Exit codes:
 - **`4`:** an operator condition, named per caucus in the summary.
   - **`unreadable`:** an index or document came back as an error or in a shape we can't read.
     A 429/502/503/504 or a timeout counts only after its retries: two for a caucus site (30 s
-    and 90 s), one for the Internet Archive (60 s; a `Retry-After` wins, up to 120 s).
+    and 90 s), one for the Internet Archive (60 s; a `Retry-After` wins, up to 120 s). For SRC
+    and HRC a busy answer alone is not exit 4: see `stale`.
+  - **`stale`:** the Internet Archive hasn't given a good answer for an SRC or HRC folder in too
+    long: five days, or twelve for a closed month's folder.
   - **`vanished`:** discovery found nothing although the store holds what it found before.
   - **`cycle_closed`:** see below.
 - **`1`:** a bug.
@@ -49,18 +52,28 @@ Exit codes:
 101 CDX requests failed, 43 of them with a 503 in about five seconds: the Archive shedding load.
 
 - **Busy once, busy for the run.** When an Archive request ends busy (a 429/502/503/504 after its
-  retry, or a timeout), the run sends the Archive nothing more. The other Archive caucus is
-  reported `unreadable` with `ArchiveBusy: not asked`. A 403 or 404 is an answer, not busy.
-- **The caucus unread longest is asked first,** a tie taking turns by day, so a busy first query
-  can't starve the second caucus.
-- **A busy run alerts only as the 3rd in a row** (`ALERT_AFTER_UNREADABLE_RUNS`). It counts
-  runs, not days: a run by hand, `--dry-run` included, is a ledger row too. Below that,
-  the caucus is `unreadable` with `alert_deferred: true` and its `unreadable_runs`, the run exits
-  `0`, and `caucus_coc_alert_deferred` is logged. The streak is read from the job's own finished
-  runs in the ledger (`clearinghouse_core.job_runs`). With the ledger off
-  (`USA_WA_JOB_LEDGER=0`) or unreadable (`caucus_coc_history_unknown`), nothing is deferred.
-  Anything else unreadable (a 403, a listing that isn't JSON), SDC or HDC unreadable, and every
-  `vanished`, still exit `4` at once.
+  retry, or a timeout), the run sends the Archive nothing more. Folders it hadn't reached are
+  `not_asked`. A 403 or 404 is an answer, not busy.
+
+**Each upload folder stands on its own (#816),** one per caucus and month. Each is read, archived
+and dated separately (`caucus/archive_turns.py`), so one that fails costs the others nothing.
+
+- **Live folders are asked every run:** the current month's, and an earlier month's until two weeks
+  after it ended. A closed folder is asked weekly, after the live ones, because the Archive can
+  capture a file weeks after its upload.
+- **Order:** the caucus asked least recently goes first, so neither goes unasked two runs in a row.
+  Within a caucus, the folder asked least recently, then the current month.
+- **The summary says what happened,** per caucus: `folders` (`read`, `busy`, `refused` or
+  `not_asked`) and `days_unread`, the age of the oldest live folder's last good read.
+- **It alerts at five days** (`ALERT_AFTER_DAYS`), or for a closed folder five days past its weekly
+  turn: `stale`, exit `4`, and an ERROR,
+  `caucus_coc_archive_stale`, that names the folder. Short of that a busy run exits `0` with
+  `alert_deferred: true`. It then alerts every day until a good read.
+- **The days come from the job's own finished runs** in the ledger (`clearinghouse_core.job_runs`).
+  A `--dry-run`, or a run into another `--root`, is no good read: this store never got its finds. With the ledger off
+  (`USA_WA_JOB_LEDGER=0`) or unreadable (`caucus_coc_history_unknown`), any unread folder alerts.
+- **These alert at once:** any other failure (a 403, a listing that isn't JSON), SDC or HDC
+  unreadable, and every `vanished`.
 - **Every non-200 from the Archive is logged:** `caucus_archive_response` (status, attempt,
   `Retry-After`, the response headers minus cookies, elapsed ms), `caucus_archive_timeout`, and
   `caucus_archive_busy` when the run stops asking. Those tell whether a 503 is aimed at us or at
@@ -72,13 +85,15 @@ Exit codes:
 backup). When its `OnFailure=` email arrives, act on what the summary line names:
 
 - **`unreadable`:** check the page by hand.
-  - For SRC or HRC with `unreadable_runs` at 3, the Archive has been busy three runs running. Read
-    the `caucus_archive_response` records first: a `Retry-After` or a rate-limit header means
-    slow down (`USA_WA_CAUCUS_MIN_REQUEST_INTERVAL`), never retry harder.
   - A transient 5xx or timeout clears on the next run.
   - A changed shape (an HTML page where the feed was, a new CDX header) needs a fix in
     `caucus/discovery.py`, with a test from the new response.
   - HDC's or SDC's site starting to refuse us is the operator-file case below.
+- **`stale`:** the Archive hasn't answered for that SRC or HRC folder in days, so a proposal
+  could be out unseen. Open the caucus's site in a browser, and hand over what's there by
+  [`--from-file`](#the-operator-supplied-file). Then read the `caucus_archive_response` records: a
+  `Retry-After` or a rate-limit header means slow down (`USA_WA_CAUCUS_MIN_REQUEST_INTERVAL`),
+  never retry harder.
 - **`vanished`:** the document that was there is gone from its index. That's usually a
   replacement under a new filename that fails the shape, or a retraction. Look at the site. The
   archived revisions stay put. Widen the shape if a replacement was missed.

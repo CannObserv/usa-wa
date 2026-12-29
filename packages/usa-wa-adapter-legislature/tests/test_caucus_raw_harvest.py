@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import httpx
@@ -36,14 +36,19 @@ from clearinghouse_core.rawstore import (
 )
 from clearinghouse_core.testing import patch_job_runtime
 from usa_wa_adapter_legislature.caucus import raw_harvest as raw_harvest_module
+from usa_wa_adapter_legislature.caucus.archive_turns import (
+    ALERT_AFTER_DAYS,
+    BUSY,
+    NOT_ASKED,
+    READ,
+    REFUSED,
+)
 from usa_wa_adapter_legislature.caucus.coverage import CAUCUSES, HDC, HRC, SDC, SRC
 from usa_wa_adapter_legislature.caucus.raw_harvest import (
-    ALERT_AFTER_UNREADABLE_RUNS,
     JOB_SLUG,
     harvest_caucus_raw,
     ingest_caucus_email,
     ingest_caucus_file,
-    unreadable_streaks,
 )
 from usa_wa_adapter_legislature.caucus.resources import parse_coc_resource_id
 
@@ -394,8 +399,8 @@ class TestInternetArchive:
 
         asked = [call.request.url.params["url"] for call in sites.cdx_route.calls]
         assert asked == [
-            f"{HRC.host}/wp-content/uploads/2026/11/",
             f"{HRC.host}/wp-content/uploads/2026/12/",
+            f"{HRC.host}/wp-content/uploads/2026/11/",
         ]
 
     @pytest.mark.parametrize(
@@ -414,8 +419,8 @@ class TestInternetArchive:
         await _harvest(tmp_path, caucuses=(HRC,), today=today)
 
         asked = [call.request.url.params["url"] for call in sites.cdx_route.calls]
-        assert asked[-1] == f"{HRC.host}/wp-content/uploads/{last}/"
-        assert asked[0] == f"{HRC.host}/wp-content/uploads/2026/11/"
+        assert asked[0] == f"{HRC.host}/wp-content/uploads/{last}/"
+        assert asked[-1] == f"{HRC.host}/wp-content/uploads/2026/11/"
 
     async def test_captures_from_every_month_are_found(self, tmp_path, sites) -> None:
         january = SRC_DOC.replace("2026/12", "2027/01")
@@ -536,90 +541,184 @@ class TestOperatorConditions:
         assert not summary.cycle_closed
 
 
+def _row(day: date, src: dict[str, str], hrc: dict[str, str]) -> dict:
+    """One finished run in the ledger: what it did with each Archive folder."""
+    return {
+        "today": day.isoformat(),
+        "dry_run": False,
+        "caucuses": {
+            "src": {"unreadable": None, "folders": src},
+            "hrc": {"unreadable": None, "folders": hrc},
+        },
+    }
+
+
+#: Past November's two live weeks, so December is the one live folder.
+LATE = date(2026, 12, 20)
+NOVEMBER_READ = {"2026/11": READ}
+
+
+def _last_read(days_ago: int, today: date = LATE) -> list[dict]:
+    """A history whose last good read of both caucuses' December was ``days_ago`` days
+    before ``today`` (and of November, yesterday: not due)."""
+    return [
+        _row(today - timedelta(days=1), NOVEMBER_READ, NOVEMBER_READ),
+        _row(today - timedelta(days=days_ago), {"2026/12": READ}, {"2026/12": READ}),
+    ]
+
+
 class TestABusyArchive:
-    """#708: once the Archive answers busy, neither Archive caucus asks it again that run,
-    and a busy run is an alert only when it is the third in a row."""
+    """#708: once the Archive answers busy, it is asked nothing more that run. #816: each
+    upload folder is read, kept and dated on its own, and only the age of a live folder's
+    last good read is an alert."""
 
     def _busy(self, sites) -> None:
         sites.cdx_route.side_effect = lambda request: httpx.Response(503)
 
-    def _first_asked(self, sites, since: int = 0) -> str:
-        return sites.cdx_route.calls[since].request.url.params["url"].split("/", 1)[0]
+    def _busy_for(self, sites, *folders: str) -> None:
+        """The Archive answers busy for these ``host/…/yyyy/mm/`` folders alone."""
 
-    async def test_it_is_asked_once_and_both_caucuses_say_why(self, tmp_path, sites) -> None:
+        def answer(request: httpx.Request) -> httpx.Response:
+            if any(folder in request.url.params["url"] for folder in folders):
+                return httpx.Response(503)
+            return sites._cdx(request)
+
+        sites.cdx_route.side_effect = answer
+
+    def _asked(self, sites, since: int = 0) -> list[str]:
+        return [
+            call.request.url.params["url"].replace("/wp-content/uploads/", " ").rstrip("/")
+            for call in sites.cdx_route.calls[since:]
+        ]
+
+    async def test_it_is_asked_once_and_the_rest_are_not_asked(self, tmp_path, sites) -> None:
         self._busy(sites)
 
-        summary = await _harvest(tmp_path, caucuses=(SRC, HRC), unreadable_streaks={})
+        summary = await _harvest(tmp_path, caucuses=(SRC, HRC), today=LATE, history=_last_read(1))
 
-        assert sites.cdx_route.call_count == 1
-        asked, skipped = ("src", "hrc") if self._first_asked(sites) == SRC.host else ("hrc", "src")
+        [only] = self._asked(sites)
+        asked, skipped = ("src", "hrc") if only.startswith(SRC.host) else ("hrc", "src")
+        assert "2026/12: " in summary.caucuses[asked]["unreadable"]
         assert "503" in summary.caucuses[asked]["unreadable"]
-        assert "not asked" in summary.caucuses[skipped]["unreadable"]
+        assert summary.caucuses[asked]["folders"] == {"2026/12": BUSY}
+        # Not asked is not a failure: it only ages.
+        assert summary.caucuses[skipped]["unreadable"] is None
+        assert summary.caucuses[skipped]["folders"] == {"2026/12": NOT_ASKED}
+        assert summary.caucuses[skipped]["days_unread"] == 1
 
     async def test_the_other_caucuses_still_run(self, tmp_path, sites) -> None:
         self._busy(sites)
 
-        await _harvest(tmp_path, caucuses=CAUCUSES, unreadable_streaks={})
+        await _harvest(tmp_path, caucuses=CAUCUSES, history=[])
 
         assert sites.media_route.called
         assert sites.feed_route.called
 
-    async def test_the_caucus_longest_unread_is_asked_first(self, tmp_path, sites) -> None:
-        """Otherwise a busy first query starves the second caucus every day."""
-        for streaks, first in (({"hrc": 2, "src": 1}, HRC.host), ({"src": 2}, SRC.host)):
-            since = sites.cdx_route.call_count
-            await _harvest(tmp_path, caucuses=(SRC, HRC), unreadable_streaks=streaks)
-            assert self._first_asked(sites, since) == first
+    async def test_a_find_is_archived_though_another_folder_fails(self, tmp_path, sites) -> None:
+        """The bug (#816): November's answer was thrown away when December's failed."""
+        found = SRC_DOC.replace("2026/12", "2026/11")
+        sites.cdx[SRC.host] = [["20261128000000", found, "200", "application/pdf", "AAAA"]]
+        sites.documents[f"https://web.archive.org/web/20261128000000id_/{found}"] = NOVEMBER
+        self._busy_for(sites, f"{SRC.host}/wp-content/uploads/2026/12/")
+        history = [
+            _row(date(2026, 12, 4), {"2026/12": READ, "2026/11": NOT_ASKED}, {}),
+        ]
 
-    async def test_a_tie_takes_turns_by_day(self, tmp_path, sites) -> None:
-        firsts = set()
-        for day in (date(2026, 12, 1), date(2026, 12, 2)):
-            since = sites.cdx_route.call_count
-            await _harvest(tmp_path, caucuses=(SRC, HRC), today=day)
-            firsts.add(self._first_asked(sites, since))
-        assert firsts == {SRC.host, HRC.host}
+        summary = await _harvest(
+            tmp_path, caucuses=(SRC,), today=date(2026, 12, 5), history=history
+        )
 
-    @pytest.mark.parametrize("prior", range(ALERT_AFTER_UNREADABLE_RUNS - 1))
-    async def test_a_busy_run_short_of_the_streak_is_no_alert(self, tmp_path, sites, prior) -> None:
+        assert summary.caucuses["src"]["new_revisions"] == 1
+        assert summary.caucuses["src"]["folders"] == {"2026/11": READ, "2026/12": BUSY}
+        assert summary.caucuses["src"]["held"] == 1
+        assert _store(tmp_path, SRC).latest()
+
+    async def test_an_unread_folder_short_of_the_age_is_no_alert(self, tmp_path, sites) -> None:
         self._busy(sites)
 
         summary = await _harvest(
-            tmp_path, caucuses=(SRC, HRC), unreadable_streaks={"src": prior, "hrc": prior}
+            tmp_path,
+            caucuses=(SRC, HRC),
+            today=LATE,
+            history=_last_read(ALERT_AFTER_DAYS - 1),
         )
 
         for code in ("src", "hrc"):
-            assert summary.caucuses[code]["unreadable_runs"] == prior + 1
-            assert summary.caucuses[code]["alert_deferred"] is True
+            assert summary.caucuses[code]["days_unread"] == ALERT_AFTER_DAYS - 1
+            assert summary.caucuses[code]["stale"] is False
         assert not summary.degraded
 
-    async def test_the_third_busy_run_in_a_row_is_an_alert(self, tmp_path, sites) -> None:
-        self._busy(sites)
-        streaks = {"src": 0, "hrc": ALERT_AFTER_UNREADABLE_RUNS - 1}
-
-        summary = await _harvest(tmp_path, caucuses=(SRC, HRC), unreadable_streaks=streaks)
-
-        assert summary.caucuses["hrc"]["unreadable_runs"] == ALERT_AFTER_UNREADABLE_RUNS
-        assert summary.caucuses["hrc"]["alert_deferred"] is False
-        assert summary.caucuses["src"]["alert_deferred"] is True
-        assert summary.degraded
-
-    async def test_without_its_history_a_busy_run_is_an_alert(self, tmp_path, sites) -> None:
-        """No ledger, no streak: fail toward the alert, never toward silence."""
+    async def test_five_days_without_a_good_read_is_an_alert(self, tmp_path, sites, caplog) -> None:
+        """Asked and busy, or never asked: either way nobody has seen the folder since."""
         self._busy(sites)
 
-        summary = await _harvest(tmp_path, caucuses=(SRC, HRC))
+        with caplog.at_level(logging.ERROR):
+            summary = await _harvest(
+                tmp_path, caucuses=(SRC, HRC), today=LATE, history=_last_read(ALERT_AFTER_DAYS)
+            )
 
-        assert summary.caucuses["src"]["unreadable_runs"] is None
-        assert summary.caucuses["src"]["alert_deferred"] is False
+        for code in ("src", "hrc"):
+            assert summary.caucuses[code]["stale"] is True
         assert summary.degraded
+        # The email's headline is the first two fields of the first ERROR (#656).
+        records = [r for r in caplog.records if r.message == "caucus_coc_archive_stale"]
+        assert {r.caucus for r in records} == {"src", "hrc"}
+        for record in records:
+            assert record.levelno == logging.ERROR
+            assert "Internet Archive" in record.unread and "2026-12-15" in record.unread
+            assert "--from-file" in record.action
+            assert len(record.unread) <= 60 and len(record.action) <= 60
 
-    async def test_a_readable_run_ends_the_streak(self, tmp_path, sites) -> None:
+    async def test_a_closed_folder_alerts_only_well_past_its_weekly_turn(
+        self, tmp_path, sites
+    ) -> None:
+        self._busy_for(sites, "2026/11/")
+        both = {"2026/12": READ, "2026/11": READ}
+
+        async def on(day: date) -> dict:
+            summary = await _harvest(
+                tmp_path, caucuses=(SRC,), today=day, history=[_row(date(2026, 12, 15), both, both)]
+            )
+            assert summary.caucuses["src"]["folders"]["2026/12"] == READ
+            assert summary.caucuses["src"]["folders"]["2026/11"] == BUSY
+            assert summary.degraded is summary.caucuses["src"]["stale"]
+            return summary.caucuses["src"]
+
+        assert (await on(date(2026, 12, 26)))["alert_deferred"] is True
+        assert (await on(date(2026, 12, 27)))["stale"] is True
+
+    async def test_a_read_into_another_store_does_not_excuse_this_one(
+        self, tmp_path, sites
+    ) -> None:
+        self._busy(sites)
+        elsewhere = {**_last_read(1)[1], "root": str(tmp_path / "scratch")}
+        ours = _last_read(ALERT_AFTER_DAYS)[1]
+
         summary = await _harvest(
-            tmp_path, caucuses=(SRC, HRC), unreadable_streaks={"src": 2, "hrc": 2}
+            tmp_path / "raw", caucuses=(SRC, HRC), today=LATE, history=[elsewhere, ours]
         )
 
-        assert summary.caucuses["src"]["unreadable_runs"] == 0
-        assert summary.caucuses["src"]["alert_deferred"] is False
+        assert summary.root == str(tmp_path / "raw")
+        assert summary.caucuses["src"]["stale"] is True
+
+    async def test_without_its_history_an_unread_folder_is_an_alert(self, tmp_path, sites) -> None:
+        """No ledger, no age: fail toward the alert, never toward silence."""
+        self._busy(sites)
+
+        summary = await _harvest(tmp_path, caucuses=(SRC, HRC), today=LATE)
+
+        for code in ("src", "hrc"):
+            assert summary.caucuses[code]["days_unread"] is None
+            assert summary.caucuses[code]["stale"] is True
+        assert summary.degraded
+
+    async def test_a_good_read_ends_it(self, tmp_path, sites) -> None:
+        summary = await _harvest(
+            tmp_path, caucuses=(SRC, HRC), today=LATE, history=_last_read(ALERT_AFTER_DAYS + 3)
+        )
+
+        assert summary.caucuses["src"]["days_unread"] == 0
+        assert summary.caucuses["src"]["stale"] is False
         assert not summary.degraded
 
     @pytest.mark.parametrize(
@@ -630,19 +729,20 @@ class TestABusyArchive:
     async def test_a_lasting_answer_is_an_alert_at_once(self, tmp_path, sites, answer) -> None:
         sites.cdx_route.side_effect = lambda request: answer
 
-        summary = await _harvest(
-            tmp_path, caucuses=(SRC, HRC), unreadable_streaks={"src": 0, "hrc": 0}
-        )
+        summary = await _harvest(tmp_path, caucuses=(SRC, HRC), today=LATE, history=_last_read(1))
 
+        assert summary.caucuses["src"]["folders"] == {"2026/12": REFUSED}
         assert summary.caucuses["src"]["alert_deferred"] is False
         assert summary.degraded
 
-    async def test_a_busy_snapshot_is_weather_too(self, tmp_path, sites) -> None:
+    async def test_a_busy_snapshot_leaves_its_folder_unread(self, tmp_path, sites) -> None:
+        """A find that could not be fetched: the folder must be asked again, not marked read."""
         sites.cdx[SRC.host] = [["20261212000000", SRC_DOC, "200", "application/pdf", "AAAA"]]
         sites.document_route.side_effect = lambda request: httpx.Response(503)
 
-        summary = await _harvest(tmp_path, caucuses=(SRC,), unreadable_streaks={"src": 0})
+        summary = await _harvest(tmp_path, caucuses=(SRC,), today=LATE, history=_last_read(1))
 
+        assert summary.caucuses["src"]["folders"] == {"2026/12": BUSY}
         assert summary.caucuses["src"]["alert_deferred"] is True
         assert not summary.degraded
 
@@ -651,58 +751,81 @@ class TestABusyArchive:
         sites.cdx[SRC.host] = [["20261212000000", SRC_DOC, "200", "application/pdf", "AAAA"]]
         sites.document_route.side_effect = lambda request: httpx.Response(403)
 
-        summary = await _harvest(tmp_path, caucuses=(SRC,), unreadable_streaks={"src": 0})
+        summary = await _harvest(tmp_path, caucuses=(SRC,), today=LATE, history=_last_read(1))
 
         assert summary.caucuses["src"]["unreadable"]
-        assert summary.caucuses["src"]["alert_deferred"] is False
+        assert summary.caucuses["src"]["folders"] == {"2026/12": REFUSED}
         assert summary.degraded
 
     async def test_a_site_the_harvest_reads_itself_alerts_at_once(self, tmp_path, sites) -> None:
-        """The streak is for the Archive's weather alone: SDC and HDC are their own sites."""
+        """The age is for the Archive's weather alone: SDC and HDC are their own sites."""
         sites.media_route.side_effect = lambda request: httpx.Response(503)
 
-        summary = await _harvest(tmp_path, caucuses=(SDC,), unreadable_streaks={"sdc": 0})
+        summary = await _harvest(tmp_path, caucuses=(SDC,), history=[])
 
         assert summary.caucuses["sdc"]["alert_deferred"] is False
         assert summary.degraded
 
+    async def test_a_held_find_missing_from_a_folder_not_asked_has_not_vanished(
+        self, tmp_path, sites
+    ) -> None:
+        """November holds the proposal and isn't due today: December's empty listing says
+        nothing about it. Once November is read again and is empty, it has vanished."""
+        found = SRC_DOC.replace("2026/12", "2026/11")
+        sites.cdx[SRC.host] = [["20261128000000", found, "200", "application/pdf", "AAAA"]]
+        sites.documents[f"https://web.archive.org/web/20261128000000id_/{found}"] = NOVEMBER
+        await _harvest(tmp_path, caucuses=(SRC,), today=LATE, history=[])
+        sites.cdx[SRC.host] = []
 
-class TestUnreadableStreaks:
-    """How many runs in a row, newest first, each caucus went unread (#708)."""
+        quiet = await _harvest(tmp_path, caucuses=(SRC,), today=LATE, history=_last_read(1))
+        gone = await _harvest(tmp_path, caucuses=(SRC,), today=LATE, history=[])
 
-    def _run(self, **unreadable) -> dict:
-        return {
-            "caucuses": {
-                code: {"unreadable": reason, "vanished": False}
-                for code, reason in unreadable.items()
-            }
-        }
+        assert quiet.caucuses["src"]["vanished"] is False
+        assert gone.caucuses["src"]["vanished"] is True
 
-    def test_it_counts_back_to_the_last_readable_run(self) -> None:
-        history = [
-            self._run(src="503", hrc=None),
-            self._run(src="503", hrc="503"),
-            self._run(src=None, hrc="503"),
-            self._run(src="503", hrc="503"),
+    async def test_replaying_the_journal_no_caucus_is_starved(self, tmp_path, sites) -> None:
+        """The Archive's recorded answers, 2026-12-10 to 12-28 (#816). ``1`` answered (in the
+        end), ``0`` failed. A folder nobody asked about that day counts as failed, which is
+        harsher than the Archive was, so the alert days here prove nothing and aren't
+        checked. The old order left HRC unasked on 12-26, 12-27 and 12-28."""
+        # (day, SRC 2026/11, SRC 2026/12, HRC 2026/11, HRC 2026/12)
+        recorded = """
+        10 1111|11 1011|12 1000|13 1111|14 1000|15 0011|16 1100|17 1111|18 1000|19 0000
+        20 1111|21 0010|22 0000|23 1011|24 1110|25 1011|26 1000|27 1000|28 1000
+        """.replace("\n", "|")
+        history: list[dict] = [
+            {"today": "2026-12-09", "dry_run": False, "caucuses": {"src": {"unreadable": None}}},
+            {"today": "2026-12-07", "dry_run": False, "caucuses": {"hrc": {"unreadable": None}}},
         ]
-        assert unreadable_streaks(history, ("src", "hrc")) == {"src": 2, "hrc": 0}
+        unasked = {"src": 0, "hrc": 0}
+        requests = 0
+        for cell in filter(str.strip, recorded.split("|")):
+            day, answers = cell.split()
+            down = [
+                f"{host}/wp-content/uploads/2026/{month}/"
+                for (host, month), good in zip(
+                    [(SRC.host, 11), (SRC.host, 12), (HRC.host, 11), (HRC.host, 12)],
+                    answers,
+                    strict=True,
+                )
+                if good == "0"
+            ]
+            self._busy_for(sites, *down or ["nothing is down"])
+            since = sites.cdx_route.call_count
 
-    def test_a_run_that_did_not_read_the_caucus_is_passed_over(self) -> None:
-        """An operator file or email run, a one-caucus run, a closed cycle: none of them
-        asked, so none of them breaks or extends the streak."""
-        history = [
-            {"caucus": "hdc", "resource_id": "coc:x", "unchanged": False},
-            self._run(sdc=None),
-            {"caucuses": {}, "cycle_closed": True},
-            self._run(hrc="503"),
-            {},
-            self._run(hrc="503"),
-            self._run(hrc=None),
-        ]
-        assert unreadable_streaks(history, ("hrc",)) == {"hrc": 2}
+            summary = await _harvest(
+                tmp_path, caucuses=(SRC, HRC), today=date(2026, 12, int(day)), history=history
+            )
 
-    def test_no_history_is_no_streak(self) -> None:
-        assert unreadable_streaks([], ("src",)) == {"src": 0}
+            requests += len(self._asked(sites, since))
+            for code in unasked:
+                states = set(summary.caucuses[code]["folders"].values())
+                unasked[code] = unasked[code] + 1 if states <= {NOT_ASKED} else 0
+                assert unasked[code] <= 1, f"{code} unasked two runs in a row on 12-{day}"
+            history.insert(
+                0, {"today": summary.today, "dry_run": False, "caucuses": summary.caucuses}
+            )
+        assert requests <= 54  # the queries the old order sent on these days
 
 
 class TestOperatorFile:
@@ -894,14 +1017,13 @@ class TestCli:
         sites.cdx_route.side_effect = lambda request: httpx.Response(503)
         assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
 
-    def test_a_busy_archive_reads_its_streak_from_the_ledger(
+    def test_a_busy_archive_reads_its_history_from_the_ledger(
         self, tmp_path, sites, monkeypatch
     ) -> None:
-        """#708: the job's own finished runs say how many days in a row it went unread."""
+        """The job's own finished runs say when each folder was last read (#816)."""
         patch_job_runtime(monkeypatch)
-        monkeypatch.setattr(raw_harvest_module, "_today", lambda: TODAY)
+        monkeypatch.setattr(raw_harvest_module, "_today", lambda: LATE)
         sites.cdx_route.side_effect = lambda request: httpx.Response(503)
-        unread = {"caucuses": {"src": {"unreadable": "503"}, "hrc": {"unreadable": "503"}}}
         asked: list[tuple[str, int]] = []
 
         async def recent_counters(session, job_slug, *, limit):
@@ -909,9 +1031,9 @@ class TestCli:
             return history
 
         monkeypatch.setattr(raw_harvest_module, "recent_counters", recent_counters)
-        history = [unread] * (ALERT_AFTER_UNREADABLE_RUNS - 2)
+        history = _last_read(ALERT_AFTER_DAYS - 1)
         assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_OK
-        history = [unread] * (ALERT_AFTER_UNREADABLE_RUNS - 1)
+        history = _last_read(ALERT_AFTER_DAYS)
         assert raw_harvest_module.main(["--root", str(tmp_path)]) == EXIT_DEGRADED
         assert asked[0][0] == JOB_SLUG
 
