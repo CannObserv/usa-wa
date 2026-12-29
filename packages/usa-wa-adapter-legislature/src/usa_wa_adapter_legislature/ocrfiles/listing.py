@@ -17,11 +17,11 @@ href the listing gave, never one rebuilt from a cite.
   (``Images/``), which are dropped.
 - **A title's listing** (``RCW  15  TITLE/``): the title's digest directory (``RCW  15   TITLE``,
   the same title number), and one directory per chapter.
-- **A chapter's listing** (P2): its digest file, one file per section, and the article markers
+- **A chapter's listing** (#762): its digest file, one file per section, and the article markers
   (``.100999`` …), which are **not** sections and are dropped.
 
 The listing's times carry no zone; they are kept as printed (``YYYY-MM-DDTHH:MM``) and used
-only to detect change, never published (spec § Known limits).
+only to detect change, never published (spec § Known limits). :func:`listed_at` reads one as UTC.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from __future__ import annotations
 import html
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from urllib.parse import urljoin, urlsplit
 
 from usa_wa_adapter_legislature.ocrfiles.resources import (
@@ -39,6 +39,7 @@ from usa_wa_adapter_legislature.ocrfiles.resources import (
     is_title,
     within,
 )
+from usa_wa_common.legislative_calendar import SITE_TZ
 
 KIND_TITLE = "TITLE"
 KIND_CHAPTER = "CHAPTER"
@@ -77,6 +78,14 @@ class TitleContents:
     digest: ListingEntry | None
     chapters: tuple[tuple[str, ListingEntry], ...]
     ignored: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class ChapterContents:
+    """A chapter's listing, read: its section files, and the entries that were nothing known."""
+
+    sections: tuple[tuple[str, ListingEntry], ...]
+    unread: tuple[str, ...]
 
 
 _PRE = re.compile(r"<pre>(.*?)</pre>", re.IGNORECASE | re.DOTALL)
@@ -189,24 +198,41 @@ def title_contents(entries: list[ListingEntry], label: str, title: str) -> Title
     return TitleContents(digest=digest, chapters=tuple(chapters.items()), ignored=tuple(ignored))
 
 
-def chapter_sections(
-    entries: list[ListingEntry], label: str, chapter: str
-) -> list[tuple[str, ListingEntry]]:
-    """A chapter listing's section files, ``(cite, entry)`` in listed order (P2). The chapter's
-    own digest file and the article markers are not sections, and are dropped."""
+def chapter_contents(entries: list[ListingEntry], label: str, chapter: str) -> ChapterContents:
+    """A chapter's section files, ``(cite, entry)`` in listed order (#762). The chapter's own
+    digest and the article markers are not sections. Every other entry is named in ``unread``: a
+    name that doesn't read, another chapter's, or a second file for a section already listed (the
+    first stands). A file nobody asks for is text lost, so it is said."""
     code = label.lower()
-    sections = []
+    sections: dict[str, ListingEntry] = {}
+    unread: list[str] = []
     for entry in entries:
         match = None if entry.is_dir else _FILE_NAME.match(entry.name)
         if match is None or match[1] != label:
+            unread.append(entry.name)
             continue
         cite = _number(match[2])
-        if not is_section(code, cite) or not within(chapter, cite):
+        if cite == f"{chapter}{KIND_CHAPTER.upper()}":
             continue
         if _ARTICLE_MARKER.match(re.split(r"[.-]", cite)[-1]):
             continue
-        sections.append((cite, entry))
-    return sections
+        if not is_section(code, cite) or not within(chapter, cite) or cite in sections:
+            unread.append(entry.name)
+            continue
+        sections[cite] = entry
+    return ChapterContents(sections=tuple(sections.items()), unread=tuple(unread))
+
+
+def listed_at(modified: str, fetched_at: str) -> datetime:
+    """When a listed file changed, in UTC, from the time printed (:attr:`ListingEntry.modified`)
+    and when the listing was fetched.
+
+    The server prints every time at the UTC offset in force **when it is asked**, whatever the
+    file's own day was: a December listing gives a July change an hour early (#762's audit; no
+    directory of 5,648 held then reads older than the digest in it, against 3,400 read as civil
+    time). Compared as printed, every date would seem to move when the clocks change."""
+    offset = datetime.fromisoformat(fetched_at).astimezone(SITE_TZ).utcoffset()
+    return (datetime.fromisoformat(modified) - offset).replace(tzinfo=UTC)
 
 
 def digest_url(entry: ListingEntry) -> str:

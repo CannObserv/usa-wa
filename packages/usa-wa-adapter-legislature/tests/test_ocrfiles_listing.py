@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
+
 import pytest
-from ocrfiles_fakes import ocr_url, ocr_wire
+from ocrfiles_fakes import ocr_header, ocr_url, ocr_wire
 
 from usa_wa_adapter_legislature.ocrfiles.listing import (
     DirName,
     ListingEntry,
     UnreadableListing,
-    chapter_sections,
+    chapter_contents,
     digest_url,
+    listed_at,
     parse_listing,
     read_dir_name,
     root_titles,
@@ -147,8 +151,9 @@ def test_the_digest_url_is_the_directory_href_plus_its_own_name():
 
 
 def test_69_50_lists_133_sections_and_drops_six_article_markers():
-    sections = chapter_sections(_entries("rcw_chapter_69_50_listing"), "RCW", "69.50")
-    cites = [c for c, _ in sections]
+    contents = chapter_contents(_entries("rcw_chapter_69_50_listing"), "RCW", "69.50")
+    cites = [c for c, _ in contents.sections]
+    assert contents.unread == ()
     assert len(cites) == 133
     assert "69.50.401" in cites and "69.50.4011" in cites and "69.50.4018" in cites
     assert not any(c.endswith("999") for c in cites)
@@ -164,7 +169,52 @@ def test_a_chapter_listing_keeps_hyphenated_sections():
         "RCW  62A.  1 -100999.htm",
     ]
     entries = [ListingEntry(n, f"{ROOT}{n}", "2026-07-16T05:29", 1, False) for n in names]
-    assert [c for c, _ in chapter_sections(entries, "RCW", "62A.1")] == ["62A.1-101"]
+    contents = chapter_contents(entries, "RCW", "62A.1")
+    assert [c for c, _ in contents.sections] == ["62A.1-101"]
+    assert contents.unread == ("RCW  62A. 10 -101.htm",), "another chapter's file is said, not lost"
+
+
+@pytest.mark.parametrize(
+    ("name", "chapter", "count"),
+    [
+        ("wac_chapter_296_17_listing", "296-17", 59),
+        ("wac_chapter_308_14_listing", "308-14", 10),
+        ("wac_chapter_314_55_listing", "314-55", 85),
+    ],
+)
+def test_a_wac_chapter_lists_its_sections_and_nothing_unread(name, chapter, count):
+    """#762's audit: a file per section, the chapter's own digest beside them, no markers."""
+    contents = chapter_contents(_entries(name), "WAC", chapter)
+    assert (len(contents.sections), contents.unread) == (count, ())
+
+
+def test_a_second_file_for_one_section_is_unread_never_mixed_with_the_first():
+    names = ["WAC 314 - 55 -083.htm", "WAC 314 - 55 - 083.htm", "WAC 314 - 55 -083.pdf"]
+    entries = [ListingEntry(n, f"{ROOT}{n}", "2026-07-16T05:29", 1, False) for n in names]
+    contents = chapter_contents(entries, "WAC", "314-55")
+    assert [e.name for _, e in contents.sections] == names[:1]
+    assert contents.unread == tuple(names[1:])
+
+
+@pytest.mark.parametrize(
+    ("listing", "chapter", "cite", "file"),
+    [
+        ("wac_chapter_314_55_listing", "314-55", "314-55-083", "wac_section_314_55_083"),
+        ("wac_chapter_308_14_listing", "308-14", "308-14-200", "wac_section_308_14_200"),
+    ],
+)
+def test_a_listed_date_is_read_at_the_offset_of_the_day_it_was_asked(listing, chapter, cite, file):
+    """The server prints every file's time at today's UTC offset, not that day's (#762's audit):
+    314-55-083 changed on 2024-10-09 16:56Z, in summer time, and a December listing says 08:56."""
+    entry = dict(chapter_contents(_entries(listing), "WAC", chapter).sections)[cite]
+    served = parsedate_to_datetime(ocr_header(file, "last-modified"))
+    assert listed_at(entry.modified, "2026-12-29T00:23:00.000000Z") == served.replace(second=0)
+
+
+def test_the_same_file_listed_before_and_after_the_clocks_change_has_one_date():
+    winter = listed_at("2024-10-09T08:56", "2027-03-14T09:59:00.000000Z")
+    summer = listed_at("2024-10-09T09:56", "2027-03-14T10:00:00.000000Z")
+    assert winter == summer == datetime(2024, 10, 9, 16, 56, tzinfo=UTC)
 
 
 @pytest.mark.parametrize(

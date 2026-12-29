@@ -1,0 +1,18 @@
+[Unit]
+Description=usa-wa — daily WAC section text harvest
+Documentation=https://github.com/CannObserv/usa-wa/issues/762
+
+[Timer]
+# Daily at 02:00 UTC, evening in Olympia: the longest stretch of the day in which nothing else
+# asks lawfilesext, done before the 05:15 disk GC and the 08:00 pipeline. A publication (the
+# second and fourth Wednesdays) is in the 08:00 refresh the next morning, and here that evening.
+# It stays enabled: most nights it asks nothing.
+OnCalendar=*-*-* 02:00:00 UTC
+# A missed run waits for the next night: caught up by day, it would hold the file server's lock
+# through the bill-text history's turn.
+Persistent=false
+# Jitter to avoid hammering lawfilesext on the dot.
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

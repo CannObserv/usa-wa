@@ -9,7 +9,8 @@ collide::
     rcw-title-digest:<t>   wac-title-digest:<t>    a title's digest
     rcw-digest:<chapter>   wac-digest:<chapter>    a chapter's digest
 
-P2 adds ``rcw-chapter:<chapter>`` (a chapter's listing) and ``rcw-section:<cite>``.
+    rcw-chapter:<chapter>  wac-chapter:<chapter>   a chapter's listing: its section files
+    rcw-section:<cite>     wac-section:<cite>      a section's text (#762; in the text store)
 
 **A cite is text, never a number** (spec § Entities): ``15.14`` and ``15.140`` are different
 chapters, leading zeros stay (``15.04``) and letters stay, upper case (``9A``, ``43.20A``). The
@@ -41,9 +42,17 @@ KIND_ROOT = "root"
 KIND_TITLE = "title"
 KIND_TITLE_DIGEST = "title-digest"
 KIND_DIGEST = "digest"
+KIND_CHAPTER = "chapter"
+KIND_SECTION = "section"
 
-#: The kinds whose id carries a number, and which number: a title's or a chapter's.
-_NUMBERED = {KIND_TITLE: "title", KIND_TITLE_DIGEST: "title", KIND_DIGEST: "chapter"}
+#: The kinds whose id carries a number, and which number: a title's, a chapter's or a section's.
+_NUMBERED = {
+    KIND_TITLE: "title",
+    KIND_TITLE_DIGEST: "title",
+    KIND_DIGEST: "chapter",
+    KIND_CHAPTER: "chapter",
+    KIND_SECTION: "section",
+}
 
 _PART = r"\d+[A-Z]*"
 _TITLE = re.compile(rf"^{_PART}$")
@@ -57,13 +66,15 @@ _SECTION = {
 }
 
 _ID = re.compile(
-    r"^(?P<code>[a-z]+)-(?P<kind>publish|root|title-digest|title|digest)(?::(?P<n>.+))?$"
+    r"^(?P<code>[a-z]+)-(?P<kind>publish|root|title-digest|title|digest|chapter|section)"
+    r"(?::(?P<n>.+))?$"
 )
 
 
 @dataclass(frozen=True)
 class OcrResource:
-    """A parsed resource id: the code, the kind and, for a title or chapter, its number."""
+    """A parsed resource id: the code, the kind and, for a title, chapter or section, its
+    number."""
 
     code: str
     kind: str
@@ -101,9 +112,13 @@ def within(parent: str, number: str) -> bool:
 
 def _numbered(code: str, kind: str, number: str) -> str:
     _check_code(code)
-    ok = is_title(number) if _NUMBERED[kind] == "title" else is_chapter(code, number)
+    level = _NUMBERED[kind]
+    if level == "title":
+        ok = is_title(number)
+    else:
+        ok = is_chapter(code, number) if level == "chapter" else is_section(code, number)
     if not ok:
-        raise ValueError(f"{number!r} is not a {code} {_NUMBERED[kind]}")
+        raise ValueError(f"{number!r} is not a {code} {level}")
     return f"{code}-{kind}:{number}"
 
 
@@ -132,6 +147,16 @@ def title_digest_id(code: str, title: str) -> str:
 def chapter_digest_id(code: str, chapter: str) -> str:
     """A chapter's digest: its caption and its sections with theirs."""
     return _numbered(code, KIND_DIGEST, chapter)
+
+
+def chapter_listing_id(code: str, chapter: str) -> str:
+    """A chapter's listing: its digest file and its section files."""
+    return _numbered(code, KIND_CHAPTER, chapter)
+
+
+def section_id(code: str, cite: str) -> str:
+    """A section's text, as served."""
+    return _numbered(code, KIND_SECTION, cite)
 
 
 def parse_resource_id(rid: str) -> OcrResource:

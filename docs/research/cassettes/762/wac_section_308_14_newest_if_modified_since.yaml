@@ -1,0 +1,36 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      if-modified-since:
+      - Wed, 23 Dec 2026 15:57:20 GMT
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-200.htm
+  response:
+    body:
+      string: ''
+    headers:
+      accept-ranges:
+      - bytes
+      date:
+      - Tue, 29 Dec 2026 00:23:44 GMT
+      etag:
+      - '"070784af692dd1:0"'
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 304
+      message: Not Modified
+version: 1

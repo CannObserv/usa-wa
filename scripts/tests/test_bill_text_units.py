@@ -21,6 +21,7 @@ from clearinghouse_core.testing import patch_job_runtime
 from usa_wa_adapter_legislature.bill_text import harvest as harvest_module
 from usa_wa_adapter_legislature.bill_text.harvest import MODE_HISTORY, MODE_NIGHTLY
 from usa_wa_adapter_legislature.ocrfiles.transport import DEFAULT_BACKOFF, DEFAULT_TIMEOUT
+from usa_wa_adapter_legislature.text_capture import LOCK_WAIT
 
 NIGHTLY = DEPLOY / "usa-wa-bill-text.service"
 HISTORY = DEPLOY / "usa-wa-bill-text-history.service"
@@ -94,7 +95,7 @@ def test_a_fault_reaches_the_operator_with_its_meaning(mode: str) -> None:
 def test_the_timeout_outlasts_every_wait_the_budget_and_one_slow_request(mode: str) -> None:
     """Killed by systemd, a run would lose its open manifest and read as a fault. The nightly
     alone waits for the pipeline's lists; both may wait for the host's lock."""
-    waits = harvest_module.LOCK_WAIT.total_seconds() + 2 * harvest_module.POLL_SECONDS
+    waits = LOCK_WAIT.total_seconds() + 2 * harvest_module.POLL_SECONDS
     if mode == MODE_NIGHTLY:
         waits += harvest_module.LIST_WAIT.total_seconds()
     budget = harvest_module.DEFAULT_BUDGET_MINUTES[mode] * 60

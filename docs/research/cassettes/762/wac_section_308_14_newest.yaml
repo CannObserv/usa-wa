@@ -1,0 +1,116 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - lawfilesext.leg.wa.gov
+      user-agent:
+      - archival-fetcher/1.0
+    method: GET
+    uri: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20308%20%20TITLE/WAC%20308%20-%2014%20%20CHAPTER/WAC%20308%20-%2014%20-200.htm
+  response:
+    body:
+      string: "\uFEFF<!DOCTYPE html ><html lang=\"en\"><head><title>WAC 308-14-200</title></head><body><div><h3><a
+        class=\"ui-btn ui-btn-inline ui-shadow ui-corner-all ui-mini\" style=\"margin-right:10px;\"
+        href=\"http://app.leg.wa.gov/WAC/default.aspx?cite=308-14-200&amp;pdf=true\"
+        target=\"_blank\">PDF</a><!-- field: Citations -->WAC 308-14-200<!-- field:
+        --></h3></div><div><h3><!-- field: CaptionsTitles -->Fees.<!-- field: --></h3></div><div><!--
+        field: Text --><div style=\"text-indent:0.5in;\">The following fees shall
+        be charged by the business and professions division, department of licensing:</div><div
+        style=\"margin-left:1.725in;margin-right:1.725in;\"><table style=\"width:243.0pt;font-size:10pt;border-collapse:collapse;margin:0px
+        auto;\"><colgroup><col style=\"width:10pt;\" /><col style=\"width:170.0pt;\"
+        /><col style=\"width:63pt;\" /></colgroup><tr><td colspan=\"2\" rowspan=\"1\"
+        style=\"vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\"><span
+        style=\"font-weight:bold;\">Title of Fee</span></div></td><td style=\"text-align:right;vertical-align:bottom;\"><div
+        style=\"padding-left:6pt;padding-right:6pt;\"><span style=\"font-weight:bold;\">Fee</span></div></td></tr><tr><td
+        colspan=\"3\" rowspan=\"1\" style=\"vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\">Certification</div></td></tr><tr><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:0pt;margin-bottom:0pt;\">\_</div></td><td
+        style=\"vertical-align:top;\"><div style=\"text-indent:0pt;padding-left:6pt;padding-right:6pt;\">Application
+        fee</div></td><td style=\"text-align:right;vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\">$25.00</div></td></tr><tr><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:0pt;margin-bottom:0pt;\">\_</div></td><td
+        style=\"vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\">License
+        fee</div></td><td style=\"text-align:right;vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\">$181.00</div></td></tr><tr><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:0pt;margin-bottom:0pt;\">\_</div></td><td
+        style=\"vertical-align:top;\"><div style=\"text-indent:0pt;padding-left:6pt;padding-right:6pt;\">Renewal
+        fee</div></td><td style=\"text-align:right;vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\">$173.00</div></td></tr><tr><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:0pt;margin-bottom:0pt;\">\_</div></td><td
+        style=\"vertical-align:top;\"><div style=\"text-indent:0pt;padding-left:6pt;padding-right:6pt;\">Late
+        renewal penalty</div></td><td style=\"text-align:right;vertical-align:top;\"><div
+        style=\"padding-left:6pt;padding-right:6pt;\">$173.00</div></td></tr><tr><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:0pt;margin-bottom:0pt;\">\_</div></td><td
+        style=\"vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\">Verification</div></td><td
+        style=\"text-align:right;vertical-align:top;\"><div style=\"padding-left:6pt;padding-right:6pt;\">$31.00</div></td></tr><tr><td
+        style=\"vertical-align:top;\"><div style=\"margin-top:0pt;margin-bottom:0pt;\">\_</div></td><td
+        style=\"vertical-align:top;\"><div style=\"text-indent:0pt;padding-left:6pt;padding-right:6pt;\">License
+        print fee</div></td><td style=\"text-align:right;vertical-align:top;\"><div
+        style=\"padding-left:6pt;padding-right:6pt;\">$5.00</div></td></tr></table></div><!--
+        TextEnd --><!-- field: --></div><div style=\"margin-top:15pt;margin-bottom:0pt;\">[<!--
+        field: History -->Statutory Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.11.060'>18.11.060</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.11.200'>18.11.200</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.16.030'>18.16.030</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.16.110'>18.16.110</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.145.050'>18.145.050</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.145.090'>18.145.090</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.165.040'>18.165.040</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.165.110'>18.165.110</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.165.140'>18.165.140</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.165.155'>18.165.155</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.165.170'>18.165.170</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.185.015'>18.185.015</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.280.050'>18.280.050</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.310.020'>18.310.020</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.16.140'>19.16.140</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=19.290.180'>19.290.180</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.023'>43.24.023</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.086'>43.24.086</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=46.01.110'>46.01.110</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=67.08.015'>67.08.015</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=67.08.017'>67.08.017</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=67.08.105'>67.08.105</a>,
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=62A.9A-525'>62A.9A-525</a>.
+        WSR 26-24-060, s 308-14-200, filed 11/24/26, effective 1/1/27. Statutory Authority:
+        RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.086'>43.24.086</a>.
+        WSR 22-22-022, \xA7 308-14-200, filed 10/21/22, effective 11/22/22. Statutory
+        Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.086'>43.24.086</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.145.050'>18.145.050</a>.
+        WSR 09-22-051, \xA7 308-14-200, filed 10/29/09, effective 12/1/09; WSR 07-16-036,
+        \xA7 308-14-200, filed 7/23/07, effective 9/1/07. Statutory Authority: RCW
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.145.050'>18.145.050</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.086'>43.24.086</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.023'>43.24.023</a>.
+        WSR 04-17-073, \xA7 308-14-200, filed 8/13/04, effective 10/1/04. Statutory
+        Authority: RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.145.050'>18.145.050</a>,
+        \ <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.086'>43.24.086</a>
+        and  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.135.055'>43.135.055</a>.
+        WSR 98-16-060, \xA7 308-14-200, filed 8/3/98, effective 9/3/98. Statutory
+        Authority: Chapter  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=18.145'>18.145</a>
+        RCW and RCW  <a href='http://app.leg.wa.gov/RCW/default.aspx?cite=43.24.086'>43.24.086</a>.
+        WSR 90-10-009, \xA7 308-14-200, filed 4/20/90, effective 5/21/90.<!-- field:
+        -->]</div></body></html>"
+    headers:
+      accept-ranges:
+      - bytes
+      content-length:
+      - '6821'
+      content-type:
+      - text/html
+      date:
+      - Tue, 29 Dec 2026 00:23:42 GMT
+      etag:
+      - '"c66be84af692dd1:0"'
+      last-modified:
+      - Wed, 23 Dec 2026 15:57:20 GMT
+      server:
+      - Microsoft-IIS/10.0
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

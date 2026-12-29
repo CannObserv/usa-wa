@@ -194,6 +194,20 @@ class TestAttempts:
         assert state.newest_by("refresh").startswith("2026-12-03")
         assert state.newest_by("other") is None
 
+    def test_the_text_harvests_listings_are_counted_apart(self, tmp_path) -> None:
+        """#762 records its chapter listings here, under a day's cap of its own: they must not
+        spend the index harvest's."""
+        store = _store(tmp_path)
+        run = store.open_run()
+        run.record(DIGEST, b"v1", url=DIGEST_URL, fetched_at=_at(1))
+        run.record(
+            "rcw-chapter:15.140", b"l", url=DIGEST_URL, fetched_at=_at(1), extra={"requests": 3}
+        )
+        run.close()
+        state = CodeState.load(store, STATUTE)
+        assert state.requests_on("2026-12-01") == 1
+        assert state.chapter_listing_requests_on("2026-12-01") == 3
+
     def test_attempts_order_by_time_across_runs(self, tmp_path) -> None:
         store = _store(tmp_path)
         for day in (3, 1):  # a later run recording an earlier fetch

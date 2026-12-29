@@ -5,13 +5,16 @@ from __future__ import annotations
 import pytest
 
 from usa_wa_adapter_legislature.ocrfiles.resources import (
+    KIND_CHAPTER,
     KIND_DIGEST,
     KIND_PUBLISH,
     KIND_ROOT,
+    KIND_SECTION,
     KIND_TITLE,
     KIND_TITLE_DIGEST,
     OcrResource,
     chapter_digest_id,
+    chapter_listing_id,
     https_url,
     is_chapter,
     is_section,
@@ -20,6 +23,7 @@ from usa_wa_adapter_legislature.ocrfiles.resources import (
     publish_info_url,
     root_id,
     root_url,
+    section_id,
     title_digest_id,
     title_listing_id,
     within,
@@ -33,6 +37,9 @@ def test_ids_carry_the_code_so_two_sources_never_collide():
     assert title_digest_id("wac", "314") == "wac-title-digest:314"
     assert chapter_digest_id("rcw", "15.140") == "rcw-digest:15.140"
     assert chapter_digest_id("wac", "314-55") == "wac-digest:314-55"
+    assert chapter_listing_id("wac", "314-55") == "wac-chapter:314-55"
+    assert section_id("wac", "314-55-083") == "wac-section:314-55-083"
+    assert section_id("rcw", "62A.1-101") == "rcw-section:62A.1-101"
 
 
 def test_a_cite_is_text_never_a_number():
@@ -95,6 +102,8 @@ def test_a_number_is_within_its_parent_whichever_separator_follows(parent, numbe
         (chapter_digest_id, "wac", "15.140"),
         (chapter_digest_id, "rcw", "15"),
         (title_digest_id, "usc", "15"),
+        (chapter_listing_id, "wac", "314"),
+        (section_id, "wac", "314-55"),
     ],
 )
 def test_a_number_of_the_wrong_shape_is_refused(builder, code, number):
@@ -110,6 +119,8 @@ def test_a_number_of_the_wrong_shape_is_refused(builder, code, number):
         ("rcw-title:9A", OcrResource("rcw", KIND_TITLE, "9A")),
         ("wac-title-digest:314", OcrResource("wac", KIND_TITLE_DIGEST, "314")),
         ("rcw-digest:69.50", OcrResource("rcw", KIND_DIGEST, "69.50")),
+        ("wac-chapter:314-55", OcrResource("wac", KIND_CHAPTER, "314-55")),
+        ("wac-section:314-55-083", OcrResource("wac", KIND_SECTION, "314-55-083")),
     ],
 )
 def test_parse_round_trips(rid, parsed):
