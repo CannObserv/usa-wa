@@ -62,18 +62,23 @@ CANONICAL_GC_TIMEOUT = "1800"
 CANONICAL_UNIT_DIR = Path("/usr/local/lib/systemd/system")
 
 
-def _read_knob(today: str | None = None) -> dict:
+def _read_knob(today: str | None = None, knob: Path = KNOB) -> dict:
     """The knob as the vendored reader resolves it for this host."""
     if not READ_KNOB.is_file():
         pytest.skip("skills-vendor/ unpopulated: git submodule update --init --recursive")
     bash = shutil.which("bash")
     assert bash
-    argv = [bash, str(READ_KNOB), "--config", str(KNOB), "--host", HOST]
+    argv = [bash, str(READ_KNOB), "--config", str(knob), "--host", HOST]
     if today:
         argv += ["--today", today]
     result = subprocess.run(argv, capture_output=True, text=True, check=False)  # noqa: S603
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
+
+
+def _malformed(knob: dict) -> list[dict]:
+    """The reader's findings, less the dates that ran out."""
+    return [f for f in knob["findings"] if f["kind"] not in {"expired-exception", "soak-ended"}]
 
 
 def _directives() -> list[list[str]]:
@@ -167,10 +172,30 @@ def _timer_runs() -> list[tuple[str, int, int]]:
 
 @pytest.mark.parametrize("today", [None, FAR_FUTURE])
 def test_the_knob_reads_clean(today: str | None) -> None:
-    """No malformed line on any date; an expired exception is the probe's to report."""
+    """No malformed line on any date; a date that ran out is the probe's to report."""
     knob = _read_knob(today)
     assert knob["knob"]["present"]
-    assert [f for f in knob["findings"] if f["kind"] != "expired-exception"] == []
+    assert _malformed(knob) == []
+
+
+def test_a_prunes_soak_may_end_without_failing_the_suite(tmp_path: Path) -> None:
+    """A ``disabled:`` or ``removed:`` line's date is its soak (pruning.md): its passing
+    prompts the next stage, so it must not turn every suite run red until then (#822).
+    A line the reader can't read still does. The package is made up, and only its
+    findings are counted: the knob may declare a real prune of its own."""
+    knob = tmp_path / "patching-hosts"
+    soaking = (
+        "exception disabled:apt:example 2027-01-05 soaking\n"
+        "exception removed:apt:example 2027-01-05 soaking"
+    )
+    knob.write_text(f"{KNOB.read_text()}\n{soaking}\n")
+    read = _read_knob(FAR_FUTURE, knob)
+    ended = [f["message"] for f in read["findings"] if f["kind"] == "soak-ended"]
+    assert len([message for message in ended if "apt:example" in message]) == 2
+    assert _malformed(read) == []
+
+    knob.write_text(f"{KNOB.read_text()}\nexception disabled:apt:example someday soaking\n")
+    assert _malformed(_read_knob(FAR_FUTURE, knob)) != []
 
 
 def test_the_host_is_scheduled_production_and_not_report_only() -> None:
@@ -227,6 +252,27 @@ def test_inflight_counts_running_oneshots_but_not_migrate() -> None:
     # The canonical disk GC took over usa-wa-disk-gc's place in the count (#508).
     assert f"{CANONICAL_GC}.service" in oneshots
     assert "RemainAfterExit=yes" in (DEPLOY / "usa-wa-migrate.service").read_text()
+
+
+def test_every_timer_the_scan_cannot_follow_is_declared() -> None:
+    """The probe looks for timers that could restart a service mid-run. It reads a unit's
+    script, never a ``python -m`` module, so each of those is declared once its module is
+    read: ``restarter <timer>`` if it can restart a service, else ``not-restarter:<service>``,
+    never both. Three timers were added with neither (#822)."""
+    services = [t.with_suffix(".service") for t in DEPLOY.glob("usa-wa-*.timer")]
+    modules = {s.name for s in services if " -m " in (_unit_setting(s, "ExecStart") or "")}
+    harmless = {
+        words[0].removeprefix("not-restarter:")
+        for words in _named("exception")
+        if words[0].startswith("not-restarter:")
+    }
+    restarters = {
+        words[0].removesuffix(".timer") + ".service"
+        for words in _named("restarter")
+        if words[0].endswith(".timer")
+    }
+    assert modules
+    assert harmless == modules - restarters
 
 
 def test_no_knob_command_escalates() -> None:
@@ -320,6 +366,16 @@ def test_docker_is_declared_purged() -> None:
     (purged,) = [e for e in _named("exception") if e[0] == "purged:docker"]
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", purged[1])
     assert purged[2:], "an exception needs its reason"
+
+
+def test_nginx_has_one_prune_stage_declared() -> None:
+    """The image ships nginx, unused; its default site listens on the API's port 8000. It
+    was masked on 2026-12-29 (#822). The line moves from ``disabled:`` to ``purged:`` with
+    the prune, and stays while the image ships nginx, as Docker's does."""
+    stages = ("disabled:nginx", "removed:nginx", "purged:nginx")
+    (declared,) = [e for e in _named("exception") if e[0] in stages]
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", declared[1])
+    assert declared[2:], "an exception needs its reason"
 
 
 def test_docker_is_a_component_the_skill_knows() -> None:
