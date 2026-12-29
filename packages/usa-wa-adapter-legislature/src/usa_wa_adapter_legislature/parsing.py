@@ -23,7 +23,15 @@ import threading
 from typing import Any
 from xml.etree import ElementTree
 
+from zeep.exceptions import Error as ZeepError
+
 from usa_wa_adapter_legislature.transport import WSLClient
+
+
+class UnreadableWireError(ValueError):
+    """An archived wire neither binding reads: cut short, or of a shape the vendored WSDL
+    rejects and the live one rejects too, or can't be asked about."""
+
 
 # One lock over every parse call: the shared WSLClient singletons are
 # single-threaded by contract (transport.py), and zeep binding internals are
@@ -67,6 +75,23 @@ def parse_committee_meetings(wire: bytes) -> list[dict[str, Any]]:
         return []
     with _parse_lock:
         return _meeting_client._parse_committee_meetings_sync(wire)
+
+
+def parse_committee_meeting_items(wire: bytes) -> list[dict[str, Any]]:
+    """Archived ``GetCommitteeMeetingItems`` envelope → its items (#67), in the answer's order,
+    which is the only place that holds the agenda's outline.
+
+    Raises :class:`UnreadableWireError`: the capture keeps answers it can't read, so a reader of
+    every one of them has to be able to go on past one."""
+    if not wire:
+        return []
+    with _parse_lock:
+        try:
+            return _meeting_client._parse_committee_meeting_items_sync(wire)
+        # OSError: the live WSDL a rejected wire falls back to may not answer either.
+        # TypeError, IndexError: zeep's own on an envelope whose Body is missing or empty.
+        except (ZeepError, OSError, TypeError, IndexError) as exc:
+            raise UnreadableWireError(str(exc)) from exc
 
 
 def parse_meeting_agenda_ids(wire: bytes) -> frozenset[int]:

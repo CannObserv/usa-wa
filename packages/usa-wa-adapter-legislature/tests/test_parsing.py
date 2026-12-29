@@ -15,8 +15,10 @@ import yaml
 
 from usa_wa_adapter_legislature import parsing
 from usa_wa_adapter_legislature.parsing import (
+    UnreadableWireError,
     parse_bill_sponsors,
     parse_committee_executive_actions,
+    parse_committee_meeting_items,
     parse_committee_meetings,
     parse_committee_members,
     parse_committees,
@@ -212,6 +214,38 @@ def test_agenda_ids_are_the_parsed_meetings_own() -> None:
     ids = parse_meeting_agenda_ids(wire)
     assert ids == {meeting["AgendaId"] for meeting in parse_committee_meetings(wire)}
     assert ids
+
+
+def test_an_agendas_items_parse_in_the_answers_order(cold_parse_clients, no_network) -> None:
+    """#67. Not in the live-binding table: its cassette holds the operation alone, no WSDL."""
+    wire = _stored_envelope("committee_meeting_service_get_committee_meeting_items_34300.yaml")
+    items = parse_committee_meeting_items(wire)
+    assert {item["AgendaId"] for item in items} == {34300}
+    assert "".join(item["SortOrderString"] for item in items) == "1abcd2abc3abcd"
+
+
+def test_a_cancelled_meetings_agenda_parses_to_nothing() -> None:
+    """#67: an answer with no items is a result, as an archived benign fault's no bytes are."""
+    wire = _stored_envelope(
+        "committee_meeting_service_get_committee_meeting_items_34302_cancelled.yaml"
+    )
+    assert wire
+    assert parse_committee_meeting_items(wire) == parse_committee_meeting_items(b"") == []
+
+
+def test_an_agenda_answer_cut_short_is_unreadable_by_name(no_network) -> None:
+    """#67: the capture keeps such an answer, so staging needs one error to catch."""
+    wire = _stored_envelope("committee_meeting_service_get_committee_meeting_items_34300.yaml")
+    with pytest.raises(UnreadableWireError):
+        parse_committee_meeting_items(wire[: len(wire) // 2])
+
+
+@pytest.mark.parametrize("body", ["", "<soap:Body/>"])
+def test_an_envelope_that_answers_nothing_is_unreadable_by_name(body, no_network) -> None:
+    """#67: zeep trips over a missing or an empty body rather than refusing it."""
+    envelope = f'<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">{body}'
+    with pytest.raises(UnreadableWireError):
+        parse_committee_meeting_items(f"{envelope}</soap:Envelope>".encode())
 
 
 def test_an_empty_wire_names_no_agenda() -> None:

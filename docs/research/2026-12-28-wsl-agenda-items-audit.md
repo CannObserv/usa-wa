@@ -115,7 +115,9 @@ cancelling clears an agenda, only a copy taken earlier keeps it.
   scramble both 34300 and 34348.
 - **Compare whole answers, not items.** An inserted item moves every position after it, so a change
   is a new version of the agenda.
-- **`Biennium` on an item can differ from the meeting's.** We file these 41 meetings under 2027-28.
+- **`Biennium` on an item can differ from the meeting's.** (Superseded, 2026-12-29: the owner chose
+  WSL's label, so a meeting now takes the biennium in session on its day.) We filed these 41
+  meetings under 2027-28.
   Of their 121 items, 118 say 2025-26, including all 4 on a meeting on 2027-01-07. Only the 3 on
   2027-01-11, the first day of session, say 2027-28. A bill must be looked up with the **item's**
   biennium.
@@ -131,7 +133,8 @@ agenda item will carry, so they test the joins without a request:
 - **Bills:** every version `BillId` in them is in `bill_versions` for the same biennium,
   0 unmatched. The join is a lookup on `(biennium, bill_id)`, never a parse of the prefix.
 
-**Not yet seen live:** an agenda item with a `BillId`. The 41 agendas are pre-session work sessions
+**Not yet seen live** (seen since: the 2025-26 backfill, 2026-12-29, has 7,550, all matched)**:** an
+agenda item with a `BillId`. The 41 agendas are pre-session work sessions
 and a few hearings on other business. One item names a bill only in its text (`E2SSB 6109 (2024)`),
 which is left as text and not parsed.
 

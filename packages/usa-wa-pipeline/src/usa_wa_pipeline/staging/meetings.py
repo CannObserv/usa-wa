@@ -15,6 +15,11 @@ lose a meeting WSL took down, and the public record must not (owner, 2026-12-26)
 - ``withdrawn`` says the listing ended, never why. WSL usually flags a meeting ``Cancelled``
   and keeps listing it; ``cancelled`` stays what WSL last said.
 
+**A meeting's biennium is WSL's** (owner, 2026-12-29). A meeting carries none, but its agenda
+items do, and WSL moves that label on the first day of session: 2025-26 on 2027-01-07, 2027-28 on
+2027-01-11. That is :func:`term_biennium_on`, not the filing window its wire was asked for, so
+December's meetings before a new Legislature belong to the outgoing one.
+
 WSL's clock is Pacific and serves no offset: meetings start at 13:30 and 08:00 in January and
 in July alike. ``Address`` (always ``<City>, <State>``) and ``ZipCode`` (always 0) carry
 nothing, so neither is staged.
@@ -33,7 +38,7 @@ from usa_wa_adapter_legislature.meetings.windows import (
     COMMITTEE_MEETINGS_RESOURCE_PREFIX,
     parse_meetings_resource_id,
 )
-from usa_wa_common.legislative_calendar import filing_biennium_on
+from usa_wa_common.legislative_calendar import filing_biennium_on, term_biennium_on
 from usa_wa_pipeline.staging.common import (
     PROVENANCE_SCHEMA,
     ok_fetches,
@@ -179,7 +184,9 @@ def _listings(store: RawStore, parse: Parser, agenda_ids: IdScan) -> Iterator[_L
         meeting = wires.meeting(sighting.sha256, agenda_id)
         day = _meeting_day(meeting["Date"])
         opened = parse_meetings_resource_id(sighting.resource_id)[0].date()
-        yield _Listing(sighting, filing_biennium_on(day or opened), day, meeting)
+        # A window opens in December, so its own label is the filing calendar's.
+        biennium = term_biennium_on(day) if day else filing_biennium_on(opened)
+        yield _Listing(sighting, biennium, day, meeting)
 
 
 def _withdrawal(sighting: _Sighting) -> dict[str, Any]:

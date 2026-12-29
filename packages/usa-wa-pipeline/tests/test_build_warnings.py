@@ -48,13 +48,15 @@ CLEAN = _results(
 
 MAY_TIER = "test.usa_wa_pipeline.assignments_seat_occupancy_may"
 UNLISTED = "test.usa_wa_pipeline.published_chapters_unlisted"
+UNKNOWN_MEETING = "test.usa_wa_pipeline.stg_wsl_meeting_agendas_meeting_unknown"
 
 
 def test_only_the_listings_are_informational() -> None:
     """#501 correction 2: the may tier is never empty, so failing the stage on it would email
-    every night. #761: a chapter leaving the code is the source's news, not a fault. Nothing
+    every night. #761: a chapter leaving the code is the source's news, not a fault. #67: a
+    meeting posted and withdrawn between two nightlies stays unknown to them for good. Nothing
     else is quiet."""
-    assert set(INFORMATIONAL_NODES) == {MAY_TIER, UNLISTED}
+    assert set(INFORMATIONAL_NODES) == {MAY_TIER, UNLISTED, UNKNOWN_MEETING}
     assert all(why.strip() for why in INFORMATIONAL_NODES.values())
 
 

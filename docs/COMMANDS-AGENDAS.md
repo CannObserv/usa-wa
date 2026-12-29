@@ -3,7 +3,8 @@
 The index lives in [COMMANDS.md](COMMANDS.md). This page covers Phase A of #67's second increment:
 what each committee meeting has on its agenda, from WSL's `GetCommitteeMeetingItems`. The source
 audit is [research/2026-12-28-wsl-agenda-items-audit.md](research/2026-12-28-wsl-agenda-items-audit.md).
-Both jobs write only to the raw store: **no dataset is published from it yet.**
+Both jobs write only to the raw store. The nightly publishes what it holds as
+`committee_meeting_agendas` and `committee_meeting_items` ([PIPELINE-CONFORMED.md](PIPELINE-CONFORMED.md#conformed-committee-meetings-67)).
 
 WSL answers one meeting at a time, says nothing of what an agenda held before, and answered empty
 for every cancelled meeting seen. A change nobody asked about in time can't be recovered.
@@ -73,7 +74,26 @@ never asked again, so a rerun asks only for the rest.
   that fails every night holds the walk there and needs a look.
 - `no_items_from` (exit 4): every agenda of that biennium answered empty, so older ones aren't
   asked. Check it on leg.wa.gov before disabling the timer: a bad night at WSL looks the same.
-- `complete=true`: `sudo systemctl disable --now usa-wa-agenda-backfill.timer`.
+- `complete=true`: `sudo systemctl disable --now usa-wa-agenda-backfill.timer`, then raise both
+  agenda datasets' `min_rows` to about 95% of what is published: until then they guard 2025-26 alone.
+
+## If the nightly refuses `committee_meeting_items`
+
+`partitions data-2027-28.csv are published and missing` means the only 2027-28 agendas with items
+lost them. WSL lists nothing for a cancelled meeting, and on 2026-12-29 one meeting (34348, on
+2027-01-11) held all three items of that file. **No dataset publishes, that night or any after,**
+until you run the commands below or another 2027-28 agenda lists items; the last good catalog stands
+meanwhile. So act the same day. Check that the meeting is cancelled on leg.wa.gov and that the refusal names nothing
+else: the flag lifts the shrink gate for **every** dataset. Then, from the prod checkout:
+
+```bash
+export $(cat /etc/usa-wa/.env | xargs)
+uv run --frozen --no-sync python -m usa_wa_pipeline.publish --db data/pipeline.duckdb \
+    --max-shrink 1.0
+uv run --frozen --no-sync python -m usa_wa_api.serving.load
+```
+
+The risk ends once a second 2027-28 agenda lists items, and returns with each new biennium's first.
 
 ## First install
 

@@ -477,7 +477,7 @@ the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve 
 
 ## Conformed: committee meetings (#67)
 
-`conformed/meetings.py` builds two datasets (1.1.0, one file per filing biennium):
+`conformed/meetings.py` builds two of the four datasets (1.2.0, one file per biennium):
 
 - **`committee_meetings`**, keyed `agenda_id` (WSL's `AgendaId`, stable when a meeting is
   rescheduled; no registry kind), as staged: every meeting ever listed.
@@ -491,9 +491,34 @@ the chamber fallback (2026-12-19) then take ambiguous rows to 0 (all 10 resolve 
   follows merges). `committee_meetings_committee_unregistered` warns on a meeting that names
   no registered committee.
 
-Agenda items (#67 increment 2) will join on `agenda_id`. Each row carries its own wire
-(`source`, `resource_id`), as the legislation datasets' do, so neither is a `citations` entity.
-Coverage starts 1999-01-01, so 1999-00's file lacks December 1998. The twelve bienniums before 2023
+**Which biennium** (owner, 2026-12-29: WSL's). A bill carries WSL's label, and one pre-filed in
+December is the next biennium's. A meeting carries none, but its agenda items do, and WSL moves
+that label on the first day of session: so a meeting takes the biennium in session on its day
+(`term_biennium_on`), and December's meetings before a new Legislature are the outgoing one's.
+Until 1.2.0 they followed the filing window.
+
+**Their agendas** (`conformed/agendas.py`: two datasets, 1.0.0, one file per biennium) join on
+`agenda_id`. Each is the agenda as WSL last answered, an upcoming meeting's included (owner,
+2026-12-29): a night's publish shows the newest version, as `committee_meetings` does. Earlier
+versions stay in the raw store and aren't in these rows (#815).
+
+- **`committee_meeting_agendas`**, keyed `agenda_id`: every agenda WSL answered for. `item_count` 0
+  listed nothing, as every cancelled meeting's does; a meeting with no row here has not been asked
+  about yet, or no answer of its could be read.
+- **`committee_meeting_items`**, keyed `(agenda_id, position)`: its items in the answer's order, each
+  with its bill through `bill_versions` on the item's own `(item_biennium, bill_id)`.
+  `committee_meeting_items_bill_unmatched` warns on a version we don't hold.
+
+The backfill (`wsl-agenda-backfill`) adds a biennium a night, newest first, so the older files
+appear one by one. Measured 2026-12-29 with 2025-26 landed: 1,573 agendas (86 empty, 85 of them
+cancelled), 9,111 items. Every item's `item_biennium` is its meeting's `biennium`. 7,550 items name a
+bill and all match; 7,150 carry its `long_description` word for word. The first is on 2025-01-13, so
+**no agenda has yet named a pre-filed bill before its session opened**: December and early January
+held none.
+
+Each row of all four carries its own wire (`source`, `resource_id`), as the legislation datasets'
+do, so none is a `citations` entity.
+Coverage starts 1999-01-01, so 1997-98's file holds only the first days of January 1999. The twelve bienniums before 2023
 were fetched once, on 2026-12-27 (#797, `wsl-meetings-backfill`), and landed apart. Their rows are looser:
 `agency` is null on 141, `committee_type` is null on 989 and free text on others until 2017-18.
 They also name 156 committees no roster lists, which the registry holds as inactive `other`

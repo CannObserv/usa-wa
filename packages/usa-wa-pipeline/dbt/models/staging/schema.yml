@@ -178,7 +178,7 @@ models:
       - name: committee_id
         data_tests: [not_null]
   - name: stg_wsl_committee_meetings
-    description: "One row per committee meeting ever listed (#67), keyed agenda_id (WSL's AgendaId), from every archived fetch of the committee-meetings:<begin>:<end> wires, replayed in order; their windows overlap. A meeting's newest listing supplies its row. One the newest fetch covering its day does not list is withdrawn: kept as last listed, with last_listed_at, withdrawn_seen_at and the wire that shows it (wire_sha256), all null while listed. meeting_date is the Pacific day; starts_at is WSL's Pacific wall-clock converted to UTC, null at midnight (a day with no stated time); revised_at likewise, null for WSL's 0001-01-01. biennium is the filing biennium (#597) of meeting_date. Address (city, state again) and ZipCode (always 0) are not staged. Key in tests/."
+    description: "One row per committee meeting ever listed (#67), keyed agenda_id (WSL's AgendaId), from every archived fetch of the committee-meetings:<begin>:<end> wires, replayed in order; their windows overlap. A meeting's newest listing supplies its row. One the newest fetch covering its day does not list is withdrawn: kept as last listed, with last_listed_at, withdrawn_seen_at and the wire that shows it (wire_sha256), all null while listed. meeting_date is the Pacific day; starts_at is WSL's Pacific wall-clock converted to UTC, null at midnight (a day with no stated time); revised_at likewise, null for WSL's 0001-01-01. biennium is WSL's (owner, 2026-12-29): the one in session on meeting_date, so it changes on the second Monday in January, not with the filing window. Address (city, state again) and ZipCode (always 0) are not staged. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]
@@ -215,6 +215,20 @@ models:
       - name: agenda_id
         data_tests: [not_null]
       - name: committee_wsl_id
+        data_tests: [not_null]
+  - name: stg_wsl_meeting_agendas
+    description: "One row per agenda WSL answered for (#67), from the newest committee-meeting-items:* wire; item_count 0 is an agenda that listed nothing. One whose newest answer can't be read is unreadable, stands as last read (null item_count if never) and warns (stg_wsl_meeting_agendas_unreadable, tests/). One whose meeting is unknown warns (stg_wsl_meeting_agendas_meeting_unknown, tests/). Key in tests/. Internal."
+    columns:
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: unreadable
+        data_tests: [not_null]
+  - name: stg_wsl_meeting_agenda_items
+    description: "One row per item of those answers (#67), keyed (agenda_id, position): position is the 1-based place in the answer, since an item has no id and item_order repeats. item_biennium is the item's own. Key in tests/. Internal."
+    columns:
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: position
         data_tests: [not_null]
   - name: stg_roster_members
     description: Member-year rows from the newest roster-PDF revision; order is seat-lineage order (#229).

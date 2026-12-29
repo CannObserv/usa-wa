@@ -301,6 +301,24 @@ models:
         data_tests: [not_null]
       - name: committee_wsl_id
         data_tests: [not_null]
+  - name: committee_meeting_agendas
+    description: "One row per agenda WSL answered for (#67), keyed agenda_id, as WSL last answered: item_count 0 listed nothing; a committee_meetings row absent here has not been asked for yet, or no answer of its could be read. Published, partitioned by biennium. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: item_count
+        data_tests: [not_null]
+  - name: committee_meeting_items
+    description: "One row per agenda item (#67), keyed (agenda_id, position), of the agenda as WSL last answered: stg_wsl_meeting_agenda_items with its bill through bill_versions on (item_biennium, bill_id). A bill with no version warns (committee_meeting_items_bill_unmatched, tests/). Published, partitioned by biennium. Key in tests/."
+    columns:
+      - name: biennium
+        data_tests: [not_null]
+      - name: agenda_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
   - name: legislative_document_versions
     description: "One row per preserved version of a bill or amendment text (#748), keyed (biennium, document_class, document_name, captured_at): stg_bill_text_versions whose bytes are confirmed in the bucket ⨝ WSL's newest document lists (type, kind, bill_id; a document that left its list keeps what was recorded) ⨝ bill_versions on (biennium, bill_id) (null bill_key when none matches). superseded_at is null on the newest version held; the version that replaced a row may not be confirmed, so not here yet. Published, partitioned by biennium. Key in tests/."
     columns:

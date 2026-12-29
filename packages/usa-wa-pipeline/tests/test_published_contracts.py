@@ -271,6 +271,8 @@ def test_only_the_new_vocabularies_declare_an_enum() -> None:
         "amendments",
         "committee_meetings",
         "committee_meeting_committees",
+        "committee_meeting_agendas",
+        "committee_meeting_items",
         *OCR_DATASETS,
         "legislative_document_versions",
         "stg_wsl_sponsors",
@@ -307,10 +309,12 @@ def test_amendments_is_a_conformed_first_release_one_file_per_biennium() -> None
 def test_the_meeting_datasets_are_conformed_one_file_per_biennium(name: str, floor: int) -> None:
     """#67 (owner, 2026-12-26): meetings, and the committees each names, joined on agenda_id.
     1999 to 2022 (#797) is a minor, rows alone, and its floor is about 95% of the build that
-    holds them: at the old one, losing all twelve backfilled bienniums would pass."""
+    holds them: at the old one, losing all twelve backfilled bienniums would pass. WSL's
+    biennium (owner, 2026-12-29) is a minor too: rows change file, no column does."""
     dataset = _dataset(name)
-    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.1.0")
-    assert dataset.releases[0].columns == dataset.releases[1].columns
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.2.0")
+    assert len({release.columns for release in dataset.releases}) == 1
+    assert "second Monday in January" in dataset.fields["biennium"].description
     assert dataset.partition_by == "biennium"
     assert dataset.min_rows == floor
 
@@ -331,6 +335,38 @@ def test_the_meeting_staging_is_not_published() -> None:
     """``stg_wsl_meetings``, the raw refs, is the one meeting staging dataset published."""
     names = {d.name for d in PUBLISHED_DATASETS}
     assert not {n for n in names if n.startswith("stg_wsl_committee_meeting")}
+
+
+@pytest.mark.parametrize(
+    ("name", "floor"), [("committee_meeting_agendas", 1490), ("committee_meeting_items", 8650)]
+)
+def test_the_agenda_datasets_are_conformed_first_releases_one_file_per_biennium(
+    name: str, floor: int
+) -> None:
+    """#67 (owner, 2026-12-29): published once the backfill holds a biennium, with a floor of
+    about 95% of that build. The backfill adds one a night, so the floor is raised at its end."""
+    dataset = _dataset(name)
+    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert dataset.partition_by == "biennium"
+    assert dataset.min_rows == floor
+
+
+def test_the_agenda_fields_say_whose_biennium_and_whose_agenda() -> None:
+    """A consumer joins an item's bill on its own label, never on the file it is in, and reads
+    each agenda as it now stands, one not yet asked for being absent rather than empty."""
+    items = _dataset("committee_meeting_items").fields
+    assert "bill_versions" in items["item_biennium"].description
+    assert "second Monday in January" in items["biennium"].description
+    assert "agenda_id" in items["position"].description
+    agendas = _dataset("committee_meeting_agendas").fields
+    assert "no row" in agendas["agenda_id"].description
+    assert "cancelled" in agendas["item_count"].description
+
+
+def test_the_agenda_staging_is_not_published() -> None:
+    """As for the meetings': staging is the lineage surface."""
+    names = {d.name for d in PUBLISHED_DATASETS}
+    assert not {n for n in names if n.startswith("stg_wsl_meeting_agenda")}
 
 
 def test_the_amendment_staging_is_not_published() -> None:

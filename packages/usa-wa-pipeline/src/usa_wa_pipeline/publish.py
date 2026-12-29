@@ -756,10 +756,11 @@ AMENDMENT_FIELDS: dict[str, FieldDoc] = {
 #: The committee-meeting datasets (#67): the meetings, and the committees each names.
 _MEETING_KEY: dict[str, FieldDoc] = {
     "biennium": FieldDoc(
-        "The filing biennium, YYYY-YY, of meeting_date: from the first Monday in December "
-        "before the biennium, so December's committee days belong to the biennium they "
-        "prepare. Each biennium is its own file. Meetings are held from 1999-01-01, so 1999-00 "
-        "lacks its December 1998 days."
+        "The biennium, YYYY-YY, in session on meeting_date: from the second Monday in January "
+        "of its odd year, when WSL's own agenda items change label. December's meetings before "
+        "a new Legislature are therefore the outgoing biennium's, though the bills pre-filed "
+        "that month are the next one's. Each biennium is its own file. Meetings are held from "
+        "1999-01-01, so 1997-98 has only that January's first days."
     ),
     "agenda_id": FieldDoc(
         "WSL's AgendaId for the meeting: opaque, stable when it is rescheduled or revised."
@@ -831,6 +832,74 @@ MEETING_COMMITTEE_FIELDS: dict[str, FieldDoc] = {
     "committee_agency": FieldDoc("The committee's own body: House, Senate, Joint or Other."),
     "committee_name": FieldDoc(
         "The committee's name as the meeting's wire prints it; organizations.name is current."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+#: Their agendas (#67), joined on agenda_id. The biennium is the meeting's, so its text is too,
+#: but for the years held: the agenda history arrives a biennium a night.
+_AGENDA_KEY: dict[str, FieldDoc] = {
+    "biennium": FieldDoc(
+        "The meeting's biennium, YYYY-YY, as committee_meetings has it: the one in session on "
+        "the meeting's day, from the second Monday in January of its odd year. Each biennium is "
+        "its own file. The history is added a biennium at a time from December 2026, newest "
+        "first, back to 1999."
+    ),
+    "agenda_id": FieldDoc(
+        "WSL's AgendaId, the meeting's; joins committee_meetings. A meeting with no row in "
+        "committee_meeting_agendas has not been asked for yet, or its answer could not be read; "
+        "neither is an empty agenda."
+    ),
+}
+
+MEETING_AGENDA_FIELDS: dict[str, FieldDoc] = {
+    **_AGENDA_KEY,
+    "item_count": FieldDoc(
+        "How many items the agenda lists, as WSL last answered: an upcoming meeting's can still "
+        "change. 0 is an agenda that listed nothing. WSL lists nothing for a cancelled meeting, so "
+        "its 0 does not mean nothing was ever planned."
+    ),
+    **_LEGISLATION_PROVENANCE,
+}
+
+MEETING_ITEM_FIELDS: dict[str, FieldDoc] = {
+    **_AGENDA_KEY,
+    "position": FieldDoc(
+        "The item's 1-based place in WSL's answer. With agenda_id, the key, but not an identity: "
+        "an item has no id of its own, and one inserted above it moves it down."
+    ),
+    "hearing_type": FieldDoc(
+        "WSL's code for what is done with the item, as given: Public, Executive, Work or Agenda "
+        "in 2025-26."
+    ),
+    "hearing_type_description": FieldDoc(
+        "The same in words: Public Hearing, Executive Session, Work Session or Agenda."
+    ),
+    "item_order": FieldDoc(
+        "WSL's Order for the item. It repeats within an agenda (a sub-item has its own count): "
+        "sort by position."
+    ),
+    "sort_order": FieldDoc(
+        "The item's printed marker, as given: a number, or for a sub-item a letter or a "
+        "roman numeral (1, a, b, 2)."
+    ),
+    "item_biennium": FieldDoc(
+        "WSL's Biennium on the item. With bill_id, the version's key in bill_versions."
+    ),
+    "bill_id": FieldDoc(
+        "WSL's BillId, the version on the agenda (SHB 1234), opaque; null for an item about no "
+        "bill, such as a work session's topic."
+    ),
+    "item_description": FieldDoc(
+        "The item's text, as given: for a bill mostly its title, often with a note such as "
+        "(Remote Testimony Available)."
+    ),
+    "bill_key": FieldDoc(
+        "The bill, through bill_versions on (item_biennium, bill_id); null where no version "
+        "matches or bill_id is null."
+    ),
+    "bill_version_entity_id": FieldDoc(
+        "The version's ULID (bill_versions.entity_id); null where bill_key is."
     ),
     **_LEGISLATION_PROVENANCE,
 }
@@ -1038,6 +1107,18 @@ _MEETING_NOTE = "#67: first release — WSL CommitteeMeetingService, 2023 on, on
 _MEETING_HISTORY_NOTE = (
     "#797: the meetings of 1999 to 2022, one more file per biennium — no field moved; agency can "
     "be null, and committee_type is free text or null, in the older rows"
+)
+
+#: Why their third does: no shape moves, but 408 rows change file, which a consumer must hear.
+_MEETING_BIENNIUM_NOTE = (
+    "#67: biennium follows WSL's label, which changes on the first day of session: a meeting from "
+    "December to the second Monday in January moves to the outgoing biennium's file"
+)
+
+#: Why the agenda datasets exist.
+_AGENDA_NOTE = (
+    "#67: first release — WSL GetCommitteeMeetingItems, each agenda as it now stands, one file per "
+    "biennium"
 )
 
 #: What gets published, and the contract each dataset publishes under (#385).
@@ -2205,6 +2286,7 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         (
             ContractRelease("1.0.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_NOTE),
             ContractRelease("1.1.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_HISTORY_NOTE),
+            ContractRelease("1.2.0", tuple(COMMITTEE_MEETING_FIELDS), _MEETING_BIENNIUM_NOTE),
         ),
         min_rows=24860,
         fields=COMMITTEE_MEETING_FIELDS,
@@ -2216,9 +2298,29 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
         (
             ContractRelease("1.0.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_NOTE),
             ContractRelease("1.1.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_HISTORY_NOTE),
+            ContractRelease("1.2.0", tuple(MEETING_COMMITTEE_FIELDS), _MEETING_BIENNIUM_NOTE),
         ),
         min_rows=25260,
         fields=MEETING_COMMITTEE_FIELDS,
+        partition_by="biennium",
+    ),
+    # #67: what those meetings had on their agendas. Floors at about 95% of the 2026-12-29 build
+    # over 2025-26 (1,573 and 9,111); the backfill adds a biennium a night until about 01-11, so
+    # raise them then.
+    PublishedDataset(
+        "committee_meeting_agendas",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(MEETING_AGENDA_FIELDS), _AGENDA_NOTE),),
+        min_rows=1490,
+        fields=MEETING_AGENDA_FIELDS,
+        partition_by="biennium",
+    ),
+    PublishedDataset(
+        "committee_meeting_items",
+        "conformed",
+        (ContractRelease("1.0.0", tuple(MEETING_ITEM_FIELDS), _AGENDA_NOTE),),
+        min_rows=8650,
+        fields=MEETING_ITEM_FIELDS,
         partition_by="biennium",
     ),
     # #748: the text itself, one row per version the bucket is confirmed to hold. The floor is
