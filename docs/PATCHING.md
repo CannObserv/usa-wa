@@ -33,9 +33,13 @@ bash skills/patching-hosts/scripts/read-knob.sh --host "$(hostname)"   # finding
 ```
 
 **After a run that upgrades `systemd`,** which re-executes PID1, read
-`systemd-analyze get-log-target`: a re-exec with the #520 drop-in in place is
-unmeasured (CannObserv/provisioner#67). `journal-or-kmsg` is the pass; `console`
-is a finding: reopen provisioner#62 with the reading.
+`systemd-analyze get-log-target` before the reboot and after it:
+
+- **Before:** `journal-or-kmsg` is the pass, as on 2026-12-30, after two re-execs and
+  the reloads that followed, with the #520 drop-in in place (CannObserv/provisioner#67).
+- **After:** `journal` is a pass too. The VM boots PID1 with `--log-target=syslog`, which
+  reads as `journal` and holds until the first `daemon-reload`, when the drop-in applies.
+- **`console`, either time, is a finding:** reopen provisioner#62 with the reading.
 
 ## GitHub CLI
 
