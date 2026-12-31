@@ -131,10 +131,12 @@ for those wires. A *retyped* one is the accepted gap: zeep logs a value its old 
 convert and parses it as null, with no rejection to fall back on. A null key fails the
 `stg_wsl_*` key tests; a null attribute publishes until the copy is replaced. Then:
 
-1. Fetch the named service's `?wsdl` into a scratch dir.
+1. Fetch the named service's `?wsdl` once, recorded under `docs/research/cassettes/<issue>/`
+   (COMMANDS.md § VCR cassettes has the settings), and save the body to a scratch file.
 2. Diff `python -m zeep <scratch file>` against `python -m zeep` over the vendored one.
 3. Replace the vendored file with the scratch copy.
-4. Re-record or edit that service's cassette `?wsdl` bodies, so the one-fact test passes.
+4. Put that same recording in place of the `?wsdl` interaction in the service's test cassettes,
+   so the one-fact test passes without a second request.
 5. Run the package tests and a scratch `dbt build` over the raw store, then diff the
    `stg_wsl_*` output against the published versions. A changed type can change the parsed rows.
 
