@@ -218,11 +218,11 @@ for good, whatever the working tree holds.
   research recordings (#638); its 200 is synthetic, as its `conftest.py` says.
 - **When:** when the upstream changes shape. For WSL, also its #24 cadence:
   whenever `CommitteeService` is touched, plus each new biennium.
-- **Ceiling: 256 K per file.** The largest is 223 K
-  (`legislation_service_get_legislation_types.yaml`, #827, nearly all of it
-  `LegislationService`'s `?wsdl`). A recording over the ceiling
-  narrows its request (a SoQL `$limit`, one committee) or becomes a trimmed
-  fixture. History is the real cost, and the ceiling bounds it.
+- **Ceiling: 256 K per file.** The largest on 2026-12-31 was 223 K
+  (`legislation_service_get_legislation_types.yaml`, nearly all of it
+  `LegislationService`'s `?wsdl`, #827). A recording over the ceiling narrows
+  its request (a SoQL `$limit`, one committee) or becomes a trimmed fixture.
+  History is the real cost, and the ceiling bounds it.
   `scripts/tests/test_cassette_policy.py` enforces it, and the two research
   rules below (#643).
 - **If an old one is gone:** only tests fail, and production never reads
