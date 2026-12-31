@@ -160,6 +160,16 @@ def test_settings_point_at_co_index(name: str, value: str) -> None:
     assert _env().get(name) == value, f"settings.json env {name} is not {value!r}"
 
 
+def test_tool_search_defers_only_past_the_threshold() -> None:
+    """``auto`` loads every tool's schema at session start while they fit the threshold.
+
+    The #824 pilot (CannObserv/index#110), read on 2027-01-17. Unset, the ``codebase_*``
+    tools stay deferred behind a ``ToolSearch`` that most sessions never ran. Ending the
+    pilot removes this test with the setting.
+    """
+    assert _env().get("ENABLE_TOOL_SEARCH") == "auto"
+
+
 def test_settings_use_qdrant_url_not_host() -> None:
     """``QDRANT_HOST`` builds a plain-HTTP URL, and the key is refused without TLS."""
     assert "QDRANT_HOST" not in _env()
