@@ -1,7 +1,7 @@
 """``LegislationService`` transport (#28): the archival pulls and their offline parse.
 
 Cassettes are #641's recordings, reused (cookies and the research ``User-Agent`` dropped):
-only ``…_types`` carries #643's recorded ``?wsdl`` GET, and the rest replay through a client
+only ``…_types`` carries a recorded ``?wsdl`` GET (#827's), and the rest replay through a client
 bound to the vendored WSDL, so each holds one POST. ``…_prefiled_legislation_2026-12-16`` is
 #28's one live call (owner, 2026-12-16), trimmed to 6 of its 219 rows to stay under the 256 K
 cassette ceiling: the full body was 326,649 bytes, sha256 ``1f546454…3892aa``, and every row

@@ -1,0 +1,2 @@
+name	url	status	bytes	elapsed_s	sha256	fetched_utc
+wsl_wsdl_LegislationService	https://wslwebservices.leg.wa.gov/LegislationService.asmx?wsdl	200	192280	0.34	24dbda70b43097f6f72703a6f3afbb7ebd22013b506a15c15329b6afc60c73ec	2026-12-31T16:13:32Z
