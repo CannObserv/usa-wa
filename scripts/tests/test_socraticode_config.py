@@ -167,7 +167,10 @@ def test_tool_search_defers_only_past_the_threshold() -> None:
     tools stay deferred behind a ``ToolSearch`` that most sessions never ran. Ending the
     pilot removes this test with the setting.
     """
-    assert _env().get("ENABLE_TOOL_SEARCH") == "auto"
+    assert _env().get("ENABLE_TOOL_SEARCH") == "auto", (
+        "settings.json env ENABLE_TOOL_SEARCH is not 'auto'; ending the #824 pilot also "
+        "removes this test and the docs/ENVIRONMENT.md entry"
+    )
 
 
 def test_settings_use_qdrant_url_not_host() -> None:
