@@ -10,7 +10,9 @@ Default tier replays vcrpy cassettes from `tests/cassettes/` (`record_mode='none
 
 ## Re-recording a cassette
 
-When a WSL service changes shape, drop the affected cassette and re-record. One-shot recipe (no pytest plugin involved):
+When only a service's `?wsdl` changed (a `wsdl_drift` night), don't use this recipe: follow [MODULES-LEGISLATURE.md § Vendored WSDLs](../../docs/MODULES-LEGISLATURE.md#vendored-wsdls-563), which replaces the recorded `?wsdl` from one request and keeps the operation's recording.
+
+When an operation's reply changes shape, drop the affected cassette and re-record. One-shot recipe (no pytest plugin involved):
 
 ```bash
 # 1) Delete the stale cassette.

@@ -813,23 +813,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="GetLegislativeBillListFeatureData">
-        <s:complexType />
-      </s:element>
-      <s:element name="GetLegislativeBillListFeatureDataResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetLegislativeBillListFeatureDataResult">
-              <s:complexType>
-                <s:sequence>
-                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
-                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
-                </s:sequence>
-              </s:complexType>
-            </s:element>
-          </s:sequence>
-        </s:complexType>
-      </s:element>
       <s:element name="ArrayOfAmendment" nillable="true" type="tns:ArrayOfAmendment" />
       <s:element name="ArrayOfHearing" nillable="true" type="tns:ArrayOfHearing" />
       <s:element name="Legislation" nillable="true" type="tns:Legislation" />
@@ -844,14 +827,6 @@
       <s:element name="ArrayOfLegislativeStatus" nillable="true" type="tns:ArrayOfLegislativeStatus" />
       <s:element name="ArrayOfLegislationRecapCategories" nillable="true" type="tns:ArrayOfLegislationRecapCategories" />
       <s:element name="ArrayOfLegislationInfo" nillable="true" type="tns:ArrayOfLegislationInfo" />
-      <s:element name="DataTable" nillable="true">
-        <s:complexType>
-          <s:sequence>
-            <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
-            <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
     </s:schema>
   </wsdl:types>
   <wsdl:message name="GetAmendmentsForYearSoapIn">
@@ -1075,12 +1050,6 @@
   </wsdl:message>
   <wsdl:message name="GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodySoapOut">
     <wsdl:part name="parameters" element="tns:GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodyResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetLegislativeBillListFeatureDataSoapIn">
-    <wsdl:part name="parameters" element="tns:GetLegislativeBillListFeatureData" />
-  </wsdl:message>
-  <wsdl:message name="GetLegislativeBillListFeatureDataSoapOut">
-    <wsdl:part name="parameters" element="tns:GetLegislativeBillListFeatureDataResponse" />
   </wsdl:message>
   <wsdl:message name="GetAmendmentsForYearHttpGetIn">
     <wsdl:part name="year" type="s:string" />
@@ -1329,10 +1298,6 @@
   <wsdl:message name="GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodyHttpGetOut">
     <wsdl:part name="Body" element="tns:ArrayOfLegislationInfo" />
   </wsdl:message>
-  <wsdl:message name="GetLegislativeBillListFeatureDataHttpGetIn" />
-  <wsdl:message name="GetLegislativeBillListFeatureDataHttpGetOut">
-    <wsdl:part name="Body" element="tns:DataTable" />
-  </wsdl:message>
   <wsdl:message name="GetAmendmentsForYearHttpPostIn">
     <wsdl:part name="year" type="s:string" />
     <wsdl:part name="billNumber" type="s:string" />
@@ -1580,10 +1545,6 @@
   <wsdl:message name="GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodyHttpPostOut">
     <wsdl:part name="Body" element="tns:ArrayOfLegislationInfo" />
   </wsdl:message>
-  <wsdl:message name="GetLegislativeBillListFeatureDataHttpPostIn" />
-  <wsdl:message name="GetLegislativeBillListFeatureDataHttpPostOut">
-    <wsdl:part name="Body" element="tns:DataTable" />
-  </wsdl:message>
   <wsdl:portType name="LegislationServiceSoap">
     <wsdl:operation name="GetAmendmentsForYear">
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a list of all pending and acted on amendments for the bill during the year. &lt;BR&gt;Exception thrown for invalid year.</wsdl:documentation>
@@ -1769,11 +1730,6 @@
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns summary legislation information on bills that have passed the originating body and not yet introduced in opposite body.&lt;br/&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>
       <wsdl:input message="tns:GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodySoapIn" />
       <wsdl:output message="tns:GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodySoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetLegislativeBillListFeatureData">
-      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a .net DataTable for the LegislativeBillList SharePoint Feature</wsdl:documentation>
-      <wsdl:input message="tns:GetLegislativeBillListFeatureDataSoapIn" />
-      <wsdl:output message="tns:GetLegislativeBillListFeatureDataSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="LegislationServiceHttpGet">
@@ -1962,11 +1918,6 @@
       <wsdl:input message="tns:GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodyHttpGetIn" />
       <wsdl:output message="tns:GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodyHttpGetOut" />
     </wsdl:operation>
-    <wsdl:operation name="GetLegislativeBillListFeatureData">
-      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a .net DataTable for the LegislativeBillList SharePoint Feature</wsdl:documentation>
-      <wsdl:input message="tns:GetLegislativeBillListFeatureDataHttpGetIn" />
-      <wsdl:output message="tns:GetLegislativeBillListFeatureDataHttpGetOut" />
-    </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="LegislationServiceHttpPost">
     <wsdl:operation name="GetAmendmentsForYear">
@@ -2153,11 +2104,6 @@
       <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns summary legislation information on bills that have passed the originating body and not yet introduced in opposite body.&lt;br/&gt;Expects biennium to be in the format: 2005-06</wsdl:documentation>
       <wsdl:input message="tns:GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodyHttpPostIn" />
       <wsdl:output message="tns:GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBodyHttpPostOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetLegislativeBillListFeatureData">
-      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a .net DataTable for the LegislativeBillList SharePoint Feature</wsdl:documentation>
-      <wsdl:input message="tns:GetLegislativeBillListFeatureDataHttpPostIn" />
-      <wsdl:output message="tns:GetLegislativeBillListFeatureDataHttpPostOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="LegislationServiceSoap" type="tns:LegislationServiceSoap">
@@ -2488,15 +2434,6 @@
     </wsdl:operation>
     <wsdl:operation name="GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBody">
       <soap:operation soapAction="http://WSLWebServices.leg.wa.gov/GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBody" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetLegislativeBillListFeatureData">
-      <soap:operation soapAction="http://WSLWebServices.leg.wa.gov/GetLegislativeBillListFeatureData" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -2840,15 +2777,6 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetLegislativeBillListFeatureData">
-      <soap12:operation soapAction="http://WSLWebServices.leg.wa.gov/GetLegislativeBillListFeatureData" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="LegislationServiceHttpGet" type="tns:LegislationServiceHttpGet">
     <http:binding verb="GET" />
@@ -3185,15 +3113,6 @@
         <mime:mimeXml part="Body" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetLegislativeBillListFeatureData">
-      <http:operation location="/GetLegislativeBillListFeatureData" />
-      <wsdl:input>
-        <http:urlEncoded />
-      </wsdl:input>
-      <wsdl:output>
-        <mime:mimeXml part="Body" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="LegislationServiceHttpPost" type="tns:LegislationServiceHttpPost">
     <http:binding verb="POST" />
@@ -3523,15 +3442,6 @@
     </wsdl:operation>
     <wsdl:operation name="GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBody">
       <http:operation location="/GetLegislationPassedOriginalBodyAndNotIntroducedInOppositeBody" />
-      <wsdl:input>
-        <mime:content type="application/x-www-form-urlencoded" />
-      </wsdl:input>
-      <wsdl:output>
-        <mime:mimeXml part="Body" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetLegislativeBillListFeatureData">
-      <http:operation location="/GetLegislativeBillListFeatureData" />
       <wsdl:input>
         <mime:content type="application/x-www-form-urlencoded" />
       </wsdl:input>
