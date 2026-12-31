@@ -6,7 +6,8 @@
     "OLLAMA_MODE": "external",
     "OLLAMA_URL": "http://index:11434",
     "EMBEDDING_MODEL": "nomic-embed-text",
-    "EMBEDDING_DIMENSIONS": "768"
+    "EMBEDDING_DIMENSIONS": "768",
+    "ENABLE_TOOL_SEARCH": "auto"
   },
   "hooks": {
     "SessionStart": [
