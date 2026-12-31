@@ -139,6 +139,10 @@ convert and parses it as null, with no rejection to fall back on. A null key fai
    so the one-fact test passes without a second request.
 5. Run the package tests and a scratch `dbt build` over the raw store, then diff the
    `stg_wsl_*` output against the published versions. A changed type can change the parsed rows.
+   `ROLLOVER_REHEARSAL_BIENNIUM=<the last nightly's> scripts/rollover-rehearsal.sh replay` does
+   both and asks upstream nothing: its publish stage reports `minted=0` when no published row
+   changed. Unset, it builds 2027-28. It copies today's stores, so wires landed since the
+   nightly also show.
 
 ## WSL timeout (#669)
 
