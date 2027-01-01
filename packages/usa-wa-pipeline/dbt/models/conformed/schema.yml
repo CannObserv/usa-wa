@@ -311,7 +311,7 @@ models:
       - name: item_count
         data_tests: [not_null]
   - name: committee_meeting_items
-    description: "One row per agenda item (#67), keyed (agenda_id, position), of the agenda as WSL last answered: stg_wsl_meeting_agenda_items with its bill through bill_versions on (item_biennium, bill_id). A bill with no version warns (committee_meeting_items_bill_unmatched, tests/). Published, partitioned by biennium. Key in tests/."
+    description: "One row per agenda item (#67), keyed (agenda_id, position), of the agenda as WSL last answered: stg_wsl_meeting_agenda_items with its bill through bill_versions on (item_biennium, bill_id), else the version that one was renamed to when engrossed (bill_version_inferred, #828). A bill with neither warns (committee_meeting_items_bill_unmatched, tests/). Published, partitioned by biennium. Key in tests/."
     columns:
       - name: biennium
         data_tests: [not_null]

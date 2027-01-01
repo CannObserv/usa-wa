@@ -497,7 +497,7 @@ that label on the first day of session: so a meeting takes the biennium in sessi
 (`term_biennium_on`), and December's meetings before a new Legislature are the outgoing one's.
 Until 1.2.0 they followed the filing window.
 
-**Their agendas** (`conformed/agendas.py`: two datasets, 1.0.0, one file per biennium) join on
+**Their agendas** (`conformed/agendas.py`: two datasets, one file per biennium) join on
 `agenda_id`. Each is the agenda as WSL last answered, an upcoming meeting's included (owner,
 2026-12-29): a night's publish shows the newest version, as `committee_meetings` does. Earlier
 versions stay in the raw store and aren't in these rows (#815).
@@ -507,7 +507,14 @@ versions stay in the raw store and aren't in these rows (#815).
   about yet, or no answer of its could be read.
 - **`committee_meeting_items`**, keyed `(agenda_id, position)`: its items in the answer's order, each
   with its bill through `bill_versions` on the item's own `(item_biennium, bill_id)`.
-  `committee_meeting_items_bill_unmatched` warns on a version we don't hold.
+  - **A version heard before it was engrossed is matched under its later name** (#828, 1.1.0).
+    Engrossing renames a version (`SB 5175` → `ESB 5175`). While a biennium is current, WSL lists
+    every stage; once it closes, only the last. The agenda keeps the name as heard, so about 3% of
+    a closed biennium's bill items name a row WSL no longer lists. Those take the renamed version,
+    with `bill_version_inferred` true and `bill_id` unchanged. The earlier names are built from
+    `EngrossedVersion` (`names_before_engrossing`), never parsed from an id.
+    Measured 2027-01-01: 283 items in 2023-24 and 192 in 2021-22, which leaves none unmatched.
+  - `committee_meeting_items_bill_unmatched` warns on a version we hold under no name.
 
 The backfill (`wsl-agenda-backfill`) adds a biennium a night, newest first, so the older files
 appear one by one. Measured 2026-12-29 with 2025-26 landed: 1,573 agendas (86 empty, 85 of them
