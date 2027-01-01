@@ -10,17 +10,20 @@ import pytest
 
 from usa_wa_pipeline import PROJECT_DIR
 from usa_wa_pipeline.conformed.agendas import AGENDA_ITEM_SCHEMA
+from usa_wa_pipeline.conformed.legislation import BILL_VERSION_SCHEMA
 from usa_wa_pipeline.frames import typed_relation
 from usa_wa_pipeline.staging.agendas import AGENDA_SCHEMA
 from usa_wa_pipeline.staging.meetings import COMMITTEE_MEETING_SCHEMA
 
 SCHEMAS = {
+    "bill_versions": BILL_VERSION_SCHEMA,
     "committee_meeting_items": AGENDA_ITEM_SCHEMA,
     "stg_wsl_meeting_agendas": AGENDA_SCHEMA,
     "stg_wsl_committee_meetings": COMMITTEE_MEETING_SCHEMA,
 }
 GATES = (
     "committee_meeting_items_bill_unmatched",
+    "committee_meeting_items_version_gap",
     "stg_wsl_meeting_agendas_meeting_unknown",
     "stg_wsl_meeting_agendas_unreadable",
 )
@@ -54,6 +57,35 @@ def test_only_an_item_naming_a_bill_we_lack_is_unmatched() -> None:
     ]
     [row] = _failures("committee_meeting_items_bill_unmatched", committee_meeting_items=items)
     assert (row[2], row[4]) == (3, "HB 9")
+
+
+def _listed(biennium: str, number: int, *engrossings: int) -> list[dict[str, Any]]:
+    """Bill ``number``'s original, listed at each of ``engrossings``."""
+    key = {"biennium": biennium, "bill_key": f"bill:{biennium}:{number}", "substitute_version": 0}
+    return [{**key, "engrossed_version": e} for e in engrossings]
+
+
+def test_an_inferred_version_is_a_gap_only_where_the_earlier_stages_are_listed() -> None:
+    """#828: a closed biennium lists no earlier stage, so there an inferred version is the rule. In
+    one we hold stage by stage it means a version we should have and don't."""
+    items = [
+        {"agenda_id": "1", "item_biennium": "2023-24", "bill_version_inferred": True},
+        {"agenda_id": "2", "item_biennium": "2027-28", "bill_version_inferred": True},
+        {"agenda_id": "3", "item_biennium": "2027-28", "bill_version_inferred": False},
+        {"agenda_id": "4", "item_biennium": "2027-28"},
+    ]
+    versions = [
+        *_listed("2023-24", 1, 1),
+        *_listed("2023-24", 2, 0),
+        *_listed("2027-28", 1, 1),
+        *_listed("2027-28", 2, 0, 1),
+    ]
+    [row] = _failures(
+        "committee_meeting_items_version_gap",
+        committee_meeting_items=items,
+        bill_versions=versions,
+    )
+    assert row[1] == "2"
 
 
 def test_only_an_agenda_without_its_meeting_is_unknown() -> None:
