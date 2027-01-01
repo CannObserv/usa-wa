@@ -1,6 +1,7 @@
 -- An item whose version was inferred (#828) in a biennium that lists other engrossed versions
 -- beside their earlier stage. A closed biennium lists none, so there inferring is the rule; here
--- the stage heard should be listed too, and is missing from WSL's answer or our harvest.
+-- the stage heard is missing. Check WSL's own answer before the harvest: it left out 2 of 329 in
+-- 2025-26 (HR 4607, SSB 5167).
 {{ config(severity='warn') }}
 with staged_bienniums as (
     select distinct plain.biennium

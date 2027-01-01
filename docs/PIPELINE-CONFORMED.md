@@ -516,7 +516,8 @@ versions stay in the raw store and aren't in these rows (#815).
     Measured 2027-01-01: 283 items in 2023-24 and 192 in 2021-22, which leaves none unmatched.
   - `committee_meeting_items_bill_unmatched` warns on a version we hold under no name.
   - `committee_meeting_items_version_gap` warns on an inferred version in a biennium that lists its
-    other bills stage by stage (2025-26, 2027-28): there the version heard should be listed too.
+    other bills stage by stage (2025-26, 2027-28), where the version heard is missing. Check WSL's
+    own answer before the harvest: it left out 2 of 329 in 2025-26 (`HR 4607`, `SSB 5167`).
 
 The backfill (`wsl-agenda-backfill`) adds a biennium a night, newest first, so the older files
 appear one by one. Measured 2026-12-29 with 2025-26 landed: 1,573 agendas (86 empty, 85 of them
