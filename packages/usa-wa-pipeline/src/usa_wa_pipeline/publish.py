@@ -490,7 +490,9 @@ _VERSION_KEY: dict[str, FieldDoc] = {
     "biennium": FieldDoc("The biennium, YYYY-YY (2025-26). Each biennium is its own file."),
     "bill_id": FieldDoc(
         "WSL's id for the version (HB 1000, ESSB 5167): opaque, never parsed. With biennium, "
-        "the version's key."
+        "the version's key. Engrossing renames a version (SB 5175 becomes ESB 5175), and once a "
+        "biennium has closed WSL lists only the last name: an older source can name one that "
+        "bill_versions does not list."
     ),
 }
 

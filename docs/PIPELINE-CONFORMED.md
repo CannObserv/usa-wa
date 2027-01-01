@@ -429,6 +429,12 @@ pandas' NaN or NaT.
 | `bill_actions` | (biennium, bill_id, action_date, ordinal) | As staged (D2), with the bill key; no chamber |
 | `bill_companions` | (biennium, bill_id, companion_biennium, companion_bill_id) | As staged: a link, never a merge |
 
+**A closed biennium lists only each version's last name (#828).** Engrossing renames a version.
+WSL lists every stage while the biennium is current and only the last once it closes: no biennium
+from 1991-92 to 2023-24 has one. 2025-26's are in wires fetched 2026-12-13, before it closed, and
+WSL may no longer serve them. Staging reads the newest wire of each resource id, so never re-ask
+a closed biennium under an id the store holds: the answer would replace those stages.
+
 Measured 2026-12-17, mid-backfill (103,838 versions, 2023-24 partial): the registrar mints the
 lot in 42 s once (0.8 s a night after), the registry grows 45 M on disk and the dump 3.7 M,
 and the five datasets weigh 57 M, about 240 M once the backfill reaches 1991-92.
