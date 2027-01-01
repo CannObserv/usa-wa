@@ -70,8 +70,8 @@ def names_before_engrossing(bill_id: str, engrossed: int | None) -> list[str]:
     Engrossing renames a version (``SB 5175`` → ``ESB 5175``), and once a biennium closes WSL
     lists only the last name; an agenda keeps the one it was heard under. The mark comes from
     ``EngrossedVersion``, and every engrossed id from 1991-92 to 2025-26 opens with its own
-    (6,622 of 6,622, 2027-01-01). One that doesn't has no earlier name here, so an item naming
-    it stays unmatched and warns."""
+    (6,622 of 6,622, 2027-01-01). One that doesn't gets no earlier names, so an item heard under
+    one stays unmatched and warns."""
     mark = _engrossing_mark(engrossed or 0)
     if not engrossed or not bill_id.startswith(mark):
         return []
