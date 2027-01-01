@@ -338,17 +338,27 @@ def test_the_meeting_staging_is_not_published() -> None:
 
 
 @pytest.mark.parametrize(
-    ("name", "floor"), [("committee_meeting_agendas", 1490), ("committee_meeting_items", 8650)]
+    ("name", "version", "floor"),
+    [("committee_meeting_agendas", "1.0.0", 1490), ("committee_meeting_items", "1.1.0", 8650)],
 )
-def test_the_agenda_datasets_are_conformed_first_releases_one_file_per_biennium(
-    name: str, floor: int
+def test_the_agenda_datasets_are_conformed_one_file_per_biennium(
+    name: str, version: str, floor: int
 ) -> None:
     """#67 (owner, 2026-12-29): published once the backfill holds a biennium, with a floor of
     about 95% of that build. The backfill adds one a night, so the floor is raised at its end."""
     dataset = _dataset(name)
-    assert (dataset.tier, dataset.schema_version) == ("conformed", "1.0.0")
+    assert (dataset.tier, dataset.schema_version) == ("conformed", version)
     assert dataset.partition_by == "biennium"
     assert dataset.min_rows == floor
+
+
+def test_an_items_inferred_version_is_a_minor_release() -> None:
+    """#828: one column more than the first release, which a consumer pinned to it can ignore."""
+    first, second = _dataset("committee_meeting_items").releases
+    assert set(second.columns) - set(first.columns) == {"bill_version_inferred"}
+    fields = _dataset("committee_meeting_items").fields
+    assert "bill_version_inferred" in fields["bill_version_entity_id"].description
+    assert "engrossing" in fields["bill_version_inferred"].description
 
 
 def test_the_agenda_fields_say_whose_biennium_and_whose_agenda() -> None:

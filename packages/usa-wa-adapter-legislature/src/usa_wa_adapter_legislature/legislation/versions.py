@@ -1,7 +1,8 @@
 """Which versions the legislation harvest asks about (#28), read off parsed wire rows.
 
 A version is ``(Biennium, BillId)`` (#641 Q2); ``BillId`` is WSL's opaque version id and is
-never parsed. What decides is data: ``EngrossedVersion``, and the type's code from
+never parsed (:func:`names_before_engrossing` builds names from a field, and checks the id against
+it). What decides is data: ``EngrossedVersion``, and the type's code from
 ``ShortLegislationType`` — ARCHITECTURE rule 2.
 """
 
@@ -56,6 +57,25 @@ def sponsor_list_versions(rows: Iterable[dict[str, Any]], biennium: str) -> dict
         source = min(members)[1]
         lists.update({bill_id: source for _, bill_id in members})
     return lists
+
+
+def _engrossing_mark(engrossed: int) -> str:
+    """What WSL puts before a version's id at its ``engrossed``-th engrossing."""
+    return "" if engrossed == 0 else "E" if engrossed == 1 else f"{engrossed}E"
+
+
+def names_before_engrossing(bill_id: str, engrossed: int | None) -> list[str]:
+    """The ids a version had before its latest engrossing, earliest first (#828).
+
+    Engrossing renames a version (``SB 5175`` → ``ESB 5175``), and once a biennium closes WSL
+    lists only the last name; an agenda keeps the one it was heard under. The mark comes from
+    ``EngrossedVersion``, and every engrossed id from 1991-92 to 2025-26 opens with its own
+    (6,622 of 6,622, 2027-01-01). One that doesn't gets no earlier names, so an item heard under
+    one stays unmatched and warns."""
+    mark = _engrossing_mark(engrossed or 0)
+    if not engrossed or not bill_id.startswith(mark):
+        return []
+    return [_engrossing_mark(n) + bill_id.removeprefix(mark) for n in range(engrossed)]
 
 
 def sponsor_versions(rows: Iterable[dict[str, Any]], biennium: str) -> dict[str, date | None]:

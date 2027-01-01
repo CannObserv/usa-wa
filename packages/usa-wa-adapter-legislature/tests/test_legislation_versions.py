@@ -5,9 +5,12 @@ are ``datetime``s, the .NET minimum (year 1) standing for none (#641 Q1)."""
 
 from datetime import date, datetime
 
+import pytest
+
 from usa_wa_adapter_legislature.legislation.versions import (
     asks_sponsors,
     bill_numbers,
+    names_before_engrossing,
     real_date,
     sponsor_list_versions,
     sponsor_versions,
@@ -98,3 +101,24 @@ def test_with_no_un_engrossed_sibling_the_first_engrossed_version_is_asked() -> 
 def test_bill_numbers_are_the_bienniums_own() -> None:
     rows = [row("HB 1001", 1001), row("HB 1001", 1001, biennium="2023-24"), row("SB 5001", 5001)]
     assert bill_numbers(rows, "2025-26") == {1001, 5001}
+
+
+@pytest.mark.parametrize(
+    ("bill_id", "engrossed", "before"),
+    [
+        ("ESB 5175", 1, ["SB 5175"]),
+        ("E2SHB 1332", 1, ["2SHB 1332"]),
+        ("2E2SSB 5536", 2, ["2SSB 5536", "E2SSB 5536"]),
+        ("3ESB 5517", 3, ["SB 5517", "ESB 5517", "2ESB 5517"]),
+    ],
+)
+def test_an_engrossed_version_had_a_name_per_earlier_engrossing(bill_id, engrossed, before):
+    """#828: real names, 2017-18 to 2023-24, earliest first."""
+    assert names_before_engrossing(bill_id, engrossed) == before
+
+
+def test_a_version_not_engrossed_or_named_otherwise_had_no_other_name():
+    """An id that doesn't open with its own engrossing isn't guessed at: its items warn."""
+    assert names_before_engrossing("SB 5175", 0) == []
+    assert names_before_engrossing("SB 5175", None) == []
+    assert names_before_engrossing("ESB 5175", 2) == []

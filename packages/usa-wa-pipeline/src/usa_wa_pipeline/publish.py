@@ -490,7 +490,9 @@ _VERSION_KEY: dict[str, FieldDoc] = {
     "biennium": FieldDoc("The biennium, YYYY-YY (2025-26). Each biennium is its own file."),
     "bill_id": FieldDoc(
         "WSL's id for the version (HB 1000, ESSB 5167): opaque, never parsed. With biennium, "
-        "the version's key."
+        "the version's key. Engrossing renames a version (SB 5175 becomes ESB 5175), and once a "
+        "biennium has closed WSL lists only the last name: an older source can name one that "
+        "bill_versions does not list."
     ),
 }
 
@@ -884,22 +886,29 @@ MEETING_ITEM_FIELDS: dict[str, FieldDoc] = {
         "roman numeral (1, a, b, 2)."
     ),
     "item_biennium": FieldDoc(
-        "WSL's Biennium on the item. With bill_id, the version's key in bill_versions."
+        "WSL's Biennium on the item. With bill_id, the version's key in bill_versions, unless "
+        "bill_version_inferred."
     ),
     "bill_id": FieldDoc(
-        "WSL's BillId, the version on the agenda (SHB 1234), opaque; null for an item about no "
-        "bill, such as a work session's topic."
+        "WSL's BillId, the version as the agenda names it (SHB 1234), opaque; null for an item "
+        "about no bill, such as a work session's topic."
     ),
     "item_description": FieldDoc(
         "The item's text, as given: for a bill mostly its title, often with a note such as "
         "(Remote Testimony Available)."
     ),
     "bill_key": FieldDoc(
-        "The bill, through bill_versions on (item_biennium, bill_id); null where no version "
+        "The bill, through the version bill_version_entity_id names; null where no version "
         "matches or bill_id is null."
     ),
     "bill_version_entity_id": FieldDoc(
-        "The version's ULID (bill_versions.entity_id); null where bill_key is."
+        "The version's ULID (bill_versions.entity_id); null where bill_key is. Where "
+        "bill_version_inferred is true it is the engrossed version, not the text heard."
+    ),
+    "bill_version_inferred": FieldDoc(
+        "False where bill_versions lists the version the agenda names. True where it lists it only "
+        "under a later name: engrossing renames a version (SB 5175 becomes ESB 5175), and WSL "
+        "lists just the last name once a biennium has closed. Null where bill_key is."
     ),
     **_LEGISLATION_PROVENANCE,
 }
@@ -1119,6 +1128,12 @@ _MEETING_BIENNIUM_NOTE = (
 _AGENDA_NOTE = (
     "#67: first release — WSL GetCommitteeMeetingItems, each agenda as it now stands, one file per "
     "biennium"
+)
+
+#: Why the items' second release does.
+_AGENDA_INFERRED_NOTE = (
+    "#828: + bill_version_inferred — an item heard before its bill was engrossed links to the "
+    "engrossed version, the only one WSL lists once a biennium closes; it had no bill_key"
 )
 
 #: What gets published, and the contract each dataset publishes under (#385).
@@ -2318,7 +2333,14 @@ PUBLISHED_DATASETS: list[PublishedDataset] = [
     PublishedDataset(
         "committee_meeting_items",
         "conformed",
-        (ContractRelease("1.0.0", tuple(MEETING_ITEM_FIELDS), _AGENDA_NOTE),),
+        (
+            ContractRelease(
+                "1.0.0",
+                tuple(c for c in MEETING_ITEM_FIELDS if c != "bill_version_inferred"),
+                _AGENDA_NOTE,
+            ),
+            ContractRelease("1.1.0", tuple(MEETING_ITEM_FIELDS), _AGENDA_INFERRED_NOTE),
+        ),
         min_rows=8650,
         fields=MEETING_ITEM_FIELDS,
         partition_by="biennium",
